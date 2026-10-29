@@ -16,6 +16,7 @@ zaic26/
 │   └── public_test/                  # Extracted public test split (14 businesses, 1,000 Qs)
 ├── docs/
 │   ├── COMPETITION_OVERVIEW.md       # Complete A-to-Z overview (Rules, limits, timeline, prizes)
+│   ├── PROBLEM_ANALYSIS.md           # Problem formulation, linguistic sub-problems & accounting rules
 │   ├── EVALUATION_METRIC.md          # Scoring formula & per-type matching rules
 │   └── RULEBOOK_ANALYSIS.md          # General & sector-specific business rules
 ├── src/
