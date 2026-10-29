@@ -18,7 +18,10 @@ zaic26/
 │   ├── COMPETITION_OVERVIEW.md       # Complete A-to-Z overview (Rules, limits, timeline, prizes)
 │   ├── PROBLEM_ANALYSIS.md           # Problem formulation, linguistic sub-problems & accounting rules
 │   ├── EVALUATION_METRIC.md          # Scoring formula & per-type matching rules
-│   └── RULEBOOK_ANALYSIS.md          # General & sector-specific business rules
+│   ├── RULEBOOK_ANALYSIS.md          # General & sector-specific business rules
+│   └── COLAB_KAGGLE_GUIDE.md         # Step-by-step cloud training guide (Colab & Kaggle GPUs)
+├── notebooks/
+│   └── colab_setup_and_finetune.ipynb# Ready-to-run Colab/Kaggle training notebook (T4/L4/A100)
 ├── src/
 │   ├── __init__.py
 │   ├── evaluator.py                  # Local evaluation metric implementation
