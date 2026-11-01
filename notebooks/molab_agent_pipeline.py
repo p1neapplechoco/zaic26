@@ -84,7 +84,9 @@ def _():
     _il.invalidate_caches()
     _still = [m for m in _NEED if _ilu.find_spec(m) is None]
     if _still:
-        raise RuntimeError(f"still missing after install: {_still}; restart the kernel and re-run")
+        raise RuntimeError(
+            f"still missing after install: {_still}; restart the kernel and re-run"
+        )
     print("dependencies ready")
     DEPS_READY = True
     return (DEPS_READY,)
@@ -337,20 +339,28 @@ def _(MAX_MODEL_LEN, MODEL_ID, Path, VLLM_PORT, WORK, os, subprocess, sys):
             "--reasoning-parser",
             "gemma4",
         ]
-        print(" ".join(_cmd))
+        _server_env = os.environ.copy()
+        _server_env["VLLM_USE_FLASHINFER_SAMPLER"] = "0"
+        print("VLLM_USE_FLASHINFER_SAMPLER=0 " + " ".join(_cmd))
         VLLM_PROC = subprocess.Popen(
             _cmd,
             stdout=open(_log, "w"),
             stderr=subprocess.STDOUT,
-            env=os.environ.copy(),
+            env=_server_env,
         )
         _t0 = time.time()
         while not _healthy():
             if VLLM_PROC.poll() is not None:
-                raise RuntimeError("vLLM exited:\n" + _log.read_text()[-4000:])
+                print(_log.read_text(errors="replace"), flush=True)
+                raise RuntimeError(
+                    f"vLLM exited with code {VLLM_PROC.returncode}. "
+                    f"Full startup log printed above and saved to {_log}."
+                )
             if time.time() - _t0 > 2400:
+                print(_log.read_text(errors="replace"), flush=True)
+                VLLM_PROC.terminate()
                 raise TimeoutError(
-                    "vLLM not healthy after 40 min:\n" + _log.read_text()[-4000:]
+                    f"vLLM not healthy after 40 min. Full startup log saved to {_log}."
                 )
             time.sleep(10)
         print(f"vLLM up in {time.time() - _t0:.0f}s")
