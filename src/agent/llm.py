@@ -17,24 +17,48 @@ def strip_reasoning(text: str) -> str:
 
 
 class LLMClient:
-    def __init__(self, base_url: str, model: str, api_key: str = "EMPTY", timeout: float = 600):
+    def __init__(
+        self, base_url: str, model: str, api_key: str = "EMPTY", timeout: float = 600
+    ):
         self.model = model
-        self.client = OpenAI(base_url=base_url, api_key=api_key, timeout=timeout, max_retries=2)
+        self.client = OpenAI(
+            base_url=base_url, api_key=api_key, timeout=timeout, max_retries=2
+        )
 
-    def chat(self, messages: List[Dict], temperature: float = 0.0, max_tokens: int = 1024,
-             thinking: bool = False, seed: Optional[int] = None, stop: Optional[List[str]] = None) -> Dict:
-        extra = {"chat_template_kwargs": {"enable_thinking": thinking}, "top_k": 64 if temperature > 0 else -1}
+    def chat(
+        self,
+        messages: List[Dict],
+        temperature: float = 0.0,
+        max_tokens: int = 1024,
+        thinking: bool = False,
+        seed: Optional[int] = None,
+        stop: Optional[List[str]] = None,
+    ) -> Dict:
+        extra = {
+            "chat_template_kwargs": {"enable_thinking": thinking},
+            "top_k": 64 if temperature > 0 else -1,
+        }
         if thinking:
             # The gemma4 reasoning parser needs the channel delimiters, which are special tokens.
             extra["skip_special_tokens"] = False
         t0 = time.time()
         resp = self.client.chat.completions.create(
-            model=self.model, messages=messages, temperature=temperature, top_p=0.95 if temperature > 0 else 1.0,
-            max_tokens=max_tokens, seed=seed, stop=stop, extra_body=extra,
+            model=self.model,
+            messages=messages,
+            temperature=temperature,
+            top_p=0.95 if temperature > 0 else 1.0,
+            max_tokens=max_tokens,
+            seed=seed,
+            stop=stop,
+            extra_body=extra,
         )
         msg = resp.choices[0].message
         raw = msg.content or ""
-        reasoning = getattr(msg, "reasoning", None) or getattr(msg, "reasoning_content", None) or ""
+        reasoning = (
+            getattr(msg, "reasoning", None)
+            or getattr(msg, "reasoning_content", None)
+            or ""
+        )
         usage = resp.usage
         return {
             "content": strip_reasoning(raw),

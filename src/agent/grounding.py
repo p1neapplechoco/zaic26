@@ -33,13 +33,19 @@ class Grounder:
             for t in load_meta(db_path)["tables"]:
                 if t["name"] == "calendar":
                     continue
-                for col, dtype, *_ in con.execute(f"DESCRIBE {_q(t['name'])}").fetchall():
+                for col, dtype, *_ in con.execute(
+                    f"DESCRIBE {_q(t['name'])}"
+                ).fetchall():
                     if dtype != "VARCHAR":
                         continue
-                    n = con.execute(f"SELECT approx_count_distinct({_q(col)}) FROM {_q(t['name'])}").fetchone()[0]
+                    n = con.execute(
+                        f"SELECT approx_count_distinct({_q(col)}) FROM {_q(t['name'])}"
+                    ).fetchone()[0]
                     if not n or n > max_distinct:
                         continue
-                    rows = con.execute(f"SELECT DISTINCT {_q(col)} FROM {_q(t['name'])} WHERE {_q(col)} IS NOT NULL").fetchall()
+                    rows = con.execute(
+                        f"SELECT DISTINCT {_q(col)} FROM {_q(t['name'])} WHERE {_q(col)} IS NOT NULL"
+                    ).fetchall()
                     for (v,) in rows:
                         v = str(v).strip()
                         letters = sum(ch.isalpha() for ch in v)
@@ -68,7 +74,9 @@ class Grounder:
                 alpha_hit += not has_digit
         return hit, alpha_hit / alpha if alpha else hit / max(len(tokens), 1)
 
-    def find(self, texts: Sequence[str], min_score: float = 0.6, top_k: int = 8) -> List[Dict]:
+    def find(
+        self, texts: Sequence[str], min_score: float = 0.6, top_k: int = 8
+    ) -> List[Dict]:
         best: Dict[str, Tuple[float, int, float]] = {}
         for text in texts:
             query = _fold(text).split()
@@ -77,15 +85,22 @@ class Grounder:
                 single_ok = hit == 1 and len(_fold(name)) >= 4
                 if cov >= 0.75 and (hit >= 2 or single_ok):
                     best[name] = max(best.get(name, (0.0, 0, 0.0)), (cov, hit, score))
-        ranked = sorted(best.items(), key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2]))[:top_k]
-        return [{"value": n, "score": s, "where": sorted(self.where.get(n, ()))[:3]} for n, (_, _, s) in ranked]
+        ranked = sorted(best.items(), key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2]))[
+            :top_k
+        ]
+        return [
+            {"value": n, "score": s, "where": sorted(self.where.get(n, ()))[:3]}
+            for n, (_, _, s) in ranked
+        ]
 
     def snap(self, value: str) -> Tuple[str, Optional[str]]:
         """Exact data spelling for a string that differs only in accents/case/punctuation; unique matches only."""
         if not isinstance(value, str):
             return value, None
         norm = normalize_string(value)
-        if any(normalize_string(n) == norm for n in self._by_fold.get(_fold(value), ())):
+        if any(
+            normalize_string(n) == norm for n in self._by_fold.get(_fold(value), ())
+        ):
             return value, None
         candidates = self._by_fold.get(_fold(value), set())
         if len(candidates) == 1:

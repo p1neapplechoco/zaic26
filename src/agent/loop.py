@@ -73,25 +73,41 @@ class AgentConfig:
     max_tokens_thinking: int = 6144
 
 
-def system_prompt(cfg: AgentConfig, rulebook: str, biz: str, readme: str, profile: str) -> str:
-    thought_line = "THOUGHT: <one sentence: what you will do next and why>\n" if cfg.thought_mode == "thought" else ""
-    head = PROTOCOL.format(thought_line=thought_line, types=" | ".join(ANSWER_TYPES), rulebook=rulebook.strip())
-    return head + "\n" + BUSINESS.format(biz=biz, readme=readme.strip(), profile=profile)
+def system_prompt(
+    cfg: AgentConfig, rulebook: str, biz: str, readme: str, profile: str
+) -> str:
+    thought_line = (
+        "THOUGHT: <one sentence: what you will do next and why>\n"
+        if cfg.thought_mode == "thought"
+        else ""
+    )
+    head = PROTOCOL.format(
+        thought_line=thought_line,
+        types=" | ".join(ANSWER_TYPES),
+        rulebook=rulebook.strip(),
+    )
+    return (
+        head + "\n" + BUSINESS.format(biz=biz, readme=readme.strip(), profile=profile)
+    )
 
 
 def date_hints(as_of: str) -> str:
     d = date.fromisoformat(as_of)
     monday = d - timedelta(days=d.weekday())
     last_month_end = d.replace(day=1) - timedelta(days=1)
-    return "\n".join([
-        f"- hôm nay (today): {d} ({WEEKDAYS[d.weekday()]}); hôm qua: {d - timedelta(days=1)}",
-        f"- tuần này: {monday} .. {d}; tuần trước: {monday - timedelta(days=7)} .. {monday - timedelta(days=1)}",
-        f"- tháng này: {d.replace(day=1)} .. {d}; tháng trước (cả tháng): {last_month_end.replace(day=1)} .. {last_month_end}",
-        f"- từ đầu năm: {d.replace(month=1, day=1)} .. {d}",
-    ])
+    return "\n".join(
+        [
+            f"- hôm nay (today): {d} ({WEEKDAYS[d.weekday()]}); hôm qua: {d - timedelta(days=1)}",
+            f"- tuần này: {monday} .. {d}; tuần trước: {monday - timedelta(days=7)} .. {monday - timedelta(days=1)}",
+            f"- tháng này: {d.replace(day=1)} .. {d}; tháng trước (cả tháng): {last_month_end.replace(day=1)} .. {last_month_end}",
+            f"- từ đầu năm: {d.replace(month=1, day=1)} .. {d}",
+        ]
+    )
 
 
-def user_prompt(cfg: AgentConfig, q: Dict, normalized: Optional[str], entities: List[Dict]) -> str:
+def user_prompt(
+    cfg: AgentConfig, q: Dict, normalized: Optional[str], entities: List[Dict]
+) -> str:
     lines = [f"as_of_date: {q['as_of_date']}", date_hints(q["as_of_date"]), ""]
     if cfg.question_mode in ("raw", "both") or not normalized:
         lines.append(f"Question (as typed by the owner): {q['question']}")
@@ -101,7 +117,10 @@ def user_prompt(cfg: AgentConfig, q: Dict, normalized: Optional[str], entities: 
         lines.append(f"Question (auto-normalized, may contain errors): {normalized}")
     if entities:
         lines.append("\nPossible entity matches in the data (exact spellings; verify):")
-        lines += [f"- {e['value']!r} in {', '.join(e['where'])} (score {e['score']})" for e in entities]
+        lines += [
+            f"- {e['value']!r} in {', '.join(e['where'])} (score {e['score']})"
+            for e in entities
+        ]
     return "\n".join(lines)
 
 
@@ -115,15 +134,20 @@ _VALUE_RE = re.compile(r"VALUE:\s*(.*)", re.S)
 def parse_action(text: str) -> Dict:
     m = _ACTION_RE.search(text)
     if not m:
-        return {"error": "No `ACTION:` line found. Reply with exactly one action in the required format."}
+        return {
+            "error": "No `ACTION:` line found. Reply with exactly one action in the required format."
+        }
     action = m.group(1).lower()
-    rest = text[m.end():]
+    rest = text[m.end() :]
     thought = _THOUGHT_RE.search(text[: m.start()])
     out = {"action": action, "thought": thought.group(1).strip() if thought else None}
     if action == "final_answer":
         t, v = _TYPE_RE.search(rest), _VALUE_RE.search(rest)
         if not t or not v:
-            return {**out, "error": "final_answer needs a `TYPE:` line and a `VALUE:` line."}
+            return {
+                **out,
+                "error": "final_answer needs a `TYPE:` line and a `VALUE:` line.",
+            }
         value = v.group(1).strip()
         value = re.split(r"\n\s*(?:ACTION|OBSERVATION|THOUGHT):", value)[0].strip()
         return {**out, "type": t.group(1), "value": value}
@@ -135,14 +159,28 @@ def parse_action(text: str) -> Dict:
     elif action == "profile_schema":
         body = rest.strip().splitlines()[0] if rest.strip() else ""
     else:
-        return {**out, "error": "Put the code in one fenced code block after the ACTION line."}
+        return {
+            **out,
+            "error": "Put the code in one fenced code block after the ACTION line.",
+        }
     return {**out, "code": body}
 
 
-def run_episode(llm: LLMClient, sandbox: Sandbox, db_path, cfg: AgentConfig, system: str, user: str,
-                temperature: float = 0.0, seed: Optional[int] = None) -> Dict:
+def run_episode(
+    llm: LLMClient,
+    sandbox: Sandbox,
+    db_path,
+    cfg: AgentConfig,
+    system: str,
+    user: str,
+    temperature: float = 0.0,
+    seed: Optional[int] = None,
+) -> Dict:
     """One agent run. Returns the typed answer (or None), status, features and every message verbatim."""
-    messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
+    messages = [
+        {"role": "system", "content": system},
+        {"role": "user", "content": user},
+    ]
     steps: List[Dict] = []
     thinking = cfg.thought_mode == "full"
     max_tokens = cfg.max_tokens_thinking if thinking else cfg.max_tokens
@@ -150,14 +188,20 @@ def run_episode(llm: LLMClient, sandbox: Sandbox, db_path, cfg: AgentConfig, sys
     llm_time, tokens = 0.0, 0
     for turn in range(cfg.max_turns):
         try:
-            reply = llm.chat(messages, temperature=temperature, max_tokens=max_tokens, thinking=thinking,
-                             seed=seed, stop=["OBSERVATION:", "\nObservation:"])
+            reply = llm.chat(
+                messages,
+                temperature=temperature,
+                max_tokens=max_tokens,
+                thinking=thinking,
+                seed=seed,
+                stop=["OBSERVATION:", "\nObservation:"],
+            )
         except Exception as e:
             steps.append({"turn": turn, "llm_error": f"{type(e).__name__}: {e}"})
             status = "llm_error"
             break
         llm_time += reply["latency_s"]
-        tokens += (reply["completion_tokens"] or 0)
+        tokens += reply["completion_tokens"] or 0
         parsed = parse_action(reply["content"])
         step = {"turn": turn, "reply": reply, "parsed": parsed}
         steps.append(step)
@@ -178,20 +222,34 @@ def run_episode(llm: LLMClient, sandbox: Sandbox, db_path, cfg: AgentConfig, sys
             elif parsed["action"] == "run_python":
                 res = sandbox.run_python(parsed["code"])
             else:
-                res = {"ok": True, "output": detailed_profile(db_path, parsed["code"]), "empty": False}
+                res = {
+                    "ok": True,
+                    "output": detailed_profile(db_path, parsed["code"]),
+                    "empty": False,
+                }
             step["observation"] = res
             ok = res["ok"]
-            feedback = res["output"] if ok else f"ERROR: {res['output']}\nFix the problem and try again."
+            feedback = (
+                res["output"]
+                if ok
+                else f"ERROR: {res['output']}\nFix the problem and try again."
+            )
             if ok:
                 last_empty = res.get("empty", False)
                 if last_empty:
-                    feedback += "\n(empty result: check filters, exact values and date ranges)"
+                    feedback += (
+                        "\n(empty result: check filters, exact values and date ranges)"
+                    )
         if ok:
             repairs = 0
         else:
             repairs += 1
             if repairs > cfg.max_repairs:
-                status = "invalid_answer" if parsed.get("action") == "final_answer" else "exec_failure"
+                status = (
+                    "invalid_answer"
+                    if parsed.get("action") == "final_answer"
+                    else "exec_failure"
+                )
                 break
         if turn == cfg.max_turns - 2:
             feedback += "\nYou have one turn left: give your final_answer now."
@@ -199,7 +257,9 @@ def run_episode(llm: LLMClient, sandbox: Sandbox, db_path, cfg: AgentConfig, sys
     return {
         "status": status,
         "answer": answer,
-        "empty_result": bool(answer and last_empty and answer["type"] != "unanswerable"),
+        "empty_result": bool(
+            answer and last_empty and answer["type"] != "unanswerable"
+        ),
         "n_turns": len(steps),
         "llm_time_s": round(llm_time, 2),
         "completion_tokens": tokens,

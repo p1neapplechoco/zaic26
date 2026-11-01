@@ -45,21 +45,35 @@ def _cell(value: Any) -> str:
     return str(value).replace("\n", " ")
 
 
-def format_rows(columns: Sequence[str], rows: Sequence[Sequence[Any]], max_rows: int) -> str:
+def format_rows(
+    columns: Sequence[str], rows: Sequence[Sequence[Any]], max_rows: int
+) -> str:
     lines = [" | ".join(columns)]
     lines += [" | ".join(_cell(v) for v in r) for r in rows[:max_rows]]
     if len(rows) > max_rows:
-        lines.append(f"... (more than {max_rows} rows; only the first {max_rows} shown)")
+        lines.append(
+            f"... (more than {max_rows} rows; only the first {max_rows} shown)"
+        )
     return "\n".join(lines)
 
 
 def _truncate(text: str, limit: int) -> str:
-    return text if len(text) <= limit else text[:limit] + f"\n... [truncated, {len(text)} chars total]"
+    return (
+        text
+        if len(text) <= limit
+        else text[:limit] + f"\n... [truncated, {len(text)} chars total]"
+    )
 
 
 class Sandbox:
-    def __init__(self, db_path: Path, timeout_s: int = 30, max_rows: int = 50, max_chars: int = 4000,
-                 mem_mb: int = 3072):
+    def __init__(
+        self,
+        db_path: Path,
+        timeout_s: int = 30,
+        max_rows: int = 50,
+        max_chars: int = 4000,
+        mem_mb: int = 3072,
+    ):
         self.db_path = str(db_path)
         self.timeout_s = timeout_s
         self.max_rows = max_rows
@@ -77,35 +91,79 @@ class Sandbox:
             columns = [d[0] for d in cur.description]
             rows: List = cur.fetchmany(self.max_rows + 1)
             output = format_rows(columns, rows, self.max_rows)
-            return {"ok": True, "output": _truncate(output, self.max_chars), "empty": len(rows) == 0,
-                    "n_rows": len(rows)}
+            return {
+                "ok": True,
+                "output": _truncate(output, self.max_chars),
+                "empty": len(rows) == 0,
+                "n_rows": len(rows),
+            }
         except Exception as e:
             msg = f"{type(e).__name__}: {e}"
             if timer.finished.is_set():
                 msg = f"Timeout after {self.timeout_s}s. " + msg
-            return {"ok": False, "output": _truncate(msg, self.max_chars), "empty": True}
+            return {
+                "ok": False,
+                "output": _truncate(msg, self.max_chars),
+                "empty": True,
+            }
         finally:
             timer.cancel()
             con.close()
 
     def run_python(self, code: str) -> Dict[str, Any]:
-        payload = json.dumps({"code": code, "db": self.db_path, "timeout": self.timeout_s,
-                              "max_rows": self.max_rows, "mem_bytes": self.mem_mb * 2**20})
-        env = {"PATH": os.environ.get("PATH", ""), "HOME": "/tmp", "OMP_NUM_THREADS": "1",
-               "OPENBLAS_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"}
+        payload = json.dumps(
+            {
+                "code": code,
+                "db": self.db_path,
+                "timeout": self.timeout_s,
+                "max_rows": self.max_rows,
+                "mem_bytes": self.mem_mb * 2**20,
+            }
+        )
+        env = {
+            "PATH": os.environ.get("PATH", ""),
+            "HOME": "/tmp",
+            "OMP_NUM_THREADS": "1",
+            "OPENBLAS_NUM_THREADS": "1",
+            "MKL_NUM_THREADS": "1",
+        }
         try:
-            proc = subprocess.run([sys.executable, "-I", "-c", _RUNNER], input=payload, capture_output=True,
-                                  text=True, timeout=self.timeout_s + 10, env=env, cwd="/tmp")
+            proc = subprocess.run(
+                [sys.executable, "-I", "-c", _RUNNER],
+                input=payload,
+                capture_output=True,
+                text=True,
+                timeout=self.timeout_s + 10,
+                env=env,
+                cwd="/tmp",
+            )
         except subprocess.TimeoutExpired:
-            return {"ok": False, "output": f"Timeout after {self.timeout_s}s", "empty": True}
+            return {
+                "ok": False,
+                "output": f"Timeout after {self.timeout_s}s",
+                "empty": True,
+            }
         try:
             res = json.loads(proc.stdout)
         except json.JSONDecodeError:
             tail = (proc.stderr or proc.stdout)[-1500:]
-            return {"ok": False, "output": f"Python process failed (exit {proc.returncode}): {tail}", "empty": True}
+            return {
+                "ok": False,
+                "output": f"Python process failed (exit {proc.returncode}): {tail}",
+                "empty": True,
+            }
         stdout = res["stdout"].strip()
         if not res["ok"]:
             text = (stdout + "\n" if stdout else "") + res["error"]
-            return {"ok": False, "output": _truncate(text, self.max_chars), "empty": True}
-        return {"ok": True, "output": _truncate(stdout or "(no output; print the values you need)", self.max_chars),
-                "empty": not stdout}
+            return {
+                "ok": False,
+                "output": _truncate(text, self.max_chars),
+                "empty": True,
+            }
+        return {
+            "ok": True,
+            "output": _truncate(
+                stdout or "(no output; print the values you need)", self.max_chars
+            ),
+            "empty": not stdout,
+        }

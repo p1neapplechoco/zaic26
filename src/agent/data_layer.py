@@ -90,7 +90,10 @@ def _infer_text_column(s: pd.Series) -> pd.Series:
 
 def _clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.dropna(how="all")
-    df = df.loc[:, [not (str(c).startswith("Unnamed") and df[c].isna().all()) for c in df.columns]]
+    df = df.loc[
+        :,
+        [not (str(c).startswith("Unnamed") and df[c].isna().all()) for c in df.columns],
+    ]
     names, seen = [], {}
     for c in df.columns:
         name = re.sub(r"\s+", " ", str(c)).strip() or "col"
@@ -121,11 +124,21 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
         suffix = path.suffix.lower()
         if suffix == ".csv":
             df = pd.read_csv(
-                path, dtype=str, keep_default_na=False, na_values=[""],
-                encoding="utf-8-sig", encoding_errors="replace",
+                path,
+                dtype=str,
+                keep_default_na=False,
+                na_values=[""],
+                encoding="utf-8-sig",
+                encoding_errors="replace",
             )
-            items.append({"name": slug(path.stem), "source": path.name, "sheet": None,
-                          "df": _clean(df)})
+            items.append(
+                {
+                    "name": slug(path.stem),
+                    "source": path.name,
+                    "sheet": None,
+                    "df": _clean(df),
+                }
+            )
         elif suffix in (".xlsx", ".xls"):
             with warnings.catch_warnings():
                 warnings.simplefilter("ignore")
@@ -137,21 +150,43 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
                 # Monthly sheets with one layout become one table; `_sheet` keeps the year/month label.
                 parts = [d.assign(_sheet=s) for s, d in frames.items()]
                 df = pd.concat(parts, ignore_index=True)
-                items.append({"name": slug(path.stem), "source": path.name,
-                              "sheet": f"{len(frames)} sheets unioned, column _sheet", "df": _clean(df)})
+                items.append(
+                    {
+                        "name": slug(path.stem),
+                        "source": path.name,
+                        "sheet": f"{len(frames)} sheets unioned, column _sheet",
+                        "df": _clean(df),
+                    }
+                )
             else:
                 for s, d in frames.items():
-                    name = slug(path.stem) if len(frames) == 1 else f"{slug(path.stem)}__{slug(s)}"
-                    items.append({"name": name, "source": path.name, "sheet": s, "df": d})
+                    name = (
+                        slug(path.stem)
+                        if len(frames) == 1
+                        else f"{slug(path.stem)}__{slug(s)}"
+                    )
+                    items.append(
+                        {"name": name, "source": path.name, "sheet": s, "df": d}
+                    )
         elif suffix in (".sqlite", ".db", ".sqlite3"):
             src = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
             try:
-                tables = [r[0] for r in src.execute(
-                    "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'")]
+                tables = [
+                    r[0]
+                    for r in src.execute(
+                        "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+                    )
+                ]
                 for t in tables:
                     df = pd.read_sql_query(f'SELECT * FROM "{t}"', src)
-                    items.append({"name": slug(t), "source": path.name, "sheet": f"table {t}",
-                                  "df": _clean(df)})
+                    items.append(
+                        {
+                            "name": slug(t),
+                            "source": path.name,
+                            "sheet": f"table {t}",
+                            "df": _clean(df),
+                        }
+                    )
             finally:
                 src.close()
     used: Dict[str, int] = {"calendar": 1}
@@ -167,7 +202,9 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
 
 def _fingerprint(biz_dir: Path, calendar_csv: Path) -> List:
     files = [p for p in sorted(biz_dir.iterdir()) if p.is_file()] + [calendar_csv]
-    return [CACHE_VERSION] + [[p.name, p.stat().st_size, int(p.stat().st_mtime)] for p in files]
+    return [CACHE_VERSION] + [
+        [p.name, p.stat().st_size, int(p.stat().st_mtime)] for p in files
+    ]
 
 
 def build_business_db(biz_dir: Path, cache_dir: Path, calendar_csv: Path) -> Path:
@@ -197,13 +234,21 @@ def build_business_db(biz_dir: Path, cache_dir: Path, calendar_csv: Path) -> Pat
         cal["date"] = pd.to_datetime(cal["date"]).dt.date
         con.register("_src", cal)
         con.execute('CREATE TABLE "calendar" AS SELECT * FROM _src')
-        tables.append({"name": "calendar", "source": "calendar.csv (shared lunar calendar)",
-                       "sheet": None, "rows": len(cal)})
+        tables.append(
+            {
+                "name": "calendar",
+                "source": "calendar.csv (shared lunar calendar)",
+                "sheet": None,
+                "rows": len(cal),
+            }
+        )
     finally:
         con.close()
     os.replace(tmp, db_path)
     meta = {"business_id": biz_dir.name, "fingerprint": fp, "tables": tables}
-    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    meta_path.write_text(
+        json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
     (cache_dir / f"{biz_dir.name}.profile.md").unlink(missing_ok=True)
     return db_path
 
@@ -212,18 +257,29 @@ def _build_one(args) -> str:
     return str(build_business_db(*args))
 
 
-def prepare_split(split_dir: Path, cache_dir: Path, business_ids: Optional[Sequence[str]] = None,
-                  workers: int = 4) -> Dict[str, Path]:
+def prepare_split(
+    split_dir: Path,
+    cache_dir: Path,
+    business_ids: Optional[Sequence[str]] = None,
+    workers: int = 4,
+) -> Dict[str, Path]:
     split_dir = Path(split_dir)
-    ids = sorted(business_ids or [p.name for p in (split_dir / "data").iterdir() if p.is_dir()])
-    jobs = [(split_dir / "data" / b, Path(cache_dir), split_dir / "calendar.csv") for b in ids]
+    ids = sorted(
+        business_ids or [p.name for p in (split_dir / "data").iterdir() if p.is_dir()]
+    )
+    jobs = [
+        (split_dir / "data" / b, Path(cache_dir), split_dir / "calendar.csv")
+        for b in ids
+    ]
     with ProcessPoolExecutor(max_workers=workers) as pool:
         paths = list(pool.map(_build_one, jobs))
     return {b: Path(p) for b, p in zip(ids, paths)}
 
 
 def load_meta(db_path: Path) -> Dict:
-    return json.loads(Path(str(db_path).replace(".duckdb", ".meta.json")).read_text(encoding="utf-8"))
+    return json.loads(
+        Path(str(db_path).replace(".duckdb", ".meta.json")).read_text(encoding="utf-8")
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -248,8 +304,10 @@ def _column_line(con, table: str, col: str, dtype: str, n_rows: int, top: int) -
     null_note = f", {nulls} null" if nulls else ""
     if any(k in dtype for k in ("INT", "DOUBLE", "DECIMAL", "FLOAT", "DATE", "TIME")):
         lo, hi = con.execute(f"SELECT min({qc}), max({qc}) FROM {qt}").fetchone()
-        return f'- {qc} {dtype}{null_note}; range {lo} .. {hi}'
-    n_distinct = con.execute(f"SELECT approx_count_distinct({qc}) FROM {qt}").fetchone()[0]
+        return f"- {qc} {dtype}{null_note}; range {lo} .. {hi}"
+    n_distinct = con.execute(
+        f"SELECT approx_count_distinct({qc}) FROM {qt}"
+    ).fetchone()[0]
     rows = con.execute(
         f"SELECT {qc}, count(*) c FROM {qt} WHERE {qc} IS NOT NULL GROUP BY 1 ORDER BY c DESC, 1 LIMIT {top}"
     ).fetchall()
@@ -258,7 +316,9 @@ def _column_line(con, table: str, col: str, dtype: str, n_rows: int, top: int) -
     return f"- {qc} {dtype}{null_note}; {label}: {values}"
 
 
-def profile_table(con, table: str, top: int = 8, sample_rows: int = 2, source: str = "") -> str:
+def profile_table(
+    con, table: str, top: int = 8, sample_rows: int = 2, source: str = ""
+) -> str:
     n_rows = con.execute(f"SELECT count(*) FROM {_q(table)}").fetchone()[0]
     cols = con.execute(f"DESCRIBE {_q(table)}").fetchall()
     lines = [f"### {table}  ({source}; {n_rows} rows)"]
@@ -266,9 +326,15 @@ def profile_table(con, table: str, top: int = 8, sample_rows: int = 2, source: s
     if sample_rows:
         df = con.execute(f"SELECT * FROM {_q(table)} LIMIT {sample_rows}").fetch_df()
         lines.append("sample rows:")
-        lines += ["  " + json.dumps({k: _short(v, 60) if isinstance(v, str) else v for k, v in r.items()},
-                                    ensure_ascii=False, default=str)
-                  for r in df.astype(object).where(df.notna(), None).to_dict("records")]
+        lines += [
+            "  "
+            + json.dumps(
+                {k: _short(v, 60) if isinstance(v, str) else v for k, v in r.items()},
+                ensure_ascii=False,
+                default=str,
+            )
+            for r in df.astype(object).where(df.notna(), None).to_dict("records")
+        ]
     return "\n".join(lines)
 
 
@@ -284,7 +350,9 @@ def schema_profile(db_path: Path) -> str:
         for t in meta["tables"]:
             source = t["source"] + (f", sheet {t['sheet']}" if t.get("sheet") else "")
             if t["name"] == "calendar":
-                parts.append(profile_table(con, "calendar", top=3, sample_rows=1, source=source))
+                parts.append(
+                    profile_table(con, "calendar", top=3, sample_rows=1, source=source)
+                )
             else:
                 parts.append(profile_table(con, t["name"], source=source))
     finally:
@@ -300,7 +368,9 @@ def detailed_profile(db_path: Path, table: str) -> str:
     names = {t["name"]: t for t in meta["tables"]}
     table = table.strip().strip('"').strip()
     if table not in names:
-        return "Tables: " + ", ".join(f"{n} ({t['rows']} rows)" for n, t in names.items())
+        return "Tables: " + ", ".join(
+            f"{n} ({t['rows']} rows)" for n, t in names.items()
+        )
     con = connect_ro(db_path)
     try:
         t = names[table]

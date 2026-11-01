@@ -50,6 +50,49 @@ def _():
 
 @app.cell
 def _():
+    import importlib.util as _ilu
+    import shutil as _sh
+    import subprocess as _sp
+    import sys as _sys
+
+    # import name -> pip name; installed into this kernel's interpreter before anything imports torch.
+    _NEED = {
+        "vllm": "vllm",
+        "openai": "openai",
+        "duckdb": "duckdb>=1.0.0",
+        "pandas": "pandas>=2.2.0",
+        "openpyxl": "openpyxl>=3.1.2",
+        "transformers": "transformers",
+        "sentencepiece": "sentencepiece",
+        "huggingface_hub": "huggingface_hub",
+    }
+    _missing = [pkg for mod, pkg in _NEED.items() if _ilu.find_spec(mod) is None]
+    if _missing:
+        _uv = _sh.which("uv")
+        _cmd = (
+            [_uv, "pip", "install", "--python", _sys.executable, *_missing]
+            if _uv
+            else [_sys.executable, "-m", "pip", "install", *_missing]
+        )
+        print("installing:", " ".join(_missing))
+        _res = _sp.run(_cmd, capture_output=True, text=True)
+        print(_res.stdout[-3000:])
+        if _res.returncode != 0:
+            raise RuntimeError("dependency install failed:\n" + _res.stderr[-4000:])
+    import importlib as _il
+
+    _il.invalidate_caches()
+    _still = [m for m in _NEED if _ilu.find_spec(m) is None]
+    if _still:
+        raise RuntimeError(f"still missing after install: {_still}; restart the kernel and re-run")
+    print("dependencies ready")
+    DEPS_READY = True
+    return (DEPS_READY,)
+
+
+@app.cell
+def _(DEPS_READY):
+    assert DEPS_READY
     import os
     import subprocess
     import sys
@@ -257,7 +300,6 @@ def _(DEV_Q, PUBLIC_Q, WORK, encode_questions, encoder):
 
 @app.cell
 def _(MAX_MODEL_LEN, MODEL_ID, Path, VLLM_PORT, WORK, os, subprocess, sys):
-    import shutil
     import time
     import urllib.request as _req
 
@@ -274,9 +316,11 @@ def _(MAX_MODEL_LEN, MODEL_ID, Path, VLLM_PORT, WORK, os, subprocess, sys):
 
     _log = WORK / "vllm.log"
     if not _healthy():
-        _exe = shutil.which("vllm") or str(Path(sys.executable).parent / "vllm")
+        # Run the CLI module with this interpreter; the `vllm` script may not be on PATH.
         _cmd = [
-            _exe,
+            sys.executable,
+            "-m",
+            "vllm.entrypoints.cli.main",
             "serve",
             MODEL_ID,
             "--served-model-name",

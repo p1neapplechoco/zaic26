@@ -17,7 +17,10 @@ from src.evaluator import (
 def test_normalize_string():
     assert normalize_string("Sting dâu 330ml") == "sting dâu 330ml"
     assert normalize_string("  Cà   phê  Sữa  (M)! ") == "cà phê sữa m"
-    assert normalize_string("Xi măng Hà Tiên PCB40 bao 50kg.") == "xi măng hà tiên pcb40 bao 50kg"
+    assert (
+        normalize_string("Xi măng Hà Tiên PCB40 bao 50kg.")
+        == "xi măng hà tiên pcb40 bao 50kg"
+    )
     assert normalize_string("SP-0042") == "sp 0042"
 
 
@@ -75,8 +78,14 @@ def test_match_list_and_table_aliases():
     aliases = [["SP0003"], ["SP0017"]]
     assert match_list(["sp0003", "Trà đào"], ref, aliases)
     assert not match_list(["SP0017", "Trà đào"], ref, aliases)
-    table = {"columns": ["khach_hang", "so_tien_no"], "rows": [["Đỗ Đức An", 404500], ["La Thu", 92000]]}
-    pred = {"columns": ["khach_hang", "so_tien_no"], "rows": [["La Thu", 92000], ["KH0124", 404500]]}
+    table = {
+        "columns": ["khach_hang", "so_tien_no"],
+        "rows": [["Đỗ Đức An", 404500], ["La Thu", 92000]],
+    }
+    pred = {
+        "columns": ["khach_hang", "so_tien_no"],
+        "rows": [["La Thu", 92000], ["KH0124", 404500]],
+    }
     assert match_table(pred, table, [["KH0124"], ["KH0110"]])
     assert not match_table(pred, table)
     pred["rows"][0][1] = "92000"
@@ -99,10 +108,14 @@ def test_match_table():
 def test_penalized_scoring():
     # Correct -> +1
     ref = {"type": "number", "answer": 100}
-    assert score_single_prediction({"id": "q1", "type": "number", "answer": 100}, ref) == 1
+    assert (
+        score_single_prediction({"id": "q1", "type": "number", "answer": 100}, ref) == 1
+    )
 
     # Wrong -> -1
-    assert score_single_prediction({"id": "q1", "type": "number", "answer": 99}, ref) == -1
+    assert (
+        score_single_prediction({"id": "q1", "type": "number", "answer": 99}, ref) == -1
+    )
 
     # Abstain -> 0
     assert score_single_prediction({"id": "q1", "type": "abstain"}, ref) == 0
@@ -111,12 +124,23 @@ def test_penalized_scoring():
     assert score_single_prediction(None, ref) == 0
 
     # Type mismatch -> -1
-    assert score_single_prediction({"id": "q1", "type": "string", "answer": "100"}, ref) == -1
+    assert (
+        score_single_prediction({"id": "q1", "type": "string", "answer": "100"}, ref)
+        == -1
+    )
 
     # Unanswerable reference
     ref_un = {"type": "unanswerable", "answer": None}
     assert score_single_prediction({"id": "q2", "type": "unanswerable"}, ref_un) == 1
-    assert score_single_prediction({"id": "q2", "type": "number", "answer": 0}, ref_un) == -1
+    assert (
+        score_single_prediction({"id": "q2", "type": "number", "answer": 0}, ref_un)
+        == -1
+    )
     assert score_single_prediction({"id": "q2", "type": "abstain"}, ref_un) == 0
     # Non-string reason makes the line unreadable -> blank
-    assert score_single_prediction({"id": "q2", "type": "unanswerable", "reason": 1}, ref_un) == 0
+    assert (
+        score_single_prediction(
+            {"id": "q2", "type": "unanswerable", "reason": 1}, ref_un
+        )
+        == 0
+    )

@@ -9,7 +9,16 @@ from typing import Any, Dict, Optional, Tuple
 
 from src.evaluator import DATE_RE, is_number
 
-ANSWER_TYPES = ("number", "percent", "string", "date", "boolean", "list", "table", "unanswerable")
+ANSWER_TYPES = (
+    "number",
+    "percent",
+    "string",
+    "date",
+    "boolean",
+    "list",
+    "table",
+    "unanswerable",
+)
 _NUM_RE = re.compile(r"^-?\d+(\.\d+)?$")
 
 
@@ -40,7 +49,11 @@ def _number(value: Any, decimals: int = 2) -> Optional[float]:
 def _date(value: Any) -> Optional[str]:
     if not isinstance(value, str):
         return None
-    text = value.strip()[:10] if re.match(r"^\d{4}-\d{2}-\d{2}[ T]", value.strip()) else value.strip()
+    text = (
+        value.strip()[:10]
+        if re.match(r"^\d{4}-\d{2}-\d{2}[ T]", value.strip())
+        else value.strip()
+    )
     if not DATE_RE.match(text):
         return None
     parts = [int(p) for p in text.split("-")]
@@ -60,7 +73,9 @@ def _scalar(value: Any) -> Any:
     return None
 
 
-def coerce_answer(answer_type: str, raw_value: Any) -> Tuple[Optional[Dict], Optional[str]]:
+def coerce_answer(
+    answer_type: str, raw_value: Any
+) -> Tuple[Optional[Dict], Optional[str]]:
     """({'type', 'answer'} submission fields, None) or (None, error message for the model)."""
     t = (answer_type or "").strip().lower()
     if t not in ANSWER_TYPES:
@@ -72,7 +87,10 @@ def coerce_answer(answer_type: str, raw_value: Any) -> Tuple[Optional[Dict], Opt
     if t in ("number", "percent"):
         num = _number(value)
         if num is None:
-            return None, "VALUE must be a plain JSON number (no units, no thousands separators, no %)"
+            return (
+                None,
+                "VALUE must be a plain JSON number (no units, no thousands separators, no %)",
+            )
         return {"type": t, "answer": num}, None
     if t == "string":
         if isinstance(value, list) and len(value) == 1:
@@ -83,7 +101,10 @@ def coerce_answer(answer_type: str, raw_value: Any) -> Tuple[Optional[Dict], Opt
     if t == "date":
         d = _date(value)
         if d is None:
-            return None, 'VALUE must be "YYYY-MM-DD" (or "YYYY-MM" when the question asks for a month)'
+            return (
+                None,
+                'VALUE must be "YYYY-MM-DD" (or "YYYY-MM" when the question asks for a month)',
+            )
         return {"type": t, "answer": d}, None
     if t == "boolean":
         if isinstance(value, str) and value.strip().lower() in ("true", "false"):
@@ -99,7 +120,11 @@ def coerce_answer(answer_type: str, raw_value: Any) -> Tuple[Optional[Dict], Opt
             return None, "list elements must be numbers or non-empty names"
         return {"type": t, "answer": items}, None
     # table
-    if not isinstance(value, dict) or not isinstance(value.get("columns"), list) or not isinstance(value.get("rows"), list):
+    if (
+        not isinstance(value, dict)
+        or not isinstance(value.get("columns"), list)
+        or not isinstance(value.get("rows"), list)
+    ):
         return None, 'VALUE must be {"columns": [...], "rows": [[...], ...]}'
     cols = [str(c) for c in value["columns"]]
     rows = []

@@ -72,7 +72,9 @@ def match_percent(pred_val: Any, ref_val: Any) -> bool:
     return round(float(pred_val), 2) == round(float(ref_val), 2)
 
 
-def match_string(pred_val: Any, ref_val: Any, aliases: Optional[List[str]] = None) -> bool:
+def match_string(
+    pred_val: Any, ref_val: Any, aliases: Optional[List[str]] = None
+) -> bool:
     """Match string against reference and all accepted alias forms."""
     if not isinstance(pred_val, str):
         return False
@@ -203,7 +205,11 @@ def score_single_prediction(pred: Optional[Dict[str, Any]], ref: Dict[str, Any])
         return 0
 
     # Rulebook §7: a non-string `reason` makes the line unreadable, scored as blank.
-    if pred_type == "unanswerable" and "reason" in pred and not isinstance(pred["reason"], str):
+    if (
+        pred_type == "unanswerable"
+        and "reason" in pred
+        and not isinstance(pred["reason"], str)
+    ):
         return 0
 
     # Type mismatch is automatically wrong
@@ -286,7 +292,12 @@ def evaluate_dataset(
     for qid, ref in references.items():
         q_type = ref.get("type", "unknown")
         if q_type not in per_type_stats:
-            per_type_stats[q_type] = {"total": 0, "correct": 0, "wrong": 0, "abstain": 0}
+            per_type_stats[q_type] = {
+                "total": 0,
+                "correct": 0,
+                "wrong": 0,
+                "abstain": 0,
+            }
 
         pred = predictions.get(qid)
         s = score_single_prediction(pred, ref)
