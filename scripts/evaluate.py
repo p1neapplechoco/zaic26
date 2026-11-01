@@ -28,7 +28,9 @@ def main():
         help="Path to reference answers JSONL file (default: data/train/answers.jsonl)",
     )
     parser.add_argument(
-        "--json", action="store_true", help="Output raw JSON summary instead of text table"
+        "--json",
+        action="store_true",
+        help="Output raw JSON summary instead of text table",
     )
 
     args = parser.parse_args()
@@ -43,13 +45,21 @@ def main():
     print("             ZALO AI CHALLENGE 2026: DATAMATE EVALUATION")
     print("=" * 65)
     print(f"Total Questions Evaluated: {results['total_questions']}")
-    print(f"Correct Answers (+1)    : {results['correct']} ({results['correct_rate']*100:.2f}%)")
-    print(f"Abstained/Missing (0)    : {results['abstain']} ({results['abstain_rate']*100:.2f}%)")
-    print(f"Wrong Answers (-1)       : {results['wrong']} ({results['wrong_rate']*100:.2f}%)")
+    print(
+        f"Correct Answers (+1)    : {results['correct']} ({results['correct_rate']*100:.2f}%)"
+    )
+    print(
+        f"Abstained/Missing (0)    : {results['abstain']} ({results['abstain_rate']*100:.2f}%)"
+    )
+    print(
+        f"Wrong Answers (-1)       : {results['wrong']} ({results['wrong_rate']*100:.2f}%)"
+    )
     print("-" * 65)
     print(f"PENALIZED ACCURACY (PA)  : {results['penalized_accuracy']:.4f}")
     print("=" * 65)
-    print(f"{'Question Type':<16} | {'Total':<6} | {'Correct':<8} | {'Wrong':<6} | {'Abstain':<8}")
+    print(
+        f"{'Question Type':<16} | {'Total':<6} | {'Correct':<8} | {'Wrong':<6} | {'Abstain':<8}"
+    )
     print("-" * 65)
     for q_type, stats in sorted(results["per_type_stats"].items()):
         print(

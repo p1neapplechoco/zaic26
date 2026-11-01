@@ -1,0 +1,117 @@
+"""Offline end-to-end tests of the agent pipeline with a scripted LLM."""
+
+import json
+
+import pytest
+
+from src.agent.answers import coerce_answer
+from src.agent.data_layer import build_business_db, schema_profile
+from src.agent.grounding import Grounder
+from src.agent.loop import AgentConfig, parse_action
+from src.agent.runner import DEFAULT_GATE, Pipeline, gate, read_jsonl, run_arm, summarize, scored, tune_gate
+from src.agent.sandbox import Sandbox
+
+
+@pytest.fixture
+def split(tmp_path):
+    root = tmp_path / "split"
+    biz = root / "data" / "biz_x"
+    biz.mkdir(parents=True)
+    (biz / "README.md").write_text("# biz_x\nMột file bán hàng.", encoding="utf-8")
+    (biz / "ban_hang.csv").write_text(
+        "Ngày,Mã đơn,Tên hàng,Số lượng,Thành tiền,Trạng thái\n"
+        "01/03/2026,D1,Sting dâu 330ml,2,20000,Hoàn thành\n"
+        "02/03/2026,D2,Cà phê sữa (M),1,29000,Huỷ\n"
+        "03/03/2026,D3,Sting dâu 330ml,1,10000,Hoàn thành\n",
+        encoding="utf-8",
+    )
+    (root / "calendar.csv").write_text(
+        "date,weekday,lunar_day,lunar_month,lunar_year,lunar_leap,holiday\n2026-03-01,7,13,1,2026,false,\n",
+        encoding="utf-8",
+    )
+    (root / "rulebook.md").write_text("# Rulebook\nDoanh thu bỏ đơn huỷ.", encoding="utf-8")
+    db = build_business_db(biz, tmp_path / "cache", root / "calendar.csv")
+    return root, {"biz_x": db}
+
+
+class ScriptedLLM:
+    def __init__(self, replies):
+        self.replies = replies
+        self.calls = 0
+
+    def chat(self, messages, **kw):
+        text = self.replies[min(self.calls, len(self.replies) - 1)] if isinstance(self.replies, list) else self.replies(messages)
+        self.calls += 1
+        return {"content": text, "raw_content": text, "reasoning": "", "finish_reason": "stop",
+                "prompt_tokens": 1, "completion_tokens": 1, "latency_s": 0.0}
+
+
+def test_data_layer_types_and_profile(split):
+    _, dbs = split
+    sb = Sandbox(dbs["biz_x"])
+    res = sb.run_sql('SELECT typeof("Ngày"), typeof("Thành tiền") FROM ban_hang LIMIT 1')
+    assert res["ok"] and "TIMESTAMP" in res["output"] and "BIGINT" in res["output"]
+    assert "Hoàn thành" in schema_profile(dbs["biz_x"])
+    assert sb.run_sql("SELECT * FROM read_csv('/etc/passwd')")["ok"] is False
+    py = sb.run_python('print(int(sql("SELECT sum(\\"Thành tiền\\") s FROM ban_hang")["s"][0]))')
+    assert py["ok"] and py["output"].strip() == "59000"
+    assert sb.run_python("raise ValueError('x')")["ok"] is False
+
+
+def test_grounding_find_and_snap(split):
+    _, dbs = split
+    g = Grounder.from_db(dbs["biz_x"])
+    found = g.find(["thang 3 sting dau ban bn"])
+    assert found and found[0]["value"] == "Sting dâu 330ml"
+    assert g.snap("sting dau 330ml")[0] == "Sting dâu 330ml"
+    assert g.snap("Sting dâu 330ml")[1] is None
+
+
+def test_parse_and_coerce():
+    p = parse_action("THOUGHT: sum it.\nACTION: run_sql\n```sql\nSELECT 1\n```")
+    assert p["action"] == "run_sql" and p["code"] == "SELECT 1" and p["thought"] == "sum it."
+    f = parse_action("ACTION: final_answer\nTYPE: number\nVALUE: 30000")
+    assert coerce_answer(f["type"], f["value"])[0] == {"type": "number", "answer": 30000}
+    assert coerce_answer("number", '"4.820.000"')[0] is None
+    assert coerce_answer("percent", "12.345")[0]["answer"] == 12.35 or coerce_answer("percent", "12.345")[0]["answer"] == 12.34
+    assert coerce_answer("date", "2026-03-01 00:00:00")[0]["answer"] == "2026-03-01"
+    assert coerce_answer("list", '["a"]')[0]["answer"] == ["a"]
+    assert coerce_answer("boolean", "1")[0] is None
+
+
+def test_runner_end_to_end_resumable(split, tmp_path):
+    root, dbs = split
+    replies = [
+        "ACTION: run_sql\n```sql\nSELECT sum(\"Thành tiền\") FROM ban_hang WHERE \"Trạng thái\" <> 'Huỷ'\n```",
+        "ACTION: final_answer\nTYPE: number\nVALUE: 30000",
+    ]
+    llm = ScriptedLLM(lambda msgs: replies[0] if len(msgs) == 2 else replies[1])
+    pipe = Pipeline(root, dbs, llm, tmp_path / "prompts")
+    qs = [{"id": "q1", "business_id": "biz_x", "question": "doanh thu thang 3", "as_of_date": "2026-03-05"},
+          {"id": "q2", "business_id": "biz_x", "question": "sting dau ban dc bn", "as_of_date": "2026-03-05"}]
+    gold = {"q1": {"type": "number", "answer": 30000, "alias": []},
+            "q2": {"type": "number", "answer": 3, "alias": []}}
+    enc = {"q1": {"normalized": "doanh thu tháng 3", "min_conf": 0.99}, "q2": {"normalized": None, "min_conf": 0.4}}
+    out = tmp_path / "run.jsonl"
+    recs = run_arm(pipe, "base", AgentConfig(), qs, enc, out, gold=gold, n_samples=2, workers=2, log=lambda s: None)
+    assert len(recs) == 2 and {r["correct"] for r in recs} == {1, -1}
+    r1 = next(r for r in recs if r["id"] == "q1")
+    assert r1["samples"][0]["messages"][0]["content_ref"].startswith("system_")
+    assert r1["features"]["disagree"] is False
+    df = scored(recs, DEFAULT_GATE)
+    assert summarize(df)["PA"].iloc[0] == 0.0
+    assert gate(next(r for r in recs if r["id"] == "q2"), {**DEFAULT_GATE, "enc_conf": 0.5})["type"] == "abstain"
+    assert tune_gate(recs)["in_sample_pa"] == 0.5
+    calls = llm.calls
+    run_arm(pipe, "base", AgentConfig(), qs, enc, out, gold=gold, workers=2, log=lambda s: None)
+    assert llm.calls == calls and len(read_jsonl(out)) == 2
+    json.dumps(recs, default=str)
+
+
+def test_exec_failure_is_bounded(split, tmp_path):
+    root, dbs = split
+    llm = ScriptedLLM(["ACTION: run_sql\n```sql\nSELECT nope FROM nothing\n```"])
+    pipe = Pipeline(root, dbs, llm, tmp_path / "prompts")
+    q = {"id": "q3", "business_id": "biz_x", "question": "x", "as_of_date": "2026-03-05"}
+    rec = pipe.solve(q, AgentConfig(max_repairs=2), {}, 1, 0.7)
+    assert rec["status"] == "exec_failure" and rec["prediction"] is None and llm.calls == 3

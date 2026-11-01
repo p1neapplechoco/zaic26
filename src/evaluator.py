@@ -8,9 +8,23 @@ Calculates Penalized Accuracy (PA) over test sets:
 """
 
 import json
+import math
 import re
 import unicodedata
+from collections import Counter
 from typing import Any, Dict, List, Optional, Tuple, Union
+
+# Rulebook §9: each type has one format and a wrong format is wrong, e.g. "4820000" (a string)
+# is not a valid number and 1 is not a valid boolean. Numbers match exactly up to float error.
+DATE_RE = re.compile(r"^\d{4}-\d{2}(-\d{2})?$")
+
+
+def is_number(value: Any) -> bool:
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and math.isfinite(value)
+    )
 
 
 def normalize_string(text: Any) -> str:
@@ -45,28 +59,23 @@ def normalize_string(text: Any) -> str:
 
 
 def match_number(pred_val: Any, ref_val: Any) -> bool:
-    """Exact match for numeric values (integers or rounded to 2 decimals)."""
-    try:
-        if isinstance(ref_val, int) or (isinstance(ref_val, float) and ref_val.is_integer()):
-            return int(round(float(pred_val))) == int(ref_val)
-        return round(float(pred_val), 2) == round(float(ref_val), 2)
-    except (ValueError, TypeError):
+    """Exact match of JSON numbers, ignoring only floating-point error."""
+    if not is_number(pred_val) or not is_number(ref_val):
         return False
+    return math.isclose(pred_val, ref_val, rel_tol=1e-12, abs_tol=1e-6)
 
 
 def match_percent(pred_val: Any, ref_val: Any) -> bool:
     """Exact match after rounding to 2 decimal places; algebraic sign must be correct."""
-    try:
-        p = round(float(pred_val), 2)
-        r = round(float(ref_val), 2)
-        # Sign check (handle -0.0 vs 0.0)
-        return p == r
-    except (ValueError, TypeError):
+    if not is_number(pred_val) or not is_number(ref_val):
         return False
+    return round(float(pred_val), 2) == round(float(ref_val), 2)
 
 
 def match_string(pred_val: Any, ref_val: Any, aliases: Optional[List[str]] = None) -> bool:
     """Match string against reference and all accepted alias forms."""
+    if not isinstance(pred_val, str):
+        return False
     pred_norm = normalize_string(pred_val)
     ref_norm = normalize_string(ref_val)
     if pred_norm == ref_norm and pred_norm != "":
@@ -80,40 +89,45 @@ def match_string(pred_val: Any, ref_val: Any, aliases: Optional[List[str]] = Non
 
 def match_date(pred_val: Any, ref_val: Any) -> bool:
     """Exact match. YYYY-MM-DD or YYYY-MM."""
-    return str(pred_val).strip() == str(ref_val).strip()
+    if not isinstance(pred_val, str) or not DATE_RE.match(pred_val.strip()):
+        return False
+    return pred_val.strip() == str(ref_val).strip()
 
 
 def match_boolean(pred_val: Any, ref_val: Any) -> bool:
-    """Exact match for boolean values."""
-    if isinstance(pred_val, str):
-        pred_val = pred_val.strip().lower() in ("true", "1")
+    """Exact match for JSON booleans."""
     if isinstance(ref_val, str):
-        ref_val = ref_val.strip().lower() in ("true", "1")
-    return bool(pred_val) is bool(ref_val)
+        ref_val = ref_val.strip().lower() == "true"
+    return isinstance(pred_val, bool) and pred_val is bool(ref_val)
 
 
-def match_list(pred_val: Any, ref_val: Any) -> bool:
+def _element_aliases(aliases: Any, i: int) -> List[str]:
+    """List/table references carry one alias list per element/row."""
+    if isinstance(aliases, list) and i < len(aliases) and isinstance(aliases[i], list):
+        return [str(a) for a in aliases[i]]
+    return []
+
+
+def match_list(pred_val: Any, ref_val: Any, aliases: Any = None) -> bool:
     """Strictly ordered list match, position-by-position."""
     if not isinstance(pred_val, list) or not isinstance(ref_val, list):
         return False
     if len(pred_val) != len(ref_val):
         return False
-    for p_elem, r_elem in zip(pred_val, ref_val):
-        # Match as number if possible, else string
-        if isinstance(r_elem, (int, float)):
+    for i, (p_elem, r_elem) in enumerate(zip(pred_val, ref_val)):
+        if is_number(r_elem):
             if not match_number(p_elem, r_elem):
                 return False
-        else:
-            if not match_string(p_elem, r_elem):
-                return False
+        elif not match_string(p_elem, r_elem, _element_aliases(aliases, i)):
+            return False
     return True
 
 
-def match_table(pred_val: Any, ref_val: Any) -> bool:
+def match_table(pred_val: Any, ref_val: Any, aliases: Any = None) -> bool:
     """Small table match:
     - Columns matched by normalized name; if not matching, by position.
     - Rows matched as a set (order-insensitive).
-    - Cells matched by string or number rule.
+    - Cells matched by string or number rule; row aliases apply to that row's name cells.
     """
     if not isinstance(pred_val, dict) or not isinstance(ref_val, dict):
         return False
@@ -122,6 +136,10 @@ def match_table(pred_val: Any, ref_val: Any) -> bool:
     p_rows = pred_val.get("rows", [])
     r_rows = ref_val.get("rows", [])
 
+    if not isinstance(p_cols, list) or not isinstance(p_rows, list):
+        return False
+    if any(not isinstance(r, list) or len(r) != len(p_cols) for r in p_rows):
+        return False
     if len(p_rows) != len(r_rows):
         return False
     if len(p_cols) != len(r_cols):
@@ -138,11 +156,21 @@ def match_table(pred_val: Any, ref_val: Any) -> bool:
     elif set(norm_p_cols) == set(norm_r_cols):
         col_map = [norm_p_cols.index(c) for c in norm_r_cols]
 
-    # Convert rows to comparable tuples
-    def cell_key(val: Any) -> Union[str, float]:
-        if isinstance(val, (int, float)):
-            return round(float(val), 2)
-        return normalize_string(val)
+    # Any accepted spelling/code of a row's name maps onto that row's reference spelling.
+    canonical: Dict[str, str] = {}
+    for i, row in enumerate(r_rows):
+        names = [normalize_string(v) for v in row if isinstance(v, str)]
+        if names:
+            for alias in _element_aliases(aliases, i):
+                canonical.setdefault(normalize_string(alias), names[0])
+
+    def cell_key(val: Any) -> Tuple[str, Any]:
+        if is_number(val):
+            return ("n", round(float(val), 6))
+        if isinstance(val, str):
+            norm = normalize_string(val)
+            return ("s", canonical.get(norm, norm))
+        return ("x", repr(val))
 
     def row_to_tuple(row: List[Any], mapping: List[int]) -> Tuple[Any, ...]:
         return tuple(cell_key(row[i]) for i in mapping)
@@ -150,13 +178,10 @@ def match_table(pred_val: Any, ref_val: Any) -> bool:
     r_set = Counter([row_to_tuple(r, list(range(col_count))) for r in r_rows])
     try:
         p_set = Counter([row_to_tuple(r, col_map) for r in p_rows])
-    except IndexError:
+    except (IndexError, TypeError):
         return False
 
     return p_set == r_set
-
-
-from collections import Counter
 
 
 def score_single_prediction(pred: Optional[Dict[str, Any]], ref: Dict[str, Any]) -> int:
@@ -175,6 +200,10 @@ def score_single_prediction(pred: Optional[Dict[str, Any]], ref: Dict[str, Any])
 
     # Explicit abstain is scored as 0
     if pred_type == "abstain":
+        return 0
+
+    # Rulebook §7: a non-string `reason` makes the line unreadable, scored as blank.
+    if pred_type == "unanswerable" and "reason" in pred and not isinstance(pred["reason"], str):
         return 0
 
     # Type mismatch is automatically wrong
@@ -207,9 +236,9 @@ def score_single_prediction(pred: Optional[Dict[str, Any]], ref: Dict[str, Any])
     elif ref_type == "boolean":
         is_correct = match_boolean(pred_ans, ref_ans)
     elif ref_type == "list":
-        is_correct = match_list(pred_ans, ref_ans)
+        is_correct = match_list(pred_ans, ref_ans, aliases)
     elif ref_type == "table":
-        is_correct = match_table(pred_ans, ref_ans)
+        is_correct = match_table(pred_ans, ref_ans, aliases)
     else:
         is_correct = False
 
