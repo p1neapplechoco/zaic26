@@ -26,6 +26,9 @@ result/
 results/
 logs/
 *.log
+outputs/
+models/
+*.safetensors
 
 # Jupyter
 .ipynb_checkpoints/
