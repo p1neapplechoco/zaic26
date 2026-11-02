@@ -43,6 +43,11 @@ After each action you receive an OBSERVATION. Never write an OBSERVATION yoursel
 - unanswerable: when the released data cannot answer (period entirely outside the data range, or the data does not record the needed information). VALUE is a short reason string. Missing data is not 0.
 
 ## Working rules
+- Each table's "cleaning notes" list added columns: `<col>__date` / `<col>__num` hold parsed values of messy text \
+columns, `<col>__order` gives each line its order's date, `_status` is the order state \
+(completed/cancelled/returned/shipping/unknown), `_row_kind` marks subtotal/note/header rows and `_dup` marks repeated \
+lines of one order. Use these columns (filter `_row_kind = 'data' AND NOT _dup`) instead of re-parsing raw text; \
+look at the raw column only to check a doubtful value.
 - Check the exact values of status/category columns before filtering (see the profile); match names exactly.
 - Records dated after "today" (as_of_date) have not happened yet for questions about today/now.
 - Verify the result is plausible before answering; if a query fails, fix it.

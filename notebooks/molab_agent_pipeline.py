@@ -247,14 +247,19 @@ def _(ENCODER_DIR, ENCODER_REPO):
 def _(DEV_LIMIT, ENCODER_INFO, PUBLIC_DIR, TRAIN_DIR):
     from src.agent.runner import read_jsonl
 
-    # Dev = the businesses the encoder never saw; always split by business, never by question.
-    DEV_BIZ = ENCODER_INFO.get("val_businesses") or [
+    # Dev = the 5 businesses the encoder never saw plus 5 messy ones (subtotals, duplicates, mixed dates,
+    # fill-down, status relabelling). Encoder trained on the messy 5's questions: read ablation 1 per business.
+    import os as _os
+
+    _held_out = ENCODER_INFO.get("val_businesses") or [
         "biz_111",
         "biz_115",
         "biz_120",
         "biz_123",
         "biz_127",
     ]
+    _messy = ["biz_104", "biz_105", "biz_116", "biz_117", "biz_122"]
+    DEV_BIZ = [b for b in _os.environ.get("DEV_BIZ", ",".join(_held_out + _messy)).split(",") if b]
     _train_q = read_jsonl(TRAIN_DIR / "questions.jsonl")
     GOLD = {a["id"]: a for a in read_jsonl(TRAIN_DIR / "answers.jsonl")}
     DEV_Q = []

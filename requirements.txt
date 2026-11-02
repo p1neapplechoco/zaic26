@@ -14,6 +14,9 @@ huggingface_hub
 # Agent (src/agent); the LLM itself is served by vLLM (GPU only, installed by the molab notebook)
 openai>=1.40.0
 marimo
+# LoRA self-training (src/agent/sft.py)
+peft
+accelerate
 
 # Text, Schema & Serialization
 pydantic>=2.7.0

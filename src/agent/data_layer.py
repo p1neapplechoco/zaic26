@@ -14,9 +14,10 @@ from typing import Dict, List, Optional, Sequence
 import duckdb
 import pandas as pd
 
+from src.agent.canonical import canonicalize, notes
 from src.vn_text import strip_accents
 
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.
 READ_CONFIG = {"enable_external_access": False, "threads": 2}
 
@@ -197,7 +198,46 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
             item["name"] = f"{base}_{used[base]}"
         else:
             used[base] = 1
+    items = _union_families(items)
+    for item in items:
+        item["df"], item["quality"] = canonicalize(
+            item["df"], source=f"{item['source']} {item.get('sheet') or ''}"
+        )
+        item["notes"] = notes(item["quality"])
     return items
+
+
+_FAMILY_RE = re.compile(r"(_+(t|thang|q|quy))?[_\d]*\d$")
+
+
+def _union_families(items: List[Dict]) -> List[Dict]:
+    """Files split by month/year/part with one layout (BanHang_Thang01_2025.xlsx ...) become one table."""
+    groups: Dict[tuple, List[Dict]] = {}
+    for item in items:
+        family = _FAMILY_RE.sub("", item["name"]) or item["name"]
+        key = (family, tuple(sorted(map(str, item["df"].columns))))
+        groups.setdefault(key, []).append(item)
+    names = {i["name"] for i in items}
+    out: List[Dict] = []
+    for (family, _), members in groups.items():
+        if len(members) < 2:
+            out.extend(members)
+            continue
+        parts = [
+            m["df"].assign(_source=m["source"] + (f" / {m['sheet']}" if m.get("sheet") else ""))
+            for m in members
+        ]
+        others = names - {m["name"] for m in members}
+        out.append(
+            {
+                "name": family if family not in others else f"{family}_all",
+                "source": f"{len(members)} files unioned (column _source): "
+                + ", ".join(m["source"] for m in members),
+                "sheet": None,
+                "df": pd.concat(parts, ignore_index=True),
+            }
+        )
+    return out
 
 
 def _fingerprint(biz_dir: Path, calendar_csv: Path) -> List:
@@ -317,11 +357,19 @@ def _column_line(con, table: str, col: str, dtype: str, n_rows: int, top: int) -
 
 
 def profile_table(
-    con, table: str, top: int = 8, sample_rows: int = 2, source: str = ""
+    con,
+    table: str,
+    top: int = 8,
+    sample_rows: int = 2,
+    source: str = "",
+    cleaning: Sequence[str] = (),
 ) -> str:
     n_rows = con.execute(f"SELECT count(*) FROM {_q(table)}").fetchone()[0]
     cols = con.execute(f"DESCRIBE {_q(table)}").fetchall()
     lines = [f"### {table}  ({source}; {n_rows} rows)"]
+    if cleaning:
+        lines.append("cleaning notes (raw columns are kept unchanged):")
+        lines += [f"  * {n}" for n in cleaning]
     lines += [_column_line(con, table, c[0], c[1], n_rows, top) for c in cols]
     if sample_rows:
         df = con.execute(f"SELECT * FROM {_q(table)} LIMIT {sample_rows}").fetch_df()
@@ -354,7 +402,9 @@ def schema_profile(db_path: Path) -> str:
                     profile_table(con, "calendar", top=3, sample_rows=1, source=source)
                 )
             else:
-                parts.append(profile_table(con, t["name"], source=source))
+                parts.append(
+                    profile_table(con, t["name"], source=source, cleaning=t.get("notes", ()))
+                )
     finally:
         con.close()
     text = "\n\n".join(parts)
@@ -374,6 +424,8 @@ def detailed_profile(db_path: Path, table: str) -> str:
     con = connect_ro(db_path)
     try:
         t = names[table]
-        return profile_table(con, table, top=25, sample_rows=6, source=t["source"])
+        return profile_table(
+            con, table, top=25, sample_rows=6, source=t["source"], cleaning=t.get("notes", ())
+        )
     finally:
         con.close()

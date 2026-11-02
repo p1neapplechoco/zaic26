@@ -14,26 +14,63 @@ from typing import Callable, Dict, Iterable, List, Optional
 
 import pandas as pd
 
-from src.agent.data_layer import schema_profile
+from src.agent.canonical import RELIABLE
+from src.agent.data_layer import load_meta, schema_profile
 from src.agent.grounding import Grounder
 from src.agent.llm import LLMClient
 from src.agent.loop import AgentConfig, run_episode, system_prompt, user_prompt
 from src.agent.sandbox import Sandbox
 from src.evaluator import score_single_prediction
+from src.fuzzy_normalizer import LogisticCalibrator
 from src.vn_text import strip_accents
 
 
 def read_jsonl(path: Path) -> List[Dict]:
     if not Path(path).exists():
         return []
+    out = []
     with open(path, encoding="utf-8") as f:
-        return [json.loads(line) for line in f if line.strip()]
+        for line in f:
+            try:
+                out.append(json.loads(line))
+            except json.JSONDecodeError:
+                continue  # last line cut by a session timeout; that question is simply re-run
+    return out
 
 
 def same_answer(a: Optional[Dict], b: Optional[Dict]) -> bool:
     if a is None or b is None:
         return a is None and b is None
     return score_single_prediction(a, {**b, "alias": []}) == 1
+
+
+def _quoted(code: str, name: str) -> bool:
+    return f'"{name}"' in code or f"'{name}'" in code
+
+
+def data_quality_features(meta: Dict, episode: Dict) -> Dict:
+    """Signals that the executed code bypassed the canonical columns or the row flags."""
+    code = "\n".join(
+        s["parsed"].get("code", "")
+        for s in episode["steps"]
+        if s.get("parsed", {}).get("action") in ("run_sql", "run_python")
+    )
+    raw_used, flags_ignored, unreliable = [], [], []
+    for t in meta["tables"]:
+        q = t.get("quality") or {}
+        if not q or t["name"] not in code:
+            continue
+        for raw, info in q.get("columns", {}).items():
+            if _quoted(code, raw):
+                raw_used.append(raw)
+            if _quoted(code, info["canonical"]) and info["coverage"] < RELIABLE:
+                unreliable.append(info["canonical"])
+        for c, info in (q.get("order_dates") or {}).items():
+            if _quoted(code, c):
+                raw_used.append(c)
+        if (q.get("row_kinds") and "_row_kind" not in code) or (q.get("dup_rows") and "_dup" not in code):
+            flags_ignored.append(t["name"])
+    return {"raw_messy_used": raw_used, "flags_ignored": flags_ignored, "unreliable_used": unreliable}
 
 
 _CATEGORIES = [
@@ -73,6 +110,7 @@ class Pipeline:
         self.prompt_dir = Path(prompt_dir)
         self.prompt_dir.mkdir(parents=True, exist_ok=True)
         self._grounders: Dict[str, Grounder] = {}
+        self._metas: Dict[str, Dict] = {}
         self._lock = threading.Lock()
 
     def readme(self, biz: str) -> str:
@@ -84,6 +122,12 @@ class Pipeline:
             if biz not in self._grounders:
                 self._grounders[biz] = Grounder.from_db(self.db_paths[biz])
             return self._grounders[biz]
+
+    def meta(self, biz: str) -> Dict:
+        with self._lock:
+            if biz not in self._metas:
+                self._metas[biz] = load_meta(self.db_paths[biz])
+            return self._metas[biz]
 
     def system(self, cfg: AgentConfig, biz: str) -> Dict[str, str]:
         text = system_prompt(
@@ -152,6 +196,12 @@ class Pipeline:
                 else None
             ),
             "enc_min_conf": enc.get("min_conf", 1.0),
+            "zero_answer": bool(
+                main["answer"]
+                and main["answer"]["type"] in ("number", "percent")
+                and main["answer"]["answer"] == 0
+            ),
+            **data_quality_features(self.meta(biz), main),
         }
         return {
             "id": q["id"],
@@ -199,6 +249,8 @@ def run_arm(
     temperature2: float = 0.7,
     workers: int = 16,
     log: Callable[[str], None] = print,
+    on_progress: Optional[Callable[[], None]] = None,
+    progress_every: int = 50,
 ) -> List[Dict]:
     """Run every question not yet in out_path (resumable); one JSONL record per question."""
     out_path = Path(out_path)
@@ -242,6 +294,8 @@ def run_arm(
                 f.flush()
             if k % 25 == 0 or k == len(todo):
                 log(f"[{name}] {k}/{len(todo)}  {time.time() - t0:.0f}s")
+            if on_progress and (k % progress_every == 0 or k == len(todo)):
+                on_progress()
     return read_jsonl(out_path)
 
 
@@ -255,12 +309,24 @@ DEFAULT_GATE = {
     "empty": True,
     "disagree": False,
     "enc_conf": 0.0,
+    "raw_messy": False,
+    "flags_ignored": False,
+    "zero": False,
 }
 
 
 def gate(rec: Dict, rules: Dict) -> Dict:
-    """Submission line for a record under the given abstain rules."""
+    """Submission line for a record under the given abstain rules (hand rules or a fitted calibrator)."""
     f, pred = rec["features"], rec["prediction"]
+    if "calibrator" in rules:
+        cal = rules["calibrator"]
+        abstain = (
+            pred is None
+            or f["exec_failure"]
+            or f["invalid"]
+            or LogisticCalibrator(cal["weights"]).predict(calib_features(rec)) < cal["threshold"]
+        )
+        return {"id": rec["id"], "type": "abstain"} if abstain else {"id": rec["id"], **pred}
     abstain = (
         pred is None
         or (rules.get("exec") and f["exec_failure"])
@@ -268,6 +334,9 @@ def gate(rec: Dict, rules: Dict) -> Dict:
         or (rules.get("empty") and f["empty_result"])
         or (rules.get("disagree") and f.get("disagree"))
         or (f["enc_min_conf"] < rules.get("enc_conf", 0.0))
+        or (rules.get("raw_messy") and (f.get("raw_messy_used") or f.get("unreliable_used")))
+        or (rules.get("flags_ignored") and f.get("flags_ignored"))
+        or (rules.get("zero") and f.get("zero_answer"))
     )
     if abstain:
         return {"id": rec["id"], "type": "abstain"}
@@ -325,8 +394,9 @@ def summarize(df: pd.DataFrame, by: Optional[str] = None) -> pd.DataFrame:
 def gate_grid(has_disagree: bool) -> List[Dict]:
     confs = [0.0, 0.5, 0.7, 0.8, 0.9, 0.95, 0.98, 0.99]
     grid = []
-    for empty, disagree, conf in itertools.product(
-        [False, True], [False, True] if has_disagree else [False], confs
+    for empty, disagree, conf, raw, flags, zero in itertools.product(
+        [False, True], [False, True] if has_disagree else [False], confs,
+        [False, True], [False, True], [False, True],
     ):
         grid.append(
             {
@@ -335,6 +405,9 @@ def gate_grid(has_disagree: bool) -> List[Dict]:
                 "empty": empty,
                 "disagree": disagree,
                 "enc_conf": conf,
+                "raw_messy": raw,
+                "flags_ignored": flags,
+                "zero": zero,
             }
         )
     return grid
@@ -363,6 +436,63 @@ def tune_gate(records: List[Dict]) -> Dict:
         "in_sample_pa": pa(records, best),
         "lobo_pa": sum(held_scores) / len(held_scores) if held_scores else float("nan"),
     }
+
+
+ANSWER_TYPES = ["number", "percent", "string", "date", "boolean", "list", "table", "unanswerable"]
+CATEGORY_NAMES = [name for name, _ in _CATEGORIES] + ["other"]
+
+
+def calib_features(rec: Dict) -> List[float]:
+    """Features of one record for the learned abstain gate; the first entry is the bias."""
+    f, s0 = rec["features"], rec["samples"][0]
+    pred = rec["prediction"] or {}
+    tool_errors = sum(1 for s in s0["steps"] if s.get("observation") and not s["observation"]["ok"])
+    x = [
+        1.0,
+        float(bool(f.get("disagree"))),
+        float(f.get("enc_min_conf", 1.0)),
+        float(bool(f.get("zero_answer"))),
+        float(bool(f.get("raw_messy_used"))),
+        float(bool(f.get("flags_ignored"))),
+        float(bool(f.get("unreliable_used"))),
+        float(bool(f.get("empty_result"))),
+        float(s0["n_turns"]),
+        float(tool_errors),
+        min(float(s0.get("completion_tokens") or 0), 4000.0) / 1000.0,
+        float(bool(s0.get("snaps"))),
+    ]
+    x += [float(pred.get("type") == t) for t in ANSWER_TYPES]
+    x += [float(rec.get("category") == c) for c in CATEGORY_NAMES]
+    return x
+
+
+def _calib_rows(records: List[Dict]) -> List[Dict]:
+    return [r for r in records if "gold" in r and r["prediction"] is not None
+            and not r["features"]["exec_failure"] and not r["features"]["invalid"]]
+
+
+def fit_calibrator(records: List[Dict], thresholds=(0.3, 0.4, 0.5, 0.55, 0.6, 0.65, 0.7, 0.75, 0.8, 0.85, 0.9)) -> Dict:
+    """Logistic P(correct) gate. The threshold is picked on leave-one-business-out predictions."""
+    rows = _calib_rows(records)
+    if len({r["correct"] == 1 for r in rows}) < 2:
+        return {"calibrator": {"weights": [-50.0] + [0.0] * (len(calib_features(rows[0])) - 1) if rows else [-50.0],
+                               "threshold": 0.5}, "note": "degenerate: all answers right or all wrong"}
+    oof: List[tuple] = []
+    for b in sorted({r["business_id"] for r in rows}):
+        train = [r for r in rows if r["business_id"] != b]
+        if len({r["correct"] == 1 for r in train}) < 2:
+            continue
+        model = LogisticCalibrator.fit([calib_features(r) for r in train], [r["correct"] == 1 for r in train], error_weight=1.0)
+        oof += [(model.predict(calib_features(r)), r["correct"]) for r in rows if r["business_id"] == b]
+    n_all = len([r for r in records if "gold" in r])
+
+    def pa(t):
+        return sum(c for p, c in oof if p >= t) / max(n_all, 1)
+
+    best_t = max(thresholds, key=pa) if oof else 0.5
+    model = LogisticCalibrator.fit([calib_features(r) for r in rows], [r["correct"] == 1 for r in rows], error_weight=1.0)
+    return {"calibrator": {"weights": model.weights, "threshold": best_t}, "oof_pa": pa(best_t),
+            "oof_pa_by_threshold": {t: round(pa(t), 4) for t in thresholds}}
 
 
 def write_submission(

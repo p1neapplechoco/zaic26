@@ -9,6 +9,7 @@ from src.agent.data_layer import build_business_db, schema_profile
 from src.agent.grounding import Grounder
 from src.agent.loop import AgentConfig, parse_action
 from src.agent.runner import (
+    data_quality_features,
     DEFAULT_GATE,
     Pipeline,
     gate,
@@ -185,6 +186,18 @@ def test_runner_end_to_end_resumable(split, tmp_path):
     )
     assert llm.calls == calls and len(read_jsonl(out)) == 2
     json.dumps(recs, default=str)
+
+
+def test_data_quality_features():
+    meta = {"tables": [{"name": "sales", "quality": {
+        "columns": {"Ngày": {"kind": "date", "canonical": "Ngày__date", "coverage": 0.9}},
+        "row_kinds": {"subtotal": 3}, "dup_rows": 2, "order_dates": {}}}]}
+    step = lambda code: {"parsed": {"action": "run_sql", "code": code}}
+    bad = data_quality_features(meta, {"steps": [step('SELECT sum(x) FROM sales WHERE "Ngày" LIKE \'%/03/2025\'')]})
+    assert bad == {"raw_messy_used": ["Ngày"], "flags_ignored": ["sales"], "unreliable_used": []}
+    good = data_quality_features(meta, {"steps": [step(
+        'SELECT sum(x) FROM sales WHERE _row_kind = \'data\' AND NOT _dup AND month("Ngày__date") = 3')]})
+    assert good == {"raw_messy_used": [], "flags_ignored": [], "unreliable_used": ["Ngày__date"]}
 
 
 def test_exec_failure_is_bounded(split, tmp_path):
