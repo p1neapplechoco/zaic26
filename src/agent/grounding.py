@@ -8,8 +8,8 @@ from typing import Dict, List, Optional, Sequence, Set, Tuple
 
 from src.agent.data_layer import _q, connect_ro, load_meta
 from src.evaluator import normalize_string
-from src.fuzzy_normalizer import EntityMatcher
-from src.vn_text import strip_accents
+from src.normalizer.fuzzy_normalizer import EntityMatcher
+from src.normalizer.vn_text import strip_accents
 
 
 def _fold(text: str) -> str:

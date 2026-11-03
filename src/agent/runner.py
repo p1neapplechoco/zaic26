@@ -21,8 +21,8 @@ from src.agent.llm import LLMClient
 from src.agent.loop import AgentConfig, run_episode, system_prompt, user_prompt
 from src.agent.sandbox import Sandbox
 from src.evaluator import score_single_prediction
-from src.fuzzy_normalizer import LogisticCalibrator
-from src.vn_text import strip_accents
+from src.normalizer.fuzzy_normalizer import LogisticCalibrator
+from src.normalizer.vn_text import strip_accents
 
 
 def read_jsonl(path: Path) -> List[Dict]:

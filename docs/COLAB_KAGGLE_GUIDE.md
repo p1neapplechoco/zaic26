@@ -23,7 +23,7 @@ This guide details how to leverage **Google Colab** and **Kaggle** cloud environ
 
 ### Step 1: Open or Create Notebook
 Use the ready-made notebook in this repository:
-[`notebooks/colab_setup_and_finetune.ipynb`](file:///home/pineapple/Desktop/projects/zaic26/notebooks/colab_setup_and_finetune.ipynb).
+[`notebooks/legacy/colab_setup_and_finetune.ipynb`](../notebooks/legacy/colab_setup_and_finetune.ipynb).
 
 ### Step 2: Clone Private Repository in Colab
 Because the repository `p1neapplechoco/zaic26` is private, clone it using a GitHub Personal Access Token (PAT):

@@ -14,9 +14,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.encoder_normalizer import SHARED, collect_corpus, merge_sources
-from src.fuzzy_normalizer import FuzzyNormalizer, LogisticCalibrator, _tone_key
-from src.vn_text import (
+from src.normalizer.encoder_normalizer import SHARED, collect_corpus, merge_sources
+from src.normalizer.fuzzy_normalizer import FuzzyNormalizer, LogisticCalibrator, _tone_key
+from src.normalizer.vn_text import (
     EXTREME_NOISE,
     LEXICON,
     has_diacritics,

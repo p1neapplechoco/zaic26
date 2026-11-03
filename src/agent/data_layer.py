@@ -15,7 +15,7 @@ import duckdb
 import pandas as pd
 
 from src.agent.canonical import canonicalize, notes
-from src.vn_text import strip_accents
+from src.normalizer.vn_text import strip_accents
 
 CACHE_VERSION = 2
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.

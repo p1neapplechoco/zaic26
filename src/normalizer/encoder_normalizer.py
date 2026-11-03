@@ -21,7 +21,7 @@ from transformers import (
     get_linear_schedule_with_warmup,
 )
 
-from src.vn_text import KEEP, WORD_RE, LabelSpace, Pair, looks_clean, nfc
+from src.normalizer.vn_text import KEEP, WORD_RE, LabelSpace, Pair, looks_clean, nfc
 
 SHARED = "_shared"
 

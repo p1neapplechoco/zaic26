@@ -14,7 +14,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 import pandas as pd
 
-from src.vn_text import strip_accents
+from src.normalizer.vn_text import strip_accents
 
 MIN_COVERAGE = 0.8  # share of data rows that must parse before a canonical column is added
 RELIABLE = 0.98  # below this the canonical column is reported as unreliable

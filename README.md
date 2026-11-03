@@ -6,36 +6,36 @@
 
 ---
 
+> **Start here:** [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) (architecture, workflows, known issues, roadmap)
+> and [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) (every run, score and diagnosis).
+
 ## 📁 Workspace Structure
 
 ```
 zaic26/
-├── data/
-│   ├── train.zip / public_test.zip   # Official archive downloads
-│   ├── train/                        # Extracted training split (30 businesses, 3,000 Q&As)
-│   └── public_test/                  # Extracted public test split (14 businesses, 1,000 Qs)
+├── data/                             # train/ (30 businesses, 3,000 Q&As) and public_test/ (14 businesses, 1,000 Qs)
 ├── docs/
-│   ├── COMPETITION_OVERVIEW.md       # Complete A-to-Z overview (Rules, limits, timeline, prizes)
-│   ├── PROBLEM_ANALYSIS.md           # Problem formulation, linguistic sub-problems & accounting rules
+│   ├── DEVELOPER_GUIDE.md            # Codebase guide, workflows, gotchas, roadmap
+│   ├── EXPERIMENT_LOG.md             # Run history, scores, diagnoses, artifacts
+│   ├── COMPETITION_OVERVIEW.md       # Rules, limits, timeline, prizes
+│   ├── PROBLEM_ANALYSIS.md           # Problem formulation and sub-problems
 │   ├── EVALUATION_METRIC.md          # Scoring formula & per-type matching rules
-│   ├── RULEBOOK_ANALYSIS.md          # General & sector-specific business rules
-│   └── COLAB_KAGGLE_GUIDE.md         # Step-by-step cloud training guide (Colab & Kaggle GPUs)
+│   ├── RULEBOOK_ANALYSIS.md          # Business rules
+│   └── COLAB_KAGGLE_GUIDE.md         # Cloud training guide
 ├── notebooks/
-│   └── colab_setup_and_finetune.ipynb# Ready-to-run Colab/Kaggle training notebook (T4/L4/A100)
+│   ├── molab_train_infer.py          # Main marimo notebook: train + evaluate + infer, resumable via HF
+│   ├── kaggle_finetune_encoder.ipynb # Encoder normalizer training
+│   └── legacy/                       # Run-1 molab notebook, old Colab/encoder-analysis notebooks
 ├── src/
-│   ├── __init__.py
-│   ├── evaluator.py                  # Local evaluation metric implementation
-│   ├── data_loader.py                # Business data and question loader
-│   └── baseline.py                   # End-to-end baseline inference pipeline
-├── scripts/
-│   ├── evaluate.py                   # CLI tool to score submissions against answers.jsonl
-│   └── eda.py                        # Dataset inspection & summary tool
-├── tests/
-│   └── test_evaluator.py             # Unit tests for official evaluation metric & normalizers
-├── results/                          # Generated submission.jsonl and per-question logs
-├── predict.sh                        # Official Rule 8 Docker container entrypoint
-├── requirements.txt                  # Python dependencies
-└── README.md
+│   ├── evaluator.py                  # Official PA scorer (strict formats, aliases)
+│   ├── normalizer/                   # vn_text, encoder_normalizer, fuzzy_normalizer (question normalization)
+│   ├── legacy/                       # baseline.py (all-abstain, still used by predict.sh), data_loader.py
+│   └── agent/                        # Agent pipeline: canonical data layer, sandbox, loop, gates, LoRA
+├── scripts/                          # evaluate.py, eda.py, diagnostics/
+├── tests/                            # Unit + offline end-to-end tests
+├── submissions/                      # Submitted public files per run
+├── predict.sh                        # Official Rule 8 Docker entrypoint
+└── requirements.txt
 ```
 
 ---
@@ -49,7 +49,7 @@ python3 scripts/eda.py
 
 ### 2. Run Baseline Pipeline on Public Test
 ```bash
-python3 src/baseline.py \
+python3 -m src.legacy.baseline \
     --data-dir data/public_test \
     --output results/submission.jsonl \
     --log-dir results/logs
@@ -63,9 +63,9 @@ python3 scripts/evaluate.py \
     --ref data/train/answers.jsonl
 ```
 
-### 4. Run Evaluator Unit Tests
+### 4. Run the Test Suite
 ```bash
-python3 -m pytest tests/test_evaluator.py
+.venv/bin/python -m pytest tests -q
 ```
 
 ---

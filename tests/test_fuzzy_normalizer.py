@@ -1,4 +1,4 @@
-from src.fuzzy_normalizer import (
+from src.normalizer.fuzzy_normalizer import (
     EntityMatcher,
     FuzzyNormalizer,
     LogisticCalibrator,

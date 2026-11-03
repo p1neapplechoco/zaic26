@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from src.vn_text import WORD_RE, nfc
+from src.normalizer.vn_text import WORD_RE, nfc
 
 
 def load_encoder(
@@ -16,7 +16,7 @@ def load_encoder(
     device: Optional[str] = None,
 ):
     """Local folder first, else a (private) Hub repo via HF_TOKEN; None if neither is available."""
-    from src.encoder_normalizer import EncoderNormalizer
+    from src.normalizer.encoder_normalizer import EncoderNormalizer
 
     if model_dir and (Path(model_dir) / "config.json").exists():
         return EncoderNormalizer.from_pretrained(model_dir, device=device)

@@ -2,7 +2,7 @@ import random
 
 import pytest
 
-from src.vn_text import (
+from src.normalizer.vn_text import (
     EXTREME_NOISE,
     KEEP,
     TELEX,

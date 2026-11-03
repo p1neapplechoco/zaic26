@@ -15,8 +15,8 @@ from pathlib import Path
 from typing import Any, Dict
 
 # Ensure src can be imported
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.data_loader import DataLoader
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from src.legacy.data_loader import DataLoader
 
 
 def setup_logger(log_dir: Path):

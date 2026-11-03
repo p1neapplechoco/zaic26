@@ -13,7 +13,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from src.data_loader import DataLoader
+from src.legacy.data_loader import DataLoader
 
 
 def inspect_split(split_name: str, split_path: Path):

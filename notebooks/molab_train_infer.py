@@ -306,8 +306,8 @@ def _(CAL_BIZ, DEV_BIZ, SFT_BIZ, TRAIN_DIR, WORK, json, mark_done, mo, stage_don
 
     import torch
 
-    from src.encoder_normalizer import EncoderNormalizer, SHARED, collect_corpus, merge_sources
-    from src.vn_text import LabelSpace, LookupBaseline, make_pairs, score_normalization
+    from src.normalizer.encoder_normalizer import EncoderNormalizer, SHARED, collect_corpus, merge_sources
+    from src.normalizer.vn_text import LabelSpace, LookupBaseline, make_pairs, score_normalization
 
     ENCODER_DIR = WORK / "encoder"
     if not stage_done("encoder"):

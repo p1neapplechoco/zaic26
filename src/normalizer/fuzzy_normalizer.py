@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
-from src.vn_text import (
+from src.normalizer.vn_text import (
     LEXICON,
     WORD_RE,
     canonicalize_words,
