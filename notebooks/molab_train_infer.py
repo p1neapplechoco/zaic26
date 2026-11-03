@@ -38,10 +38,11 @@ def _():
     | 2 base model | collect trajectories; ablation arms; calibration run | SFT / DEV / CAL |
     | 3 LoRA | fine-tune Gemma on its own correct trajectories, merge | SFT |
     | 4 LoRA model | calibration + dev run | CAL / DEV |
-    | 5 gates | per model: hand rules and logistic gate fitted on CAL, scored on DEV | CAL -> DEV |
-    | 6 public | best (model, gate) on DEV answers the public test | public |
+    | 5 gates | per (model, arm in `SUBMIT_ARMS`): hand rules and logistic gate fitted on CAL, scored on DEV | CAL -> DEV |
+    | 6 public | best (model, arm, gate) on DEV answers the public test | public |
 
-    Env overrides: `ARMS`, `DEV_LIMIT`, `SFT_LIMIT`, `WORKERS`, `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`, `DEV_BIZ`, `CAL_BIZ`.
+    Env overrides: `ARMS`, `SUBMIT_ARMS`, `DEV_LIMIT`, `SFT_LIMIT`, `WORKERS`, `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`,
+    `DEV_BIZ`, `CAL_BIZ`.
     """)
     return (mo,)
 
@@ -142,17 +143,22 @@ def _(Path, ROOT, os):
     OUTPUT_REPO = os.environ.get("OUTPUT_REPO", "pineapplechoco/zaic26-molab-outputs")
     ALL_ARMS = ["base", "q_raw", "q_normalized", "thought", "full_thinking", "no_grounding"]
     ARMS = [a for a in os.environ.get("ARMS", ",".join(ALL_ARMS)).split(",") if a]
+    SUBMIT_ARMS = [a for a in os.environ.get("SUBMIT_ARMS", "base,full_thinking").split(",") if a]
     DEV_LIMIT = int(os.environ.get("DEV_LIMIT", "0"))
     SFT_LIMIT = int(os.environ.get("SFT_LIMIT", "0"))
     WORKERS = int(os.environ.get("WORKERS", "32"))
     RUN_PUBLIC = os.environ.get("RUN_PUBLIC", "1") == "1"
     SKIP_LORA = os.environ.get("SKIP_LORA", "0") == "1"
     N_SAMPLES = 2
+    # A second full-thinking sample added +0.004 DEV PA (logistic gate, leave-one-business-out) for 2x the time.
+    ARM_SAMPLES = {a: 1 if a == "full_thinking" else N_SAMPLES for a in ALL_ARMS}
     SFT_TEMPERATURE = 0.8
     VLLM_PORT = 8000
     MAX_MODEL_LEN = 65536
     TEMPLATE_KWARGS = {"enable_thinking": False}
     LORA = {"epochs": 1, "lr": 1e-4, "rank": 16, "alpha": 32, "grad_accum": 8, "max_len": 24576}
+    # Output/stage name of the fine-tune; v1 (`lora`) was trained with misaligned labels.
+    LORA_NAME = "lora_v2"
 
     DATA = ROOT / "data"
     WORK = ROOT / "runs"  # mirrored to OUTPUT_REPO
@@ -167,10 +173,12 @@ def _(Path, ROOT, os):
     }
     return (
         ARMS,
+        ARM_SAMPLES,
         DATA,
         DEV_LIMIT,
         LOCAL,
         LORA,
+        LORA_NAME,
         MAX_MODEL_LEN,
         MODEL_ID,
         N_SAMPLES,
@@ -179,6 +187,7 @@ def _(Path, ROOT, os):
         SFT_LIMIT,
         SFT_TEMPERATURE,
         SKIP_LORA,
+        SUBMIT_ARMS,
         TEMPLATE_KWARGS,
         URLS,
         VLLM_PORT,
@@ -439,33 +448,47 @@ def _(PUBLIC_DBS, PUBLIC_DIR, TRAIN_DBS, TRAIN_DIR, WORK):
         public_pipe = Pipeline(PUBLIC_DIR, PUBLIC_DBS, llm, WORK / "prompts") if PUBLIC_DBS else None
         return train_pipe, public_pipe
 
-    return ARM_CONFIGS, make_pipes, run_arm
+    def cal_file(model, arm):
+        return WORK / "agent" / model / ("cal.jsonl" if arm == "base" else f"cal_{arm}.jsonl")
+
+    return ARM_CONFIGS, cal_file, make_pipes, run_arm
 
 
 @app.cell
-def _(ARMS, ARM_CONFIGS, CAL_Q, DEV_Q, ENC, GOLD, MODEL_ID, N_SAMPLES, SFT_Q, SFT_TEMPERATURE, WORK, WORKERS,
-      make_pipes, mark_done, run_arm, stage_done, start_server, stop_server, sync):
+def _(ARMS, ARM_CONFIGS, ARM_SAMPLES, CAL_Q, DEV_Q, ENC, GOLD, MODEL_ID, N_SAMPLES, SFT_Q, SFT_TEMPERATURE,
+      SUBMIT_ARMS, WORK, WORKERS, cal_file, make_pipes, mark_done, run_arm, stage_done, start_server, stop_server,
+      sync):
     # Stage 2: base model. Most important runs first, in case the session ends early.
     _runs = WORK / "agent" / "base"
+    _kw = dict(gold=GOLD, workers=WORKERS, on_progress=sync)
     if not stage_done("base_runs"):
         _llm = start_server(MODEL_ID)
         _pipe, _ = make_pipes(_llm)
-        _kw = dict(gold=GOLD, workers=WORKERS, on_progress=sync)
         run_arm(_pipe, "base", ARM_CONFIGS["base"], DEV_Q, ENC, _runs / "dev" / "base.jsonl", n_samples=N_SAMPLES, **_kw)
-        run_arm(_pipe, "cal", ARM_CONFIGS["base"], CAL_Q, ENC, _runs / "cal.jsonl", n_samples=N_SAMPLES, **_kw)
+        run_arm(_pipe, "cal", ARM_CONFIGS["base"], CAL_Q, ENC, cal_file("base", "base"), n_samples=N_SAMPLES, **_kw)
         run_arm(_pipe, "sft_collect", ARM_CONFIGS["base"], SFT_Q, ENC, _runs / "sft_collect.jsonl",
                 n_samples=2, temperature2=SFT_TEMPERATURE, **_kw)
         for _arm in [a for a in ARMS if a != "base"]:
-            run_arm(_pipe, _arm, ARM_CONFIGS[_arm], DEV_Q, ENC, _runs / "dev" / f"{_arm}.jsonl", n_samples=N_SAMPLES, **_kw)
+            run_arm(_pipe, _arm, ARM_CONFIGS[_arm], DEV_Q, ENC, _runs / "dev" / f"{_arm}.jsonl",
+                    n_samples=ARM_SAMPLES[_arm], **_kw)
         mark_done("base_runs")
+    # Other submission candidates need DEV and CAL runs too, so their gate is fitted and scored like the base one.
+    for _arm in [a for a in SUBMIT_ARMS if a != "base" and not stage_done(f"candidate_{a}")]:
+        _llm = start_server(MODEL_ID)
+        _pipe, _ = make_pipes(_llm)
+        run_arm(_pipe, _arm, ARM_CONFIGS[_arm], DEV_Q, ENC, _runs / "dev" / f"{_arm}.jsonl",
+                n_samples=ARM_SAMPLES[_arm], **_kw)
+        run_arm(_pipe, f"cal_{_arm}", ARM_CONFIGS[_arm], CAL_Q, ENC, cal_file("base", _arm),
+                n_samples=ARM_SAMPLES[_arm], **_kw)
+        mark_done(f"candidate_{_arm}")
     stop_server()  # free the GPU for LoRA training
     BASE_DONE = True
     return (BASE_DONE,)
 
 
 @app.cell
-def _(BASE_DONE, GOLD, LOCAL, LORA, MODEL_ID, SKIP_LORA, TEMPLATE_KWARGS, WORK, json, mark_done, read_jsonl,
-      stage_done, sync):
+def _(BASE_DONE, GOLD, LOCAL, LORA, LORA_NAME, MODEL_ID, SKIP_LORA, TEMPLATE_KWARGS, WORK, json, mark_done,
+      read_jsonl, stage_done, sync):
     # Stage 3: LoRA on the base model's own correct SFT-business trajectories (rejection sampling).
     from src.agent.sft import merge_lora, sft_examples, train_lora
     from src.evaluator import score_single_prediction as _score
@@ -481,62 +504,69 @@ def _(BASE_DONE, GOLD, LOCAL, LORA, MODEL_ID, SKIP_LORA, TEMPLATE_KWARGS, WORK, 
         print(f"SFT questions: {len(_recs)}; with >=1 correct sample: {_n_ok}; examples: {len(_examples)}")
         (WORK / "sft").mkdir(exist_ok=True)
         (WORK / "sft" / "examples.jsonl").write_text("\n".join(json.dumps(e, ensure_ascii=False) for e in _examples))
-        _adapter = train_lora(MODEL_ID, _examples, WORK / "lora", template_kwargs=TEMPLATE_KWARGS,
-                              on_checkpoint=lambda: sync(force=True, message="lora checkpoint"), **LORA)
-        if not stage_done("lora_trained"):
-            mark_done("lora_trained", json.loads((WORK / "lora" / "train_info.json").read_text()))
-        MERGED_DIR = merge_lora(MODEL_ID, _adapter, LOCAL / "merged")
+        _adapter = train_lora(MODEL_ID, _examples, WORK / LORA_NAME, template_kwargs=TEMPLATE_KWARGS,
+                              on_checkpoint=lambda: sync(force=True, message=f"{LORA_NAME} checkpoint"), **LORA)
+        if not stage_done(f"{LORA_NAME}_trained"):
+            mark_done(f"{LORA_NAME}_trained", json.loads((WORK / LORA_NAME / "train_info.json").read_text()))
+        MERGED_DIR = merge_lora(MODEL_ID, _adapter, LOCAL / f"{LORA_NAME}_merged")
     return (MERGED_DIR,)
 
 
 @app.cell
-def _(CAL_Q, DEV_Q, ENC, GOLD, MERGED_DIR, N_SAMPLES, WORK, WORKERS, ARM_CONFIGS, make_pipes, mark_done, run_arm,
-      stage_done, start_server, sync):
+def _(CAL_Q, DEV_Q, ENC, GOLD, LORA_NAME, MERGED_DIR, N_SAMPLES, WORK, WORKERS, ARM_CONFIGS, cal_file, make_pipes,
+      mark_done, run_arm, stage_done, start_server, sync):
     # Stage 4: fine-tuned model on CAL (gate fitting) and DEV (evaluation).
-    if MERGED_DIR is not None and not stage_done("lora_runs"):
+    if MERGED_DIR is not None and not stage_done(f"{LORA_NAME}_runs"):
         _llm = start_server(str(MERGED_DIR))
         _pipe, _ = make_pipes(_llm)
         _kw = dict(gold=GOLD, workers=WORKERS, on_progress=sync, n_samples=N_SAMPLES)
-        run_arm(_pipe, "lora_base", ARM_CONFIGS["base"], DEV_Q, ENC, WORK / "agent" / "lora" / "dev" / "base.jsonl", **_kw)
-        run_arm(_pipe, "lora_cal", ARM_CONFIGS["base"], CAL_Q, ENC, WORK / "agent" / "lora" / "cal.jsonl", **_kw)
-        mark_done("lora_runs")
+        run_arm(_pipe, f"{LORA_NAME}_base", ARM_CONFIGS["base"], DEV_Q, ENC,
+                WORK / "agent" / LORA_NAME / "dev" / "base.jsonl", **_kw)
+        run_arm(_pipe, f"{LORA_NAME}_cal", ARM_CONFIGS["base"], CAL_Q, ENC, cal_file(LORA_NAME, "base"), **_kw)
+        mark_done(f"{LORA_NAME}_runs")
     LORA_DONE = True
     return (LORA_DONE,)
 
 
 @app.cell
-def _(LORA_DONE, MERGED_DIR, WORK, json, mo, read_jsonl):
-    # Stage 5: gates fitted on CAL only, compared on DEV.
+def _(ARM_SAMPLES, LORA_DONE, LORA_NAME, MERGED_DIR, SUBMIT_ARMS, WORK, cal_file, json, mo, read_jsonl):
+    # Stage 5: gates fitted on CAL only, compared on DEV, for every (model, arm) submission candidate.
     import pandas as pd
 
     from src.agent.runner import DEFAULT_GATE, fit_calibrator, scored, summarize, tune_gate
 
     assert LORA_DONE
     RESULTS = {"base": {p.stem: read_jsonl(p) for p in sorted((WORK / "agent" / "base" / "dev").glob("*.jsonl"))}}
-    CAL = {"base": read_jsonl(WORK / "agent" / "base" / "cal.jsonl")}
+    _cands = [("base", a) for a in SUBMIT_ARMS]
     if MERGED_DIR is not None:
-        RESULTS["lora"] = {"base": read_jsonl(WORK / "agent" / "lora" / "dev" / "base.jsonl")}
-        CAL["lora"] = read_jsonl(WORK / "agent" / "lora" / "cal.jsonl")
+        RESULTS[LORA_NAME] = {"base": read_jsonl(WORK / "agent" / LORA_NAME / "dev" / "base.jsonl")}
+        _cands.append((LORA_NAME, "base"))
 
     _rows, GATES = [], {}
-    for _model, _cal in CAL.items():
-        _dev = RESULTS[_model]["base"]
-        _hand = tune_gate(_cal)
-        _calib = fit_calibrator(_cal)
-        GATES[_model] = {"default": DEFAULT_GATE, "hand_rules_from_cal": _hand["rules"], "logistic_from_cal": _calib}
-        for _gname, _rules in GATES[_model].items():
+    for _model, _arm in _cands:
+        _dev = RESULTS[_model].get(_arm, [])
+        _cal = read_jsonl(cal_file(_model, _arm))
+        if not _dev or not _cal:
+            print(f"skipping {_model}/{_arm}: {len(_dev)} DEV and {len(_cal)} CAL records")
+            continue
+        _key = f"{_model}/{_arm}"
+        GATES[_key] = {"default": DEFAULT_GATE, "hand_rules_from_cal": tune_gate(_cal)["rules"],
+                       "logistic_from_cal": fit_calibrator(_cal)}
+        for _gname, _rules in GATES[_key].items():
             _s = summarize(scored(_dev, _rules)).iloc[0].to_dict()
-            _rows.append({"model": _model, "gate": _gname, **_s})
+            _rows.append({"model": _model, "arm": _arm, "n_samples": ARM_SAMPLES[_arm], "gate": _gname, **_s})
     GATE_TABLE = pd.DataFrame(_rows)
     _best = GATE_TABLE.sort_values("PA", ascending=False).iloc[0]
-    BEST = {"model": _best["model"], "gate_name": _best["gate"], "gate": GATES[_best["model"]][_best["gate"]],
+    BEST = {"model": _best["model"], "arm": _best["arm"], "n_samples": int(_best["n_samples"]),
+            "gate_name": _best["gate"], "gate": GATES[f"{_best['model']}/{_best['arm']}"][_best["gate"]],
             "dev_PA": float(_best["PA"])}
     (WORK / "reports").mkdir(exist_ok=True)
     (WORK / "reports" / "gates.json").write_text(json.dumps({"table": _rows, "best": BEST, "gates": GATES}, default=str, indent=1))
-    mo.vstack([mo.md("## Fine-tuning and gates: fitted on CAL businesses, scored on DEV"), GATE_TABLE,
-               mo.md(f"**Selected:** model `{BEST['model']}`, gate `{BEST['gate_name']}`, DEV PA {BEST['dev_PA']:.4f} "
+    mo.vstack([mo.md("## Models, thinking modes and gates: fitted on CAL businesses, scored on DEV"), GATE_TABLE,
+               mo.md(f"**Selected:** model `{BEST['model']}`, arm `{BEST['arm']}` ({BEST['n_samples']} sample), "
+                     f"gate `{BEST['gate_name']}`, DEV PA {BEST['dev_PA']:.4f} "
                      "(selection on DEV makes this slightly optimistic)")])
-    return BEST, CAL, DEFAULT_GATE, RESULTS, pd, scored, summarize, tune_gate
+    return BEST, DEFAULT_GATE, RESULTS, pd, scored, summarize, tune_gate
 
 
 @app.cell
@@ -550,8 +580,8 @@ def _(DEFAULT_GATE, RESULTS, mo, pd, scored, summarize, tune_gate):
         _t = tune_gate(_recs)
         _rows.append({"arm": _arm, **_s, "tokens/q": _tokens(_recs), "PA tuned (in-sample)": _t["in_sample_pa"],
                       "PA tuned (leave-one-biz-out)": _t["lobo_pa"]})
-    if "lora" in RESULTS:
-        _recs = RESULTS["lora"]["base"]
+    if LORA_NAME in RESULTS:
+        _recs = RESULTS[LORA_NAME]["base"]
         _rows.append({"arm": "lora (fine-tuned)", **summarize(scored(_recs, DEFAULT_GATE)).iloc[0].to_dict(),
                       "tokens/q": _tokens(_recs)})
     _base = RESULTS["base"]["base"]
@@ -581,14 +611,15 @@ def _(DEFAULT_GATE, RESULTS, mo, pd, scored, summarize, tune_gate):
 
 @app.cell
 def _(BEST, RESULTS, mo, scored, summarize):
-    _df = scored(RESULTS[BEST["model"]]["base"], BEST["gate"])
+    _recs = RESULTS[BEST["model"]][BEST["arm"]]
+    _df = scored(_recs, BEST["gate"])
     _errors = [
         {"id": r["id"], "biz": r["business_id"], "question": r["question"], "pred": r["prediction"],
          "gold": {k: r["gold"][k] for k in ("type", "answer")}, "features": {k: v for k, v in r["features"].items() if v}}
-        for r in RESULTS[BEST["model"]]["base"] if r.get("correct") == -1
+        for r in _recs if r.get("correct") == -1
     ]
     mo.vstack([
-        mo.md(f"## Selected setup on DEV: `{BEST['model']}` + `{BEST['gate_name']}`"),
+        mo.md(f"## Selected setup on DEV: `{BEST['model']}` / `{BEST['arm']}` + `{BEST['gate_name']}`"),
         mo.md("### by business"), summarize(_df, "business_id"),
         mo.md("### by answer type"), summarize(_df, "answer_type"),
         mo.md("### by question category (keyword heuristic)"), summarize(_df, "category"),
@@ -599,23 +630,23 @@ def _(BEST, RESULTS, mo, scored, summarize):
 
 
 @app.cell
-def _(ARM_CONFIGS, BEST, ENC, MERGED_DIR, MODEL_ID, N_SAMPLES, PUBLIC_Q, RUN_PUBLIC, WORK, WORKERS, json, make_pipes,
+def _(ARM_CONFIGS, BEST, ENC, MERGED_DIR, MODEL_ID, PUBLIC_Q, RUN_PUBLIC, WORK, WORKERS, json, make_pipes,
       mark_done, run_arm, start_server, stop_server, sync):
-    # Stage 6: public test with the selected model and gate.
+    # Stage 6: public test with the selected model, arm and gate.
     from src.agent.runner import write_submission
 
     if RUN_PUBLIC:
-        _model_path = str(MERGED_DIR) if BEST["model"] == "lora" else MODEL_ID
+        _model_path = str(MERGED_DIR) if BEST["model"] == LORA_NAME else MODEL_ID
         _llm = start_server(_model_path)
         _, _pipe = make_pipes(_llm)
-        _recs = run_arm(_pipe, f"public_{BEST['model']}", ARM_CONFIGS["base"], PUBLIC_Q, ENC,
-                        WORK / "agent" / BEST["model"] / "public.jsonl", n_samples=N_SAMPLES, workers=WORKERS,
-                        on_progress=sync)
+        _out = WORK / "agent" / BEST["model"] / ("public.jsonl" if BEST["arm"] == "base" else f"public_{BEST['arm']}.jsonl")
+        _recs = run_arm(_pipe, f"public_{BEST['model']}_{BEST['arm']}", ARM_CONFIGS[BEST["arm"]], PUBLIC_Q, ENC, _out,
+                        n_samples=BEST["n_samples"], workers=WORKERS, on_progress=sync)
         SUBMISSION = WORK / "results" / "public_submission.jsonl"
         write_submission(_recs, BEST["gate"], PUBLIC_Q, SUBMISSION)
         _answered = sum(1 for line in SUBMISSION.read_text().splitlines() if '"abstain"' not in line)
         (WORK / "results" / "submission_info.json").write_text(json.dumps({**BEST, "answered": _answered}, default=str, indent=1))
-        mark_done("public", {"answered": _answered, "model": BEST["model"], "gate": BEST["gate_name"]})
+        mark_done("public", {"answered": _answered, "model": BEST["model"], "arm": BEST["arm"], "gate": BEST["gate_name"]})
         print(f"wrote {SUBMISSION}: {_answered}/{len(PUBLIC_Q)} answered")
     stop_server()
     sync(force=True, message="final")

@@ -106,6 +106,9 @@ def test_parse_and_coerce():
         "type": "number",
         "answer": 30000,
     }
+    bare = parse_action("THOUGHT: done.\nTYPE: number\nVALUE: 113")
+    assert bare["action"] == "final_answer" and bare["value"] == "113" and bare["thought"] == "done."
+    assert "error" in parse_action("113")
     assert coerce_answer("number", '"4.820.000"')[0] is None
     assert (
         coerce_answer("percent", "12.345")[0]["answer"] == 12.35

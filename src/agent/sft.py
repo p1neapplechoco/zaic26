@@ -37,22 +37,29 @@ def _ids(tok, messages, **kw) -> List[int]:
     return list(ids)
 
 
-def tokenize_chat(tok, messages: List[Dict], max_len: int, template_kwargs: Optional[Dict] = None) -> Optional[Dict]:
-    """input_ids plus the positions of assistant tokens (the only ones trained on)."""
+def _turn_end(tok, kw) -> str:
+    """Text the chat template writes right after an assistant reply, e.g. Gemma's `<turn|>`."""
+    marker = "\u2063END\u2063"
+    text = tok.apply_chat_template([{"role": "user", "content": "u"}, {"role": "assistant", "content": marker}],
+                                   tokenize=False, **kw)
+    return text.split(marker, 1)[1].strip()
+
+
+def tokenize_turns(tok, messages: List[Dict], max_len: int, template_kwargs: Optional[Dict] = None) -> List[Dict]:
+    """One example per assistant turn: the exact inference prompt, then the reply + end-of-turn (the trained part)."""
     kw = template_kwargs or {}
-    full = _ids(tok, messages, **kw)
-    if len(full) > max_len:
-        return None
-    positions: List[int] = []
+    end = _turn_end(tok, kw)
+    out = []
     for i, m in enumerate(messages):
         if m["role"] != "assistant":
             continue
-        start = len(_ids(tok, messages[:i], add_generation_prompt=True, **kw))
-        end = len(_ids(tok, messages[: i + 1], **kw))
-        if full[:end] != _ids(tok, messages[: i + 1], **kw)[:end] or start >= end:
-            return None  # template is not prefix-stable here; skip rather than mislabel
-        positions.extend(range(start, end))
-    return {"input_ids": full, "positions": positions} if positions else None
+        # Gemma 4 with thinking off ends the generation prompt in an empty thought block that history turns lack.
+        prompt = _ids(tok, messages[:i], add_generation_prompt=True, **kw)
+        target = tok.encode(m["content"] + end, add_special_tokens=False)
+        if len(prompt) + len(target) > max_len:
+            break  # later turns are longer still
+        out.append({"input_ids": prompt + target, "positions": list(range(len(prompt), len(prompt) + len(target)))})
+    return out
 
 
 def _model_class(model_id: str):
@@ -109,10 +116,10 @@ def train_lora(
         return final
     ckpt = out_dir / "checkpoint"
     tok = AutoTokenizer.from_pretrained(model_id)
-    data = [tokenize_chat(tok, ex["messages"], max_len, template_kwargs) for ex in examples]
-    dropped = sum(d is None for d in data)
-    data = [d for d in data if d]
-    log(f"SFT examples: {len(data)} used, {dropped} dropped (too long or template mismatch)")
+    turns = [tokenize_turns(tok, ex["messages"], max_len, template_kwargs) for ex in examples]
+    dropped = sum(not t for t in turns)
+    data = [d for t in turns for d in t]
+    log(f"SFT: {len(data)} turn examples from {len(examples) - dropped} trajectories, {dropped} dropped (too long)")
     if not data:
         raise ValueError("no usable SFT examples")
 
@@ -176,7 +183,8 @@ def train_lora(
                     on_checkpoint()
     model.save_pretrained(str(final))
     (out_dir / "train_info.json").write_text(json.dumps({
-        "base_model": model_id, "examples": len(data), "dropped": dropped, "epochs": epochs, "lr": lr,
+        "base_model": model_id, "examples": len(data), "trajectories": len(examples) - dropped, "dropped": dropped,
+        "labels": "per_turn_inference_prompt", "epochs": epochs, "lr": lr,
         "rank": rank, "alpha": alpha, "grad_accum": grad_accum, "max_len": max_len}, indent=1))
     del model, opt
     torch.cuda.empty_cache()

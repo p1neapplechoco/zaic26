@@ -183,8 +183,10 @@ CPU timeout) with `sql()`, `con`, `pd`, `np` predefined. Both are read-only.
 - `train_lora(model_id, examples, out_dir, ...)` – LoRA on attention/MLP projections, loss on assistant tokens
   only, resumable from `out_dir/checkpoint` with an `on_checkpoint` hook (used for Hub sync).
 - `merge_lora` – merged bf16 weights + base tokenizer/processor files for vLLM.
-- **Known bug:** `tokenize_chat` labels from the generation-prompt length; Gemma 4 adds an empty thought block
-  there (see roadmap R5). Do not train with it until fixed.
+- `tokenize_turns` makes one example per assistant turn: the exact inference prompt
+  (`apply_chat_template(messages[:i], add_generation_prompt=True)`, Gemma 4's empty thought block included) followed
+  by the reply + end-of-turn token, which are the only trained tokens. v1 (`runs/lora/`) was trained with labels
+  offset by that block; the notebook now writes `lora_v2`.
 
 ### Other
 - `question_encoder.load_encoder(model_dir, hf_repo)` → `EncoderNormalizer`; `encode_questions` caches results.
@@ -232,7 +234,8 @@ to evaluate new gate rules.
 - Progress is mirrored to the private repo `pineapplechoco/zaic26-molab-outputs` every ~5 min and after each
   stage; rerunning after a timeout restores it and skips finished stages (`runs/stages.json`). To redo a stage,
   delete its key from `stages.json` (and its output files) in the HF repo.
-- Env knobs: `ARMS`, `DEV_LIMIT`, `SFT_LIMIT` (questions per business for quick runs), `WORKERS`,
+- Env knobs: `ARMS`, `SUBMIT_ARMS` (submission candidates, default `base,full_thinking`; full thinking runs 1 sample),
+  `DEV_LIMIT`, `SFT_LIMIT` (questions per business for quick runs), `WORKERS`,
   `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`, `DEV_BIZ`, `CAL_BIZ`, `MODEL_ID`.
 - vLLM is started by the notebook with `VLLM_USE_FLASHINFER_SAMPLER=0` (FlashInfer JIT fails on molab).
 
@@ -262,8 +265,8 @@ Start a fake OpenAI-compatible server (see `tests/test_agent.py::ScriptedLLM` fo
 | agent counts lines instead of orders, filters status per line | cancel counts ×1.7–3.7, revenue misses | prompt / data layer (R1) |
 | `_id_column` misses `MaHoaDon`, `HĐ` | no `_dup`/fill/order dates for those tables | `canonical.py` (R2) |
 | DEV has 3/10 line-only businesses vs 9/13 public | DEV precision 76% vs public 56% | split choice (R3) |
-| selection ignores thinking modes | best DEV config (0.592) never submitted | notebook stage 5 (R4) |
-| LoRA label offset (empty thought block) | fine-tuned model drops `ACTION:` lines | `sft.tokenize_chat` (R5) |
+| selection ignored thinking modes | fixed: stage 5 selects over `SUBMIT_ARMS`; runtime projection still open | notebook stage 5 (R4) |
+| LoRA label offset (empty thought block) | fixed in `sft.tokenize_turns`; v1 adapter still buggy, retrain as `lora_v2` | `sft.py` (R5) |
 | `predict.sh` runs the all-abstain baseline | no valid offline submission package yet | (R6) |
 | `question_category` is keywords only | breakdown categories are approximate | `runner.py` |
 | encoder trained on businesses that may become DEV | normalized-question ablation optimistic | retrain on new split |

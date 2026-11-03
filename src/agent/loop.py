@@ -138,13 +138,17 @@ _VALUE_RE = re.compile(r"VALUE:\s*(.*)", re.S)
 
 def parse_action(text: str) -> Dict:
     m = _ACTION_RE.search(text)
-    if not m:
+    t = _TYPE_RE.search(text)
+    if m:
+        action, head, rest = m.group(1).lower(), text[: m.start()], text[m.end() :]
+    elif t and _VALUE_RE.search(text):
+        # With thinking on, Gemma often writes the ACTION line only inside its reasoning.
+        action, head, rest = "final_answer", text[: t.start()], text
+    else:
         return {
             "error": "No `ACTION:` line found. Reply with exactly one action in the required format."
         }
-    action = m.group(1).lower()
-    rest = text[m.end() :]
-    thought = _THOUGHT_RE.search(text[: m.start()])
+    thought = _THOUGHT_RE.search(head)
     out = {"action": action, "thought": thought.group(1).strip() if thought else None}
     if action == "final_answer":
         t, v = _TYPE_RE.search(rest), _VALUE_RE.search(rest)
