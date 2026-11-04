@@ -63,6 +63,7 @@ src/
     sft.py                trajectories -> LoRA SFT (resumable) -> merged weights for vLLM
 notebooks/
   molab_train_infer.py    MAIN: train + evaluate + infer, resumable, mirrored to HF (marimo)
+  molab_lora_eval.py      evaluate a trained LoRA (DEV, CAL, gates, public) from the same HF repo (marimo)
   kaggle_finetune_encoder.ipynb   encoder training (Kaggle)
   legacy/                 molab_agent_pipeline.py (run 1), test_encoder_normalizer.ipynb, colab_setup_and_finetune.ipynb
 scripts/
@@ -189,6 +190,14 @@ CPU timeout) with `sql()`, `con`, `pd`, `np` predefined. Both are read-only.
   offset by that block; the notebook now writes `lora_v2`.
 
 ### Other
+- `metadata.py` – structured business metadata. `build_metadata(biz, db, readme, llm, out_path)` asks Gemma (full
+  thinking) to fill a fixed JSON template (industry, what is recorded, table roles, order key, status source and
+  values, measures, time, dimensions, legends/aliases/unit tables, joins) from the README, the profile and computed
+  value overlaps; `validate` drops every `table.column` that does not exist; `verify` checks each claim with a query
+  (key groups lines, status values occur, measures numeric, legend covers the sales column, joins match, duplicate
+  lines); `entity_links` maps names to how they are written in the sales table (+ category, aliases, units).
+  `AgentConfig(metadata=True)` adds the card to the system prompt and matched links to the user prompt; with it off
+  the prompts are unchanged.
 - `question_encoder.load_encoder(model_dir, hf_repo)` → `EncoderNormalizer`; `encode_questions` caches results.
 - `grounding.Grounder.from_db` indexes low-cardinality text columns; `find` needs ≥ 75% coverage of the name's
   non-numeric tokens; `snap` fixes accents only when exactly one catalog value matches.
@@ -223,6 +232,7 @@ to evaluate new gate rules.
 | stage | businesses | output (under `runs/`, mirrored to HF) |
 |---|---|---|
 | 1 encoder training | SFT + CAL | `encoder/` |
+| 1b business metadata (only when an arm uses it) | DEV / CAL / public | `metadata/<split>/<biz>.json` |
 | 2 base model: DEV arms, CAL, SFT collection | DEV / CAL / SFT | `agent/base/...` |
 | 3 LoRA training + merge | SFT trajectories | `lora/adapter`, merged weights in `local/` |
 | 4 LoRA model on CAL and DEV | CAL / DEV | `agent/lora/...` |
@@ -234,10 +244,17 @@ to evaluate new gate rules.
 - Progress is mirrored to the private repo `pineapplechoco/zaic26-molab-outputs` every ~5 min and after each
   stage; rerunning after a timeout restores it and skips finished stages (`runs/stages.json`). To redo a stage,
   delete its key from `stages.json` (and its output files) in the HF repo.
-- Env knobs: `ARMS`, `SUBMIT_ARMS` (submission candidates, default `base,full_thinking`; full thinking runs 1 sample),
-  `DEV_LIMIT`, `SFT_LIMIT` (questions per business for quick runs), `WORKERS`,
+- Env knobs: `ARMS`, `SUBMIT_ARMS` (submission candidates, default `base,full_thinking,full_thinking_meta`; full thinking runs 1 sample;
+  `meta` / `full_thinking_meta` add the business metadata), `DEV_LIMIT`, `SFT_LIMIT` (questions per business for quick runs), `WORKERS`,
   `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`, `DEV_BIZ`, `CAL_BIZ`, `MODEL_ID`.
 - vLLM is started by the notebook with `VLLM_USE_FLASHINFER_SAMPLER=0` (FlashInfer JIT fails on molab).
+
+### LoRA evaluation (molab)
+`notebooks/molab_lora_eval.py` restores only the adapter, cached normalizations and DEV/CAL records, merges
+the adapter, finishes the DEV run, runs CAL (stage `<LORA_NAME>_runs`, shared with the main notebook), compares
+gates against base and full thinking, then answers public with the best LoRA gate →
+`results/<LORA_NAME>/public_submission.jsonl` (+ wall time in `submission_info.json`). Env: `LORA_NAME`
+(default `lora_v2`), `WORKERS` (default 64), `RUN_PUBLIC`.
 
 ### Pull results locally
 ```bash

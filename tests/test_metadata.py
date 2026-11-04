@@ -1,0 +1,106 @@
+"""Business metadata: validation of LLM output, verification queries, entity links, prompt wiring."""
+
+import json
+
+import pytest
+
+from src.agent.data_layer import build_business_db
+from src.agent.loop import AgentConfig
+from src.agent.metadata import EntityLinks, build_metadata, extract_json, render_link, value_overlaps
+from src.agent.runner import Pipeline
+from tests.test_agent import ScriptedLLM
+
+
+@pytest.fixture
+def ledger(tmp_path):
+    root = tmp_path / "split"
+    biz = root / "data" / "biz_l"
+    biz.mkdir(parents=True)
+    (biz / "README.md").write_text(
+        "# biz_l\nSổ bán hàng điện thoại. Các dòng cùng **STT** là một đơn. Ghi chú ghi khách trả lại. "
+        "Sheet ghi tắt cho tên đầy đủ và loại hàng.", encoding="utf-8")
+    (biz / "so_ban_hang.csv").write_text(
+        "Ngày,STT,Hàng,SL,Thành tiền,Ghi chú\n"
+        "01/03/2026,1,Sạc 25W SS,1,250000,\n"
+        "01/03/2026,1,IP15 128,1,18000000,\n"
+        "02/03/2026,2,Sạc 25W SS,2,500000,khách trả lại\n"
+        "03/03/2026,3,Cáp C,1,90000,\n", encoding="utf-8")
+    (biz / "ghi_tat.csv").write_text(
+        "Ghi tắt,Tên hàng,Loại\n"
+        "Sạc 25W SS,Củ sạc nhanh 25W Samsung,phụ kiện\n"
+        "IP15 128,iPhone 15 128GB,máy mới\n"
+        "Cáp C,Cáp Type-C 1m,phụ kiện\n", encoding="utf-8")
+    (root / "calendar.csv").write_text(
+        "date,weekday,lunar_day,lunar_month,lunar_year,lunar_leap,holiday\n2026-03-01,7,13,1,2026,false,\n",
+        encoding="utf-8")
+    (root / "rulebook.md").write_text("# Rulebook\nDoanh thu bỏ đơn huỷ, đơn trả.", encoding="utf-8")
+    db = build_business_db(biz, tmp_path / "cache", root / "calendar.csv")
+    return root, {"biz_l": db}
+
+
+LLM_JSON = {
+    "industry": "phone_shop",
+    "data_until": "2026-03-31",
+    "recorded": {"customer_codes": False, "time_of_day": False},
+    "not_recorded": ["giá vốn"],
+    "tables": [{"table": "so_ban_hang", "role": "sales_lines", "row_is": "một dòng hàng"},
+               {"table": "ghi_tat", "role": "legend"}, {"table": "khong_co", "role": "other"}],
+    "orders": {"lines": "so_ban_hang", "order_key": "so_ban_hang.STT", "row_is_order": False,
+               "item": "so_ban_hang.Hàng", "order_level_columns": ["so_ban_hang.Ghi chú", "so_ban_hang.Không có"]},
+    "status": {"source": "notes", "column": "so_ban_hang.Ghi chú", "values": {"khách trả lại": "returned", "huỷ": "cancelled", "x": "weird"},
+               "default": "completed"},
+    "measures": {"line_revenue": "so_ban_hang.Thành tiền", "quantity": "so_ban_hang.SL", "non_product_lines": []},
+    "time": {"order_date": "so_ban_hang.Ngày"},
+    "dimensions": {"product_name": "ghi_tat.Tên hàng"},
+    "lookups": {"legends": [{"short": "ghi_tat.Ghi tắt", "full": "ghi_tat.Tên hàng", "category": "ghi_tat.Loại",
+                             "used_in": "so_ban_hang.Hàng"}]},
+}
+
+
+def test_extract_json_tolerates_fences_and_text():
+    obj, err = extract_json('Here:\n```json\n{"a": 1}\n```')
+    assert obj == {"a": 1} and err is None
+    assert extract_json("no json")[0] is None
+
+
+def test_value_overlaps_finds_legend(ledger):
+    _, dbs = ledger
+    ov = value_overlaps(dbs["biz_l"])
+    assert any(o["column"] == "so_ban_hang.Hàng" and o["lookup"] == "ghi_tat.Ghi tắt" and o["share"] == 1.0 for o in ov)
+
+
+def test_build_metadata_validates_verifies_and_links(ledger, tmp_path):
+    root, dbs = ledger
+    llm = ScriptedLLM(["not json", "```json\n" + json.dumps(LLM_JSON, ensure_ascii=False) + "\n```"])
+    out = tmp_path / "meta" / "biz_l.json"
+    rec = build_metadata("biz_l", dbs["biz_l"], (root / "data/biz_l/README.md").read_text(), llm, out, log=lambda s: None)
+    assert llm.calls == 2 and out.exists() and rec["error"] is None
+    rejected = {r["value"] for r in rec["rejected_refs"]}
+    assert {"khong_co", "so_ban_hang.Không có"} <= rejected
+    assert rec["metadata"]["status"]["values"] == {"khách trả lại": "returned", "huỷ": "cancelled"}
+    checks = {c["id"]: c for c in rec["checks"]}
+    assert checks["orders.order_key"]["passed"] and "3 distinct orders" in checks["orders.order_key"]["result"]
+    assert checks["status.values:khách trả lại"]["passed"] and not checks["status.values:huỷ"]["passed"]
+    assert checks["lookups.legends[0]"]["passed"] and checks["time.order_date"]["passed"]
+    link = next(e for e in rec["entities"] if e["name"] == "Củ sạc nhanh 25W Samsung")
+    assert link["written_as"] == {"so_ban_hang.Hàng": "Sạc 25W SS"} and link["attrs"]["category"] == "phụ kiện"
+    assert "Sạc 25W SS" in render_link(link)
+    assert "order_key: so_ban_hang.STT" in rec["card"] and "⚠" in rec["card"]
+    found = EntityLinks(rec["entities"]).annotate(["thang 3 cu sac nhanh 25w samsung ban duoc bao nhieu"], [])
+    assert [e["name"] for e in found] == ["Củ sạc nhanh 25W Samsung"]
+    assert build_metadata("biz_l", dbs["biz_l"], "", llm, out, log=lambda s: None) == rec and llm.calls == 2
+
+
+def test_pipeline_uses_metadata_only_when_enabled(ledger, tmp_path):
+    root, dbs = ledger
+    build_metadata("biz_l", dbs["biz_l"], "", ScriptedLLM([json.dumps(LLM_JSON, ensure_ascii=False)]),
+                   tmp_path / "meta" / "biz_l.json", log=lambda s: None)
+    seen = []
+    llm = ScriptedLLM(lambda msgs: seen.append([dict(m) for m in msgs]) or "ACTION: final_answer\nTYPE: number\nVALUE: 1")
+    pipe = Pipeline(root, dbs, llm, tmp_path / "prompts", metadata_dir=tmp_path / "meta")
+    q = {"id": "q", "business_id": "biz_l", "question": "cu sac nhanh 25w samsung ban duoc bao nhieu", "as_of_date": "2026-03-05"}
+    plain = pipe.solve(q, AgentConfig(), {}, 1, 0.7)
+    with_meta = pipe.solve(q, AgentConfig(metadata=True), {}, 1, 0.7)
+    assert "## Business metadata" not in seen[0][0]["content"] and plain["links"] == []
+    assert "## Business metadata" in seen[1][0]["content"] and "Sạc 25W SS" in seen[1][1]["content"]
+    assert with_meta["links"] == ["Củ sạc nhanh 25W Samsung"]

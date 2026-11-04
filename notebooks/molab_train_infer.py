@@ -35,14 +35,15 @@ def _():
     | stage | what | businesses |
     |---|---|---|
     | 1 encoder | fine-tune the question normalizer | SFT + CAL (never DEV) |
+    | 1b metadata | per-business metadata (README + tables -> verified JSON), only if a submit arm uses it | DEV / CAL / public |
     | 2 base model | collect trajectories; ablation arms; calibration run | SFT / DEV / CAL |
     | 3 LoRA | fine-tune Gemma on its own correct trajectories, merge | SFT |
     | 4 LoRA model | calibration + dev run | CAL / DEV |
     | 5 gates | per (model, arm in `SUBMIT_ARMS`): hand rules and logistic gate fitted on CAL, scored on DEV | CAL -> DEV |
     | 6 public | best (model, arm, gate) on DEV answers the public test | public |
 
-    Env overrides: `ARMS`, `SUBMIT_ARMS`, `DEV_LIMIT`, `SFT_LIMIT`, `WORKERS`, `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`,
-    `DEV_BIZ`, `CAL_BIZ`.
+    Env overrides: `ARMS`, `SUBMIT_ARMS` (e.g. `full_thinking,full_thinking_meta`), `DEV_LIMIT`, `SFT_LIMIT`, `WORKERS`,
+    `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`, `DEV_BIZ`, `CAL_BIZ`.
     """)
     return (mo,)
 
@@ -120,8 +121,14 @@ def _(DEPS_READY):
     ROOT = _find_repo()
     if ROOT is None:
         ROOT = Path.home() / "zaic26"
-        if not (ROOT / "src" / "agent").exists():
-            _token = os.environ.get("GH_TOKEN", "")
+        _token = os.environ.get("GH_TOKEN", "")
+        if (ROOT / ".git").exists():
+            # A clone left by an earlier session would otherwise run old code.
+            _res = subprocess.run(["git", "-C", str(ROOT), "pull", "--ff-only"], capture_output=True, text=True)
+            print("git pull:", (_res.stdout + _res.stderr).replace(_token or "\0", "***").strip()[-500:])
+            if _res.returncode != 0:
+                raise RuntimeError(f"git pull failed in {ROOT}; delete that folder and re-run")
+        elif not (ROOT / "src" / "agent").exists():
             _url = f"https://x-access-token:{_token}@{REPO_URL}" if _token else f"https://{REPO_URL}"
             _res = subprocess.run(["git", "clone", "--depth", "1", _url, str(ROOT)], capture_output=True, text=True)
             if _res.returncode != 0:
@@ -143,7 +150,7 @@ def _(Path, ROOT, os):
     OUTPUT_REPO = os.environ.get("OUTPUT_REPO", "pineapplechoco/zaic26-molab-outputs")
     ALL_ARMS = ["base", "q_raw", "q_normalized", "thought", "full_thinking", "no_grounding"]
     ARMS = [a for a in os.environ.get("ARMS", ",".join(ALL_ARMS)).split(",") if a]
-    SUBMIT_ARMS = [a for a in os.environ.get("SUBMIT_ARMS", "base,full_thinking").split(",") if a]
+    SUBMIT_ARMS = [a for a in os.environ.get("SUBMIT_ARMS", "base,full_thinking,full_thinking_meta").split(",") if a]
     DEV_LIMIT = int(os.environ.get("DEV_LIMIT", "0"))
     SFT_LIMIT = int(os.environ.get("SFT_LIMIT", "0"))
     WORKERS = int(os.environ.get("WORKERS", "32"))
@@ -151,7 +158,7 @@ def _(Path, ROOT, os):
     SKIP_LORA = os.environ.get("SKIP_LORA", "0") == "1"
     N_SAMPLES = 2
     # A second full-thinking sample added +0.004 DEV PA (logistic gate, leave-one-business-out) for 2x the time.
-    ARM_SAMPLES = {a: 1 if a == "full_thinking" else N_SAMPLES for a in ALL_ARMS}
+    ARM_SAMPLES = {a: 1 if a.startswith("full_thinking") else N_SAMPLES for a in ALL_ARMS + ["meta", "full_thinking_meta"]}
     SFT_TEMPERATURE = 0.8
     VLLM_PORT = 8000
     MAX_MODEL_LEN = 65536
@@ -397,10 +404,10 @@ def _(MAX_MODEL_LEN, VLLM_PORT, WORK, os, subprocess, sys):
         while _healthy() and _t3.time() - _t0 < 60:
             _t3.sleep(2)
 
-    def start_server(model_path: str) -> LLMClient:
+    def start_server(model_path: str, timeout: float = 600) -> LLMClient:
         """Serve one model as `gemma`; restarts only if a different model is running."""
         if _server["model"] == model_path and _healthy():
-            return LLMClient(BASE_URL, "gemma")
+            return LLMClient(BASE_URL, "gemma", timeout=timeout)
         stop_server()
         cmd = [sys.executable, "-m", "vllm.entrypoints.cli.main", "serve", model_path,
                "--served-model-name", "gemma", "--port", str(VLLM_PORT), "--max-model-len", str(MAX_MODEL_LEN),
@@ -421,7 +428,7 @@ def _(MAX_MODEL_LEN, VLLM_PORT, WORK, os, subprocess, sys):
             _t3.sleep(10)
         _server.update(proc=proc, model=model_path)
         print(f"vLLM serving {model_path} ({_t3.time() - t0:.0f}s)")
-        client = LLMClient(BASE_URL, "gemma")
+        client = LLMClient(BASE_URL, "gemma", timeout=timeout)
         r = client.chat([{"role": "user", "content": "Trả lời đúng một từ: thủ đô Việt Nam?"}], max_tokens=16)
         print("smoke test:", r["content"])
         return client
@@ -441,24 +448,64 @@ def _(PUBLIC_DBS, PUBLIC_DIR, TRAIN_DBS, TRAIN_DIR, WORK):
         "thought": AgentConfig(thought_mode="thought"),
         "full_thinking": AgentConfig(thought_mode="full"),
         "no_grounding": AgentConfig(grounding=False),
+        "meta": AgentConfig(metadata=True),
+        "full_thinking_meta": AgentConfig(thought_mode="full", metadata=True),
     }
+    METADATA_DIR = WORK / "metadata"
 
     def make_pipes(llm):
-        train_pipe = Pipeline(TRAIN_DIR, TRAIN_DBS, llm, WORK / "prompts")
-        public_pipe = Pipeline(PUBLIC_DIR, PUBLIC_DBS, llm, WORK / "prompts") if PUBLIC_DBS else None
+        train_pipe = Pipeline(TRAIN_DIR, TRAIN_DBS, llm, WORK / "prompts", metadata_dir=METADATA_DIR / "train")
+        public_pipe = (Pipeline(PUBLIC_DIR, PUBLIC_DBS, llm, WORK / "prompts", metadata_dir=METADATA_DIR / "public_test")
+                       if PUBLIC_DBS else None)
         return train_pipe, public_pipe
 
     def cal_file(model, arm):
         return WORK / "agent" / model / ("cal.jsonl" if arm == "base" else f"cal_{arm}.jsonl")
 
-    return ARM_CONFIGS, cal_file, make_pipes, run_arm
+    return ARM_CONFIGS, METADATA_DIR, cal_file, make_pipes, run_arm
 
 
 @app.cell
-def _(ARMS, ARM_CONFIGS, ARM_SAMPLES, CAL_Q, DEV_Q, ENC, GOLD, MODEL_ID, N_SAMPLES, SFT_Q, SFT_TEMPERATURE,
-      SUBMIT_ARMS, WORK, WORKERS, cal_file, make_pipes, mark_done, run_arm, stage_done, start_server, stop_server,
-      sync):
+def _(ARMS, ARM_CONFIGS, CAL_BIZ, DEV_BIZ, METADATA_DIR, MODEL_ID, PUBLIC_DBS, PUBLIC_DIR, SUBMIT_ARMS, TRAIN_DBS,
+      TRAIN_DIR, WORKERS, json, mark_done, mo, stage_done, start_server):
+    # Stage 1b: business metadata, built once per business with full thinking, before any arm that uses it.
+    import pandas as _pd
+
+    from src.agent.metadata import build_split_metadata
+
+    _needed = any(ARM_CONFIGS[a].metadata for a in [*ARMS, *SUBMIT_ARMS] if a in ARM_CONFIGS)
+    _jobs = [("train", TRAIN_DIR, TRAIN_DBS, DEV_BIZ + CAL_BIZ), ("public_test", PUBLIC_DIR, PUBLIC_DBS, sorted(PUBLIC_DBS))]
+    if _needed and not stage_done("metadata"):
+        _llm = start_server(MODEL_ID, timeout=1800)  # one long full-thinking reply per business
+        _built = {}
+        for _split, _dir, _dbs, _bizs in _jobs:
+            _built[_split] = build_split_metadata(_dir, _dbs, _bizs, _llm, METADATA_DIR / _split, workers=min(WORKERS, 16))
+        _missing = [b for _split, _, _, _bizs in _jobs for b in _bizs if b not in _built[_split]]
+        if _missing:
+            print("metadata missing for", _missing, "- rerun the notebook to retry them")
+        else:
+            mark_done("metadata", {s: len(v) for s, v in _built.items()})
+    _rows = []
+    for _split, _, _, _bizs in _jobs:
+        for _b in _bizs:
+            _p = METADATA_DIR / _split / f"{_b}.json"
+            if _p.exists():
+                _r = json.loads(_p.read_text(encoding="utf-8"))
+                _rows.append({"split": _split, "business": _b, "industry": _r["metadata"].get("industry"),
+                              "checks_passed": sum(c["passed"] for c in _r["checks"]), "checks": len(_r["checks"]),
+                              "rejected_refs": len(_r["rejected_refs"]), "entity_links": len(_r["entities"]),
+                              "error": _r["error"]})
+    METADATA_READY = True
+    mo.vstack([mo.md("## Business metadata"), _pd.DataFrame(_rows)]) if _rows else mo.md("(no business metadata built)")
+    return (METADATA_READY,)
+
+
+@app.cell
+def _(ARMS, ARM_CONFIGS, ARM_SAMPLES, CAL_Q, DEV_Q, ENC, GOLD, METADATA_READY, MODEL_ID, N_SAMPLES, SFT_Q,
+      SFT_TEMPERATURE, SUBMIT_ARMS, WORK, WORKERS, cal_file, make_pipes, mark_done, run_arm, stage_done, start_server,
+      stop_server, sync):
     # Stage 2: base model. Most important runs first, in case the session ends early.
+    assert METADATA_READY
     _runs = WORK / "agent" / "base"
     _kw = dict(gold=GOLD, workers=WORKERS, on_progress=sync)
     if not stage_done("base_runs"):

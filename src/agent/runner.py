@@ -19,6 +19,7 @@ from src.agent.data_layer import load_meta, schema_profile
 from src.agent.grounding import Grounder
 from src.agent.llm import LLMClient
 from src.agent.loop import AgentConfig, run_episode, system_prompt, user_prompt
+from src.agent.metadata import EntityLinks, render_link
 from src.agent.sandbox import Sandbox
 from src.evaluator import score_single_prediction
 from src.normalizer.fuzzy_normalizer import LogisticCalibrator
@@ -102,6 +103,7 @@ class Pipeline:
         db_paths: Dict[str, Path],
         llm: LLMClient,
         prompt_dir: Path,
+        metadata_dir: Optional[Path] = None,
     ):
         self.split_dir = Path(split_dir)
         self.db_paths = db_paths
@@ -109,8 +111,11 @@ class Pipeline:
         self.rulebook = (self.split_dir / "rulebook.md").read_text(encoding="utf-8")
         self.prompt_dir = Path(prompt_dir)
         self.prompt_dir.mkdir(parents=True, exist_ok=True)
+        self.metadata_dir = Path(metadata_dir) if metadata_dir else None
         self._grounders: Dict[str, Grounder] = {}
         self._metas: Dict[str, Dict] = {}
+        self._business_meta: Dict[str, Optional[Dict]] = {}
+        self._links: Dict[str, EntityLinks] = {}
         self._lock = threading.Lock()
 
     def readme(self, biz: str) -> str:
@@ -129,13 +134,25 @@ class Pipeline:
                 self._metas[biz] = load_meta(self.db_paths[biz])
             return self._metas[biz]
 
+    def business_metadata(self, biz: str) -> Optional[Dict]:
+        """Record written by metadata.build_metadata, or None when it was not built."""
+        with self._lock:
+            if biz not in self._business_meta:
+                p = self.metadata_dir / f"{biz}.json" if self.metadata_dir else None
+                rec = json.loads(p.read_text(encoding="utf-8")) if p and p.exists() else None
+                self._business_meta[biz] = rec
+                self._links[biz] = EntityLinks(rec["entities"] if rec else [])
+            return self._business_meta[biz]
+
     def system(self, cfg: AgentConfig, biz: str) -> Dict[str, str]:
+        rec = self.business_metadata(biz) if cfg.metadata else None
         text = system_prompt(
             cfg,
             self.rulebook,
             biz,
             self.readme(biz),
             schema_profile(self.db_paths[biz]),
+            metadata_card=rec["card"] if rec else "",
         )
         sha = hashlib.sha1(text.encode()).hexdigest()[:16]
         path = self.prompt_dir / f"system_{sha}.txt"
@@ -149,16 +166,19 @@ class Pipeline:
         t0 = time.time()
         biz = q["business_id"]
         normalized = enc.get("normalized")
+        texts = {
+            "raw": [q["question"]],
+            "normalized": [normalized or q["question"]],
+            "both": [q["question"], normalized or q["question"]],
+        }[cfg.question_mode]
         entities: List[Dict] = []
         if cfg.grounding:
-            texts = {
-                "raw": [q["question"]],
-                "normalized": [normalized or q["question"]],
-                "both": [q["question"], normalized or q["question"]],
-            }[cfg.question_mode]
             entities = self.grounder(biz).find(texts)
+        links: List[Dict] = []
+        if cfg.metadata and self.business_metadata(biz):
+            links = self._links[biz].annotate(texts, entities)
         system = self.system(cfg, biz)
-        user = user_prompt(cfg, q, normalized, entities)
+        user = user_prompt(cfg, q, normalized, entities, [render_link(link) for link in links])
         sandbox = Sandbox(self.db_paths[biz])
         samples = []
         for i in range(n_samples):
@@ -212,6 +232,7 @@ class Pipeline:
             "category": question_category(normalized or q["question"]),
             "encoder": enc,
             "entities": entities,
+            "links": [link["name"] for link in links],
             "prediction": main["answer"],
             "status": main["status"],
             "features": features,

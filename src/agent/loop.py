@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass
 from datetime import date, timedelta
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence
 
 from src.agent.answers import ANSWER_TYPES, coerce_answer
 from src.agent.data_layer import detailed_profile
@@ -61,9 +61,17 @@ matches from the data may be given; they can be wrong, so check them against the
 BUSINESS = """# Business {biz}
 ## README
 {readme}
-
+{metadata}
 ## Database tables (DuckDB). Table `calendar` maps solar dates to the lunar calendar.
 {profile}
+"""
+
+METADATA = """
+## Business metadata
+Built once from the README and the tables, then checked with queries on the data (results below). It maps the \
+rulebook's concepts (order, status, revenue, base unit, customer, ...) to this shop's columns: use it to pick tables, \
+keys and filters, and verify any entry marked ⚠ before relying on it.
+{card}
 """
 
 
@@ -72,6 +80,7 @@ class AgentConfig:
     question_mode: str = "both"  # raw | normalized | both
     thought_mode: str = "off"  # off | thought | full
     grounding: bool = True
+    metadata: bool = False
     max_turns: int = 10
     max_repairs: int = 3
     max_tokens: int = 1024
@@ -79,7 +88,7 @@ class AgentConfig:
 
 
 def system_prompt(
-    cfg: AgentConfig, rulebook: str, biz: str, readme: str, profile: str
+    cfg: AgentConfig, rulebook: str, biz: str, readme: str, profile: str, metadata_card: str = ""
 ) -> str:
     thought_line = (
         "THOUGHT: <one sentence: what you will do next and why>\n"
@@ -91,8 +100,9 @@ def system_prompt(
         types=" | ".join(ANSWER_TYPES),
         rulebook=rulebook.strip(),
     )
+    metadata = METADATA.format(card=metadata_card.strip()) if metadata_card else ""
     return (
-        head + "\n" + BUSINESS.format(biz=biz, readme=readme.strip(), profile=profile)
+        head + "\n" + BUSINESS.format(biz=biz, readme=readme.strip(), metadata=metadata, profile=profile)
     )
 
 
@@ -111,7 +121,7 @@ def date_hints(as_of: str) -> str:
 
 
 def user_prompt(
-    cfg: AgentConfig, q: Dict, normalized: Optional[str], entities: List[Dict]
+    cfg: AgentConfig, q: Dict, normalized: Optional[str], entities: List[Dict], links: Sequence[str] = ()
 ) -> str:
     lines = [f"as_of_date: {q['as_of_date']}", date_hints(q["as_of_date"]), ""]
     if cfg.question_mode in ("raw", "both") or not normalized:
@@ -126,6 +136,9 @@ def user_prompt(
             f"- {e['value']!r} in {', '.join(e['where'])} (score {e['score']})"
             for e in entities
         ]
+    if links:
+        lines.append("\nLinked names from the business metadata (how each is written in the data):")
+        lines += list(links)
     return "\n".join(lines)
 
 

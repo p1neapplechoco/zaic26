@@ -15,9 +15,12 @@ Metric reminder: `PA = (correct - wrong) / N`; abstain = 0. With `A` answered qu
 | 0 | 2026-10-30 | placeholder baseline (all abstain) | 0 | 0.000 | 0 | 0 / 0 | – |
 | 1 | 2026-11-01 | agent v1, raw data loader, no thinking | n/a (runs not exported) | **−0.160** | 388 | 114 / 274 | 29% |
 | 2 | 2026-11-03 | agent + canonical data layer, no thinking, logistic gate | 0.368 | **0.069** | 557 | 313 / 244 | 56% |
+| 3 | 2026-11-04 | run 2 + full thinking (1 sample) + bare TYPE/VALUE parse fix, gate fit on full-thinking CAL | 0.595 | **0.184** | 920 | 552 / 368 | 60% |
+| 4 | 2026-11-04 | run 2 data/prompt + LoRA v2 (fixed labels), thinking off, 2 samples, logistic gate | 0.493 | **0.084** | 680 | 382 / 298 | 56% |
 
 Submission files: run 1 → `submissions/baseline/public_submission.jsonl`;
-run 2 → `submissions/baseline_data_preparation/public_submission.jsonl` (+ `submission_info.json` with the gate weights).
+run 2 → `submissions/baseline_data_preparation/public_submission.jsonl` (+ `submission_info.json` with the gate weights);
+run 3 → `submissions/baseline_data_preparation_full_thinking/`; run 4 → `submissions/baseline_data_preparation_lora/`.
 
 ---
 
@@ -129,8 +132,73 @@ Scripts: `scripts/diagnostics/pub2_*.py` (outputs were in `outputs/diag/`, cache
 
 ---
 
+## Run 3 — full thinking (PA 0.184)
+
+**Setup.** Same notebook and HF repo as run 2 (encoder, base runs reused). `SUBMIT_ARMS=base,full_thinking`;
+full thinking runs 1 sample (2nd sample was worth +0.004 DEV PA). `parse_action` now accepts a bare
+`TYPE:/VALUE:` reply (Gemma leaves the ACTION line in its reasoning; on old DEV traces this wasted 29% of turns and
+was involved in 69/80 failures). Selected: base / full_thinking / logistic gate (threshold 0.3, CAL OOF PA 0.752);
+DEV PA 0.595, coverage 93%, precision 82% (DEV records predate the parse fix).
+
+**Result.** 920 answered → 552 correct / 368 wrong (precision 60%). Mean 354 s/question with 32 in flight on molab
+(≈ 3.1 h / 1000 questions), 3.08 turns/episode (3.68 before the parse fix).
+
+**Diagnosis (2026-11-04)** — *verified* from `agent/base/public_full_thinking.jsonl`:
+- Reference check on the 91 auto-checkable revenue/order/cancel questions (6 businesses with a flat sales table):
+  75 correct (run 2: 64); cancel counts 11/11 (run 2: 4/11). On these businesses public ≈ DEV precision.
+- The gate is not the lever: only 26 public answers have p ∈ [0.3, 0.5); 550 have p > 0.9.
+- Errors concentrate where order ids are not detected (R2) and in debt questions. Agreement between run 2 and run 3
+  answers (a gold-free proxy) is 0.30–0.34 on dev_011, dev_013, dev_014 (sales ledgers without detected ids; dev_014
+  holds the debt books) vs 0.6–0.8 elsewhere; debt category agreement 0.10. These businesses also take 600–870 s/q.
+
+**LoRA v2** (labels fixed: one example per turn on the exact inference prompt; 2098 turn examples from 907
+trajectories) trained in this session; its DEV run stopped at 550/1182 questions (biz_111–127), no CAL run.
+Ungated PA on those 550, thinking off:
+
+| model | PA | correct / wrong | LLM s/question (1 sample) |
+|---|---|---|---|
+| base thinking off | 0.345 | 369 / 179 | 31 |
+| LoRA v1 (buggy labels) | 0.291 | 1128 missing-ACTION errors | – |
+| **LoRA v2** | **0.531** | 419 / 127 | **11** |
+| base full thinking | 0.609 | 424 / 89 | 267 |
+
+---
+
+## Run 4 — LoRA v2, thinking off (PA 0.084)
+
+**Setup.** `notebooks/molab_lora_eval.py`: merged LoRA v2, DEV finished + CAL run, gates fitted on CAL, public with
+the best LoRA gate (logistic, threshold 0.7). 2 samples, 64 workers.
+
+**DEV (full 1182 questions)** — *verified* from `reports/lora_v2_eval.json`:
+
+| setup | best gate PA | coverage | precision | LLM s/sample |
+|---|---|---|---|---|
+| base, thinking off | 0.368 | 71% | 76% | 31 |
+| **LoRA v2, thinking off** | 0.493 | 81% | 80% | 13 |
+| base, full thinking | 0.595 | 93% | 82% | 263 |
+
+(On the first 550 DEV questions LoRA v2 scored 0.531 ungated; the second half is harder.)
+
+**Result.** 680 answered → 382 correct / 298 wrong (precision 56%). Public wall time **838 s** for 1000 questions
+incl. 2 samples (full thinking: 11985 s) — 14× faster.
+
+**Pre-submission check (2026-11-04).**
+- Reference check on the 91 auto-checkable questions: 67 correct / 20 wrong submitted (run 3: 75 / 15); cancel
+  counts 6/11 (run 3: 11/11) — the LoRA learned from thinking-off trajectories and partly kept the line-count habit.
+- 458/649 answers agree with run 3 where both answered.
+- **72 `unanswerable` answers** (7.2% of public) vs 1.3% predicted on DEV and ~1.2–1.4% gold rate in train; 55 in
+  dev_013/014/011, several with reasons like "the query returned NULL … technical", only 11 shared with run 3. Likely
+  mostly wrong; submitted as-is to measure the model alone. Abstaining on them was estimated at +0.03–0.04 (not verified).
+
+**Takeaway.** Fine-tuning works (0.368 → 0.493 DEV at thinking-off cost), but on public the fast model loses to full
+thinking by 0.10. Its trajectories came from thinking-off base runs on the current data layer, so it inherits their
+errors; next candidates are SFT on full-thinking trajectories and the order-id / order-view data-layer work (R1/R2).
+
+---
+
 ## Open questions
 
-- Does the rulebook allow submitting a self-fine-tuned Gemma? (weights cutoff rule talks about released weights)
+- ~~Does the rulebook allow submitting a self-fine-tuned Gemma?~~ Yes: fine-tuning open-source models is allowed
+  (confirmed 2026-11-04); training data must exclude the public/private test sets.
 - Real throughput of full thinking on the target hardware (2 × RTX 5090, 32 GB each) vs molab's 96 GB card.
 - `Khách trả`, `chưa giao` statuses are deliberately left `unknown`; confirm against train gold when a business uses them.
