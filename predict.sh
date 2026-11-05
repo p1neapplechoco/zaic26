@@ -20,9 +20,9 @@ echo "[predict.sh] Input directory: ${DATA_DIR}"
 echo "[predict.sh] Result directory: ${RESULT_DIR}"
 
 # Run inference agent
-python3 -m src.legacy.baseline \
+python3 -m src.plan.submit \
     --data-dir "${DATA_DIR}" \
     --output "${RESULT_DIR}/submission.jsonl" \
-    --log-dir "${LOG_DIR}"
+    --log-dir "${LOG_DIR}" ${PLAN_STUB:+--stub}
 
 echo "[predict.sh] Finished successfully. Output generated at ${RESULT_DIR}/submission.jsonl"
