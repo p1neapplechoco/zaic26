@@ -1,0 +1,73 @@
+from src.evaluator import normalize_string
+from src.plan.schema import PlanError
+from src.plan.semantic import Semantic, _cn, _ckey, _pm, fold
+
+TIERS = (normalize_string, fold)
+RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SELECT DISTINCT customer_group FROM orders",
+       "channel": "SELECT DISTINCT channel FROM orders", "staff": "SELECT DISTINCT staff FROM orders",
+       "table": "SELECT DISTINCT tbl FROM orders"}
+
+
+class NameIndex:
+    def __init__(self, pairs: dict, ckeys: set, pmc: set):
+        self.pairs = pairs
+        self.ckeys = ckeys
+        self.pmc = pmc
+
+    @classmethod
+    def from_semantic(cls, sem: Semantic) -> "NameIndex":
+        con = sem.connect()
+        try:
+            q = lambda sql: con.execute(sql).fetchall()
+            pairs = {f: [(v, v) for (v,) in q(sql) if v is not None] for f, sql in RAW.items()}
+            item = [(n, k) for k, n in q("SELECT ik, label FROM item_labels") if n is not None]
+            item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM lines") if n is not None and k is not None]
+            if sem.coded_items:
+                item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM lines WHERE ik IS NOT NULL")]
+            pairs["item"] = item
+            pairs["customer"] = [(n, k) for k, n in q("SELECT ckey, label FROM cust_labels") if n is not None]
+            ckeys = {k for (k,) in q("SELECT DISTINCT ckey FROM orders WHERE ckey IS NOT NULL")}
+            pairs["payment_method"] = [(n, c) for n, c in q("SELECT DISTINCT payment_method, pmc FROM orders")
+                                       if n is not None and c is not None]
+            pmc = {c for (c,) in q("SELECT DISTINCT pmc FROM orders WHERE pmc IS NOT NULL")}
+        finally:
+            con.close()
+        return cls(pairs, ckeys, pmc)
+
+    def _lookup(self, field: str, value) -> set:
+        for norm in TIERS:
+            want = norm(value)
+            hits = {k for n, k in self.pairs[field] if norm(n) == want}
+            if hits:
+                return hits
+        return set()
+
+    def _one(self, field: str, value, hits: set) -> list:
+        if not hits:
+            raise PlanError(f"{field} not found: {value!r}")
+        if len(hits) > 1:
+            raise PlanError(f"{field} ambiguous: {value!r} matches {sorted(hits)}")
+        return sorted(hits)
+
+    def resolve(self, field: str, value) -> list:
+        if field not in self.pairs:
+            raise PlanError(f"cannot resolve field {field!r}")
+        if field == "customer":
+            for key in (str(value).strip(), _ckey(value)):
+                if key in self.ckeys:
+                    return [key]
+            return self._one(field, value, self._lookup(field, _cn(value)))
+        if field == "item":
+            return self._one(field, value, self._lookup(field, value))
+        if field == "payment_method":
+            cls = _pm(value)
+            if cls in self.pmc:
+                return [cls]
+            hits = self._lookup(field, value)
+            if not hits:
+                raise PlanError(f"{field} not found: {value!r}")
+            return sorted(hits)
+        hits = self._lookup(field, value)
+        if not hits:
+            raise PlanError(f"{field} not found: {value!r}")
+        return sorted(hits)
