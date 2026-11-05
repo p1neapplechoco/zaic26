@@ -77,6 +77,9 @@ datamate uses pandas.
 - Model: zaic26 serves `google/gemma-4-12B-it` through vLLM (`src/agent/llm.py`, molab notebooks).
   **Owner decision: Gemma 4 stays the model.** No model comparison is planned. Keep the model name a
   setting only so the serving path does not hard-code it.
+- **Text only.** All inputs are text, so only Gemma's language model is used. The vision and audio
+  encoders are not loaded, and the declared parameter count is the text model's, under 15B. How this
+  is done in vLLM and how it is declared in the README is part of the owner's Docker work.
 - **Docker packaging, weights in the image, and GPU / RTX 5090 access are handled by the owner
   later.** This work delivers `predict.sh` calling a runnable `src/plan/submit.py` that works offline
   with a local vLLM endpoint, plus timing and reproducibility numbers from whatever GPU runs are done.
