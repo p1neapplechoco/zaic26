@@ -27,11 +27,11 @@ def round_half_up(x: float, nd: int = 0) -> int | float:
 
 
 class _Ctx:
-    def __init__(self, sem: Semantic, names: NameIndex, as_of: dt.date, cal):
-        self.sem, self.names, self.as_of, self.cal = sem, names, as_of, cal
+    def __init__(self, sem: Semantic, names: NameIndex, as_of: dt.date, cal, trace=None):
+        self.sem, self.names, self.as_of, self.cal, self.trace = sem, names, as_of, cal, trace
 
     def rows(self, sql: str, params: list) -> list:
-        return run(self.sem, Query(sql, params))
+        return run(self.sem, Query(sql, params), trace=self.trace)
 
 
 # ---- values -------------------------------------------------------------------------------------------------------
@@ -75,7 +75,8 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
         if args.get("min_orders") is not None:
             v = {k: x for k, x in v.items() if n[k] >= args["min_orders"]}
         return v
-    rows = run(c.sem, compile_value(m, args, where, rng, by, c.sem, c.names, c.as_of))
+    q = compile_value(m, args, where, rng, by, c.sem, c.names, c.as_of, trace=c.trace)
+    rows = c.rows(q.sql, q.params)
     if by is None:
         return _not_null(m, rows[0][0])
     if not rows:
@@ -267,6 +268,8 @@ def _leaf(c: _Ctx, spec: dict):
     if (h and not share) or (spec.get("args") or {}).get("sold_before"):  # share: only groups with a row, no zero-fill
         v = _universe(c, spec, v, rng)
     if share:  # percent of the groups with a row in the period that meet `having`
+        if not v:
+            raise ExecError("share of no groups")
         return round_half_up(len(_having(v, h)) * 100 / len(v), 2)
     if h:
         v = _having(v, h)
@@ -290,11 +293,11 @@ def _top(c: _Ctx, spec: dict) -> dict:
     return {"type": t, "answer": ans}
 
 
-def evaluate(plan: dict, sem: Semantic, names: NameIndex, as_of: str, cal) -> dict:
+def evaluate(plan: dict, sem: Semantic, names: NameIndex, as_of: str, cal, trace: list | None = None) -> dict:
     validate(plan)
     if plan["type"] == "unsupported":
         return {"type": "unsupported", "reason": plan.get("reason") or ""}
-    c = _Ctx(sem, names, P._date(as_of), cal)
+    c = _Ctx(sem, names, P._date(as_of), cal, trace)
     try:
         res = _top(c, plan)
     except Unanswerable as e:

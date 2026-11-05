@@ -102,6 +102,8 @@ def _float(v) -> float:
 def _cond(w: dict, names: NameIndex) -> tuple:
     f, op, v = w["field"], w.get("op", "eq"), w["value"]
     vals = v if op == "in" else [v]
+    if not vals:
+        raise ExecError(f"filter {f} has an empty in list")
     if f == "order_revenue":
         if op not in CMP:
             raise ExecError("order_revenue takes eq, gt, gte, lt or lte")
@@ -134,8 +136,8 @@ def _cond(w: dict, names: NameIndex) -> tuple:
     raise ExecError(f"filter {f} is not supported")
 
 
-def _base_units(sem: Semantic, unit) -> list:
-    units = [u for (u,) in run(sem, Query("SELECT DISTINCT i_base_unit FROM lines WHERE i_base_unit IS NOT NULL", []))]
+def _base_units(sem: Semantic, unit, trace) -> list:
+    units = [u for (u,) in run(sem, Query("SELECT DISTINCT i_base_unit FROM lines WHERE i_base_unit IS NOT NULL", []), trace=trace)]
     for norm in (normalize_string, fold):
         hit = sorted(u for u in units if norm(u) == norm(unit))
         if hit:
@@ -144,7 +146,7 @@ def _base_units(sem: Semantic, unit) -> list:
 
 
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
-                  names: NameIndex, as_of: date) -> Query:
+                  names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
     start, end = rng
     conds = [("d <= ?", [min(end, as_of)])]
@@ -180,7 +182,7 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
         val = "CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END"
         conds.append(("counted AND NOT service", []))
         if args.get("base_unit"):
-            units = _base_units(sem, args["base_unit"])
+            units = _base_units(sem, args["base_unit"], trace)
             conds.append((f"i_base_unit IN ({_qs(units)})", units))
     else:
         raise ExecError(f"measure {measure} has no SQL")
@@ -202,14 +204,20 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     return Query(f"SELECT {key} AS k, {val} AS v FROM {src} WHERE {cond_sql} AND {key} IS NOT NULL GROUP BY 1", params)
 
 
-def run(sem: Semantic, q: Query, timeout_s: int = 30) -> list[tuple]:
+def run(sem: Semantic, q: Query, timeout_s: int = 30, trace: list | None = None) -> list[tuple]:
+    """Every plan query executes here; `trace` (if given) gets {sql, params, rows} per query."""
     con = sem.connect()
     timer = threading.Timer(timeout_s, con.interrupt)
     timer.start()
     try:
-        return con.execute(q.sql, q.params).fetchall()
+        rows = con.execute(q.sql, q.params).fetchall()
+        if trace is not None:
+            trace.append({"sql": q.sql, "params": list(q.params), "rows": [list(r) for r in rows]})
+        return rows
     except duckdb.InterruptException:
         raise ExecError(f"query timed out after {timeout_s}s") from None
+    except duckdb.Error as e:
+        raise ExecError(f"query failed: {str(e).splitlines()[0] if str(e) else type(e).__name__}") from None
     finally:
         timer.cancel()
         con.close()

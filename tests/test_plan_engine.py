@@ -36,6 +36,144 @@ def test_rate_over_no_orders_is_error(tiny_sem):
         ev(tiny_sem, {"type": "percent", "measure": "cancel_rate", "period": {"kind": "day", "date": "2026-06-10"}})
 
 
+def test_pick_share_of_no_groups_is_error(tiny_sem):
+    # min_orders 5 drops the only customer with a counted order
+    plan = {"type": "percent", "measure": "avg_order_value", "by": "customer", "period": {"kind": "all"},
+            "args": {"min_orders": 5}, "having": {"op": "gte", "value": 1}, "pick": {"output": "share"}}
+    with pytest.raises(ExecError, match="share of no groups"):
+        ev(tiny_sem, plan)
+
+
+THIS_MONTH, ALL, MAY = {"kind": "this_month"}, {"kind": "all"}, {"kind": "month", "month": "2026-05"}
+
+
+def variant(sem, tmp_path, **flags):
+    """tiny_sem with its lines changed by `edit(lines)` (if given) and Semantic flags replaced."""
+    import dataclasses
+
+    from src.plan.semantic import write_tables
+
+    edit = flags.pop("edit", None)
+    path = sem.path
+    if edit:
+        con = sem.connect()
+        try:
+            orders, lines, items, custs = (con.execute(f"SELECT * FROM {t}").df() for t in ("orders", "lines", "item_labels", "cust_labels"))
+        finally:
+            con.close()
+        path = tmp_path / "biz_var.sem.duckdb"
+        write_tables(path, orders, edit(lines), items, custs)
+    return dataclasses.replace(sem, path=path, **flags)
+
+
+def test_per_day_divides_by_matching_weekdays(tiny_sem):
+    plan = {"type": "number", "measure": "revenue", "period": THIS_MONTH, "args": {"per_day": True}}
+    assert ev(tiny_sem, plan)["answer"] == 3125   # 50000 / 16 days
+    plan["where"] = [{"field": "weekday", "value": 2}]
+    assert ev(tiny_sem, plan)["answer"] == 16667   # 50000 / 3 Tuesdays (Jun 2, 9, 16)
+
+
+def test_min_orders_drops_small_groups(tiny_sem):
+    # by item, all time: Cà phê sữa 30000 / 1 order, Bánh mì (15000 + 25000) / 2 orders
+    plan = {"type": "table", "measure": "avg_order_value", "by": "item", "period": ALL}
+    assert ev(tiny_sem, plan)["answer"]["rows"] == [["Cà phê sữa", 30000], ["Bánh mì", 20000]]
+    plan["args"] = {"min_orders": 2}
+    assert ev(tiny_sem, plan)["answer"]["rows"] == [["Bánh mì", 20000]]
+
+
+def test_sold_before_limits_universe_to_earlier_items(tiny_sem):
+    # this month: Cà phê sữa 30000, Bánh mì 15000; only Bánh mì sold before June
+    plan = {"type": "number", "measure": "revenue", "by": "item", "period": THIS_MONTH,
+            "having": {"op": "gte", "value": 10000}, "pick": {"output": "count"}}
+    assert ev(tiny_sem, plan)["answer"] == 2
+    plan["args"] = {"sold_before": True}
+    assert ev(tiny_sem, plan)["answer"] == 1
+
+
+def test_having_zero_fills_from_catalogue(tiny_sem):
+    plan = {"type": "list", "measure": "revenue", "by": "item", "period": MAY, "having": {"op": "eq", "value": 0}}
+    assert ev(tiny_sem, plan)["answer"] == ["Cà phê sữa"]   # sells only in June; the service line is not an item
+
+
+def test_pick_share_of_groups(tiny_sem):
+    plan = {"type": "percent", "measure": "revenue", "by": "item", "period": THIS_MONTH,
+            "having": {"op": "gte", "value": 20000}, "pick": {"output": "share"}}
+    assert ev(tiny_sem, plan)["answer"] == 50.0
+
+
+def test_compare_diff_and_share(tiny_sem):
+    plan = {"type": "number", "measure": "revenue", "period": THIS_MONTH, "compare": {"kind": "diff", "vs": "previous"}}
+    assert ev(tiny_sem, plan)["answer"] == 25000   # 50000 - 25000
+    plan = {"type": "percent", "measure": "revenue", "period": THIS_MONTH, "where": [{"field": "item", "value": "Cà phê sữa"}],
+            "compare": {"kind": "share"}}
+    assert ev(tiny_sem, plan)["answer"] == 60.0   # 30000 of 50000
+
+
+def test_compare_by_item(tiny_sem):
+    # this month vs May 1–16: Cà phê sữa 30000 vs none, Bánh mì 15000 vs 25000
+    plan = {"type": "table", "measure": "revenue", "by": "item", "period": THIS_MONTH, "compare": {"kind": "diff", "vs": "previous"}}
+    assert ev(tiny_sem, plan)["answer"]["rows"] == [["Cà phê sữa", 30000], ["Bánh mì", -10000]]
+    plan["compare"]["kind"] = "pct_change"
+    assert ev(tiny_sem, plan)["answer"]["rows"] == [["Bánh mì", -40.0]]   # no base for Cà phê sữa
+
+
+def test_qty_without_conversion_is_error(tiny_sem, tmp_path):
+    def drop_e_conversion(lines):
+        lines.loc[lines["order_id"] == "E", "qty_base"] = None
+        return lines
+
+    sem = variant(tiny_sem, tmp_path, edit=drop_e_conversion)
+    assert ev(sem, {"type": "number", "measure": "qty", "period": THIS_MONTH})["answer"] == 3
+    with pytest.raises(ExecError, match="no conversion"):
+        ev(sem, {"type": "number", "measure": "qty", "period": MAY})
+
+
+def test_named_filter_never_selling_is_error(tiny_sem):
+    plan = {"type": "number", "measure": "revenue", "period": THIS_MONTH, "where": [{"field": "customer", "value": "Lan - 0911111111"}]}
+    with pytest.raises(ExecError, match="no sales in any period"):
+        ev(tiny_sem, plan)   # her only order was cancelled
+
+
+@pytest.mark.parametrize("flags, plan", [
+    ({"has_customers": False}, {"measure": "revenue", "where": [{"field": "customer", "value": "Anh Tuấn"}]}),
+    ({"has_customers": False}, {"measure": "revenue", "by": "customer"}),
+    ({"has_customers": False}, {"measure": "customer_count"}),
+    ({"no_items": True}, {"measure": "revenue", "where": [{"field": "item", "value": "Bánh mì"}]}),
+    ({"no_items": True}, {"measure": "qty"}),
+])
+def test_customer_and_item_fields_unanswerable_without_them(tiny_sem, tmp_path, flags, plan):
+    sem = variant(tiny_sem, tmp_path, **flags)
+    assert evaluate({"type": "number", "period": ALL, **plan}, sem, NameIndex.from_semantic(tiny_sem), "2026-06-16", None)["type"] == "unanswerable"
+
+
+def test_unrecorded_other_field_is_error(tiny_sem):
+    with pytest.raises(ExecError):
+        ev(tiny_sem, {"type": "number", "measure": "revenue", "period": ALL, "where": [{"field": "channel", "value": "Grab"}]})
+
+
+def test_where_status_makes_order_count_a_status_count(tiny_sem):
+    plan = {"type": "number", "measure": "order_count", "period": ALL}
+    assert ev(tiny_sem, plan)["answer"] == 2   # A and E counted; D is after as_of
+    plan["where"] = [{"field": "status", "value": "cancelled"}]
+    assert ev(tiny_sem, plan)["answer"] == 1   # B
+
+
+def test_trace_records_every_query(tiny_sem):
+    names, trace = NameIndex.from_semantic(tiny_sem), []
+    plan = {"type": "number", "measure": "revenue", "period": THIS_MONTH, "where": [{"field": "item", "value": "Cà phê sữa"}]}
+    assert evaluate(plan, tiny_sem, names, "2026-06-16", None, trace=trace)["answer"] == 30000
+    assert trace and all(set(e) == {"sql", "params", "rows"} for e in trace)
+    assert all(not isinstance(p, str) or "select" not in p.lower() for e in trace for p in e["params"])
+    assert any(e["rows"] == [[30000.0]] for e in trace)
+    trace.clear()
+    evaluate({"type": "string", "measure": "revenue", "by": "item", "period": THIS_MONTH}, tiny_sem, names, "2026-06-16", None, trace=trace)
+    assert any("item_labels" in e["sql"] for e in trace)   # label queries are traced too
+    trace.clear()
+    plan = {"type": "number", "measure": "qty", "period": THIS_MONTH, "args": {"base_unit": "ly"}}
+    assert evaluate(plan, tiny_sem, names, "2026-06-16", None, trace=trace)["answer"] == 2
+    assert any("i_base_unit IS NOT NULL" in e["sql"] for e in trace)   # and the base-unit lookup
+
+
 def test_invoice_only_shop(train_db, tmp_path):
     from src.plan.semantic import build_semantic
 
