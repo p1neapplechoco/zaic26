@@ -23,12 +23,27 @@ If the shop does not record the information, or the period lies outside the data
 _MEASURE_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|")
 
 
+_REWORD = [
+    ("written by the spec writer (info not recorded).", "the data does not record the information."),
+    ("Not implemented in v1 (the writer marks such questions `unsupported`):",
+     "Questions the language cannot express → `unsupported`, e.g."),
+    ("## Resolved in v1 (were open)", "## Edge cases"),
+    (" (unit-tested only;\n  dev specs used as-of dates at the data end)", ""),
+    (' ("Tiền hàng", 7/7 dev specs)', ' ("Tiền hàng")'),
+    ("`unsupported` (abstain) in the oracle;", "`unsupported`;"),
+]
+
+
 @lru_cache(maxsize=1)
 def _dsl() -> list[str]:
-    lines = (Path(__file__).with_name("dsl.md")).read_text(encoding="utf-8").splitlines()
+    text = (Path(__file__).with_name("dsl.md")).read_text(encoding="utf-8")
+    for old, new in _REWORD:
+        text = text.replace(old, new)
+    lines = text.splitlines()
+    start = next(i for i, l in enumerate(lines) if l.startswith("## Shape"))
     cut = next(i for i, l in enumerate(lines) if l.startswith("## Parser side"))
-    out = []
-    for l in lines[:cut]:
+    out = ["# Query plan DSL", ""]
+    for l in lines[start:cut]:
         if l.startswith("- Oracle only:") or l.startswith("  DSL type, scored as abstain"):
             continue
         out.append(l)
@@ -78,8 +93,11 @@ def _last_object(text: str) -> str | None:
         for j in range(i, len(text)):
             c = text[j]
             if in_str:
-                esc = (c == "\\") and not esc
-                if c == '"' and not esc:
+                if esc:
+                    esc = False
+                elif c == "\\":
+                    esc = True
+                elif c == '"':
                     in_str = False
                 continue
             if c == '"':

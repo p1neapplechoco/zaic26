@@ -29,6 +29,16 @@ def test_extract_bare_balanced_object():
     assert extract_plan('ok {"a": 1} then {"type": "x", "b": {"c": "}"}} end') == {"type": "x", "b": {"c": "}"}}
 
 
+def test_extract_brace_after_escaped_quote():
+    t = 'x {"type":"unsupported","reason":"a \\" } b"} y'
+    assert extract_plan(t) == {"type": "unsupported", "reason": 'a " } b'}
+
+
+def test_extract_escaped_backslash_before_quote():
+    t = 'x {"a":"p\\\\","b":"}"} y'
+    assert extract_plan(t) == {"a": "p\\", "b": "}"}
+
+
 def test_extract_non_object():
     with pytest.raises(PlanError):
         extract_plan("```json\n[1, 2]\n```")
@@ -58,7 +68,19 @@ def test_examples_file_is_mvp_only():
     for r in pool.rows:
         validate(r["plan"], MVP_MEASURES)
         assert set(r) == {"business_id", "question", "as_of_date", "plan"}
-    assert MVP_COMPARE
+        for p in r["plan"].get("items", [r["plan"]]):
+            if p.get("compare"):
+                assert p["compare"]["kind"] in MVP_COMPARE
+
+
+def test_pick_ranks_by_similarity_then_question():
+    def row(q, b="b1"):
+        return {"business_id": b, "question": q, "as_of_date": "2026-01-01",
+                "plan": {"type": "number", "measure": "revenue"}}
+    pool = ExamplePool([row("zeta doanh thu"), row("alpha doanh thu"), row("doanh thu thang 3"),
+                        row("doanh thu thang 3 hom nay", "b0")])
+    got = [e["question"] for e in pool.pick("doanh thu thang 3", "b0", k=3)]
+    assert got == ["doanh thu thang 3", "alpha doanh thu", "zeta doanh thu"]
 
 
 def test_messages_hide_disabled_measures(tiny_sem):
@@ -66,6 +88,14 @@ def test_messages_hide_disabled_measures(tiny_sem):
     assert "order_count" in msgs[0]["content"] and "| qty |" not in msgs[0]["content"]
     assert "| revenue |" not in msgs[0]["content"]
     assert "unsupported" in msgs[0]["content"] and "Parser side" not in msgs[0]["content"]
+
+
+@pytest.mark.parametrize("enabled", [{"order_count"}, set(MVP_MEASURES)])
+def test_system_prompt_has_no_writer_notes(tiny_sem, enabled):
+    system = build_messages("q", "2026-06-16", tiny_sem, enabled, [], [])[0]["content"]
+    for w in ("freeze", "src/datamate", "tests/fixtures", "spec writer", "the writer", "oracle"):
+        assert w not in system.lower()
+    assert "`unsupported`" in system and "`unanswerable`" in system
 
 
 def test_messages_user_content(tiny_sem):
