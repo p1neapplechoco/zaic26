@@ -1,0 +1,251 @@
+"""Column roles: dictionaries mapping README descriptions / column names to canonical roles, and the resolver."""
+import re
+
+from src.evaluator import normalize_string
+from src.normalizer.vn_text import strip_accents
+
+ROLES = {
+    # order level
+    "order_id": "order / bill code", "line_no": "line sequence number inside an order or import",
+    "ordered_at": "date or datetime of ordering", "order_time": "time of day only; combined with ordered_at",
+    "status_raw": "order status as written in the file", "customer_id": "customer code (empty = walk-in in shops with codes)",
+    "customer_name": "customer name", "customer_group": "customer group", "channel": "sales channel",
+    "payment_method": "payment method", "staff": "selling staff", "order_gross": "order goods total before order-level discount",
+    "order_discount": "order-level discount", "order_total": "what the customer must pay for the whole order, after order discount, incl. delivery fee",
+    "paid": "amount the customer paid on the order", "debt_left": "amount still owed on the order",
+    "debt_days": "days of credit allowed", "due_date": "date the debt must be settled", "table": "table / room",
+    "area": "area of the table", "guests": "number of guests",
+    # line level
+    "item_id": "item code", "item_name": "item name", "item_group": "item group", "unit": "unit of the line",
+    "qty": "quantity in the line unit", "qty_base": "quantity converted to the base unit", "base_unit": "smallest counting unit",
+    "unit_price": "price of one line unit", "line_discount": "line discount", "amount": "line total after line discount",
+    "cost": "cost of one sale unit, as written on the sale line or catalog",
+    # catalog
+    "big_unit": "larger unit", "factor": "base units in one big unit", "price": "current sale price in catalog",
+    "stock": "stock in base unit at end of data", "rx": "prescription-only flag of a drug (kê đơn)",
+    "ingredient": "active ingredient(s) of a drug, several joined by ' + '",
+    # imports
+    "import_id": "import slip code", "supplier_id": "supplier code", "supplier_name": "supplier name",
+    "import_total": "total of the whole import slip", "import_status": "import slip status", "import_unit": "unit of the import line",
+    "import_price": "price of one import unit", "import_amount": "total of the import line", "imported_at": "import date (generic `date` in imports)",
+    # price history / delivery / payments / misc
+    "price_from": "date a new price starts", "new_price": "price from that date", "old_price": "price before the change",
+    "delivery_date": "delivery date", "delivery_batch": "delivery batch number", "plate": "vehicle plate", "driver": "driver",
+    "payment_id": "payment receipt code", "paid_at": "time of payment", "pay_amount": "amount of one payment",
+    "phone": "phone number", "address": "address", "created_at": "creation time in the software", "note": "free-text note",
+    "empty": "column declared empty",
+    "expense_amount": "money spent in one line of an expense book", "expense_date": "date of an expense", "expense_group": "category of an expense",
+    "customer_type": "kind of customer (individual / company), not the customer group",
+    "refund_amount": "money handed back to a customer for returned goods (not a payment of the order)",
+    "creator": "name of the user who created the row (never a date)", "ledger_at": "time of a stock-ledger row", "branch_id": "branch code", "staff_id": "staff code (staff = the staff name)",
+    "shift_name": "work shift", "shift_cash": "cash taken in a shift", "shift_net": "net cash of a shift",
+    "lot_id": "lot / batch code of a drug", "expiry": "expiry date of a lot",
+    "ship_fee": "delivery fee of the order (order level)", "active": "item still sold (True/False)",
+    "returned_qty": "quantity the customer gave back on a sale-lot row", "alias_names": "other names of an item, comma separated",
+    "child_name": "name of the child of a member", "points": "loyalty points left", "promo_name": "name of a promotion",
+    "promo_items": "items a promotion applies to", "promo_from": "first day of a promotion", "promo_to": "last day of a promotion",
+    "size": "catalogue size / number of a product (Số / Size), blank = none", "brand": "catalogue brand of a product",
+    "registered_at": "date a customer registered as a member",
+    "vehicle": "vehicle model and plate written in one cell", "job": "jobs done on a repair ticket, several in one cell",
+    "commission_pct": "commission percent of a mechanic", "tradein": "money taken for the customer's old phone, deducted from the order (blank = none)",
+    # generic, resolved by table kind
+    "name": "generic name (item / customer by table kind)", "date": "generic date (by table kind)",
+    "discount": "generic discount (line / order by table kind)", "status": "generic status (order / import by table kind)",
+}
+
+# normalized README description -> role
+DESC_ROLES = {
+    "biển số xe": "plate", "bàn": "table", "còn nợ": "debt_left", "cột trống không có dữ liệu": "empty", "ghi chú": "note",
+    "giá bán hiện tại": "price", "giá bán áp dụng từ ngày đó đơn vị cơ bản": "new_price",
+    "giá nhập một đơn vị theo đơn vị nhập của dòng": "import_price", "giá trước lần đổi trống ở dòng đầu mỗi mặt hàng": "old_price",
+    "giá vốn": "cost", "giảm giá": "discount", "giờ đặt đơn dòng trả hàng lúc trả": "order_time", "hình thức thanh toán": "payment_method",
+    "hình thức thanh toán của đơn cash tiền mặt transfer chuyển khoản ewallet ví điện tử cod giao hàng thu tiền debt ghi nợ": "payment_method",
+    "hạn thanh toán": "due_date", "hệ số số đơn vị cơ bản trong 1 đơn vị lớn": "factor", "khu vực của bàn": "area",
+    "kênh bán": "channel", "mã hàng": "item_id", "mã khách": "customer_id", "mã khách trống nếu khách lẻ": "customer_id",
+    "mã nhà cung cấp": "supplier_id", "mã nhân viên bán": "staff", "mã phiếu nhập": "import_id", "mã phiếu thu": "payment_id",
+    "mã đơn": "order_id", "ngày bán": "ordered_at", "ngày bắt đầu áp dụng giá": "price_from", "ngày giao": "delivery_date",
+    "ngày nhập": "date", "ngày tạo khách trên phần mềm": "created_at", "ngày tạo mặt hàng trên phần mềm": "created_at",
+    "nhà cung cấp": "supplier_name", "nhóm hàng": "item_group", "nhóm khách": "customer_group",
+    "số khách còn nợ của đơn đơn huỷ 0": "debt_left", "số khách của đơn": "guests",
+    "số khách phải trả cho cả đơn đã tính giảm giá của đơn và phí giao": "order_total",
+    "số lượng": "qty", "số lượng nhập": "qty", "số lượng đã đổi ra đơn vị cơ bản": "qty_base", "số ngày được nợ": "debt_days",
+    "số thứ tự dòng trong phiếu nhập": "line_no", "số thứ tự dòng trong đơn": "line_no", "số tiền": "pay_amount",
+    "số điện thoại": "phone", "thành tiền sau giảm": "amount", "thời điểm thu": "paid_at", "thời điểm đặt đơn ngày giờ": "ordered_at",
+    "tiền hàng của đơn cộng thành tiền các mặt hàng trước giảm giá của đơn chưa gồm phí giao": "order_gross",
+    "tiền nhập của cả dòng": "import_amount", "trạng thái phiếu nhập": "import_status", "trạng thái đơn": "status_raw",
+    "tài xế": "driver", "tên": "name", "tên hàng": "item_name", "tên hàng file chỉ có mặt hàng có đơn vị lớn": "item_name",
+    "tên khách khách lẻ nếu không lưu": "customer_name", "tồn kho đơn vị cơ bản": "stock",
+    "tổng tiền hàng của đơn cộng thành tiền các dòng trước giảm giá của đơn": "order_gross",
+    "tổng tiền phiếu nhập": "import_total", "tổng tiền đơn": "order_total", "đã thanh toán": "paid", "đơn giá": "unit_price",
+    "đơn vị cơ bản": "base_unit", "đơn vị lớn thùng hộp tấn": "big_unit", "đơn vị nhập": "import_unit", "đơn vị tính": "unit",
+    "địa chỉ": "address", "đợt giao 1 2 3": "delivery_batch",
+    "hãng": "brand", "số của sữa theo tuổi hoặc size bỉm núm ti trống nếu không có": "size",
+    "ngày đăng ký thành viên chỉ hoá đơn từ ngày này mới tích dùng điểm": "registered_at",
+    "ngày sửa": "ordered_at", "dòng xe và biển số ghi chung một ô": "vehicle",
+    "các việc đã làm cho xe nhiều việc ghi chung một ô": "job", "thợ làm phiếu ghi tên gọi": "staff", "tổng tiền cả phiếu": "order_total",
+    "họ tên thợ": "staff", "ngày vào làm": "created_at",
+    "phần trăm hoa hồng của thợ tính trên tổng tiền các phiếu thợ làm trong tháng": "commission_pct",
+    "tiền thu máy cũ của khách trừ vào tiền đơn trống không thu máy": "tradein",
+    "số tiền khách trả cho cả đơn đã trừ bớt và thu máy cũ": "order_total",
+}
+
+# descriptions that vary in wording but name one role; checked after the exact table
+DESC_PATTERNS = [
+    (re.compile(r"^tổng tiền của cả phiếu\b"), "order_total"),
+    (re.compile(r"^khách đã trả cho cả đơn\b"), "paid"),
+    (re.compile(r"^khách còn nợ của cả đơn\b"), "debt_left"),
+    (re.compile(r"^khách cần trả cho cả đơn\b"), "order_total"),
+    (re.compile(r"^tiền giảm của cả dòng\b"), "line_discount"),
+    (re.compile(r"^tổng tiền hàng của cả đơn\b"), "order_gross"),
+    (re.compile(r"^giảm giá của cả đơn\b|^tiền bớt cho cả đơn\b"), "order_discount"),
+    (re.compile(r"^phí giao hàng\b"), "ship_fee"),
+    (re.compile(r"^còn kinh doanh\b"), "active"),
+    (re.compile(r"^thành tiền của dòng\b"), "amount"),
+    (re.compile(r"^đơn giá\b"), "unit_price"),
+    (re.compile(r"^tên khách\b"), "customer_name"),
+    (re.compile(r"^hàng bán\b"), "item_name"),
+    (re.compile(r"^số (?:hoá|hóa) đơn\b"), "order_id"),
+    (re.compile(r"^số lượng khách trả lại\b"), "returned_qty"),
+    (re.compile(r"^số lượng (?:nhập|bán lấy từ lô)\b|^số lượng \(?trống"), "qty"),
+    (re.compile(r"^số lô\b|^mã lô\b"), "lot_id"),
+    (re.compile(r"^hạn sử dụng\b|^hạn dùng\b"), "expiry"),
+    (re.compile(r"^hoạt chất\b"), "ingredient"),
+    (re.compile(r"^thuốc kê đơn\b"), "rx"),
+    (re.compile(r"^hệ số[: ].*đơn vị lớn\b|^quy đổi đơn vị lớn\b"), "factor"),
+    (re.compile(r"^tên gọi khác\b"), "alias_names"),
+    (re.compile(r"^tên bé\b|^tên ở nhà của bé\b"), "child_name"),
+    (re.compile(r"^điểm còn\b"), "points"),
+    (re.compile(r"^tên chương trình\b"), "promo_name"),
+    (re.compile(r"^hàng áp dụng\b"), "promo_items"),
+    (re.compile(r"^từ ngày\b"), "promo_from"),
+    (re.compile(r"^đến ngày\b"), "promo_to"),
+    (re.compile(r"^tên hàng\b"), "item_name"),
+    (re.compile(r"^ngày bán\b"), "ordered_at"),
+    (re.compile(r"^kênh bán\b"), "channel"),
+    (re.compile(r"^số thứ tự (?:đơn|hoá đơn|hóa đơn|phiếu)\b"), "order_id"),
+    (re.compile(r"^ghi chú\b"), "note"),
+    (re.compile(r"\bimei\b|\bserial\b"), "imei"),
+]
+
+# `## Quy ước` definitions ("**col** là <desc>") whose wording differs from the column-section one
+CONV_ROLES = {
+    "tồn cuối ngày cuối có dữ liệu theo đơn vị cơ bản": "stock",
+    "số tiền khách trả cho cả đơn không phải của dòng đã bớt và đã trừ tiền thu máy cũ": "order_total",
+    "số tiền trả lần đó": "pay_amount",
+    "số khách phải trả cho cả đơn": "order_total",
+    "giá vốn một đơn vị bán": "cost",
+    "số khách còn nợ của đơn tính đến hết ngày cuối dữ liệu": "debt_left",
+    "tổng tiền của cả phiếu nhập": "import_total",
+    "ngày khách phải trả hết đơn": "due_date",
+    "số ngày được nợ tính từ ngày đặt": "debt_days",
+}
+CONV_PAIR = re.compile(r"\*\*([^*]+?)\*\* là (.+?)(?:;|\.(?:\s|$)|$)")
+# conv-defined import roles only hold in a table with an import code; elsewhere "Đơn giá" is a sale price
+CONV_NEEDS_IMPORT_ID = {"import_price", "import_amount", "import_total"}
+
+# normalized column name -> role, for columns with no README description (KiotViet-style exports)
+NAME_ROLES = {
+    "imei": "imei",
+    "mã hóa đơn": "order_id", "mã phiếu": "payment_id", "mã nhập hàng": "import_id", "mã ncc": "supplier_id",
+    "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id",
+    "khách hàng": "customer_name", "tên khách hàng": "customer_name", "điện thoại": "phone",
+    "thời gian": "date", "thời gian tạo": "created_at", "ngày tạo": "created_at",
+    "tổng tiền hàng": "order_gross", "giảm giá": "discount", "tổng sau giảm giá": "order_total", "khách đã trả": "paid",
+    "phương thức thanh toán": "payment_method", "trạng thái": "status", "kênh bán": "channel", "người bán": "staff",
+    "ghi chú": "note", "ghi chú kh": "note", "stt": "line_no", "đvt": "unit", "đơn vị tính": "unit", "số lượng": "qty",
+    "số lượng quy đổi": "qty_base", "đơn giá": "unit_price", "thành tiền": "amount", "giá vốn": "cost", "giá bán": "price",
+    "giá trị": "pay_amount", "cần trả ncc": "import_total", "quy đổi": "factor", "tồn cuối kỳ": "stock",
+    "nhóm hàng 3 cấp": "item_group", "nhóm khách hàng": "customer_group",
+    "kiểu khách": "customer_group", "loại khách": "customer_group", "hạng khách": "customer_group", "phân loại khách": "customer_group",
+    "nhóm kh": "customer_group", "đối tượng kh": "customer_type", "đối tượng khách": "customer_type",
+    "người tạo": "creator", "người lập": "creator", "nguoi tao": "creator", "ca": "shift_name", "tiền mặt thu": "shift_cash", "tiền mặt ròng của ca": "shift_net", "sl": "qty",
+    "tiền chi": "expense_amount", "số tiền chi": "expense_amount", "khoản chi": "expense_amount",
+    "mã lô": "lot_id", "số lô": "lot_id", "lô": "lot_id", "hạn dùng": "expiry", "hạn sử dụng": "expiry", "hsd": "expiry",
+    "giảm giá hđ": "order_discount", "giảm giá hóa đơn": "order_discount", "phí ship": "ship_fee", "phí giao hàng": "ship_fee",
+    "tong tien": "order_total",
+    "thuốc kê đơn": "rx", "kê đơn": "rx", "hoạt chất": "ingredient",
+}
+
+# camelCase / snake_case column names (MaLo, ma_lo, HanSuDung): words split, accents stripped -> role
+PLAIN_NAME_ROLES = {
+    "tien hoan tra": "refund_amount", "tien hoan": "refund_amount", "hoan tien": "refund_amount", "gia von hang": "cost",
+    "ma lo": "lot_id", "so lo": "lot_id", "han su dung": "expiry", "han dung": "expiry", "hsd": "expiry",
+    "ma chi nhanh": "branch_id", "chi nhanh": "branch_id", "sl tra quy doi": "returned_qty",
+}
+
+# roles that describe the order, not the line: filled down inside an order, taken from the first non-empty row
+ORDER_LEVEL = [
+    "status_raw", "customer_id", "customer_name", "customer_group", "channel", "payment_method", "staff", "ordered_at",
+    "order_time", "order_gross", "order_discount", "order_total", "tradein", "paid", "debt_left", "debt_days", "due_date", "table",
+    "area", "guests", "ship_fee", "delivery_date", "delivery_batch", "plate", "driver", "note",
+]
+
+ITEM_ROLES = {"item_id", "item_name"}
+GENERIC = {
+    "item": {"name": "item_name", "date": "ordered_at", "discount": "line_discount", "status": "status_raw"},
+    "other": {"name": "customer_name", "date": "ordered_at", "discount": "order_discount", "status": "status_raw"},
+}
+_CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|_")
+
+
+def norm(s) -> str:
+    return normalize_string(s)
+
+
+def desc_role(d: str | None) -> str | None:
+    return DESC_ROLES.get(d) or next((r for rx, r in DESC_PATTERNS if d and rx.search(d)), None)
+
+
+def conv_pairs(conventions: list[dict]) -> dict[str, str]:
+    out = {}
+    for c in conventions:
+        for m in CONV_PAIR.finditer(c["text"]):
+            d = norm(m[2])
+            if role := CONV_ROLES.get(d) or DESC_ROLES.get(d):
+                out[norm(m[1])] = role
+    return out
+
+
+def _plain(col) -> str:
+    return strip_accents(norm(_CAMEL.sub(" ", str(col))))
+
+
+def _descs(readme: dict, file: str | None) -> dict[str, str]:
+    # sheet-less sections win; a column described only under a sheet still counts
+    cols = [c for c in readme["columns"] if c["file"] == file]
+    out: dict[str, str] = {}
+    for c in sorted(cols, key=lambda c: c["sheet"] is not None):
+        out.setdefault(norm(c["column"]), norm(c["description"]))
+    return out
+
+
+def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, str]) -> dict[str, dict[str, str]]:
+    conv = conv_pairs(readme["conventions"])
+    result = {}
+    for table, cols in tables.items():
+        descs = _descs(readme, sources.get(table))
+        by_desc = {c: desc_role(descs.get(norm(c))) for c in cols}
+        by_name = {c: NAME_ROLES.get(norm(c)) or PLAIN_NAME_ROLES.get(_plain(c)) for c in cols}
+        has_imp = "import_id" in {by_desc[c] or by_name[c] for c in cols}
+        raw = {}
+        for c in cols:
+            cv = conv.get(norm(c))
+            if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
+                cv = None
+            raw[c] = by_desc[c] or cv or by_name[c]
+        kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
+        roles = {}
+        for c, r in raw.items():
+            r = GENERIC[kind].get(r, r)
+            if r and r != "empty":
+                roles[c] = r
+        result[table] = roles
+    return result
+
+
+def table_sources(meta: dict) -> dict[str, str]:
+    out = {}
+    for t in meta["tables"]:
+        src = re.sub(r"^\d+ files unioned \(column _source\):\s*", "", t.get("source") or "")
+        out[t["name"]] = src.split(",")[0].strip()
+    return out
