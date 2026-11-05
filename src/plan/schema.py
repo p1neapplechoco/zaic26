@@ -34,15 +34,19 @@ def _req(cond, msg):
         raise PlanError(msg)
 
 
+def _in(x, allowed):
+    return isinstance(x, str) and x in allowed
+
+
 def validate_period(p):
-    _req(isinstance(p, dict) and p.get("kind") in PERIOD_KEYS, f"bad period {p!r}")
+    _req(isinstance(p, dict) and _in(p.get("kind"), PERIOD_KEYS), f"bad period {p!r}")
     miss = PERIOD_KEYS[p["kind"]] - p.keys()
     _req(not miss, f"period {p['kind']} misses {sorted(miss)}")
 
 
 def validate(plan: dict, enabled: set[str] | None = None) -> dict:
     _req(isinstance(plan, dict), "plan must be an object")
-    _req(plan.get("type") in TYPES, f"bad type {plan.get('type')!r}")
+    _req(_in(plan.get("type"), TYPES), f"bad type {plan.get('type')!r}")
     if plan["type"] in {"unanswerable", "unsupported"}:
         return plan
     if "items" in plan:
@@ -50,29 +54,29 @@ def validate(plan: dict, enabled: set[str] | None = None) -> dict:
         for s in plan["items"]:
             validate(s, enabled)
         return plan
-    _req(plan.get("measure") in MEASURES, f"unknown measure {plan.get('measure')!r}")
+    _req(_in(plan.get("measure"), MEASURES), f"unknown measure {plan.get('measure')!r}")
     _req(enabled is None or plan["measure"] in enabled, f"measure {plan['measure']} is not available for this shop")
     _req(isinstance(plan.get("args", {}), dict), "args must be an object")
     for w in plan.get("where") or []:
-        _req(isinstance(w, dict) and w.get("field") in FIELDS and w.get("op", "eq") in OPS and "value" in w, f"bad where {w!r}")
+        _req(isinstance(w, dict) and _in(w.get("field"), FIELDS) and _in(w.get("op", "eq"), OPS) and "value" in w, f"bad where {w!r}")
         _req(w.get("op", "eq") != "in" or isinstance(w["value"], list), "op in needs a list")
     if plan.get("period") is not None:
         validate_period(plan["period"])
-    _req(plan.get("by") is None or plan["by"] in BY, f"bad by {plan.get('by')!r}")
+    _req(plan.get("by") is None or _in(plan["by"], BY), f"bad by {plan.get('by')!r}")
     pk = plan.get("pick")
     if pk is not None:
-        _req(isinstance(pk, dict) and pk.get("order", "desc") in {"desc", "asc"} and pk.get("output", "key") in {"key", "value", "table", "count", "share"}
+        _req(isinstance(pk, dict) and _in(pk.get("order", "desc"), {"desc", "asc"}) and _in(pk.get("output", "key"), {"key", "value", "table", "count", "share"})
              and isinstance(pk.get("k", 1), int) and pk.get("k", 1) >= 1, f"bad pick {pk!r}")
         _req(plan.get("by"), "pick needs by")
         _req(pk.get("output") != "share" or plan.get("having"), "pick share needs having")
     c = plan.get("compare")
     if c is not None:
-        _req(isinstance(c, dict) and c.get("kind") in COMPARE, f"bad compare {c!r}")
+        _req(isinstance(c, dict) and _in(c.get("kind"), COMPARE), f"bad compare {c!r}")
         k = c["kind"]
         _req(k in MVP_COMPARE, f"compare kind {k} is not supported")
         if k in {"pct_change", "diff"}:
             v = c.get("vs", "previous")
-            _req(isinstance(v, dict) or v in {"previous", "same_period_last_year"}, f"bad vs {v!r}")
+            _req(isinstance(v, dict) or _in(v, {"previous", "same_period_last_year"}), f"bad vs {v!r}")
             if isinstance(v, dict):
                 validate_period(v)
     return plan

@@ -20,6 +20,22 @@ def test_invalid_plans(plan, msg):
     with pytest.raises(PlanError, match=msg):
         validate(plan)
 
+@pytest.mark.parametrize("plan", [
+    {"type": "number", "measure": "revenue", "by": ["item"]},
+    {"type": "number", "measure": ["revenue"]},
+    {"type": ["number"]},
+    {"type": "number", "measure": "revenue", "where": [{"field": ["item"], "value": "a"}]},
+    {"type": "number", "measure": "revenue", "where": [{"field": "item", "op": ["eq"], "value": "a"}]},
+    {"type": "number", "measure": "revenue", "period": {"kind": ["day"]}},
+    {"type": "number", "measure": "revenue", "by": "item", "pick": {"order": ["asc"]}},
+    {"type": "number", "measure": "revenue", "by": "item", "pick": {"output": {"a": 1}}},
+    {"type": "percent", "measure": "revenue", "compare": {"kind": ["diff"]}},
+    {"type": "percent", "measure": "revenue", "compare": {"kind": "diff", "vs": ["previous"]}},
+])
+def test_wrong_shape_values_raise_plan_error(plan):
+    with pytest.raises(PlanError):
+        validate(plan)
+
 def test_disabled_measure():
     with pytest.raises(PlanError, match="not available"):
         validate({"type": "number", "measure": "qty", "period": {"kind": "today"}}, enabled={"revenue"})
