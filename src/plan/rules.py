@@ -88,14 +88,18 @@ _MEASURE_ROWS = {
     "avg_order_value": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Doanh thu một đơn"), _r(S3, "Giá trị trung bình một đơn"),
                         _r(S9, "Làm tròn")],
     "cancel_rate": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Tỉ lệ đơn huỷ trong kỳ"), _r(S1, "Đơn bị huỷ")],
-    "status_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn bị huỷ"), _r(S8, "Trạng thái đơn")],
+    "status_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn bị huỷ")],
     "customer_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S3, "Xác định khách")],
-    "qty": [_r(S1, "Đơn thuộc kỳ nào"), _r(S3, "Bán chạy"), _r(S3, "Bán được bao nhiêu <đơn vị>"), _r(S3, "Mặt hàng"),
-            _r(S10, "Đơn vị cơ bản, đơn vị lớn")],
+    "qty": [_r(S1, "Đơn thuộc kỳ nào"), _r(S3, "Bán chạy"), _r(S3, "Bán được bao nhiêu <đơn vị>"), _r(S3, "Mặt hàng")],
 }
 
+# normaliser conventions the semantic layer applies to every measure
+GLOBAL_REFS = [PREAMBLE, *(_r(S8, row) for row in (
+    "Ô để trống ở các dòng sau của cùng một nhóm dòng", "Trạng thái đơn", "Hai dòng của **cùng một đơn** giống nhau ở mọi ô",
+    "Bảng không ghi theo đơn", "Ngày không ghi năm", "Tên gọi, nhãn")), _r(S10, "Đơn vị cơ bản, đơn vị lớn")]
+
 MEASURE_RULES: dict[str, list[str]] = {
-    m: sorted({PREAMBLE, *TIME_REFS, *rows}) for m, rows in _MEASURE_ROWS.items()
+    m: sorted({*GLOBAL_REFS, *TIME_REFS, *rows}) for m, rows in _MEASURE_ROWS.items()
 }
 
 
