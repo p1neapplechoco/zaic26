@@ -1,0 +1,85 @@
+import json
+
+import pytest
+
+from src.plan.examples import ExamplePool, mask
+from src.plan.prompt import build_messages, extract_plan, repair_message
+from src.plan.schema import MVP_COMPARE, MVP_MEASURES, PlanError, validate
+
+
+def test_extract_last_json_block():
+    t = 'nghĩ...\n```json\n{"type":"number"}\n```\nrồi\n```json\n{"type":"percent"}\n```'
+    assert extract_plan(t) == {"type": "percent"}
+
+
+@pytest.mark.parametrize("t", ["no json here", '```json\n{"type": "number",\n```'])
+def test_extract_errors(t):
+    with pytest.raises(PlanError):
+        extract_plan(t)
+
+
+def test_extract_error_messages():
+    with pytest.raises(PlanError, match="no JSON plan found"):
+        extract_plan("hello")
+    with pytest.raises(PlanError, match="invalid JSON"):
+        extract_plan('```json\n{"type": "number",\n```')
+
+
+def test_extract_bare_balanced_object():
+    assert extract_plan('ok {"a": 1} then {"type": "x", "b": {"c": "}"}} end') == {"type": "x", "b": {"c": "}"}}
+
+
+def test_extract_non_object():
+    with pytest.raises(PlanError):
+        extract_plan("```json\n[1, 2]\n```")
+
+
+def test_mask():
+    assert mask("Doanh thu tháng 3/2026?") == "doanh thu thang #/#?"
+
+
+def test_pick_excludes_same_business():
+    pool = ExamplePool.load("src/plan/examples.jsonl")
+    ex = pool.pick("doanh thu tháng này", "biz_102", k=2)
+    assert len(ex) == 2 and all(e["business_id"] != "biz_102" for e in ex)
+
+
+def test_pick_is_deterministic_and_filters_enabled():
+    pool = ExamplePool.load("src/plan/examples.jsonl")
+    q = "doanh thu tháng 3/2026 là bao nhiêu"
+    assert pool.pick(q, "biz_102", k=3) == pool.pick(q, "biz_102", k=3)
+    only = pool.pick(q, "biz_102", k=5, enabled={"order_count"})
+    assert only and all('"measure": "order_count"' in json.dumps(e["plan"], ensure_ascii=False) for e in only)
+
+
+def test_examples_file_is_mvp_only():
+    pool = ExamplePool.load("src/plan/examples.jsonl")
+    assert pool.rows
+    for r in pool.rows:
+        validate(r["plan"], MVP_MEASURES)
+        assert set(r) == {"business_id", "question", "as_of_date", "plan"}
+    assert MVP_COMPARE
+
+
+def test_messages_hide_disabled_measures(tiny_sem):
+    msgs = build_messages("bao nhiêu đơn hôm nay", "2026-06-16", tiny_sem, {"order_count"}, [], [])
+    assert "order_count" in msgs[0]["content"] and "| qty |" not in msgs[0]["content"]
+    assert "| revenue |" not in msgs[0]["content"]
+    assert "unsupported" in msgs[0]["content"] and "Parser side" not in msgs[0]["content"]
+
+
+def test_messages_user_content(tiny_sem):
+    cands = [{"value": "Cà phê sữa", "score": 1.0, "where": ["item"]}]
+    ex = [{"business_id": "biz_x", "question": "doanh thu hôm qua", "as_of_date": "2026-01-02",
+           "plan": {"type": "number", "measure": "revenue", "args": {}, "period": {"kind": "yesterday"}}}]
+    msgs = build_messages("dthu hqua", "2026-06-16", tiny_sem, {"revenue"}, cands, ex)
+    assert [m["role"] for m in msgs] == ["system", "user"]
+    u = msgs[1]["content"]
+    assert "Cà phê sữa" in u and "doanh thu hôm qua" in u and "```json" in u and "dthu hqua" in u and "2026-06-16" in u
+    assert msgs == build_messages("dthu hqua", "2026-06-16", tiny_sem, {"revenue"}, cands, ex)
+
+
+def test_repair_message():
+    m = repair_message("unknown measure 'x'")
+    assert m["role"] == "user"
+    assert m["content"] == "The plan failed: unknown measure 'x'. Return a corrected plan in one ```json block."

@@ -1,0 +1,112 @@
+"""LLM messages for the plan DSL: system rules + DSL cut to enabled measures, user profile/candidates/examples, plan extraction."""
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from src.plan.schema import PlanError
+
+HEAD = ("You turn a Vietnamese business question into one JSON query plan in the DSL below. A fixed executor runs the "
+        "plan over the shop's normalised data; you never see data rows, only the profile.\n\n")
+
+OUTPUT = """## Output contract
+Optionally reason briefly first, then finish with exactly one ```json block holding the plan and nothing after it.
+If the DSL cannot express the question, or a needed name was not found, answer {"type":"unsupported","reason":"..."}.
+If the shop does not record the information, or the period lies outside the data, answer {"type":"unanswerable","reason":"..."}.
+
+## Rules
+- Relative time words (hôm nay, hôm qua, tuần này/trước, tháng này/trước, N ngày qua, từ đầu năm, Tết) always map to the relative period kinds; never compute those dates yourself. Explicit dates and months stay as written.
+- Copy names exactly from "Name candidates" or the profile; never shorten or invent one.
+- Add only the filters the question states; the executor already applies the rulebook (cancelled/returned orders, walk-in customers).
+- Shorthand: dthu = doanh thu, hqua = hôm qua, T3/2026 = tháng 3/2026, sl = số lượng."""
+
+_MEASURE_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|")
+
+
+@lru_cache(maxsize=1)
+def _dsl() -> list[str]:
+    lines = (Path(__file__).with_name("dsl.md")).read_text(encoding="utf-8").splitlines()
+    cut = next(i for i, l in enumerate(lines) if l.startswith("## Parser side"))
+    out = []
+    for l in lines[:cut]:
+        if l.startswith("- Oracle only:") or l.startswith("  DSL type, scored as abstain"):
+            continue
+        out.append(l)
+    return out
+
+
+def dsl_text(enabled: set[str]) -> str:
+    out, in_table = [], False
+    for l in _dsl():
+        if l.startswith("## "):
+            in_table = l.startswith("## Measures")
+        m = _MEASURE_ROW.match(l) if in_table else None
+        if m and m.group(1) not in {"measure", "---"} and not m.group(1).startswith("---"):
+            if not set(m.group(1).split(" / ")) & enabled:
+                continue
+        out.append(l)
+    return "\n".join(out).rstrip()
+
+
+def _j(x) -> str:
+    return json.dumps(x, ensure_ascii=False, sort_keys=True, default=str)
+
+
+def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict]) -> list[dict]:
+    profile = dict(sem.profile)
+    profile["measures"] = sorted(set(profile.get("measures", [])) & enabled)
+    cands = "\n".join(f"- {_j(c['value'])} (in: {', '.join(c.get('where', []))})" for c in candidates) or "(none)"
+    parts = ["## Business profile\n" + _j(profile), "## Name candidates\n" + cands, "## Examples"]
+    for i, e in enumerate(examples, 1):
+        parts.append(f"### Example {i}\nQuestion: {e['question']}\nAs-of date: {e['as_of_date']}\n```json\n{_j(e['plan'])}\n```")
+    parts.append(f"## Your task\nQuestion: {question}\nAs-of date: {as_of}")
+    system = HEAD + dsl_text(enabled) + "\n\n" + OUTPUT
+    return [{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}]
+
+
+def repair_message(error: str) -> dict:
+    return {"role": "user", "content": f"The plan failed: {error}. Return a corrected plan in one ```json block."}
+
+
+_FENCE = re.compile(r"```json\s*(.*?)```", re.DOTALL)
+
+
+def _last_object(text: str) -> str | None:
+    last, i = None, 0
+    while (i := text.find("{", i)) != -1:
+        depth, in_str, esc, end = 0, False, False, None
+        for j in range(i, len(text)):
+            c = text[j]
+            if in_str:
+                esc = (c == "\\") and not esc
+                if c == '"' and not esc:
+                    in_str = False
+                continue
+            if c == '"':
+                in_str = True
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    end = j
+                    break
+        if end is None:
+            i += 1
+        else:
+            last, i = text[i:end + 1], end + 1
+    return last
+
+
+def extract_plan(text: str) -> dict:
+    fences = _FENCE.findall(text)
+    raw = fences[-1] if fences else _last_object(text)
+    if raw is None:
+        raise PlanError("no JSON plan found")
+    try:
+        plan = json.loads(raw)
+    except ValueError as e:
+        raise PlanError(f"invalid JSON: {e}") from e
+    if not isinstance(plan, dict):
+        raise PlanError("invalid JSON: the plan must be an object")
+    return plan
