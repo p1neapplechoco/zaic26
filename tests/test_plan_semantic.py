@@ -125,3 +125,161 @@ def test_ledger_order_convention_groups_rows(tiny_source, tmp_path):
     assert con.execute("SELECT count(*) FROM orders").fetchone()[0] == 2
     # same order, every cell equal: an export error, counted once (rulebook §8)
     assert con.execute("SELECT count(*), sum(amount) FROM lines").fetchone() == (2, 45000)
+
+
+DESC = {
+    "Mã đơn": "mã đơn", "Ngày bán": "ngày bán", "Tên hàng": "tên hàng", "Số lượng": "số lượng", "Đơn giá": "đơn giá",
+    "Thành tiền": "thành tiền sau giảm", "Đơn vị tính": "đơn vị tính", "Trạng thái": "trạng thái đơn",
+    "Mã khách": "mã khách (trống nếu khách lẻ)", "Tên khách": "tên khách (khách lẻ nếu không lưu)",
+    "Tổng tiền hàng": "tổng tiền hàng của đơn (cộng thành tiền các dòng, trước giảm giá của đơn)",
+    "Đơn vị lớn": "đơn vị lớn (thùng, hộp, tấn)", "Hệ số": "hệ số: số đơn vị cơ bản trong 1 đơn vị lớn",
+    "Đơn vị cơ bản": "đơn vị cơ bản",
+}
+COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
+        "gross": "Tổng tiền hàng"}
+
+
+def _line(order, item="Bánh mì", amt=15000, qty=1, day="02/06/2026", **more):
+    row = {"Mã đơn": order, "Ngày bán": day, "Tên hàng": item, "Số lượng": qty, "Thành tiền": amt}
+    if qty is None:
+        del row["Số lượng"]
+    return {**row, **{COLS[k]: v for k, v in more.items()}}
+
+
+def _shop(tiny_source, tmp_path, biz, rows, conv="", extra=None, **kw):
+    files = {"BanHang.csv": rows, **(extra or {})}
+    cols = "".join(f"\n## Cột trong `{f}`\n" + "".join(f"- **{c}**: {DESC[c]}\n" for c in r[0]) for f, r in files.items())
+    readme = f"# Shop\n{cols}\n## Quy ước\n- Dữ liệu có đến hết 30/06/2026.\n{conv}"
+    return build_semantic(biz, tiny_source(biz, "BanHang.csv", rows, readme, extra), readme, tmp_path, **kw)
+
+
+def _orders(sem, cols="status, counted"):
+    return {r[0]: r[1:] for r in sem.connect().execute(f"SELECT order_id, {cols} FROM orders").fetchall()}
+
+
+def _check_of(sem, name):
+    return next(c for c in sem.checks if c["name"] == name)
+
+
+def test_returned_or_cancelled_line_marks_whole_order(tiny_source, tmp_path):
+    rows = [_line("HD1", status="Hoàn thành"), _line("HD1", "Sữa", 20000, status="Trả hàng"),
+            _line("HD2", status="Hoàn thành"),
+            _line("HD3", status="Hoàn thành"), _line("HD3", "Sữa", 20000, status="Đã hủy"),
+            _line("HD4", status="")]
+    sem = _shop(tiny_source, tmp_path, "biz_st", rows)
+    assert _orders(sem) == {"HD1": ("returned", False), "HD2": ("completed", True), "HD3": ("cancelled", False),
+                            "HD4": ("unknown", True)}
+    # rulebook §1: an order returned only in part is dropped whole
+    assert sem.connect().execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 30000
+
+
+@pytest.mark.parametrize("conv,hd2", [("", "completed"), ("- **Trả hàng**: dòng trả hàng ghi số lượng âm.\n", "returned")])
+def test_negative_qty_convention_marks_returned(tiny_source, tmp_path, conv, hd2):
+    sem = _shop(tiny_source, tmp_path, "biz_neg", [_line("HD1", qty=2, amt=30000), _line("HD2", qty=-1, amt=-15000)], conv)
+    assert _orders(sem, "status") == {"HD1": ("completed",), "HD2": (hd2,)}
+
+
+def test_qty_base_rules(tiny_source, tmp_path):
+    conv_rows = [{"Tên hàng": "Bia Hà Nội", "Đơn vị lớn": "thùng", "Hệ số": 24, "Đơn vị cơ bản": "lon"},
+                 {"Tên hàng": "Gạo", "Đơn vị lớn": "bao", "Hệ số": 50, "Đơn vị cơ bản": "kg"}]
+    rows = [_line("HD1", "Bia Hà Nội", 600000, qty=2, unit="thùng"), _line("HD1", "Bia Hà Nội", 36000, qty=3, unit="lon"),
+            _line("HD2", "Nước suối", 60000, qty=2, unit="lốc"), _line("HD2", "Kẹo", 10000, qty=5, unit="gói"),
+            _line("HD3", "Gạo", 20000, qty=1, unit="kg"), _line("HD3", "Gạo", 40000, qty=2, unit="túi")]
+    sem = _shop(tiny_source, tmp_path, "biz_qty", rows, "- **Quy đổi**: Nước suối bán theo lốc, 1 lốc = 6 chai.\n",
+                extra={"QuyDoi.csv": conv_rows})
+    got = {(n, u): q for n, u, q in sem.connect().execute("SELECT item_name, unit, qty_base FROM lines").fetchall()}
+    assert got == {
+        ("Bia Hà Nội", "thùng"): 48,  # conversion table
+        ("Bia Hà Nội", "lon"): 3,  # the base unit itself
+        ("Nước suối", "lốc"): 12,  # README unit_conversions
+        ("Kẹo", "gói"): 5,  # no conversion row: a base unit, factor 1 (§10)
+        ("Gạo", "kg"): 1,
+        ("Gạo", "túi"): None,  # the catalogue names kg as base unit and has no factor for túi
+    }
+
+
+def test_customer_keys_coded_shop(tiny_source, tmp_path):
+    rows = [_line("HD1", code="KH01", name="Chị Hoa"), _line("HD2", code="", name="Khách lẻ"), _line("HD3", code="KH01", name="Hoa")]
+    sem = _shop(tiny_source, tmp_path, "biz_cc", rows)
+    assert sem.coded_customers and sem.has_customers
+    assert _orders(sem, "walk_in, ckey") == {"HD1": (False, "KH01"), "HD2": (True, None), "HD3": (False, "KH01")}
+
+
+def test_customer_keys_named_shop(tiny_source, tmp_path):
+    names = ["Anh Tuấn - 0901234567", "anh tuan - 0901 234 567", "Anh Tuấn - 0909999999", "Khách lẻ", "KL", "Khách vãng lai", "", "Lan"]
+    sem = _shop(tiny_source, tmp_path, "biz_cn", [_line(f"HD{i}", name=n) for i, n in enumerate(names, 1)])
+    assert not sem.coded_customers and sem.has_customers
+    assert _orders(sem, "walk_in, ckey") == {
+        "HD1": (False, "anh tuan 0901234567"), "HD2": (False, "anh tuan 0901234567"), "HD3": (False, "anh tuan 0909999999"),
+        "HD4": (True, None), "HD5": (True, None), "HD6": (True, None), "HD7": (True, None), "HD8": (False, "lan")}
+
+
+def test_dates_in_calendar_check(tiny_source, tmp_path):
+    good = _shop(tiny_source, tmp_path, "biz_cal", [_line("HD1")])
+    bad = _shop(tiny_source, tmp_path, "biz_cal2", [_line("HD1"), _line("HD2", day="15/12/2025")])
+    assert _check_of(good, "dates_in_calendar")["passed"] and good.status == "ok"
+    assert not _check_of(bad, "dates_in_calendar")["passed"] and bad.status == "norm_fail"
+
+
+@pytest.mark.parametrize("n,bad,passed,skipped", [(19, 5, True, True), (20, 0, True, False), (40, 1, True, False), (20, 2, False, False)])
+def test_line_math_check(tiny_source, tmp_path, n, bad, passed, skipped):
+    rows = [_line(f"HD{i}", qty=2, price=10000, amt=20000 - 1000 * (i < bad)) for i in range(n)]
+    c = _check_of(_shop(tiny_source, tmp_path, "biz_lm", rows), "line_math")
+    assert (c["passed"], c["detail"].startswith("skipped")) == (passed, skipped)
+
+
+@pytest.mark.parametrize("gross3,passed", [(20000, True), (25000, False)])
+def test_order_sum_check(tiny_source, tmp_path, gross3, passed):
+    rows = [_line("HD1", gross=35000), _line("HD1", "Sữa", 20000, gross=35000), _line("HD2", gross=15000),
+            _line("HD3", "Sữa", 20000, gross=gross3)]
+    c = _check_of(_shop(tiny_source, tmp_path, "biz_os", rows), "order_sum")
+    assert c["passed"] == passed and not c["detail"].startswith("skipped")
+
+
+def test_cached_norm_fail_rebuilt_when_card_appears(tiny_source, tmp_path):
+    db = tiny_source("biz_late", "BanHang.csv", CARD_ROWS, CARD_README)
+    cards = tmp_path / "cards"
+    assert build_semantic("biz_late", db, CARD_README, tmp_path, metadata_dir=cards).status == "norm_fail"
+    cards.mkdir()
+    (cards / "biz_late.json").write_text(json.dumps({"metadata": GOOD}), encoding="utf-8")
+    assert build_semantic("biz_late", db, CARD_README, tmp_path, metadata_dir=cards).status == "ok"
+
+
+def test_first_build_crash_falls_back_to_card(tiny_source, tmp_path, monkeypatch):
+    import src.plan.semantic as S
+
+    real, calls = S._build, []
+
+    def crash_first(*a):
+        calls.append(1)
+        if len(calls) == 1:
+            raise KeyError("boom")
+        return real(*a)
+
+    monkeypatch.setattr(S, "_build", crash_first)
+    db = tiny_source("biz_crash", "BanHang.csv", CARD_ROWS, CARD_README)
+    (tmp_path / "cards").mkdir()
+    (tmp_path / "cards" / "biz_crash.json").write_text(json.dumps({"metadata": GOOD}), encoding="utf-8")
+    sem = build_semantic("biz_crash", db, CARD_README, tmp_path, metadata_dir=tmp_path / "cards")
+    assert sem.status == "ok" and len(calls) == 2
+
+
+def test_build_crash_without_fallback_is_norm_fail(tiny_source, tmp_path, monkeypatch):
+    import src.plan.semantic as S
+
+    def crash(*a):
+        raise KeyError("boom")
+
+    monkeypatch.setattr(S, "_build", crash)
+    db = tiny_source("biz_crash2", "BanHang.csv", CARD_ROWS, CARD_README)
+    sem = build_semantic("biz_crash2", db, CARD_README, tmp_path)
+    assert sem.status == "norm_fail" and [c["name"] for c in sem.checks] == ["build"]
+
+
+def test_total_rows_dropped_real_items_kept(tiny_source, tmp_path):
+    rows = [_line("HD1", "Công tắc 2 chiều", 30000, qty=None), _line("HD1", "Tông đơ cắt tóc", 200000, qty=None),
+            _line("HD1", "Tổng cộng", 230000, qty=None), _line("HD2", "Bánh mì", 15000, qty=None),
+            _line("HD2", "Phí ship", 15000, qty=None), _line("HD2", "Cộng:", 30000, qty=None)]
+    sem = _shop(tiny_source, tmp_path, "biz_junk", rows)
+    got = sorted(r[0] for r in sem.connect().execute("SELECT item_name FROM lines").fetchall())
+    assert got == ["Bánh mì", "Công tắc 2 chiều", "Tông đơ cắt tóc"]

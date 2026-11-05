@@ -25,7 +25,8 @@ SEM_VERSION = 1
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
 NEG_QTY = "số lượng âm"
-JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|tong|cong|ghi chu|total)\b")
+# total words only as the whole name: "Công tắc", "Tông đơ" are goods
+JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi chu)\b|(tong cong|tong tien|cong tien|tong|cong|total)$")
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
@@ -271,14 +272,11 @@ def _first(df: pd.DataFrame, cols: list) -> pd.DataFrame:
     return df[df["order_id"].notna()].groupby("order_id", sort=False)[cols].first()
 
 
-def _line_status(L: pd.DataFrame) -> pd.Series:
-    # one returned (or cancelled) line makes the whole order returned (cancelled), rulebook §1
-    st = _umap(L["status_raw"], map_status)
-    flags = pd.DataFrame({"order_id": L["order_id"], "s": st})
-    first = flags.dropna().groupby("order_id", sort=False)["s"].first()
-    for s in ("cancelled", "returned"):
-        first.loc[flags.loc[flags["s"].eq(s), "order_id"].unique()] = s
-    return first
+def _line_flags(L: pd.DataFrame) -> pd.Series:
+    """order_id -> 'cancelled' / 'returned' for orders with such a line ('returned' wins)."""
+    flags = pd.DataFrame({"order_id": L["order_id"], "s": _umap(L["status_raw"], map_status)})
+    flags = flags[flags["s"].isin(["cancelled", "returned"])]
+    return flags.sort_values("s").groupby("order_id", sort=False)["s"].last()
 
 
 def _hour(O: pd.DataFrame):
@@ -408,6 +406,13 @@ def _check(name, passed, detail):
     return {"name": name, "passed": bool(passed), "detail": detail}
 
 
+def _try_build(src: _Source, readme: dict, roles: dict) -> dict:
+    try:
+        return _build(src, readme, roles)
+    except (KeyError, ValueError, TypeError) as e:  # a wrong mapping can break the build: a failed mapping
+        return {"checks": [_check("build", False, f"{type(e).__name__}: {e}")]}
+
+
 def _ok(res) -> bool:
     return all(c["passed"] for c in res["checks"])
 
@@ -431,10 +436,11 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             O[c] = pd.to_datetime(O[c], errors="coerce")
     O["d"] = O["ordered_at"].dt.normalize()
     O["hour"] = _hour(O) if n else None
-    # status: the order's own, else from its lines; no status recorded -> completed
+    # status: the order's own (else its first line's); no status recorded -> completed
     status = _umap(col("status_raw"), map_status)
-    if L is not None and "status_raw" in L:
-        status = status.where(status.notna(), O["order_id"].map(_line_status(L)))
+    if L is not None and "status_raw" in L:  # one returned (cancelled) line drops the whole order, rulebook §1
+        flag = O["order_id"].map(_line_flags(L))
+        status = flag.where(flag.notna() & ~status.isin(["cancelled", "returned"]), status)
     has_status = bool(status.notna().any())
     status = status.where(status.notna(), "unknown" if has_status else "completed")
     if L is not None and "qty" in L and any(NEG_QTY in norm(c["text"]) for c in readme["conventions"]):
@@ -630,26 +636,24 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     out_dir.mkdir(parents=True, exist_ok=True)
     fp = load_meta(db_path)["fingerprint"]
     js, path = out_dir / f"{biz}.semantic.json", out_dir / f"{biz}.sem.duckdb"
+    card_path = Path(metadata_dir or out_dir / "metadata") / f"{biz}.json"
     if js.exists() and path.exists():
         rec = json.loads(js.read_text(encoding="utf-8"))
-        if rec.get("version") == SEM_VERSION and rec.get("fingerprint") == fp and not (rec["status"] == "norm_fail" and llm):
+        retry = rec["status"] == "norm_fail" and (llm is not None or card_path.exists())
+        if rec.get("version") == SEM_VERSION and rec.get("fingerprint") == fp and not retry:
             return load_semantic(out_dir, biz)
     readme = parse_readme(readme_text)
     meta = load_meta(db_path)
     src = _Source(db_path, meta)
     try:
         roles = column_roles(readme, src.raw, table_sources(meta))
-        res = _build(src, readme, roles)
-        card_path = Path(metadata_dir or out_dir / "metadata") / f"{biz}.json"
+        res = _try_build(src, readme, roles)
         if not _ok(res) and (card_path.exists() or llm is not None):
             rec = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else \
                 build_metadata(biz, db_path, readme_text, llm, card_path)
             for attempt in range(3):
                 cand = card_roles(roles, rec.get("metadata") or {}, src.raw)
-                try:
-                    trial = _build(src, readme, cand)
-                except (KeyError, ValueError, TypeError) as e:  # a wrong mapping can break the build: a failed mapping
-                    trial = {"checks": [_check("build", False, f"{type(e).__name__}: {e}")]}
+                trial = _try_build(src, readme, cand)
                 if _ok(trial):
                     res, roles = trial, cand
                     break
@@ -659,6 +663,10 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
                 rec = build_metadata(biz, db_path, readme_text, llm, card_path, hint=f"Previous column mapping failed these checks: {failed}")
     finally:
         src.con.close()
+    if "orders" not in res:  # no mapping built: empty tables, norm_fail
+        empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
+        res = {**empty, "item_labels": {}, "cust_labels": {}, "no_items": False, "coded_items": False,
+               "coded_customers": False, "has_customers": False, "has_status": False, "checks": res["checks"]}
     O, L = res["orders"], res["lines"]
     dmin = O["d"].min() if O["d"].notna().any() else None
     dmax = O["d"].max() if O["d"].notna().any() else None

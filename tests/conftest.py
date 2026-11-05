@@ -42,11 +42,12 @@ def tiny_source(tmp_path_factory):
 
     from src.agent.data_layer import build_business_db
 
-    def make(biz: str, file: str, rows: list[dict], readme: str) -> Path:
+    def make(biz: str, file: str, rows: list[dict], readme: str, extra: dict | None = None) -> Path:
         root = tmp_path_factory.mktemp(biz)
         biz_dir = root / "data" / biz
         biz_dir.mkdir(parents=True)
-        pd.DataFrame(rows).to_csv(biz_dir / file, index=False)
+        for f, r in {file: rows, **(extra or {})}.items():
+            pd.DataFrame(r).to_csv(biz_dir / f, index=False)
         (biz_dir / "README.md").write_text(readme, encoding="utf-8")
         _write_calendar(root / "calendar.csv")
         return build_business_db(biz_dir, root / "cache", root / "calendar.csv")
