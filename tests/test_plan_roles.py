@@ -1,12 +1,17 @@
 from pathlib import Path
 
+import pytest
+
 from src.agent.data_layer import connect_ro, load_meta
 from src.plan.readme import parse_readme
 from src.plan.roles import column_roles, desc_role, norm, table_sources
 
 
 def test_parse_readme_biz102():
-    r = parse_readme(Path("data/train/data/biz_102/README.md").read_text(encoding="utf-8"))
+    path = Path("data/train/data/biz_102/README.md")
+    if not path.is_file():
+        pytest.skip("data/train is missing")
+    r = parse_readme(path.read_text(encoding="utf-8"))
     assert r["data_end"] == "2026-06-16"
     assert {"file": "DonHang_ChiTiet.xlsx", "sheet": None, "column": "Mã đơn hàng", "description": "mã đơn"} in r["columns"]
 
@@ -28,6 +33,65 @@ def test_generic_roles_by_table_kind():
     assert roles["lines"]["Giảm giá"] == "line_discount"
     assert roles["lines"]["Trạng thái"] == "status_raw"
     assert roles["orders"]["Giảm giá"] == "order_discount"
+
+
+CONV_README = """# Shop
+
+## Quy ước
+
+- Bia Hà Nội, Bia Sài Gòn bán theo thùng, 1 thùng = 24 lon.
+- **Quy đổi**: một số mặt hàng bán theo bao
+  - Gạo ST25: 1 bao = 10 kg
+"""
+
+
+def test_parse_readme_conventions_and_unit_conversions():
+    r = parse_readme(CONV_README)
+    assert [(c["title"], c["text"], c["items"]) for c in r["conventions"]] == [
+        (None, "Bia Hà Nội, Bia Sài Gòn bán theo thùng, 1 thùng = 24 lon.", []),
+        ("Quy đổi", "một số mặt hàng bán theo bao", ["Gạo ST25: 1 bao = 10 kg"]),
+    ]
+    assert r["unit_conversions"] == [
+        {"item": "Bia Hà Nội", "big_unit": "thùng", "factor": 24, "base_unit": "lon"},
+        {"item": "Bia Sài Gòn", "big_unit": "thùng", "factor": 24, "base_unit": "lon"},
+        {"item": "Gạo ST25", "big_unit": "bao", "factor": 10, "base_unit": "kg"},
+    ]
+
+
+def _readme(columns: str = "", conventions: str = "") -> dict:
+    text = "# Shop\n\n" + columns
+    if conventions:
+        text += "## Quy ước\n\n" + conventions
+    return parse_readme(text)
+
+
+def test_role_priority_description_then_convention_then_name():
+    readme = _readme(
+        "## Cột trong `A.xlsx`\n\n- **Đơn giá**: mã đơn\n\n",
+        "- **Đơn giá** là số tiền trả lần đó.\n- **Giá bán** là tổng tiền đơn.\n",
+    )
+    roles = column_roles(readme, {"t": ["Đơn giá", "Giá bán", "Giá vốn"]}, {"t": "A.xlsx"})["t"]
+    assert roles["Đơn giá"] == "order_id"  # description beats convention and name (unit_price)
+    assert roles["Giá bán"] == "order_total"  # convention beats name (price)
+    assert roles["Giá vốn"] == "cost"  # name only
+
+
+def test_convention_import_role_needs_import_id_column():
+    readme = _readme(conventions="- **Đơn giá** là giá nhập một đơn vị theo đơn vị nhập của dòng.\n")
+    tables = {"imports": ["Mã nhập hàng", "Đơn giá"], "sales": ["Mã hóa đơn", "Đơn giá"]}
+    roles = column_roles(readme, tables, {})
+    assert roles["imports"]["Đơn giá"] == "import_price"
+    assert roles["sales"]["Đơn giá"] == "unit_price"
+
+
+def test_sheet_only_description_is_found_and_sheetless_wins():
+    readme = _readme(
+        "## Cột trong `A.xlsx`, sheet `S1`\n\n- **Cột lạ**: mã đơn\n- **Cột đôi**: số lượng\n\n"
+        "## Cột trong `A.xlsx`\n\n- **Cột đôi**: mã đơn\n\n"
+        "## Cột trong `B.xlsx`, sheet `S1`\n\n- **Cột lạ**: số lượng\n"
+    )
+    roles = column_roles(readme, {"t": ["Cột lạ", "Cột đôi"]}, {"t": "A.xlsx"})["t"]
+    assert roles == {"Cột lạ": "order_id", "Cột đôi": "order_id"}
 
 
 def test_roles_biz102(train_db):
