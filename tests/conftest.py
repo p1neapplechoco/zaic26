@@ -25,3 +25,100 @@ def train_db():
         return built[biz]
 
     return get
+
+
+def _write_calendar(path: Path):
+    import datetime as dt
+
+    days = [dt.date(2026, 1, 1) + dt.timedelta(n) for n in range(365)]
+    rows = [f"{d.isoformat()},{d.isoweekday()},1,1,2026,false," for d in days]
+    path.write_text("date,weekday,lunar_day,lunar_month,lunar_year,lunar_leap,holiday\n" + "\n".join(rows) + "\n", encoding="utf-8")
+
+
+@pytest.fixture
+def tiny_source(tmp_path_factory):
+    """(biz, file, rows, readme) -> cached source DuckDB built by the real data layer."""
+    import pandas as pd
+
+    from src.agent.data_layer import build_business_db
+
+    def make(biz: str, file: str, rows: list[dict], readme: str) -> Path:
+        root = tmp_path_factory.mktemp(biz)
+        biz_dir = root / "data" / biz
+        biz_dir.mkdir(parents=True)
+        pd.DataFrame(rows).to_csv(biz_dir / file, index=False)
+        (biz_dir / "README.md").write_text(readme, encoding="utf-8")
+        _write_calendar(root / "calendar.csv")
+        return build_business_db(biz_dir, root / "cache", root / "calendar.csv")
+
+    return make
+
+
+BAD_README = """# Shop lỗi
+
+## Cột trong `BanHang.csv`
+- **Mã đơn**: mã đơn
+- **Ngày bán**: ngày bán
+- **Tên hàng**: tên hàng
+- **Số lượng**: số lượng
+- **Thành tiền**: thành tiền sau giảm
+
+## Quy ước
+- Dữ liệu có đến hết 30/06/2026.
+"""
+
+
+@pytest.fixture
+def tiny_sem_broken(tiny_source, tmp_path_factory):
+    from src.plan.semantic import build_semantic
+
+    rows = [{"Mã đơn": f"HD{i:03d}", "Ngày bán": f"0{i}/06/2026", "Tên hàng": "Bánh mì", "Số lượng": "1", "Thành tiền": "0"}
+            for i in range(1, 4)]
+    db = tiny_source("biz_bad", "BanHang.csv", rows, BAD_README)
+    return build_semantic("biz_bad", db, BAD_README, tmp_path_factory.mktemp("sem_bad"))
+
+
+@pytest.fixture(scope="session")
+def tiny_sem(tmp_path_factory):
+    import datetime as dt
+
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro
+    from src.plan.semantic import Semantic, make_profile, save_semantic, write_tables
+
+    out = tmp_path_factory.mktemp("sem_tiny")
+    ts = pd.Timestamp
+    orders = pd.DataFrame([
+        ("A", ts("2026-06-02"), 9, "completed", True, False, "anh tuan 0901234567"),
+        ("B", ts("2026-06-03"), 15, "cancelled", False, False, "lan 0911111111"),
+        ("C", ts("2026-05-20"), None, "returned", False, False, "lan 0922222222"),
+        ("D", ts("2026-06-20"), None, "completed", True, True, None),
+        ("E", ts("2026-05-10"), None, "completed", True, True, None),
+    ], columns=["order_id", "d", "hour", "status", "counted", "walk_in", "ckey"])
+    lines = pd.DataFrame([
+        ("A", "ca phe sua", "Cà phê sữa", "ly", 2, 15000, 30000, False),
+        ("A", "banh mi", "Bánh mì", "cái", 1, 15000, 15000, False),
+        ("A", "phi phuc vu", "Phí phục vụ", None, None, None, 5000, True),
+        ("B", "ca phe sua", "Cà phê sữa", "ly", 1, 40000, 40000, False),
+        ("C", "banh mi", "Bánh mì", "cái", 1, 10000, 10000, False),
+        ("D", "ca phe sua", "Cà phê sữa", "ly", 1, 99000, 99000, False),
+        ("E", "banh mi", "Bánh mì", "cái", 1, 25000, 25000, False),
+    ], columns=["order_id", "ik", "item_name", "unit", "qty", "unit_price", "amount", "service"])
+    lines = lines.merge(orders, on="order_id")
+    lines["qty_base"], lines["i_base_unit"] = lines["qty"], lines["unit"]
+    items = pd.DataFrame([("ca phe sua", "Cà phê sữa"), ("banh mi", "Bánh mì"), ("phi phuc vu", "Phí phục vụ")], columns=["ik", "label"])
+    custs = pd.DataFrame([("anh tuan 0901234567", "Anh Tuấn"), ("lan 0911111111", "Lan"), ("lan 0922222222", "Lan")], columns=["ckey", "label"])
+    path = out / "biz_tiny.sem.duckdb"
+    write_tables(path, orders, lines, items, custs)
+    con = connect_ro(path)
+    try:
+        profile = make_profile(con, has_status=True, has_customers=True, no_items=False,
+                               data_min=dt.date(2026, 5, 1), data_end=dt.date(2026, 6, 30))
+    finally:
+        con.close()
+    sem = Semantic(biz="biz_tiny", path=path, status="ok", roles={}, checks=[], data_min=dt.date(2026, 5, 1),
+                   data_end=dt.date(2026, 6, 30), coded_items=False, coded_customers=False, has_customers=True,
+                   no_items=False, profile=profile)
+    save_semantic(sem, fingerprint=None)
+    return sem

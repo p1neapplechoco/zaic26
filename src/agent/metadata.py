@@ -498,16 +498,20 @@ ATTEMPTS = ((True, 16000), (False, 8000))
 
 
 def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
-                   attempts: Sequence[Tuple[bool, int]] = ATTEMPTS, log: Callable[[str], None] = print) -> Dict:
-    """Metadata record for one business, cached at out_path; a failed build goes to <biz>.failed.json and is retried."""
+                   attempts: Sequence[Tuple[bool, int]] = ATTEMPTS, log: Callable[[str], None] = print,
+                   hint: str = "") -> Dict:
+    """Metadata record for one business, cached at out_path; a failed build goes to <biz>.failed.json and is retried.
+    A non-empty `hint` is appended to the prompt and bypasses the cache."""
     out_path = Path(out_path)
     failed_path = out_path.with_suffix(".failed.json")
-    if out_path.exists():
+    if out_path.exists() and not hint:
         cached = json.loads(out_path.read_text(encoding="utf-8"))
         if not cached.get("error"):
             return cached
     overlaps = value_overlaps(db_path)
     prompt = metadata_prompt(biz, readme, schema_profile(db_path), overlaps)
+    if hint:
+        prompt += f"\n\n# Note\n{hint}\n"
     raw, err, replies = None, None, []
     for thinking, max_tokens in attempts:
         reply = llm.chat([{"role": "user", "content": prompt}], temperature=0.0, max_tokens=max_tokens,

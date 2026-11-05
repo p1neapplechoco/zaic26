@@ -1,0 +1,679 @@
+"""Semantic layer: one business's sales as standard `orders` / `lines` tables, every rulebook convention applied once.
+
+The compiler queries only these tables. Roles come from the README (src/plan/roles.py); a metadata card or the LLM
+remaps them when health checks fail.
+"""
+import datetime as dt
+import json
+import os
+import re
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+import duckdb
+import numpy as np
+import pandas as pd
+
+from src.agent.canonical import map_status, parse_number
+from src.agent.data_layer import connect_ro, load_meta
+from src.evaluator import normalize_string
+from src.normalizer.vn_text import strip_accents
+from src.plan.readme import parse_readme
+from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
+
+SEM_VERSION = 1
+WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
+CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
+NEG_QTY = "số lượng âm"
+JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|tong|cong|ghi chu|total)\b")
+PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
+FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
+QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
+DATE_ROLES = {"ordered_at", "order_time", "created_at"}
+NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor"}
+ITEM = {"item_id", "item_name"}
+NOT_SALES = {"import_id", "payment_id", "pay_amount", "paid_at"}
+ORDER_FIELDS = list(dict.fromkeys(ORDER_LEVEL + ["created_at"]))
+SIDE_FIELDS = ["customer_id", "customer_name", "customer_group", "channel", "payment_method", "staff", "table", "order_gross"]
+CARD_ROLES = {
+    ("orders", "order_key"): "order_id", ("orders", "header_key"): "order_id", ("time", "order_date"): "ordered_at",
+    ("measures", "line_revenue"): "amount", ("measures", "quantity"): "qty", ("measures", "base_quantity"): "qty_base",
+    ("measures", "unit"): "unit", ("measures", "order_payable"): "order_total", ("dimensions", "product_name"): "item_name",
+    ("dimensions", "product_code"): "item_id", ("dimensions", "product_group"): "item_group",
+    ("dimensions", "customer_code"): "customer_id", ("dimensions", "customer_name"): "customer_name",
+    ("dimensions", "staff"): "staff", ("dimensions", "channel"): "channel", ("dimensions", "payment_method"): "payment_method",
+    ("status", "column"): "status_raw",
+}
+LINE_MATH_MIN, LINE_MATH_SHARE, ORDER_SUM_SHARE = 20, 0.97, 0.99
+_ORDER = [("order_id", "VARCHAR"), ("d", "DATE"), ("hour", "INTEGER"), ("status", "VARCHAR"), ("counted", "BOOLEAN"),
+          ("walk_in", "BOOLEAN"), ("ckey", "VARCHAR"), ("customer_group", "VARCHAR"), ("channel", "VARCHAR")]
+SCHEMA = {
+    "orders": _ORDER + [("payment_method", "VARCHAR"), ("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"),
+                        ("order_gross", "DOUBLE")],
+    "lines": _ORDER + [("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"), ("ik", "VARCHAR"), ("item_name", "VARCHAR"),
+                       ("i_group", "VARCHAR"), ("i_base_unit", "VARCHAR"), ("qty", "DOUBLE"), ("qty_base", "DOUBLE"),
+                       ("unit", "VARCHAR"), ("unit_price", "DOUBLE"), ("amount", "DOUBLE"), ("service", "BOOLEAN")],
+    "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
+    "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
+}
+
+
+@dataclass
+class Semantic:
+    biz: str
+    path: Path
+    status: str  # "ok" | "norm_fail"
+    roles: dict
+    checks: list
+    data_min: dt.date | None
+    data_end: dt.date | None
+    coded_items: bool
+    coded_customers: bool
+    has_customers: bool
+    no_items: bool
+    profile: dict
+
+    def connect(self) -> duckdb.DuckDBPyConnection:
+        return connect_ro(self.path)
+
+
+# ---------------------------------------------------------------------------
+# Values
+# ---------------------------------------------------------------------------
+
+
+def fold(v) -> str:
+    return strip_accents(normalize_string(v))
+
+
+def _text(v):
+    if not isinstance(v, str) and pd.isna(v):
+        return None
+    if isinstance(v, float) and v.is_integer():
+        return str(int(v))
+    return str(v).strip() or None
+
+
+def _umap(s: pd.Series, fn) -> pd.Series:
+    u = s.dropna().unique()
+    out = s.map(dict(zip(u, map(fn, u))))
+    return out.astype(object).where(out.notna(), None)
+
+
+def _cn(v) -> str:
+    return PHONE_TAIL.sub("", str(v)).strip()
+
+
+def _ckey(v) -> str:
+    # names differing only in spelling are one customer; a trailing phone (digits only) tells namesakes apart
+    tail = PHONE_TAIL.search(str(v))
+    return f"{fold(_cn(v))} {re.sub(r'[^0-9]', '', tail[0])}" if tail else fold(_cn(v))
+
+
+def _pm(v) -> str:
+    t = fold(v)
+    for k, pat in (("cod", r"\bcod\b|thu ho|giao hang thu"), ("debt", r"\bno\b|debt|ghi no|cong no"), ("cash", r"tien mat|cash"),
+                   ("transfer", r"chuyen khoan|transfer|ck\b|ngan hang|banking"), ("ewallet", r"\bvi\b|ewallet|momo|zalopay|vnpay")):
+        if re.search(pat, t):
+            return k
+    return t
+
+
+def _mode(keys: pd.Series, vals: pd.Series) -> dict:
+    """key -> most frequent value (ties: smallest value)."""
+    df = pd.DataFrame({"k": keys, "v": vals}).dropna()
+    if df.empty:
+        return {}
+    n = df.groupby(["k", "v"]).size().reset_index(name="n").sort_values(["k", "n", "v"], ascending=[True, False, True])
+    return dict(n.drop_duplicates("k")[["k", "v"]].itertuples(index=False))
+
+
+def _qty_cell(v) -> tuple:
+    # "2 m3" is 2 of unit m3, never 2.3 million (the generic number parser reads a trailing m as million)
+    if not isinstance(v, str):
+        try:
+            return float(v), None
+        except (TypeError, ValueError):
+            return np.nan, None
+    m = QTY_CELL.fullmatch(v)
+    p = parse_number(m[1]) if m else None
+    return (p[0], m[2]) if p else (np.nan, None)
+
+
+def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
+    if role in DATE_ROLES:
+        s = df[next(c for c in (f"{col}__date__order", f"{col}__order", f"{col}__date", col) if c in df)]
+        if pd.api.types.is_datetime64_any_dtype(s):
+            return s
+        if pd.api.types.is_numeric_dtype(s):
+            return pd.Series(pd.NaT, index=df.index, dtype="datetime64[ns]")
+        return pd.to_datetime(s.map(_text), errors="coerce", dayfirst=True, format="mixed")
+    if role in NUM_ROLES:
+        return pd.to_numeric(df[f"{col}__num" if f"{col}__num" in df else col], errors="coerce")
+    return _umap(df[col], _text)
+
+
+def _resolve(df: pd.DataFrame, troles: dict, used: dict | None = None) -> pd.DataFrame:
+    """Role-named frame: first column per role; a second order date is the creation time. `used` gets role -> column."""
+    out, used = pd.DataFrame(index=df.index), {} if used is None else used
+    for c, r in troles.items():
+        if r == "ordered_at" and r in used and "created_at" not in used:
+            r = "created_at"
+        if r not in used and c in df:
+            used[r] = c
+            if r in {"qty", "qty_base"} and not pd.api.types.is_numeric_dtype(df[c]):
+                cell = _umap(df[c], _qty_cell)
+                out[r] = pd.to_numeric(cell.map(lambda x: x[0] if x else None), errors="coerce")
+                if r == "qty":
+                    out["_qty_unit"] = cell.map(lambda x: x[1] if x else None)
+            else:
+                out[r] = _series(df, c, r)
+    if "_qty_unit" in out:
+        u = out.pop("_qty_unit")
+        out["unit"] = out["unit"].where(out["unit"].notna(), u) if "unit" in out else u
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Source tables
+# ---------------------------------------------------------------------------
+
+
+class _Source:
+    def __init__(self, db_path: Path, meta: dict):
+        self.con = connect_ro(db_path)
+        self.rows = {t["name"]: t.get("rows", 0) for t in meta["tables"]}
+        self.columns = {t: [c for c, *_ in self.con.execute(f'DESCRIBE "{t}"').fetchall()] for t in self.rows if t != "calendar"}
+        self.raw = {t: [c for c in cols if not c.startswith("_") and "__" not in c] for t, cols in self.columns.items()}
+        self._dfs: dict = {}
+
+    def df(self, t: str) -> pd.DataFrame:
+        if t not in self._dfs:
+            self._dfs[t] = self.con.execute(f'SELECT * FROM "{t}"').df()
+        return self._dfs[t]
+
+    def data(self, t: str) -> pd.DataFrame:
+        df = self.df(t)
+        return df[df["_row_kind"].eq("data")] if "_row_kind" in df else df
+
+    def calendar(self) -> tuple:
+        return self.con.execute("SELECT min(date), max(date) FROM calendar").fetchone()
+
+
+def _kinds(roles: dict, rows: dict) -> dict:
+    out = {"lines": [], "header": [], "side": [], "catalog": [], "customers": []}
+    for t, tr in roles.items():
+        r = set(tr.values())
+        if r & NOT_SALES:
+            continue
+        item = bool(r & ITEM)
+        stock_book = "stock" in r and not r & {"amount", "unit_price"}
+        if item and r & {"qty", "amount"} and ("order_id" in r or r & {"status_raw", "ordered_at", "amount"}) and not stock_book:
+            out["lines"].append(t)
+        elif "order_id" in r:
+            out["header" if "ordered_at" in r and not item else "side"].append(t)
+        elif item:
+            out["catalog"].append(t)
+        elif "customer_id" in r:
+            out["customers"].append(t)
+    for k in ("lines", "header"):
+        out[k] = sorted(out[k], key=lambda t: -rows.get(t, 0))[:1]
+    return out
+
+
+def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
+    df = src.data(t)
+    troles = dict(troles)
+    conv = None
+    if "order_id" not in troles.values():
+        heads = {norm(m[1]) for c in readme["conventions"] for m in CONV_ORDER.finditer(c["text"].lower())}
+        conv = next((c for c in src.raw[t] if norm(c) in heads), None)
+        if conv:
+            troles = {conv: "order_id", **{c: r for c, r in troles.items() if c != conv}}
+    real = "order_id" in troles.values()
+    if real and "_dup" in df:
+        df = df[~df["_dup"].fillna(False).astype(bool)]
+    used = {}
+    L = _resolve(df, troles, used)
+    has_item = L.reindex(columns=list(ITEM)).notna().any(axis=1)
+    has_qty = L.reindex(columns=["qty", "qty_base"]).notna().any(axis=1)
+    junk = pd.Series(False, index=L.index)
+    if "item_name" in L:  # voucher / shipping / total rows: no quantity, not goods (§1)
+        junk = ~has_qty & _umap(L["item_name"], lambda v: bool(JUNK_LINE.match(fold(v)))).fillna(False).astype(bool)
+    keep = has_item & ~junk
+    L, df = L[keep].copy(), df[keep]
+    grp = df["_source"].astype(str) if "_source" in df else pd.Series("", index=df.index)
+    if "_sheet" in df:
+        grp = grp + "|" + df["_sheet"].astype(str)
+    if not real:  # not written per order: every row is one sale, identical rows included (rulebook §8)
+        L["order_id"] = [f"{t}|{i}" for i in L.index]
+        return L
+    L["order_id"] = L["order_id"].where(L["order_id"].notna(), L["order_id"].groupby(grp).ffill())
+    L = L[L["order_id"].notna()]
+    grp = grp.loc[L.index]
+    if conv and (grp.groupby(L["order_id"]).nunique() > 1).any():  # sequence numbers restart per sheet
+        L["order_id"] = grp + "|" + L["order_id"]
+    lvl = [c for c in ORDER_FIELDS if c in L]
+    if lvl:
+        first = L.groupby("order_id")[lvl].transform("first")
+        for c in lvl:
+            L[c] = L[c].where(L[c].notna(), first[c])
+    # same order, every cell equal (blank order cells = the order's first line): an export error, counted once
+    raw = df.loc[L.index, [c for c in src.raw[t] if c in df]].copy()
+    for r in lvl + ["order_id"]:
+        if r in used and used[r] in raw:
+            raw[used[r]] = L[r].astype(str)
+    return L[~raw.astype(str).duplicated()]
+
+
+def _first(df: pd.DataFrame, cols: list) -> pd.DataFrame:
+    cols = [c for c in cols if c in df]
+    return df[df["order_id"].notna()].groupby("order_id", sort=False)[cols].first()
+
+
+def _line_status(L: pd.DataFrame) -> pd.Series:
+    # one returned (or cancelled) line makes the whole order returned (cancelled), rulebook §1
+    st = _umap(L["status_raw"], map_status)
+    flags = pd.DataFrame({"order_id": L["order_id"], "s": st})
+    first = flags.dropna().groupby("order_id", sort=False)["s"].first()
+    for s in ("cancelled", "returned"):
+        first.loc[flags.loc[flags["s"].eq(s), "order_id"].unique()] = s
+    return first
+
+
+def _hour(O: pd.DataFrame):
+    ts = O["ordered_at"]
+    if (ts.dt.hour > 0).any():
+        return ts.dt.hour
+    if "order_time" in O and (O["order_time"].dt.hour > 0).any():
+        return O["order_time"].dt.hour
+    if "created_at" in O:
+        c = O["created_at"]
+        if (c.dt.hour > 0).mean() > 0.5 and (c.dt.normalize() == O["d"]).mean() > 0.95:
+            return c.dt.hour
+    return None
+
+
+# ---------------------------------------------------------------------------
+# Items: labels, groups, base units, conversion factors
+# ---------------------------------------------------------------------------
+
+
+def _key(s: pd.Series, fn=None) -> pd.Series:
+    return _umap(s, fn) if fn else s.astype(object).where(s.notna(), None)
+
+
+def _lookup(kind: dict, kid: pd.Series, knm: pd.Series) -> pd.Series:
+    """Attribute by item code, else by folded item name."""
+    by_id = kid.map(lambda k: kind.get(("id", k)) if k is not None else None)
+    by_nm = knm.map(lambda k: kind.get(("nm", k)) if k is not None else None)
+    return _key(by_id.where(by_id.notna(), by_nm))
+
+
+def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
+    """id/name-keyed item attributes and unit factors from catalogs, conversion tables and README."""
+    cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}}
+
+    def put(kind, keys, value):
+        for k in keys:
+            if k[1] is not None:
+                cat[kind].setdefault(k, value)
+
+    for u in readme["unit_conversions"]:
+        k = ("nm", fold(u["item"]))
+        if u.get("factor"):
+            cat["fac"].setdefault((k, fold(u["big_unit"])), float(u["factor"]))
+        put("base", [k], fold(u["base_unit"]))
+        put("base_label", [k], u["base_unit"])
+    for t in tables:
+        tr = roles[t]
+        has_factor = "factor" in tr.values()
+        if has_factor and "big_unit" not in tr.values():
+            tr = {c: ("big_unit" if r == "unit" else r) for c, r in tr.items()}
+        elif not has_factor and "base_unit" not in tr.values():
+            tr = {c: ("base_unit" if r == "unit" else r) for c, r in tr.items()}
+        C = _resolve(src.data(t), {c: ("factor_raw" if r == "factor" else r) for c, r in tr.items()})
+        for row in C.to_dict("records"):
+            iid, nm = row.get("item_id"), row.get("item_name")
+            keys = [("id", iid), ("nm", fold(nm) if nm else None)]
+            if nm:
+                put("name", keys, nm)
+            for src_col, kind in (("item_group", "group"), ("base_unit", "base_label")):
+                if row.get(src_col):
+                    put(kind, keys, row[src_col])
+            if row.get("base_unit"):
+                put("base", keys, fold(row["base_unit"]))
+            f, big = row.get("factor_raw"), row.get("big_unit")
+            m = FACTOR_CELL.fullmatch(f) if isinstance(f, str) else None
+            if m:
+                big, f = big or m[1], m[2]
+                put("base", keys, fold(m[3]))
+                put("base_label", keys, m[3])
+            f = pd.to_numeric(str(f).replace(",", ""), errors="coerce") if f is not None else np.nan
+            if big and not np.isnan(f):
+                for k in keys:
+                    if k[1] is not None:
+                        cat["fac"].setdefault((k, fold(big)), float(f))
+    return cat
+
+
+def _items(L: pd.DataFrame, cat: dict, coded: bool) -> pd.DataFrame:
+    kid = _key(L["item_id"], _text) if "item_id" in L else pd.Series(None, index=L.index, dtype=object)
+    if "item_name" not in L:
+        L["item_name"] = None
+    L["item_name"] = L["item_name"].where(L["item_name"].notna(), kid.map(lambda k: cat["name"].get(("id", k))))
+    knm = _key(L["item_name"], fold)
+    L["ik"] = kid.where(kid.notna(), knm)
+
+    def attr(kind):
+        return _lookup(cat[kind], kid, knm)
+
+    L["i_group"] = L["item_group"].where(L["item_group"].notna(), attr("group")) if "item_group" in L else attr("group")
+    unit_f = _key(L["unit"], fold) if "unit" in L else pd.Series(None, index=L.index, dtype=object)
+    if "qty_base" not in L:
+        L["qty_base"] = np.nan
+    if "qty" in L:
+        need = L["qty_base"].isna() & L["qty"].notna()
+        base = attr("base")
+        fac = {}
+        for a, b, u, bu in set(zip(kid[need], knm[need], unit_f[need], base[need])):
+            keys = [k for k in (("id", a), ("nm", b)) if k[1] is not None]
+            f = next((cat["fac"][(k, u)] for k in keys if (k, u) in cat["fac"]), None)
+            # a unit with no conversion row is a base unit (rulebook §10), unless the catalogue names another base unit
+            fac[(a, b, u, bu)] = f if f is not None else np.nan if u and bu and bu != u else 1.0
+        f = pd.Series([fac.get(x, np.nan) for x in zip(kid, knm, unit_f, base)], index=L.index)
+        L.loc[need, "qty_base"] = L.loc[need, "qty"] * f[need]
+    L["i_base_unit"] = attr("base_label")
+    if "unit" in L and "qty" in L:
+        free = L["unit"].notna() & (L["qty"] == L["qty_base"])
+        L["i_base_unit"] = L["i_base_unit"].where(L["i_base_unit"].notna(), L["ik"].map(_mode(L.loc[free, "ik"], L.loc[free, "unit"])))
+    L["service"] = _key(L["item_name"], fold).map(lambda v: v is not None and "phi phuc vu" in v).astype(bool)
+    # coded shop: the catalogue name; else the most frequent spelling, catalogue names for items never sold
+    labels = {k: v for (kind, k), v in cat["name"].items() if kind == "id"} if coded else {}
+    for k, v in _mode(L["ik"], L["item_name"]).items():
+        labels.setdefault(k, v)
+    if not coded:
+        for (kind, k), v in cat["name"].items():
+            if kind == "nm":
+                labels.setdefault(k, v)
+    return L, labels
+
+
+# ---------------------------------------------------------------------------
+# Build
+# ---------------------------------------------------------------------------
+
+
+def _check(name, passed, detail):
+    return {"name": name, "passed": bool(passed), "detail": detail}
+
+
+def _ok(res) -> bool:
+    return all(c["passed"] for c in res["checks"])
+
+
+def _build(src: _Source, readme: dict, roles: dict) -> dict:
+    kinds = _kinds(roles, src.rows)
+    L = _lines(src, kinds["lines"][0], roles[kinds["lines"][0]], readme) if kinds["lines"] else None
+    H = _resolve(src.data(kinds["header"][0]), roles[kinds["header"][0]]) if kinds["header"] else None
+    O = _first(H, ORDER_FIELDS) if H is not None else pd.DataFrame(index=pd.Index([], name="order_id"))
+    if L is not None:
+        O = O.combine_first(_first(L, ORDER_FIELDS))
+    for t in kinds["side"]:
+        S = _first(_resolve(src.data(t), roles[t]), SIDE_FIELDS)
+        O = O.combine_first(S.reindex(O.index)) if len(S.columns) else O
+    O = O.reset_index()
+    n = len(O)
+    col = lambda c: O[c] if c in O else pd.Series(None, index=O.index, dtype=object)  # noqa: E731
+    O["ordered_at"] = pd.to_datetime(col("ordered_at"), errors="coerce")
+    for c in ("order_time", "created_at"):
+        if c in O:
+            O[c] = pd.to_datetime(O[c], errors="coerce")
+    O["d"] = O["ordered_at"].dt.normalize()
+    O["hour"] = _hour(O) if n else None
+    # status: the order's own, else from its lines; no status recorded -> completed
+    status = _umap(col("status_raw"), map_status)
+    if L is not None and "status_raw" in L:
+        status = status.where(status.notna(), O["order_id"].map(_line_status(L)))
+    has_status = bool(status.notna().any())
+    status = status.where(status.notna(), "unknown" if has_status else "completed")
+    if L is not None and "qty" in L and any(NEG_QTY in norm(c["text"]) for c in readme["conventions"]):
+        status[O["order_id"].isin(L.loc[L["qty"] < 0, "order_id"])] = "returned"
+    O["status"] = status
+    O["counted"] = ~O["status"].isin(["cancelled", "returned"])
+    # customers (rulebook §3 Xác định khách)
+    coded_c = bool(col("customer_id").notna().any())
+    named = bool(col("customer_name").notna().any())
+    cust_names = {}
+    for t in kinds["customers"]:
+        C = _resolve(src.data(t), roles[t])
+        if "customer_id" in C:
+            ids = _key(C["customer_id"], _text)
+            for c in ("customer_name", "customer_group"):
+                for k, v in zip(ids, C[c]) if c in C else []:
+                    if k and v:
+                        cust_names.setdefault(c, {}).setdefault(k, v)
+    if coded_c:
+        O["walk_in"] = col("customer_id").isna()
+        O["ckey"] = _key(col("customer_id"), _text)
+    elif named:
+        O["walk_in"] = col("customer_name").isna() | _key(col("customer_name"), fold).isin(WALK_IN)
+        O["ckey"] = _key(col("customer_name"), _ckey)
+    else:
+        O["walk_in"], O["ckey"] = False, None
+    O["ckey"] = O["ckey"].where(~O["walk_in"], None)
+    grp = col("customer_group")
+    if coded_c and "customer_group" in cust_names:
+        grp = grp.where(grp.notna(), O["ckey"].map(cust_names["customer_group"]))
+    O["customer_group"] = grp.where(~O["walk_in"], None)
+    O["pmc"] = _key(col("payment_method"), _pm)
+    O["tbl"] = col("table")
+    for c in ("channel", "payment_method", "staff", "order_gross"):
+        O[c] = col(c)
+    cust_labels = dict(cust_names.get("customer_name", {})) if coded_c else {}
+    if coded_c or named:
+        for k, v in _mode(O["ckey"], _key(col("customer_name"), _cn)).items():
+            cust_labels.setdefault(k, v)
+        for k in O["ckey"].dropna().unique():
+            cust_labels.setdefault(k, k)
+    cust_labels = {k: (_cn(v) if coded_c else v) for k, v in cust_labels.items()}
+    # lines
+    no_items = L is None
+    if L is None:  # invoice-only shop: the order's goods total is its revenue (§1)
+        L = O[["order_id"]].assign(amount=pd.to_numeric(O["order_gross"], errors="coerce").values)
+        L = L.assign(ik=None, item_name=None, i_group=None, i_base_unit=None, qty=np.nan, qty_base=np.nan, unit=None,
+                     unit_price=np.nan, service=False)
+        item_labels, coded_i = {}, False
+    else:
+        coded_i = "item_id" in L and bool(L["item_id"].notna().any())
+        if "amount" not in L:
+            disc = L["line_discount"].fillna(0) if "line_discount" in L else 0
+            L["amount"] = L["qty"] * L["unit_price"] - disc if {"qty", "unit_price"} <= set(L) else np.nan
+        L, item_labels = _items(L, _catalog(src, kinds["catalog"], roles, readme), coded_i)
+    line_cols = ["order_id", "ik", "item_name", "i_group", "i_base_unit", "qty", "qty_base", "unit", "unit_price", "amount",
+                 "service", "line_discount"]
+    order_cols = ["order_id", "d", "hour", "status", "counted", "walk_in", "ckey", "customer_group", "channel", "pmc", "staff", "tbl"]
+    lines = L.reindex(columns=line_cols).merge(O[order_cols], on="order_id", how="left")
+    for c in ("counted", "walk_in"):
+        lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
+    checks = _checks(O, lines, src.calendar(), no_items)
+    return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "checks": checks,
+            "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
+            "has_status": has_status}
+
+
+def _checks(O, lines, cal, no_items) -> list:
+    d = O["d"].dropna()
+    out = [_check("dated_orders", len(d) > 0, f"{len(d)} of {len(O)} orders dated")]
+    lo, hi = (pd.Timestamp(x) if x is not None else None for x in cal)
+    bad = int(((d < lo) | (d > hi)).sum()) if lo is not None else len(d)
+    out.append(_check("dates_in_calendar", len(d) > 0 and bad == 0, f"{bad} orders outside calendar {cal[0]}..{cal[1]}"))
+    rev = float(lines.loc[lines["counted"].fillna(False).astype(bool), "amount"].sum())
+    out.append(_check("revenue_positive", rev > 0, f"counted revenue {rev:.0f}"))
+    m = lines[["qty", "unit_price", "amount"]].notna().all(axis=1)
+    if m.sum() < LINE_MATH_MIN:
+        out.append(_check("line_math", True, f"skipped: {int(m.sum())} lines with qty, unit_price and amount"))
+    else:
+        x = lines[m]
+        share = float(((x["qty"] * x["unit_price"] - x["line_discount"].fillna(0) - x["amount"]).abs() <= 1).mean())
+        out.append(_check("line_math", share >= LINE_MATH_SHARE, f"{share:.4f} of {int(m.sum())} lines: qty*unit_price-discount=amount"))
+    g = O.set_index("order_id")["order_gross"].dropna() if "order_gross" in O else pd.Series(dtype=float)
+    if no_items or g.empty:
+        out.append(_check("order_sum", True, "skipped: no order goods total or no item lines"))
+    else:
+        s = lines.groupby("order_id")["amount"].sum()
+        both = g.index.intersection(s.index)
+        share = float(((g[both] - s[both]).abs() <= 1).mean()) if len(both) else 0.0
+        out.append(_check("order_sum", share >= ORDER_SUM_SHARE, f"{share:.4f} of {len(both)} orders: line sum = order goods total"))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Output
+# ---------------------------------------------------------------------------
+
+
+def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels) -> None:
+    path = Path(path)
+    tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
+    tmp.unlink(missing_ok=True)
+    frames = {"orders": orders, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels}
+    con = duckdb.connect(str(tmp))
+    try:
+        for name, df in frames.items():
+            schema = SCHEMA[name]
+            df = df.reindex(columns=[c for c, _ in schema]).astype(object)
+            df = df.where(df.notna(), None)
+            con.register("_src", df)
+            cols = ", ".join(f'CAST("{c}" AS {t}) AS "{c}"' for c, t in schema)
+            con.execute(f"CREATE TABLE {name} AS SELECT {cols} FROM _src")
+            con.unregister("_src")
+    finally:
+        con.close()
+    os.replace(tmp, path)
+
+
+def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, data_min, data_end) -> dict:
+    def one(sql):
+        return con.execute(sql).fetchone()[0]
+
+    def top(sql):
+        return [r[0] for r in con.execute(sql + " LIMIT 8").fetchall()]
+
+    measures = {"revenue", "order_count", "avg_order_value"}
+    if has_status:
+        measures |= {"cancel_rate", "status_count"}
+    if has_customers:
+        measures.add("customer_count")
+    if one("SELECT count(qty_base) FROM lines"):
+        measures.add("qty")
+    fields, tv = ["weekday", "order_revenue"], {}
+    if not no_items:
+        fields.append("item")
+        tv["item"] = top("SELECT label FROM (SELECT ik, count(*) n FROM lines WHERE ik IS NOT NULL AND NOT service GROUP BY ik) "
+                         "JOIN item_labels USING (ik) ORDER BY n DESC, ik")
+    if one("SELECT count(i_group) FROM lines"):
+        fields.append("item_group")
+        tv["item_group"] = top("SELECT i_group FROM lines WHERE i_group IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC, 1")
+    if has_customers:
+        fields += ["customer", "walk_in"]
+        tv["customer"] = top("SELECT label FROM (SELECT ckey, count(*) n FROM orders WHERE ckey IS NOT NULL GROUP BY ckey) "
+                             "JOIN cust_labels USING (ckey) ORDER BY n DESC, ckey")
+    for f, c in (("customer_group", "customer_group"), ("channel", "channel"), ("payment_method", "payment_method"),
+                 ("staff", "staff"), ("table", "tbl")):
+        if one(f"SELECT count({c}) FROM orders"):
+            fields.append(f)
+            tv[f] = top(f"SELECT {c} FROM orders WHERE {c} IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC, 1")
+    if one("SELECT count(hour) FROM orders"):
+        fields.append("shift")
+    if has_status:
+        fields.append("status")
+    iso = lambda x: x.isoformat() if x else None  # noqa: E731
+    return {"measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv}
+
+
+def save_semantic(sem: Semantic, fingerprint) -> None:
+    rec = asdict(sem)
+    rec.update(path=Path(sem.path).name, version=SEM_VERSION, fingerprint=fingerprint,
+               data_min=sem.data_min.isoformat() if sem.data_min else None, data_end=sem.data_end.isoformat() if sem.data_end else None)
+    Path(sem.path).with_name(f"{sem.biz}.semantic.json").write_text(json.dumps(rec, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+def load_semantic(out_dir: Path, biz: str) -> Semantic:
+    rec = json.loads((Path(out_dir) / f"{biz}.semantic.json").read_text(encoding="utf-8"))
+    date = lambda x: dt.date.fromisoformat(x) if x else None  # noqa: E731
+    return Semantic(biz=biz, path=Path(out_dir) / f"{biz}.sem.duckdb", status=rec["status"], roles=rec["roles"], checks=rec["checks"],
+                    data_min=date(rec["data_min"]), data_end=date(rec["data_end"]), coded_items=rec["coded_items"],
+                    coded_customers=rec["coded_customers"], has_customers=rec["has_customers"], no_items=rec["no_items"],
+                    profile=rec["profile"])
+
+
+def card_roles(roles: dict, card: dict, columns: dict) -> dict:
+    """README roles overlaid with the metadata card's `table.column` references."""
+    new = {t: dict(r) for t, r in roles.items()}
+    for (sec, key), role in CARD_ROLES.items():
+        ref = (card.get(sec) or {}).get(key)
+        if not isinstance(ref, str) or "." not in ref:
+            continue
+        t, c = ref.split(".", 1)
+        c = c.split("__")[0]
+        if t in new and c in columns.get(t, []):
+            new[t] = {k: v for k, v in new[t].items() if v != role and k != c}
+            new[t][c] = role
+    return new
+
+
+def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm=None, metadata_dir: Path | None = None) -> Semantic:
+    from src.agent.metadata import build_metadata
+
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fp = load_meta(db_path)["fingerprint"]
+    js, path = out_dir / f"{biz}.semantic.json", out_dir / f"{biz}.sem.duckdb"
+    if js.exists() and path.exists():
+        rec = json.loads(js.read_text(encoding="utf-8"))
+        if rec.get("version") == SEM_VERSION and rec.get("fingerprint") == fp and not (rec["status"] == "norm_fail" and llm):
+            return load_semantic(out_dir, biz)
+    readme = parse_readme(readme_text)
+    meta = load_meta(db_path)
+    src = _Source(db_path, meta)
+    try:
+        roles = column_roles(readme, src.raw, table_sources(meta))
+        res = _build(src, readme, roles)
+        card_path = Path(metadata_dir or out_dir / "metadata") / f"{biz}.json"
+        if not _ok(res) and (card_path.exists() or llm is not None):
+            rec = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else \
+                build_metadata(biz, db_path, readme_text, llm, card_path)
+            for attempt in range(3):
+                cand = card_roles(roles, rec.get("metadata") or {}, src.raw)
+                try:
+                    trial = _build(src, readme, cand)
+                except (KeyError, ValueError, TypeError) as e:  # a wrong mapping can break the build: a failed mapping
+                    trial = {"checks": [_check("build", False, f"{type(e).__name__}: {e}")]}
+                if _ok(trial):
+                    res, roles = trial, cand
+                    break
+                if llm is None or attempt == 2:
+                    break
+                failed = "; ".join(f"{c['name']} ({c['detail']})" for c in trial["checks"] if not c["passed"])
+                rec = build_metadata(biz, db_path, readme_text, llm, card_path, hint=f"Previous column mapping failed these checks: {failed}")
+    finally:
+        src.con.close()
+    O, L = res["orders"], res["lines"]
+    dmin = O["d"].min() if O["d"].notna().any() else None
+    dmax = O["d"].max() if O["d"].notna().any() else None
+    ends = [x for x in (dmax.date() if dmax is not None else None, dt.date.fromisoformat(readme["data_end"]) if readme["data_end"] else None) if x]
+    data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
+    labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
+    write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"))
+    con = connect_ro(path)
+    try:
+        profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end)
+    finally:
+        con.close()
+    sem = Semantic(biz=biz, path=path, status="ok" if all(c["passed"] for c in res["checks"]) else "norm_fail", roles=roles,
+                   checks=res["checks"], data_min=data_min, data_end=data_end, coded_items=res["coded_items"],
+                   coded_customers=res["coded_customers"], has_customers=res["has_customers"], no_items=res["no_items"],
+                   profile=profile)
+    save_semantic(sem, fp)
+    return sem
