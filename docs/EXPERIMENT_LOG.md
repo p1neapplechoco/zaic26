@@ -17,10 +17,12 @@ Metric reminder: `PA = (correct - wrong) / N`; abstain = 0. With `A` answered qu
 | 2 | 2026-11-03 | agent + canonical data layer, no thinking, logistic gate | 0.368 | **0.069** | 557 | 313 / 244 | 56% |
 | 3 | 2026-11-04 | run 2 + full thinking (1 sample) + bare TYPE/VALUE parse fix, gate fit on full-thinking CAL | 0.595 | **0.184** | 920 | 552 / 368 | 60% |
 | 4 | 2026-11-04 | run 2 data/prompt + LoRA v2 (fixed labels), thinking off, 2 samples, logistic gate | 0.493 | **0.084** | 680 | 382 / 298 | 56% |
+| 5 | 2026-11-05 | run 3 + business metadata card (`full_thinking_meta`), 1 sample, logistic gate | 0.624 | **0.164** | 894 | 529 / 365 | 59% |
 
 Submission files: run 1 → `submissions/baseline/public_submission.jsonl`;
 run 2 → `submissions/baseline_data_preparation/public_submission.jsonl` (+ `submission_info.json` with the gate weights);
-run 3 → `submissions/baseline_data_preparation_full_thinking/`; run 4 → `submissions/baseline_data_preparation_lora/`.
+run 3 → `submissions/baseline_data_preparation_full_thinking/`; run 4 → `submissions/baseline_data_preparation_lora/`;
+run 5 → `submissions/baseline_data_preparation_full_thinking_metadata/`.
 
 ---
 
@@ -193,6 +195,39 @@ incl. 2 samples (full thinking: 11985 s) — 14× faster.
 **Takeaway.** Fine-tuning works (0.368 → 0.493 DEV at thinking-off cost), but on public the fast model loses to full
 thinking by 0.10. Its trajectories came from thinking-off base runs on the current data layer, so it inherits their
 errors; next candidates are SFT on full-thinking trajectories and the order-id / order-view data-layer work (R1/R2).
+
+---
+
+## Run 5 — full thinking + business metadata (PA 0.164)
+
+**Setup.** `notebooks/molab_train_infer.py`, arm `full_thinking_meta` (`AgentConfig(thought_mode="full", metadata=True)`):
+stage 1b builds one metadata card per business with full-thinking Gemma (`src/agent/metadata.py`, `max_tokens=12000`,
+2 attempts), added to the system prompt. Selected: logistic gate, threshold 0.4, CAL OOF PA 0.764; DEV PA 0.624.
+
+**Result.** 894 answered → 529 correct / 365 wrong (precision 59%); run 3 was 552 / 368 (60%).
+
+**Diagnosis (2026-11-05)** — *verified*, `scripts/diagnostics/meta_compare.py` (output `outputs/diag/meta_compare.txt`):
+- **The metadata was mostly never built.** 23/30 cards failed: both attempts hit the 12000-token limit inside the
+  thinking block (`finish_reason=length`, empty content) → `error: no JSON object found`, card = `industry: other`.
+  Built only for train biz_104, 125, 127 and public dev_002, 009, 010. Failed records are cached on
+  disk, so rerunning the notebook does not retry them; the retry turn after a length cut-off is also useless.
+- So run 5 ≈ run 3 with a near-empty card. Reference check on the 91 auto-checkable public questions: 74 / 17
+  (run 3: 75 / 15). Public answers agree with run 3 on 57–100% per business (lowest dev_014/013/011, as before).
+- The DEV gain (0.592 → 0.622 ungated) is confounded: run 3's DEV records predate the bare `TYPE:/VALUE:` parse fix.
+  Of the 3 DEV/CAL businesses with a real card: biz_104 +0.067, biz_127 −0.026, biz_125 −0.050 (40 q).
+- −0.020 on public (≈ 10 net answers) is within run-to-run noise for ~20% of answers changing.
+
+**Takeaway.** The metadata approach is untested, not refuted. Needs: a larger budget or thinking off for the card
+(the card content is short; the thinking is what overflows), no caching of failed builds, and a DEV rerun of
+`full_thinking` with the parse fix as the paired baseline.
+
+**Fix (2026-11-05).** `build_metadata` now tries thinking with 16000 tokens, then thinking off (8000); failed builds go
+to `<biz>.failed.json` and are retried on the next run; the pipeline ignores failed cards. Stage 1b rebuilds every
+missing/failed card each run; the fixed cards run as arm `full_thinking_meta2`; stage 5 adds ungated CAL PA (all CAL runs
+post-date the parse fix).
+
+**Decision (2026-11-05).** Metadata approach dropped; not rerun. The code stays, off by default (`SUBMIT_ARMS` default
+is back to `base,full_thinking`).
 
 ---
 

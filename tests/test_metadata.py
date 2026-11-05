@@ -91,6 +91,20 @@ def test_build_metadata_validates_verifies_and_links(ledger, tmp_path):
     assert build_metadata("biz_l", dbs["biz_l"], "", llm, out, log=lambda s: None) == rec and llm.calls == 2
 
 
+def test_failed_build_is_not_cached_and_retried(ledger, tmp_path):
+    root, dbs = ledger
+    out = tmp_path / "meta" / "biz_l.json"
+    out.parent.mkdir(parents=True)
+    out.write_text(json.dumps({"error": "no JSON object found", "card": "industry: other", "entities": []}))
+    bad = ScriptedLLM(["thinking ran out"])
+    rec = build_metadata("biz_l", dbs["biz_l"], "", bad, out, log=lambda s: None)
+    assert rec["error"] and bad.calls == 2 and not out.exists() and out.with_suffix(".failed.json").exists()
+    assert Pipeline(root, dbs, bad, tmp_path / "prompts", metadata_dir=out.parent).business_metadata("biz_l") is None
+    good = ScriptedLLM([json.dumps(LLM_JSON, ensure_ascii=False)])
+    assert not build_metadata("biz_l", dbs["biz_l"], "", good, out, log=lambda s: None)["error"]
+    assert good.calls == 1 and out.exists() and not out.with_suffix(".failed.json").exists()
+
+
 def test_pipeline_uses_metadata_only_when_enabled(ledger, tmp_path):
     root, dbs = ledger
     build_metadata("biz_l", dbs["biz_l"], "", ScriptedLLM([json.dumps(LLM_JSON, ensure_ascii=False)]),

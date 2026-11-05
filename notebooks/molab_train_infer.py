@@ -150,7 +150,7 @@ def _(Path, ROOT, os):
     OUTPUT_REPO = os.environ.get("OUTPUT_REPO", "pineapplechoco/zaic26-molab-outputs")
     ALL_ARMS = ["base", "q_raw", "q_normalized", "thought", "full_thinking", "no_grounding"]
     ARMS = [a for a in os.environ.get("ARMS", ",".join(ALL_ARMS)).split(",") if a]
-    SUBMIT_ARMS = [a for a in os.environ.get("SUBMIT_ARMS", "base,full_thinking,full_thinking_meta").split(",") if a]
+    SUBMIT_ARMS = [a for a in os.environ.get("SUBMIT_ARMS", "base,full_thinking").split(",") if a]
     DEV_LIMIT = int(os.environ.get("DEV_LIMIT", "0"))
     SFT_LIMIT = int(os.environ.get("SFT_LIMIT", "0"))
     WORKERS = int(os.environ.get("WORKERS", "32"))
@@ -158,7 +158,8 @@ def _(Path, ROOT, os):
     SKIP_LORA = os.environ.get("SKIP_LORA", "0") == "1"
     N_SAMPLES = 2
     # A second full-thinking sample added +0.004 DEV PA (logistic gate, leave-one-business-out) for 2x the time.
-    ARM_SAMPLES = {a: 1 if a.startswith("full_thinking") else N_SAMPLES for a in ALL_ARMS + ["meta", "full_thinking_meta"]}
+    ARM_SAMPLES = {a: 1 if a.startswith("full_thinking") else N_SAMPLES
+                   for a in ALL_ARMS + ["meta", "full_thinking_meta", "full_thinking_meta2"]}
     SFT_TEMPERATURE = 0.8
     VLLM_PORT = 8000
     MAX_MODEL_LEN = 65536
@@ -450,6 +451,8 @@ def _(PUBLIC_DBS, PUBLIC_DIR, TRAIN_DBS, TRAIN_DIR, WORK):
         "no_grounding": AgentConfig(grounding=False),
         "meta": AgentConfig(metadata=True),
         "full_thinking_meta": AgentConfig(thought_mode="full", metadata=True),
+        # Same config; run 5's `full_thinking_meta` ran with 23/30 cards missing, so its records are kept apart.
+        "full_thinking_meta2": AgentConfig(thought_mode="full", metadata=True),
     }
     METADATA_DIR = WORK / "metadata"
 
@@ -467,36 +470,40 @@ def _(PUBLIC_DBS, PUBLIC_DIR, TRAIN_DBS, TRAIN_DIR, WORK):
 
 @app.cell
 def _(ARMS, ARM_CONFIGS, CAL_BIZ, DEV_BIZ, METADATA_DIR, MODEL_ID, PUBLIC_DBS, PUBLIC_DIR, SUBMIT_ARMS, TRAIN_DBS,
-      TRAIN_DIR, WORKERS, json, mark_done, mo, stage_done, start_server):
-    # Stage 1b: business metadata, built once per business with full thinking, before any arm that uses it.
+      TRAIN_DIR, WORKERS, json, mo, start_server, sync):
+    # Stage 1b: business metadata, built once per business, before any arm that uses it. Failed cards are retried.
     import pandas as _pd
 
     from src.agent.metadata import build_split_metadata
 
+    def _record(split, biz):
+        p = METADATA_DIR / split / f"{biz}.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+
     _needed = any(ARM_CONFIGS[a].metadata for a in [*ARMS, *SUBMIT_ARMS] if a in ARM_CONFIGS)
     _jobs = [("train", TRAIN_DIR, TRAIN_DBS, DEV_BIZ + CAL_BIZ), ("public_test", PUBLIC_DIR, PUBLIC_DBS, sorted(PUBLIC_DBS))]
-    if _needed and not stage_done("metadata"):
-        _llm = start_server(MODEL_ID, timeout=1800)  # one long full-thinking reply per business
-        _built = {}
-        for _split, _dir, _dbs, _bizs in _jobs:
-            _built[_split] = build_split_metadata(_dir, _dbs, _bizs, _llm, METADATA_DIR / _split, workers=min(WORKERS, 16))
-        _missing = [b for _split, _, _, _bizs in _jobs for b in _bizs if b not in _built[_split]]
-        if _missing:
-            print("metadata missing for", _missing, "- rerun the notebook to retry them")
-        else:
-            mark_done("metadata", {s: len(v) for s, v in _built.items()})
+    _todo = {s: [b for b in bizs if not (_record(s, b) and not _record(s, b)["error"])] for s, _, _, bizs in _jobs}
+    if _needed and any(_todo.values()):
+        _llm = start_server(MODEL_ID, timeout=1800)  # one long reply per business
+        for _split, _dir, _dbs, _ in _jobs:
+            if _todo[_split]:
+                build_split_metadata(_dir, _dbs, _todo[_split], _llm, METADATA_DIR / _split, workers=min(WORKERS, 16))
+        sync(force=True, message="business metadata")
     _rows = []
     for _split, _, _, _bizs in _jobs:
         for _b in _bizs:
-            _p = METADATA_DIR / _split / f"{_b}.json"
-            if _p.exists():
-                _r = json.loads(_p.read_text(encoding="utf-8"))
-                _rows.append({"split": _split, "business": _b, "industry": _r["metadata"].get("industry"),
-                              "checks_passed": sum(c["passed"] for c in _r["checks"]), "checks": len(_r["checks"]),
-                              "rejected_refs": len(_r["rejected_refs"]), "entity_links": len(_r["entities"]),
-                              "error": _r["error"]})
+            _r = _record(_split, _b)
+            _rows.append({"split": _split, "business": _b, "built": bool(_r and not _r["error"]),
+                          "industry": _r and _r["metadata"].get("industry"),
+                          "thinking": _r and _r["replies"][-1].get("thinking"),
+                          "checks_passed": _r and sum(c["passed"] for c in _r["checks"]), "checks": _r and len(_r["checks"]),
+                          "rejected_refs": _r and len(_r["rejected_refs"]), "entity_links": _r and len(_r["entities"])})
+    _df = _pd.DataFrame(_rows)
+    _missing = _df[~_df.built].business.tolist() if _needed else []
+    if _missing:
+        print("no card for", _missing, "(see <biz>.failed.json); arms run without a card there, rerun to retry")
     METADATA_READY = True
-    mo.vstack([mo.md("## Business metadata"), _pd.DataFrame(_rows)]) if _rows else mo.md("(no business metadata built)")
+    mo.vstack([mo.md("## Business metadata"), _df]) if _needed else mo.md("(no arm uses business metadata)")
     return (METADATA_READY,)
 
 
@@ -599,9 +606,12 @@ def _(ARM_SAMPLES, LORA_DONE, LORA_NAME, MERGED_DIR, SUBMIT_ARMS, WORK, cal_file
         _key = f"{_model}/{_arm}"
         GATES[_key] = {"default": DEFAULT_GATE, "hand_rules_from_cal": tune_gate(_cal)["rules"],
                        "logistic_from_cal": fit_calibrator(_cal)}
+        # Ungated CAL PA: every candidate's CAL run is recent, unlike some older DEV records.
+        _cal_pa = sum(r.get("correct") or 0 for r in _cal) / len(_cal)
         for _gname, _rules in GATES[_key].items():
             _s = summarize(scored(_dev, _rules)).iloc[0].to_dict()
-            _rows.append({"model": _model, "arm": _arm, "n_samples": ARM_SAMPLES[_arm], "gate": _gname, **_s})
+            _rows.append({"model": _model, "arm": _arm, "n_samples": ARM_SAMPLES[_arm], "gate": _gname, **_s,
+                          "CAL_PA_ungated": _cal_pa})
     GATE_TABLE = pd.DataFrame(_rows)
     _best = GATE_TABLE.sort_values("PA", ascending=False).iloc[0]
     BEST = {"model": _best["model"], "arm": _best["arm"], "n_samples": int(_best["n_samples"]),

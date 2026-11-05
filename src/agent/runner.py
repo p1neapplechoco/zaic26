@@ -140,6 +140,7 @@ class Pipeline:
             if biz not in self._business_meta:
                 p = self.metadata_dir / f"{biz}.json" if self.metadata_dir else None
                 rec = json.loads(p.read_text(encoding="utf-8")) if p and p.exists() else None
+                rec = None if rec and rec.get("error") else rec
                 self._business_meta[biz] = rec
                 self._links[biz] = EntityLinks(rec["entities"] if rec else [])
             return self._business_meta[biz]

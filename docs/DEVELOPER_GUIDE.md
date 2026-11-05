@@ -244,7 +244,7 @@ to evaluate new gate rules.
 - Progress is mirrored to the private repo `pineapplechoco/zaic26-molab-outputs` every ~5 min and after each
   stage; rerunning after a timeout restores it and skips finished stages (`runs/stages.json`). To redo a stage,
   delete its key from `stages.json` (and its output files) in the HF repo.
-- Env knobs: `ARMS`, `SUBMIT_ARMS` (submission candidates, default `base,full_thinking,full_thinking_meta`; full thinking runs 1 sample;
+- Env knobs: `ARMS`, `SUBMIT_ARMS` (submission candidates, default `base,full_thinking`; full thinking runs 1 sample;
   `meta` / `full_thinking_meta` add the business metadata), `DEV_LIMIT`, `SFT_LIMIT` (questions per business for quick runs), `WORKERS`,
   `RUN_PUBLIC`, `SKIP_LORA`, `OUTPUT_REPO`, `DEV_BIZ`, `CAL_BIZ`, `MODEL_ID`.
 - vLLM is started by the notebook with `VLLM_USE_FLASHINFER_SAMPLER=0` (FlashInfer JIT fails on molab).

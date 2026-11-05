@@ -493,23 +493,31 @@ def render_link(link: Dict) -> str:
 # ---------------------------------------------------------------------------
 
 
-def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path, thinking: bool = True,
-                   max_tokens: int = 12000, log: Callable[[str], None] = print) -> Dict:
-    """Metadata record for one business, cached at out_path (delete the file to rebuild)."""
+# (thinking, max_tokens) per attempt. Run 5: with thinking, 23/30 replies hit 12000 tokens before any JSON.
+ATTEMPTS = ((True, 16000), (False, 8000))
+
+
+def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
+                   attempts: Sequence[Tuple[bool, int]] = ATTEMPTS, log: Callable[[str], None] = print) -> Dict:
+    """Metadata record for one business, cached at out_path; a failed build goes to <biz>.failed.json and is retried."""
     out_path = Path(out_path)
+    failed_path = out_path.with_suffix(".failed.json")
     if out_path.exists():
-        return json.loads(out_path.read_text(encoding="utf-8"))
+        cached = json.loads(out_path.read_text(encoding="utf-8"))
+        if not cached.get("error"):
+            return cached
     overlaps = value_overlaps(db_path)
-    messages = [{"role": "user", "content": metadata_prompt(biz, readme, schema_profile(db_path), overlaps)}]
+    prompt = metadata_prompt(biz, readme, schema_profile(db_path), overlaps)
     raw, err, replies = None, None, []
-    for _ in range(2):
-        reply = llm.chat(messages, temperature=0.0, max_tokens=max_tokens, thinking=thinking, seed=7)
-        replies.append({k: reply.get(k) for k in ("content", "finish_reason", "completion_tokens", "latency_s")})
+    for thinking, max_tokens in attempts:
+        reply = llm.chat([{"role": "user", "content": prompt}], temperature=0.0, max_tokens=max_tokens,
+                         thinking=thinking, seed=7)
+        replies.append({"thinking": thinking, **{k: reply.get(k) for k in ("content", "finish_reason", "completion_tokens", "latency_s")}})
         raw, err = extract_json(reply["content"])
         if raw is not None:
             break
-        messages += [{"role": "assistant", "content": reply["content"]},
-                     {"role": "user", "content": f"That was not one valid JSON object ({err}). Reply with the JSON object only."}]
+        if reply.get("finish_reason") == "length":
+            err = f"{err} (cut off at {max_tokens} tokens)"
     meta, rejected = validate(raw or {}, table_columns(db_path))
     checks = verify(meta, db_path)
     links = entity_links(meta, db_path)
@@ -517,7 +525,13 @@ def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path, th
               "entities": links, "overlaps": overlaps, "error": err if raw is None else None, "replies": replies,
               "card": render_card(meta, checks, links)}
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(record, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    text = json.dumps(record, ensure_ascii=False, indent=1, default=str)
+    if raw is None:
+        out_path.unlink(missing_ok=True)
+        failed_path.write_text(text, encoding="utf-8")
+    else:
+        failed_path.unlink(missing_ok=True)
+        out_path.write_text(text, encoding="utf-8")
     n_ok = sum(c["passed"] for c in checks)
     log(f"[metadata] {biz}: {n_ok}/{len(checks)} checks passed, {len(rejected)} refs rejected, {len(links)} entity links"
         + (f", ERROR {err}" if raw is None else ""))
@@ -525,7 +539,8 @@ def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path, th
 
 
 def build_split_metadata(split_dir: Path, db_paths: Dict[str, Path], business_ids: Sequence[str], llm, out_dir: Path,
-                         workers: int = 8, thinking: bool = True, log: Callable[[str], None] = print) -> Dict[str, Dict]:
+                         workers: int = 8, attempts: Sequence[Tuple[bool, int]] = ATTEMPTS,
+                         log: Callable[[str], None] = print) -> Dict[str, Dict]:
     """Metadata for several businesses of one split, built concurrently; a failed business is logged and left out."""
     lock = threading.Lock()
     out: Dict[str, Dict] = {}
@@ -534,7 +549,7 @@ def build_split_metadata(split_dir: Path, db_paths: Dict[str, Path], business_id
         readme = Path(split_dir) / "data" / biz / "README.md"
         try:
             rec = build_metadata(biz, db_paths[biz], readme.read_text(encoding="utf-8") if readme.exists() else "",
-                                 llm, Path(out_dir) / f"{biz}.json", thinking=thinking, log=log)
+                                 llm, Path(out_dir) / f"{biz}.json", attempts=attempts, log=log)
         except Exception as e:  # one business must not stop the others; rerunning retries it
             log(f"[metadata] {biz} failed: {type(e).__name__}: {e}")
             return

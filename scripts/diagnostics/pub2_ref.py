@@ -15,8 +15,11 @@ dbs = prepare_split(SPLIT, CACHE, workers=4)
 f = lambda s: re.sub(r"\s+", " ", strip_accents(str(s)).lower()).strip()
 qs = {q["id"]: q for q in read_jsonl(SPLIT / "questions.jsonl")}
 enc = json.loads(Path("outputs/molab_runs/encoded_public.json").read_text())
-sub = {s["id"]: s for s in map(json.loads, open("submissions/baseline_data_preparation/public_submission.jsonl"))}
-recs = {r["id"]: r for r in read_jsonl("outputs/molab_runs/agent/base/public.jsonl")}
+# usage: pub2_ref.py [submission.jsonl] [records.jsonl]
+SUB = sys.argv[1] if len(sys.argv) > 1 else "submissions/baseline_data_preparation/public_submission.jsonl"
+REC = sys.argv[2] if len(sys.argv) > 2 else "outputs/molab_runs/agent/base/public.jsonl"
+sub = {s["id"]: s for s in map(json.loads, open(SUB))}
+recs = {r["id"]: r for r in read_jsonl(REC)}
 
 ROLE = [("amount", ("thanh tien sau giam", "tien hang cua don", "thanh tien dong")), ("date", ("ngay ban", "thoi diem dat don", "ngay dat")),
         ("status", ("trang thai don",)), ("order", ("ma don", "ma hoa don"))]
