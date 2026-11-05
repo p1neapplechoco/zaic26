@@ -1,0 +1,21 @@
+from pathlib import Path
+
+from src.plan.rules import changed_refs, enabled_measures
+from src.plan.schema import MVP_MEASURES
+
+TRAIN = Path("data/train/rulebook.md").read_text(encoding="utf-8")
+
+
+def test_train_rulebook_enables_all_mvp():
+    assert enabled_measures(TRAIN) == MVP_MEASURES
+
+
+def test_edited_row_disables_dependents():
+    edited = TRAIN.replace("đơn **không huỷ** và **không trả hàng**", "đơn **không huỷ**")
+    assert "revenue" not in enabled_measures(edited)
+    assert any("Đơn tính vào doanh thu" in r for r in changed_refs(edited))
+
+
+def test_public_changed_rows_listed():
+    pub = Path("data/public_test/rulebook.md").read_text(encoding="utf-8")
+    assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(pub))

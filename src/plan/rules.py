@@ -1,0 +1,123 @@
+import hashlib
+import json
+import re
+import unicodedata
+from pathlib import Path
+
+SEP = " :: "
+PREAMBLE = "preamble"
+HASHES_JSON = Path(__file__).with_name("rule_hashes.json")
+_SEPARATOR = re.compile(r"^\s*:?-{2,}:?\s*$")
+_BULLET = re.compile(r"^\s*[-*]\s+\*\*(.+?):?\*\*:?\s*(.*)$")
+
+
+def h12(text: str) -> str:
+    t = " ".join(unicodedata.normalize("NFC", text).split())
+    return hashlib.sha256(t.encode("utf-8")).hexdigest()[:12]
+
+
+def parse_rulebook(text: str) -> dict:
+    """{section: {"hash", "text", "rows": {label: {"hash", "text"}}}}; headings of level >= 2 are sections, text before the first is "preamble"."""
+    secs: dict[str, dict] = {}
+    cur, table = PREAMBLE, []
+
+    def open_section(name):
+        if name in secs:
+            raise ValueError(f"duplicate section heading {name!r}")
+        secs[name] = {"lines": [], "rows": {}}
+
+    def add_row(label, body):
+        rows = secs[cur]["rows"]
+        if label in rows:
+            raise ValueError(f"duplicate row {label!r} in section {cur!r}")
+        rows[label] = {"hash": h12(f"{label} | {body}"), "text": body}
+
+    def flush():
+        body = table[2:] if len(table) >= 2 and all(_SEPARATOR.match(c) for c in table[1]) else table
+        for cells in body:
+            add_row(cells[0], " | ".join(cells[1:]))
+        table.clear()
+
+    open_section(PREAMBLE)
+    for line in text.splitlines():
+        m = re.match(r"^(#{1,6})\s+(.*\S)\s*$", line)
+        if m:
+            flush()
+            if len(m[1]) == 1:
+                continue
+            cur = m[2].strip()
+            open_section(cur)
+            continue
+        secs[cur]["lines"].append(line)
+        if line.lstrip().startswith("|"):
+            table.append([c.strip() for c in line.strip().strip("|").split("|")])
+            continue
+        flush()
+        if b := _BULLET.match(line):
+            add_row(b[1].strip(), b[2].strip())
+    flush()
+    return {n: {"hash": h12("\n".join(s["lines"])), "text": "\n".join(s["lines"]).strip(), "rows": s["rows"]}
+            for n, s in secs.items()}
+
+
+def hashes(parsed: dict) -> dict[str, str]:
+    out = {}
+    for n, s in parsed.items():
+        out[n] = s["hash"]
+        out.update({f"{n}{SEP}{r}": v["hash"] for r, v in s["rows"].items()})
+    return out
+
+
+S1, S2, S3, S8, S9, S10 = ("1. Đơn hàng và doanh thu", "2. Thời gian", "3. Xếp hạng", "8. Cách ghi trong file",
+                           "9. Đáp án và chấm điểm", "10. Từ ngữ")
+
+
+def _r(section, row):
+    return f"{section}{SEP}{row}"
+
+
+# every period kind of src/plan/periods.py reads one of these rows
+TIME_REFS = [_r(S2, row) for row in (
+    "Ngày X, hôm nay, hôm qua", "Đến hết ngày X, tính đến hôm nay", "Từ X đến Y, nhóm X–Y", "N ngày gần nhất", "Tuần",
+    "Tháng M/Y", "Tháng này", "Từ đầu năm, từ đầu năm tới nay", "Tháng M, quý Q không ghi năm", "Tết năm Y, dịp Tết, mùa Tết")]
+
+_MEASURE_ROWS = {
+    "revenue": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn tính vào doanh thu"), _r(S1, "Doanh thu một đơn"),
+                _r(S1, "Bán được bao nhiêu tiền, thu về bao nhiêu tiền"), _r(S3, "Mặt hàng")],
+    "order_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S1, "Đơn tính vào doanh thu"), _r(S3, "Mặt hàng")],
+    "avg_order_value": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Doanh thu một đơn"), _r(S3, "Giá trị trung bình một đơn"),
+                        _r(S9, "Làm tròn")],
+    "cancel_rate": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Tỉ lệ đơn huỷ trong kỳ"), _r(S1, "Đơn bị huỷ")],
+    "status_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn bị huỷ"), _r(S8, "Trạng thái đơn")],
+    "customer_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S3, "Xác định khách")],
+    "qty": [_r(S1, "Đơn thuộc kỳ nào"), _r(S3, "Bán chạy"), _r(S3, "Bán được bao nhiêu <đơn vị>"), _r(S3, "Mặt hàng"),
+            _r(S10, "Đơn vị cơ bản, đơn vị lớn")],
+}
+
+MEASURE_RULES: dict[str, list[str]] = {
+    m: sorted({PREAMBLE, *TIME_REFS, *rows}) for m, rows in _MEASURE_ROWS.items()
+}
+
+
+def freeze(train_rulebook: Path, out: Path) -> None:
+    h = hashes(parse_rulebook(Path(train_rulebook).read_text(encoding="utf-8")))
+    Path(out).write_text(json.dumps({"train": h, "compatible": []}, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+                         encoding="utf-8")
+
+
+def _accepted() -> dict[str, set[str]]:
+    data = json.loads(HASHES_JSON.read_text(encoding="utf-8"))
+    ok = {ref: {h} for ref, h in data["train"].items()}
+    for c in data["compatible"]:
+        ok.setdefault(c["ref"], set()).add(c["hash"])
+    return ok
+
+
+def enabled_measures(rulebook_text: str) -> set[str]:
+    cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
+    return {m for m, refs in MEASURE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
+
+
+def changed_refs(rulebook_text: str) -> list[str]:
+    cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
+    return sorted(r for r, h in cur.items() if h not in ok.get(r, ()))
