@@ -26,6 +26,17 @@ def test_period_outside_data_is_unanswerable(tiny_sem):
     assert ev(tiny_sem, {"type": "number", "measure": "revenue", "period": {"kind": "year", "year": 2020}})["type"] == "unanswerable"
 
 
+def test_period_after_today_inside_the_data_is_unanswerable(tiny_sem, import_sem):
+    names = NameIndex.from_semantic(tiny_sem)
+    for m in ("revenue", "order_count"):   # data runs to 2026-06-30 and has June orders
+        r = evaluate({"type": "number", "measure": m, "period": {"kind": "month", "month": "2026-06"}}, tiny_sem, names, "2026-05-31", None)
+        assert r["type"] == "unanswerable"
+    assert ev(tiny_sem, {"type": "number", "measure": "revenue", "period": {"kind": "day", "date": "2026-06-20"}})["type"] == "unanswerable"
+    sem = import_sem("slips")
+    late = {"type": "number", "measure": "import_total", "period": {"kind": "range", "from": "2026-06-10", "to": "2026-06-30"}}
+    assert evaluate(late, sem, NameIndex.from_semantic(sem), "2026-06-05", None)["type"] == "unanswerable"
+
+
 def test_ranking_ties_by_key(tiny_sem):
     r = ev(tiny_sem, {"type": "list", "measure": "order_count", "by": "day", "period": {"kind": "all"}, "pick": {"k": 2, "output": "key"}})
     assert r["answer"] == ["2026-05-10", "2026-06-02"]   # one counted order each: tie broken by key

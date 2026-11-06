@@ -50,6 +50,7 @@ def _span(c: _Ctx, rng, m: str):
         hi = max(hi, last) if hi else last
     if lo is None or hi is None:
         raise ExecError("shop has no dated orders")
+    hi = min(hi, c.as_of)  # records after today have not happened yet
     if e < lo or (s is not None and s > hi):
         raise Unanswerable(f"period {s}..{e} outside data range {lo}..{hi}")
 
