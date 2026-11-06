@@ -48,6 +48,20 @@ def test_payment_method_absent_is_error(tiny_sem):
         ix.resolve("payment_method", "Tiền mặt")
 
 
+def test_supplier_exact_then_folded(import_sem):
+    ix = NameIndex.from_semantic(import_sem("slips"))
+    assert ix.resolve("supplier", "Công ty An Phát") == ["Công ty An Phát"]
+    assert ix.resolve("supplier", "cong ty hoa binh") == ["Công ty Hòa Bình"]
+    with pytest.raises(PlanError, match="not found"):
+        ix.resolve("supplier", "Công ty Lạ")
+
+
+def test_imported_items_resolve_to_the_sales_key(import_sem):
+    ix = NameIndex.from_semantic(import_sem("slips"))
+    assert ix.resolve("item", "Sữa tươi") == ["sua tuoi"]
+    assert ix.resolve("item", "banh quy") == ["banh quy"]   # imported, never sold
+
+
 def _build(tmp_path, items, custs, orders, coded_i=False, coded_c=False):
     import datetime as dt
 

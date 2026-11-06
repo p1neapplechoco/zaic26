@@ -14,6 +14,11 @@
    "hash": "33b805394e6a",
    "reason": "matches: with no status_raw column semantic.py _build maps the note role with map_status per line (cancelled/returned on any line wins, unknown -> completed) and has_status = any non-completed note",
    "ref": "8. Cách ghi trong file :: Sổ không có cột trạng thái"
+  },
+  {
+   "hash": "100023d8865a",
+   "reason": "matches: import_count by supplier counts non-cancelled import slips (compiler._import), the public row's rule",
+   "ref": "5. Kho, nhập hàng, giá vốn :: Nhà cung cấp chính"
   }
  ],
  "train": {

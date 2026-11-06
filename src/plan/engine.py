@@ -8,13 +8,13 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from src.agent.answers import coerce_answer
 from src.plan import periods as P
-from src.plan.compiler import ExecError, Query, Unanswerable, available, compile_value, run
+from src.plan.compiler import IMPORT, ExecError, Query, Unanswerable, available, compile_value, run
 from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
-MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected"}
-COUNTS = {"order_count", "status_count", "customer_count"}
+MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price"}
+COUNTS = {"order_count", "status_count", "customer_count", "import_count"}
 # state at the end of a day: no period means until today
 STATE = {"debt_left", "debt_age"}
 NON_NEGATIVE = {"revenue", "avg_order_value"}
@@ -40,9 +40,14 @@ class _Ctx:
 # ---- values -------------------------------------------------------------------------------------------------------
 
 
-def _span(c: _Ctx, rng):
+def _span(c: _Ctx, rng, m: str):
     s, e = rng
     lo, hi = c.sem.data_min, c.sem.data_end
+    if m in IMPORT:  # imports are dated by their own slips; the data end still counts as covered
+        lo, last = c.rows("SELECT min(d), max(d) FROM imports", [])[0]
+        if lo is None:
+            raise ExecError("shop has no dated imports")
+        hi = max(hi, last) if hi else last
     if lo is None or hi is None:
         raise ExecError("shop has no dated orders")
     if e < lo or (s is not None and s > hi):
@@ -62,6 +67,10 @@ def _not_null(m: str, v):
     if v is None:
         if m == "qty":
             raise ExecError("sale lines in a unit with no conversion factor to the base unit")
+        if m == "import_qty":
+            raise ExecError("import lines in a unit with no conversion to the asked unit")
+        if m == "avg_import_price":
+            raise ExecError("no import quantity to average over")
         if m == "debt_age":
             raise ExecError("no open debt")
         raise ExecError(f"division by zero: no orders for {m}")
@@ -94,7 +103,7 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
 def _value(c: _Ctx, spec: dict, rng, where=None):
     m, args, by = spec["measure"], spec.get("args") or {}, spec.get("by")
     where = (spec.get("where") or []) if where is None else where
-    _span(c, rng)
+    _span(c, rng, m)
     v = _raw(c, m, args, where, rng, by)
     for x in v.values() if isinstance(v, dict) else [v]:
         if m in NON_NEGATIVE and x < 0:
@@ -167,6 +176,9 @@ def _labels(c: _Ctx, by: str, keys: list) -> list:
     if by in {"item", "customer"}:
         tbl, col = ("item_labels", "ik") if by == "item" else ("cust_labels", "ckey")
         lab = dict(c.rows(f"SELECT {col}, label FROM {tbl} WHERE {col} IN ({qs})", list(keys)))
+        if by == "item":  # items only ever imported have no catalogue label
+            for k, n in c.rows(f"SELECT ik, any_value(item_name) FROM imports WHERE ik IN ({qs}) GROUP BY ik", list(keys)):
+                lab.setdefault(k, n)
         return [lab.get(k) or k for k in keys]
     if by == "hour":
         return [int(k) for k in keys]

@@ -310,3 +310,118 @@ def test_debt_without_debt_records_is_unanswerable(tiny_sem, measure):
 def test_debt_measures_take_no_item_filter(debt_sem):
     with pytest.raises(ExecError, match="item"):
         ev(debt_sem("payments"), debt("debt_left", until("2026-06-15"), where=[{"field": "item", "value": "Bánh mì"}]))
+
+
+def iev(sem, measure, period=JUNE, type="number", **more):
+    plan = {"type": type, "measure": measure, "period": period, **more}
+    return evaluate(plan, sem, NameIndex.from_semantic(sem), "2026-06-30", None)
+
+
+def test_import_total_sums_each_slip_once_and_drops_cancelled(import_sem):
+    sem = import_sem("slips")
+    # PN1 1500000 (two lines), PN2 600000, PN4 200000, PN6 260000; PN3 cancelled, PN5 is May
+    assert iev(sem, "import_total") == {"type": "number", "answer": 2560000}
+    assert iev(sem, "import_total", MAY)["answer"] == 200000
+
+
+def test_import_total_ignores_slips_after_today(import_sem):
+    sem = import_sem("slips")
+    r = evaluate({"type": "number", "measure": "import_total", "period": JUNE}, sem, NameIndex.from_semantic(sem), "2026-06-16", None)
+    assert r["answer"] == 2100000
+
+
+def test_import_total_by_supplier_and_month(import_sem):
+    sem = import_sem("slips")
+    r = iev(sem, "import_total", type="table", by="supplier")
+    assert r["answer"]["rows"] == [["Công ty An Phát", 1500000], ["Công ty Hòa Bình", 1060000]]
+    both = {"kind": "range", "from": "2026-05-01", "to": "2026-06-30"}
+    r = iev(sem, "import_total", both, type="table", by="month")
+    assert r["answer"]["rows"] == [["2026-06", 2560000], ["2026-05", 200000]]
+    r = iev(sem, "import_total", both, type="string", by="supplier", pick={"k": 1})
+    assert r["answer"] == "Công ty An Phát"   # 1500000 against 1260000
+
+
+def test_import_total_filters_by_supplier_with_folded_name(import_sem):
+    sem = import_sem("slips")
+    w = [{"field": "supplier", "value": "cong ty an phat"}]
+    assert iev(sem, "import_total", where=w)["answer"] == 1500000
+
+
+def test_import_total_with_item_filter_sums_line_amounts(import_sem):
+    sem = import_sem("slips")
+    assert iev(sem, "import_total", where=[{"field": "item", "value": "Sữa tươi"}])["answer"] == 1800000
+    r = iev(sem, "import_total", type="table", by="item")
+    assert r["answer"]["rows"] == [["Sữa tươi", 1800000], ["Bánh quy", 500000], ["Kẹo", 250000]]
+
+
+def test_import_total_without_slip_totals_sums_line_amounts(import_sem):
+    sem = import_sem("ledger")
+    assert iev(sem, "import_total")["answer"] == 2550000   # cancelled PN3 out
+    r = iev(sem, "import_total", type="table", by="supplier")
+    assert r["answer"]["rows"] == [["Công ty An Phát", 1500000], ["Công ty Hòa Bình", 1050000]]
+
+
+def test_avg_import_price_is_weighted_by_quantity(import_sem):
+    sem = import_sem("slips")
+    w = [{"field": "item", "value": "Bánh quy"}]
+    # (300000 + 200000) / (30 + 10) = 12500; the mean of the prices 10000 and 20000 would be 15000; cancelled PN3 out
+    assert iev(sem, "avg_import_price", where=w)["answer"] == 12500
+    both = {"kind": "range", "from": "2026-05-01", "to": "2026-06-30"}
+    assert iev(sem, "avg_import_price", both, where=w)["answer"] == 11667   # 700000 / 60 rounded half up
+
+
+def test_import_qty_converts_to_the_asked_unit(import_sem):
+    sem = import_sem("slips")
+    w = [{"field": "item", "value": "Sữa tươi"}]
+    assert iev(sem, "import_qty", where=w, args={"unit": "hộp"})["answer"] == 480   # 10 thùng x 24 + 240
+    assert iev(sem, "import_qty", where=w, args={"unit": "Thùng"})["answer"] == 20
+    assert iev(sem, "import_qty", where=[{"field": "item", "value": "Bánh quy"}])["answer"] == 40
+
+
+def test_import_qty_without_conversion_is_error(import_sem):
+    sem = import_sem("slips")
+    with pytest.raises(ExecError, match="no conversion"):
+        iev(sem, "import_qty", where=[{"field": "item", "value": "Kẹo"}], args={"unit": "viên"})   # bịch has no factor
+    with pytest.raises(ExecError, match="no conversion"):
+        iev(sem, "import_qty", where=[{"field": "item", "value": "Bánh quy"}], args={"unit": "thùng"})
+
+
+def test_import_qty_over_mixed_units_needs_a_unit(import_sem):
+    with pytest.raises(ExecError, match="unit"):
+        iev(import_sem("slips"), "import_qty", where=[{"field": "item", "value": "Sữa tươi"}])
+
+
+def test_import_count_counts_slips_not_lines(import_sem):
+    sem = import_sem("slips")
+    assert iev(sem, "import_count")["answer"] == 4   # PN3 cancelled
+    assert iev(sem, "import_count", where=[{"field": "item", "value": "Sữa tươi"}])["answer"] == 2
+    r = iev(sem, "import_count", type="table", by="supplier")
+    assert r["answer"]["rows"] == [["Công ty Hòa Bình", 3], ["Công ty An Phát", 1]]   # PN1 has two lines
+
+
+def test_main_supplier_is_the_one_with_most_slips(import_sem):
+    r = iev(import_sem("slips"), "import_count", type="string", by="supplier", pick={"k": 1})
+    assert r["answer"] == "Công ty Hòa Bình"
+
+
+def test_import_period_outside_import_data_is_unanswerable(import_sem):
+    sem = import_sem("slips")
+    early = {"kind": "range", "from": "2026-05-01", "to": "2026-05-10"}   # sales exist, the first import is May 15
+    for m in ("import_total", "import_count"):
+        assert iev(sem, m, early)["type"] == "unanswerable"
+
+
+@pytest.mark.parametrize("measure", ["import_total", "import_count", "import_qty", "avg_import_price"])
+def test_shop_without_imports_is_unanswerable(import_sem, measure):
+    sem = import_sem("none")
+    assert iev(sem, measure, where=[{"field": "supplier", "value": "Công ty An Phát"}])["type"] == "unanswerable"
+
+
+def test_supplier_only_applies_to_import_measures(import_sem):
+    sem = import_sem("slips")
+    with pytest.raises(ExecError, match="supplier"):
+        iev(sem, "revenue", where=[{"field": "supplier", "value": "Công ty An Phát"}])
+    with pytest.raises(ExecError, match="supplier"):
+        iev(sem, "revenue", type="table", by="supplier")
+    with pytest.raises(ExecError, match="import"):
+        iev(sem, "import_total", where=[{"field": "customer", "value": "An"}])

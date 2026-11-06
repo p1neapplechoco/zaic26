@@ -34,7 +34,7 @@ CUSTOMER_FIELDS = {"customer", "customer_group", "walk_in"}
 RECORDED = {"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "table",
             "shift", "status"}
 NAMED_COL = {"item": "ik", "item_group": "i_group", "customer": "ckey", "customer_group": "customer_group",
-             "channel": "channel", "staff": "staff", "table": "tbl", "payment_method": "pmc"}
+             "channel": "channel", "staff": "staff", "table": "tbl", "payment_method": "pmc", "supplier": "supplier"}
 STATUSES = {"completed", "cancelled", "returned", "shipping"}
 SHIFTS = {"morning": (6, 13), "afternoon": (14, 21)}
 CMP = {"eq": "=", "gt": ">", "gte": ">=", "lt": "<", "lte": "<="}
@@ -44,7 +44,7 @@ BY_KEY = {
     "week": "strftime(date_trunc('week', d), '%Y-%m-%d')",
     "month": "strftime(d, '%Y-%m')",
     "item": "ik", "item_group": "i_group", "customer": "ckey", "customer_group": "customer_group", "staff": "staff",
-    "channel": "channel", "payment_method": "pmc", "order": "order_id", "table": "tbl",
+    "channel": "channel", "payment_method": "pmc", "order": "order_id", "table": "tbl", "supplier": "supplier",
     "shift": "CASE WHEN hour BETWEEN 6 AND 13 THEN 'morning' WHEN hour BETWEEN 14 AND 21 THEN 'afternoon' END",
     "hour": "lpad(CAST(hour AS VARCHAR), 2, '0')",
 }
@@ -54,6 +54,9 @@ DEBT_AGG = {"max", "min"}
 # orders that can owe (rulebook §4): not cancelled, not COD, not sold on a marketplace
 OPEN_ORDER = "status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)"
 DEBT_ORDER = "debt AND status <> 'cancelled'"
+IMPORT = {"import_total", "import_qty", "avg_import_price", "import_count"}
+IMPORT_FIELDS = {"item", "supplier"}
+IMPORT_BY = {"day", "week", "month", "item", "supplier"}
 
 
 def _need(sem: Semantic, f: str | None):
@@ -69,6 +72,10 @@ def _need(sem: Semantic, f: str | None):
 
 def available(sem: Semantic, measure: str, where: list, by: str | None):
     """Unanswerable when the shop does not record what the plan asks about; ExecError when the plan cannot run here."""
+    if measure in IMPORT:
+        return _available_import(sem, measure, where, by)
+    if by == "supplier" or any(w["field"] == "supplier" for w in where):
+        raise ExecError("supplier applies to import measures only")
     if measure == "qty" and sem.no_items:
         raise Unanswerable("shop does not record order lines")
     if measure == "customer_count" and not sem.has_customers:
@@ -86,6 +93,23 @@ def available(sem: Semantic, measure: str, where: list, by: str | None):
     if measure in DEBT and measure not in sem.profile.get("measures", []):
         _no_debt(sem, measure)
     if measure not in sem.profile.get("measures", []):
+        raise ExecError(f"shop data has no {measure}")
+
+
+def _available_import(sem: Semantic, measure: str, where: list, by: str | None):
+    if measure not in ENABLED_MEASURES:
+        raise ExecError(f"measure {measure} is not supported")
+    measures = sem.profile.get("measures", [])
+    if "import_count" not in measures:
+        raise Unanswerable("shop does not record imports")
+    for w in where:
+        if w["field"] not in IMPORT_FIELDS:
+            raise ExecError(f"import measures take no {w['field']} filter")
+    if by is not None and by not in IMPORT_BY:
+        raise ExecError(f"import measures cannot be grouped by {by}")
+    if (by == "supplier" or any(w["field"] == "supplier" for w in where)) and "supplier" not in sem.profile.get("fields", []):
+        raise Unanswerable("shop does not record suppliers")
+    if measure not in measures:
         raise ExecError(f"shop data has no {measure}")
 
 
@@ -245,11 +269,47 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
     return _select("coalesce(sum(pay_amt), 0)", src, conds + filters, by)
 
 
+def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic, names: NameIndex,
+            as_of: date, trace) -> Query:
+    """Import SQL (rulebook §5), following dm:src/datamate/exec/run.py `m_import_total`, `m_import_count`, `m_avg_import_price`, `m_import_qty`."""
+    start, end = rng
+    conds = [("NOT cancelled", []), ("d <= ?", [min(end, as_of)])] + ([("d >= ?", [start])] if start is not None else [])
+    conds += [_cond(w, names) for w in where]
+    if measure == "import_count":
+        return _select("count(DISTINCT import_id)", "imports", conds, by)
+    if measure == "import_total":
+        total, amount = run(sem, Query("SELECT count(import_total), count(import_amount) FROM imports", []), trace=trace)[0]
+        if total and by != "item" and not any(w["field"] == "item" for w in where):
+            # import_total repeats on every line of a slip: sum one row per slip
+            slips = ("(SELECT import_id, any_value(d) AS d, any_value(supplier) AS supplier, bool_or(cancelled) AS cancelled, "
+                     "coalesce(any_value(import_total), sum(import_amount)) AS total FROM imports GROUP BY import_id)")
+            return _select("coalesce(sum(total), 0)", slips, conds, by)
+        if not amount:
+            raise ExecError("no import line amounts")
+        return _select("coalesce(sum(import_amount), 0)", "imports", conds, by)
+    if measure == "avg_import_price":
+        conds.append(("qty IS NOT NULL AND import_amount IS NOT NULL", []))
+        return _select("sum(import_amount) / NULLIF(sum(qty), 0)", "imports", conds, by)
+    if args.get("unit"):
+        # NULL marks a quantity in a unit with no conversion to the asked unit
+        src = "(SELECT i.*, f.factor FROM imports i LEFT JOIN unit_factors f ON f.ik = i.ik AND f.unit = ?)"
+        val = "CASE WHEN bool_or(qty IS NOT NULL AND (qty_base IS NULL OR factor IS NULL)) THEN NULL ELSE coalesce(sum(qty_base / factor), 0) END"
+        return _select(val, src, conds, by, [fold(str(args["unit"]))])
+    cond_sql = " AND ".join(f"({s})" for s, _ in conds)
+    mixed = run(sem, Query(f"SELECT count(*) FROM (SELECT ik FROM imports WHERE {cond_sql} AND qty IS NOT NULL AND ik IS NOT NULL "
+                           "GROUP BY ik HAVING count(DISTINCT unit_key) > 1)", [p for _, ps in conds for p in ps]), trace=trace)[0][0]
+    if mixed:
+        raise ExecError("import_qty needs args.unit: an item was imported in several units")
+    return _select("coalesce(sum(qty), 0)", "imports", conds, by)
+
+
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
     if measure in DEBT:
         return _debt(measure, args, where, rng, by, sem, names, as_of, trace)
+    if measure in IMPORT:
+        return _import(measure, args, where, rng, by, sem, names, as_of, trace)
     start, end = rng
     conds = [("d <= ?", [min(end, as_of)])]
     if start is not None:

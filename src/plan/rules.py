@@ -100,6 +100,11 @@ _MEASURE_ROWS = {
     # debt_age replays the open debt of debt_left, so it also reads those rows
     "debt_age": [_r(S2, "Đến hết ngày X, tính đến hôm nay"), _r(S4, "Tuổi nợ"), _r(S4, "Đơn COD, đơn bán qua sàn TMĐT"),
                  _r(S4, "Đơn được tính vào nợ"), _r(S4, "Nợ một đơn tại ngày X")],
+    "import_total": [_r(S5, "Tiền nhập hàng trong kỳ")],
+    "avg_import_price": [_r(S5, "Giá nhập bình quân một mặt hàng trong tháng")],
+    "import_qty": [_r(S5, "Nhập trừ bán, chênh nhập và bán"), _r(S5, "Tiền nhập hàng trong kỳ")],
+    # the public rulebook adds this row; train and the reviewed hashes do not have it
+    "import_count": [_r(S5, "Nhà cung cấp chính")],
 }
 
 # normaliser conventions the semantic layer applies to every measure

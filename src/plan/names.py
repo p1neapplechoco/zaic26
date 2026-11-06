@@ -5,7 +5,7 @@ from src.plan.semantic import Semantic, _cn, _ckey, _pm, fold
 TIERS = (normalize_string, fold)
 RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SELECT DISTINCT customer_group FROM orders",
        "channel": "SELECT DISTINCT channel FROM orders", "staff": "SELECT DISTINCT staff FROM orders",
-       "table": "SELECT DISTINCT tbl FROM orders"}
+       "table": "SELECT DISTINCT tbl FROM orders", "supplier": "SELECT DISTINCT supplier FROM imports"}
 
 
 class NameIndex:
@@ -24,6 +24,8 @@ class NameIndex:
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM lines") if n is not None and k is not None]
             if sem.coded_items:
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM lines WHERE ik IS NOT NULL")]
+                item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
+            item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
             pairs["item"] = item
             pairs["customer"] = [(n, k) for k, n in q("SELECT ckey, label FROM cust_labels") if n is not None]
             ckeys = {k for (k,) in q("SELECT DISTINCT ckey FROM orders WHERE ckey IS NOT NULL")}
