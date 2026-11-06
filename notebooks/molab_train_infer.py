@@ -710,5 +710,25 @@ def _(ARM_CONFIGS, BEST, ENC, MERGED_DIR, MODEL_ID, PUBLIC_Q, RUN_PUBLIC, WORK, 
     return
 
 
+@app.cell
+def _(LOCAL, MODEL_ID, ROOT, TRAIN_DIR, VLLM_PORT, WORK, WORKERS, json, os, start_server, stop_server, sync):
+    # Structured-plan pipeline (src/plan), opt-in: RUN_PLAN=1. DEV and HOLDOUT, each printed as one aggregate row.
+    if os.environ.get("RUN_PLAN") == "1":
+        from src.plan.eval import run_split
+        from src.plan.pipeline import PlanConfig
+
+        _splits = json.loads((ROOT / "src" / "plan" / "splits.json").read_text())
+        start_server(MODEL_ID)
+        _kw = dict(base_url=f"http://localhost:{VLLM_PORT}/v1", model="gemma", cfg=PlanConfig(),
+                   work_dir=LOCAL / "plan_work" / "train", workers=WORKERS)
+        _dev = run_split(TRAIN_DIR, _splits["dev"], out_path=WORK / "plan" / "dev.jsonl", **_kw)
+        print("PLAN DEV\n", _dev.to_string())
+        _hold = run_split(TRAIN_DIR, _splits["holdout"], out_path=WORK / "plan" / "holdout.jsonl", **_kw)
+        print("PLAN HOLDOUT (aggregate)\n", _hold.to_string())
+        stop_server()
+        sync(force=True, message="plan run")
+    return
+
+
 if __name__ == "__main__":
     app.run()
