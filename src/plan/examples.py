@@ -34,7 +34,7 @@ class ExamplePool:
         q = _tokens(question)
         scored = []
         for row, tok in zip(self.rows, self._tok):
-            if row["business_id"] == business_id:
+            if row["business_id"] == business_id or row["plan"]["type"] == "unanswerable":
                 continue
             if enabled is not None and not plan_measures(row["plan"]) <= enabled:
                 continue

@@ -1,3 +1,4 @@
+import shutil
 import zlib
 from pathlib import Path
 
@@ -63,10 +64,41 @@ def test_unsupported_stops_without_repair(pipe_tiny, FakeLLM):
     assert s["status"] == "unsupported" and s["answer"] is None and llm.calls == 1
 
 
-def test_unanswerable_plan_is_an_answer(pipe_tiny, FakeLLM):
-    llm = FakeLLM(['```json\n{"type":"unanswerable","reason":"khong co"}\n```'])
-    s = pipe_tiny(llm).run_sample(Q, 0, PlanConfig())
-    assert s["status"] == "answered" and s["answer"]["type"] == "unanswerable"
+def test_llm_unanswerable_plan_is_not_an_answer(pipe_tiny, FakeLLM):
+    llm = FakeLLM(['```json\n{"type":"unanswerable","reason":"khong co"}\n```'] * 3)
+    p = pipe_tiny(llm)
+    s = p.run_sample(Q, 0, PlanConfig())
+    assert s["status"] == "unsupported" and s["answer"] is None and llm.calls == 1
+    assert p.solve(Q, PlanConfig(), {}, 2, 0.6)["prediction"] is None
+
+
+def test_llm_unanswerable_list_item_is_not_an_answer(pipe_tiny, FakeLLM):
+    reply = ('```json\n{"type":"list","items":[{"type":"number","measure":"revenue","period":{"kind":"this_month"}},'
+             '{"type":"unanswerable","reason":"x"}]}\n```')
+    s = pipe_tiny(FakeLLM([reply])).run_sample(Q, 0, PlanConfig())
+    assert s["status"] == "unsupported" and s["answer"] is None
+
+
+def test_measure_missing_from_shop_is_engine_unanswerable(pipe_tiny, tiny_sem, FakeLLM):
+    llm = FakeLLM(['```json\n{"type":"number","measure":"debt_left"}\n```'] * 3)
+    p = pipe_tiny(llm)
+    assert "debt_left" in p.enabled and "debt_left" not in tiny_sem.profile["measures"]
+    rec = p.solve(Q, PlanConfig(), {}, 3, 0.6)
+    assert "| debt_left |" in rec["samples"][0]["messages"][0]["content"]
+    assert rec["prediction"]["type"] == "unanswerable" and rec["status"] == "agree"
+
+
+def test_changed_global_rulebook_row_makes_no_llm_call(tiny_sem, FakeLLM, tmp_path):
+    rulebook = (ROOT / "data" / "train" / "rulebook.md").read_text(encoding="utf-8")
+    edited = rulebook.replace("| Ngày không ghi năm | năm của sheet chứa dòng đó |", "| Ngày không ghi năm | năm hiện tại |")
+    assert edited != rulebook
+    (tmp_path / "rulebook.md").write_text(edited, encoding="utf-8")
+    shutil.copy(ROOT / "data" / "train" / "calendar.csv", tmp_path / "calendar.csv")
+    llm = FakeLLM([GOOD_REPLY] * 3)
+    p = PlanPipeline(tmp_path, {}, tiny_sem.path.parent, llm, ExamplePool.load(ROOT / "src" / "plan" / "examples.jsonl"))
+    rec = p.solve(Q, PlanConfig(), {}, 3, 0.6)
+    assert llm.calls == 0 and rec["prediction"] is None
+    assert [s["status"] for s in rec["samples"]] == ["guarded"] * 3
 
 
 def test_norm_fail_makes_no_llm_call(tiny_sem_broken, FakeLLM):

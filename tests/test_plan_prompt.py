@@ -98,6 +98,25 @@ def test_system_prompt_has_no_writer_notes(tiny_sem, enabled):
     assert "`unsupported`" in system and "`unanswerable`" in system
 
 
+def test_profile_lists_rulebook_enabled_measures(tiny_sem):
+    u = build_messages("q", "2026-06-16", tiny_sem, {"revenue", "debt_left"}, [], [])[1]["content"]
+    profile = json.loads(u.split("## Business profile\n", 1)[1].split("\n\n", 1)[0])
+    assert profile["measures"] == ["debt_left", "revenue"]
+
+
+def test_system_prompt_never_asks_for_unanswerable(tiny_sem):
+    system = build_messages("q", "2026-06-16", tiny_sem, set(ENABLED_MEASURES), [], [])[0]["content"]
+    assert "boolean|unanswerable" not in system and '{"type": "unanswerable"' not in system
+    assert '{"type":"unanswerable"' not in system and "still write the measure plan" in system
+
+
+def test_pick_skips_unanswerable_examples():
+    pool = ExamplePool.load("src/plan/examples.jsonl")
+    assert any(r["plan"]["type"] == "unanswerable" for r in pool.rows)
+    got = pool.pick("nhân viên nào có tay nghề cao nhất tiệm", "biz_000", k=len(pool.rows))
+    assert got and all(e["plan"]["type"] != "unanswerable" for e in got)
+
+
 def test_messages_user_content(tiny_sem):
     cands = [{"value": "Cà phê sữa", "score": 1.0, "where": ["item"]}]
     ex = [{"business_id": "biz_x", "question": "doanh thu hôm qua", "as_of_date": "2026-01-02",

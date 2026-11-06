@@ -42,6 +42,8 @@ class PlanPipeline:
         self.llm, self.examples = llm, examples
         self.metadata_dir = Path(metadata_dir) if metadata_dir else None
         self.rulebook = (self.split_dir / "rulebook.md").read_text(encoding="utf-8")
+        # the shop's own data decides availability in the engine; the prompt shows every rulebook-enabled measure
+        self.enabled = enabled_measures(self.rulebook)
         self.cal = periods.load_calendar(str(self.split_dir / "calendar.csv"))
         self._sems: dict[str, tuple[Semantic, NameIndex]] = {}
         self._grounders: dict[str, Grounder] = {}
@@ -56,9 +58,6 @@ class PlanPipeline:
 
     def semantic(self, biz: str) -> Semantic:
         return self._sem_names(biz)[0]
-
-    def enabled(self, biz: str) -> set[str]:
-        return enabled_measures(self.rulebook) & set(self.semantic(biz).profile["measures"])
 
     def candidates(self, q: dict) -> list[dict]:
         biz = q["business_id"]
@@ -78,7 +77,11 @@ class PlanPipeline:
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
             return rec
-        enabled = self.enabled(q["business_id"])
+        enabled = self.enabled
+        if not enabled:
+            rec["status"] = "guarded"
+            rec["errors"].append("rulebook_guard")
+            return rec
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled)
@@ -101,7 +104,9 @@ class PlanPipeline:
                     raise ValueError("the reply was cut off at the token limit; answer with a shorter reasoning and one complete ```json block")
                 plan = extract_plan(content)
                 validate(plan, enabled)
-                if plan["type"] == "unsupported":
+                # only the engine may answer unanswerable; the LLM's own claim is abstained on
+                if plan["type"] in {"unsupported", "unanswerable"} \
+                        or any(s["type"] == "unanswerable" for s in plan.get("items") or []):
                     rec["plans"].append(plan)
                     rec["status"] = "unsupported"
                     return rec

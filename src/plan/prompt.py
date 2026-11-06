@@ -12,7 +12,7 @@ HEAD = ("You turn a Vietnamese business question into one JSON query plan in the
 OUTPUT = """## Output contract
 Optionally reason briefly first, then finish with exactly one ```json block holding the plan and nothing after it.
 If the DSL cannot express the question, or a needed name was not found, answer {"type":"unsupported","reason":"..."}.
-If the shop does not record the information, or the period lies outside the data, answer {"type":"unanswerable","reason":"..."}.
+Never write an `unanswerable` plan: even if the shop may not record the information or the period may lie outside the data, still write the measure plan; the executor checks the data and answers `unanswerable` itself.
 
 ## Rules
 - Relative time words (hôm nay, hôm qua, tuần này/trước, tháng này/trước, N ngày qua, từ đầu năm, Tết) always map to the relative period kinds; never compute those dates yourself. Explicit dates and months stay as written.
@@ -24,7 +24,13 @@ _MEASURE_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|")
 
 
 _REWORD = [
-    ("written by the spec writer (info not recorded).", "the data does not record the information."),
+    ("date|string|list|table|boolean|unanswerable", "date|string|list|table|boolean"),
+    ('- `{"type": "unanswerable", "reason": "…"}`: written by the spec writer (info not recorded).\n'
+     "  The executor also returns unanswerable when the period lies entirely outside the business's data\n  range",
+     "- `unanswerable` is never written in a plan: the executor returns it when the shop does not record the measure\n"
+     "  or the period lies entirely outside the business's data range"),
+    ("`unsupported` (abstain) in the oracle; `unanswerable` only when\n  the data does not record the information.",
+     "`unsupported`."),
     ("Not implemented in v1 (the writer marks such questions `unsupported`):",
      "Questions the language cannot express → `unsupported`, e.g."),
     ("## Resolved in v1 (were open)", "## Edge cases"),
@@ -69,7 +75,7 @@ def _j(x) -> str:
 
 def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict]) -> list[dict]:
     profile = dict(sem.profile)
-    profile["measures"] = sorted(set(profile.get("measures", [])) & enabled)
+    profile["measures"] = sorted(enabled)
     cands = "\n".join(f"- {_j(c['value'])} (in: {', '.join(c.get('where', []))})" for c in candidates) or "(none)"
     parts = ["## Business profile\n" + _j(profile), "## Name candidates\n" + cands, "## Examples"]
     for i, e in enumerate(examples, 1):
