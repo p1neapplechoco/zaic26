@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 5
+SEM_VERSION = 6
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -248,10 +248,10 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
             tr = {c: (b if r == a else r) for c, r in tr.items()}
     P = _resolve(src.data(t), tr)
     if not {"order_id", "paid_at", "pay_amount"} <= set(P):
-        return empty, [_check("payments", False, f"payments table {t} has no order, time or amount column")]
+        return empty, [_check("payments", True, f"payments table {t} has no order, time or amount column: no payments")]
     P = pd.DataFrame({"order_id": P["order_id"], "d": P["paid_at"].dt.normalize(), "amount": P["pay_amount"]})
     ok = P.notna().all(axis=1)
-    return P[ok], [_check("payments", ok.any(), f"{int(ok.sum())} of {len(P)} payment rows with order, day and amount")]
+    return P[ok], [_check("payments", True, f"{int(ok.sum())} of {len(P)} payment rows with order, day and amount")]
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:

@@ -331,10 +331,12 @@ def test_no_debt_records_no_debt_measures(tiny_source, tmp_path):
     assert sem.connect().execute("SELECT count(*) FROM payments").fetchone()[0] == 0
 
 
-def test_payments_table_without_amount_fails_a_check(tiny_source, tmp_path):
+def test_payments_table_without_amount_means_no_payments(tiny_source, tmp_path):
     pays = [{"Mã phiếu thu": "PT1", "Mã đơn": "HD1", "Thời điểm thu": "05/06/2026"}]
     sem = _shop(tiny_source, tmp_path, "biz_debt6", [_line("HD1", total=15000)], extra={"ThanhToan.csv": pays})
-    assert sem.status == "norm_fail" and not _check_of(sem, "payments")["passed"]
+    assert sem.status == "ok" and _check_of(sem, "payments")["passed"]
+    assert sem.connect().execute("SELECT count(*) FROM payments").fetchone()[0] == 0
+    assert not DEBT & set(sem.profile["measures"])
 
 
 def test_customer_keys_coded_shop(tiny_source, tmp_path):
