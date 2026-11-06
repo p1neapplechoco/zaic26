@@ -4,7 +4,7 @@ Identifiers come only from the fixed tables below; every plan value is a `?` par
 """
 import threading
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 import duckdb
 
@@ -57,6 +57,8 @@ DEBT_ORDER = "debt AND status <> 'cancelled'"
 IMPORT = {"import_total", "import_qty", "avg_import_price", "import_count"}
 IMPORT_FIELDS = {"item", "supplier"}
 IMPORT_BY = {"day", "week", "month", "item", "supplier"}
+STOCK = {"stock", "stock_big", "stock_value"}
+STOCK_FIELDS = {"item", "item_group"}
 
 
 def _need(sem: Semantic, f: str | None):
@@ -74,6 +76,8 @@ def available(sem: Semantic, measure: str, where: list, by: str | None):
     """Unanswerable when the shop does not record what the plan asks about; ExecError when the plan cannot run here."""
     if measure in IMPORT:
         return _available_import(sem, measure, where, by)
+    if measure in STOCK:
+        return _available_stock(sem, measure, where, by)
     if by == "supplier" or any(w["field"] == "supplier" for w in where):
         raise ExecError("supplier applies to import measures only")
     if measure == "qty" and sem.no_items:
@@ -113,6 +117,27 @@ def _available_import(sem: Semantic, measure: str, where: list, by: str | None):
         raise Unanswerable("shop does not record suppliers")
     if measure not in measures:
         raise ExecError(f"shop data has no {measure}")
+
+
+def _available_stock(sem: Semantic, measure: str, where: list, by: str | None):
+    if measure not in ENABLED_MEASURES:
+        raise ExecError(f"measure {measure} is not supported")
+    measures = sem.profile.get("measures", [])
+    if sem.profile.get("stock_unreadable"):
+        raise ExecError("stock tables unreadable")
+    if "stock" not in measures:
+        raise Unanswerable("shop does not record stock")
+    for w in where:
+        if w["field"] not in STOCK_FIELDS:
+            raise ExecError(f"{measure} takes no {w['field']} filter")
+        if w["field"] == "item_group":
+            _need(sem, "item_group")
+    if by not in (None, "item"):
+        raise ExecError(f"{measure} cannot be grouped by {by}")
+    if measure == "stock_big" and (by or not any(w["field"] == "item" for w in where)):
+        raise ExecError("stock_big needs an item filter and no grouping")
+    if measure not in measures:
+        raise Unanswerable("shop does not record cost")
 
 
 def _debt_inputs(sem: Semantic, trace=None) -> dict:
@@ -305,11 +330,55 @@ def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | N
     return _select("coalesce(sum(qty), 0)", "imports", conds, by)
 
 
+def big_factor(args: dict, where: list[dict], sem: Semantic, names: NameIndex, trace=None) -> float:
+    """Base units in the big unit stock_big splits by: args.unit, else the item's largest conversion factor."""
+    if not run(sem, Query("SELECT count(*) FROM unit_factors WHERE factor > 1", []), trace=trace)[0][0]:
+        raise Unanswerable("shop has no unit conversions")
+    items = {k for w in where if w["field"] == "item" for x in (w["value"] if w.get("op") == "in" else [w["value"]])
+             for k in names.resolve("item", x)}
+    if len(items) != 1:
+        raise ExecError("stock_big takes exactly one item")
+    rows = run(sem, Query("SELECT unit, factor FROM unit_factors WHERE ik = ? AND factor > 1", [items.pop()]), trace=trace)
+    if args.get("unit"):
+        rows = [(u, f) for u, f in rows if fold(u) == fold(str(args["unit"]))]
+    if not rows:
+        raise ExecError("no big unit for this item")
+    return max(f for _, f in rows)
+
+
+def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Semantic, names: NameIndex, as_of: date, trace) -> Query:
+    """Stock SQL (rulebook §5), following dm:src/datamate/exec/run.py `_stock_at`, `m_stock`, `m_stock_value`."""
+    top = min(rng[1], as_of)
+    if run(sem, Query("SELECT count(*) FROM stock_ledger", []), trace=trace)[0][0]:
+        inner = ('SELECT ik, stock FROM (SELECT ik, stock, row_number() OVER (PARTITION BY ik ORDER BY "at" DESC, seq DESC) AS rn '
+                 'FROM stock_ledger WHERE "at" < ?) WHERE rn = 1')
+        pre = [top + timedelta(days=1)]
+    elif sem.data_end is None or top >= sem.data_end:
+        inner, pre = "SELECT ik, stock FROM stock_now", []
+    else:
+        # NULL marks a quantity with no conversion to the base unit
+        qty = ("SELECT ik, sum(qty_base) AS q, coalesce(bool_or(qty IS NOT NULL AND qty_base IS NULL), false) AS bad FROM {} "
+               "WHERE {} GROUP BY ik")
+        inner = ("SELECT n.ik, CASE WHEN s.bad OR g.bad THEN NULL ELSE n.stock + coalesce(s.q, 0) - coalesce(g.q, 0) END AS stock "
+                 f"FROM stock_now n LEFT JOIN ({qty.format('lines', 'counted AND d > ? AND d <= ?')}) s ON s.ik = n.ik "
+                 f"LEFT JOIN ({qty.format('imports', 'NOT cancelled AND d > ?')}) g ON g.ik = n.ik")
+        pre = [top, sem.data_end, top]
+    src = f"(SELECT p.ik, p.stock, n.cost FROM ({inner}) p LEFT JOIN stock_now n ON n.ik = p.ik)"
+    conds = [("TRUE", [])]
+    for w in where:
+        sql, ps = _cond(w, names)
+        conds.append((f"ik IN (SELECT ik FROM lines WHERE {sql})", ps) if w["field"] == "item_group" else (sql, ps))
+    total = "sum(CASE WHEN stock > 0 THEN stock * cost END)" if measure == "stock_value" else "sum(stock)"
+    return _select(f"CASE WHEN bool_or(stock IS NULL) THEN NULL ELSE coalesce({total}, 0) END", src, conds, by, pre)
+
+
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
     if measure in DEBT:
         return _debt(measure, args, where, rng, by, sem, names, as_of, trace)
+    if measure in STOCK:
+        return _stock(measure, where, rng, by, sem, names, as_of, trace)
     if measure in IMPORT:
         return _import(measure, args, where, rng, by, sem, names, as_of, trace)
     start, end = rng

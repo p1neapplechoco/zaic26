@@ -433,3 +433,132 @@ def test_supplier_only_applies_to_import_measures(import_sem):
         iev(sem, "revenue", type="table", by="supplier")
     with pytest.raises(ExecError, match="import"):
         iev(sem, "import_total", where=[{"field": "customer", "value": "An"}])
+
+
+def sev(sem, measure, day="2026-06-30", type="number", as_of="2026-06-30", **more):
+    plan = {"type": type, "measure": measure, "period": until(day), **more}
+    return evaluate(plan, sem, NameIndex.from_semantic(sem), as_of, None)
+
+
+MILK = [{"field": "item", "value": "Sữa tươi"}]
+
+
+def test_stock_at_the_data_end_is_the_snapshot(stock_sem):
+    sem = stock_sem("snapshot")
+    assert sev(sem, "stock") == {"type": "number", "answer": 125}
+    assert sev(sem, "stock", where=MILK)["answer"] == 100
+    assert sev(sem, "stock", "2026-07-20")["answer"] == 125   # after the data end: nothing to replay
+
+
+def test_stock_before_the_data_end_replays_sales_and_imports_back(stock_sem):
+    sem = stock_sem("snapshot")
+    # milk: 100 + counted sales after Jun 12 (2; the cancelled 50 is not) - imports after Jun 12 (1 thùng = 24; PN2 cancelled)
+    assert sev(sem, "stock", "2026-06-12", where=MILK)["answer"] == 78
+    assert sev(sem, "stock", "2026-06-12", where=[{"field": "item", "value": "Bánh quy"}])["answer"] == 25
+    assert sev(sem, "stock", "2026-06-12")["answer"] == 98
+    assert sev(sem, "stock", "2026-06-20", where=MILK)["answer"] == 100   # the Jun 20 sale is not after the 20th
+
+
+def test_stock_replay_counts_the_end_of_day_x(stock_sem):
+    sem = stock_sem("snapshot")
+    assert sev(sem, "stock", "2026-06-15", where=MILK)["answer"] == 100 + 2   # the Jun 15 import is already in the stock
+
+
+def test_stock_defaults_to_until_today(stock_sem):
+    sem = stock_sem("snapshot")
+    plan = {"type": "number", "measure": "stock", "where": MILK}
+    assert evaluate(plan, sem, NameIndex.from_semantic(sem), "2026-06-12", None)["answer"] == 78
+    assert evaluate(plan, sem, NameIndex.from_semantic(sem), "2026-07-05", None)["answer"] == 100
+
+
+def test_stock_replay_with_an_unconverted_import_is_error(stock_sem):
+    sem = stock_sem("unconverted")
+    with pytest.raises(ExecError, match="conversion"):
+        sev(sem, "stock", "2026-06-12", where=[{"field": "item", "value": "Kẹo"}])
+    with pytest.raises(ExecError, match="conversion"):
+        sev(sem, "stock", "2026-06-12")
+    assert sev(sem, "stock", "2026-06-12", where=MILK)["answer"] == 78   # the broken import belongs to another item
+    assert sev(sem, "stock", "2026-06-28")["answer"] == 125   # the unconverted import is not after the 28th
+
+
+def test_stock_from_a_ledger_takes_the_last_row_up_to_the_end_of_day(stock_sem):
+    sem = stock_sem("ledger")
+    assert sev(sem, "stock", "2026-06-10", where=MILK)["answer"] == 114   # same minute: the later row sequence wins
+    assert sev(sem, "stock", "2026-06-04", where=MILK)["answer"] == 120
+    assert sev(sem, "stock", "2026-06-30")["answer"] == 130   # 100 + 30: the 23:00 row still belongs to the day
+    assert sev(sem, "stock", "2026-06-29", where=[{"field": "item", "value": "Bánh quy"}])["answer"] == 40
+
+
+def test_stock_by_item_ranks_with_ties_by_key(stock_sem):
+    sem = stock_sem("snapshot")
+    r = sev(sem, "stock", type="table", by="item")
+    assert r["answer"]["rows"] == [["Sữa tươi", 100], ["Bánh quy", 30], ["Kẹo", 0], ["Nước", -5]]
+    r = sev(sem, "stock", "2026-06-12", type="string", by="item", pick={"k": 1})
+    assert r["answer"] == "Sữa tươi"
+
+
+def test_stock_filters_by_item_group(stock_sem):
+    sem = stock_sem("snapshot")
+    assert sev(sem, "stock", where=[{"field": "item_group", "value": "Bánh kẹo"}])["answer"] == 30
+
+
+def test_stock_takes_only_item_filters_and_item_grouping(stock_sem):
+    sem = stock_sem("snapshot")
+    with pytest.raises(ExecError, match="stock"):
+        sev(sem, "stock", where=[{"field": "weekday", "value": "1"}])
+    with pytest.raises(ExecError, match="stock"):
+        sev(sem, "stock", type="table", by="month")
+    with pytest.raises(ExecError, match="stock"):
+        sev(sem, "stock_value", type="table", by="item_group")
+
+
+def test_stock_big_splits_into_whole_units_and_remainder(stock_sem):
+    sem = stock_sem("snapshot")
+    r = sev(sem, "stock_big", type="list", where=MILK, args={"unit": "Thùng"})
+    assert r == {"type": "list", "answer": [4, 4]}   # 100 = 4 x 24 + 4
+    assert sev(sem, "stock_big", "2026-06-12", type="list", where=MILK, args={"unit": "thùng"})["answer"] == [3, 6]
+    assert sev(sem, "stock_big", type="list", where=MILK, args={"unit": "pallet"})["answer"] == [0, 100]
+
+
+def test_stock_big_defaults_to_the_largest_factor(stock_sem):
+    assert sev(stock_sem("snapshot"), "stock_big", type="list", where=MILK)["answer"] == [0, 100]   # pallet = 240
+
+
+def test_stock_big_needs_an_item_and_a_big_unit(stock_sem):
+    sem = stock_sem("snapshot")
+    with pytest.raises(ExecError, match="item"):
+        sev(sem, "stock_big", type="list")
+    with pytest.raises(ExecError, match="big unit"):
+        sev(sem, "stock_big", type="list", where=[{"field": "item", "value": "Bánh quy"}])
+    with pytest.raises(ExecError, match="big unit"):
+        sev(sem, "stock_big", type="list", where=MILK, args={"unit": "kiện"})
+
+
+def test_stock_big_without_any_conversion_is_unanswerable(stock_sem):
+    assert sev(stock_sem("noconv"), "stock_big", type="list", where=MILK)["type"] == "unanswerable"
+
+
+def test_stock_value_counts_only_positive_stock(stock_sem):
+    sem = stock_sem("snapshot")
+    # 100 x 2000 + 30 x 1000; the empty item and the negative one are left out
+    assert sev(sem, "stock_value") == {"type": "number", "answer": 230000}
+    assert sev(sem, "stock_value", "2026-06-12")["answer"] == 78 * 2000 + 25 * 1000
+    assert sev(sem, "stock_value", where=MILK)["answer"] == 200000
+
+
+def test_stock_value_without_catalogue_cost_is_unanswerable(stock_sem):
+    assert sev(stock_sem("nocost"), "stock_value")["type"] == "unanswerable"
+    assert sev(stock_sem("ledger"), "stock_value")["type"] == "unanswerable"
+
+
+@pytest.mark.parametrize("measure", ["stock", "stock_big", "stock_value"])
+def test_shop_without_stock_is_unanswerable(stock_sem, measure):
+    assert sev(stock_sem("none"), measure, where=MILK)["type"] == "unanswerable"
+
+
+@pytest.mark.parametrize("measure", ["stock", "stock_big", "stock_value"])
+def test_unreadable_stock_tables_abstain(stock_sem, measure):
+    sem = stock_sem("none")
+    sem.profile["stock_unreadable"] = True
+    with pytest.raises(ExecError, match="unreadable"):
+        sev(sem, measure, where=MILK)

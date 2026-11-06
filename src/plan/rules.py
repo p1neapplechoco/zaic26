@@ -103,6 +103,9 @@ _MEASURE_ROWS = {
     "import_total": [_r(S5, "Tiền nhập hàng trong kỳ")],
     "avg_import_price": [_r(S5, "Giá nhập bình quân một mặt hàng trong tháng")],
     "import_qty": [_r(S5, "Nhập trừ bán, chênh nhập và bán"), _r(S5, "Tiền nhập hàng trong kỳ")],
+    "stock": [_r(S5, "Mặt hàng hết hàng cuối ngày")],
+    "stock_big": [_r(S5, "Tồn theo đơn vị lớn")],
+    "stock_value": [_r(S5, "Giá trị hàng tồn kho")],
     # the public rulebook adds this row; train and the reviewed hashes do not have it
     "import_count": [_r(S5, "Nhà cung cấp chính")],
 }

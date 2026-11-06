@@ -9,6 +9,7 @@ from src.plan.semantic import build_semantic, load_semantic
 
 DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
 IMPORT = {"import_total", "avg_import_price", "import_qty", "import_count"}
+STOCK_ALL = {"stock", "stock_big", "stock_value"}
 
 
 def _readme(b):
@@ -85,7 +86,7 @@ def test_llm_asked_again_with_failed_checks(tiny_source, tmp_path, cards, status
 
 
 def test_tiny_sem_fixture(tiny_sem):
-    assert ENABLED_MEASURES - {"gross_profit"} - DEBT - IMPORT <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, debt or imports
+    assert ENABLED_MEASURES - {"gross_profit"} - DEBT - IMPORT - STOCK_ALL <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, debt, imports or stock
     con = tiny_sem.connect()
     rev = con.execute("SELECT sum(amount) FROM lines WHERE counted AND d BETWEEN DATE '2026-06-01' AND DATE '2026-06-16'").fetchone()[0]
     assert rev == 50000

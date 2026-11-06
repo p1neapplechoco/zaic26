@@ -11,7 +11,7 @@ MEASURES = {
 }
 ENABLED_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
                     "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
-                    "import_qty", "import_count"}
+                    "import_qty", "import_count", "stock", "stock_big", "stock_value"}
 FIELDS = {"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "shift",
           "size", "order_revenue", "table", "area", "supplier", "status", "weekday", "rx", "ingredient", "brand",
           "warranty", "model", "plate", "job", "tradein", "model_line"}

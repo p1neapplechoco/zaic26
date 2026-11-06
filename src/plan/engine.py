@@ -8,15 +8,15 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from src.agent.answers import coerce_answer
 from src.plan import periods as P
-from src.plan.compiler import IMPORT, ExecError, Query, Unanswerable, available, compile_value, run
+from src.plan.compiler import IMPORT, ExecError, Query, Unanswerable, available, big_factor, compile_value, run
 from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
-MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price"}
+MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value"}
 COUNTS = {"order_count", "status_count", "customer_count", "import_count"}
 # state at the end of a day: no period means until today
-STATE = {"debt_left", "debt_age"}
+STATE = {"debt_left", "debt_age", "stock", "stock_big", "stock_value"}
 NON_NEGATIVE = {"revenue", "avg_order_value"}
 ZERO_CHECKED = {"revenue", "qty", "order_count", "gross_profit"}
 NAMED_FIELDS = {"item", "item_group", "customer", "customer_group", "staff", "channel"}
@@ -73,11 +73,18 @@ def _not_null(m: str, v):
             raise ExecError("no import quantity to average over")
         if m == "debt_age":
             raise ExecError("no open debt")
+        if m in {"stock", "stock_value"}:
+            raise ExecError("stock replay meets a quantity with no unit conversion to the base unit")
         raise ExecError(f"division by zero: no orders for {m}")
     return float(v)
 
 
 def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
+    if m == "stock_big":
+        f = big_factor(args, where, c.sem, c.names, c.trace)
+        v = _raw(c, "stock", args, where, rng, by)
+        whole = v // f
+        return [whole, v - whole * f]
     if m == "avg_order_value":
         rev = _raw(c, "revenue", args, where, rng, by)
         n = _raw(c, "order_count", args, where, rng, by)
@@ -127,6 +134,9 @@ def _value(c: _Ctx, spec: dict, rng, where=None):
 
 def _fmt_value(spec: dict, v):
     t, m = spec["type"], spec["measure"]
+    if m == "stock_big":
+        rem = round_half_up(v[1], 2)
+        return [int(v[0]), int(rem) if float(rem).is_integer() else rem]
     if spec.get("_pct") or t == "percent" or m == "cancel_rate":
         return round_half_up(v, 2)
     if t == "boolean":
@@ -278,6 +288,8 @@ def _leaf(c: _Ctx, spec: dict):
     available(c.sem, spec["measure"], spec.get("where") or [], spec.get("by"))
     rng = _rng(c, spec)
     if cmp := spec.get("compare"):
+        if spec["measure"] == "stock_big":
+            raise ExecError("stock_big cannot be compared")
         return _compare(c, spec, cmp, rng)
     v = _value(c, spec, rng)
     if not spec.get("by"):

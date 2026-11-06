@@ -290,6 +290,71 @@ def import_sem(tmp_path):
     return make
 
 
+@pytest.fixture
+def stock_sem(tmp_path):
+    """Factory: tiny stock business (sales and data 2026-05-01..2026-06-30). Mode "snapshot" (stock_now at the data end), "ledger"
+    (stock_ledger only), "unconverted" (snapshot plus a late import in a unit with no conversion), "nocost" (snapshot without
+    catalogue cost), "noconv" (snapshot, no big unit anywhere) or "none" (no stock data)."""
+    import datetime as dt
+
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro
+    from src.plan.semantic import Semantic, make_profile, write_tables
+
+    ts = pd.Timestamp
+
+    def make(mode: str):
+        # order, day, status, counted, item key, name, group, qty (= base qty)
+        raw = [("S1", "2026-06-10", "completed", True, "sua tuoi", "Sữa tươi", "Sữa", 4),
+               ("S2", "2026-06-20", "completed", True, "sua tuoi", "Sữa tươi", "Sữa", 2),
+               ("S2", "2026-06-20", "completed", True, "banh quy", "Bánh quy", "Bánh kẹo", 5),
+               ("S3", "2026-06-25", "cancelled", False, "sua tuoi", "Sữa tươi", "Sữa", 50),
+               ("S4", "2026-05-05", "completed", True, "sua tuoi", "Sữa tươi", "Sữa", 7)]
+        lines = pd.DataFrame(raw, columns=["order_id", "d", "status", "counted", "ik", "item_name", "i_group", "qty"])
+        lines["d"] = lines["d"].map(ts)
+        lines["qty_base"], lines["amount"], lines["service"], lines["unit"], lines["i_base_unit"] = lines["qty"], 10000, False, "hộp", "hộp"
+        orders = lines[["order_id", "d", "status", "counted"]].drop_duplicates("order_id").assign(hour=None, walk_in=True, ckey=None)
+        items = pd.DataFrame([("sua tuoi", "Sữa tươi"), ("banh quy", "Bánh quy"), ("keo", "Kẹo"), ("nuoc", "Nước")], columns=["ik", "label"])
+        # slip, day, status, item key, name, qty, unit, qty in base units (NaN: no conversion)
+        imp = [("PN1", "2026-06-15", "Đã nhập", "sua tuoi", "Sữa tươi", 1, "thùng", 24.0),
+               ("PN2", "2026-06-18", "Đã hủy", "sua tuoi", "Sữa tươi", 100, "hộp", 100.0),
+               ("PN3", "2026-06-22", "Đã nhập", "banh quy", "Bánh quy", 10, "gói", 10.0),
+               ("PN4", "2026-05-02", "Đã nhập", "sua tuoi", "Sữa tươi", 10, "hộp", 10.0)]
+        if mode == "unconverted":
+            imp.append(("PN5", "2026-06-28", "Đã nhập", "keo", "Kẹo", 3, "bịch", float("nan")))
+        imports = pd.DataFrame(imp, columns=["import_id", "d", "status", "ik", "item_name", "qty", "import_unit", "qty_base"])
+        imports["d"] = imports["d"].map(ts)
+        imports["cancelled"] = imports["status"].str.contains("hủy")
+        # item, unit, base units in one unit
+        fac = [("sua tuoi", "hop", 1.0), ("sua tuoi", "thung", 24.0), ("sua tuoi", "pallet", 240.0), ("banh quy", "goi", 1.0)]
+        if mode == "noconv":
+            fac = [f for f in fac if f[2] == 1.0]
+        factors = pd.DataFrame(fac, columns=["ik", "unit", "factor"])
+        cost = {"sua tuoi": 2000, "banh quy": 1000, "keo": 500, "nuoc": 700}
+        now = pd.DataFrame([("sua tuoi", 100), ("banh quy", 30), ("keo", 0), ("nuoc", -5)], columns=["ik", "stock"])
+        now["cost"] = None if mode == "nocost" else now["ik"].map(cost)
+        # item, time, stock after, row sequence
+        led = [("sua tuoi", "2026-06-10 09:00", 114, 2), ("sua tuoi", "2026-06-01 08:00", 120, 0), ("sua tuoi", "2026-06-10 09:00", 116, 1),
+               ("sua tuoi", "2026-06-20 10:00", 100, 3), ("banh quy", "2026-06-05 08:00", 40, 4), ("banh quy", "2026-06-30 23:00", 30, 5)]
+        ledger = pd.DataFrame(led, columns=["ik", "at", "stock", "seq"])
+        ledger["at"] = ledger["at"].map(ts)
+        stock = {"stock_now": None if mode in {"ledger", "none"} else now, "stock_ledger": ledger if mode == "ledger" else None}
+        path = tmp_path / f"biz_stock_{mode}.sem.duckdb"
+        write_tables(path, orders, lines, items, pd.DataFrame(columns=["ckey", "label"]), imports=imports, unit_factors=factors, **stock)
+        con = connect_ro(path)
+        try:
+            profile = make_profile(con, has_status=True, has_customers=False, no_items=False,
+                                   data_min=dt.date(2026, 5, 1), data_end=dt.date(2026, 6, 30))
+        finally:
+            con.close()
+        return Semantic(biz=f"biz_stock_{mode}", path=path, status="ok", roles={}, checks=[], data_min=dt.date(2026, 5, 1),
+                        data_end=dt.date(2026, 6, 30), coded_items=False, coded_customers=False, has_customers=False,
+                        no_items=False, profile=profile)
+
+    return make
+
+
 GOOD_REPLY = '```json\n{"type":"number","measure":"revenue","period":{"kind":"this_month"}}\n```'
 UNSUPPORTED_REPLY = '```json\n{"type":"unsupported","reason":"x"}\n```'
 

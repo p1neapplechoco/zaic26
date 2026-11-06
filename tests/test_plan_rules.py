@@ -64,6 +64,19 @@ def test_edited_avg_import_price_row_disables_only_avg_import_price():
     assert enabled_measures(edited) == TRAIN_ENABLED - {"avg_import_price"}
 
 
+def test_stock_measures_read_the_stock_rows():
+    day = "2. Thời gian :: Đến hết ngày X, tính đến hôm nay"
+    for m, row in (("stock", "Mặt hàng hết hàng cuối ngày"), ("stock_big", "Tồn theo đơn vị lớn"), ("stock_value", "Giá trị hàng tồn kho")):
+        assert {day, f"5. Kho, nhập hàng, giá vốn :: {row}"} <= set(MEASURE_RULES[m])
+
+
+def test_edited_stock_value_row_disables_only_stock_value():
+    edited = TRAIN.replace("chỉ tính hàng còn tồn", "tính cả hàng tồn âm")
+    assert edited != TRAIN
+    assert enabled_measures(edited) == TRAIN_ENABLED - {"stock_value"}
+    assert any("Giá trị hàng tồn kho" in r for r in changed_refs(edited))
+
+
 def test_debt_measures_read_the_debt_rows():
     assert "4. Công nợ :: Nợ một đơn tại ngày X" in MEASURE_RULES["debt_left"]
     assert "2. Thời gian :: Đến hết ngày X, tính đến hôm nay" in MEASURE_RULES["debt_age"]
@@ -132,8 +145,8 @@ def test_public_changed_rows_listed():
 
 @needs_public
 def test_public_rulebook_enables_reviewed_measures():
-    # the public rulebook has no "Giá nhập bình quân" row, so the average import price stays off
-    assert enabled_measures(PUB) == ENABLED_MEASURES - {"avg_import_price"}
+    # the public rulebook has no "Giá nhập bình quân" and no "Tồn theo đơn vị lớn" row, so those measures stay off
+    assert enabled_measures(PUB) == ENABLED_MEASURES - {"avg_import_price", "stock_big"}
     assert "import_count" in enabled_measures(PUB) and "import_count" not in enabled_measures(TRAIN)
 
 
@@ -142,5 +155,5 @@ def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB
     # debt_left, debt_age, debt_collected do not read the period row (§4 dates by order day up to X, or by payment day)
-    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", *IMPORT - {"avg_import_price"}}
+    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", *IMPORT - {"avg_import_price"}}
     assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))
