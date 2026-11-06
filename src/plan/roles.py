@@ -185,6 +185,8 @@ GENERIC = {
     "item": {"name": "item_name", "date": "ordered_at", "discount": "line_discount", "status": "status_raw"},
     "other": {"name": "customer_name", "date": "ordered_at", "discount": "order_discount", "status": "status_raw"},
 }
+# a table with an import code reads its date, status and unit as the import's
+IMPORT_GENERIC = {"date": "imported_at", "status": "import_status", "unit": "import_unit"}
 _CAMEL = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])|_")
 
 
@@ -234,9 +236,10 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
                 cv = None
             raw[c] = by_desc[c] or cv or by_name[c]
         kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
+        generic = {**GENERIC[kind], **IMPORT_GENERIC} if has_imp else GENERIC[kind]
         roles = {}
         for c, r in raw.items():
-            r = GENERIC[kind].get(r, r)
+            r = generic.get(r, r)
             if r and r != "empty":
                 roles[c] = r
         result[table] = roles

@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 6
+SEM_VERSION = 7
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -31,9 +31,11 @@ JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi c
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
-DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at"}
+DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at", "imported_at"}
 NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost", "paid",
-             "debt_left", "pay_amount"}
+             "debt_left", "pay_amount", "import_price", "import_amount", "import_total"}
+IMPORT_SLIP = ["imported_at", "supplier_id", "supplier_name", "import_status", "import_total"]
+IMPORT_CANCELLED = re.compile(r"\bhuy\b|cancel")
 ITEM = {"item_id", "item_name"}
 NOT_SALES = {"import_id", "payment_id", "pay_amount", "paid_at"}
 # a debt-terms table (order code, due date / days of credit) has none of these order-header roles
@@ -64,6 +66,10 @@ SCHEMA = {
     "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
     "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
     "payments": [("order_id", "VARCHAR"), ("d", "DATE"), ("amount", "DOUBLE")],
+    "imports": [("import_id", "VARCHAR"), ("d", "DATE"), ("status", "VARCHAR"), ("cancelled", "BOOLEAN"), ("supplier", "VARCHAR"),
+                ("ik", "VARCHAR"), ("item_name", "VARCHAR"), ("qty", "DOUBLE"), ("import_unit", "VARCHAR"), ("unit_key", "VARCHAR"),
+                ("qty_base", "DOUBLE"), ("import_price", "DOUBLE"), ("import_amount", "DOUBLE"), ("import_total", "DOUBLE")],
+    "unit_factors": [("ik", "VARCHAR"), ("unit", "VARCHAR"), ("factor", "DOUBLE")],
 }
 
 
@@ -152,7 +158,7 @@ def _qty_cell(v) -> tuple:
 def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     if role in DATE_ROLES:
         # a payment's own time, never the order date that preparation joins into __order columns
-        cands = (f"{col}__date", col) if role == "paid_at" else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
+        cands = (f"{col}__date", col) if role in {"paid_at", "imported_at"} else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
         s = df[next(c for c in cands if c in df)]
         if pd.api.types.is_datetime64_any_dtype(s):
             return s
@@ -252,6 +258,110 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
     P = pd.DataFrame({"order_id": P["order_id"], "d": P["paid_at"].dt.normalize(), "amount": P["pay_amount"]})
     ok = P.notna().all(axis=1)
     return P[ok], [_check("payments", True, f"{int(ok.sum())} of {len(P)} payment rows with order, day and amount")]
+
+
+def _empty(name: str) -> pd.DataFrame:
+    return pd.DataFrame(columns=[c for c, _ in SCHEMA[name]])
+
+
+def _import_rows(src: _Source, t: str, troles: dict) -> pd.DataFrame:
+    df = src.data(t)
+    R = _resolve(df, troles)
+    grp = df["_source"].astype(str) if "_source" in df else pd.Series("", index=df.index)
+    if "_sheet" in df:
+        grp = grp + "|" + df["_sheet"].astype(str)
+    R["import_id"] = R["import_id"].where(R["import_id"].notna(), R["import_id"].groupby(grp).ffill())
+    return R[R["import_id"].notna()]
+
+
+def _import_head(R: pd.DataFrame) -> pd.DataFrame:
+    return R.groupby("import_id", sort=False)[[c for c in IMPORT_SLIP if c in R]].first()
+
+
+def _imports(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> tuple:
+    """(imports, unit_factors, checks): one row per import line, slip-level values filled down per import_id."""
+    has_id = {t: set(tr.values()) for t, tr in roles.items() if "import_id" in tr.values()}
+    line_t, slip_t = [t for t, r in has_id.items() if r & ITEM], [t for t, r in has_id.items() if not r & ITEM]
+    if not has_id:
+        return _empty("imports"), _empty("unit_factors"), []
+    names = {}
+    for t, tr in roles.items():
+        if t not in has_id and {"supplier_id", "supplier_name"} <= set(tr.values()):
+            S = _resolve(src.data(t), tr)
+            names.update({k: v for k, v in zip(_key(S["supplier_id"], _text), S["supplier_name"]) if k and pd.notna(v)})
+    IL = pd.concat([_import_rows(src, t, roles[t]) for t in line_t], ignore_index=True) if line_t else None
+    SL = pd.concat([_import_rows(src, t, roles[t]) for t in slip_t], ignore_index=True) if slip_t else None
+    heads = [_import_head(x) for x in (SL, IL) if x is not None]
+    H = heads[0] if len(heads) == 1 else heads[0].combine_first(heads[1])
+    rows = IL if IL is not None else pd.DataFrame({"import_id": []}, dtype=object)
+    rows = pd.concat([rows, pd.DataFrame({"import_id": H.index.difference(rows["import_id"])})], ignore_index=True)
+    for c in IMPORT_SLIP:
+        if c in H:
+            rows[c] = (rows[c] if c in rows else pd.Series(None, index=rows.index, dtype=object)).where(
+                lambda s: s.notna(), rows["import_id"].map(H[c]))
+    col = lambda c: rows[c] if c in rows else pd.Series(None, index=rows.index, dtype=object)  # noqa: E731
+    num = lambda c: pd.to_numeric(col(c), errors="coerce")  # noqa: E731
+    d = pd.to_datetime(col("imported_at"), errors="coerce").dt.normalize()
+    sid, snm = _key(col("supplier_id"), _text), col("supplier_name")
+    supplier = _key(snm.where(snm.notna(), sid.map(names).where(sid.isin(names), sid)))
+    status = col("import_status")
+    cancelled = _umap(status, lambda v: bool(IMPORT_CANCELLED.search(fold(v)))).eq(True)
+    # items: the sales lines' key (code in coded shops, else folded name)
+    kid, knm = _key(col("item_id"), _text), _key(col("item_name"), fold)
+    name_ik = {}
+    for k, v in item_labels.items():
+        name_ik.setdefault(fold(v), k)
+    for k, v in lines[["ik", "item_name"]].dropna().drop_duplicates().itertuples(index=False):
+        name_ik.setdefault(fold(v), k)
+    if coded:
+        ik = kid.where(kid.notna(), _umap(knm, lambda n: name_ik.get(n, n)))
+    else:
+        by_id = kid.map(lambda k: fold(cat["name"][("id", k)]) if k is not None and ("id", k) in cat["name"] else None)
+        ik = knm.where(knm.notna(), _key(by_id))
+    ik = _key(ik)
+    item_name = col("item_name").where(col("item_name").notna(), ik.map(item_labels))
+    unit = col("import_unit")
+    if "unit" in rows:
+        unit = unit.where(unit.notna(), rows["unit"])
+    unit_key = _key(unit, fold)
+    qty, price = num("qty"), num("import_price")
+    amount = num("import_amount")
+    amount = amount.where(amount.notna(), qty * price)
+    # factor = base units in one import unit; a unit that is neither the base unit nor converted stays unknown (NaN)
+    base_sales = {k: fold(b) for k, b in lines[["ik", "i_base_unit"]].dropna().drop_duplicates("ik").itertuples(index=False)}
+    base = _lookup(cat["base"], kid, knm)
+    base = _key(base.where(base.notna(), ik.map(base_sales)))
+    fac_of, keys_of = {}, {}
+    for a, b, i, u, bu in set(zip(kid, knm, ik, unit_key, base)):
+        keys = [k for k in (("id", a), ("nm", b)) if k[1] is not None]
+        keys_of[i] = (keys, bu)
+        f = 1.0 if u is None else next((cat["fac"][(k, u)] for k in keys if (k, u) in cat["fac"]), 1.0 if bu == u else np.nan)
+        fac_of[(a, b, u, bu)] = f
+    fac = pd.Series([fac_of[x] for x in zip(kid, knm, unit_key, base)], index=rows.index, dtype=float)
+    imports = pd.DataFrame({"import_id": rows["import_id"], "d": d, "status": status, "cancelled": cancelled, "supplier": supplier,
+                            "ik": ik, "item_name": item_name, "qty": qty, "import_unit": unit, "unit_key": unit_key,
+                            "qty_base": qty * fac, "import_price": price, "import_amount": amount, "import_total": num("import_total")})
+    by_key = {}
+    for (k, u), f in cat["fac"].items():
+        by_key.setdefault(k, []).append((u, f))
+    uf = {}
+    for i, (keys, bu) in keys_of.items():
+        if i is None:
+            continue
+        for k in keys:
+            for u, f in by_key.get(k, []):
+                uf.setdefault((i, u), f)
+        if bu:
+            uf.setdefault((i, bu), 1.0)
+    factors = pd.DataFrame([(i, u, f) for (i, u), f in sorted(uf.items())], columns=[c for c, _ in SCHEMA["unit_factors"]])
+    return imports, factors, [_check("imports", True, f"{len(imports)} import rows from {len(has_id)} tables")]
+
+
+def _try_imports(*args) -> tuple:
+    try:
+        return _imports(*args)
+    except (KeyError, ValueError, TypeError, AttributeError) as e:  # a broken import table means no imports, not a failed shop
+        return _empty("imports"), _empty("unit_factors"), [_check("imports", True, f"import tables unreadable ({type(e).__name__}: {e}): no imports")]
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
@@ -536,6 +646,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     cust_labels = {k: (_cn(v) if coded_c else v) for k, v in cust_labels.items()}
     # lines
     no_items = L is None
+    cat = _catalog(src, kinds["catalog"], roles, readme)
     if L is None:  # invoice-only shop: the order's goods total is its revenue (§1)
         L = O[["order_id"]].assign(amount=pd.to_numeric(O["order_gross"], errors="coerce").values)
         L = L.assign(ik=None, item_name=None, i_group=None, i_base_unit=None, qty=np.nan, qty_base=np.nan, unit=None,
@@ -546,7 +657,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
         if "amount" not in L:
             disc = L["line_discount"].fillna(0) if "line_discount" in L else 0
             L["amount"] = L["qty"] * L["unit_price"] - disc if {"qty", "unit_price"} <= set(L) else np.nan
-        L, item_labels = _items(L, _catalog(src, kinds["catalog"], roles, readme), coded_i)
+        L, item_labels = _items(L, cat, coded_i)
     line_cols = ["order_id", "ik", "item_name", "i_group", "i_base_unit", "qty", "qty_base", "unit", "unit_price", "amount",
                  "service", "line_discount", "cost", "base_cost"]
     order_cols = ["order_id", "d", "hour", "status", "counted", "walk_in", "ckey", "customer_group", "channel", "pmc", "staff", "tbl"]
@@ -554,8 +665,10 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     for c in ("counted", "walk_in"):
         lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
     pay, pay_checks = _payments(src, kinds["payments"], roles)
-    checks = _checks(O, lines, src.calendar(), no_items) + pay_checks
+    imp, factors, imp_checks = _try_imports(src, roles, lines, item_labels, coded_i, cat)
+    checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks
     return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
+            "imports": imp, "unit_factors": factors,
             "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
             "has_status": has_status}
 
@@ -591,12 +704,15 @@ def _checks(O, lines, cal, no_items) -> list:
 # ---------------------------------------------------------------------------
 
 
-def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None) -> None:
+def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None, imports=None,
+                 unit_factors=None) -> None:
     path = Path(path)
     tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
     tmp.unlink(missing_ok=True)
     frames = {"orders": orders, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels,
-              "payments": pd.DataFrame() if payments is None else payments}
+              "payments": pd.DataFrame() if payments is None else payments,
+              "imports": pd.DataFrame() if imports is None else imports,
+              "unit_factors": pd.DataFrame() if unit_factors is None else unit_factors}
     con = duckdb.connect(str(tmp))
     try:
         for name, df in frames.items():
@@ -636,6 +752,15 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("debt_collected")
         if total:
             measures.add("debt_added")
+    slips, tot, qty, amt = con.execute("SELECT count(import_id), count(import_total), count(qty), count(import_amount) FROM imports").fetchone()
+    if tot or amt:
+        measures.add("import_total")
+    if slips:
+        measures.add("import_count")
+    if qty:
+        measures.add("import_qty")
+    if qty and amt:
+        measures.add("avg_import_price")
     fields, tv = ["weekday", "order_revenue"], {}
     if not no_items:
         fields.append("item")
@@ -655,6 +780,9 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
             tv[f] = top(f"SELECT {c} FROM orders WHERE {c} IS NOT NULL GROUP BY 1 ORDER BY count(*) DESC, 1")
     if one("SELECT count(hour) FROM orders"):
         fields.append("shift")
+    if one("SELECT count(supplier) FROM imports"):
+        fields.append("supplier")
+        tv["supplier"] = top("SELECT supplier FROM imports WHERE supplier IS NOT NULL GROUP BY 1 ORDER BY count(DISTINCT import_id) DESC, 1")
     if has_status:
         fields.append("status")
     iso = lambda x: x.isoformat() if x else None  # noqa: E731
@@ -728,7 +856,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
         src.con.close()
     if "orders" not in res:  # no mapping built: empty tables, norm_fail
         empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
-        res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "no_items": False, "coded_items": False,
+        res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "imports": None, "unit_factors": None, "no_items": False,
+               "coded_items": False,
                "coded_customers": False, "has_customers": False, "has_status": False, "checks": res["checks"]}
     O, L = res["orders"], res["lines"]
     dmin = O["d"].min() if O["d"].notna().any() else None
@@ -736,7 +865,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     ends = [x for x in (dmax.date() if dmax is not None else None, dt.date.fromisoformat(readme["data_end"]) if readme["data_end"] else None) if x]
     data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
     labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
-    write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"])
+    write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"], res["imports"],
+                 res["unit_factors"])
     con = connect_ro(path)
     try:
         profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end)

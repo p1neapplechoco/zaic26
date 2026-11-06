@@ -1,3 +1,4 @@
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -7,6 +8,7 @@ from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import build_semantic, load_semantic
 
 DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
+IMPORT = {"import_total", "avg_import_price", "import_qty", "import_count"}
 
 
 def _readme(b):
@@ -83,7 +85,7 @@ def test_llm_asked_again_with_failed_checks(tiny_source, tmp_path, cards, status
 
 
 def test_tiny_sem_fixture(tiny_sem):
-    assert ENABLED_MEASURES - {"gross_profit"} - DEBT <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, no debt
+    assert ENABLED_MEASURES - {"gross_profit"} - DEBT - IMPORT <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, debt or imports
     con = tiny_sem.connect()
     rev = con.execute("SELECT sum(amount) FROM lines WHERE counted AND d BETWEEN DATE '2026-06-01' AND DATE '2026-06-16'").fetchone()[0]
     assert rev == 50000
@@ -139,6 +141,10 @@ DESC = {
     "Tổng tiền đơn": "tổng tiền đơn", "Hình thức thanh toán": "hình thức thanh toán", "Kênh bán": "kênh bán",
     "Còn nợ": "còn nợ", "Mã phiếu thu": "mã phiếu thu", "Thời điểm thu": "thời điểm thu", "Số tiền": "số tiền",
     "Hạn thanh toán": "hạn thanh toán", "Mã phiếu": "mã phiếu", "Thời gian": "thời gian", "Giá trị": "giá trị",
+    "Mã phiếu nhập": "mã phiếu nhập", "Ngày nhập": "ngày nhập", "Nhà cung cấp": "nhà cung cấp", "Mã nhà cung cấp": "mã nhà cung cấp",
+    "Tổng tiền phiếu nhập": "tổng tiền phiếu nhập", "Trạng thái phiếu nhập": "trạng thái phiếu nhập",
+    "Số lượng nhập": "số lượng nhập", "Đơn vị nhập": "đơn vị nhập", "Mã hàng": "mã hàng",
+    "Giá nhập": "giá nhập một đơn vị theo đơn vị nhập của dòng", "Tiền nhập": "tiền nhập của cả dòng",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
         "gross": "Tổng tiền hàng", "note": "Ghi chú", "total": "Tổng tiền đơn", "pm": "Hình thức thanh toán",
@@ -424,3 +430,79 @@ def test_total_rows_dropped_real_items_kept(tiny_source, tmp_path):
     sem = _shop(tiny_source, tmp_path, "biz_junk", rows)
     got = sorted(r[0] for r in sem.connect().execute("SELECT item_name FROM lines").fetchall())
     assert got == ["Bánh mì", "Công tắc 2 chiều", "Tông đơ cắt tóc"]
+
+
+SLIPS = [{"Mã phiếu nhập": "PN1", "Ngày nhập": "02/06/2026", "Nhà cung cấp": "Công ty An Phát", "Tổng tiền phiếu nhập": 1500000,
+          "Trạng thái phiếu nhập": "Đã nhập"},
+         {"Mã phiếu nhập": "PN2", "Ngày nhập": "10/06/2026", "Nhà cung cấp": "Công ty Hòa Bình", "Tổng tiền phiếu nhập": 600000,
+          "Trạng thái phiếu nhập": "Đã hủy"}]
+IMPORT_LINES = [{"Mã phiếu nhập": "PN1", "Tên hàng": "Sữa tươi", "Số lượng nhập": 10, "Đơn vị nhập": "thùng", "Giá nhập": 120000},
+                {"Mã phiếu nhập": "PN1", "Tên hàng": "Bánh quy", "Số lượng nhập": 30, "Đơn vị nhập": "gói", "Giá nhập": 10000},
+                {"Mã phiếu nhập": "PN2", "Tên hàng": "Sữa tươi", "Số lượng nhập": 240, "Đơn vị nhập": "hộp", "Giá nhập": 2500}]
+
+
+def _imports(sem, cols):
+    return sem.connect().execute(f"SELECT {cols} FROM imports ORDER BY import_id, item_name NULLS LAST").fetchall()
+
+
+def test_import_slips_and_lines_become_one_row_per_line(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_imp1", [_line("HD1")], extra={"PhieuNhap.csv": SLIPS, "ChiTietNhap.csv": IMPORT_LINES})
+    assert sem.status == "ok", sem.checks
+    got = _imports(sem, "import_id, d, supplier, cancelled, ik, qty, import_unit, import_amount, import_total")
+    d = dt.date
+    assert got == [("PN1", d(2026, 6, 2), "Công ty An Phát", False, "banh quy", 30, "gói", 300000, 1500000),
+                   ("PN1", d(2026, 6, 2), "Công ty An Phát", False, "sua tuoi", 10, "thùng", 1200000, 1500000),
+                   ("PN2", d(2026, 6, 10), "Công ty Hòa Bình", True, "sua tuoi", 240, "hộp", 600000, 600000)]
+    assert IMPORT <= set(sem.profile["measures"]) and "supplier" in sem.profile["fields"]
+    assert sem.profile["top_values"]["supplier"] == ["Công ty An Phát", "Công ty Hòa Bình"]
+
+
+def test_import_ledger_fills_slip_values_down(tiny_source, tmp_path):
+    ledger = [{"Mã phiếu nhập": "PN1", "Ngày nhập": "02/06/2026", "Nhà cung cấp": "Công ty An Phát", "Tên hàng": "Sữa tươi",
+               "Số lượng nhập": 10, "Đơn vị nhập": "thùng", "Giá nhập": 120000, "Tiền nhập": 1200000},
+              {"Mã phiếu nhập": "PN1", "Ngày nhập": None, "Nhà cung cấp": None, "Tên hàng": "Bánh quy", "Số lượng nhập": 30,
+               "Đơn vị nhập": "gói", "Giá nhập": 10000, "Tiền nhập": 300000}]
+    sem = _shop(tiny_source, tmp_path, "biz_imp2", [_line("HD1")], extra={"SoNhap.csv": ledger})
+    got = _imports(sem, "d, supplier, import_amount, import_total")
+    assert got == [(dt.date(2026, 6, 2), "Công ty An Phát", 300000, None), (dt.date(2026, 6, 2), "Công ty An Phát", 1200000, None)]
+    assert IMPORT <= set(sem.profile["measures"])
+
+
+def test_import_supplier_code_named_by_a_supplier_table(tiny_source, tmp_path):
+    slips = [{"Mã phiếu nhập": "PN1", "Ngày nhập": "02/06/2026", "Mã nhà cung cấp": "NCC1", "Tổng tiền phiếu nhập": 1500000}]
+    sup = [{"Mã nhà cung cấp": "NCC1", "Nhà cung cấp": "Công ty An Phát"}]
+    extra = {"PhieuNhap.csv": slips, "ChiTietNhap.csv": IMPORT_LINES[:2], "NCC.csv": sup}
+    sem = _shop(tiny_source, tmp_path, "biz_imp3", [_line("HD1")], extra=extra)
+    assert {r[0] for r in _imports(sem, "supplier")} == {"Công ty An Phát"}
+
+
+def test_import_item_keys_follow_the_sales_lines(tiny_source, tmp_path):
+    sales = [{**_line("HD1", "Sữa tươi"), "Mã hàng": "SP1"}, {**_line("HD2", "Bánh quy", 20000), "Mã hàng": "SP2"}]
+    lines = [{"Mã phiếu nhập": "PN1", "Mã hàng": "SP1", "Tên hàng": None, "Số lượng nhập": 10, "Đơn vị nhập": "hộp", "Giá nhập": 5000},
+             {"Mã phiếu nhập": "PN1", "Mã hàng": None, "Tên hàng": "Bánh quy", "Số lượng nhập": 3, "Đơn vị nhập": "gói", "Giá nhập": 9000}]
+    sem = _shop(tiny_source, tmp_path, "biz_imp4", sales, extra={"PhieuNhap.csv": SLIPS[:1], "ChiTietNhap.csv": lines})
+    assert sem.coded_items
+    got = {r[0] for r in _imports(sem, "ik")}
+    sold = {r[0] for r in sem.connect().execute("SELECT DISTINCT ik FROM lines").fetchall()}
+    assert got == sold == {"SP1", "SP2"}
+
+
+def test_import_units_get_conversion_factors(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_imp5", [_line("HD1", "Sữa tươi")], conv="- Sữa tươi bán theo hộp, 1 thùng = 24 hộp.\n",
+                extra={"PhieuNhap.csv": SLIPS, "ChiTietNhap.csv": IMPORT_LINES})
+    qb = {(r[0], r[1]): r[2] for r in sem.connect().execute("SELECT import_id, unit_key, qty_base FROM imports WHERE ik = 'sua tuoi'").fetchall()}
+    assert qb == {("PN1", "thung"): 240, ("PN2", "hop"): 240}
+    f = {(r[0], r[1]): r[2] for r in sem.connect().execute("SELECT ik, unit, factor FROM unit_factors").fetchall()}
+    assert f[("sua tuoi", "thung")] == 24 and f[("sua tuoi", "hop")] == 1
+
+
+def test_no_import_records_no_import_measures(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_imp6", [_line("HD1")])
+    assert not IMPORT & set(sem.profile["measures"]) and "supplier" not in sem.profile["fields"]
+    assert sem.connect().execute("SELECT count(*) FROM imports").fetchone()[0] == 0
+
+
+def test_import_slips_without_lines_offer_total_and_count_only(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_imp7", [_line("HD1")], extra={"PhieuNhap.csv": SLIPS})
+    assert {"import_total", "import_count"} <= set(sem.profile["measures"])
+    assert not {"import_qty", "avg_import_price"} & set(sem.profile["measures"])

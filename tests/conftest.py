@@ -231,6 +231,65 @@ def debt_sem(tmp_path):
     return make
 
 
+@pytest.fixture
+def import_sem(tmp_path):
+    """Factory: tiny import business (sales 2026-05-01..2026-06-30); mode "slips" (slip totals recorded), "ledger" (no slip
+    total, line amounts only) or "none" (no import data)."""
+    import datetime as dt
+
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro
+    from src.plan.semantic import Semantic, make_profile, write_tables
+
+    ts = pd.Timestamp
+    AP, HB = "Công ty An Phát", "Công ty Hòa Bình"
+
+    def make(mode: str):
+        orders = pd.DataFrame([("A", ts("2026-06-02"), 9, "completed", True, False, None)],
+                              columns=["order_id", "d", "hour", "status", "counted", "walk_in", "ckey"])
+        lines = pd.DataFrame([("A", "sua tuoi", "Sữa tươi", "hộp", 1, 1, 20000, False)],
+                             columns=["order_id", "ik", "item_name", "unit", "qty", "qty_base", "amount", "service"])
+        lines["i_base_unit"] = lines["unit"]
+        lines = lines.merge(orders, on="order_id")
+        items = pd.DataFrame([("sua tuoi", "Sữa tươi")], columns=["ik", "label"])
+        # slip, day, supplier, status, slip total, item key, item name, qty, unit, price, line amount
+        raw = [("PN1", "2026-06-02", AP, "Đã nhập", 1500000, "sua tuoi", "Sữa tươi", 10, "thùng", 120000, 1200000),
+               ("PN1", "2026-06-02", AP, "Đã nhập", 1500000, "banh quy", "Bánh quy", 30, "gói", 10000, 300000),
+               ("PN2", "2026-06-10", HB, "Đã nhập", 600000, "sua tuoi", "Sữa tươi", 240, "hộp", 2500, 600000),
+               ("PN3", "2026-06-12", AP, "Đã hủy", 100000, "banh quy", "Bánh quy", 100, "gói", 1000, 100000),
+               ("PN4", "2026-06-20", HB, "Đã nhập", 200000, "banh quy", "Bánh quy", 10, "gói", 20000, 200000),
+               ("PN5", "2026-05-15", HB, "Đã nhập", 200000, "banh quy", "Bánh quy", 20, "gói", 10000, 200000),
+               ("PN6", "2026-06-25", HB, "Đã nhập", 260000, "keo", "Kẹo", 5, "bịch", 50000, 250000)]
+        cols = ["import_id", "d", "supplier", "status", "import_total", "ik", "item_name", "qty", "import_unit", "import_price",
+                "import_amount"]
+        imports = pd.DataFrame(raw, columns=cols)
+        imports["d"] = imports["d"].map(ts)
+        imports["cancelled"] = imports["status"].str.contains("hủy")
+        imports["unit_key"] = imports["import_unit"].map({"thùng": "thung", "hộp": "hop", "gói": "goi", "bịch": "bich"})
+        factor = {"thùng": 24.0, "hộp": 1.0, "gói": 1.0, "bịch": None}
+        imports["qty_base"] = imports["qty"] * imports["import_unit"].map(factor)
+        if mode == "ledger":
+            imports["import_total"] = None
+        if mode == "none":
+            imports = imports.iloc[0:0]
+        factors = pd.DataFrame([("sua tuoi", "hop", 1.0), ("sua tuoi", "thung", 24.0), ("banh quy", "goi", 1.0), ("keo", "vien", 1.0)],
+                               columns=["ik", "unit", "factor"])
+        path = tmp_path / f"biz_imp_{mode}.sem.duckdb"
+        write_tables(path, orders, lines, items, pd.DataFrame(columns=["ckey", "label"]), imports=imports, unit_factors=factors)
+        con = connect_ro(path)
+        try:
+            profile = make_profile(con, has_status=True, has_customers=False, no_items=False,
+                                   data_min=dt.date(2026, 5, 1), data_end=dt.date(2026, 6, 30))
+        finally:
+            con.close()
+        return Semantic(biz=f"biz_imp_{mode}", path=path, status="ok", roles={}, checks=[], data_min=dt.date(2026, 5, 1),
+                        data_end=dt.date(2026, 6, 30), coded_items=False, coded_customers=False, has_customers=False,
+                        no_items=False, profile=profile)
+
+    return make
+
+
 GOOD_REPLY = '```json\n{"type":"number","measure":"revenue","period":{"kind":"this_month"}}\n```'
 UNSUPPORTED_REPLY = '```json\n{"type":"unsupported","reason":"x"}\n```'
 

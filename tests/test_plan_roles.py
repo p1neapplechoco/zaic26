@@ -84,6 +84,16 @@ def test_convention_import_role_needs_import_id_column():
     assert roles["sales"]["Đơn giá"] == "unit_price"
 
 
+def test_import_tables_read_generic_columns_as_import_roles():
+    readme = {"columns": [], "conventions": []}
+    tables = {"ledger": ["Mã nhập hàng", "Thời gian", "Tên hàng", "Số lượng", "ĐVT", "Trạng thái"],
+              "slips": ["Mã nhập hàng", "Thời gian", "Mã NCC", "Trạng thái"], "sales": ["Mã hóa đơn", "Thời gian", "Tên hàng", "ĐVT", "Trạng thái"]}
+    roles = column_roles(readme, tables, {})
+    assert {roles["ledger"][c] for c in ("Thời gian", "ĐVT", "Trạng thái")} == {"imported_at", "import_unit", "import_status"}
+    assert roles["slips"]["Thời gian"] == "imported_at" and roles["slips"]["Trạng thái"] == "import_status"
+    assert (roles["sales"]["Thời gian"], roles["sales"]["ĐVT"], roles["sales"]["Trạng thái"]) == ("ordered_at", "unit", "status_raw")
+
+
 def test_sheet_only_description_is_found_and_sheetless_wins():
     readme = _readme(
         "## Cột trong `A.xlsx`, sheet `S1`\n\n- **Cột lạ**: mã đơn\n- **Cột đôi**: số lượng\n\n"
