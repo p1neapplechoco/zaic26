@@ -402,6 +402,21 @@ def test_import_qty_over_mixed_units_needs_a_unit(import_sem):
         iev(import_sem("slips"), "import_qty", where=[{"field": "item", "value": "Sữa tươi"}])
 
 
+def test_avg_import_price_over_mixed_units_is_error(import_sem):
+    with pytest.raises(ExecError, match="several units"):   # thùng and hộp
+        iev(import_sem("slips"), "avg_import_price", where=[{"field": "item", "value": "Sữa tươi"}])
+
+
+@pytest.mark.parametrize("measure", ["import_total", "import_count", "import_qty", "avg_import_price"])
+def test_item_questions_on_itemless_import_slips_are_errors(import_sem, measure):
+    sem = import_sem("itemless")
+    with pytest.raises(ExecError, match="no items"):
+        iev(sem, measure, where=[{"field": "item", "value": "Sữa tươi"}])
+    with pytest.raises(ExecError, match="no items"):
+        iev(sem, measure, type="number", by="item", having={"op": "gte", "value": 0}, pick={"output": "count"})
+    assert iev(sem, "import_count")["answer"] == 4
+
+
 def test_import_count_counts_slips_not_lines(import_sem):
     sem = import_sem("slips")
     assert iev(sem, "import_count")["answer"] == 4   # PN3 cancelled

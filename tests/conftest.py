@@ -234,7 +234,7 @@ def debt_sem(tmp_path):
 @pytest.fixture
 def import_sem(tmp_path):
     """Factory: tiny import business (sales 2026-05-01..2026-06-30); mode "slips" (slip totals recorded), "ledger" (no slip
-    total, line amounts only) or "none" (no import data)."""
+    total, line amounts only), "itemless" (slip totals, no item on any import row) or "none" (no import data)."""
     import datetime as dt
 
     import pandas as pd
@@ -271,6 +271,8 @@ def import_sem(tmp_path):
         imports["qty_base"] = imports["qty"] * imports["import_unit"].map(factor)
         if mode == "ledger":
             imports["import_total"] = None
+        if mode == "itemless":
+            imports[["ik", "item_name"]] = None
         if mode == "none":
             imports = imports.iloc[0:0]
         factors = pd.DataFrame([("sua tuoi", "hop", 1.0), ("sua tuoi", "thung", 24.0), ("banh quy", "goi", 1.0), ("keo", "vien", 1.0)],

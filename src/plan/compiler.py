@@ -300,6 +300,9 @@ def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | N
             as_of: date, trace) -> Query:
     """Import SQL (rulebook §5), following dm:src/datamate/exec/run.py `m_import_total`, `m_import_count`, `m_avg_import_price`, `m_import_qty`."""
     start, end = rng
+    if (by == "item" or any(w["field"] == "item" for w in where)) \
+            and not run(sem, Query("SELECT count(ik) FROM imports", []), trace=trace)[0][0]:
+        raise ExecError("import rows record no items")  # sales item names still resolve: a filter would read 0
     conds = [("NOT cancelled", []), ("d <= ?", [min(end, as_of)])] + ([("d >= ?", [start])] if start is not None else [])
     conds += [_cond(w, names) for w in where]
     if measure == "import_count":
@@ -315,6 +318,8 @@ def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | N
             raise ExecError("no import line amounts")
         return _select("coalesce(sum(import_amount), 0)", "imports", conds, by)
     if measure == "avg_import_price":
+        if _mixed_units(sem, conds, trace):
+            raise ExecError("avg_import_price: an item was imported in several units")
         conds.append(("qty IS NOT NULL AND import_amount IS NOT NULL", []))
         return _select("sum(import_amount) / NULLIF(sum(qty), 0)", "imports", conds, by)
     if args.get("unit"):
@@ -322,12 +327,15 @@ def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | N
         src = "(SELECT i.*, f.factor FROM imports i LEFT JOIN unit_factors f ON f.ik = i.ik AND f.unit = ?)"
         val = "CASE WHEN bool_or(qty IS NOT NULL AND (qty_base IS NULL OR factor IS NULL)) THEN NULL ELSE coalesce(sum(qty_base / factor), 0) END"
         return _select(val, src, conds, by, [fold(str(args["unit"]))])
-    cond_sql = " AND ".join(f"({s})" for s, _ in conds)
-    mixed = run(sem, Query(f"SELECT count(*) FROM (SELECT ik FROM imports WHERE {cond_sql} AND qty IS NOT NULL AND ik IS NOT NULL "
-                           "GROUP BY ik HAVING count(DISTINCT unit_key) > 1)", [p for _, ps in conds for p in ps]), trace=trace)[0][0]
-    if mixed:
+    if _mixed_units(sem, conds, trace):
         raise ExecError("import_qty needs args.unit: an item was imported in several units")
     return _select("coalesce(sum(qty), 0)", "imports", conds, by)
+
+
+def _mixed_units(sem: Semantic, conds: list, trace) -> bool:
+    cond_sql = " AND ".join(f"({s})" for s, _ in conds)
+    return bool(run(sem, Query(f"SELECT count(*) FROM (SELECT ik FROM imports WHERE {cond_sql} AND qty IS NOT NULL AND ik IS NOT NULL "
+                               "GROUP BY ik HAVING count(DISTINCT unit_key) > 1)", [p for _, ps in conds for p in ps]), trace=trace)[0][0])
 
 
 def big_factor(args: dict, where: list[dict], sem: Semantic, names: NameIndex, trace=None) -> float:
