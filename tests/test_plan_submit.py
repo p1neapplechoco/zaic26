@@ -64,3 +64,86 @@ def test_run_split_scores_one_business(tmp_path, FakeLLM, monkeypatch):
                              PlanConfig(), tmp_path / "w", workers=4)
     assert int(df.loc["all", "n"]) == sum(q["business_id"] == biz for q in qs)
     assert df.loc["all", "coverage"] == 0
+
+
+def _two_train_businesses():
+    qs = [json.loads(l) for l in open("data/train/questions.jsonl")]
+    return qs, sorted({q["business_id"] for q in qs})[:2]
+
+
+def test_run_split_counts_failed_business_as_abstain(tmp_path, FakeLLM, monkeypatch):
+    from pathlib import Path
+
+    import pytest
+
+    from src.plan import eval as plan_eval
+    from src.plan.pipeline import PlanConfig
+
+    if not Path("data/train/data").is_dir():
+        pytest.skip("data/train is missing")
+    qs, (ok, bad) = _two_train_businesses()
+    real = submit.build_semantic
+
+    def build(biz, *a, **k):
+        if biz == bad:
+            raise RuntimeError("boom")
+        return real(biz, *a, **k)
+
+    monkeypatch.setattr(submit, "build_semantic", build)
+    monkeypatch.setattr(plan_eval, "LLMClient", lambda *a, **k: FakeLLM([UNSUPPORTED_REPLY] * 10000))
+    df = plan_eval.run_split(Path("data/train"), [ok, bad], "http://x/v1", "m", tmp_path / "r.jsonl",
+                             PlanConfig(), tmp_path / "w", workers=4)
+    n_bad = sum(q["business_id"] == bad for q in qs)
+    assert int(df.loc["all", "n"]) == sum(q["business_id"] in (ok, bad) for q in qs)
+    assert int(df.loc["all", "missing"]) == n_bad
+    assert df.loc["all", "PA"] == 0 and df.loc["all", "coverage"] == 0
+
+
+def test_run_split_counts_crashed_solve_as_abstain(tmp_path, FakeLLM, monkeypatch):
+    from pathlib import Path
+
+    import pytest
+
+    from src.plan import eval as plan_eval
+    from src.plan.pipeline import PlanConfig, PlanPipeline
+
+    if not Path("data/train/data").is_dir():
+        pytest.skip("data/train is missing")
+    qs, (biz, _) = _two_train_businesses()
+
+    def crash(self, q, *a, **k):
+        raise RuntimeError("crash")
+
+    monkeypatch.setattr(PlanPipeline, "solve", crash)
+    monkeypatch.setattr(plan_eval, "LLMClient", lambda *a, **k: FakeLLM([]))
+    df = plan_eval.run_split(Path("data/train"), [biz], "http://x/v1", "m", tmp_path / "r.jsonl",
+                             PlanConfig(), tmp_path / "w", workers=4)
+    n = sum(q["business_id"] == biz for q in qs)
+    assert int(df.loc["all", "n"]) == n and int(df.loc["all", "missing"]) == n
+
+
+def test_plan_survives_truncated_records_tail(tmp_path, FakeLLM):
+    from src.agent.runner import read_jsonl
+
+    work = tmp_path / "w"
+    work.mkdir()
+    (work / "records.jsonl").write_text('{"id": "cut", "predic')
+    submit.main(_args(tmp_path), llm=FakeLLM([UNSUPPORTED_REPLY] * 100))
+    clean = tmp_path / "clean"
+    clean.mkdir()
+    submit.main(_args(clean), llm=FakeLLM([UNSUPPORTED_REPLY] * 100))
+    expected = {r["id"] for r in read_jsonl(clean / "w" / "records.jsonl")}
+    assert expected
+    assert {r["id"] for r in read_jsonl(work / "records.jsonl")} == expected
+
+
+def test_prepare_logs_batch_failure(tmp_path, monkeypatch):
+    def fake(split_dir, db_dir, bizs, workers=1):
+        if len(bizs) > 1:
+            raise RuntimeError("batch broke")
+        return {}
+
+    monkeypatch.setattr(submit, "prepare_split", fake)
+    logged = []
+    submit.prepare("data/public_test", {"b1", "b2"}, tmp_path, log=logged.append)
+    assert any("batch broke" in m for m in logged)

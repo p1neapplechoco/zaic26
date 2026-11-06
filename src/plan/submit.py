@@ -42,7 +42,8 @@ def prepare(split_dir, bizs, work_dir, log=_log):
     failed: dict[str, str] = {}
     try:
         dbs = prepare_split(split_dir, work_dir / "db", bizs, workers=4) if bizs else {}
-    except Exception:
+    except Exception as e:
+        log(f"[prepare] batch failed, retrying per business: {type(e).__name__}: {e}")
         dbs = {}
         for b in bizs:  # one bad business must not sink the rest
             try:
@@ -76,6 +77,11 @@ def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log
     records_path = Path(records_path)
     records_path.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
+    if records_path.exists() and records_path.stat().st_size:
+        with records_path.open("rb+") as f:  # a cut last line must not swallow the next record
+            f.seek(-1, os.SEEK_END)
+            if f.read(1) != b"\n":
+                f.write(b"\n")
     with ThreadPoolExecutor(max_workers=workers) as pool, records_path.open("a", encoding="utf-8") as f:
         futures = {pool.submit(pipe.solve, q, cfg, {}, cfg.n_samples, cfg.temperature): q for q in todo}
         for k, fut in enumerate(as_completed(futures), 1):
