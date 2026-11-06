@@ -333,13 +333,14 @@ def stock_sem(tmp_path):
         factors = pd.DataFrame(fac, columns=["ik", "unit", "factor"])
         cost = {"sua tuoi": 2000, "banh quy": 1000, "keo": 500, "nuoc": 700}
         now = pd.DataFrame([("sua tuoi", 100), ("banh quy", 30), ("keo", 0), ("nuoc", -5)], columns=["ik", "stock"])
-        now["cost"] = None if mode == "nocost" else now["ik"].map(cost)
+        item_cost = None if mode in {"nocost", "none"} else pd.DataFrame(sorted(cost.items()), columns=["ik", "cost"])
         # item, time, stock after, row sequence
         led = [("sua tuoi", "2026-06-10 09:00", 114, 2), ("sua tuoi", "2026-06-01 08:00", 120, 0), ("sua tuoi", "2026-06-10 09:00", 116, 1),
                ("sua tuoi", "2026-06-20 10:00", 100, 3), ("banh quy", "2026-06-05 08:00", 40, 4), ("banh quy", "2026-06-30 23:00", 30, 5)]
         ledger = pd.DataFrame(led, columns=["ik", "at", "stock", "seq"])
         ledger["at"] = ledger["at"].map(ts)
-        stock = {"stock_now": None if mode in {"ledger", "none"} else now, "stock_ledger": ledger if mode == "ledger" else None}
+        stock = {"stock_now": None if mode in {"ledger", "none"} else now, "stock_ledger": ledger if mode == "ledger" else None,
+                 "item_cost": item_cost}
         path = tmp_path / f"biz_stock_{mode}.sem.duckdb"
         write_tables(path, orders, lines, items, pd.DataFrame(columns=["ckey", "label"]), imports=imports, unit_factors=factors, **stock)
         con = connect_ro(path)

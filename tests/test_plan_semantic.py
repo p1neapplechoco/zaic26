@@ -146,7 +146,7 @@ DESC = {
     "Tổng tiền phiếu nhập": "tổng tiền phiếu nhập", "Trạng thái phiếu nhập": "trạng thái phiếu nhập",
     "Số lượng nhập": "số lượng nhập", "Đơn vị nhập": "đơn vị nhập", "Mã hàng": "mã hàng",
     "Giá nhập": "giá nhập một đơn vị theo đơn vị nhập của dòng", "Tiền nhập": "tiền nhập của cả dòng",
-    "Tồn kho": "tồn kho đơn vị cơ bản",
+    "Tồn kho": "tồn kho đơn vị cơ bản", "Ngày tạo": "ngày tạo",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
         "gross": "Tổng tiền hàng", "note": "Ghi chú", "total": "Tổng tiền đơn", "pm": "Hình thức thanh toán",
@@ -531,14 +531,18 @@ LEDGER = [{"Thời gian": "05/06/2026 09:00", "Tên hàng": "Bánh mì", "Số l
 
 
 def _stock_now(sem):
-    return sem.connect().execute("SELECT ik, stock, cost FROM stock_now ORDER BY ik").fetchall()
+    return sem.connect().execute("SELECT ik, stock FROM stock_now ORDER BY ik").fetchall()
+
+
+def _item_cost(sem):
+    return sem.connect().execute("SELECT ik, cost FROM item_cost ORDER BY ik").fetchall()
 
 
 def test_stock_snapshot_is_summed_per_item(tiny_source, tmp_path):
     snap = [STOCK, {"Tên hàng": "Bánh mì", "Tồn kho": 5}, {"Tên hàng": "Sữa", "Tồn kho": -3}, {"Tên hàng": "Kẹo", "Tồn kho": 0}]
     sem = _shop(tiny_source, tmp_path, "biz_stk1", [_line("HD1")], extra={"TonKho.csv": snap})
     assert sem.status == "ok", sem.checks
-    assert _stock_now(sem) == [("banh mi", 15, None), ("keo", 0, None), ("sua", -3, None)]
+    assert _stock_now(sem) == [("banh mi", 15), ("keo", 0), ("sua", -3)]
     assert sem.connect().execute("SELECT count(*) FROM stock_ledger").fetchone()[0] == 0
     assert STOCK_MEASURES <= set(sem.profile["measures"]) and "stock_value" not in sem.profile["measures"]
     assert sem.profile["stock_unreadable"] is False
@@ -548,7 +552,7 @@ def test_stock_keys_follow_the_sales_lines_in_coded_and_uncoded_shops(tiny_sourc
     sales = [{**_line("HD1", "Sữa tươi"), "Mã hàng": "SP1"}, {**_line("HD2", "Bánh quy", 20000), "Mã hàng": "SP2"}]
     snap = [{"Mã hàng": "SP1", "Tên hàng": None, "Tồn kho": 7}, {"Mã hàng": None, "Tên hàng": "Bánh quy", "Tồn kho": 3}]
     coded = _shop(tiny_source, tmp_path, "biz_stk2", sales, extra={"TonKho.csv": snap})
-    assert coded.coded_items and _stock_now(coded) == [("SP1", 7, None), ("SP2", 3, None)]
+    assert coded.coded_items and _stock_now(coded) == [("SP1", 7), ("SP2", 3)]
     plain = _shop(tiny_source, tmp_path, "biz_stk3", [_line("HD1", "Sữa tươi"), _line("HD2", "Bánh quy", 20000)],
                   extra={"TonKho.csv": [{"Tên hàng": "SỮA  tươi", "Tồn kho": 7}, {"Tên hàng": "Bánh quy", "Tồn kho": 3}]})
     sold = {r[0] for r in plain.connect().execute("SELECT DISTINCT ik FROM lines").fetchall()}
@@ -570,8 +574,56 @@ def test_stock_value_needs_catalogue_cost_per_base_unit(tiny_source, tmp_path):
     cat = [{"Tên hàng": "Bánh mì", "Giá vốn": 6000, "Đơn vị cơ bản": "cái", "Tồn kho": 12},
            {"Tên hàng": "Sữa", "Giá vốn": None, "Đơn vị cơ bản": "hộp", "Tồn kho": 4}]
     sem = _shop(tiny_source, tmp_path, "biz_stk5", [_line("HD1", unit="cái")], extra={"DanhMuc.csv": cat})
-    assert _stock_now(sem) == [("banh mi", 12, 6000), ("sua", 4, None)]
+    assert _stock_now(sem) == [("banh mi", 12), ("sua", 4)]
+    assert _item_cost(sem) == [("banh mi", 6000)]
     assert (STOCK_MEASURES | {"stock_value"}) <= set(sem.profile["measures"])
+
+
+def _stock_kinds(sem):
+    con = sem.connect()
+    return [con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("stock_now", "stock_ledger")]
+
+
+def test_ledger_without_a_qty_role_is_still_a_ledger(tiny_source, tmp_path):
+    rows = [{"Thời gian": "05/06/2026 09:00", "Tên hàng": "Bánh mì", "Tồn kho": 6},
+            {"Thời gian": "02/06/2026 08:00", "Tên hàng": "Bánh mì", "Tồn kho": 10}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk8", [_line("HD1")], extra={"TheKho.csv": rows})
+    assert _stock_kinds(sem) == [0, 2]
+
+
+def test_ledger_whose_time_column_has_another_date_role_is_still_a_ledger(tiny_source, tmp_path):
+    rows = [{"Ngày tạo": "05/06/2026 09:00", "Tên hàng": "Bánh mì", "Số lượng": 4, "Tồn kho": 6},
+            {"Ngày tạo": "02/06/2026 08:00", "Tên hàng": "Bánh mì", "Số lượng": 10, "Tồn kho": 10}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk9", [_line("HD1")], extra={"TheKho.csv": rows})
+    assert _stock_kinds(sem) == [0, 2]
+
+
+def test_one_dated_row_per_item_stays_a_snapshot(tiny_source, tmp_path):
+    rows = [{"Ngày tạo": "05/06/2026 09:00", "Tên hàng": "Bánh mì", "Tồn kho": 6},
+            {"Ngày tạo": "02/06/2026 08:00", "Tên hàng": "Sữa", "Tồn kho": 10}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk10", [_line("HD1")], extra={"TonKho.csv": rows})
+    assert _stock_kinds(sem) == [2, 0]
+
+
+def test_unit_factors_cover_catalogue_conversions_of_items_never_imported(tiny_source, tmp_path):
+    from src.plan.engine import evaluate
+    from src.plan.names import NameIndex
+
+    conv = "- Sữa tươi bán theo hộp, 1 thùng = 24 hộp.\n- Nước bán theo chai, 1 thùng = 12 chai.\n"
+    stock = [{"Tên hàng": "Sữa tươi", "Tồn kho": 100}, {"Tên hàng": "Nước", "Tồn kho": 7}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk11", [_line("HD1", "Sữa tươi")], conv=conv, extra={"TonKho.csv": stock})
+    f = {(r[0], r[1]): r[2] for r in sem.connect().execute("SELECT ik, unit, factor FROM unit_factors").fetchall()}
+    assert f[("sua tuoi", "thung")] == 24 and f[("nuoc", "thung")] == 12   # no import table at all
+    plan = {"type": "list", "measure": "stock_big", "args": {"unit": "thùng"}, "period": {"kind": "until", "date": "2026-06-30"},
+            "where": [{"field": "item", "value": "Sữa tươi"}]}
+    assert evaluate(plan, sem, NameIndex.from_semantic(sem), "2026-06-30", None) == {"type": "list", "answer": [4, 4]}
+
+
+def test_ledger_shop_takes_stock_value_cost_from_the_catalogue(tiny_source, tmp_path):
+    cat = [{"Tên hàng": "Bánh mì", "Giá vốn": 6000, "Đơn vị cơ bản": "cái"}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk12", [_line("HD1", unit="cái")], extra={"TheKho.csv": LEDGER, "DanhMuc.csv": cat})
+    assert _stock_kinds(sem)[1] == 3 and _item_cost(sem) == [("banh mi", 6000)]
+    assert "stock_value" in sem.profile["measures"]
 
 
 def test_no_stock_data_no_stock_measures(tiny_source, tmp_path):

@@ -548,7 +548,21 @@ def test_stock_value_counts_only_positive_stock(stock_sem):
 
 def test_stock_value_without_catalogue_cost_is_unanswerable(stock_sem):
     assert sev(stock_sem("nocost"), "stock_value")["type"] == "unanswerable"
-    assert sev(stock_sem("ledger"), "stock_value")["type"] == "unanswerable"
+
+
+def test_stock_value_in_ledger_mode_uses_the_catalogue_cost(stock_sem):
+    sem = stock_sem("ledger")
+    assert sev(sem, "stock_value") == {"type": "number", "answer": 100 * 2000 + 30 * 1000}
+    assert sev(sem, "stock_value", "2026-06-04")["answer"] == 120 * 2000   # Bánh quy has no row yet
+    assert sev(sem, "stock_value", "2026-06-10", where=MILK)["answer"] == 114 * 2000
+
+
+def test_stock_replay_with_unreadable_imports_abstains(stock_sem):
+    sem = stock_sem("snapshot")
+    sem.profile["imports_unreadable"] = True
+    with pytest.raises(ExecError, match="import"):
+        sev(sem, "stock", "2026-06-12", where=MILK)
+    assert sev(sem, "stock", where=MILK)["answer"] == 100   # nothing to replay at the data end
 
 
 @pytest.mark.parametrize("measure", ["stock", "stock_big", "stock_value"])

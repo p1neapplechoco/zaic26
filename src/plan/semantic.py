@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 9
+SEM_VERSION = 10
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -37,6 +37,7 @@ NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_
 IMPORT_SLIP = ["imported_at", "supplier_id", "supplier_name", "import_status", "import_total"]
 IMPORT_CANCELLED = re.compile(r"\bhuy\b|cancel")
 ITEM = {"item_id", "item_name"}
+LEDGER_AT = ["ledger_at", "ordered_at", "order_time", "created_at"]
 NOT_SALES = {"import_id", "payment_id", "pay_amount", "paid_at"}
 # a debt-terms table (order code, due date / days of credit) has none of these order-header roles
 TERMS_HEAD = {"status_raw", "ordered_at", "order_total", "order_gross", "customer_id", "customer_name", "paid", "debt_left"}
@@ -70,7 +71,8 @@ SCHEMA = {
                 ("ik", "VARCHAR"), ("item_name", "VARCHAR"), ("qty", "DOUBLE"), ("import_unit", "VARCHAR"), ("unit_key", "VARCHAR"),
                 ("qty_base", "DOUBLE"), ("import_price", "DOUBLE"), ("import_amount", "DOUBLE"), ("import_total", "DOUBLE")],
     "unit_factors": [("ik", "VARCHAR"), ("unit", "VARCHAR"), ("factor", "DOUBLE")],
-    "stock_now": [("ik", "VARCHAR"), ("stock", "DOUBLE"), ("cost", "DOUBLE")],
+    "stock_now": [("ik", "VARCHAR"), ("stock", "DOUBLE")],
+    "item_cost": [("ik", "VARCHAR"), ("cost", "DOUBLE")],
     "stock_ledger": [("ik", "VARCHAR"), ("at", "TIMESTAMP"), ("stock", "DOUBLE"), ("seq", "INTEGER")],
 }
 
@@ -381,48 +383,63 @@ def _try_imports(*args) -> tuple:
         return _empty("imports"), _empty("unit_factors"), [_check("imports", True, f"import tables unreadable ({type(e).__name__}: {e})")], True
 
 
-def _stock_tables(roles: dict) -> tuple:
-    """(snapshot tables, ledger tables): an item table with a stock column and no order or import code."""
+def _stock_frame(src: _Source, t: str, troles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> pd.DataFrame:
+    R = _resolve(src.data(t), troles)
+    none = pd.Series(None, index=R.index, dtype=object)
+    kid = _key(R["item_id"], _text) if "item_id" in R else none
+    knm = _key(R["item_name"], fold) if "item_name" in R else none
+    at = next((R[c] for c in LEDGER_AT if c in R), pd.Series(pd.NaT, index=R.index))
+    return pd.DataFrame({"ik": _item_keys(kid, knm, lines, item_labels, coded, cat), "stock": R["stock"], "at": at,
+                         "cost": pd.to_numeric(_lookup(cat["cost"], kid, knm), errors="coerce")})
+
+
+def _is_ledger(r: set, F: pd.DataFrame) -> bool:
+    """A transaction ledger: dated rows with a quantity, or any dated table that repeats an item on different times."""
+    if r & {"ledger_at", "ordered_at"} and r & {"qty", "qty_base"} and not r & {"price", "cost"}:
+        return True
+    D = F.dropna(subset=["ik", "at"])
+    return bool(r & set(LEDGER_AT)) and bool((D.groupby("ik")["at"].nunique() > 1).any())
+
+
+def _stock(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> tuple:
+    """(stock_now, stock_ledger, item_cost, checks): end-of-data stock per item from snapshot tables; the stock after each ledger
+    row; the catalogue cost per base unit."""
     snap, led = [], []
     for t, tr in roles.items():
         r = set(tr.values())
         if not (r & ITEM and "stock" in r) or r & {"order_id", "import_id", "amount", "unit_price"}:
             continue
-        (led if r & {"ledger_at", "ordered_at"} and r & {"qty", "qty_base"} and not r & {"price", "cost"} else snap).append(t)
-    return snap, led
-
-
-def _stock_frame(src: _Source, tables: list, roles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> pd.DataFrame:
-    parts = []
-    for t in tables:
-        R = _resolve(src.data(t), roles[t])
-        none = pd.Series(None, index=R.index, dtype=object)
-        kid = _key(R["item_id"], _text) if "item_id" in R else none
-        knm = _key(R["item_name"], fold) if "item_name" in R else none
-        at = R["ledger_at"] if "ledger_at" in R else R.get("ordered_at", pd.Series(pd.NaT, index=R.index))
-        parts.append(pd.DataFrame({"ik": _item_keys(kid, knm, lines, item_labels, coded, cat), "stock": R["stock"], "at": at,
-                                   "cost": pd.to_numeric(_lookup(cat["cost"], kid, knm), errors="coerce")}))
-    F = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=["ik", "stock", "at", "cost"])
-    F["seq"] = range(len(F))
-    return F
-
-
-def _stock(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> tuple:
-    """(stock_now, stock_ledger, checks): end-of-data stock per item from snapshot tables; the stock after each ledger row."""
-    snap, led = _stock_tables(roles)
-    S = _stock_frame(src, snap, roles, lines, item_labels, coded, cat).dropna(subset=["ik", "stock"])
-    now = S.groupby("ik").agg(stock=("stock", "sum"), cost=("cost", "first")).reset_index().sort_values("ik")
-    Lg = _stock_frame(src, led, roles, lines, item_labels, coded, cat).dropna(subset=["ik", "at", "stock"])
-    ledger = Lg[["ik", "at", "stock", "seq"]].sort_values(["at", "seq"], kind="stable")
-    return now[["ik", "stock", "cost"]], ledger, [_check("stock", True, f"{len(now)} items in stock tables, {len(ledger)} ledger rows")]
+        F = _stock_frame(src, t, tr, lines, item_labels, coded, cat)
+        (led if _is_ledger(r, F) else snap).append(F)
+    cat_cost = lines[["ik", "base_cost"]].rename(columns={"base_cost": "cost"})
+    cost = pd.concat([F[["ik", "cost"]] for F in snap + led] + [cat_cost], ignore_index=True).dropna()
+    cost = cost.drop_duplicates("ik").sort_values("ik")
+    S = (pd.concat(snap, ignore_index=True) if snap else pd.DataFrame(columns=["ik", "stock"])).dropna(subset=["ik", "stock"])
+    now = S.groupby("ik").agg(stock=("stock", "sum")).reset_index().sort_values("ik")
+    Lg = pd.concat(led, ignore_index=True) if led else pd.DataFrame(columns=["ik", "stock", "at"])
+    Lg["seq"] = range(len(Lg))
+    ledger = Lg.dropna(subset=["ik", "at", "stock"])[["ik", "at", "stock", "seq"]].sort_values(["at", "seq"], kind="stable")
+    return now, ledger, cost, [_check("stock", True, f"{len(now)} items in stock tables, {len(ledger)} ledger rows")]
 
 
 def _try_stock(*args) -> tuple:
-    """(stock_now, stock_ledger, checks, unreadable)."""
+    """(stock_now, stock_ledger, item_cost, checks, unreadable)."""
     try:
         return (*_stock(*args), False)
     except (KeyError, ValueError, TypeError, AttributeError) as e:  # a broken stock table must not fail the shop
-        return _empty("stock_now"), _empty("stock_ledger"), [_check("stock", True, f"stock tables unreadable ({type(e).__name__}: {e})")], True
+        return (_empty("stock_now"), _empty("stock_ledger"), _empty("item_cost"),
+                [_check("stock", True, f"stock tables unreadable ({type(e).__name__}: {e})")], True)
+
+
+def _catalog_factors(lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> dict:
+    """{(ik, unit): factor} for every item the catalogue or README converts, whether or not it was ever imported."""
+    if not cat["fac"]:
+        return {}
+    keys = sorted({k for k, _ in cat["fac"]}, key=lambda k: (k[0], str(k[1])))
+    kid = pd.Series([k[1] if k[0] == "id" else None for k in keys], dtype=object)
+    knm = pd.Series([k[1] if k[0] == "nm" else None for k in keys], dtype=object)
+    ik, base = _item_keys(kid, knm, lines, item_labels, coded, cat), _lookup(cat["base"], kid, knm)
+    return _unit_factors(set(zip(kid, knm, ik, base)), cat["fac"])
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
@@ -727,11 +744,15 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
         lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
     pay, pay_checks = _payments(src, kinds["payments"], roles)
     imp, factors, imp_checks, imp_bad = _try_imports(src, roles, lines, item_labels, coded_i, cat)
-    stock_now, stock_ledger, stock_checks, stock_bad = _try_stock(src, roles, lines, item_labels, coded_i, cat)
+    extra = _catalog_factors(lines, item_labels, coded_i, cat)
+    have = {(i, u) for i, u in zip(factors["ik"], factors["unit"])}
+    factors = pd.concat([factors, pd.DataFrame([(i, u, f) for (i, u), f in sorted(extra.items()) if (i, u) not in have],
+                                               columns=list(factors.columns))], ignore_index=True).sort_values(["ik", "unit"])
+    stock_now, stock_ledger, item_cost, stock_checks, stock_bad = _try_stock(src, roles, lines, item_labels, coded_i, cat)
     checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks + stock_checks
     return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
             "imports": imp, "unit_factors": factors, "imports_unreadable": imp_bad,
-            "stock_now": stock_now, "stock_ledger": stock_ledger, "stock_unreadable": stock_bad,
+            "stock_now": stock_now, "stock_ledger": stock_ledger, "item_cost": item_cost, "stock_unreadable": stock_bad,
             "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
             "has_status": has_status}
 
@@ -768,7 +789,7 @@ def _checks(O, lines, cal, no_items) -> list:
 
 
 def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None, imports=None,
-                 unit_factors=None, stock_now=None, stock_ledger=None) -> None:
+                 unit_factors=None, stock_now=None, stock_ledger=None, item_cost=None) -> None:
     path = Path(path)
     tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
     tmp.unlink(missing_ok=True)
@@ -777,7 +798,8 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
               "imports": pd.DataFrame() if imports is None else imports,
               "unit_factors": pd.DataFrame() if unit_factors is None else unit_factors,
               "stock_now": pd.DataFrame() if stock_now is None else stock_now,
-              "stock_ledger": pd.DataFrame() if stock_ledger is None else stock_ledger}
+              "stock_ledger": pd.DataFrame() if stock_ledger is None else stock_ledger,
+              "item_cost": pd.DataFrame() if item_cost is None else item_cost}
     con = duckdb.connect(str(tmp))
     try:
         for name, df in frames.items():
@@ -829,7 +851,7 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("avg_import_price")
     if one("SELECT (SELECT count(*) FROM stock_now) + (SELECT count(*) FROM stock_ledger)"):
         measures |= {"stock", "stock_big"}
-        if one("SELECT count(cost) FROM stock_now"):
+        if one("SELECT count(cost) FROM item_cost"):
             measures.add("stock_value")
     fields, tv = ["weekday", "order_revenue"], {}
     if not no_items:
@@ -927,7 +949,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
         src.con.close()
     if "orders" not in res:  # no mapping built: empty tables, norm_fail
         empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
-        res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "imports": None, "unit_factors": None, "stock_now": None, "stock_ledger": None, "no_items": False,
+        res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "imports": None, "unit_factors": None, "stock_now": None, "stock_ledger": None, "item_cost": None, "no_items": False,
                "coded_items": False,
                "coded_customers": False, "has_customers": False, "has_status": False, "checks": res["checks"]}
     O, L = res["orders"], res["lines"]
@@ -937,7 +959,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
     labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
     write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"], res["imports"],
-                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"))
+                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"), res.get("item_cost"))
     con = connect_ro(path)
     try:
         profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end,

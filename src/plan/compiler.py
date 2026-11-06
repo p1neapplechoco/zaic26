@@ -356,6 +356,8 @@ def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Sem
     elif sem.data_end is None or top >= sem.data_end:
         inner, pre = "SELECT ik, stock FROM stock_now", []
     else:
+        if sem.profile.get("imports_unreadable"):
+            raise ExecError("import tables unreadable: cannot replay stock back from the data end")
         # NULL marks a quantity with no conversion to the base unit
         qty = ("SELECT ik, sum(qty_base) AS q, coalesce(bool_or(qty IS NOT NULL AND qty_base IS NULL), false) AS bad FROM {} "
                "WHERE {} GROUP BY ik")
@@ -363,7 +365,7 @@ def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Sem
                  f"FROM stock_now n LEFT JOIN ({qty.format('lines', 'counted AND d > ? AND d <= ?')}) s ON s.ik = n.ik "
                  f"LEFT JOIN ({qty.format('imports', 'NOT cancelled AND d > ?')}) g ON g.ik = n.ik")
         pre = [top, sem.data_end, top]
-    src = f"(SELECT p.ik, p.stock, n.cost FROM ({inner}) p LEFT JOIN stock_now n ON n.ik = p.ik)"
+    src = f"(SELECT p.ik, p.stock, c.cost FROM ({inner}) p LEFT JOIN item_cost c ON c.ik = p.ik)"
     conds = [("TRUE", [])]
     for w in where:
         sql, ps = _cond(w, names)
