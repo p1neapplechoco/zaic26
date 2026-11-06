@@ -9,7 +9,8 @@ MEASURES = {
     "warranty_rate", "plate_count", "repeat_plates", "commission", "tradein_total", "customer_pays", "overdue_customers",
     "instalments_due", "instalments_left", "instalments_overdue", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry",
 }
-MVP_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty"}
+ENABLED_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
+                    "gross_profit"}
 FIELDS = {"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "shift",
           "size", "order_revenue", "table", "area", "supplier", "status", "weekday", "rx", "ingredient", "brand",
           "warranty", "model", "plate", "job", "tradein", "model_line"}

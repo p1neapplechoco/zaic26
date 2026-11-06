@@ -17,7 +17,7 @@ from src.evaluator import score_single_prediction  # noqa: E402
 from src.plan.engine import evaluate  # noqa: E402
 from src.plan.names import NameIndex  # noqa: E402
 from src.plan.periods import load_calendar  # noqa: E402
-from src.plan.schema import MVP_COMPARE, MVP_MEASURES  # noqa: E402
+from src.plan.schema import MVP_COMPARE, ENABLED_MEASURES  # noqa: E402
 from src.plan.semantic import build_semantic  # noqa: E402
 
 TRAIN = ROOT / "data" / "train"
@@ -50,7 +50,7 @@ def plan_label(spec: dict) -> str:
 
 def _is_mvp(spec: dict) -> bool:
     measures, kinds = plan_parts(spec)
-    return measures <= MVP_MEASURES and kinds <= MVP_COMPARE
+    return measures <= ENABLED_MEASURES and kinds <= MVP_COMPARE
 
 
 def oracle_rows(path) -> list[dict]:

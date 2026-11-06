@@ -13,9 +13,10 @@ from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
-MONEY = {"revenue", "avg_order_value"}
+MONEY = {"revenue", "avg_order_value", "gross_profit"}
 COUNTS = {"order_count", "status_count", "customer_count"}
-ZERO_CHECKED = {"revenue", "qty", "order_count"}
+NON_NEGATIVE = {"revenue", "avg_order_value"}
+ZERO_CHECKED = {"revenue", "qty", "order_count", "gross_profit"}
 NAMED_FIELDS = {"item", "item_group", "customer", "customer_group", "staff", "channel"}
 HAVING = {"eq": lambda a, b: a == b, "gt": lambda a, b: a > b, "gte": lambda a, b: a >= b, "lt": lambda a, b: a < b,
           "lte": lambda a, b: a <= b}
@@ -90,7 +91,7 @@ def _value(c: _Ctx, spec: dict, rng, where=None):
     _span(c, rng)
     v = _raw(c, m, args, where, rng, by)
     for x in v.values() if isinstance(v, dict) else [v]:
-        if m in MONEY and x < 0:
+        if m in NON_NEGATIVE and x < 0:
             raise ExecError(f"{m} is negative ({x:.0f})")
         if m == "cancel_rate" and not 0 <= x <= 100:
             raise ExecError(f"cancel_rate {x} outside 0..100")

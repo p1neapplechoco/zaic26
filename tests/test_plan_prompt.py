@@ -4,7 +4,7 @@ import pytest
 
 from src.plan.examples import ExamplePool, mask
 from src.plan.prompt import build_messages, extract_plan, repair_message
-from src.plan.schema import MVP_COMPARE, MVP_MEASURES, PlanError, validate
+from src.plan.schema import MVP_COMPARE, ENABLED_MEASURES, PlanError, validate
 
 
 def test_extract_last_json_block():
@@ -66,7 +66,7 @@ def test_examples_file_is_mvp_only():
     pool = ExamplePool.load("src/plan/examples.jsonl")
     assert pool.rows
     for r in pool.rows:
-        validate(r["plan"], MVP_MEASURES)
+        validate(r["plan"], ENABLED_MEASURES)
         assert set(r) == {"business_id", "question", "as_of_date", "plan"}
         for p in r["plan"].get("items", [r["plan"]]):
             if p.get("compare"):
@@ -90,7 +90,7 @@ def test_messages_hide_disabled_measures(tiny_sem):
     assert "unsupported" in msgs[0]["content"] and "Parser side" not in msgs[0]["content"]
 
 
-@pytest.mark.parametrize("enabled", [{"order_count"}, set(MVP_MEASURES)])
+@pytest.mark.parametrize("enabled", [{"order_count"}, set(ENABLED_MEASURES)])
 def test_system_prompt_has_no_writer_notes(tiny_sem, enabled):
     system = build_messages("q", "2026-06-16", tiny_sem, enabled, [], [])[0]["content"]
     for w in ("freeze", "src/datamate", "tests/fixtures", "spec writer", "the writer", "oracle"):

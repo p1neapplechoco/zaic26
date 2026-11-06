@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from src.plan.schema import MVP_MEASURES
+from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import build_semantic, load_semantic
 
 
@@ -81,7 +81,7 @@ def test_llm_asked_again_with_failed_checks(tiny_source, tmp_path, cards, status
 
 
 def test_tiny_sem_fixture(tiny_sem):
-    assert MVP_MEASURES <= set(tiny_sem.profile["measures"])
+    assert ENABLED_MEASURES - {"gross_profit"} <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost
     con = tiny_sem.connect()
     rev = con.execute("SELECT sum(amount) FROM lines WHERE counted AND d BETWEEN DATE '2026-06-01' AND DATE '2026-06-16'").fetchone()[0]
     assert rev == 50000
@@ -133,7 +133,7 @@ DESC = {
     "Mã khách": "mã khách (trống nếu khách lẻ)", "Tên khách": "tên khách (khách lẻ nếu không lưu)",
     "Tổng tiền hàng": "tổng tiền hàng của đơn (cộng thành tiền các dòng, trước giảm giá của đơn)",
     "Đơn vị lớn": "đơn vị lớn (thùng, hộp, tấn)", "Hệ số": "hệ số: số đơn vị cơ bản trong 1 đơn vị lớn",
-    "Đơn vị cơ bản": "đơn vị cơ bản", "Ghi chú": "ghi chú",
+    "Đơn vị cơ bản": "đơn vị cơ bản", "Ghi chú": "ghi chú", "Giá vốn": "giá vốn",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
         "gross": "Tổng tiền hàng", "note": "Ghi chú"}
@@ -237,6 +237,31 @@ def test_qty_base_rules(tiny_source, tmp_path):
         ("Gạo", "kg"): 1,
         ("Gạo", "túi"): None,  # the catalogue names kg as base unit and has no factor for túi
     }
+
+
+def _costs(sem):
+    return sem.connect().execute("SELECT item_name, unit, cost, base_cost FROM lines ORDER BY order_id").fetchall()
+
+
+def test_cost_on_sale_lines(tiny_source, tmp_path):
+    rows = [{**_line("HD1", qty=2, amt=30000, unit="cái"), "Giá vốn": 6000}, {**_line("HD2", "Sữa", 20000, unit="hộp"), "Giá vốn": None}]
+    sem = _shop(tiny_source, tmp_path, "biz_cost1", rows)
+    assert _costs(sem) == [("Bánh mì", "cái", 6000, None), ("Sữa", "hộp", None, None)]
+    assert "gross_profit" in sem.profile["measures"]
+
+
+def test_catalogue_cost_per_base_unit(tiny_source, tmp_path):
+    rows = [_line("HD1", qty=2, amt=30000, unit="cái"), _line("HD2", "Sữa", 20000, unit="hộp")]
+    cat = [{"Tên hàng": "Bánh mì", "Giá vốn": 6000, "Đơn vị cơ bản": "cái"}, {"Tên hàng": "Sữa", "Đơn vị cơ bản": "hộp"}]
+    sem = _shop(tiny_source, tmp_path, "biz_cost2", rows, extra={"DanhMuc.csv": cat})
+    assert _costs(sem) == [("Bánh mì", "cái", None, 6000), ("Sữa", "hộp", None, None)]
+    assert "gross_profit" in sem.profile["measures"]
+
+
+def test_no_cost_recorded_no_gross_profit(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_cost3", [_line("HD1", unit="cái")])
+    assert _costs(sem) == [("Bánh mì", "cái", None, None)]
+    assert "gross_profit" not in sem.profile["measures"]
 
 
 def test_customer_keys_coded_shop(tiny_source, tmp_path):

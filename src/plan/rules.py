@@ -68,8 +68,8 @@ def hashes(parsed: dict) -> dict[str, str]:
     return out
 
 
-S1, S2, S3, S8, S9, S10 = ("1. Đơn hàng và doanh thu", "2. Thời gian", "3. Xếp hạng", "8. Cách ghi trong file",
-                           "9. Đáp án và chấm điểm", "10. Từ ngữ")
+S1, S2, S3, S5, S8, S9, S10 = ("1. Đơn hàng và doanh thu", "2. Thời gian", "3. Xếp hạng", "5. Kho, nhập hàng, giá vốn",
+                               "8. Cách ghi trong file", "9. Đáp án và chấm điểm", "10. Từ ngữ")
 
 
 def _r(section, row):
@@ -91,6 +91,7 @@ _MEASURE_ROWS = {
     "status_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn bị huỷ")],
     "customer_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S3, "Xác định khách")],
     "qty": [_r(S1, "Đơn thuộc kỳ nào"), _r(S3, "Bán chạy"), _r(S3, "Bán được bao nhiêu <đơn vị>"), _r(S3, "Mặt hàng")],
+    "gross_profit": [_r(S1, "Đơn thuộc kỳ nào"), _r(S5, "Lãi gộp"), _r(S5, "Giá vốn"), _r(S3, "Hàng lời nhất")],
 }
 
 # normaliser conventions the semantic layer applies to every measure

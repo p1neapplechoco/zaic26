@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from src.plan.examples import plan_measures
-from src.plan.schema import MVP_MEASURES, PlanError, validate
+from src.plan.schema import ENABLED_MEASURES, PlanError, validate
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -21,10 +21,10 @@ def main():
         if not q or q["business_id"] not in dev or o["spec"].get("type") == "unsupported":
             continue
         try:
-            validate(o["spec"], MVP_MEASURES)
+            validate(o["spec"], ENABLED_MEASURES)
         except PlanError:
             continue
-        if not plan_measures(o["spec"]) <= MVP_MEASURES or (q["business_id"], q["question"]) in seen:
+        if not plan_measures(o["spec"]) <= ENABLED_MEASURES or (q["business_id"], q["question"]) in seen:
             continue
         seen.add((q["business_id"], q["question"]))
         rows.append({"business_id": q["business_id"], "question": q["question"], "as_of_date": q["as_of_date"], "plan": o["spec"]})

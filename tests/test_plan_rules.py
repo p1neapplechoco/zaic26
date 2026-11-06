@@ -5,13 +5,13 @@ import pytest
 
 from src.plan import rules
 from src.plan.rules import MEASURE_RULES, changed_refs, enabled_measures, freeze, hashes, parse_rulebook
-from src.plan.schema import MVP_MEASURES
+from src.plan.schema import ENABLED_MEASURES
 
 TRAIN = Path("data/train/rulebook.md").read_text(encoding="utf-8")
 
 
-def test_train_rulebook_enables_all_mvp():
-    assert enabled_measures(TRAIN) == MVP_MEASURES
+def test_train_rulebook_enables_all_enabled_measures():
+    assert enabled_measures(TRAIN) == ENABLED_MEASURES
 
 
 def test_edited_row_disables_dependents():
@@ -21,8 +21,15 @@ def test_edited_row_disables_dependents():
     assert any("Đơn tính vào doanh thu" in r for r in changed_refs(edited))
 
 
-def test_measure_rules_cover_exactly_mvp_measures():
-    assert set(MEASURE_RULES) == MVP_MEASURES
+def test_measure_rules_cover_exactly_enabled_measures():
+    assert set(MEASURE_RULES) == ENABLED_MEASURES
+
+
+def test_edited_gross_profit_row_disables_only_gross_profit():
+    edited = TRAIN.replace("Không tự tính lại giá vốn từ phiếu nhập hay từ lô", "Tính lại giá vốn từ phiếu nhập")
+    assert edited != TRAIN
+    assert enabled_measures(edited) == ENABLED_MEASURES - {"gross_profit"}
+    assert any("Lãi gộp" in r for r in changed_refs(edited))
 
 
 def test_edited_global_row_disables_every_measure():
@@ -57,7 +64,7 @@ def test_new_normaliser_row_listed_compatible_enables_mvp(section, tmp_path, mon
     data["compatible"].append({"ref": ref, "hash": hashes(parse_rulebook(text))[ref], "reason": "test"})
     (tmp_path / "h.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     monkeypatch.setattr(rules, "HASHES_JSON", tmp_path / "h.json")
-    assert enabled_measures(text) == MVP_MEASURES
+    assert enabled_measures(text) == ENABLED_MEASURES
     assert ref not in changed_refs(text)
 
 
@@ -86,7 +93,7 @@ def test_public_changed_rows_listed():
 
 @needs_public
 def test_public_rulebook_enables_reviewed_measures():
-    assert enabled_measures(PUB) == MVP_MEASURES
+    assert enabled_measures(PUB) == ENABLED_MEASURES
 
 
 @needs_public

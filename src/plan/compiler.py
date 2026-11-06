@@ -10,7 +10,7 @@ import duckdb
 
 from src.evaluator import normalize_string
 from src.plan.names import NameIndex
-from src.plan.schema import MVP_MEASURES
+from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import Semantic, fold
 
 
@@ -74,8 +74,10 @@ def available(sem: Semantic, measure: str, where: list, by: str | None):
         if by not in BY_KEY:
             raise ExecError(f"by {by} is not supported")
         _need(sem, BY_FIELD.get(by, by))
-    if measure not in MVP_MEASURES:
+    if measure not in ENABLED_MEASURES:
         raise ExecError(f"measure {measure} is not supported")
+    if measure == "gross_profit" and measure not in sem.profile.get("measures", []):
+        raise Unanswerable("shop does not record cost")
     if measure not in sem.profile.get("measures", []):
         raise ExecError(f"shop data has no {measure}")
 
@@ -145,6 +147,19 @@ def _base_units(sem: Semantic, unit, trace) -> list:
     raise ExecError(f"no item has base unit {unit!r}")
 
 
+def _profit(sem: Semantic, cond_sql: str, params: list, trace) -> str:
+    """Gross profit SQL: the cost written on the sale lines, else the catalogue cost per base unit (rulebook §5 Giá vốn)."""
+    n, on_line, in_catalog = run(sem, Query(f"SELECT count(*), count(cost), count(base_cost) FROM lines WHERE {cond_sql}", params),
+                                 trace=trace)[0]
+    if on_line == 0 and in_catalog == n and n:
+        return "coalesce(sum(amount - qty_base * base_cost), 0)"
+    if on_line == 0 and n:
+        raise Unanswerable("shop does not record cost")
+    if on_line < n:
+        raise ExecError("some sale lines have no cost")
+    return "coalesce(sum(amount - qty * cost), 0)"
+
+
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
@@ -152,12 +167,15 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     conds = [("d <= ?", [min(end, as_of)])]
     if start is not None:
         conds.append(("d >= ?", [start]))
-    lines_src = measure in {"revenue", "qty"} or by in ITEM_BY
+    lines_src = measure in {"revenue", "qty", "gross_profit"} or by in ITEM_BY
     if by in ITEM_BY:
         conds.append(("NOT service", []))
     where = list(where)
     if measure == "revenue":
         val = "coalesce(sum(amount), 0)"
+        conds.append(("counted", []))
+    elif measure == "gross_profit":
+        val = None  # the cost source depends on the lines in scope: chosen once every filter is known
         conds.append(("counted", []))
     elif measure == "order_count":
         val = "count(DISTINCT order_id)"
@@ -198,6 +216,8 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     src = "lines" if lines_src else "orders"
     cond_sql = " AND ".join(f"({s})" for s, _ in conds)
     params = [p for _, ps in conds for p in ps]
+    if val is None:
+        val = _profit(sem, cond_sql, params, trace)
     if by is None:
         return Query(f"SELECT {val} FROM {src} WHERE {cond_sql}", params)
     key = BY_KEY[by]

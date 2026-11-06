@@ -185,3 +185,44 @@ def test_invoice_only_shop(train_db, tmp_path):
     assert r["type"] == "number" and r["answer"] > 0
     r = evaluate({"type": "list", "measure": "qty", "by": "item", "period": month}, sem, names, as_of, None)
     assert r["type"] == "unanswerable"
+
+
+GP = {"type": "number", "measure": "gross_profit", "period": THIS_MONTH}
+
+
+def test_gross_profit_uses_cost_on_the_sale_line(cost_sem):
+    # (30000 - 2*8000) + (15000 - 6000) + (30000 - 1*22000); the cancelled order is out
+    assert ev(cost_sem("line"), GP) == {"type": "number", "answer": 31000}
+
+
+def test_gross_profit_falls_back_to_catalogue_cost_per_base_unit(cost_sem):
+    # (30000 - 2*5000) + (15000 - 1*1000) + (30000 - 6*1000)
+    assert ev(cost_sem("catalog"), GP) == {"type": "number", "answer": 58000}
+
+
+def test_gross_profit_with_some_lines_missing_cost_is_error(cost_sem):
+    sem = cost_sem("partial")
+    with pytest.raises(ExecError, match="some sale lines have no cost"):
+        ev(sem, GP)
+    assert ev(sem, {**GP, "period": MAY})["answer"] == 19000   # the scope decides: every May line has a cost
+
+
+def test_gross_profit_without_recorded_cost_is_unanswerable(tiny_sem):
+    assert "gross_profit" not in tiny_sem.profile["measures"]
+    r = ev(tiny_sem, GP)
+    assert r["type"] == "unanswerable" and r["reason"] == "shop does not record cost"
+
+
+def test_most_profitable_item(cost_sem):
+    plan = {"type": "string", "measure": "gross_profit", "by": "item", "period": THIS_MONTH, "pick": {"k": 1, "output": "key"}}
+    assert ev(cost_sem("line"), plan) == {"type": "string", "answer": "Bánh mì"}   # 9000 + 8000 vs 14000
+    plan = {**plan, "type": "number", "pick": {"k": 1, "output": "value"}}
+    assert ev(cost_sem("line"), plan)["answer"] == 17000
+
+
+def test_gross_profit_can_be_negative(cost_sem, tmp_path):
+    plan = {**GP, "period": {"kind": "day", "date": "2026-06-05"}}
+    sem = cost_sem("line")
+    assert ev(sem, plan)["answer"] == 8000
+    low = variant(sem, tmp_path, edit=lambda ln: ln.assign(cost=ln["cost"] * 10))
+    assert ev(low, plan)["answer"] == -190000   # 30000 - 220000

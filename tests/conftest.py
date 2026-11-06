@@ -125,6 +125,57 @@ def tiny_sem(tmp_path_factory):
     return sem
 
 
+@pytest.fixture
+def cost_sem(tmp_path):
+    """Factory: tiny cost-bearing business; mode "line" (cost on the sale lines), "catalog" (catalogue cost per base unit),
+    "partial" (one counted June line without cost)."""
+    import datetime as dt
+
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro
+    from src.plan.semantic import Semantic, make_profile, write_tables
+
+    ts = pd.Timestamp
+
+    def make(mode: str):
+        orders = pd.DataFrame([
+            ("A", ts("2026-06-02"), 9, "completed", True, False, None),
+            ("B", ts("2026-06-03"), 15, "cancelled", False, False, None),
+            ("E", ts("2026-05-10"), None, "completed", True, True, None),
+            ("F", ts("2026-06-05"), None, "completed", True, True, None),
+        ], columns=["order_id", "d", "hour", "status", "counted", "walk_in", "ckey"])
+        # order, ik, name, unit, qty, qty_base, amount, sale-line cost per sale unit, catalogue cost per base unit
+        raw = [("A", "ca phe sua", "Cà phê sữa", "ly", 2, 2, 30000, 8000, 5000),
+               ("A", "banh mi", "Bánh mì", "cái", 1, 1, 15000, 6000, 1000),
+               ("B", "ca phe sua", "Cà phê sữa", "ly", 1, 1, 40000, 8000, 5000),
+               ("E", "banh mi", "Bánh mì", "cái", 1, 1, 25000, 6000, 1000),
+               ("F", "banh mi", "Bánh mì", "lốc", 1, 6, 30000, 22000, 1000)]
+        lines = pd.DataFrame(raw, columns=["order_id", "ik", "item_name", "unit", "qty", "qty_base", "amount", "cost", "base_cost"])
+        lines["service"], lines["i_base_unit"] = False, lines["unit"].where(lines["unit"] != "lốc", "cái")
+        if mode == "catalog":
+            lines["cost"] = None
+        else:
+            lines["base_cost"] = None
+        if mode == "partial":
+            lines.loc[1, "cost"] = None
+        lines = lines.merge(orders, on="order_id")
+        items = pd.DataFrame([("ca phe sua", "Cà phê sữa"), ("banh mi", "Bánh mì")], columns=["ik", "label"])
+        path = tmp_path / f"biz_cost_{mode}.sem.duckdb"
+        write_tables(path, orders, lines, items, pd.DataFrame(columns=["ckey", "label"]))
+        con = connect_ro(path)
+        try:
+            profile = make_profile(con, has_status=True, has_customers=False, no_items=False,
+                                   data_min=dt.date(2026, 5, 1), data_end=dt.date(2026, 6, 30))
+        finally:
+            con.close()
+        return Semantic(biz=f"biz_cost_{mode}", path=path, status="ok", roles={}, checks=[], data_min=dt.date(2026, 5, 1),
+                        data_end=dt.date(2026, 6, 30), coded_items=False, coded_customers=False, has_customers=False,
+                        no_items=False, profile=profile)
+
+    return make
+
+
 GOOD_REPLY = '```json\n{"type":"number","measure":"revenue","period":{"kind":"this_month"}}\n```'
 UNSUPPORTED_REPLY = '```json\n{"type":"unsupported","reason":"x"}\n```'
 

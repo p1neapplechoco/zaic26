@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 2
+SEM_VERSION = 3
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
 NEG_QTY = "số lượng âm"
@@ -31,7 +31,7 @@ PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
 DATE_ROLES = {"ordered_at", "order_time", "created_at"}
-NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor"}
+NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost"}
 ITEM = {"item_id", "item_name"}
 NOT_SALES = {"import_id", "payment_id", "pay_amount", "paid_at"}
 ORDER_FIELDS = list(dict.fromkeys(ORDER_LEVEL + ["created_at"]))
@@ -53,7 +53,8 @@ SCHEMA = {
                         ("order_gross", "DOUBLE")],
     "lines": _ORDER + [("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"), ("ik", "VARCHAR"), ("item_name", "VARCHAR"),
                        ("i_group", "VARCHAR"), ("i_base_unit", "VARCHAR"), ("qty", "DOUBLE"), ("qty_base", "DOUBLE"),
-                       ("unit", "VARCHAR"), ("unit_price", "DOUBLE"), ("amount", "DOUBLE"), ("service", "BOOLEAN")],
+                       ("unit", "VARCHAR"), ("unit_price", "DOUBLE"), ("amount", "DOUBLE"), ("service", "BOOLEAN"),
+                       ("cost", "DOUBLE"), ("base_cost", "DOUBLE")],
     "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
     "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
 }
@@ -310,7 +311,7 @@ def _lookup(kind: dict, kid: pd.Series, knm: pd.Series) -> pd.Series:
 
 def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     """id/name-keyed item attributes and unit factors from catalogs, conversion tables and README."""
-    cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}}
+    cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}, "cost": {}}
 
     def put(kind, keys, value):
         for k in keys:
@@ -341,6 +342,8 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
                     put(kind, keys, row[src_col])
             if row.get("base_unit"):
                 put("base", keys, fold(row["base_unit"]))
+            if pd.notna(row.get("cost")):
+                put("cost", keys, float(row["cost"]))
             f, big = row.get("factor_raw"), row.get("big_unit")
             m = FACTOR_CELL.fullmatch(f) if isinstance(f, str) else None
             if m:
@@ -382,6 +385,7 @@ def _items(L: pd.DataFrame, cat: dict, coded: bool) -> pd.DataFrame:
         f = pd.Series([fac.get(x, np.nan) for x in zip(kid, knm, unit_f, base)], index=L.index)
         L.loc[need, "qty_base"] = L.loc[need, "qty"] * f[need]
     L["i_base_unit"] = attr("base_label")
+    L["base_cost"] = pd.to_numeric(attr("cost"), errors="coerce")
     if "unit" in L and "qty" in L:
         free = L["unit"].notna() & (L["qty"] == L["qty_base"])
         L["i_base_unit"] = L["i_base_unit"].where(L["i_base_unit"].notna(), L["ik"].map(_mode(L.loc[free, "ik"], L.loc[free, "unit"])))
@@ -504,7 +508,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             L["amount"] = L["qty"] * L["unit_price"] - disc if {"qty", "unit_price"} <= set(L) else np.nan
         L, item_labels = _items(L, _catalog(src, kinds["catalog"], roles, readme), coded_i)
     line_cols = ["order_id", "ik", "item_name", "i_group", "i_base_unit", "qty", "qty_base", "unit", "unit_price", "amount",
-                 "service", "line_discount"]
+                 "service", "line_discount", "cost", "base_cost"]
     order_cols = ["order_id", "d", "hour", "status", "counted", "walk_in", "ckey", "customer_group", "channel", "pmc", "staff", "tbl"]
     lines = L.reindex(columns=line_cols).merge(O[order_cols], on="order_id", how="left")
     for c in ("counted", "walk_in"):
@@ -580,6 +584,8 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("customer_count")
     if one("SELECT count(qty_base) FROM lines"):
         measures.add("qty")
+    if one("SELECT count(cost) + count(base_cost) FROM lines"):
+        measures.add("gross_profit")
     fields, tv = ["weekday", "order_revenue"], {}
     if not no_items:
         fields.append("item")
