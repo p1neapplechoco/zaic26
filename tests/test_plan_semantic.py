@@ -133,10 +133,10 @@ DESC = {
     "Mã khách": "mã khách (trống nếu khách lẻ)", "Tên khách": "tên khách (khách lẻ nếu không lưu)",
     "Tổng tiền hàng": "tổng tiền hàng của đơn (cộng thành tiền các dòng, trước giảm giá của đơn)",
     "Đơn vị lớn": "đơn vị lớn (thùng, hộp, tấn)", "Hệ số": "hệ số: số đơn vị cơ bản trong 1 đơn vị lớn",
-    "Đơn vị cơ bản": "đơn vị cơ bản",
+    "Đơn vị cơ bản": "đơn vị cơ bản", "Ghi chú": "ghi chú",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
-        "gross": "Tổng tiền hàng"}
+        "gross": "Tổng tiền hàng", "note": "Ghi chú"}
 
 
 def _line(order, item="Bánh mì", amt=15000, qty=1, day="02/06/2026", **more):
@@ -171,6 +171,47 @@ def test_returned_or_cancelled_line_marks_whole_order(tiny_source, tmp_path):
                             "HD4": ("unknown", True)}
     # rulebook §1: an order returned only in part is dropped whole
     assert sem.connect().execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 30000
+
+
+def _counted_revenue(sem):
+    return sem.connect().execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0]
+
+
+def test_status_from_notes_when_no_status_column(tiny_source, tmp_path):
+    # rulebook §8 "Sổ không có cột trạng thái": status is in Ghi chú; a note without one is completed
+    rows = [_line("HD1", note="Huỷ đơn"), _line("HD2", note="Khách trả hàng"), _line("HD3", note="giao nhanh", amt=20000),
+            _line("HD4", note="", amt=30000)]
+    sem = _shop(tiny_source, tmp_path, "biz_note", rows)
+    assert _orders(sem) == {"HD1": ("cancelled", False), "HD2": ("returned", False), "HD3": ("completed", True),
+                            "HD4": ("completed", True)}
+    assert _counted_revenue(sem) == 50000
+    assert {"cancel_rate", "status_count"} <= set(sem.profile["measures"]) and "status" in sem.profile["fields"]
+
+
+def test_note_status_on_any_line_marks_whole_order(tiny_source, tmp_path):
+    rows = [_line("HD1", note="giao nhanh"), _line("HD1", "Sữa", 20000, note="Khách trả hàng"), _line("HD2", amt=30000, note="")]
+    sem = _shop(tiny_source, tmp_path, "biz_note2", rows)
+    assert _orders(sem) == {"HD1": ("returned", False), "HD2": ("completed", True)}
+    assert _counted_revenue(sem) == 30000
+
+
+def test_note_status_matches_whole_words_only(tiny_source, tmp_path):
+    # map_status reads any whole status word: a conditional "hủy" still marks the order cancelled
+    rows = [_line("HD1", note="khách hẹn hủy nếu trễ"), _line("HD2", note="huyền giao"), _line("HD3", note="Đang giao")]
+    sem = _shop(tiny_source, tmp_path, "biz_note3", rows)
+    assert _orders(sem) == {"HD1": ("cancelled", False), "HD2": ("completed", True), "HD3": ("shipping", True)}
+
+
+def test_notes_without_status_words_offer_no_status_measures(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_note4", [_line("HD1", note="giao nhanh"), _line("HD2", note="Đã giao")])
+    assert _orders(sem) == {"HD1": ("completed", True), "HD2": ("completed", True)}
+    assert not {"cancel_rate", "status_count"} & set(sem.profile["measures"])
+
+
+def test_status_column_wins_over_notes(tiny_source, tmp_path):
+    rows = [_line("HD1", status="Hoàn thành", note="Huỷ đơn"), _line("HD2", status="Đã hủy", note="")]
+    sem = _shop(tiny_source, tmp_path, "biz_note5", rows)
+    assert _orders(sem) == {"HD1": ("completed", True), "HD2": ("cancelled", False)}
 
 
 @pytest.mark.parametrize("conv,hd2", [("", "completed"), ("- **Trả hàng**: dòng trả hàng ghi số lượng âm.\n", "returned")])

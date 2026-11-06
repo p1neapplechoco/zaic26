@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 1
+SEM_VERSION = 2
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
 NEG_QTY = "số lượng âm"
@@ -272,9 +272,9 @@ def _first(df: pd.DataFrame, cols: list) -> pd.DataFrame:
     return df[df["order_id"].notna()].groupby("order_id", sort=False)[cols].first()
 
 
-def _line_flags(L: pd.DataFrame) -> pd.Series:
+def _line_flags(L: pd.DataFrame, col: str = "status_raw") -> pd.Series:
     """order_id -> 'cancelled' / 'returned' for orders with such a line ('returned' wins)."""
-    flags = pd.DataFrame({"order_id": L["order_id"], "s": _umap(L["status_raw"], map_status)})
+    flags = pd.DataFrame({"order_id": L["order_id"], "s": _umap(L[col], map_status)})
     flags = flags[flags["s"].isin(["cancelled", "returned"])]
     return flags.sort_values("s").groupby("order_id", sort=False)["s"].last()
 
@@ -437,12 +437,19 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     O["d"] = O["ordered_at"].dt.normalize()
     O["hour"] = _hour(O) if n else None
     # status: the order's own (else its first line's); no status recorded -> completed
-    status = _umap(col("status_raw"), map_status)
-    if L is not None and "status_raw" in L:  # one returned (cancelled) line drops the whole order, rulebook §1
-        flag = O["order_id"].map(_line_flags(L))
+    # no status column: the status is written in the note, a note without one is completed (rulebook §8)
+    from_note = "status_raw" not in O and "note" in O
+    scol = "note" if from_note else "status_raw"
+    status = _umap(col(scol), map_status)
+    if L is not None and scol in L:  # one returned (cancelled) line drops the whole order, rulebook §1
+        flag = O["order_id"].map(_line_flags(L, scol))
         status = flag.where(flag.notna() & ~status.isin(["cancelled", "returned"]), status)
-    has_status = bool(status.notna().any())
-    status = status.where(status.notna(), "unknown" if has_status else "completed")
+    if from_note:
+        status = status.where(status.notna() & status.ne("unknown"), "completed")
+        has_status = bool(status.ne("completed").any())
+    else:
+        has_status = bool(status.notna().any())
+        status = status.where(status.notna(), "unknown" if has_status else "completed")
     if L is not None and "qty" in L and any(NEG_QTY in norm(c["text"]) for c in readme["conventions"]):
         status[O["order_id"].isin(L.loc[L["qty"] < 0, "order_id"])] = "returned"
     O["status"] = status

@@ -1,6 +1,10 @@
+import json
 from pathlib import Path
 
-from src.plan.rules import MEASURE_RULES, changed_refs, enabled_measures
+import pytest
+
+from src.plan import rules
+from src.plan.rules import MEASURE_RULES, changed_refs, enabled_measures, freeze, hashes, parse_rulebook
 from src.plan.schema import MVP_MEASURES
 
 TRAIN = Path("data/train/rulebook.md").read_text(encoding="utf-8")
@@ -27,20 +31,65 @@ def test_edited_global_row_disables_every_measure():
     assert enabled_measures(edited) == set()
 
 
-PUB = Path("data/public_test/rulebook.md").read_text(encoding="utf-8")
+NEW_ROWS = {
+    "8. Cách ghi trong file": ("| Cách ghi | Hiểu là |\n|---|---|\n", "| Cột Ghi chú có chữ nợ | đơn ghi nợ |\n"),
+    "10. Từ ngữ": ("| Từ | Nghĩa |\n|---|---|\n", "| Thùng | luôn là 24 đơn vị cơ bản |\n"),
+}
+
+
+def _with_new_row(section):
+    head, row = NEW_ROWS[section]
+    assert TRAIN.count(head) == 1
+    return TRAIN.replace(head, head + row), f"{section} :: {row.split('|')[1].strip()}"
+
+
+@pytest.mark.parametrize("section", sorted(NEW_ROWS))
+def test_new_unreviewed_normaliser_row_disables_every_measure(section):
+    text, ref = _with_new_row(section)
+    assert enabled_measures(text) == set()
+    assert ref in changed_refs(text)
+
+
+@pytest.mark.parametrize("section", sorted(NEW_ROWS))
+def test_new_normaliser_row_listed_compatible_enables_mvp(section, tmp_path, monkeypatch):
+    text, ref = _with_new_row(section)
+    data = json.loads(rules.HASHES_JSON.read_text(encoding="utf-8"))
+    data["compatible"].append({"ref": ref, "hash": hashes(parse_rulebook(text))[ref], "reason": "test"})
+    (tmp_path / "h.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(rules, "HASHES_JSON", tmp_path / "h.json")
+    assert enabled_measures(text) == MVP_MEASURES
+    assert ref not in changed_refs(text)
+
+
+def test_freeze_keeps_reviewed_compatible_entries(tmp_path):
+    out = tmp_path / "h.json"
+    out.write_text(rules.HASHES_JSON.read_text(encoding="utf-8"), encoding="utf-8")
+    before = json.loads(out.read_text(encoding="utf-8"))
+    freeze(Path("data/train/rulebook.md"), out)
+    after = json.loads(out.read_text(encoding="utf-8"))
+    assert before["compatible"] and after["compatible"] == before["compatible"]
+    assert after["train"] == hashes(parse_rulebook(TRAIN))
+
+
+PUB_PATH = Path("data/public_test/rulebook.md")
+PUB = PUB_PATH.read_text(encoding="utf-8") if PUB_PATH.exists() else ""
 PERIOD_ROW = "theo **ngày đặt**, không theo ngày giao hay ngày thu tiền. Đơn trả hàng sau kỳ"
+needs_public = pytest.mark.skipif(not PUB, reason="data/public_test is missing")
 
 
+@needs_public
 def test_public_changed_rows_listed():
     changed = changed_refs(PUB)
-    assert any("Sổ không có cột trạng thái" in r for r in changed)
+    assert not any("Sổ không có cột trạng thái" in r for r in changed)
     assert not any("Đơn thuộc kỳ nào" in r for r in changed)
 
 
+@needs_public
 def test_public_rulebook_enables_reviewed_measures():
-    assert {"revenue", "order_count"} <= enabled_measures(PUB)
+    assert enabled_measures(PUB) == MVP_MEASURES
 
 
+@needs_public
 def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB

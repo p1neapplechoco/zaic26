@@ -9,6 +9,11 @@
    "hash": "de512b2843b4",
    "reason": "wording only for MVP: adds 'chưa giao' to the stock-like examples; no MVP measure computes undelivered goods, period kind until stays (None, X) capped at as_of (periods.resolve, compile_value)",
    "ref": "2. Thời gian :: Đến hết ngày X, tính đến hôm nay"
+  },
+  {
+   "hash": "33b805394e6a",
+   "reason": "matches: with no status_raw column semantic.py _build maps the note role with map_status per line (cancelled/returned on any line wins, unknown -> completed) and has_status = any non-completed note",
+   "ref": "8. Cách ghi trong file :: Sổ không có cột trạng thái"
   }
  ],
  "train": {

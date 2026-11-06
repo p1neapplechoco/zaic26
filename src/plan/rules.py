@@ -103,9 +103,14 @@ MEASURE_RULES: dict[str, list[str]] = {
 }
 
 
+# a new or edited row in these sections may change how every table is read
+GLOBAL_SECTIONS = (PREAMBLE, S8, S10)
+
+
 def freeze(train_rulebook: Path, out: Path) -> None:
     h = hashes(parse_rulebook(Path(train_rulebook).read_text(encoding="utf-8")))
-    Path(out).write_text(json.dumps({"train": h, "compatible": []}, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
+    compatible = json.loads(Path(out).read_text(encoding="utf-8"))["compatible"] if Path(out).exists() else []
+    Path(out).write_text(json.dumps({"train": h, "compatible": compatible}, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
                          encoding="utf-8")
 
 
@@ -119,6 +124,8 @@ def _accepted() -> dict[str, set[str]]:
 
 def enabled_measures(rulebook_text: str) -> set[str]:
     cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
+    if any(r.startswith(f"{s}{SEP}") and h not in ok.get(r, ()) for r, h in cur.items() for s in GLOBAL_SECTIONS):
+        return set()
     return {m for m, refs in MEASURE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
 
 
