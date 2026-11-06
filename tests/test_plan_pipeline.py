@@ -49,6 +49,14 @@ def test_seeds_fixed_per_question_and_sample(pipe_tiny, FakeLLM):
     assert rec["prediction"] == {"type": "number", "answer": 50000} and rec["features"]["disagree"] is False
 
 
+def test_disagreeing_samples_abstain(pipe_tiny, FakeLLM):
+    other = GOOD_REPLY.replace("revenue", "order_count")
+    rec = pipe_tiny(FakeLLM([GOOD_REPLY, other, UNSUPPORTED_REPLY])).solve(Q, PlanConfig(), {}, 3, 0.6)
+    assert [s["status"] for s in rec["samples"]] == ["answered", "answered", "unsupported"]
+    assert rec["prediction"] is None and rec["status"] == "no_agreement"
+    assert rec["features"]["disagree"] is True and rec["features"]["exec_failure"] is False
+
+
 def test_unsupported_stops_without_repair(pipe_tiny, FakeLLM):
     llm = FakeLLM([UNSUPPORTED_REPLY])
     s = pipe_tiny(llm).run_sample(Q, 0, PlanConfig())

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from src.agent.answers import coerce_answer
 from src.agent.grounding import Grounder
-from src.agent.runner import question_category, same_answer
+from src.agent.runner import question_category
 from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
@@ -17,6 +17,7 @@ from src.plan.prompt import build_messages, extract_plan, repair_message
 from src.plan.rules import enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
+from src.plan.vote import decide
 
 REPAIRABLE = (ValueError, TypeError, KeyError, IndexError, ExecError)
 
@@ -126,14 +127,12 @@ class PlanPipeline:
         t0 = time.time()
         cands = self.candidates(q)
         samples = [self.run_sample(q, i, cfg, cands) for i in range(n_samples)]
-        main = samples[0]
-        answers = [s["answer"] for s in samples if s["answer"] is not None]
-        pred = main["answer"]
+        pred, reason = decide(samples, self.semantic(q["business_id"]).status)
         features = {
-            "exec_failure": pred is None and not answers,
+            "exec_failure": pred is None and reason in ("all_failed", "norm_fail"),
             "invalid": False,
             "empty_result": False,
-            "disagree": n_samples > 1 and any(not same_answer(pred, s["answer"]) for s in samples[1:]),
+            "disagree": reason == "no_agreement",
             "enc_min_conf": 1.0,
             "zero_answer": bool(pred and pred["type"] in ("number", "percent") and pred["answer"] == 0),
         }
@@ -148,7 +147,7 @@ class PlanPipeline:
             "entities": cands,
             "links": [],
             "prediction": pred,
-            "status": main["status"],
+            "status": reason,
             "features": features,
             "samples": samples,
             "latency_s": round(time.time() - t0, 2),
