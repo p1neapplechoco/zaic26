@@ -155,7 +155,8 @@ def _fmt_value(spec: dict, v):
 def _sort(items: dict, order="desc") -> list:
     """Rank by value, ties by key ascending (rulebook §9)."""
     sgn = -1 if order == "desc" else 1
-    return sorted(items.items(), key=lambda kv: (sgn * kv[1], str(kv[0])))
+    # parallel double sums and quotients differ in the last bits: true ties must compare equal
+    return sorted(items.items(), key=lambda kv: (sgn * round(kv[1], 6), str(kv[0])))
 
 
 def _having(vals: dict, h) -> dict:

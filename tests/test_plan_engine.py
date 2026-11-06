@@ -42,6 +42,14 @@ def test_ranking_ties_by_key(tiny_sem):
     assert r["answer"] == ["2026-05-10", "2026-06-02"]   # one counted order each: tie broken by key
 
 
+def test_ranking_ties_ignore_float_noise():
+    from src.plan.engine import _sort
+
+    v = {"b": 0.1 + 0.2, "a": 0.3, "c": 0.2}   # 0.30000000000000004 vs 0.3
+    assert [k for k, _ in _sort(v)] == ["a", "b", "c"]
+    assert [k for k, _ in _sort(v, "asc")] == ["c", "a", "b"]
+
+
 def test_rate_over_no_orders_is_error(tiny_sem):
     with pytest.raises(ExecError):
         ev(tiny_sem, {"type": "percent", "measure": "cancel_rate", "period": {"kind": "day", "date": "2026-06-10"}})
