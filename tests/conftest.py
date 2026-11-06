@@ -123,3 +123,27 @@ def tiny_sem(tmp_path_factory):
                    no_items=False, profile=profile)
     save_semantic(sem, fingerprint=None)
     return sem
+
+
+GOOD_REPLY = '```json\n{"type":"number","measure":"revenue","period":{"kind":"this_month"}}\n```'
+UNSUPPORTED_REPLY = '```json\n{"type":"unsupported","reason":"x"}\n```'
+
+
+class _FakeLLM:
+    def __init__(self, replies=(), raise_exc=None):
+        self.replies, self.raise_exc = list(replies), raise_exc
+        self.seeds, self.calls = [], 0
+
+    def chat(self, messages, temperature=0.0, max_tokens=1024, thinking=False, seed=None, stop=None):
+        self.calls += 1
+        self.seeds.append(seed)
+        if self.raise_exc is not None:
+            raise self.raise_exc
+        r = self.replies.pop(0) if self.replies else "no reply"
+        content, finish = r if isinstance(r, tuple) else (r, "stop")
+        return {"content": content, "finish_reason": finish, "latency_s": 0.01, "completion_tokens": 10}
+
+
+@pytest.fixture
+def FakeLLM():
+    return _FakeLLM
