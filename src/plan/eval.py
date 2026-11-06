@@ -24,7 +24,7 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
         pipe = make_pipeline(split_dir, dbs, work_dir, llm)
         plan(pipe, ready, cfg, out_path, workers, gold=gold)
     ids = {q["id"] for q in questions}
-    records = [r for r in read_jsonl(out_path) if r["id"] in ids]
+    records = list({r["id"]: r for r in read_jsonl(out_path) if r["id"] in ids}.values())  # a retried question: newest record
     df = scored(records, DEFAULT_GATE)
     seen = set(df["id"]) if len(df) else set()
     # Real submissions abstain on questions that never produced a record (failed build, crashed solve).

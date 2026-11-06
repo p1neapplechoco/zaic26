@@ -46,6 +46,29 @@ def test_resume_skips_done(tmp_path, FakeLLM):
     assert llm2.calls == 0
 
 
+def test_resume_retries_questions_lost_to_llm_errors(tmp_path, tiny_sem, FakeLLM):
+    from src.agent.runner import read_jsonl
+    from src.plan.examples import ExamplePool
+    from src.plan.pipeline import PlanConfig, PlanPipeline
+    from tests.conftest import GOOD_REPLY
+
+    root = Path(__file__).resolve().parent.parent
+    q = {"id": "q_t", "business_id": "biz_tiny", "question": "doanh thu tháng này", "as_of_date": "2026-06-16"}
+    records = tmp_path / "records.jsonl"
+
+    def run(llm):
+        pipe = PlanPipeline(root / "data" / "train", {}, tiny_sem.path.parent, llm, ExamplePool.load(submit.EXAMPLES))
+        submit.plan(pipe, submit.pending([q], records), PlanConfig(), records, 1)
+
+    run(FakeLLM(raise_exc=ConnectionError("vllm not up")))
+    assert [s["status"] for r in read_jsonl(records) for s in r["samples"]] == ["llm_error"] * 3
+    assert submit.pending([q], records) == [q]
+    llm2 = FakeLLM([GOOD_REPLY] * 3)
+    run(llm2)
+    assert llm2.calls == 3 and submit.pending([q], records) == []
+    assert {r["id"]: r for r in read_jsonl(records)}["q_t"]["prediction"] == {"type": "number", "answer": 50000}
+
+
 @needs_public
 def test_business_prepare_failure_abstains(tmp_path, FakeLLM, monkeypatch):
     def boom(*a, **k):

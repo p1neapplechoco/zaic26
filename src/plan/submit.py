@@ -68,7 +68,9 @@ def make_pipeline(split_dir, db_paths, work_dir, llm) -> PlanPipeline:
 
 
 def pending(questions, records_path):
-    done = {r["id"] for r in read_jsonl(records_path)}
+    # a question whose every sample hit an LLM error never reached the model: retry it (the newer record wins)
+    done = {r["id"] for r in read_jsonl(records_path)
+            if not (r.get("samples") and all(s.get("status") == "llm_error" for s in r["samples"]))}
     return [q for q in questions if q["id"] not in done]
 
 
