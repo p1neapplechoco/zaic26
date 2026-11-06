@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 4
+SEM_VERSION = 5
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -151,7 +151,9 @@ def _qty_cell(v) -> tuple:
 
 def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     if role in DATE_ROLES:
-        s = df[next(c for c in (f"{col}__date__order", f"{col}__order", f"{col}__date", col) if c in df)]
+        # a payment's own time, never the order date that preparation joins into __order columns
+        cands = (f"{col}__date", col) if role == "paid_at" else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
+        s = df[next(c for c in cands if c in df)]
         if pd.api.types.is_datetime64_any_dtype(s):
             return s
         if pd.api.types.is_numeric_dtype(s):

@@ -292,6 +292,16 @@ def test_payments_table_and_debt_flags(tiny_source, tmp_path):
     assert DEBT <= set(sem.profile["measures"])
 
 
+def test_payment_days_are_not_the_order_day(tiny_source, tmp_path):
+    import datetime as dt
+
+    # ISO times of instalments on one order: preparation adds a `__order` copy holding the first payment's time
+    pays = [_pay("HD001", "2026-06-02 10:00:00", 5000, "PT1"), _pay("HD001", "2026-06-05 08:30:00", 10000, "PT2")]
+    sem = _shop(tiny_source, tmp_path, "biz_debt7", [_line("HD001", total=15000, pm="Ghi nợ")], extra={"ThanhToan.csv": pays})
+    got = sem.connect().execute("SELECT d FROM payments ORDER BY d").fetchall()
+    assert got == [(dt.date(2026, 6, 2),), (dt.date(2026, 6, 5),)]
+
+
 def test_payments_table_with_generic_names(tiny_source, tmp_path):
     import datetime as dt
 
