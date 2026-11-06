@@ -17,10 +17,11 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
     questions = [q for q in read_jsonl(split_dir / "questions.jsonl") if q["business_id"] in wanted]
     gold = {a["id"]: a for a in read_jsonl(split_dir / "answers.jsonl")}
     todo = pending(questions, out_path)
-    dbs, _ = prepare(split_dir, {q["business_id"] for q in todo}, work_dir)
+    llm = LLMClient(base_url, model)
+    dbs, _ = prepare(split_dir, {q["business_id"] for q in todo}, work_dir, llm=llm)
     ready = [q for q in todo if q["business_id"] in dbs]
     if ready:
-        pipe = make_pipeline(split_dir, dbs, work_dir, LLMClient(base_url, model))
+        pipe = make_pipeline(split_dir, dbs, work_dir, llm)
         plan(pipe, ready, cfg, out_path, workers, gold=gold)
     ids = {q["id"] for q in questions}
     records = [r for r in read_jsonl(out_path) if r["id"] in ids]

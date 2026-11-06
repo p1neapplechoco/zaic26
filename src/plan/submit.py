@@ -35,7 +35,7 @@ def _log(msg):
     print(msg, file=sys.stderr, flush=True)
 
 
-def prepare(split_dir, bizs, work_dir, log=_log):
+def prepare(split_dir, bizs, work_dir, log=_log, llm=None):
     """DuckDB + semantic layer per business -> ({biz: db_path} of those that built, {biz: error})."""
     split_dir, work_dir = Path(split_dir), Path(work_dir)
     bizs = sorted(bizs)
@@ -54,7 +54,7 @@ def prepare(split_dir, bizs, work_dir, log=_log):
         readme = split_dir / "data" / b / "README.md"
         try:
             build_semantic(b, dbs[b], readme.read_text(encoding="utf-8") if readme.exists() else "",
-                           work_dir / "sem", metadata_dir=None)
+                           work_dir / "sem", llm=llm, metadata_dir=work_dir / "metadata")
         except Exception as e:
             failed[b] = f"{type(e).__name__}: {e}"
             del dbs[b]
@@ -127,10 +127,10 @@ def main(argv: list[str] | None = None, llm=None) -> int:
     planned = questions if args.limit is None else questions[: args.limit]
     records_path = work / "records.jsonl"
     todo = pending(planned, records_path)
-    dbs, failed = prepare(data_dir, {q["business_id"] for q in todo}, work)
+    llm = llm or LLMClient(args.base_url, args.model)
+    dbs, failed = prepare(data_dir, {q["business_id"] for q in todo}, work, llm=llm)
     ready = [q for q in todo if q["business_id"] in dbs]
     if ready:
-        llm = llm or LLMClient(args.base_url, args.model)
         plan(make_pipeline(data_dir, dbs, work, llm), ready, PlanConfig(), records_path, args.workers)
 
     records = {r["id"]: r for r in read_jsonl(records_path)}

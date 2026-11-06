@@ -47,6 +47,47 @@ def test_business_prepare_failure_abstains(tmp_path, FakeLLM, monkeypatch):
     assert all(l["type"] == "abstain" for l in lines) and llm.calls == 0
 
 
+def _spy_build_semantic(monkeypatch):
+    seen = []
+    real = submit.build_semantic
+
+    def spy(biz, *a, **k):
+        seen.append(k)
+        return real(biz, *a, **k)
+
+    monkeypatch.setattr(submit, "build_semantic", spy)
+    return seen
+
+
+def test_main_passes_llm_and_metadata_dir_to_build_semantic(tmp_path, FakeLLM, monkeypatch):
+    seen = _spy_build_semantic(monkeypatch)
+    llm = FakeLLM([UNSUPPORTED_REPLY] * 100)
+    submit.main(_args(tmp_path), llm=llm)
+    assert seen and all(k["llm"] is llm and k["metadata_dir"] == tmp_path / "w" / "metadata" for k in seen)
+
+
+def test_prepare_without_llm_keeps_rules_only(tmp_path, monkeypatch):
+    seen = _spy_build_semantic(monkeypatch)
+    biz = json.loads(open("data/public_test/questions.jsonl").readline())["business_id"]
+    dbs, failed = submit.prepare("data/public_test", {biz}, tmp_path)
+    assert biz in dbs and not failed
+    assert seen[0]["llm"] is None and seen[0]["metadata_dir"] == tmp_path / "metadata"
+
+
+def test_norm_fail_business_stays_in_dbs(tmp_path, FakeLLM, monkeypatch):
+    real = submit.build_semantic
+
+    def build(*a, **k):
+        sem = real(*a, **k)
+        sem.status = "norm_fail"
+        return sem
+
+    monkeypatch.setattr(submit, "build_semantic", build)
+    biz = json.loads(open("data/public_test/questions.jsonl").readline())["business_id"]
+    dbs, failed = submit.prepare("data/public_test", {biz}, tmp_path, llm=FakeLLM([]))
+    assert biz in dbs and not failed
+
+
 def test_run_split_scores_one_business(tmp_path, FakeLLM, monkeypatch):
     from pathlib import Path
 
