@@ -27,6 +27,22 @@ def test_edited_global_row_disables_every_measure():
     assert enabled_measures(edited) == set()
 
 
+PUB = Path("data/public_test/rulebook.md").read_text(encoding="utf-8")
+PERIOD_ROW = "theo **ngày đặt**, không theo ngày giao hay ngày thu tiền. Đơn trả hàng sau kỳ"
+
+
 def test_public_changed_rows_listed():
-    pub = Path("data/public_test/rulebook.md").read_text(encoding="utf-8")
-    assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(pub))
+    changed = changed_refs(PUB)
+    assert any("Sổ không có cột trạng thái" in r for r in changed)
+    assert not any("Đơn thuộc kỳ nào" in r for r in changed)
+
+
+def test_public_rulebook_enables_reviewed_measures():
+    assert {"revenue", "order_count"} <= enabled_measures(PUB)
+
+
+def test_further_edit_of_reviewed_row_disables_dependents():
+    edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
+    assert edited != PUB
+    assert enabled_measures(edited) == set()
+    assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))

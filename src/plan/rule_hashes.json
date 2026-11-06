@@ -1,5 +1,16 @@
 {
- "compatible": [],
+ "compatible": [
+  {
+   "hash": "b7fe4874ca87",
+   "reason": "matches: an order's status has no date (semantic.py _build: status/counted from any line, NEG_QTY) and compile_value filters on order date + counted, so a return after the period or after today still drops the order",
+   "ref": "1. Đơn hàng và doanh thu :: Đơn thuộc kỳ nào"
+  },
+  {
+   "hash": "de512b2843b4",
+   "reason": "wording only for MVP: adds 'chưa giao' to the stock-like examples; no MVP measure computes undelivered goods, period kind until stays (None, X) capped at as_of (periods.resolve, compile_value)",
+   "ref": "2. Thời gian :: Đến hết ngày X, tính đến hôm nay"
+  }
+ ],
  "train": {
   "1. Đơn hàng và doanh thu": "1ba291f156b7",
   "1. Đơn hàng và doanh thu :: Bán được bao nhiêu tiền, thu về bao nhiêu tiền": "bfcd95588121",
