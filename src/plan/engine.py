@@ -13,8 +13,10 @@ from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
-MONEY = {"revenue", "avg_order_value", "gross_profit"}
+MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected"}
 COUNTS = {"order_count", "status_count", "customer_count"}
+# state at the end of a day: no period means until today
+STATE = {"debt_left", "debt_age"}
 NON_NEGATIVE = {"revenue", "avg_order_value"}
 ZERO_CHECKED = {"revenue", "qty", "order_count", "gross_profit"}
 NAMED_FIELDS = {"item", "item_group", "customer", "customer_group", "staff", "channel"}
@@ -49,6 +51,8 @@ def _span(c: _Ctx, rng):
 
 def _rng(c: _Ctx, spec: dict, period=None):
     p = period or spec.get("period")
+    if p is None and spec["measure"] in STATE:
+        p = {"kind": "until", "date": c.as_of.isoformat()}
     if p is None:
         raise ExecError("period required")
     return P.resolve(p, c.as_of, c.cal)
@@ -58,6 +62,8 @@ def _not_null(m: str, v):
     if v is None:
         if m == "qty":
             raise ExecError("sale lines in a unit with no conversion factor to the base unit")
+        if m == "debt_age":
+            raise ExecError("no open debt")
         raise ExecError(f"division by zero: no orders for {m}")
     return float(v)
 

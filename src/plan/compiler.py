@@ -49,6 +49,11 @@ BY_KEY = {
     "hour": "lpad(CAST(hour AS VARCHAR), 2, '0')",
 }
 BY_FIELD = {"hour": "shift", "day": None, "week": None, "month": None, "order": None}
+DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
+DEBT_AGG = {"max", "min"}
+# orders that can owe (rulebook §4): not cancelled, not COD, not sold on a marketplace
+OPEN_ORDER = "status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)"
+DEBT_ORDER = "debt AND status <> 'cancelled'"
 
 
 def _need(sem: Semantic, f: str | None):
@@ -78,8 +83,29 @@ def available(sem: Semantic, measure: str, where: list, by: str | None):
         raise ExecError(f"measure {measure} is not supported")
     if measure == "gross_profit" and measure not in sem.profile.get("measures", []):
         raise Unanswerable("shop does not record cost")
+    if measure in DEBT and measure not in sem.profile.get("measures", []):
+        _no_debt(sem, measure)
     if measure not in sem.profile.get("measures", []):
         raise ExecError(f"shop data has no {measure}")
+
+
+def _debt_inputs(sem: Semantic, trace=None) -> dict:
+    row = run(sem, Query("SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) "
+                         "FROM orders", []), trace=trace)[0]
+    return dict(zip(("total", "paid", "left", "debt", "pays"), row))
+
+
+def _no_debt(sem: Semantic, measure: str):
+    n = _debt_inputs(sem)
+    if not any(n.values()):
+        raise Unanswerable("shop does not record debt")
+    if measure in {"debt_left", "debt_age"} and not (n["total"] or n["left"]):
+        raise Unanswerable("shop does not record order totals or debt")
+    if measure in {"debt_added", "debt_collected"}:
+        if not n["pays"]:
+            raise ExecError("no payments table")
+        if not n["debt"]:
+            raise Unanswerable("shop does not record debt orders")
 
 
 def _qs(vals) -> str:
@@ -160,9 +186,70 @@ def _profit(sem: Semantic, cond_sql: str, params: list, trace) -> str:
     return "coalesce(sum(amount - qty * cost), 0)"
 
 
+def _select(val: str, src: str, conds: list, by: str | None, pre: list | None = None) -> Query:
+    cond_sql = " AND ".join(f"({s})" for s, _ in conds)
+    params = (pre or []) + [p for _, ps in conds for p in ps]
+    if by is None:
+        return Query(f"SELECT {val} FROM {src} WHERE {cond_sql}", params)
+    key = BY_KEY[by]
+    return Query(f"SELECT {key} AS k, {val} AS v FROM {src} WHERE {cond_sql} AND {key} IS NOT NULL GROUP BY 1", params)
+
+
+def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic, names: NameIndex,
+          as_of: date, trace) -> Query:
+    """Debt SQL (rulebook §4), following dm:src/datamate/exec/run.py `_debt_at`, `m_debt_*`."""
+    if by in ITEM_BY or any(w["field"] in LINE_FIELDS for w in where):
+        raise ExecError("debt measures take no item filter or item grouping")
+    n = _debt_inputs(sem, trace)
+    start, end = rng
+    top = min(end, as_of)
+    filters = [_cond(w, names) for w in where]
+    if measure in {"debt_left", "debt_age"}:
+        if measure == "debt_age" and args.get("agg", "max") not in DEBT_AGG:
+            raise ExecError(f"debt_age agg must be one of {sorted(DEBT_AGG)}")
+        base = [(OPEN_ORDER, []), ("d <= ?", [top])]
+        if n["pays"]:
+            if not n["total"]:
+                raise ExecError("orders without a total to take the paid money from")
+            owed = "order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ?), 0)"
+            pre = [top]
+        elif sem.data_end is None or top < sem.data_end:
+            raise ExecError("no payments table to replay debt before the last day of data")
+        elif n["left"]:
+            owed, pre = "coalesce(debt_left, 0)", []
+        elif n["paid"] and n["total"]:
+            probe = _select("count(*)", "orders", base + [("paid IS NULL", [])], None)
+            if run(sem, probe, trace=trace)[0][0]:
+                raise ExecError("orders without a paid amount")
+            owed, pre = "order_total - paid", []
+        else:
+            raise ExecError("no payments table, paid or debt column to find the debt")
+        src = f"(SELECT *, {owed} AS owed, date_diff('day', d, ?) AS age FROM orders o)"
+        val = "coalesce(sum(owed), 0)" if measure == "debt_left" else f"{args.get('agg', 'max')}(age)"
+        return _select(val, src, base + [("owed > 0", [])] + filters, by, pre + [end])
+    if not n["pays"]:
+        raise ExecError("no payments table")
+    if not n["debt"]:
+        raise Unanswerable("shop does not record debt orders")
+    if measure == "debt_added":
+        if not n["total"]:
+            raise ExecError("orders without a total")
+        # money paid on the order day is paid at purchase, not debt
+        src = ("(SELECT *, order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id "
+               "AND p.d = o.d), 0) AS added FROM orders o)")
+        conds = [(DEBT_ORDER, []), ("d <= ?", [top])] + ([("d >= ?", [start])] if start is not None else [])
+        return _select("coalesce(sum(added), 0)", src, conds + filters, by)
+    # one row per payment; d is the payment day, od the order day
+    src = "(SELECT o.* EXCLUDE (d), o.d AS od, p.d AS d, p.amount AS pay_amt FROM payments p JOIN orders o ON p.order_id = o.order_id)"
+    conds = [(DEBT_ORDER, []), ("od <= ? AND d > od AND d <= ?", [as_of, top])] + ([("d >= ?", [start])] if start is not None else [])
+    return _select("coalesce(sum(pay_amt), 0)", src, conds + filters, by)
+
+
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
+    if measure in DEBT:
+        return _debt(measure, args, where, rng, by, sem, names, as_of, trace)
     start, end = rng
     conds = [("d <= ?", [min(end, as_of)])]
     if start is not None:
@@ -218,10 +305,7 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     params = [p for _, ps in conds for p in ps]
     if val is None:
         val = _profit(sem, cond_sql, params, trace)
-    if by is None:
-        return Query(f"SELECT {val} FROM {src} WHERE {cond_sql}", params)
-    key = BY_KEY[by]
-    return Query(f"SELECT {key} AS k, {val} AS v FROM {src} WHERE {cond_sql} AND {key} IS NOT NULL GROUP BY 1", params)
+    return _select(val, src, conds, by)
 
 
 def run(sem: Semantic, q: Query, timeout_s: int = 30, trace: list | None = None) -> list[tuple]:

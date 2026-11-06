@@ -6,6 +6,8 @@ import pytest
 from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import build_semantic, load_semantic
 
+DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
+
 
 def _readme(b):
     return Path(f"data/train/data/{b}/README.md").read_text(encoding="utf-8")
@@ -81,7 +83,7 @@ def test_llm_asked_again_with_failed_checks(tiny_source, tmp_path, cards, status
 
 
 def test_tiny_sem_fixture(tiny_sem):
-    assert ENABLED_MEASURES - {"gross_profit"} <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost
+    assert ENABLED_MEASURES - {"gross_profit"} - DEBT <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, no debt
     con = tiny_sem.connect()
     rev = con.execute("SELECT sum(amount) FROM lines WHERE counted AND d BETWEEN DATE '2026-06-01' AND DATE '2026-06-16'").fetchone()[0]
     assert rev == 50000
@@ -134,9 +136,13 @@ DESC = {
     "Tổng tiền hàng": "tổng tiền hàng của đơn (cộng thành tiền các dòng, trước giảm giá của đơn)",
     "Đơn vị lớn": "đơn vị lớn (thùng, hộp, tấn)", "Hệ số": "hệ số: số đơn vị cơ bản trong 1 đơn vị lớn",
     "Đơn vị cơ bản": "đơn vị cơ bản", "Ghi chú": "ghi chú", "Giá vốn": "giá vốn",
+    "Tổng tiền đơn": "tổng tiền đơn", "Hình thức thanh toán": "hình thức thanh toán", "Kênh bán": "kênh bán",
+    "Còn nợ": "còn nợ", "Mã phiếu thu": "mã phiếu thu", "Thời điểm thu": "thời điểm thu", "Số tiền": "số tiền",
+    "Hạn thanh toán": "hạn thanh toán", "Mã phiếu": "mã phiếu", "Thời gian": "thời gian", "Giá trị": "giá trị",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
-        "gross": "Tổng tiền hàng", "note": "Ghi chú"}
+        "gross": "Tổng tiền hàng", "note": "Ghi chú", "total": "Tổng tiền đơn", "pm": "Hình thức thanh toán",
+        "channel": "Kênh bán", "left": "Còn nợ"}
 
 
 def _line(order, item="Bánh mì", amt=15000, qty=1, day="02/06/2026", **more):
@@ -262,6 +268,63 @@ def test_no_cost_recorded_no_gross_profit(tiny_source, tmp_path):
     sem = _shop(tiny_source, tmp_path, "biz_cost3", [_line("HD1", unit="cái")])
     assert _costs(sem) == [("Bánh mì", "cái", None, None)]
     assert "gross_profit" not in sem.profile["measures"]
+
+
+def _pay(order, day, amt, pid):
+    return {"Mã phiếu thu": pid, "Mã đơn": order, "Thời điểm thu": day, "Số tiền": amt}
+
+
+def test_payments_table_and_debt_flags(tiny_source, tmp_path):
+    import datetime as dt
+
+    rows = [_line("HD1", total=15000, pm="Ghi nợ", channel="Tại quầy"),
+            _line("HD2", amt=20000, total=20000, pm="COD", channel="Shopee"),
+            _line("HD3", amt=30000, total=30000, pm="Tiền mặt", channel="Tại quầy")]
+    pays = [_pay("HD1", "02/06/2026 10:00", 5000, "PT1"), _pay("HD1", "05/06/2026 08:30", 10000, "PT2"),
+            _pay("HD3", "02/06/2026 09:00", 30000, "PT3")]
+    sem = _shop(tiny_source, tmp_path, "biz_debt1", rows, extra={"ThanhToan.csv": pays})
+    assert sem.status == "ok", sem.checks
+    assert _check_of(sem, "payments")["passed"]
+    got = sem.connect().execute("SELECT order_id, d, amount FROM payments ORDER BY order_id, d").fetchall()
+    assert got == [("HD1", dt.date(2026, 6, 2), 5000), ("HD1", dt.date(2026, 6, 5), 10000), ("HD3", dt.date(2026, 6, 2), 30000)]
+    assert _orders(sem, "order_total, pmc, debt, market") == {"HD1": (15000, "debt", True, False), "HD2": (20000, "cod", False, True),
+                                                               "HD3": (30000, "cash", False, False)}
+    assert DEBT <= set(sem.profile["measures"])
+
+
+def test_payments_table_with_generic_names(tiny_source, tmp_path):
+    import datetime as dt
+
+    pays = [{"Mã phiếu": "PT1", "Mã đơn": "HD1", "Thời gian": "05/06/2026 09:00", "Giá trị": 10000}]
+    sem = _shop(tiny_source, tmp_path, "biz_debt2", [_line("HD1", total=15000, pm="Ghi nợ")], extra={"ThanhToan.csv": pays})
+    assert sem.connect().execute("SELECT order_id, d, amount FROM payments").fetchall() == [("HD1", dt.date(2026, 6, 5), 10000)]
+
+
+def test_debt_column_without_payments(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_debt3", [_line("HD1", total=15000, left=5000)])
+    assert _orders(sem, "order_total, debt_left, debt") == {"HD1": (15000, 5000, None)}
+    m = set(sem.profile["measures"])
+    assert {"debt_left", "debt_age"} <= m and not {"debt_added", "debt_collected"} & m
+
+
+def test_debt_terms_table_marks_debt_orders(tiny_source, tmp_path):
+    rows = [_line("HD1", total=15000), _line("HD2", amt=20000, total=20000)]
+    extra = {"HanNo.csv": [{"Mã đơn": "HD1", "Hạn thanh toán": "30/06/2026"}], "ThanhToan.csv": [_pay("HD1", "05/06/2026", 10000, "PT1")]}
+    sem = _shop(tiny_source, tmp_path, "biz_debt4", rows, extra=extra)
+    assert _orders(sem, "debt") == {"HD1": (True,), "HD2": (False,)}
+    assert DEBT <= set(sem.profile["measures"])
+
+
+def test_no_debt_records_no_debt_measures(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_debt5", [_line("HD1")])
+    assert not DEBT & set(sem.profile["measures"])
+    assert sem.connect().execute("SELECT count(*) FROM payments").fetchone()[0] == 0
+
+
+def test_payments_table_without_amount_fails_a_check(tiny_source, tmp_path):
+    pays = [{"Mã phiếu thu": "PT1", "Mã đơn": "HD1", "Thời điểm thu": "05/06/2026"}]
+    sem = _shop(tiny_source, tmp_path, "biz_debt6", [_line("HD1", total=15000)], extra={"ThanhToan.csv": pays})
+    assert sem.status == "norm_fail" and not _check_of(sem, "payments")["passed"]
 
 
 def test_customer_keys_coded_shop(tiny_source, tmp_path):

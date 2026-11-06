@@ -176,6 +176,61 @@ def cost_sem(tmp_path):
     return make
 
 
+@pytest.fixture
+def debt_sem(tmp_path):
+    """Factory: tiny debt business (data 2026-05-01..2026-06-30); mode "payments" (a payments table) or "ledger" (no payments
+    table, the order's debt-left column as of the data end)."""
+    import datetime as dt
+
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro
+    from src.plan.semantic import Semantic, make_profile, write_tables
+
+    ts = pd.Timestamp
+
+    def make(mode: str):
+        # order, day, status, walk-in, customer, payment class, channel, order total, ledger debt left at the data end
+        raw = [("P1", "2026-06-01", "completed", False, "an", "debt", "Tại quầy", 100000, 20000),   # paid later in part
+               ("P2", "2026-06-02", "completed", False, "binh", "debt", "Tại quầy", 80000, 0),     # paid in full later
+               ("P3", "2026-06-03", "completed", False, "an", "cod", "Tại quầy", 50000, 50000),     # COD, unpaid
+               ("P4", "2026-06-03", "completed", False, "binh", "transfer", "Shopee", 60000, 60000),  # marketplace, unpaid
+               ("P5", "2026-06-04", "cancelled", False, "an", "debt", "Tại quầy", 40000, 40000),   # cancelled debt order
+               ("P6", "2026-05-20", "returned", False, "chi", "debt", "Tại quầy", 90000, 50000),   # returned, still owing
+               ("P7", "2026-06-06", "completed", True, None, "debt", "Tại quầy", 25000, 20000),    # walk-in debt order
+               ("P8", "2026-05-10", "completed", False, "an", "cash", "Tại quầy", 30000, 0)]       # paid at once
+        orders = pd.DataFrame(raw, columns=["order_id", "d", "status", "walk_in", "ckey", "pmc", "channel", "order_total", "debt_left"])
+        orders["d"] = orders["d"].map(ts)
+        orders["counted"] = ~orders["status"].isin(["cancelled", "returned"])
+        orders["payment_method"], orders["hour"] = orders["pmc"], None
+        orders["debt"], orders["market"] = orders["pmc"] == "debt", orders["channel"] == "Shopee"
+        if mode == "payments":
+            orders["debt_left"] = None
+        pays = pd.DataFrame([("P1", "2026-06-01", 30000), ("P1", "2026-06-10", 50000), ("P2", "2026-06-04", 80000),
+                             ("P6", "2026-05-25", 40000), ("P7", "2026-06-06", 5000), ("P8", "2026-05-10", 30000)],
+                            columns=["order_id", "d", "amount"])
+        pays["d"] = pays["d"].map(ts)
+        if mode == "ledger":
+            pays = pays.iloc[0:0]
+        lines = orders[["order_id"]].assign(ik="banh mi", item_name="Bánh mì", qty=1, qty_base=1, amount=orders["order_total"],
+                                            service=False).merge(orders.drop(columns=["order_total"]), on="order_id")
+        items = pd.DataFrame([("banh mi", "Bánh mì")], columns=["ik", "label"])
+        custs = pd.DataFrame([("an", "An"), ("binh", "Bình"), ("chi", "Chi")], columns=["ckey", "label"])
+        path = tmp_path / f"biz_debt_{mode}.sem.duckdb"
+        write_tables(path, orders, lines, items, custs, pays)
+        con = connect_ro(path)
+        try:
+            profile = make_profile(con, has_status=True, has_customers=True, no_items=False,
+                                   data_min=dt.date(2026, 5, 1), data_end=dt.date(2026, 6, 30))
+        finally:
+            con.close()
+        return Semantic(biz=f"biz_debt_{mode}", path=path, status="ok", roles={}, checks=[], data_min=dt.date(2026, 5, 1),
+                        data_end=dt.date(2026, 6, 30), coded_items=False, coded_customers=False, has_customers=True,
+                        no_items=False, profile=profile)
+
+    return make
+
+
 GOOD_REPLY = '```json\n{"type":"number","measure":"revenue","period":{"kind":"this_month"}}\n```'
 UNSUPPORTED_REPLY = '```json\n{"type":"unsupported","reason":"x"}\n```'
 

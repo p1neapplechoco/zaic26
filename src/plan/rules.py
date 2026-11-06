@@ -68,8 +68,9 @@ def hashes(parsed: dict) -> dict[str, str]:
     return out
 
 
-S1, S2, S3, S5, S8, S9, S10 = ("1. Đơn hàng và doanh thu", "2. Thời gian", "3. Xếp hạng", "5. Kho, nhập hàng, giá vốn",
-                               "8. Cách ghi trong file", "9. Đáp án và chấm điểm", "10. Từ ngữ")
+S1, S2, S3, S4, S5, S8, S9, S10 = ("1. Đơn hàng và doanh thu", "2. Thời gian", "3. Xếp hạng", "4. Công nợ",
+                                   "5. Kho, nhập hàng, giá vốn", "8. Cách ghi trong file", "9. Đáp án và chấm điểm",
+                                   "10. Từ ngữ")
 
 
 def _r(section, row):
@@ -92,6 +93,13 @@ _MEASURE_ROWS = {
     "customer_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S3, "Xác định khách")],
     "qty": [_r(S1, "Đơn thuộc kỳ nào"), _r(S3, "Bán chạy"), _r(S3, "Bán được bao nhiêu <đơn vị>"), _r(S3, "Mặt hàng")],
     "gross_profit": [_r(S1, "Đơn thuộc kỳ nào"), _r(S5, "Lãi gộp"), _r(S5, "Giá vốn"), _r(S3, "Hàng lời nhất")],
+    "debt_left": [_r(S2, "Đến hết ngày X, tính đến hôm nay"), _r(S4, "Đơn được tính vào nợ"), _r(S4, "Nợ một đơn tại ngày X"),
+                  _r(S4, "Đơn COD, đơn bán qua sàn TMĐT"), _r(S4, "Nợ theo khách")],
+    "debt_added": [_r(S1, "Đơn thuộc kỳ nào"), _r(S4, "Nợ thêm, trả nợ, thu nợ trong kỳ")],
+    "debt_collected": [_r(S4, "Nợ thêm, trả nợ, thu nợ trong kỳ")],
+    # debt_age replays the open debt of debt_left, so it also reads those rows
+    "debt_age": [_r(S2, "Đến hết ngày X, tính đến hôm nay"), _r(S4, "Tuổi nợ"), _r(S4, "Đơn COD, đơn bán qua sàn TMĐT"),
+                 _r(S4, "Đơn được tính vào nợ"), _r(S4, "Nợ một đơn tại ngày X")],
 }
 
 # normaliser conventions the semantic layer applies to every measure

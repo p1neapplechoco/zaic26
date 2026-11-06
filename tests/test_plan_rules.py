@@ -32,6 +32,20 @@ def test_edited_gross_profit_row_disables_only_gross_profit():
     assert any("Lãi gộp" in r for r in changed_refs(edited))
 
 
+def test_edited_debt_age_row_disables_only_debt_age():
+    edited = TRAIN.replace("không từ hạn thanh toán", "hoặc từ hạn thanh toán")
+    assert edited != TRAIN
+    assert enabled_measures(edited) == ENABLED_MEASURES - {"debt_age"}
+    assert changed_refs(edited) == ["4. Công nợ", "4. Công nợ :: Tuổi nợ"]
+
+
+def test_debt_measures_read_the_debt_rows():
+    assert "4. Công nợ :: Nợ một đơn tại ngày X" in MEASURE_RULES["debt_left"]
+    assert "2. Thời gian :: Đến hết ngày X, tính đến hôm nay" in MEASURE_RULES["debt_age"]
+    assert "4. Công nợ :: Nợ thêm, trả nợ, thu nợ trong kỳ" in MEASURE_RULES["debt_added"]
+    assert "4. Công nợ :: Nợ thêm, trả nợ, thu nợ trong kỳ" in MEASURE_RULES["debt_collected"]
+
+
 def test_edited_global_row_disables_every_measure():
     edited = TRAIN.replace("| Ngày không ghi năm | năm của sheet chứa dòng đó |", "| Ngày không ghi năm | năm hiện tại |")
     assert edited != TRAIN
@@ -100,5 +114,6 @@ def test_public_rulebook_enables_reviewed_measures():
 def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB
-    assert enabled_measures(edited) == set()
+    # debt_left, debt_age, debt_collected do not read the period row (§4 dates by order day up to X, or by payment day)
+    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected"}
     assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))

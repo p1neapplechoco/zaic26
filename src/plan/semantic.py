@@ -21,8 +21,9 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 3
+SEM_VERSION = 4
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
+MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
 NEG_QTY = "số lượng âm"
 # total words only as the whole name: "Công tắc", "Tông đơ" are goods
@@ -30,12 +31,16 @@ JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi c
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
-DATE_ROLES = {"ordered_at", "order_time", "created_at"}
-NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost"}
+DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at"}
+NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost", "paid",
+             "debt_left", "pay_amount"}
 ITEM = {"item_id", "item_name"}
 NOT_SALES = {"import_id", "payment_id", "pay_amount", "paid_at"}
+# a debt-terms table (order code, due date / days of credit) has none of these order-header roles
+TERMS_HEAD = {"status_raw", "ordered_at", "order_total", "order_gross", "customer_id", "customer_name", "paid", "debt_left"}
 ORDER_FIELDS = list(dict.fromkeys(ORDER_LEVEL + ["created_at"]))
-SIDE_FIELDS = ["customer_id", "customer_name", "customer_group", "channel", "payment_method", "staff", "table", "order_gross"]
+SIDE_FIELDS = ["customer_id", "customer_name", "customer_group", "channel", "payment_method", "staff", "table", "order_gross",
+               "order_total", "paid", "debt_left"]
 CARD_ROLES = {
     ("orders", "order_key"): "order_id", ("orders", "header_key"): "order_id", ("time", "order_date"): "ordered_at",
     ("measures", "line_revenue"): "amount", ("measures", "quantity"): "qty", ("measures", "base_quantity"): "qty_base",
@@ -50,13 +55,15 @@ _ORDER = [("order_id", "VARCHAR"), ("d", "DATE"), ("hour", "INTEGER"), ("status"
           ("walk_in", "BOOLEAN"), ("ckey", "VARCHAR"), ("customer_group", "VARCHAR"), ("channel", "VARCHAR")]
 SCHEMA = {
     "orders": _ORDER + [("payment_method", "VARCHAR"), ("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"),
-                        ("order_gross", "DOUBLE")],
+                        ("order_gross", "DOUBLE"), ("order_total", "DOUBLE"), ("paid", "DOUBLE"), ("debt_left", "DOUBLE"),
+                        ("debt", "BOOLEAN"), ("market", "BOOLEAN")],
     "lines": _ORDER + [("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"), ("ik", "VARCHAR"), ("item_name", "VARCHAR"),
                        ("i_group", "VARCHAR"), ("i_base_unit", "VARCHAR"), ("qty", "DOUBLE"), ("qty_base", "DOUBLE"),
                        ("unit", "VARCHAR"), ("unit_price", "DOUBLE"), ("amount", "DOUBLE"), ("service", "BOOLEAN"),
                        ("cost", "DOUBLE"), ("base_cost", "DOUBLE")],
     "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
     "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
+    "payments": [("order_id", "VARCHAR"), ("d", "DATE"), ("amount", "DOUBLE")],
 }
 
 
@@ -203,9 +210,11 @@ class _Source:
 
 
 def _kinds(roles: dict, rows: dict) -> dict:
-    out = {"lines": [], "header": [], "side": [], "catalog": [], "customers": []}
+    out = {"lines": [], "header": [], "side": [], "catalog": [], "customers": [], "payments": [], "terms": []}
     for t, tr in roles.items():
         r = set(tr.values())
+        if "import_id" not in r and ("payment_id" in r or "pay_amount" in r and r & {"paid_at", "ordered_at"}):
+            out["payments"].append(t)
         if r & NOT_SALES:
             continue
         item = bool(r & ITEM)
@@ -214,13 +223,33 @@ def _kinds(roles: dict, rows: dict) -> dict:
             out["lines"].append(t)
         elif "order_id" in r:
             out["header" if "ordered_at" in r and not item else "side"].append(t)
+            if r & {"due_date", "debt_days"} and not r & TERMS_HEAD:
+                out["terms"].append(t)
         elif item:
             out["catalog"].append(t)
         elif "customer_id" in r:
             out["customers"].append(t)
-    for k in ("lines", "header"):
+    for k in ("lines", "header", "payments"):
         out[k] = sorted(out[k], key=lambda t: -rows.get(t, 0))[:1]
     return out
+
+
+def _payments(src: _Source, tables: list, roles: dict) -> tuple:
+    """(payments frame order_id, d, amount; checks) from the shop's payments table, if any."""
+    empty = pd.DataFrame(columns=[c for c, _ in SCHEMA["payments"]])
+    if not tables:
+        return empty, []
+    t = tables[0]
+    tr, have = dict(roles[t]), set(roles[t].values())
+    for a, b in (("ordered_at", "paid_at"), ("paid", "pay_amount")):  # a receipt book's generic date / amount
+        if b not in have and a in have:
+            tr = {c: (b if r == a else r) for c, r in tr.items()}
+    P = _resolve(src.data(t), tr)
+    if not {"order_id", "paid_at", "pay_amount"} <= set(P):
+        return empty, [_check("payments", False, f"payments table {t} has no order, time or amount column")]
+    P = pd.DataFrame({"order_id": P["order_id"], "d": P["paid_at"].dt.normalize(), "amount": P["pay_amount"]})
+    ok = P.notna().all(axis=1)
+    return P[ok], [_check("payments", ok.any(), f"{int(ok.sum())} of {len(P)} payment rows with order, day and amount")]
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
@@ -485,8 +514,17 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     O["customer_group"] = grp.where(~O["walk_in"], None)
     O["pmc"] = _key(col("payment_method"), _pm)
     O["tbl"] = col("table")
-    for c in ("channel", "payment_method", "staff", "order_gross"):
+    for c in ("channel", "payment_method", "staff", "order_gross", "order_total", "paid", "debt_left"):
         O[c] = col(c)
+    # orders recorded as debt (rulebook §4): by payment method, else by a debt-terms table; neither -> unknown
+    if O["payment_method"].notna().any():
+        O["debt"] = O["pmc"].eq("debt")
+    elif kinds["terms"]:
+        terms = set().union(*(set(_resolve(src.data(t), roles[t])["order_id"].dropna()) for t in kinds["terms"]))
+        O["debt"] = O["order_id"].isin(terms)
+    else:
+        O["debt"] = None
+    O["market"] = _umap(O["channel"], lambda v: bool(MARKET.search(fold(v)))).eq(True)
     cust_labels = dict(cust_names.get("customer_name", {})) if coded_c else {}
     if coded_c or named:
         for k, v in _mode(O["ckey"], _key(col("customer_name"), _cn)).items():
@@ -513,8 +551,9 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     lines = L.reindex(columns=line_cols).merge(O[order_cols], on="order_id", how="left")
     for c in ("counted", "walk_in"):
         lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
-    checks = _checks(O, lines, src.calendar(), no_items)
-    return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "checks": checks,
+    pay, pay_checks = _payments(src, kinds["payments"], roles)
+    checks = _checks(O, lines, src.calendar(), no_items) + pay_checks
+    return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
             "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
             "has_status": has_status}
 
@@ -550,11 +589,12 @@ def _checks(O, lines, cal, no_items) -> list:
 # ---------------------------------------------------------------------------
 
 
-def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels) -> None:
+def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None) -> None:
     path = Path(path)
     tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
     tmp.unlink(missing_ok=True)
-    frames = {"orders": orders, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels}
+    frames = {"orders": orders, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels,
+              "payments": pd.DataFrame() if payments is None else payments}
     con = duckdb.connect(str(tmp))
     try:
         for name, df in frames.items():
@@ -586,6 +626,14 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("qty")
     if one("SELECT count(cost) + count(base_cost) FROM lines"):
         measures.add("gross_profit")
+    total, paid, left, debt, pays = con.execute("SELECT count(order_total), count(paid), count(debt_left), count(debt), "
+                                                "(SELECT count(*) FROM payments) FROM orders").fetchone()
+    if left or total and (pays or paid):
+        measures |= {"debt_left", "debt_age"}
+    if debt and pays:
+        measures.add("debt_collected")
+        if total:
+            measures.add("debt_added")
     fields, tv = ["weekday", "order_revenue"], {}
     if not no_items:
         fields.append("item")
@@ -678,7 +726,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
         src.con.close()
     if "orders" not in res:  # no mapping built: empty tables, norm_fail
         empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
-        res = {**empty, "item_labels": {}, "cust_labels": {}, "no_items": False, "coded_items": False,
+        res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "no_items": False, "coded_items": False,
                "coded_customers": False, "has_customers": False, "has_status": False, "checks": res["checks"]}
     O, L = res["orders"], res["lines"]
     dmin = O["d"].min() if O["d"].notna().any() else None
@@ -686,7 +734,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     ends = [x for x in (dmax.date() if dmax is not None else None, dt.date.fromisoformat(readme["data_end"]) if readme["data_end"] else None) if x]
     data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
     labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
-    write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"))
+    write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"])
     con = connect_ro(path)
     try:
         profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end)

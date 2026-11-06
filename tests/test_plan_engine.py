@@ -226,3 +226,87 @@ def test_gross_profit_can_be_negative(cost_sem, tmp_path):
     assert ev(sem, plan)["answer"] == 8000
     low = variant(sem, tmp_path, edit=lambda ln: ln.assign(cost=ln["cost"] * 10))
     assert ev(low, plan)["answer"] == -190000   # 30000 - 220000
+
+
+def until(d):
+    return {"kind": "until", "date": d}
+
+
+def debt(measure, period=None, **more):
+    plan = {"type": "number", "measure": measure, **more}
+    if period:
+        plan["period"] = period
+    return plan
+
+
+JUNE = {"kind": "month", "month": "2026-06"}
+
+
+def test_debt_left_at_a_date(debt_sem):
+    sem = debt_sem("payments")
+    # P1 100000 - 30000, P6 90000 - 40000 (returned, still owing); P2 paid on Jun 4; COD, marketplace, cancelled out; P7 not yet placed
+    assert ev(sem, debt("debt_left", until("2026-06-05"))) == {"type": "number", "answer": 120000}
+    # P1 20000, P6 50000, walk-in P7 20000
+    assert ev(sem, debt("debt_left", until("2026-06-15")))["answer"] == 90000
+
+
+def test_debt_left_defaults_to_today(debt_sem):
+    assert ev(debt_sem("payments"), debt("debt_left"))["answer"] == 90000
+
+
+def test_debt_left_by_customer_has_no_walk_in_row(debt_sem):
+    sem = debt_sem("payments")
+    plan = debt("debt_left", until("2026-06-15"), type="table", by="customer")
+    assert ev(sem, plan)["answer"]["rows"] == [["Chi", 50000], ["An", 20000]]
+    assert ev(sem, {**plan, "type": "number", "pick": {"output": "count"}})["answer"] == 2
+    one = debt("debt_left", until("2026-06-15"), where=[{"field": "customer", "value": "An"}])
+    assert ev(sem, one)["answer"] == 20000
+
+
+def test_debt_age_counts_days_from_the_order_date(debt_sem):
+    sem = debt_sem("payments")
+    assert ev(sem, debt("debt_age", until("2026-06-15"), args={"agg": "max"}))["answer"] == 26   # P6, May 20
+    assert ev(sem, debt("debt_age", until("2026-06-15"), args={"agg": "min"}))["answer"] == 9    # P7, Jun 6
+    assert ev(sem, debt("debt_age", until("2026-06-05")))["answer"] == 16
+    assert ev(sem, debt("debt_age", until("2026-06-06"), args={"agg": "min"}))["answer"] == 0   # placed that day
+
+
+def test_debt_added_in_a_period(debt_sem):
+    sem = debt_sem("payments")
+    # debt orders placed in June up to today: P1 100000 - 30000 paid that day, P2 80000, P7 25000 - 5000; P5 cancelled
+    assert ev(sem, debt("debt_added", JUNE))["answer"] == 170000
+    assert ev(sem, debt("debt_added", MAY))["answer"] == 90000   # P6: its May 25 payment was not on the order day
+    plan = debt("debt_added", JUNE, type="table", by="customer")
+    assert ev(sem, plan)["answer"]["rows"] == [["Bình", 80000], ["An", 70000]]
+
+
+def test_debt_collected_in_a_period(debt_sem):
+    sem = debt_sem("payments")
+    # payments after the order day: P1 Jun 10, P2 Jun 4; P7's same-day payment is paid at purchase; P8 is no debt order
+    assert ev(sem, debt("debt_collected", JUNE))["answer"] == 130000
+    assert ev(sem, debt("debt_collected", MAY))["answer"] == 40000   # P6, returned
+    assert ev(sem, debt("debt_collected", JUNE, where=[{"field": "customer", "value": "An"}]))["answer"] == 50000
+    assert ev(sem, debt("debt_collected", {"kind": "range", "from": "2026-06-05", "to": "2026-06-30"}))["answer"] == 50000
+
+
+def test_debt_without_payments_uses_the_ledger_column_at_the_data_end(debt_sem):
+    sem = debt_sem("ledger")
+    names = NameIndex.from_semantic(sem)
+    r = evaluate(debt("debt_left", until("2026-06-30")), sem, names, "2026-06-30", None)
+    assert r["answer"] == 90000   # P1 20000 + P6 50000 + P7 20000; COD, marketplace, cancelled out
+    with pytest.raises(ExecError, match="before the last day of data"):
+        ev(sem, debt("debt_left", until("2026-06-15")))
+    with pytest.raises(ExecError, match="no payments table"):
+        ev(sem, debt("debt_collected", JUNE))
+
+
+@pytest.mark.parametrize("measure", ["debt_left", "debt_added", "debt_collected", "debt_age"])
+def test_debt_without_debt_records_is_unanswerable(tiny_sem, measure):
+    assert not {"debt_left", "debt_added", "debt_collected", "debt_age"} & set(tiny_sem.profile["measures"])
+    r = ev(tiny_sem, debt(measure, JUNE if measure in {"debt_added", "debt_collected"} else until("2026-06-16")))
+    assert r["type"] == "unanswerable"
+
+
+def test_debt_measures_take_no_item_filter(debt_sem):
+    with pytest.raises(ExecError, match="item"):
+        ev(debt_sem("payments"), debt("debt_left", until("2026-06-15"), where=[{"field": "item", "value": "Bánh mì"}]))
