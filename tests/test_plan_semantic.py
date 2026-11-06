@@ -145,6 +145,7 @@ DESC = {
     "Tổng tiền phiếu nhập": "tổng tiền phiếu nhập", "Trạng thái phiếu nhập": "trạng thái phiếu nhập",
     "Số lượng nhập": "số lượng nhập", "Đơn vị nhập": "đơn vị nhập", "Mã hàng": "mã hàng",
     "Giá nhập": "giá nhập một đơn vị theo đơn vị nhập của dòng", "Tiền nhập": "tiền nhập của cả dòng",
+    "Tồn kho": "tồn kho đơn vị cơ bản",
 }
 COLS = {"status": "Trạng thái", "code": "Mã khách", "name": "Tên khách", "unit": "Đơn vị tính", "price": "Đơn giá",
         "gross": "Tổng tiền hàng", "note": "Ghi chú", "total": "Tổng tiền đơn", "pm": "Hình thức thanh toán",
@@ -519,6 +520,77 @@ def test_unreadable_import_tables_keep_the_shop_ok_but_are_recorded(tiny_source,
     assert sem.status == "ok" and sem.profile["imports_unreadable"] is True
     assert not IMPORT & set(sem.profile["measures"])
     assert load_semantic(tmp_path, "biz_imp8").profile["imports_unreadable"] is True
+
+
+STOCK = {"Tên hàng": "Bánh mì", "Tồn kho": 10}
+STOCK_MEASURES = {"stock", "stock_big"}
+LEDGER = [{"Thời gian": "05/06/2026 09:00", "Tên hàng": "Bánh mì", "Số lượng": 4, "Tồn kho": 6},
+          {"Thời gian": "02/06/2026 08:00", "Tên hàng": "Bánh mì", "Số lượng": 10, "Tồn kho": 10},
+          {"Thời gian": "05/06/2026 09:00", "Tên hàng": "Sữa", "Số lượng": 2, "Tồn kho": 8}]
+
+
+def _stock_now(sem):
+    return sem.connect().execute("SELECT ik, stock, cost FROM stock_now ORDER BY ik").fetchall()
+
+
+def test_stock_snapshot_is_summed_per_item(tiny_source, tmp_path):
+    snap = [STOCK, {"Tên hàng": "Bánh mì", "Tồn kho": 5}, {"Tên hàng": "Sữa", "Tồn kho": -3}, {"Tên hàng": "Kẹo", "Tồn kho": 0}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk1", [_line("HD1")], extra={"TonKho.csv": snap})
+    assert sem.status == "ok", sem.checks
+    assert _stock_now(sem) == [("banh mi", 15, None), ("keo", 0, None), ("sua", -3, None)]
+    assert sem.connect().execute("SELECT count(*) FROM stock_ledger").fetchone()[0] == 0
+    assert STOCK_MEASURES <= set(sem.profile["measures"]) and "stock_value" not in sem.profile["measures"]
+    assert sem.profile["stock_unreadable"] is False
+
+
+def test_stock_keys_follow_the_sales_lines_in_coded_and_uncoded_shops(tiny_source, tmp_path):
+    sales = [{**_line("HD1", "Sữa tươi"), "Mã hàng": "SP1"}, {**_line("HD2", "Bánh quy", 20000), "Mã hàng": "SP2"}]
+    snap = [{"Mã hàng": "SP1", "Tên hàng": None, "Tồn kho": 7}, {"Mã hàng": None, "Tên hàng": "Bánh quy", "Tồn kho": 3}]
+    coded = _shop(tiny_source, tmp_path, "biz_stk2", sales, extra={"TonKho.csv": snap})
+    assert coded.coded_items and _stock_now(coded) == [("SP1", 7, None), ("SP2", 3, None)]
+    plain = _shop(tiny_source, tmp_path, "biz_stk3", [_line("HD1", "Sữa tươi"), _line("HD2", "Bánh quy", 20000)],
+                  extra={"TonKho.csv": [{"Tên hàng": "SỮA  tươi", "Tồn kho": 7}, {"Tên hàng": "Bánh quy", "Tồn kho": 3}]})
+    sold = {r[0] for r in plain.connect().execute("SELECT DISTINCT ik FROM lines").fetchall()}
+    assert not plain.coded_items and {r[0] for r in _stock_now(plain)} == sold == {"sua tuoi", "banh quy"}
+
+
+def test_stock_ledger_rows_keep_time_then_row_order(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_stk4", [_line("HD1")], extra={"TheKho.csv": LEDGER})
+    assert sem.status == "ok", sem.checks
+    got = sem.connect().execute('SELECT ik, "at", stock, seq FROM stock_ledger ORDER BY "at", seq').fetchall()
+    assert got == [("banh mi", dt.datetime(2026, 6, 2, 8), 10, 1), ("banh mi", dt.datetime(2026, 6, 5, 9), 6, 0),
+                   ("sua", dt.datetime(2026, 6, 5, 9), 8, 2)]
+    assert sem.connect().execute("SELECT count(*) FROM stock_now").fetchone()[0] == 0
+    assert STOCK_MEASURES <= set(sem.profile["measures"])
+    assert sem.connect().execute("SELECT count(*) FROM lines").fetchone()[0] == 1  # the ledger is not a sales table
+
+
+def test_stock_value_needs_catalogue_cost_per_base_unit(tiny_source, tmp_path):
+    cat = [{"Tên hàng": "Bánh mì", "Giá vốn": 6000, "Đơn vị cơ bản": "cái", "Tồn kho": 12},
+           {"Tên hàng": "Sữa", "Giá vốn": None, "Đơn vị cơ bản": "hộp", "Tồn kho": 4}]
+    sem = _shop(tiny_source, tmp_path, "biz_stk5", [_line("HD1", unit="cái")], extra={"DanhMuc.csv": cat})
+    assert _stock_now(sem) == [("banh mi", 12, 6000), ("sua", 4, None)]
+    assert (STOCK_MEASURES | {"stock_value"}) <= set(sem.profile["measures"])
+
+
+def test_no_stock_data_no_stock_measures(tiny_source, tmp_path):
+    sem = _shop(tiny_source, tmp_path, "biz_stk6", [_line("HD1")])
+    assert not (STOCK_MEASURES | {"stock_value"}) & set(sem.profile["measures"]) and sem.profile["stock_unreadable"] is False
+    con = sem.connect()
+    assert [con.execute(f"SELECT count(*) FROM {t}").fetchone()[0] for t in ("stock_now", "stock_ledger")] == [0, 0]
+
+
+def test_unreadable_stock_tables_keep_the_shop_ok_but_are_recorded(tiny_source, tmp_path, monkeypatch):
+    import src.plan.semantic as S
+
+    def crash(*a):
+        raise KeyError("boom")
+
+    monkeypatch.setattr(S, "_stock", crash)
+    sem = _shop(tiny_source, tmp_path, "biz_stk7", [_line("HD1")], extra={"TonKho.csv": [STOCK]})
+    assert sem.status == "ok" and sem.profile["stock_unreadable"] is True
+    assert not (STOCK_MEASURES | {"stock_value"}) & set(sem.profile["measures"])
+    assert load_semantic(tmp_path, "biz_stk7").profile["stock_unreadable"] is True
 
 
 def test_unit_factors_do_not_depend_on_row_order():
