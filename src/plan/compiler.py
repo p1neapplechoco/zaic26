@@ -100,6 +100,8 @@ def _available_import(sem: Semantic, measure: str, where: list, by: str | None):
     if measure not in ENABLED_MEASURES:
         raise ExecError(f"measure {measure} is not supported")
     measures = sem.profile.get("measures", [])
+    if sem.profile.get("imports_unreadable"):
+        raise ExecError("import tables unreadable")
     if "import_count" not in measures:
         raise Unanswerable("shop does not record imports")
     for w in where:

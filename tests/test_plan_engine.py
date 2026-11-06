@@ -417,6 +417,14 @@ def test_shop_without_imports_is_unanswerable(import_sem, measure):
     assert iev(sem, measure, where=[{"field": "supplier", "value": "Công ty An Phát"}])["type"] == "unanswerable"
 
 
+@pytest.mark.parametrize("measure", ["import_total", "import_count", "import_qty", "avg_import_price"])
+def test_unreadable_import_tables_abstain(import_sem, measure):
+    sem = import_sem("none")
+    sem.profile["imports_unreadable"] = True
+    with pytest.raises(ExecError, match="unreadable"):
+        iev(sem, measure)
+
+
 def test_supplier_only_applies_to_import_measures(import_sem):
     sem = import_sem("slips")
     with pytest.raises(ExecError, match="supplier"):

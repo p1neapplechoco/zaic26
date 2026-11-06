@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 7
+SEM_VERSION = 8
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -331,37 +331,48 @@ def _imports(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, 
     base_sales = {k: fold(b) for k, b in lines[["ik", "i_base_unit"]].dropna().drop_duplicates("ik").itertuples(index=False)}
     base = _lookup(cat["base"], kid, knm)
     base = _key(base.where(base.notna(), ik.map(base_sales)))
-    fac_of, keys_of = {}, {}
+    fac_of = {}
     for a, b, i, u, bu in set(zip(kid, knm, ik, unit_key, base)):
         keys = [k for k in (("id", a), ("nm", b)) if k[1] is not None]
-        keys_of[i] = (keys, bu)
         f = 1.0 if u is None else next((cat["fac"][(k, u)] for k in keys if (k, u) in cat["fac"]), 1.0 if bu == u else np.nan)
         fac_of[(a, b, u, bu)] = f
     fac = pd.Series([fac_of[x] for x in zip(kid, knm, unit_key, base)], index=rows.index, dtype=float)
     imports = pd.DataFrame({"import_id": rows["import_id"], "d": d, "status": status, "cancelled": cancelled, "supplier": supplier,
                             "ik": ik, "item_name": item_name, "qty": qty, "import_unit": unit, "unit_key": unit_key,
                             "qty_base": qty * fac, "import_price": price, "import_amount": amount, "import_total": num("import_total")})
-    by_key = {}
-    for (k, u), f in cat["fac"].items():
-        by_key.setdefault(k, []).append((u, f))
-    uf = {}
-    for i, (keys, bu) in keys_of.items():
-        if i is None:
-            continue
-        for k in keys:
-            for u, f in by_key.get(k, []):
-                uf.setdefault((i, u), f)
-        if bu:
-            uf.setdefault((i, bu), 1.0)
+    uf = _unit_factors(set(zip(kid, knm, ik, base)), cat["fac"])
     factors = pd.DataFrame([(i, u, f) for (i, u), f in sorted(uf.items())], columns=[c for c, _ in SCHEMA["unit_factors"]])
     return imports, factors, [_check("imports", True, f"{len(imports)} import rows from {len(has_id)} tables")]
 
 
+def _unit_factors(combos, fac: dict) -> dict:
+    """{(ik, unit): factor}; per ik the union of its (id, name) keys, first key wins, base unit = smallest non-null."""
+    keys_of, bases = {}, {}
+    for a, b, i, bu in combos:
+        if i is None:
+            continue
+        keys_of.setdefault(i, set()).update(k for k in (("id", a), ("nm", b)) if k[1] is not None)
+        if bu:
+            bases.setdefault(i, set()).add(bu)
+    by_key = {}
+    for (k, u), f in fac.items():
+        by_key.setdefault(k, []).append((u, f))
+    uf = {}
+    for i in sorted(keys_of):
+        for k in sorted(keys_of[i]):
+            for u, f in by_key.get(k, []):
+                uf.setdefault((i, u), f)
+        if bases.get(i):
+            uf.setdefault((i, min(bases[i])), 1.0)
+    return uf
+
+
 def _try_imports(*args) -> tuple:
+    """(imports, unit_factors, checks, unreadable)."""
     try:
-        return _imports(*args)
-    except (KeyError, ValueError, TypeError, AttributeError) as e:  # a broken import table means no imports, not a failed shop
-        return _empty("imports"), _empty("unit_factors"), [_check("imports", True, f"import tables unreadable ({type(e).__name__}: {e}): no imports")]
+        return (*_imports(*args), False)
+    except (KeyError, ValueError, TypeError, AttributeError) as e:  # a broken import table must not fail the shop
+        return _empty("imports"), _empty("unit_factors"), [_check("imports", True, f"import tables unreadable ({type(e).__name__}: {e})")], True
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
@@ -665,10 +676,10 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     for c in ("counted", "walk_in"):
         lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
     pay, pay_checks = _payments(src, kinds["payments"], roles)
-    imp, factors, imp_checks = _try_imports(src, roles, lines, item_labels, coded_i, cat)
+    imp, factors, imp_checks, imp_bad = _try_imports(src, roles, lines, item_labels, coded_i, cat)
     checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks
     return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
-            "imports": imp, "unit_factors": factors,
+            "imports": imp, "unit_factors": factors, "imports_unreadable": imp_bad,
             "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
             "has_status": has_status}
 
@@ -728,7 +739,7 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
     os.replace(tmp, path)
 
 
-def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, data_min, data_end) -> dict:
+def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, data_min, data_end, imports_unreadable: bool = False) -> dict:
     def one(sql):
         return con.execute(sql).fetchone()[0]
 
@@ -786,7 +797,8 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
     if has_status:
         fields.append("status")
     iso = lambda x: x.isoformat() if x else None  # noqa: E731
-    return {"measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv}
+    return {"measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv,
+            "imports_unreadable": imports_unreadable}
 
 
 def save_semantic(sem: Semantic, fingerprint) -> None:
@@ -869,7 +881,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
                  res["unit_factors"])
     con = connect_ro(path)
     try:
-        profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end)
+        profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end,
+                               res.get("imports_unreadable", False))
     finally:
         con.close()
     sem = Semantic(biz=biz, path=path, status="ok" if all(c["passed"] for c in res["checks"]) else "norm_fail", roles=roles,

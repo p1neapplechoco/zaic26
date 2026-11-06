@@ -506,3 +506,28 @@ def test_import_slips_without_lines_offer_total_and_count_only(tiny_source, tmp_
     sem = _shop(tiny_source, tmp_path, "biz_imp7", [_line("HD1")], extra={"PhieuNhap.csv": SLIPS})
     assert {"import_total", "import_count"} <= set(sem.profile["measures"])
     assert not {"import_qty", "avg_import_price"} & set(sem.profile["measures"])
+
+
+def test_unreadable_import_tables_keep_the_shop_ok_but_are_recorded(tiny_source, tmp_path, monkeypatch):
+    import src.plan.semantic as S
+
+    def crash(*a):
+        raise KeyError("boom")
+
+    monkeypatch.setattr(S, "_imports", crash)
+    sem = _shop(tiny_source, tmp_path, "biz_imp8", [_line("HD1")], extra={"PhieuNhap.csv": SLIPS, "ChiTietNhap.csv": IMPORT_LINES})
+    assert sem.status == "ok" and sem.profile["imports_unreadable"] is True
+    assert not IMPORT & set(sem.profile["measures"])
+    assert load_semantic(tmp_path, "biz_imp8").profile["imports_unreadable"] is True
+
+
+def test_unit_factors_do_not_depend_on_row_order():
+    import itertools
+
+    from src.plan.semantic import _unit_factors
+
+    fac = {(("id", "SP1"), "thung"): 24.0, (("nm", "sua tuoi"), "thung"): 12.0, (("nm", "sua tuoi"), "lon"): 6.0}
+    combos = [("SP1", None, "SP1", "hop"), (None, "sua tuoi", "SP1", "hop"), ("SP1", "sua tuoi", "SP1", "chai"), (None, None, None, "x")]
+    want = {("SP1", "thung"): 24.0, ("SP1", "lon"): 6.0, ("SP1", "chai"): 1.0}
+    for perm in itertools.permutations(combos):
+        assert _unit_factors(perm, fac) == want
