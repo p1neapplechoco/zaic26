@@ -1,7 +1,15 @@
 import json
-from src.plan import submit
-from tests.conftest import UNSUPPORTED_REPLY
+from pathlib import Path
 
+import pytest
+
+from src.plan import submit
+from tests.conftest import BAD_README, UNSUPPORTED_REPLY, _write_calendar
+
+needs_public = pytest.mark.skipif(not Path("data/public_test/data").is_dir(), reason="data/public_test is missing")
+
+
+@needs_public
 def test_stub_writes_abstain_for_every_question(tmp_path):
     out, logs = tmp_path / "submission.jsonl", tmp_path / "logs"
     assert submit.main(["--data-dir", "data/public_test", "--output", str(out), "--log-dir", str(logs), "--stub"]) == 0
@@ -17,6 +25,7 @@ def _args(tmp_path, limit="5"):
             "--work-dir", str(tmp_path / "w"), "--limit", limit]
 
 
+@needs_public
 def test_end_to_end_with_fake_llm(tmp_path, FakeLLM):
     submit.main(_args(tmp_path), llm=FakeLLM([UNSUPPORTED_REPLY] * 100))
     lines = [json.loads(l) for l in (tmp_path / "s.jsonl").read_text().splitlines()]
@@ -29,6 +38,7 @@ def test_end_to_end_with_fake_llm(tmp_path, FakeLLM):
     assert logs[qids[-1]]["status"] == "not_planned" and logs[qids[-1]]["trace"] == {}
 
 
+@needs_public
 def test_resume_skips_done(tmp_path, FakeLLM):
     submit.main(_args(tmp_path), llm=FakeLLM([UNSUPPORTED_REPLY] * 100))
     llm2 = FakeLLM([UNSUPPORTED_REPLY] * 100)
@@ -36,6 +46,7 @@ def test_resume_skips_done(tmp_path, FakeLLM):
     assert llm2.calls == 0
 
 
+@needs_public
 def test_business_prepare_failure_abstains(tmp_path, FakeLLM, monkeypatch):
     def boom(*a, **k):
         raise RuntimeError("boom")
@@ -47,45 +58,81 @@ def test_business_prepare_failure_abstains(tmp_path, FakeLLM, monkeypatch):
     assert all(l["type"] == "abstain" for l in lines) and llm.calls == 0
 
 
-def _spy_build_semantic(monkeypatch):
-    seen = []
-    real = submit.build_semantic
+def _fake_split(root, biz="biz_bad", n=2):
+    root.mkdir(parents=True, exist_ok=True)
+    qs = [{"id": f"q{i}", "business_id": biz, "question": "Doanh thu tháng này?", "as_of_date": "2026-06-30"}
+          for i in range(n)]
+    (root / "questions.jsonl").write_text("".join(json.dumps(q) + "\n" for q in qs), encoding="utf-8")
+    (root / "answers.jsonl").write_text("".join(json.dumps({"id": q["id"], "type": "number", "value": 1}) + "\n" for q in qs),
+                                       encoding="utf-8")
+    (root / "rulebook.md").write_text("# rulebook\n", encoding="utf-8")
+    _write_calendar(root / "calendar.csv")
+    (root / "data" / biz).mkdir(parents=True)
+    (root / "data" / biz / "README.md").write_text(BAD_README, encoding="utf-8")
+    return qs
 
-    def spy(biz, *a, **k):
-        seen.append(k)
-        return real(biz, *a, **k)
 
-    monkeypatch.setattr(submit, "build_semantic", spy)
+def _stub_pipeline_calls(monkeypatch, module):
+    seen = {}
+    monkeypatch.setattr(module, "prepare", lambda split_dir, bizs, work, log=None, llm=None:
+                        seen.update(prepare_llm=llm) or ({b: Path("x.duckdb") for b in bizs}, {}))
+    monkeypatch.setattr(module, "make_pipeline", lambda split_dir, dbs, work, llm: seen.update(pipeline_llm=llm))
+    monkeypatch.setattr(module, "plan", lambda *a, **k: None)
     return seen
 
 
-def test_main_passes_llm_and_metadata_dir_to_build_semantic(tmp_path, FakeLLM, monkeypatch):
-    seen = _spy_build_semantic(monkeypatch)
-    llm = FakeLLM([UNSUPPORTED_REPLY] * 100)
-    submit.main(_args(tmp_path), llm=llm)
-    assert seen and all(k["llm"] is llm and k["metadata_dir"] == tmp_path / "w" / "metadata" for k in seen)
+def test_main_passes_llm_to_prepare_and_pipeline(tmp_path, FakeLLM, monkeypatch):
+    split = tmp_path / "split"
+    _fake_split(split)
+    seen = _stub_pipeline_calls(monkeypatch, submit)
+    llm = FakeLLM([])
+    submit.main(["--data-dir", str(split), "--output", str(tmp_path / "s.jsonl"), "--log-dir", str(tmp_path / "logs"),
+                 "--work-dir", str(tmp_path / "w")], llm=llm)
+    assert seen["prepare_llm"] is llm and seen["pipeline_llm"] is llm
 
 
-def test_prepare_without_llm_keeps_rules_only(tmp_path, monkeypatch):
-    seen = _spy_build_semantic(monkeypatch)
-    biz = json.loads(open("data/public_test/questions.jsonl").readline())["business_id"]
-    dbs, failed = submit.prepare("data/public_test", {biz}, tmp_path)
-    assert biz in dbs and not failed
-    assert seen[0]["llm"] is None and seen[0]["metadata_dir"] == tmp_path / "metadata"
+def test_run_split_passes_llm_to_prepare_and_pipeline(tmp_path, FakeLLM, monkeypatch):
+    from src.plan import eval as plan_eval
+    from src.plan.pipeline import PlanConfig
+
+    split = tmp_path / "split"
+    _fake_split(split)
+    seen = _stub_pipeline_calls(monkeypatch, plan_eval)
+    llm = FakeLLM([])
+    monkeypatch.setattr(plan_eval, "LLMClient", lambda *a, **k: llm)
+    plan_eval.run_split(split, ["biz_bad"], "http://x/v1", "m", tmp_path / "r.jsonl", PlanConfig(), tmp_path / "w")
+    assert seen["prepare_llm"] is llm and seen["pipeline_llm"] is llm
 
 
-def test_norm_fail_business_stays_in_dbs(tmp_path, FakeLLM, monkeypatch):
-    real = submit.build_semantic
+def test_prepare_passes_llm_and_metadata_dir_to_build_semantic(tmp_path, FakeLLM, monkeypatch):
+    seen = []
+    monkeypatch.setattr(submit, "prepare_split", lambda split_dir, db_dir, bizs, workers=1: {b: Path("x.duckdb") for b in bizs})
+    monkeypatch.setattr(submit, "build_semantic", lambda biz, db, readme, out, **k: seen.append(k))
+    llm = FakeLLM([])
+    dbs, failed = submit.prepare(tmp_path, {"b1"}, tmp_path / "w", llm=llm)
+    assert set(dbs) == {"b1"} and not failed
+    assert seen == [{"llm": llm, "metadata_dir": tmp_path / "w" / "metadata"}]
+    seen.clear()
+    submit.prepare(tmp_path, {"b1"}, tmp_path / "w")
+    assert seen[0]["llm"] is None
 
-    def build(*a, **k):
-        sem = real(*a, **k)
-        sem.status = "norm_fail"
-        return sem
 
-    monkeypatch.setattr(submit, "build_semantic", build)
-    biz = json.loads(open("data/public_test/questions.jsonl").readline())["business_id"]
-    dbs, failed = submit.prepare("data/public_test", {biz}, tmp_path, llm=FakeLLM([]))
-    assert biz in dbs and not failed
+def test_norm_fail_business_abstains_without_planning_calls(tmp_path, tiny_source, FakeLLM, monkeypatch):
+    rows = [{"Mã đơn": f"HD{i:03d}", "Ngày bán": f"0{i}/06/2026", "Tên hàng": "Bánh mì", "Số lượng": "1", "Thành tiền": "0"}
+            for i in range(1, 4)]
+    db = tiny_source("biz_bad", "BanHang.csv", rows, BAD_README)
+    split = tmp_path / "split"
+    qs = _fake_split(split)
+    monkeypatch.setattr(submit, "prepare_split", lambda split_dir, db_dir, bizs, workers=1: {b: db for b in bizs})
+    llm = FakeLLM([])  # the metadata card is unusable, so the role fallback cannot repair the mapping
+    out, logs = tmp_path / "s.jsonl", tmp_path / "logs"
+    submit.main(["--data-dir", str(split), "--output", str(out), "--log-dir", str(logs), "--work-dir", str(tmp_path / "w")],
+                llm=llm)
+    assert llm.calls and set(llm.seeds) == {7}  # only metadata calls (seed 7); planning seeds are per-question crc32
+    assert [json.loads(l) for l in out.read_text().splitlines()] == [{"id": q["id"], "type": "abstain"} for q in qs]
+    assert all(json.loads((logs / f"{q['id']}.json").read_text())["status"] != "prepare_failed" for q in qs)
+    recs = [json.loads(l) for l in (tmp_path / "w" / "records.jsonl").read_text().splitlines()]
+    assert len(recs) == len(qs) and all(r["prediction"] is None for r in recs)
 
 
 def test_run_split_scores_one_business(tmp_path, FakeLLM, monkeypatch):
@@ -163,6 +210,7 @@ def test_run_split_counts_crashed_solve_as_abstain(tmp_path, FakeLLM, monkeypatc
     assert int(df.loc["all", "n"]) == n and int(df.loc["all", "missing"]) == n
 
 
+@needs_public
 def test_plan_survives_truncated_records_tail(tmp_path, FakeLLM):
     from src.agent.runner import read_jsonl
 
