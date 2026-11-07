@@ -199,6 +199,8 @@ STATUS_RULES = [
 
 def map_status(value) -> str:
     t = fold(value)
+    if t == "khach tra":
+        return "returned"
     for state, keys in STATUS_RULES:
         if any(re.search(rf"\b{re.escape(k)}\b", t) for k in keys):
             return state

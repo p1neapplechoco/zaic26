@@ -22,6 +22,28 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
 
 ## 2. Setup
 
+### Structured-plan reruns
+
+[`notebooks/molab_plan.py`](../notebooks/molab_plan.py) runs the fixed plan-to-SQL pipeline. Its DEV/HOLDOUT
+stages **only evaluate**: they do not train weights, modify the example pool, or fit a gate. Running them cannot
+directly improve public predictions. Use DEV to detect regressions and HOLDOUT only for aggregate confirmation;
+do not tune against individual HOLDOUT or public questions.
+
+After ingestion changes, replay saved DEV plans against rebuilt data as an executor regression check.
+This needs no model inference, but does not test how new business profiles change the model's plans.
+A fresh DEV/HOLDOUT inference run checks that end-to-end behavior. Once satisfied, set `RUN_DEV=0 RUN_HOLDOUT=0`
+to run public only with identical model settings.
+
+Source and semantic caches have versioned fingerprints. Saved plan records also carry their data/semantic
+version: records from an older version (including unversioned runs) are retained but ignored by resume,
+evaluation and submission. A rerun regenerates them instead of reusing stale answers. Use a new work/output
+directory when changing input data, model settings or prompts without changing those versions.
+
+Partitioned exports are merged by source-file family, sheet and schema, regardless of whether one workbook
+also contains catalog sheets. Unmerged competing sales/header tables fail the semantic coverage check instead
+of silently selecting one. Monthly README filename templates and common CamelCase/snake_case POS columns
+are resolved before metadata fallback. Normalization failures print their health-check details.
+
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # uv also works
 .venv/bin/python -m pytest tests -q                                  # 116 tests, ~20 s (one uses the GPU if present)

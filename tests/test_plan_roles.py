@@ -104,6 +104,42 @@ def test_sheet_only_description_is_found_and_sheetless_wins():
     assert roles == {"Cột lạ": "order_id", "Cột đôi": "order_id"}
 
 
+@pytest.mark.parametrize("template,file", [
+    ("Sales_T<tháng>_<năm>.xlsx", "Sales_T3_2026.xlsx"),
+    ("Sales_Thang<tháng>_<năm>.xlsx", "Sales_Thang03_2026.xlsx"),
+])
+def test_filename_templates_bind_monthly_sales_columns(template, file):
+    readme = _readme(
+        f"## Cột trong `{template}`, sheet `Lines`\n"
+        "- **Order**: mã đơn\n- **When**: ngày bán\n- **State**: trạng thái đơn\n- **Value**: thành tiền sau giảm\n"
+        "## Cột trong `Returns.xlsx`\n- **Value**: số tiền\n"
+    )
+    roles = column_roles(readme, {"sales": ["Order", "When", "State", "Value"], "other": ["Value"]},
+                         {"sales": file, "other": "Unrelated.xlsx"})
+    assert roles["sales"] == {"Order": "order_id", "When": "ordered_at", "State": "status_raw", "Value": "amount"}
+    assert roles["other"] == {}
+
+
+def test_camelcase_and_snake_case_pos_columns_preserve_roles():
+    roles = column_roles(_readme(), {
+        "orders": ["MaHoaDon", "NgayLap", "TinhTrang", "TongTienHang", "TongThanhToan", "MaKhachHang", "PhuongThucTT"],
+        "lines": ["ma_hoa_don", "MaHangHoa", "SL", "SLQuyDoi", "GiaDonVi", "TriGia", "ChietKhau", "GiaVonLucBan"],
+        "imports": ["MaPhieuNhap", "NgayNhapKho", "TinhTrang", "TongGiaTriNhap"],
+        "catalog": ["MaHangHoa", "TenGoi", "DanhMuc", "DonViCoSo"],
+    }, {})
+    assert roles["orders"] == dict(zip(
+        ["MaHoaDon", "NgayLap", "TinhTrang", "TongTienHang", "TongThanhToan", "MaKhachHang", "PhuongThucTT"],
+        ["order_id", "ordered_at", "status_raw", "order_gross", "order_total", "customer_id", "payment_method"],
+    ))
+    assert roles["lines"] == dict(zip(
+        ["ma_hoa_don", "MaHangHoa", "SL", "SLQuyDoi", "GiaDonVi", "TriGia", "ChietKhau", "GiaVonLucBan"],
+        ["order_id", "item_id", "qty", "qty_base", "unit_price", "amount", "line_discount", "cost"],
+    ))
+    assert roles["imports"]["TinhTrang"] == "import_status"
+    assert roles["imports"]["NgayNhapKho"] == "imported_at"
+    assert roles["catalog"]["TenGoi"] == "item_name"
+
+
 def test_roles_biz102(train_db):
     db = train_db("biz_102")
     meta = load_meta(db)

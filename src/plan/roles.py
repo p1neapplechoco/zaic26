@@ -168,9 +168,27 @@ NAME_ROLES = {
 
 # camelCase / snake_case column names (MaLo, ma_lo, HanSuDung): words split, accents stripped -> role
 PLAIN_NAME_ROLES = {
+    **{strip_accents(k): v for k, v in NAME_ROLES.items()},
     "tien hoan tra": "refund_amount", "tien hoan": "refund_amount", "hoan tien": "refund_amount", "gia von hang": "cost",
     "ma lo": "lot_id", "so lo": "lot_id", "han su dung": "expiry", "han dung": "expiry", "hsd": "expiry",
     "ma chi nhanh": "branch_id", "chi nhanh": "branch_id", "sl tra quy doi": "returned_qty",
+    "ma don": "order_id", "ma don hang": "order_id", "ngay lap": "date", "thoi gian lap": "order_time",
+    "tinh trang": "status", "tong thanh toan": "order_total", "con phai thu": "debt_left",
+    "phuong thuc tt": "payment_method", "hinh thuc thanh toan": "payment_method",
+    "kenh ban hang": "channel", "ma nhan vien": "staff",
+    "ma hang hoa": "item_id", "ten goi": "name", "danh muc": "item_group", "don vi co so": "base_unit",
+    "sl quy doi": "qty_base", "gia don vi": "unit_price", "tri gia": "amount", "chiet khau": "discount",
+    "gia von luc ban": "cost", "phi van chuyen": "ship_fee", "dien giai": "note",
+    "ma phieu nhap": "import_id", "ma nha cung cap": "supplier_id", "ngay nhap kho": "date",
+    "tong gia tri nhap": "import_total", "don gia nhap": "import_price", "he so quy doi": "factor",
+    "ma phieu thu": "payment_id", "ngay gio thu": "paid_at", "so tien thu": "pay_amount",
+    "ngay gio phat sinh": "ledger_at", "ton cuoi": "stock",
+    "don so": "order_id", "ngay hd": "ordered_at", "gio tao don": "order_time", "trang thai giao": "status",
+    "hang hoa": "item_name", "ten hang hoa": "item_name", "barcode": "item_id", "ma h hoa": "item_id",
+    "s l": "qty", "sl dv co ban": "qty_base", "gia 1 dv": "unit_price", "thanh tien d": "amount",
+    "giam d": "line_discount", "dv": "unit", "tien hang truoc giam": "order_gross", "tien giam": "order_discount",
+    "ma khach": "customer_id", "khach hang ten": "customer_name", "ma nv ban": "staff",
+    "da tra": "paid", "cong no": "debt_left", "nguon": "channel", "nhom hang": "item_group",
 }
 
 # roles that describe the order, not the line: filled down inside an order, taken from the first non-empty row
@@ -214,9 +232,13 @@ def _plain(col) -> str:
 
 def _descs(readme: dict, file: str | None) -> dict[str, str]:
     # sheet-less sections win; a column described only under a sheet still counts
-    cols = [c for c in readme["columns"] if c["file"] == file]
+    def matches(template):
+        pattern = re.sub(r"<[^>]+>", r"\\d+", re.escape(template))
+        return file is not None and re.fullmatch(pattern, file) is not None
+
+    cols = [c for c in readme["columns"] if c["file"] == file or matches(c["file"])]
     out: dict[str, str] = {}
-    for c in sorted(cols, key=lambda c: c["sheet"] is not None):
+    for c in sorted(cols, key=lambda c: (c["file"] != file, c["sheet"] is not None)):
         out.setdefault(norm(c["column"]), norm(c["description"]))
     return out
 

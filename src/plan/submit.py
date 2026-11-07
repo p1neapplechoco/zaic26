@@ -6,15 +6,16 @@ import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-from src.agent.data_layer import prepare_split
+from src.agent.data_layer import CACHE_VERSION, prepare_split
 from src.agent.llm import LLMClient
 from src.agent.runner import read_jsonl
 from src.evaluator import score_single_prediction
 from src.plan.examples import ExamplePool
 from src.plan.pipeline import PlanConfig, PlanPipeline
-from src.plan.semantic import build_semantic
+from src.plan.semantic import SEM_VERSION, build_semantic
 
 EXAMPLES = Path(__file__).with_name("examples.jsonl")
+DATA_VERSION = f"{CACHE_VERSION}:{SEM_VERSION}"
 
 
 def _parse(argv):
@@ -53,8 +54,10 @@ def prepare(split_dir, bizs, work_dir, log=_log, llm=None):
     for b in list(dbs):
         readme = split_dir / "data" / b / "README.md"
         try:
-            build_semantic(b, dbs[b], readme.read_text(encoding="utf-8") if readme.exists() else "",
-                           work_dir / "sem", llm=llm, metadata_dir=work_dir / "metadata")
+            sem = build_semantic(b, dbs[b], readme.read_text(encoding="utf-8") if readme.exists() else "",
+                                 work_dir / "sem", llm=llm, metadata_dir=work_dir / "metadata")
+            if sem.status != "ok":
+                log(f"[prepare] {b} norm_fail: " + "; ".join(c["detail"] for c in sem.checks if not c["passed"]))
         except Exception as e:
             failed[b] = f"{type(e).__name__}: {e}"
             del dbs[b]
@@ -67,9 +70,17 @@ def make_pipeline(split_dir, db_paths, work_dir, llm) -> PlanPipeline:
     return PlanPipeline(split_dir, db_paths, Path(work_dir) / "sem", llm, ExamplePool.load(EXAMPLES))
 
 
+def current_records(records_path):
+    records = {r["id"]: r for r in read_jsonl(records_path)}
+    current = {qid: r for qid, r in records.items() if r.get("data_version") == DATA_VERSION}
+    if len(current) != len(records):
+        _log(f"[resume] ignoring {len(records) - len(current)} stale records; data version is {DATA_VERSION}")
+    return current
+
+
 def pending(questions, records_path):
     # a question whose every sample hit an LLM error never reached the model: retry it (the newer record wins)
-    done = {r["id"] for r in read_jsonl(records_path)
+    done = {r["id"] for r in current_records(records_path).values()
             if not (r.get("samples") and all(s.get("status") == "llm_error" for s in r["samples"]))}
     return [q for q in questions if q["id"] not in done]
 
@@ -93,6 +104,7 @@ def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log
             except Exception as e:
                 log(f"[plan] {q['id']} crashed: {type(e).__name__}: {e}")
                 continue
+            rec["data_version"] = DATA_VERSION
             if gold is not None and q["id"] in gold:
                 rec["gold"] = gold[q["id"]]
                 rec["correct"] = score_single_prediction(rec["prediction"], gold[q["id"]]) if rec["prediction"] else 0
@@ -135,7 +147,7 @@ def main(argv: list[str] | None = None, llm=None) -> int:
     if ready:
         plan(make_pipeline(data_dir, dbs, work, llm), ready, PlanConfig(), records_path, args.workers)
 
-    records = {r["id"]: r for r in read_jsonl(records_path)}
+    records = current_records(records_path)
     planned_ids = {q["id"] for q in planned}
     tmp = out.with_name(out.name + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:

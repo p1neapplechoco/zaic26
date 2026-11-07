@@ -17,7 +17,7 @@ import pandas as pd
 from src.agent.canonical import canonicalize, notes
 from src.normalizer.vn_text import strip_accents
 
-CACHE_VERSION = 2
+CACHE_VERSION = 4
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.
 READ_CONFIG = {"enable_external_access": False, "threads": 2}
 
@@ -214,23 +214,33 @@ def _union_families(items: List[Dict]) -> List[Dict]:
     """Files split by month/year/part with one layout (BanHang_Thang01_2025.xlsx ...) become one table."""
     groups: Dict[tuple, List[Dict]] = {}
     for item in items:
-        family = _FAMILY_RE.sub("", item["name"]) or item["name"]
-        key = (family, tuple(sorted(map(str, item["df"].columns))))
+        stem = slug(Path(item["source"]).stem)
+        family = _FAMILY_RE.sub("", stem) or stem
+        if family == stem:
+            family = item["name"]
+        sheet = re.sub(r"^\d+ sheets unioned, column _sheet$", "monthly sheets", item.get("sheet") or "")
+        key = (family, sheet, tuple(sorted(map(str, item["df"].columns))))
         groups.setdefault(key, []).append(item)
     names = {i["name"] for i in items}
     out: List[Dict] = []
-    for (family, _), members in groups.items():
+    for (family, sheet, _), members in groups.items():
         if len(members) < 2:
             out.extend(members)
             continue
+        if any("__" in m["name"] for m in members) and sheet:
+            family = f"{family}__{slug(sheet)}"
         parts = [
             m["df"].assign(_source=m["source"] + (f" / {m['sheet']}" if m.get("sheet") else ""))
             for m in members
         ]
         others = names - {m["name"] for m in members}
+        name = family
+        while name in others:
+            name += "_all"
+        names.add(name)
         out.append(
             {
-                "name": family if family not in others else f"{family}_all",
+                "name": name,
                 "source": f"{len(members)} files unioned (column _source): "
                 + ", ".join(m["source"] for m in members),
                 "sheet": None,

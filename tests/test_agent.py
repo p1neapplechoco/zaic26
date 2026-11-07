@@ -85,6 +85,49 @@ def test_data_layer_types_and_profile(split):
     assert sb.run_python("raise ValueError('x')")["ok"] is False
 
 
+def test_yearly_sales_merge_when_only_one_workbook_has_catalog_sheets(tmp_path):
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro, load_meta
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "shop"
+    biz.mkdir()
+    cols = ["Mã hóa đơn", "Ngày", "Tên hàng", "Thành tiền"]
+    with pd.ExcelWriter(biz / "Sales_2025.xlsx") as writer:
+        pd.DataFrame([["A", "2025-12-31", "Tea", 100]], columns=cols).to_excel(writer, sheet_name="Sales", index=False)
+        pd.DataFrame([["Tea", 100]], columns=["Tên hàng", "Giá bán"]).to_excel(writer, sheet_name="Catalog", index=False)
+    with pd.ExcelWriter(biz / "Sales_2026.xlsx") as writer:
+        pd.DataFrame([["B", "2026-01-01", "Tea", 200]], columns=cols).to_excel(writer, sheet_name="Sales", index=False)
+    _write_calendar(tmp_path / "calendar.csv")
+    db = build_business_db(biz, tmp_path / "cache", tmp_path / "calendar.csv")
+    sales = [t for t in load_meta(db)["tables"] if "Sales_" in t["source"] and "Catalog" not in (t["sheet"] or "")]
+    assert len(sales) == 1
+    with connect_ro(db) as con:
+        assert con.execute(f'SELECT count(*), sum("Thành tiền") FROM "{sales[0]["name"]}"').fetchone() == (2, 300)
+
+
+def test_yearly_workbooks_merge_different_counts_of_monthly_sheets(tmp_path):
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro, load_meta
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "shop"
+    biz.mkdir()
+    for year, months in [(2025, 2), (2026, 3)]:
+        with pd.ExcelWriter(biz / f"Ledger_{year}.xlsx") as writer:
+            for month in range(1, months + 1):
+                pd.DataFrame([{"Date": f"{year}-{month:02d}-01", "Amount": 100}]).to_excel(
+                    writer, sheet_name=f"T{month}_{year}", index=False)
+    _write_calendar(tmp_path / "calendar.csv")
+    db = build_business_db(biz, tmp_path / "cache", tmp_path / "calendar.csv")
+    tables = [t for t in load_meta(db)["tables"] if t["name"] != "calendar"]
+    assert len(tables) == 1
+    with connect_ro(db) as con:
+        assert con.execute(f'SELECT count(*), sum("Amount") FROM "{tables[0]["name"]}"').fetchone() == (5, 500)
+
+
 def test_grounding_find_and_snap(split):
     _, dbs = split
     g = Grounder.from_db(dbs["biz_x"])

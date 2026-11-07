@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 10
+SEM_VERSION = 11
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -237,12 +237,13 @@ def _kinds(roles: dict, rows: dict) -> dict:
             out["header" if "ordered_at" in r and not item else "side"].append(t)
             if r & {"due_date", "debt_days"} and not r & TERMS_HEAD:
                 out["terms"].append(t)
+        elif {"ordered_at", "vehicle", "job", "order_total"} <= r:
+            out["header"].append(t)
         elif item:
             out["catalog"].append(t)
         elif "customer_id" in r:
             out["customers"].append(t)
-    for k in ("lines", "header", "payments"):
-        out[k] = sorted(out[k], key=lambda t: -rows.get(t, 0))[:1]
+    out["payments"] = sorted(out["payments"], key=lambda t: -rows.get(t, 0))[:1]
     return out
 
 
@@ -300,9 +301,12 @@ def _item_keys(kid: pd.Series, knm: pd.Series, lines: pd.DataFrame, item_labels:
 def _imports(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> tuple:
     """(imports, unit_factors, checks): one row per import line, slip-level values filled down per import_id."""
     has_id = {t: set(tr.values()) for t, tr in roles.items() if "import_id" in tr.values()}
-    line_t, slip_t = [t for t, r in has_id.items() if r & ITEM], [t for t, r in has_id.items() if not r & ITEM]
+    line_t = [t for t, r in has_id.items() if r & ITEM and r & {"qty", "import_amount", "import_total"}]
+    slip_t = [t for t, r in has_id.items() if not r & ITEM]
     if not has_id:
         return _empty("imports"), _empty("unit_factors"), []
+    if not line_t and not slip_t:
+        raise ValueError("import references exist but no import quantities, amounts or headers are mapped")
     names = {}
     for t, tr in roles.items():
         if t not in has_id and {"supplier_id", "supplier_name"} <= set(tr.values()):
@@ -642,8 +646,16 @@ def _ok(res) -> bool:
 
 def _build(src: _Source, readme: dict, roles: dict) -> dict:
     kinds = _kinds(roles, src.rows)
+    ambiguous = {k: kinds[k] for k in ("lines", "header") if len(kinds[k]) > 1}
+    if ambiguous:
+        return {"checks": [_check("source_coverage", False, f"unmerged sales sources: {ambiguous}")]}
     L = _lines(src, kinds["lines"][0], roles[kinds["lines"][0]], readme) if kinds["lines"] else None
     H = _resolve(src.data(kinds["header"][0]), roles[kinds["header"][0]]) if kinds["header"] else None
+    if H is not None and {"vehicle", "job", "order_total"} <= set(H):
+        if "order_id" not in H:
+            H["order_id"] = [f"{kinds['header'][0]}|{i}" for i in H.index]
+        if "order_gross" not in H:
+            H["order_gross"] = H["order_total"]
     O = _first(H, ORDER_FIELDS) if H is not None else pd.DataFrame(index=pd.Index([], name="order_id"))
     if L is not None:
         O = O.combine_first(_first(L, ORDER_FIELDS))
@@ -906,7 +918,9 @@ def card_roles(roles: dict, card: dict, columns: dict) -> dict:
         if not isinstance(ref, str) or "." not in ref:
             continue
         t, c = ref.split(".", 1)
-        c = c.split("__")[0]
+        raw = c.split("__")[0]
+        if raw in columns.get(t, []):
+            c = raw
         if t in new and c in columns.get(t, []):
             new[t] = {k: v for k, v in new[t].items() if v != role and k != c}
             new[t][c] = role
@@ -936,7 +950,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
             rec = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else \
                 build_metadata(biz, db_path, readme_text, llm, card_path)
             for attempt in range(3):
-                cand = card_roles(roles, rec.get("metadata") or {}, src.raw)
+                cand = card_roles(roles, rec.get("metadata") or {}, src.columns)
                 trial = _try_build(src, readme, cand)
                 if _ok(trial):
                     res, roles = trial, cand

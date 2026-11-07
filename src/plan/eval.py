@@ -6,7 +6,7 @@ from src.agent.llm import LLMClient
 from src.agent.runner import DEFAULT_GATE, question_category, read_jsonl, scored, summarize
 from src.evaluator import score_single_prediction
 from src.plan.pipeline import PlanConfig
-from src.plan.submit import make_pipeline, pending, plan, prepare
+from src.plan.submit import current_records, make_pipeline, pending, plan, prepare
 
 
 def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: str, out_path: Path,
@@ -24,7 +24,7 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
         pipe = make_pipeline(split_dir, dbs, work_dir, llm)
         plan(pipe, ready, cfg, out_path, workers, gold=gold)
     ids = {q["id"] for q in questions}
-    records = list({r["id"]: r for r in read_jsonl(out_path) if r["id"] in ids}.values())  # a retried question: newest record
+    records = [r for qid, r in current_records(out_path).items() if qid in ids]
     df = scored(records, DEFAULT_GATE)
     seen = set(df["id"]) if len(df) else set()
     # Real submissions abstain on questions that never produced a record (failed build, crashed solve).

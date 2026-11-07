@@ -69,6 +69,51 @@ def test_resume_retries_questions_lost_to_llm_errors(tmp_path, tiny_sem, FakeLLM
     assert {r["id"]: r for r in read_jsonl(records)}["q_t"]["prediction"] == {"type": "number", "answer": 50000}
 
 
+@pytest.mark.parametrize("version", [None, "obsolete"])
+def test_resume_retries_records_from_older_data_versions(tmp_path, version):
+    q = {"id": "q_old"}
+    record = {"id": q["id"], "prediction": {"type": "number", "answer": 123}, "samples": [{"status": "answered"}]}
+    if version is not None:
+        record["data_version"] = version
+    records = tmp_path / "records.jsonl"
+    records.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    assert submit.pending([q], records) == [q]
+
+
+def test_stale_answer_is_not_submitted_when_rebuild_fails(tmp_path, FakeLLM, monkeypatch):
+    split = tmp_path / "split"
+    qs = _fake_split(split, n=1)
+    work = tmp_path / "work"
+    work.mkdir()
+    stale = {"id": qs[0]["id"], "prediction": {"type": "number", "answer": 999}, "status": "agree",
+             "latency_s": 1, "samples": [{"status": "answered"}]}
+    (work / "records.jsonl").write_text(json.dumps(stale) + "\n", encoding="utf-8")
+    monkeypatch.setattr(submit, "prepare", lambda *a, **k: ({}, {"biz_bad": "broken source"}))
+    out = tmp_path / "submission.jsonl"
+    submit.main(["--data-dir", str(split), "--output", str(out), "--log-dir", str(tmp_path / "logs"),
+                 "--work-dir", str(work)], llm=FakeLLM([]))
+    assert json.loads(out.read_text()) == {"id": qs[0]["id"], "type": "abstain"}
+    assert json.loads((work / "records.jsonl").read_text()) == stale
+
+
+def test_eval_does_not_score_stale_predictions(tmp_path, FakeLLM, monkeypatch):
+    from src.plan import eval as plan_eval
+    from src.plan.pipeline import PlanConfig
+
+    split = tmp_path / "split"
+    qs = _fake_split(split, n=1)
+    records = tmp_path / "dev.jsonl"
+    stale = {**qs[0], "prediction": {"type": "number", "answer": 1}, "status": "agree", "category": "revenue",
+             "gold": {"type": "number", "value": 1}, "latency_s": 1,
+             "features": {"exec_failure": False, "invalid": False, "empty_result": False, "enc_min_conf": 1}}
+    records.write_text(json.dumps(stale) + "\n", encoding="utf-8")
+    monkeypatch.setattr(plan_eval, "prepare", lambda *a, **k: ({}, {"biz_bad": "broken source"}))
+    monkeypatch.setattr(plan_eval, "LLMClient", lambda *a: FakeLLM([]))
+    summary = plan_eval.run_split(split, ["biz_bad"], "http://unused", "unused", records, PlanConfig(), tmp_path / "w")
+    assert summary.loc["all", "coverage"] == 0
+    assert summary.loc["all", "missing"] == 1
+
+
 @needs_public
 def test_business_prepare_failure_abstains(tmp_path, FakeLLM, monkeypatch):
     def boom(*a, **k):
@@ -128,9 +173,12 @@ def test_run_split_passes_llm_to_prepare_and_pipeline(tmp_path, FakeLLM, monkeyp
 
 
 def test_prepare_passes_llm_and_metadata_dir_to_build_semantic(tmp_path, FakeLLM, monkeypatch):
+    from types import SimpleNamespace
+
     seen = []
     monkeypatch.setattr(submit, "prepare_split", lambda split_dir, db_dir, bizs, workers=1: {b: Path("x.duckdb") for b in bizs})
-    monkeypatch.setattr(submit, "build_semantic", lambda biz, db, readme, out, **k: seen.append(k))
+    monkeypatch.setattr(submit, "build_semantic",
+                        lambda biz, db, readme, out, **k: seen.append(k) or SimpleNamespace(status="ok"))
     llm = FakeLLM([])
     dbs, failed = submit.prepare(tmp_path, {"b1"}, tmp_path / "w", llm=llm)
     assert set(dbs) == {"b1"} and not failed

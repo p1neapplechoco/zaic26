@@ -65,6 +65,78 @@ def test_metadata_card_remaps_failed_roles(tiny_source, tmp_path):
     assert sem.connect().execute("SELECT sum(amount) FROM lines").fetchone()[0] == 45000
 
 
+def test_metadata_canonical_status_keeps_cancelled_orders_excluded(tiny_source, tmp_path):
+    rows = [{**r, "Status": "cancelled" if i == 1 else "completed"} for i, r in enumerate(CARD_ROWS)]
+    db = tiny_source("biz_status_card", "BanHang.csv", rows, CARD_README)
+    (tmp_path / "cards").mkdir()
+    card = {**GOOD, "status": {"column": "banhang._status"}}
+    (tmp_path / "cards" / "biz_status_card.json").write_text(json.dumps({"metadata": card}), encoding="utf-8")
+    sem = build_semantic("biz_status_card", db, CARD_README, tmp_path, metadata_dir=tmp_path / "cards")
+    assert sem.status == "ok", sem.checks
+    with sem.connect() as con:
+        assert con.execute("SELECT count(*) FROM orders WHERE counted").fetchone()[0] == 2
+        assert con.execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 30000
+
+
+def test_multiple_unmerged_sales_sources_fail_instead_of_dropping_one(tiny_source, tmp_path):
+    readme = CARD_README + CARD_README.replace("BanHang.csv", "OtherSales.csv")
+    rows = [{**r, "Thành tiền": "15000"} for r in CARD_ROWS]
+    db = tiny_source("biz_parts", "BanHang.csv", rows, readme, extra={"OtherSales.csv": rows})
+    sem = build_semantic("biz_parts", db, readme, tmp_path)
+    assert sem.status == "norm_fail"
+    assert any(c["name"] == "source_coverage" and not c["passed"] for c in sem.checks)
+
+
+def test_repair_ticket_rows_need_no_order_id_or_item_lines(tiny_source, tmp_path):
+    readme = """# Shop
+Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu, không ghi tên khách.
+## Cột trong `Repairs.csv`
+- **Ngày**: ngày sửa
+- **Xe**: dòng xe và biển số ghi chung một ô
+- **Làm gì**: các việc đã làm cho xe, nhiều việc ghi chung một ô
+- **Thợ**: thợ làm phiếu, ghi tên gọi
+- **Tiền**: tổng tiền cả phiếu
+- **Ghi chú**: ghi chú
+"""
+    row = {"Ngày": "01/06/2026", "Xe": "Wave 01", "Làm gì": "Sửa xe", "Thợ": "An", "Tiền": 50000, "Ghi chú": ""}
+    rows = [row, row, {**row, "Ngày": "02/06/2026", "Tiền": 0, "Ghi chú": "Bảo hành"}]
+    db = tiny_source("biz_tickets", "Repairs.csv", rows, readme)
+    sem = build_semantic("biz_tickets", db, readme, tmp_path)
+    assert sem.status == "ok", sem.checks
+    assert sem.no_items and not sem.has_customers
+    with sem.connect() as con:
+        assert con.execute("SELECT count(*), count(DISTINCT order_id) FROM orders").fetchone() == (3, 3)
+        assert con.execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 100000
+    assert "qty" not in sem.profile["measures"]
+
+
+def test_export_aliases_keep_dates_amounts_and_return_status(tiny_source, tmp_path):
+    row = {"Đơn số": "D1", "Ngày HĐ": "01/01/2026", "Hàng hóa": "Tea", "Barcode": "SP1", "S.L": 2,
+           "Giá 1 đv": 15000, "Thành tiền (đ)": 30000, "Tiền hàng trước giảm": 30000,
+           "Trạng thái giao": "Xong", "ĐV": "ly", "SL (ĐV cơ bản)": 2, "Giảm (đ)": 0,
+           "Hình thức thanh toán": "Tiền mặt"}
+    rows = [row, {**row, "Đơn số": "D2", "Ngày HĐ": "01/02/2026", "Trạng thái giao": "Khách trả"}]
+    db = tiny_source("biz_export", "Sales.csv", rows, "# Shop\n")
+    sem = build_semantic("biz_export", db, "# Shop\n", tmp_path)
+    assert sem.status == "ok", sem.checks
+    assert sem.data_min == dt.date(2026, 1, 1)
+    with sem.connect() as con:
+        assert con.execute("SELECT count(*) FROM orders").fetchone()[0] == 2
+        assert con.execute("SELECT sum(amount), sum(qty_base) FROM lines WHERE counted").fetchone() == (30000, 2)
+        assert con.execute("SELECT DISTINCT pmc FROM orders").fetchall() == [("cash",)]
+
+
+def test_lot_reference_table_does_not_duplicate_import_lines(tiny_source, tmp_path):
+    lots = [{"MaPhieuNhap": "PN1", "MaHangHoa": "SP1", "MaLo": "L1", "DonGiaNhap": 5000}]
+    files = {"Sales.csv": [_line("HD1")], "PhieuNhap.csv": SLIPS, "ChiTietNhap.csv": IMPORT_LINES}
+    readme = "# Shop\n" + "".join(f"\n## Cột trong `{f}`\n" + "".join(f"- **{c}**: {DESC[c]}\n" for c in r[0])
+                                   for f, r in files.items())
+    db = tiny_source("biz_import_lots", "Sales.csv", files.pop("Sales.csv"), readme, extra={**files, "Lots.csv": lots})
+    sem = build_semantic("biz_import_lots", db, readme, tmp_path)
+    assert sem.status == "ok", sem.checks
+    assert len(_imports(sem, "import_id")) == 3
+
+
 class ReplyLLM:
     def __init__(self, cards):
         self.cards, self.prompts = list(cards), []
@@ -508,6 +580,13 @@ def test_import_slips_without_lines_offer_total_and_count_only(tiny_source, tmp_
     sem = _shop(tiny_source, tmp_path, "biz_imp7", [_line("HD1")], extra={"PhieuNhap.csv": SLIPS})
     assert {"import_total", "import_count"} <= set(sem.profile["measures"])
     assert not {"import_qty", "avg_import_price"} & set(sem.profile["measures"])
+
+
+def test_import_slip_with_item_and_total_does_not_require_quantity(tiny_source, tmp_path):
+    slips = [{**SLIPS[0], "Tên hàng": "Bánh mì"}]
+    sem = _shop(tiny_source, tmp_path, "biz_item_slip", [_line("HD1")], extra={"PhieuNhap.csv": slips})
+    assert {"import_total", "import_count"} <= set(sem.profile["measures"])
+    assert _imports(sem, "import_id, import_total") == [("PN1", 1500000)]
 
 
 def test_unreadable_import_tables_keep_the_shop_ok_but_are_recorded(tiny_source, tmp_path, monkeypatch):

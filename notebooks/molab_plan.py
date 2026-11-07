@@ -35,6 +35,11 @@ def _():
 
     Gate before submitting public: DEV precision ≥ 0.9. Env overrides: `RUN_DEV`, `RUN_HOLDOUT`, `RUN_PUBLIC` (each
     `1`/`0`), `PUBLIC_LIMIT` (plan only the first N public questions), `WORKERS`, `MODEL_ID`, `OUTPUT_REPO`.
+
+    DEV and HOLDOUT are evaluation only: they never update model weights, examples, or a learned gate. After a
+    data-layer fix, validate DEV and inspect HOLDOUT only in aggregate. Once validated, `RUN_DEV=0 RUN_HOLDOUT=0`
+    skips their GPU calls without changing public inference. Cache-version changes rebuild the data and ignore
+    older question records automatically; old records remain on disk for comparison.
     """)
     return (mo,)
 

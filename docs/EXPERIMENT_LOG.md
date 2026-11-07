@@ -18,6 +18,7 @@ Metric reminder: `PA = (correct - wrong) / N`; abstain = 0. With `A` answered qu
 | 3 | 2026-11-04 | run 2 + full thinking (1 sample) + bare TYPE/VALUE parse fix, gate fit on full-thinking CAL | 0.595 | **0.184** | 920 | 552 / 368 | 60% |
 | 4 | 2026-11-04 | run 2 data/prompt + LoRA v2 (fixed labels), thinking off, 2 samples, logistic gate | 0.493 | **0.084** | 680 | 382 / 298 | 56% |
 | 5 | 2026-11-05 | run 3 + business metadata card (`full_thinking_meta`), 1 sample, logistic gate | 0.624 | **0.164** | 894 | 529 / 365 | 59% |
+| 6 | 2026-11-07 | structured plan → SQL, 3 samples, agreement gate | 0.880 | **0.220** | 584 | ≈402 / 182 | ≈69% |
 
 Submission files: run 1 → `submissions/baseline/public_submission.jsonl`;
 run 2 → `submissions/baseline_data_preparation/public_submission.jsonl` (+ `submission_info.json` with the gate weights);
@@ -236,4 +237,41 @@ is back to `base,full_thinking`).
 - ~~Does the rulebook allow submitting a self-fine-tuned Gemma?~~ Yes: fine-tuning open-source models is allowed
   (confirmed 2026-11-04); training data must exclude the public/private test sets.
 - Real throughput of full thinking on the target hardware (2 × RTX 5090, 32 GB each) vs molab's 96 GB card.
-- `Khách trả`, `chưa giao` statuses are deliberately left `unknown`; confirm against train gold when a business uses them.
+- `chưa giao` remains `unknown`. The exact status `Khách trả` now maps to returned; longer payment notes such as
+  `Khách trả tiền mặt` do not.
+
+## Run 6 — structured pipeline (public PA 0.220)
+
+The uploaded `submissions/rework/submission.jsonl` matches the saved Hub submission object-for-object
+(revision `c2b547cfa048e23a8db9b71d03679806e2dc658b`). DEV rescored from saved records: **1715 correct,
+45 wrong, 137 abstained / 1897**, PA **0.880337**, precision **97.44%**. Reported HOLDOUT aggregate:
+729 correct, 22 wrong / 1103, PA **0.640979**, precision **97.07%**.
+
+Public has 584 answered and 416 abstained. Correct/wrong counts above are inferred assuming the reported
+score is exactly 0.220, not from public gold.
+
+Verified failure modes:
+- **248 `norm_fail` questions**: all of dev_005, dev_006 and dev_012; no planning calls for these questions.
+- **45 false date-range rejections** for dev_003: its 2025 sales file was omitted, although all 45 requested
+  periods fall within the raw data coverage. 44 of these decisions were unanimous across three samples.
+- Missing order status in dev_002: 73 completed + 1 cancelled order became 74; daily revenue 9,485,500 plus
+  91,000 from a cancelled order became 9,576,500.
+- Genuine interpretation errors also remain, including order-count slang interpreted as revenue.
+
+Repairs: merge mixed single-/multi-sheet yearly exports; bind monthly README templates; resolve POS/export
+column names and canonical metadata references; support row-per-repair-ticket ledgers; fail closed on competing
+unmerged sales sources; invalidate stale source/semantic caches and saved predictions. These are execution/data
+fixes, not model training. Public score after repairs has **not** been measured.
+
+**Offline verification (2026-11-07).** All five suspect businesses (dev_002/003/005/006/012) now build with
+passing semantic checks without LLM calls. dev_003 covers 2025-03-01 through 2026-08-21, including 34,402
+orders in 2025. The two dev_002 cancellation examples return 73 and 9,485,500.
+Replaying the first saved plan for each of the 45 false range rejections removes every spurious range error:
+44 execute, while one still fails entity resolution (`đá xay` used as an item rather than a group).
+This is not a public correctness score.
+
+Replaying saved successful DEV sample plans and reapplying the agreement gate preserves all 1897 per-question
+scores: **1715 correct / 45 wrong / 137 abstained**, PA **0.880337**. This replay detected and helped fix a
+regression in merging yearly workbooks with different counts of monthly sheets. Data/semantic, runner,
+metadata and engine tests pass, including the slow train-gold oracle's ≥97% accuracy requirement.
+Fresh GPU inference and HOLDOUT have not been rerun; weights, example selection and sampling settings are unchanged.
