@@ -200,3 +200,102 @@ def test_filename_identity_refuses_two_declared_candidates():
     readme = _readme(f"## Cột trong `{declared}`\n- **Category**: nhóm hàng\n## Cột trong `{physical}`\n- **Category**: số lượng\n")
     with pytest.raises(ValueError, match="[Aa]mbigu"):
         column_roles(readme, {"a": ["Category"]}, {"a": physical})
+
+
+@pytest.mark.parametrize("markup", ["**", "`"])
+def test_qualified_convention_only_binds_its_table(markup):
+    readme = _readme(conventions=f"- {markup}sales.Value{markup} là tổng tiền đơn.\n")
+    roles = column_roles(readme, {"sales": ["Value"], "other": ["Value"]},
+                         {"sales": "db.sqlite", "other": "db.sqlite"})
+    assert roles == {"sales": {"Value": "order_total"}, "other": {}}
+
+
+def test_backtick_conventions_keep_description_priority_and_import_guard():
+    readme = _readme("## Cột trong `A.xlsx`\n- **Giá bán**: mã đơn\n\n",
+                     "- `Giá bán` là tổng tiền đơn.\n"
+                     "- `Đơn giá` là giá nhập một đơn vị theo đơn vị nhập của dòng.\n")
+    roles = column_roles(readme, {"imports": ["Mã nhập hàng", "Đơn giá", "Giá bán"],
+                                 "sales": ["Mã hóa đơn", "Đơn giá"]},
+                         {"imports": "A.xlsx", "sales": "B.xlsx"})
+    assert roles["imports"]["Giá bán"] == "order_id"
+    assert roles["imports"]["Đơn giá"] == "import_price"
+    assert roles["sales"]["Đơn giá"] == "unit_price"
+
+
+@pytest.mark.parametrize("markup", ["**", "`"])
+def test_convention_definition_does_not_consume_an_earlier_reference(markup):
+    readme = _readme(conventions=(f"- Tham chiếu {markup}Reference{markup} trong sổ; "
+                                  f"{markup}Value{markup} là tổng tiền đơn.\n"))
+    assert column_roles(readme, {"sales": ["Value"]}, {})["sales"] == {"Value": "order_total"}
+
+
+def test_effective_price_schema_binds_history_and_leaves_unrelated_dates_alone():
+    roles = column_roles(_readme(), {
+        "history": ["Mã H.hóa", "Ngày áp dụng", "Giá mới", "Giá cũ"],
+        "unrelated": ["Mã H.hóa", "Ngày áp dụng"],
+        "catalog": ["MaHangHoa", "GiaBanLe"],
+    }, {})
+    assert roles["history"] == {"Mã H.hóa": "item_id", "Ngày áp dụng": "price_from",
+                                 "Giá mới": "new_price", "Giá cũ": "old_price"}
+    assert roles["unrelated"] == {"Mã H.hóa": "item_id"}
+    assert roles["catalog"] == {"MaHangHoa": "item_id"}
+
+
+def test_retail_price_history_requires_matching_effective_price_convention():
+    readme = _readme(conventions=(
+        "- **Giá bán**: `history.GiaBanLe` (theo đơn vị cơ bản) áp dụng từ "
+        "`history.NgayApDung` đến trước lần đổi giá sau của cùng mặt hàng.\n"))
+    columns = ["MaHangHoa", "NgayApDung", "GiaBanLe"]
+    roles = column_roles(readme, {"history": columns, "catalog": columns},
+                         {"history": "db.sqlite", "catalog": "db.sqlite"})
+    assert roles["history"] == {"MaHangHoa": "item_id", "NgayApDung": "price_from", "GiaBanLe": "new_price"}
+    assert roles["catalog"] == {"MaHangHoa": "item_id"}
+    assert column_roles(_readme(), {"history": columns}, {})["history"] == {"MaHangHoa": "item_id"}
+
+
+def test_expense_purchase_date_needs_expense_context_and_preserves_import_dates():
+    roles = column_roles(_readme(), {
+        "expenses": ["Ngày mua", "Tiền chi", "Nhóm"],
+        "unrelated": ["Ngày mua", "Nhóm"],
+        "imports": ["Mã nhập hàng", "Ngày mua", "Tiền chi"],
+    }, {})
+    assert roles["expenses"] == {"Ngày mua": "expense_date", "Tiền chi": "expense_amount"}
+    assert roles["unrelated"] == {}
+    assert "Ngày mua" not in roles["imports"]
+
+
+def test_received_base_quantity_needs_import_item_context():
+    roles = column_roles(_readme(), {
+        "lots": ["MaHangHoa", "MaLo", "MaPhieuNhap", "HanSuDung", "SLNhapQuyDoi", "DonGiaNhap"],
+        "sales": ["MaHoaDon", "MaHangHoa", "SL", "SLNhapQuyDoi"],
+        "unrelated": ["SLNhapQuyDoi"],
+    }, {})
+    assert roles["lots"]["SLNhapQuyDoi"] == "qty_base"
+    assert roles["lots"]["DonGiaNhap"] == "import_price"
+    assert roles["sales"]["SL"] == "qty"
+    assert "SLNhapQuyDoi" not in roles["sales"]
+    assert roles["unrelated"] == {}
+
+
+def test_recorded_drug_headers_require_scoped_prescription_evidence():
+    readme = _readme(conventions=(
+        "- **Thuốc**: `drugs.BanTheoDon` đúng (TRUE/1) là thuốc kê đơn. "
+        'Hoạt chất ghi không kèm hàm lượng; nhiều chất nối bằng " + ".\n'))
+    columns = ["MaHangHoa", "ThanhPhanChinh", "BanTheoDon"]
+    roles = column_roles(readme, {"drugs": columns, "products": columns},
+                         {"drugs": "db.sqlite", "products": "db.sqlite"})
+    assert roles["drugs"] == {"MaHangHoa": "item_id", "ThanhPhanChinh": "ingredient", "BanTheoDon": "rx"}
+    assert roles["products"] == {"MaHangHoa": "item_id"}
+    assert column_roles(_readme(), {"drugs": columns}, {})["drugs"] == {"MaHangHoa": "item_id"}
+
+
+def test_contextual_adapters_do_not_override_explicit_column_descriptions():
+    readme = _readme("## Cột trong `A.xlsx`\n"
+                     "- **Ngày áp dụng**: ngày tạo mặt hàng trên phần mềm\n"
+                     "- **Ngày mua**: ngày nhập\n\n")
+    roles = column_roles(readme, {
+        "history": ["Mã hàng", "Ngày áp dụng", "Giá mới"],
+        "expenses": ["Ngày mua", "Tiền chi"],
+    }, {"history": "A.xlsx", "expenses": "A.xlsx"})
+    assert roles["history"]["Ngày áp dụng"] == "created_at"
+    assert roles["expenses"]["Ngày mua"] == "ordered_at"

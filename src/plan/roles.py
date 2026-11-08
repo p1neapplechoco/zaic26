@@ -169,7 +169,7 @@ CONV_ROLES = {
     "ngày khách phải trả hết đơn": "due_date",
     "số ngày được nợ tính từ ngày đặt": "debt_days",
 }
-CONV_PAIR = re.compile(r"\*\*([^*]+?)\*\* là (.+?)(?:;|\.(?:\s|$)|$)")
+CONV_PAIR = re.compile(r"(?:\*\*(?P<bold>[^*]+)\*\*|`(?P<code>[^`]+)`) là (?P<desc>.+?)(?:;|\.(?:\s|$)|$)")
 # conv-defined import roles only hold in a table with an import code; elsewhere "Đơn giá" is a sale price
 CONV_NEEDS_IMPORT_ID = {"import_price", "import_amount", "import_total"}
 
@@ -254,14 +254,54 @@ def conv_pairs(conventions: list[dict]) -> dict[str, str]:
     out = {}
     for c in conventions:
         for m in CONV_PAIR.finditer(c["text"]):
-            d = norm(m[2])
+            d = norm(m["desc"])
             if role := CONV_ROLES.get(d) or desc_role(d):
-                out[norm(m[1])] = role
+                out[norm(m["bold"] or m["code"])] = role
     return out
 
 
 def _plain(col) -> str:
     return strip_accents(norm(_CAMEL.sub(" ", str(col))))
+
+
+def _references_column(text: str, table: str, column: str) -> bool:
+    for match in re.finditer(r"\*\*([^*]+)\*\*|`([^`]+)`", text):
+        reference = match[1] or match[2]
+        parts = reference.rsplit(".", 1)
+        if len(parts) == 2 and norm(parts[0]) != norm(table):
+            continue
+        if _plain(parts[-1]) == _plain(column):
+            return True
+    return False
+
+
+def _ledger_roles(table: str, plain: dict, raw: dict, conventions: list[dict]) -> dict:
+    roles, values = {}, set(raw.values())
+    has_item = bool(ITEM_ROLES & values)
+    standalone = not values & {"order_id", "import_id"}
+    if has_item and standalone and "ngay ap dung" in plain:
+        new_price = "gia moi" if "gia moi" in plain else None
+        if "gia ban le" in plain and any(
+            "ap dung tu" in strip_accents(norm(c["text"]))
+            and "don vi co ban" in strip_accents(norm(c["text"]))
+            and _references_column(c["text"], table, plain["gia ban le"])
+            and _references_column(c["text"], table, plain["ngay ap dung"])
+            for c in conventions
+        ):
+            new_price = new_price or "gia ban le"
+        if new_price:
+            roles.update({"ngay ap dung": "price_from", new_price: "new_price", "gia cu": "old_price"})
+    if "expense_amount" in values and standalone:
+        roles["ngay mua"] = "expense_date"
+    if has_item and "import_id" in values:
+        roles["sl nhap quy doi"] = "qty_base"
+    if has_item and standalone and "ban theo don" in plain and any(
+        "thuoc ke don" in strip_accents(norm(c["text"]))
+        and _references_column(c["text"], table, plain["ban theo don"])
+        for c in conventions
+    ):
+        roles.update({"ban theo don": "rx", "thanh phan chinh": "ingredient"})
+    return roles
 
 
 def _descs(readme: dict, file: str | None) -> dict[str, str]:
@@ -292,11 +332,14 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
         has_imp = "import_id" in {by_desc[c] or by_name[c] for c in cols}
         raw = {}
         for c in cols:
-            cv = conv.get(norm(c))
+            cv = conv.get(norm(f"{table}.{c}"), conv.get(norm(c)))
             if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
                 cv = None
             raw[c] = by_desc[c] or cv or by_name[c]
         plain = {_plain(c): c for c in cols}
+        for key, role in _ledger_roles(table, plain, raw, readme["conventions"]).items():
+            if key in plain:
+                raw[plain[key]] = raw[plain[key]] or role
         conventions = strip_accents(norm(" ".join((c.get("title") or "") + " " + c["text"] for c in readme["conventions"])))
         contextual = {}
         if {"tra truoc", "so ky", "gop thang", "han gop ngay"} <= plain.keys():
