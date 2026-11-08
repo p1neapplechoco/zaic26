@@ -1,5 +1,7 @@
 """Hand-derived source-to-fact fixtures; no model, business data, or answer fixtures."""
 import importlib
+import math
+import random
 
 import pandas as pd
 import pytest
@@ -801,3 +803,163 @@ def test_unique_lot_unknown_conversion_is_cost_only_error_with_recorded_base_qua
     assert r.frames['lots'].qty_base.tolist() == [4]
     assert status(r, 'lots.cost') == 'error'
     assert pd.isna(r.frames['lots'].unit_cost_base.iloc[0])
+
+
+def compound_union(source='Sales1.xlsx / Sales', sheet=None, declaration='Sales<n>.xlsx', extra_rows=None):
+    identities = []
+    for filename in ['Sales1.xlsx', 'Sales2.xlsx']:
+        identity = source_metadata('unused', filename)['source_identities'][0]
+        identity['declared'] = declaration
+        identities.append(identity)
+    meta = {'tables': [dict(name='sales', source='2 files unioned (column _source): Sales1.xlsx, Sales2.xlsx',
+                           sheet=None, source_identities=identities)]}
+    row = dict(order_id='O1', item_name='Voucher', amount=-10, _source=source)
+    if sheet is not None:
+        row['_sheet'] = sheet
+    tables = {'sales': [row] + (extra_rows or [])}
+    readme = {'columns': [dict(file=declaration, sheet='Sales', column='item_name'),
+                          dict(file=declaration, sheet='Sales', column='amount')]}
+    return tables, meta, readme
+
+
+def test_compound_union_sheet_binding_preserves_event_and_order_identity():
+    tables, meta, readme = compound_union()
+    orders = [dict(order_id='Sales1.xlsx / Sales|O1', d='2026-01-01', order_total=100)]
+    baseline = build(tables, meta=meta, orders=orders)
+    actual = build(tables, meta=meta, readme=readme, orders=orders)
+    assert status(actual, 'invoice_extras') == 'available'
+    pd.testing.assert_frame_equal(actual.frames['invoice_extras'], baseline.frames['invoice_extras'])
+    assert actual.frames['invoice_extras'].order_id.tolist() == ['Sales1.xlsx / Sales|O1']
+
+
+@pytest.mark.parametrize('source,sheet', [
+    ('Sales1.xlsx/Sales', None), ('Sales1.xlsx /Sales', None),
+    ('Sales1.xlsx / Other', None), ('Unknown.xlsx / Sales', None),
+    ('Sales1.xlsx / Sales / Other', None), ('Sales1.xlsx / Sales', 'Other'),
+    ('Sales1.xlsx / Other', 'Sales'), ('Sales1.xlsx / 4 sheets unioned', 'Sales'),
+    ('Sales1.xlsx / 4 sheets unioned, column _sheet', None)])
+def test_compound_union_requires_exact_verified_source_and_sheet(source, sheet):
+    tables, meta, readme = compound_union(source, sheet)
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'invoice_extras') == 'error'
+    assert r.capabilities['invoice_extras']['reason'] == 'unbound_declared_source'
+
+
+def test_compound_union_other_file_sheet_cannot_prove_declared_file_sheet():
+    tables, meta, readme = compound_union('Sales1.xlsx / Other', declaration='Sales1.xlsx',
+        extra_rows=[dict(order_id='O2', item_name='Voucher', amount=-5, _source='Sales2.xlsx / Sales', _sheet='Sales')])
+    meta['tables'][0]['source_identities'][1]['declared'] = 'Sales2.xlsx'
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'invoice_extras') == 'error'
+    assert r.capabilities['invoice_extras']['reason'] == 'unbound_declared_source'
+
+
+@pytest.mark.parametrize('ambiguous', [False, True])
+def test_compound_union_filename_with_separator_needs_unique_interpretation(ambiguous):
+    tables, meta, readme = compound_union('Archive / Sales1.xlsx / Sales')
+    identities = meta['tables'][0]['source_identities']
+    identities[0].update(extracted='Archive / Sales1.xlsx', identity='Archive / Sales1.xlsx', declared='Archive / Sales<n>.xlsx')
+    for column in readme['columns']:
+        column['file'] = 'Archive / Sales<n>.xlsx'
+    if ambiguous:
+        identities[1].update(extracted='Archive', identity='Archive', declared='Archive')
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'invoice_extras') == ('error' if ambiguous else 'available')
+
+
+def reconciliation_builder(records, header_keys):
+    from src.plan.semantic_relations import _Builder, RELATION_SCHEMA
+    b = _Builder(Source({}), {}, {}, pd.DataFrame(columns=['order_id']),
+                 pd.DataFrame(columns=['ik', 'item_name', 'i_base_unit']), {}, True, {})
+    b.frames['invoice_extras'] = pd.DataFrame(records, columns=[c for c, _ in RELATION_SCHEMA['invoice_extras']])
+    b.caps['invoice_extras'] = dict(status='available' if records else 'empty', valid_rows=len(records))
+    b.extra_header_keys = header_keys
+    return b
+
+
+def frozen_pandas_reconciliation(frame, header_keys):
+    """Compatibility oracle for the pre-optimization numeric/order behavior."""
+    records = []
+    for _, group in frame.groupby(['order_id', 'kind'], sort=False):
+        header = group[group.extra_key.isin(header_keys)]
+        events = group[~group.extra_key.isin(header_keys)]
+        values = header.signed_amount.unique()
+        if len(values) > 1 or (len(values) and len(events) and not math.isclose(
+                values[0], events.signed_amount.sum(), rel_tol=0, abs_tol=1e-8)):
+            return 'error', frame
+        records.extend((events if len(events) else header.iloc[:1]).to_dict('records'))
+    return 'available' if len(frame) else 'empty', pd.DataFrame(records, columns=frame.columns)
+
+
+@pytest.mark.parametrize('seed', range(6))
+def test_reconcile_extras_matches_frozen_numeric_and_order_behavior(seed):
+    rng = random.Random(seed)
+    records, headers = [], set()
+    amounts = [[1e16, 1, -1e16, 1, 1, 1, 1, 1], [0.1, 0.2, -0.3], [3.5, -3.5], []]
+    amounts += [[rng.choice([1e12, -1e12, 0.1, -0.1, 0, 3.25]) for _ in range(9)] for _ in range(4)]
+    for n, values in enumerate(amounts):
+        oid, kind = f'O{n}', ['shipping', 'voucher', 'points'][n % 3]
+        for j, amount in enumerate(values):
+            records.append(dict(extra_key=f'E{n}-{j}', order_id=oid, kind=kind, signed_amount=float(amount)))
+        total = float(pd.Series(values, dtype=float).sum())
+        if seed == 1 and n == 2:
+            total += 1
+        for j in range(2):
+            key = f'H{n}-{j}'
+            headers.add(key)
+            amount = total + (1 if seed == 2 and n == 1 and j == 1 else 0)
+            records.append(dict(extra_key=key, order_id=oid, kind=kind, signed_amount=amount))
+    rng.shuffle(records)
+    if seed not in {1, 2}:
+        # Successful randomized cases use the actual shuffled event reduction
+        # order; the other seeds deliberately retain header/sum conflicts.
+        for n in range(len(amounts)):
+            values = [r['signed_amount'] for r in records if r['order_id'] == f'O{n}' and r['extra_key'] not in headers]
+            total = float(pd.Series(values, dtype=float).sum())
+            for record in records:
+                if record['order_id'] == f'O{n}' and record['extra_key'] in headers:
+                    record['signed_amount'] = total
+    b = reconciliation_builder(records, headers)
+    before = b.frames['invoice_extras'].copy()
+    expected_status, expected = frozen_pandas_reconciliation(before, headers)
+    assert expected_status == ('error' if seed in {1, 2} else 'available')
+    b.reconcile_extras()
+    assert b.caps['invoice_extras']['status'] == expected_status
+    pd.testing.assert_frame_equal(b.frames['invoice_extras'], expected)
+    if expected_status != 'error':
+        assert b.caps['invoice_extras']['valid_rows'] == len(expected)
+
+
+def test_reconcile_extras_header_membership_does_not_rescan_global_set_per_order():
+    class CountedHeaders(set):
+        iterations = 0
+        def __iter__(self):
+            self.iterations += 1
+            return super().__iter__()
+    headers = CountedHeaders(f'H{i}' for i in range(32))
+    records = [dict(extra_key=f'H{i}', order_id=f'O{i}', kind='shipping', signed_amount=float(i % 5)) for i in range(32)]
+    b = reconciliation_builder(records, headers)
+    b.reconcile_extras()
+    assert b.caps['invoice_extras']['status'] == 'available'
+    assert b.frames['invoice_extras'].signed_amount.tolist() == [float(i % 5) for i in range(32)]
+    assert headers.iterations <= 2
+
+
+
+def test_compound_union_uses_explicit_row_sheet_over_union_descriptor():
+    tables, meta, readme = compound_union('Sales1.xlsx / 2 sheets unioned, column _sheet', sheet='Sales')
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'invoice_extras') == 'available'
+    assert r.frames['invoice_extras'].signed_amount.tolist() == [-10]
+
+
+
+@pytest.mark.parametrize('header,event,expected', [(0.0, 1e-9, 'available'),
+    (0.0, 2e-8, 'error'), (0.0, -2e-8, 'error'), (1e12, 1e12 + 1, 'error')])
+def test_reconcile_extras_keeps_absolute_tolerance_without_relative_slack(header, event, expected):
+    records = [dict(extra_key='H', order_id='O', kind='shipping', signed_amount=header),
+               dict(extra_key='E', order_id='O', kind='shipping', signed_amount=event)]
+    b = reconciliation_builder(records, {'H'})
+    b.reconcile_extras()
+    assert b.caps['invoice_extras']['status'] == expected
+    assert b.frames['invoice_extras'].extra_key.tolist() == (['E'] if expected == 'available' else ['H', 'E'])

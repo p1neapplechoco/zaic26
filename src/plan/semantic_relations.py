@@ -211,7 +211,7 @@ class _Builder:
             raise _Invalid('missing_roles', f'{table}: missing bound columns {sorted(missing)}')
         for col in missing:
             raw[col] = pd.Series(dtype=object)
-        resolved = _resolve(raw, self.roles[table])
+        resolved = _resolve(raw, self.roles[table], readme=self.readme, order_ids=self.orders.index)
         rows = []
         identities = {}
         source_counts = {}
@@ -860,16 +860,29 @@ class _Builder:
     def reconcile_extras(self):
         if self.caps['invoice_extras']['status'] == 'error':
             return
+        frame = self.frames['invoice_extras']
+        records = frame.to_dict('records')
+        amounts = frame.signed_amount.to_numpy()
+        groups = {}
+        for index, row in enumerate(records):
+            group = groups.setdefault((row['order_id'], row['kind']), [None, []])
+            if row['extra_key'] in self.extra_header_keys:
+                if group[0] is not None and group[0]['signed_amount'] != row['signed_amount']:
+                    self.caps['invoice_extras'].update(status='error', reason='conflicting_values', detail='header and event representations disagree across sources')
+                    return
+                if group[0] is None:
+                    group[0] = row
+            else:
+                group[1].append(index)
         facts = []
-        for _, group in self.frames['invoice_extras'].groupby(['order_id', 'kind'], sort=False):
-            headers = group[group.extra_key.isin(self.extra_header_keys)]
-            events = group[~group.extra_key.isin(self.extra_header_keys)]
-            values = headers.signed_amount.unique()
-            if len(values) > 1 or (len(values) and len(events) and not math.isclose(values[0], events.signed_amount.sum(), rel_tol=0, abs_tol=1e-8)):
+        for header, events in groups.values():
+            # NumPy reduction preserves the previous pandas summation behavior,
+            # including large signed cancellation; Python's sequential sum differs.
+            if header is not None and events and not math.isclose(header['signed_amount'], amounts[events].sum(), rel_tol=0, abs_tol=1e-8):
                 self.caps['invoice_extras'].update(status='error', reason='conflicting_values', detail='header and event representations disagree across sources')
                 return
-            facts.extend((events if len(events) else headers.iloc[:1]).to_dict('records'))
-        self.frames['invoice_extras'] = pd.DataFrame(facts, columns=self.frames['invoice_extras'].columns)
+            facts.extend((records[index] for index in events) if events else [header])
+        self.frames['invoice_extras'] = pd.DataFrame(facts, columns=frame.columns)
         self.caps['invoice_extras']['valid_rows'] = len(facts)
 
     def reconcile_tradeins(self):
@@ -891,6 +904,37 @@ class _Builder:
         self.frames['tradeins'] = pd.DataFrame(facts, columns=self.frames['tradeins'].columns)
         self.caps['tradeins']['valid_rows'] = len(facts)
 
+    def binding_provenance(self, table):
+        """Project verified ingestion provenance for binding, without changing IDs."""
+        metadata = self.table_meta.get(table, {})
+        verified = [i for i in metadata.get('source_identities', [])
+                    if all(i.get(k) for k in ('extracted', 'declared', 'identity', 'transform'))]
+        raw = {(r['_source_id'], r['_sheet']) for r in self.cache.get(table, [])}
+        projected = set()
+        for source, sheet in raw:
+            interpretations = set()
+            for identity in verified:
+                filename = identity['extracted']
+                prefix = filename + ' / '
+                if source == filename:
+                    interpretations.add((filename, sheet))
+                elif source.startswith(prefix) and source[len(prefix):]:
+                    suffix = source[len(prefix):]
+                    summary = re.fullmatch(r'\d+ sheets unioned, column _sheet', suffix)
+                    if sheet and sheet != suffix and not summary:
+                        continue
+                    interpretations.add((filename, sheet or ('' if summary else suffix)))
+            if len(interpretations) > 1:
+                return None
+            projected.update(interpretations or {(source, sheet)})
+        single = self.verified_table_source(table)
+        if (single and not any(sheet for _, sheet in raw)
+                and all(source in {table, metadata.get('source')} for source, _ in raw)):
+            literal_sheet = _text(metadata.get('sheet'))
+            if literal_sheet and not re.search(r'\bunioned\b', literal_sheet, re.I):
+                projected = {(single['extracted'], literal_sheet)}
+        return projected
+
     def declared_sources(self):
         """A declared family without verified role-bound source coverage is repairable."""
         from src.agent.source_names import resolve_sources
@@ -906,15 +950,21 @@ class _Builder:
             role = role or NAME_ROLES.get(norm(label)) or PLAIN_NAME_ROLES.get(_plain(label))
             if role:
                 declarations.setdefault((column.get('file'), column.get('sheet')), set()).add(role)
+        provenance = {}
         for (source, sheet), roles in declarations.items():
             for family in _families(roles):
                 bound = False
                 for table in self.tables[family]:
                     metadata = self.table_meta.get(table, {})
                     identities = metadata.get('source_identities', [])
+                    if table not in provenance:
+                        provenance[table] = self.binding_provenance(table)
+                    projected = provenance[table]
+                    if projected is None:
+                        continue
                     if any(i.get('declared') == source for i in identities):
                         bound = True
-                    physical = {r['_source_id'] for r in self.cache.get(table, [])}
+                    physical = {r['_source_id'] for r in self.cache.get(table, [])} | {p for p, _ in projected}
                     physical |= {metadata['source']} if metadata.get('source') else set()
                     if source:
                         try:
@@ -923,16 +973,14 @@ class _Builder:
                         except ValueError:
                             bound = False
                     if bound and sheet:
-                        sheets = {r['_sheet'] for r in self.cache.get(table, []) if r['_sheet']}
-                        verified = self.verified_table_source(table)
-                        missing_provenance = all(r['_source_id'] in {table, metadata.get('source')}
-                                                 for r in self.cache.get(table, []))
-                        if not sheets and verified and missing_provenance:
-                            literal_sheet = _text(metadata.get('sheet'))
-                            if literal_sheet and not re.search(r'\bunioned\b', literal_sheet, re.I):
-                                sheets = {literal_sheet}
-                        if sheet not in sheets:
-                            bound = False
+                        matching = {p for p, _ in projected}
+                        if source:
+                            try:
+                                matching = {p for p, identity in resolve_sources([source], matching).items()
+                                            if identity.get('declared') == source}
+                            except ValueError:
+                                matching = set()
+                        bound = sheet in {s for p, s in projected if p in matching}
                     if bound:
                         break
                 if not bound:
