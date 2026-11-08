@@ -16,7 +16,7 @@ class Source:
         return self.frames[table].copy()
 
 
-def build(tables=None, roles=None, orders=None, readme=None, catalog=None):
+def build(tables=None, roles=None, orders=None, readme=None, catalog=None, meta=None):
     module = importlib.import_module('src.plan.semantic_relations')
     frames = {t: pd.DataFrame(rows) for t, rows in (tables or {}).items()}
     roles = roles or {t: {c: c for c in f.columns if not c.startswith('_')} for t, f in frames.items()}
@@ -27,7 +27,9 @@ def build(tables=None, roles=None, orders=None, readme=None, catalog=None):
     cat = {'name': {('id', 'P'): 'Phone 4G 128GB', ('id', 'Q'): 'Other'}, 'aliases': {},
            'fac': {}, 'base': {('id', 'P'): 'piece', ('id', 'Q'): 'piece'}}
     cat.update(catalog or {})
-    return module.build_relations(Source(frames), roles, readme or {'conventions': [], 'columns': [], 'files': []},
+    source = Source(frames)
+    source.meta = meta or {}
+    return module.build_relations(source, roles, readme or {'conventions': [], 'columns': [], 'files': []},
                                   orders, lines, {'P': 'Phone 4G 128GB', 'Q': 'Other'}, True, cat)
 
 
@@ -641,3 +643,161 @@ def test_many_zero_headers_and_repeated_header_event_pairs_keep_exact_grain():
     assert extras.extra_key.nunique() == 1000
     assert extras.signed_amount.sum() == 2500
     assert extras.order_id.tolist() == [f'ORDER{i}' for i in range(1, 1000, 2)] + [f'ORDER{i}' for i in range(0, 1000, 2)]
+
+
+# Verified metadata is structural evidence; rows below are hand-derived synthetic facts.
+def source_metadata(table, source='db.sqlite', sheet=None):
+    return dict(name=table, source=source, sheet=sheet,
+                source_identities=[dict(extracted=source, declared=source, identity=source, transform='exact')])
+
+
+def test_declared_single_sheet_uses_verified_metadata_when_row_sheet_is_missing():
+    r = build({'sales': [dict(order_id='O1', item_name='Voucher', amount=-10)]},
+              meta={'tables': [source_metadata('sales', 'Sales.xlsx', 'Sales')]},
+              readme={'columns': [dict(file='Sales.xlsx', sheet='Sales', column='item_name'),
+                                  dict(file='Sales.xlsx', sheet='Sales', column='amount')]})
+    assert status(r, 'invoice_extras') == 'available'
+    assert r.frames['invoice_extras'].signed_amount.tolist() == [-10]
+
+
+@pytest.mark.parametrize('boundary', ['wrong_row_sheet', 'wrong_row_source', 'wrong_meta_sheet', 'sheet_union',
+                                      'source_union', 'unverified', 'missing_source'])
+def test_single_sheet_fallback_never_overrides_missing_or_ambiguous_identity(boundary):
+    row = dict(order_id='O1', item_name='Voucher', amount=-10)
+    metadata = source_metadata('sales', 'Sales.xlsx', 'Sales')
+    declared = 'Sales.xlsx'
+    if boundary == 'wrong_row_sheet':
+        row['_sheet'] = 'Other'
+    elif boundary == 'wrong_row_source':
+        row['_source'] = 'Other.xlsx'
+    elif boundary == 'wrong_meta_sheet':
+        metadata['sheet'] = 'Other'
+    elif boundary == 'sheet_union':
+        metadata['sheet'] = '2 sheets unioned, column _sheet'
+    elif boundary == 'source_union':
+        metadata['source'] = '2 files unioned (column _source): Sales.xlsx, Other.xlsx'
+        metadata['source_identities'] += source_metadata('unused', 'Other.xlsx')['source_identities']
+    elif boundary == 'unverified':
+        metadata['source_identities'] = []
+    else:
+        declared = 'Missing.xlsx'
+    r = build({'sales': [row]}, meta={'tables': [metadata]},
+              readme={'columns': [dict(file=declared, sheet='Sales', column='item_name'),
+                                  dict(file=declared, sheet='Sales', column='amount')]})
+    assert status(r, 'invoice_extras') == 'error'
+    assert r.capabilities['invoice_extras']['reason'] == 'unbound_declared_source'
+
+
+def duplicate_lot_sources(detail=None, ledger=None, convention='Lot IDs do not repeat.', sources=None, sheets=None):
+    lot = dict(import_id='I1', item_id='P', lot_id='L1', expiry='2026-12-01', qty_base=4)
+    tables = {'receipts': [dict(import_id='I1', imported_at='2026-01-01')],
+              'details': [{**lot, **(detail or {})}], 'lot_book': [{**lot, **(ledger or {})}],
+              'allocations': [dict(order_id='O1', lot_id='L1', qty_base=1, returned_qty=0)]}
+    metadata = {'tables': [source_metadata(t, (sources or {}).get(t, 'db.sqlite'),
+                                          (sheets or {}).get(t, f'table {t}')) for t in tables]}
+    return tables, metadata, {'conventions': [dict(text=convention)]}
+
+
+@pytest.mark.parametrize('convention', ['Lot IDs do not repeat.', '`MaLo` không lặp.', '**Mã lô** là duy nhất.',
+    'Mỗi dòng nhập là một lô, số lô không trùng. Một dòng bán có thể lấy từ nhiều lô.'])
+def test_verified_sqlite_unique_lot_representations_deduplicate_before_allocation(convention):
+    tables, meta, readme = duplicate_lot_sources(convention=convention)
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == status(r, 'lot_sales') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4]
+    assert r.frames['lot_sales'].lot_key.tolist() == r.frames['lots'].lot_key.tolist()
+    assert r.frames['lot_sales'].qty_base.tolist() == [1]
+    assert status(r, 'lots.cost') == 'error'
+
+
+@pytest.mark.parametrize('conflict', [dict(qty_base=5), dict(expiry='2026-11-01'),
+                                      dict(imported_at='2026-01-02'), dict(item_id='Q'),
+                                      dict(import_id='I2', imported_at='2026-01-02')])
+def test_verified_unique_lot_conflicting_structural_facts_fail(conflict):
+    tables, meta, readme = duplicate_lot_sources(ledger=conflict)
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == status(r, 'lot_sales') == 'error'
+    assert r.capabilities['lots']['reason'] == 'conflicting_values'
+
+
+@pytest.mark.parametrize('boundary', ['no_contract', 'negative_contract', 'unverified', 'other_database',
+                                      'independent_workbooks', 'different_row_sheets', 'different_row_sources'])
+def test_unique_lot_reconciliation_does_not_merge_independent_or_unproven_scopes(boundary):
+    tables, meta, readme = duplicate_lot_sources(detail=dict(imported_at='2026-01-01'),
+                                               ledger=dict(imported_at='2026-01-01'))
+    if boundary == 'no_contract':
+        readme = {}
+    elif boundary == 'negative_contract':
+        readme = {'conventions': [dict(text='Lot IDs are not unique.')]}
+    elif boundary == 'unverified':
+        for table in meta['tables']:
+            table['source_identities'] = []
+    elif boundary == 'other_database':
+        meta['tables'][2] = source_metadata('lot_book', 'other.sqlite', 'table lot_book')
+    elif boundary == 'independent_workbooks':
+        meta['tables'][1] = source_metadata('details', 'A.xlsx', 'Imports')
+        meta['tables'][2] = source_metadata('lot_book', 'B.xlsx', 'Imports')
+    elif boundary == 'different_row_sheets':
+        tables['details'][0]['_sheet'] = 'Book A'
+        tables['lot_book'][0]['_sheet'] = 'Book B'
+    else:
+        tables['details'][0]['_source'] = 'A.xlsx'
+        tables['lot_book'][0]['_source'] = 'B.xlsx'
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4, 4]
+    assert r.frames['lots'].lot_key.nunique() == 2
+    if boundary == 'other_database':
+        assert status(r, 'lot_sales') == 'available'
+        assert r.frames['lot_sales'].lot_key.iloc[0] == r.frames['lots'].lot_key.iloc[0]
+    else:
+        assert status(r, 'lot_sales') == 'error'
+        assert r.capabilities['lot_sales']['reason'] == 'ambiguous_key'
+
+
+def test_unique_lot_duplicate_known_costs_use_the_recorded_import_unit():
+    tables, meta, readme = duplicate_lot_sources(detail=dict(import_price=40, import_unit='pack'),
+                                               ledger=dict(import_price=10, import_unit='piece'))
+    r = build(tables, meta=meta, readme=readme, catalog={'fac': {(('id', 'P'), 'pack'): 4}})
+    assert status(r, 'lots') == status(r, 'lots.cost') == 'available'
+    assert r.frames['lots'].unit_cost_base.tolist() == [10]
+    assert r.frames['lots'].qty_base.tolist() == [4]
+
+
+def test_unique_lot_duplicate_absent_cost_can_use_another_proven_cost():
+    tables, meta, readme = duplicate_lot_sources(detail=dict(import_price=40, import_unit='pack'))
+    r = build(tables, meta=meta, readme=readme, catalog={'fac': {(('id', 'P'), 'pack'): 4}})
+    assert status(r, 'lots') == status(r, 'lots.cost') == 'available'
+    assert r.frames['lots'].unit_cost_base.tolist() == [10]
+
+
+@pytest.mark.parametrize('known_unit', [None, 'piece'])
+def test_unique_lot_unproven_price_basis_keeps_cost_unknown_without_poisoning_quantity(known_unit):
+    detail = dict(import_price=10)
+    if known_unit:
+        detail['import_unit'] = known_unit
+    tables, meta, readme = duplicate_lot_sources(detail=detail, ledger=dict(import_price=10))
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == status(r, 'lot_sales') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4]
+    assert pd.isna(r.frames['lots'].unit_cost_base.iloc[0])
+    assert status(r, 'lots.cost') == 'error'
+
+
+def test_unique_lot_two_explicit_unequal_known_costs_are_conflicting():
+    tables, meta, readme = duplicate_lot_sources(detail=dict(import_price=10, import_unit='piece'),
+                                               ledger=dict(import_price=20, import_unit='piece'))
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == status(r, 'lot_sales') == 'error'
+    assert r.capabilities['lots']['reason'] == 'conflicting_values'
+
+
+
+def test_unique_lot_unknown_conversion_is_cost_only_error_with_recorded_base_quantity():
+    tables, meta, readme = duplicate_lot_sources(detail=dict(import_price=10, import_unit='piece'),
+                                               ledger=dict(import_price=40, import_unit='unknown_unit'))
+    r = build(tables, meta=meta, readme=readme)
+    assert status(r, 'lots') == status(r, 'lot_sales') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4]
+    assert status(r, 'lots.cost') == 'error'
+    assert pd.isna(r.frames['lots'].unit_cost_base.iloc[0])

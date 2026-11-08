@@ -174,11 +174,29 @@ class _Builder:
         self.lot_receipts = {}
         self.lot_scopes = {}
         self.lot_items = {}
+        self.shared_lot_items = {}
+        self.shared_lot_keys = set()
+        self.unproven_lot_costs = set()
+        self.unique_lot_ids = bool(re.search(
+            r'\b(?:lot ids? (?:do not repeat|(?:are )?unique)|'
+            r'(?:ma lo|malo|so lo)(?: \([^)]*\))? (?:khong (?:lap|trung)|(?:la )?duy nhat))\b',
+            self.conventions))
         self.import_receipts = None
         meta = getattr(src, 'meta', {})
+        self.table_meta = {t['name']: t for t in meta.get('tables', [])}
         identities = meta.get('source_identities', []) + [i for t in meta.get('tables', []) for i in t.get('source_identities', [])]
         self.verified_sources = {i['extracted']: i.get('identity') or i['extracted'] for i in identities if i.get('extracted')}
         self.extra_header_keys = set()
+
+    def verified_table_source(self, table):
+        metadata = self.table_meta.get(table, {})
+        identities = metadata.get('source_identities', [])
+        if len(identities) == 1:
+            identity = identities[0]
+            if (identity.get('declared') and identity.get('identity') and identity.get('transform')
+                    and identity.get('extracted') == metadata.get('source')):
+                return identity
+        return None
 
     def load(self, table):
         if table in self.cache:
@@ -200,6 +218,7 @@ class _Builder:
         previous_order = {}
         previous_import = {}
         sales_rows = {'item_name', 'amount'} <= set(self.roles[table].values())
+        identity = self.verified_table_source(table)
         for index, row in resolved.iterrows():
             data = row.to_dict()
             original = raw.loc[index]
@@ -211,6 +230,13 @@ class _Builder:
             source_row = next((_text(original.get(c)) for c in ('_source_row', '_row', '_row_id') if _text(original.get(c)) is not None), str(pos))
             data['_row_key'] = _key(table, source, sheet, source_row)
             data['_source_id'] = source
+            # Table names remain event provenance; only a declared unique DB lot
+            # may share its economic identity across table representations.
+            data['_lot_source'] = None
+            if (self.unique_lot_ids and identity
+                    and re.search(r'\.(?:sqlite3?|db)$', identity['extracted'], re.I)
+                    and (_text(original.get('_source')) is None or source == identity['extracted'])):
+                data['_lot_source'] = identity['identity']
             data['_sheet'] = sheet
             data['_index'] = index
             data['_group'] = '|'.join(group) if sheet else source if '_source' in raw else ''
@@ -227,12 +253,12 @@ class _Builder:
                 if iid is not None:
                     previous_import[group] = iid
             content = {k: None if pd.isna(v) else v for k, v in data.items() if k != '_index'}
-            identity = data['_row_key']
-            if identity in identities:
-                if content != identities[identity]:
-                    raise _Invalid('conflicting_values', f'{table}: conflicting contents at source row {identity}')
+            row_identity = data['_row_key']
+            if row_identity in identities:
+                if content != identities[row_identity]:
+                    raise _Invalid('conflicting_values', f'{table}: conflicting contents at source row {row_identity}')
                 continue
-            identities[identity] = content
+            identities[row_identity] = content
             rows.append(data)
         self.cache[table] = rows
         return rows
@@ -608,7 +634,7 @@ class _Builder:
         return _unique(facts, ['order_id', 'incoming_imei'])
 
     def import_scope(self, row):
-        source = row['_source_id']
+        source = row.get('_lot_source') or row['_source_id']
         return self.verified_sources.get(source, source), row['_sheet'], _text(row.get('import_id'))
 
     def receipt_index(self):
@@ -679,6 +705,13 @@ class _Builder:
             ik = self.item(row)
             scope = self.import_scope(row)
             key = _key(scope, ik, lot)
+            if row.get('_lot_source'):
+                identity = (scope[:2], lot)
+                import_item = (import_id, ik)
+                if identity in self.shared_lot_items and self.shared_lot_items[identity] != import_item:
+                    raise _Invalid('conflicting_values', 'declared unique lot has conflicting import/item identity')
+                self.shared_lot_items[identity] = import_item
+                self.shared_lot_keys.add(key)
             self.lot_lookup.setdefault((ik, lot), set()).add(key)
             self.lot_scopes[key] = scope
             self.lot_items[key] = ik
@@ -688,16 +721,45 @@ class _Builder:
             if qty < 0:
                 raise _Invalid('conflicting_values', 'negative received lot quantity')
             price = _number(row.get('import_price'), optional=True)
-            cost = price / self.factor(row, ik) if price is not None else None
+            unproven = bool(row.get('_lot_source') and price is not None
+                            and not _text(row.get('import_unit', row.get('unit'))))
+            cost = None
+            if price is not None and not unproven:
+                try:
+                    cost = price / self.factor(row, ik)
+                except _Invalid as exc:
+                    if not row.get('_lot_source') or exc.reason != 'partial_values':
+                        raise
+                    unproven = True
             if cost is None and _text(row.get('import_amount')) is not None and qty:
                 cost = _number(row['import_amount']) / qty
+            if unproven and cost is None:
+                self.unproven_lot_costs.add(key)
             received = receipt['date']
             if received is None:
                 raise _Invalid('partial_values', 'lot has no bound import receipt date')
             self.lot_receipts[key] = received
             facts.append(dict(lot_key=key, ik=ik, import_id=import_id, received_date=received,
                               expiry=_date(row.get('expiry')), qty_base=qty, unit_cost_base=cost))
-        return _unique(facts, ['lot_key'])
+        return facts
+
+    def reconcile_lot_costs(self):
+        if self.caps['lots']['status'] == 'error' or not self.shared_lot_keys:
+            return
+        frame = self.frames['lots']
+        costs = {}
+        for row in frame.itertuples(index=False):
+            if row.lot_key not in self.shared_lot_keys or pd.isna(row.unit_cost_base):
+                continue
+            if row.lot_key in costs and not math.isclose(costs[row.lot_key], row.unit_cost_base, rel_tol=0, abs_tol=1e-8):
+                self.caps['lots'].update(status='error', reason='conflicting_values', detail='same unique lot has conflicting proven base costs')
+                return
+            costs[row.lot_key] = row.unit_cost_base
+        # Absence may use another proven representation. An explicitly recorded
+        # price with unknown unit basis remains unknown, even if another cost exists.
+        for index, row in frame.iterrows():
+            if row.lot_key in self.shared_lot_keys:
+                frame.at[index, 'unit_cost_base'] = None if row.lot_key in self.unproven_lot_costs else costs.get(row.lot_key)
 
     def allocations(self, table, rows):
         if self.caps['lots']['status'] == 'error':
@@ -844,13 +906,11 @@ class _Builder:
             role = role or NAME_ROLES.get(norm(label)) or PLAIN_NAME_ROLES.get(_plain(label))
             if role:
                 declarations.setdefault((column.get('file'), column.get('sheet')), set()).add(role)
-        meta = getattr(self.src, 'meta', {})
-        table_meta = {t['name']: t for t in meta.get('tables', [])}
         for (source, sheet), roles in declarations.items():
             for family in _families(roles):
                 bound = False
                 for table in self.tables[family]:
-                    metadata = table_meta.get(table, {})
+                    metadata = self.table_meta.get(table, {})
                     identities = metadata.get('source_identities', [])
                     if any(i.get('declared') == source for i in identities):
                         bound = True
@@ -863,8 +923,15 @@ class _Builder:
                         except ValueError:
                             bound = False
                     if bound and sheet:
-                        sheets = {r['_sheet'] for r in self.cache.get(table, [])}
-                        if sheets and sheet not in sheets:
+                        sheets = {r['_sheet'] for r in self.cache.get(table, []) if r['_sheet']}
+                        verified = self.verified_table_source(table)
+                        missing_provenance = all(r['_source_id'] in {table, metadata.get('source')}
+                                                 for r in self.cache.get(table, []))
+                        if not sheets and verified and missing_provenance:
+                            literal_sheet = _text(metadata.get('sheet'))
+                            if literal_sheet and not re.search(r'\bunioned\b', literal_sheet, re.I):
+                                sheets = {literal_sheet}
+                        if sheet not in sheets:
                             bound = False
                     if bound:
                         break
@@ -884,6 +951,8 @@ def build_relations(src, roles, readme, orders, lines, item_labels, coded_items,
                      ('instalment_payments', b.repayments), ('tradeins', b.tradeins), ('lots', b.lots),
                      ('lot_sales', b.allocations), ('price_history', b.prices), ('expenses', b.expenses)]:
         b.run(name, fn)
+        if name == 'lots':
+            b.reconcile_lot_costs()
         keys = {'invoice_extras': ['extra_key'], 'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
                 'devices': ['order_id', 'imei'], 'obligations': ['order_id'], 'instalment_schedules': ['order_id', 'installment_no'],
                 'instalment_payments': ['payment_key'], 'warranty_events': ['event_key'], 'lots': ['lot_key'],
