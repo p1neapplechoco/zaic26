@@ -570,3 +570,16 @@ def test_conflicting_explicit_tradein_source_row_cannot_create_two_offsets():
     r = build({'trade': [dict(order_id='O1', tradein=10, incoming_imei='IN1', _row=1),
                          dict(order_id='O1', tradein=20, incoming_imei='IN2', _row=1)]})
     assert status(r, 'tradeins') == 'error'
+
+
+@pytest.mark.parametrize('other_status', ['completed', 'Huỷ'])
+@pytest.mark.parametrize('other_source, other_sheet', [('b.xlsx', ''), ('a.xlsx', 'feb')])
+def test_missing_lot_receipt_never_inherits_other_lot_sources_date_or_cancellation(other_status, other_source, other_sheet):
+    r = build({'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at=None,
+                            expiry='2026-07-01', qty_base=8, _source='a.xlsx', _sheet='jan'),
+                       dict(import_id='I1', item_id='P', lot_id='L2', imported_at='2026-01-01',
+                            import_status=other_status, expiry='2026-07-01', qty_base=4,
+                            _source=other_source, _sheet=other_sheet)]})
+    assert status(r, 'lots') == 'error'
+    assert r.capabilities['lots']['reason'] == 'partial_values'
+    assert not any(row.import_id == 'I1' and row.qty_base == 8 for row in r.frames['lots'].itertuples())

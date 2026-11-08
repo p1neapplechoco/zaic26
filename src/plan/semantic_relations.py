@@ -651,8 +651,8 @@ class _Builder:
         elif own in candidates:
             chosen = own
         else:
-            matching_source = [scope for scope in candidates if scope[0] == own[0]]
-            candidates = matching_source or candidates
+            # Another lot's self-recorded receipt is never a shared import header.
+            candidates = [scope for scope in candidates if receipts[scope]['header']]
             if len(candidates) != 1:
                 reason = 'ambiguous_key' if candidates else 'partial_values'
                 raise _Invalid(reason, 'lot must resolve to one source-scoped import receipt')
