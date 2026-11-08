@@ -164,7 +164,8 @@ class PlanPipeline:
                                       intent=intent, allowed_businesses=cfg.allowed_example_businesses, audit=rec["example_audit"],
                                       fields=fields, extended_tools=cfg.extended_tools)
         base_messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples,
-                                       self.comparisons, structured_output=cfg.structured_output, fields=fields)
+                                       self.comparisons, structured_output=cfg.structured_output, fields=fields,
+                                       extended_tools=cfg.extended_tools)
         messages = base_messages
         response_format = None
         if cfg.structured_output:

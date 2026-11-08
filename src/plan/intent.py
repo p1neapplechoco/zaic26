@@ -125,7 +125,29 @@ def question_evidence(question, names, profile):
     for (start, end), entry in sorted(mentioned.items()):
         if len(entry["roles"]) != 1 or len(entry["keys"]) != 1:
             continue
+        # The executor can resolve another role through canonical/accent folding.
+        # A literal match alone therefore cannot prove that role is unique.
+        resolved = {}
+        ambiguous = False
+        value = question[start:end]
+        for candidate_role in names.pairs:
+            if candidate_role not in schema.FIELDS:
+                continue
+            try:
+                identities = names.resolve(candidate_role, value)
+            except schema.PlanError as error:
+                if str(error).startswith(f"{candidate_role} ambiguous:"):
+                    ambiguous = True
+                continue
+            if len(identities) != 1:
+                ambiguous = True
+            if identities:
+                resolved[candidate_role] = identities
+        if ambiguous or len(resolved) != 1:
+            continue
         role = next(iter(entry["roles"]))
+        if role not in resolved:
+            continue
         refs = [(i, b) for i, b in enumerate(bindings) if set(b.get("roles", {}).values()) & SOURCE_ROLES[role]]
         if not refs:
             continue

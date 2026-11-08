@@ -151,3 +151,18 @@ def test_prompt_limits_recorded_fields_to_selected_surface(tiny_sem):
     msgs=build_messages("X","2026-01-01",sem,{"revenue"},[],[],fields={"staff"})
     profile=json.loads(msgs[1]["content"].split("## Business profile\n",1)[1].split("\n\n",1)[0])
     assert profile["fields"]==["staff"]
+
+
+def test_source_only_prompt_freezes_legacy_dsl_while_extended_reads_live_docs(tiny_sem):
+    import hashlib
+    from src.plan.prompt import dsl_text
+    from src.plan.json_schema import CORE_MEASURES
+    # Core DSL text is a frozen control artifact, not a view of extended grammar.
+    core=dsl_text(set(CORE_MEASURES))
+    assert "age_buckets" not in core and "debt_age_bucket" not in core
+    assert hashlib.sha256(core.encode()).hexdigest()=="5f2284484fc51940f5d4624180e2dda3f16d54c46a2bc74f4ff3f5860bc09764"
+    extended=dsl_text(set(CORE_MEASURES),extended_tools=True)
+    assert "age_buckets" in extended and "debt_age_bucket" in extended
+    default=build_messages("X","2026-01-01",tiny_sem,set(CORE_MEASURES),[],[])[0]["content"]
+    enabled=build_messages("X","2026-01-01",tiny_sem,set(CORE_MEASURES),[],[],extended_tools=True)[0]["content"]
+    assert "age_buckets" not in default and "age_buckets" in enabled

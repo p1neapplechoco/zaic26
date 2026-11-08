@@ -248,3 +248,12 @@ def test_default_disallows_new_args_but_extended_tools_consumes_live_catalog(pip
     llm=ScriptedPlanner([(bad,"stop"),(GOOD_REPLY,"stop")])
     rec=pipe_tiny(llm).run_sample(Q,0,PlanConfig())
     assert rec["answer"]=={"type":"number","answer":50000} and len(rec["errors"])==1
+
+
+def test_pipeline_routes_source_and_extended_prompt_surfaces(pipe_tiny):
+    default=ScriptedPlanner([(GOOD_REPLY,"stop")])
+    extended=ScriptedPlanner([(GOOD_REPLY,"stop")])
+    assert pipe_tiny(default).run_sample(Q,0,PlanConfig())["status"]=="answered"
+    assert pipe_tiny(extended).run_sample(Q,0,PlanConfig(extended_tools=True))["status"]=="answered"
+    assert "age_buckets" not in default.calls[0][0][0]["content"]
+    assert "age_buckets" in extended.calls[0][0][0]["content"]

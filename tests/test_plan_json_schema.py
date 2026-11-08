@@ -88,3 +88,17 @@ def test_schema_constrains_rule_authorized_filter_and_grouping_fields():
     assert result["$defs"]["filter"]["properties"]["field"]["enum"]==["staff"]
     assert "item" not in result["$defs"]["aggregate"]["properties"]["by"]["anyOf"][0]["enum"]
     assert "staff" in result["$defs"]["aggregate"]["properties"]["by"]["anyOf"][0]["enum"]
+
+
+@pytest.mark.parametrize("selector", ["by","pick","having","compare"])
+def test_gt_numeric_other_accepts_only_null_optional_selectors(selector):
+    from src.plan.schema import validate
+    other={"type":"number","measure":"revenue",selector:None}
+    plan={"type":"boolean","measure":"revenue","compare":{"kind":"gt","other":other}}
+    validate(plan,{"revenue"})
+    nested={"type":"list","items":[{"type":"list","items":[plan]}]}
+    assert schema_accepts([plan,nested])==[True,True]
+    nonnull={"by":"staff","pick":{"k":1},"having":{"op":"gt","value":1},
+             "compare":{"kind":"diff"}}[selector]
+    invalid={"type":"boolean","measure":"revenue","compare":{"kind":"gt","other":other|{selector:nonnull}}}
+    assert schema_accepts([invalid])==[False]

@@ -115,6 +115,7 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
                   "having": _nullable(_ref("having")), "compare": _nullable(_ref("compare"))}
     defs["numeric"] = _obj({key: deepcopy(value) for key, value in leaf_props.items()
                             if key not in {"by", "pick", "having", "compare"}}, ["type", "measure"])
+    defs["numeric"]["properties"].update({key: {"type": "null"} for key in ("by", "pick", "having", "compare")})
     defs["numeric"]["properties"]["type"] = {"enum": ["number", "percent"]}
     defs["aggregate"] = _obj(leaf_props, ["type", "measure"])
     defs["ordered"] = _obj({"type": {"const": "list"}, "items": {"type": "array", "items": _ref("plan"), "minItems": 1}}, ["type", "items"])

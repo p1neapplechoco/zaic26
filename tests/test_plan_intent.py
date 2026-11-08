@@ -91,3 +91,17 @@ def test_conflicting_alternatives_remain_unknown():
     contract=known("measure","revenue")
     contract["fields"]["measure"]["alternatives"]=["revenue","qty"]
     assert validate_evidence("X",contract)["fields"]["measure"]["state"]=="unknown"
+
+
+@pytest.mark.parametrize("other_role,other_label", [("staff","Míra"),("customer","Míra")])
+def test_cross_role_resolver_normalization_collisions_stay_unknown(other_role,other_label):
+    names=NameIndex({"item":[("Mira","item-1")],other_role:[(other_label,"other-1")]},set(),set())
+    profile={"source_bindings":[{"table":"sales","source_identities":[{"extracted":"sales.csv"}],
+                               "roles":{"product":"item_name","operator":"staff","buyer":"customer_name"}}],
+             "source_errors":[],"unmatched_declared_sources":[]}
+    # The executor accepts the exact question spelling in both roles.
+    assert names.resolve("item","Mira")==["item-1"]
+    assert names.resolve(other_role,"Mira")==["other-1"]
+    evidence=question_evidence("Mira",names,profile)
+    assert evidence["fields"]["entities"]["state"]=="unknown"
+    assert check_intent({"type":"number","measure":"revenue","where":[{"field":other_role,"value":"Mira"}]},evidence)==[]
