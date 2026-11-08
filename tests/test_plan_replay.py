@@ -276,3 +276,43 @@ def test_existing_outputs_and_cache_cannot_be_overwritten(historical_dev, tmp_pa
     with pytest.raises(ValueError, match="fresh|empty"):
         replay(path, split, cache, tmp_path / "new.json")
     assert (cache / "sentinel").read_text() == "preserve"
+
+
+@pytest.mark.parametrize("status", ["prepare_failed", "solve_failed"])
+def test_terminal_failure_placeholders_never_become_replay_samples(historical_dev, tmp_path, status):
+    from scripts.diagnostics.replay_dev import replay
+    from src.plan.submit import terminal_failure
+
+    split, path, records, manifest = historical_dev
+    failure = terminal_failure(records[0], status, "Synthetic infrastructure failure")
+    failure.update(run_id=manifest["run_id"], question_hash=question_digest(records[0]))
+    path.write_text(json.dumps(failure) + "\n")
+    details = tmp_path / "details.jsonl"
+    report = replay(path, split, tmp_path / "cache", tmp_path / "aggregate.json", details=details)
+    assert report["samples"]["actual_saved"] == report["samples"]["executed"] == 0
+    assert report["samples"]["skipped"] == {}
+    for arm in ("before", "after"):
+        assert report["paired"][arm]["runtime"]["actual_samples"] == 0
+        assert report["paired"][arm]["runtime"]["records_without_attempt_telemetry"] == 0
+        assert report["paired"][arm]["all"]["abstained"] == 3
+    assert all(row["samples"] == [] for row in map(json.loads, details.read_text().splitlines()))
+
+
+def test_real_sample_attached_to_terminal_failure_keeps_unknown_usage(historical_dev, tmp_path):
+    from scripts.diagnostics.replay_dev import replay
+    from src.plan.submit import terminal_failure
+
+    split, path, records, manifest = historical_dev
+    failure = terminal_failure(records[0], "solve_failed", "Synthetic solve failure",
+                               samples=[{"i": 0, "status": "solve_failed", "errors": ["Legacy missing telemetry"]}])
+    failure.update(run_id=manifest["run_id"], question_hash=question_digest(records[0]))
+    path.write_text(json.dumps(failure) + "\n")
+    details = tmp_path / "details.jsonl"
+    report = replay(path, split, tmp_path / "cache", tmp_path / "aggregate.json", details=details)
+    assert report["samples"]["actual_saved"] == 1
+    assert report["samples"]["executed"] == 0
+    assert report["samples"]["skipped"] == {"historically_unsuccessful": 1}
+    for arm in ("before", "after"):
+        assert report["paired"][arm]["runtime"]["actual_samples"] == 1
+        assert report["paired"][arm]["runtime"]["records_without_attempt_telemetry"] == 1
+    assert len(json.loads(details.read_text().splitlines()[0])["samples"]) == 1

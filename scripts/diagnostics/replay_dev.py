@@ -18,7 +18,7 @@ from src.evaluator import score_single_prediction
 from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
-from src.plan.experiments import load_run_records, paired_report
+from src.plan.experiments import actual_samples, load_run_records, paired_report
 from src.plan.intent import walk_plans
 from src.plan.names import NameIndex
 from src.plan.rules import enabled_comparisons, enabled_fields, enabled_measures
@@ -115,7 +115,7 @@ def replay(records_path, data_dir, work_dir, out, *, details=None, successful_on
     replayed, detail_rows, executed_questions = {}, [], []
     for q in questions:
         old = records.get(q["id"])
-        samples = old.get("samples", []) if old else []
+        samples = actual_samples(old or {})
         counters["actual_saved"] += len(samples)
         cohort = []
         for index, sample in enumerate(samples):
