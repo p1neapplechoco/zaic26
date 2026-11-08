@@ -12,7 +12,7 @@ from src.plan.submit import EXAMPLES, current_records, make_pipeline, pending, p
 
 
 def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: str, out_path: Path,
-              cfg: PlanConfig, work_dir: Path, workers: int = 16) -> pd.DataFrame:
+              cfg: PlanConfig, work_dir: Path, workers: int = 16, *, examples_path=None) -> pd.DataFrame:
     """Plan the questions of `business_ids` (resumable via out_path) and score them against the split's answers."""
     split_dir, out_path = Path(split_dir), Path(out_path)
     wanted = set(business_ids)
@@ -20,7 +20,7 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
     gold = {a["id"]: a for a in read_jsonl(split_dir / "answers.jsonl")}
     llm = LLMClient(base_url, model)
     model_info = llm.check_model() if hasattr(llm, "check_model") else {}
-    identity = build_run_identity(split_dir, questions, cfg, model, examples=EXAMPLES,
+    identity = build_run_identity(split_dir, questions, cfg, model, examples=examples_path or EXAMPLES,
                                   base_url=base_url, model_info=model_info, workers=workers, business_ids=business_ids)
     save_run_identity(out_path, identity)
     run_id = identity["run_id"]
@@ -29,7 +29,7 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
     dbs, failed = prepare(split_dir, {q["business_id"] for q in todo} | no_questions, work_dir, llm=llm)
     ready = record_prepare_failures(todo, dbs, failed, out_path, run_id=run_id, gold=gold)
     if ready:
-        pipe = make_pipeline(split_dir, dbs, work_dir, llm)
+        pipe = make_pipeline(split_dir, dbs, work_dir, llm, **({"examples_path": examples_path} if examples_path is not None else {}))
         plan(pipe, ready, cfg, out_path, workers, gold=gold, run_id=run_id)
     ids = {q["id"] for q in questions}
     records = [r for qid, r in current_records(out_path, run_id).items() if qid in ids]

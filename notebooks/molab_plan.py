@@ -136,7 +136,19 @@ def _(DEPS_READY):
 
 @app.cell
 def _(ROOT, os):
+    import json as _config_json
+    from dataclasses import asdict as _config_dict
+    from pathlib import Path as _ConfigPath
+
+    from src.plan.experiments import preset_config
     from src.plan.launch import pinned_model_settings
+    from src.plan.submit import EXAMPLES
+
+    PLAN_PRESET = os.environ.get("PLAN_PRESET", "source-only")
+    PLAN_CONFIG = preset_config(PLAN_PRESET, **_config_json.loads(os.environ.get("PLAN_OVERRIDES", "{}")))
+    EXAMPLES_PATH = _ConfigPath(os.environ.get("EXAMPLES_PATH", str(EXAMPLES)))
+    print("planner config:", _config_json.dumps({"preset": PLAN_PRESET, "config": _config_dict(PLAN_CONFIG),
+                                               "examples": str(EXAMPLES_PATH)}, ensure_ascii=False))
 
     MODEL_ID = os.environ.get("MODEL_ID", "google/gemma-4-12B-it")
     MODEL_SETTINGS = pinned_model_settings(MODEL_ID, os.environ.get("MODEL_REVISION"),
@@ -175,6 +187,8 @@ def _(ROOT, os):
         MODEL_ID,
         MODEL_SETTINGS,
         OUTPUT_REPO,
+        PLAN_CONFIG,
+        EXAMPLES_PATH,
         PUBLIC_LIMIT,
         RUN_DEV,
         RUN_HOLDOUT,
@@ -293,21 +307,20 @@ def _(BASE_URL, MAX_MODEL_LEN, MODEL_ALIAS, MODEL_ID, MODEL_SETTINGS, VLLM_PORT,
 
 
 @app.cell
-def _(BASE_URL, LOCAL, MODEL_ALIAS, ROOT, RUN_DEV, TRAIN_DIR, WORK, WORKERS, json_mod, sync):
+def _(BASE_URL, EXAMPLES_PATH, LOCAL, MODEL_ALIAS, PLAN_CONFIG, ROOT, RUN_DEV, TRAIN_DIR, WORK, WORKERS, json_mod, sync):
     from src.plan.eval import run_split
-    from src.plan.pipeline import PlanConfig
 
     SPLITS = json_mod.loads((ROOT / "src" / "plan" / "splits.json").read_text())
     DEV_SUMMARY = None
     if RUN_DEV:
-        DEV_SUMMARY = run_split(TRAIN_DIR, SPLITS["dev"], BASE_URL, MODEL_ALIAS, WORK / "dev.jsonl", PlanConfig(),
-                                LOCAL / "plan_work" / "train", workers=WORKERS)
+        DEV_SUMMARY = run_split(TRAIN_DIR, SPLITS["dev"], BASE_URL, MODEL_ALIAS, WORK / "dev.jsonl", PLAN_CONFIG,
+                                LOCAL / "plan_work" / "train", workers=WORKERS, examples_path=EXAMPLES_PATH)
         DEV_SUMMARY.to_csv(WORK / "dev_summary.csv")
         (WORK / "dev_validation.json").write_text(
             json_mod.dumps(DEV_SUMMARY.attrs["validation"], ensure_ascii=False, indent=2, allow_nan=False))
         sync(force=True, message="plan DEV")
         print("DEV\n", DEV_SUMMARY.to_string())
-    return DEV_SUMMARY, PlanConfig, SPLITS, run_split
+    return DEV_SUMMARY, SPLITS, run_split
 
 
 @app.cell
@@ -318,13 +331,13 @@ def _():
 
 
 @app.cell
-def _(BASE_URL, DEV_SUMMARY, LOCAL, MODEL_ALIAS, PlanConfig, RUN_HOLDOUT, SPLITS, TRAIN_DIR, WORK, WORKERS, run_split, sync):
+def _(BASE_URL, DEV_SUMMARY, EXAMPLES_PATH, LOCAL, MODEL_ALIAS, PLAN_CONFIG, RUN_HOLDOUT, SPLITS, TRAIN_DIR, WORK, WORKERS, run_split, sync):
     _ = DEV_SUMMARY  # run after DEV
     HOLDOUT_SUMMARY = None
     if RUN_HOLDOUT:
         # HOLDOUT is read in aggregate only: per-question records stay under local/ and are never uploaded.
-        _df = run_split(TRAIN_DIR, SPLITS["holdout"], BASE_URL, MODEL_ALIAS, LOCAL / "holdout.jsonl", PlanConfig(),
-                        LOCAL / "plan_work" / "train", workers=WORKERS)
+        _df = run_split(TRAIN_DIR, SPLITS["holdout"], BASE_URL, MODEL_ALIAS, LOCAL / "holdout.jsonl", PLAN_CONFIG,
+                        LOCAL / "plan_work" / "train", workers=WORKERS, examples_path=EXAMPLES_PATH)
         HOLDOUT_SUMMARY = _df.loc[["all"]] if "all" in _df.index else _df
         HOLDOUT_SUMMARY.to_csv(WORK / "holdout_summary.csv")
         sync(force=True, message="plan HOLDOUT aggregate")
@@ -333,8 +346,8 @@ def _(BASE_URL, DEV_SUMMARY, LOCAL, MODEL_ALIAS, PlanConfig, RUN_HOLDOUT, SPLITS
 
 
 @app.cell
-def _(BASE_URL, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PUBLIC_DIR, PUBLIC_LIMIT, RUN_PUBLIC, SPLITS, TRAIN_DIR,
-      PlanConfig, WORK, WORKERS, json_mod, sync):
+def _(BASE_URL, EXAMPLES_PATH, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PLAN_CONFIG, PUBLIC_DIR, PUBLIC_LIMIT, RUN_PUBLIC, SPLITS, TRAIN_DIR,
+      WORK, WORKERS, json_mod, sync):
     _ = HOLDOUT_SUMMARY  # run after HOLDOUT
     from collections import Counter
 
@@ -345,7 +358,7 @@ def _(BASE_URL, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PUBLIC_DIR, PUBLIC_LIM
     if RUN_PUBLIC:
         _dev_qs = [json_mod.loads(l) for l in (TRAIN_DIR / "questions.jsonl").read_text().splitlines() if l.strip()]
         _dev_qs = [q for q in _dev_qs if q["business_id"] in SPLITS["dev"]]
-        _identity = build_run_identity(TRAIN_DIR, _dev_qs, PlanConfig(), MODEL_ALIAS, examples=submit.EXAMPLES,
+        _identity = build_run_identity(TRAIN_DIR, _dev_qs, PLAN_CONFIG, MODEL_ALIAS, examples=EXAMPLES_PATH,
                                        base_url=BASE_URL, model_info=LLM.check_model(), workers=WORKERS, business_ids=SPLITS["dev"])
         _validation = WORK / "dev_validation.json"
         require_dev_validation(_identity["run_id"], json_mod.loads(_validation.read_text()) if _validation.exists() else {})
@@ -354,7 +367,7 @@ def _(BASE_URL, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PUBLIC_DIR, PUBLIC_LIM
                  "--model", MODEL_ALIAS]
         if PUBLIC_LIMIT:
             _argv += ["--limit", PUBLIC_LIMIT]
-        _rc = submit.main(_argv, llm=LLM)
+        _rc = submit.main(_argv, llm=LLM, cfg=PLAN_CONFIG, examples_path=EXAMPLES_PATH)
         if _rc:
             raise RuntimeError(f"public inference failed with exit code {_rc}")
         _lines = [json_mod.loads(l) for l in PUBLIC_OUT.read_text(encoding="utf-8").splitlines()]

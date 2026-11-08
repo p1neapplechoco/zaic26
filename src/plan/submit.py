@@ -29,6 +29,9 @@ def _parse(argv):
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--stub", action="store_true")
+    ap.add_argument("--preset", choices=("source-only", "tools", "planner", "v4"), default=None)
+    ap.add_argument("--config-json", default=None, help="JSON PlanConfig overrides for the selected preset")
+    ap.add_argument("--examples", type=Path, default=None)
     return ap.parse_args(argv)
 
 
@@ -70,8 +73,8 @@ def prepare(split_dir, bizs, work_dir, log=_log, llm=None):
     return dbs, failed
 
 
-def make_pipeline(split_dir, db_paths, work_dir, llm) -> PlanPipeline:
-    return PlanPipeline(split_dir, db_paths, Path(work_dir) / "sem", llm, ExamplePool.load(EXAMPLES))
+def make_pipeline(split_dir, db_paths, work_dir, llm, *, examples_path=None) -> PlanPipeline:
+    return PlanPipeline(split_dir, db_paths, Path(work_dir) / "sem", llm, ExamplePool.load(examples_path or EXAMPLES))
 
 
 def current_records(records_path, run_id=None):
@@ -166,8 +169,14 @@ def _stub(questions, out: Path, logs: Path) -> None:
                         {"question_id": q["id"], "answer": None, "elapsed_time": 0.0, "trace": {"stub": True}})
 
 
-def main(argv: list[str] | None = None, llm=None) -> int:
+def main(argv: list[str] | None = None, llm=None, *, cfg=None, examples_path=None) -> int:
     args = _parse(argv)
+    if cfg is not None and (args.preset is not None or args.config_json is not None):
+        raise ValueError("supply explicit cfg or CLI preset/config, not both")
+    if cfg is None:
+        from src.plan.experiments import preset_config
+        cfg = preset_config(args.preset or "source-only", **json.loads(args.config_json or "{}"))
+    examples_path = examples_path or args.examples
     data_dir, work = Path(args.data_dir), Path(args.work_dir)
     questions = [json.loads(l) for l in (data_dir / "questions.jsonl").read_text().splitlines() if l.strip()]
     out, logs = Path(args.output), Path(args.log_dir)
@@ -185,8 +194,7 @@ def main(argv: list[str] | None = None, llm=None) -> int:
     except Exception as e:
         _log(f"[model] preflight failed: {type(e).__name__}: {e}")
         return 2
-    cfg = PlanConfig()
-    identity = build_run_identity(data_dir, planned, cfg, args.model, examples=EXAMPLES,
+    identity = build_run_identity(data_dir, planned, cfg, args.model, examples=examples_path or EXAMPLES,
                                   base_url=args.base_url, model_info=model_info, workers=args.workers)
     save_run_identity(records_path, identity)
     run_id = identity["run_id"]
@@ -194,7 +202,8 @@ def main(argv: list[str] | None = None, llm=None) -> int:
     dbs, failed = prepare(data_dir, {q["business_id"] for q in todo}, work, llm=llm)
     ready = record_prepare_failures(todo, dbs, failed, records_path, run_id=run_id)
     if ready:
-        plan(make_pipeline(data_dir, dbs, work, llm), ready, cfg, records_path, args.workers, run_id=run_id)
+        pipe = make_pipeline(data_dir, dbs, work, llm, **({"examples_path": examples_path} if examples_path is not None else {}))
+        plan(pipe, ready, cfg, records_path, args.workers, run_id=run_id)
 
     records = current_records(records_path, run_id)
     planned_ids = {q["id"] for q in planned}
