@@ -444,3 +444,129 @@ def test_warranty_note_with_paid_ticket_is_conflicting_evidence():
 def test_unclassified_discount_extra_is_not_silently_discarded():
     r = build({'sales': [dict(order_id='O1', item_name='Giảm giá', amount=-5)]})
     assert status(r, 'invoice_extras') == 'error'
+
+
+@pytest.mark.parametrize('second_date', ['2026-01-01', '2026-01-02'])
+def test_import_cancellation_and_dates_are_scoped_to_original_source(second_date):
+    r = build({'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01',
+                            import_status='Huỷ', expiry='2026-07-01', qty_base=8, _source='supplier-a.xlsx'),
+                       dict(import_id='I1', item_id='P', lot_id='L2', imported_at=second_date,
+                            import_status='completed', expiry='2026-07-01', qty_base=4, _source='supplier-b.xlsx')]})
+    assert status(r, 'lots') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4]
+    assert r.frames['lots'].received_date.astype(str).tolist() == [second_date]
+
+
+def test_same_lot_and_import_codes_in_independent_sources_are_distinct():
+    rows = [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01', expiry='2026-07-01',
+                 qty_base=4, _source=source) for source in ['a.xlsx', 'b.xlsx']]
+    r = build({'lots': rows, 'allocation': [dict(order_id='O1', lot_id='L1', qty_base=1, returned_qty=0)]})
+    assert status(r, 'lots') == 'available'
+    assert r.frames['lots'].lot_key.nunique() == 2
+    assert r.frames['lots'].qty_base.sum() == 8
+    assert status(r, 'lot_sales') == 'error'
+    assert r.capabilities['lot_sales']['reason'] == 'ambiguous_key'
+
+
+def test_allocation_source_scope_resolves_reused_lot_code():
+    rows = [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01', expiry='2026-07-01',
+                 qty_base=4, _source=source) for source in ['a.xlsx', 'b.xlsx']]
+    r = build({'lots': rows, 'allocation': [dict(order_id='O1', lot_id='L1', qty_base=1, returned_qty=0, _source='b.xlsx')]})
+    assert status(r, 'lot_sales') == 'available'
+    assert r.frames['lot_sales'].lot_key.iloc[0] == r.frames['lots'].lot_key.iloc[1]
+
+
+def test_missing_import_scope_does_not_choose_one_of_two_headers():
+    r = build({'headers': [dict(import_id='I1', imported_at='2026-01-01', _source='a.xlsx'),
+                          dict(import_id='I1', imported_at='2026-01-02', _source='b.xlsx')],
+               'lots': [dict(import_id='I1', item_id='P', lot_id='L1', expiry='2026-07-01', qty_base=4)]})
+    assert status(r, 'lots') == 'error'
+    assert r.capabilities['lots']['reason'] == 'ambiguous_key'
+
+
+@pytest.mark.parametrize('second_amount, expected', [(10, 'available'), (20, 'error')])
+def test_same_recorded_expense_event_identity_deduplicates_or_rejects_conflict(second_amount, expected):
+    r = build({'expenses': [dict(expense_month='2026-03', expense_amount=amount,
+                                _source='costs.xlsx', _sheet='mar', _row=1) for amount in [10, second_amount]]})
+    assert status(r, 'expenses') == expected
+    if expected == 'available':
+        assert r.frames['expenses'].amount.tolist() == [10]
+
+
+@pytest.mark.parametrize('second_amount, expected', [(-10, 'available'), (-20, 'error')])
+def test_same_extra_source_identity_is_one_fact_or_conflict(second_amount, expected):
+    r = build({'extras': [dict(order_id='O1', item_name='Voucher', amount=amount, _row=7)
+                         for amount in [-10, second_amount]]})
+    assert status(r, 'invoice_extras') == expected
+    if expected == 'available':
+        assert r.frames['invoice_extras'].signed_amount.tolist() == [-10]
+
+
+def test_same_warranty_event_identity_is_not_two_visits():
+    r = build({'sales': [dict(order_id='O1', item_id='P', imei='S1')],
+               'warranty': [dict(warranty_received_at='2026-04-01', imei='S1', _row=1)] * 2})
+    assert status(r, 'warranty_events') == 'available'
+    assert len(r.frames['warranty_events']) == 1
+
+
+def test_same_allocation_event_identity_cannot_have_conflicting_quantity():
+    r = build({'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01', expiry='2026-07-01', qty_base=8)],
+               'allocations': [dict(order_id='O1', lot_id='L1', qty_base=qty, returned_qty=0, _row=1) for qty in [1, 2]]})
+    assert status(r, 'lot_sales') == 'error'
+
+
+def test_separate_plate_model_source_records_ticket_without_inventing_jobs_or_warranty():
+    r = build({'tickets': [dict(order_id='O1', plate='59A-12345', model='Wave')]})
+    assert status(r, 'repair_tickets') == 'available'
+    assert r.frames['repair_tickets'].plate.tolist() == ['59A-12345']
+    assert r.frames['repair_tickets'].model.tolist() == ['Wave']
+    assert status(r, 'repair_jobs') == 'absent'
+    assert status(r, 'repair_tickets.warranty') == 'error'
+    assert pd.isna(r.frames['repair_tickets'].warranty.iloc[0])
+
+
+@pytest.mark.parametrize('note', ['', 'Thay phụ tùng'])
+def test_nonclassifying_note_leaves_warranty_unknown_without_complete_marker_convention(note):
+    r = build({'tickets': [dict(order_id='O1', job='repair', note=note)]})
+    assert pd.isna(r.frames['repair_tickets'].warranty.iloc[0])
+    assert status(r, 'repair_tickets.warranty') == 'error'
+
+
+def test_complete_warranty_note_convention_authorizes_unmarked_ticket_false():
+    r = build({'tickets': [dict(order_id='O1', job='repair', note='')]},
+              readme={'conventions': [{'text': 'Mọi phiếu bảo hành đều ghi chú bảo hành.'}]})
+    assert r.frames['repair_tickets'].warranty.iloc[0] == False
+    assert status(r, 'repair_tickets.warranty') == 'available'
+
+
+def test_same_workbook_import_header_cancellation_applies_across_header_and_detail_sheets():
+    r = build({'headers': [dict(import_id='I1', imported_at='2026-01-01', import_status='Huỷ',
+                               _source='imports.xlsx', _sheet='headers')],
+               'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01', expiry='2026-07-01',
+                            qty_base=4, _source='imports.xlsx', _sheet='details')]})
+    assert status(r, 'lots') == 'empty'
+
+
+def test_reused_import_code_across_sheets_keeps_uncancelled_stock():
+    r = build({'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01',
+                            import_status='Huỷ', expiry='2026-07-01', qty_base=8, _source='imports.xlsx', _sheet='jan'),
+                       dict(import_id='I1', item_id='P', lot_id='L2', imported_at='2026-01-02',
+                            import_status='completed', expiry='2026-07-01', qty_base=4, _source='imports.xlsx', _sheet='feb')]})
+    assert status(r, 'lots') == 'available'
+    assert r.frames['lots'].qty_base.tolist() == [4]
+
+
+def test_cancelled_lot_reference_cannot_fall_through_to_other_sources_active_lot():
+    r = build({'lots': [dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01',
+                            import_status='Huỷ', expiry='2026-07-01', qty_base=8, _source='a.xlsx'),
+                       dict(import_id='I1', item_id='P', lot_id='L1', imported_at='2026-01-01',
+                            import_status='completed', expiry='2026-07-01', qty_base=4, _source='b.xlsx')],
+               'allocations': [dict(order_id='O1', lot_id='L1', qty_base=1, returned_qty=0, _source='a.xlsx')]})
+    assert status(r, 'lots') == 'available'
+    assert status(r, 'lot_sales') == 'error'
+
+
+def test_conflicting_explicit_tradein_source_row_cannot_create_two_offsets():
+    r = build({'trade': [dict(order_id='O1', tradein=10, incoming_imei='IN1', _row=1),
+                         dict(order_id='O1', tradein=20, incoming_imei='IN2', _row=1)]})
+    assert status(r, 'tradeins') == 'error'

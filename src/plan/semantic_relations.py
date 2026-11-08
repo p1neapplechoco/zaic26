@@ -127,8 +127,10 @@ def _families(roles):
     result = []
     if r & {'ship_fee', 'voucher_amount', 'points_amount', 'extra_kind'} or {'item_name', 'amount'} <= r:
         result += ['invoice_extras']
-    if r & {'vehicle', 'job', 'warranty'} and not r & {'warranty_received_at'}:
-        result += ['repair_tickets', 'repair_jobs']
+    if r & {'vehicle', 'plate', 'model', 'job', 'warranty'} and not r & {'warranty_received_at'}:
+        result += ['repair_tickets']
+        if 'job' in r:
+            result += ['repair_jobs']
     if 'commission_pct' in r:
         result += ['staff_rates']
     if 'imei' in r and 'warranty_received_at' not in r :
@@ -145,7 +147,7 @@ def _families(roles):
     if r & {'tradein', 'incoming_imei'}:
         result += ['tradeins']
     if 'lot_id' in r:
-        result += ['lot_sales' if 'order_id' in r and 'import_id' not in r else 'lots']
+        result += ['lot_sales' if 'order_id' in r else 'lots']
     if r & {'price_from', 'new_price', 'old_price'}:
         result += ['price_history']
     if r & {'expense_amount', 'expense_date', 'expense_month', 'expense_group'}:
@@ -170,6 +172,12 @@ class _Builder:
         self.conventions = _fold(readme.get('intro', '')) + ' ' + ' '.join(_fold(c.get('text', '')) for c in readme.get('conventions', []))
         self.lot_lookup = {}
         self.lot_receipts = {}
+        self.lot_scopes = {}
+        self.lot_items = {}
+        self.import_receipts = None
+        meta = getattr(src, 'meta', {})
+        identities = meta.get('source_identities', []) + [i for t in meta.get('tables', []) for i in t.get('source_identities', [])]
+        self.verified_sources = {i['extracted']: i.get('identity') or i['extracted'] for i in identities if i.get('extracted')}
         self.extra_header_keys = set()
 
     def load(self, table):
@@ -187,6 +195,7 @@ class _Builder:
             raw[col] = pd.Series(dtype=object)
         resolved = _resolve(raw, self.roles[table])
         rows = []
+        identities = {}
         source_counts = {}
         previous_order = {}
         previous_import = {}
@@ -217,6 +226,13 @@ class _Builder:
                 data['import_id'] = iid
                 if iid is not None:
                     previous_import[group] = iid
+            content = {k: None if pd.isna(v) else v for k, v in data.items() if k != '_index'}
+            identity = data['_row_key']
+            if identity in identities:
+                if content != identities[identity]:
+                    raise _Invalid('conflicting_values', f'{table}: conflicting contents at source row {identity}')
+                continue
+            identities[identity] = content
             rows.append(data)
         self.cache[table] = rows
         return rows
@@ -397,7 +413,14 @@ class _Builder:
             warranty = _boolean(row.get('warranty'))
             if 'warranty' not in row and 'note' in row:
                 note = _fold(row.get('note'))
-                warranty = bool(re.match(r'(?:bao hanh|warranty)\b', note))
+                complete_notes = bool(re.search(
+                    r'(?:moi|tat ca) phieu bao hanh (?:deu|luon) ghi chu bao hanh|'
+                    r'phieu khong (?:ghi chu|co ghi chu) bao hanh (?:la|thi la) phieu khong bao hanh|'
+                    r'all warranty visits are marked warranty in notes', self.conventions))
+                if re.match(r'(?:bao hanh|warranty)\b', note):
+                    warranty = True
+                elif re.match(r'(?:khong bao hanh|no warranty)\b', note) or complete_notes:
+                    warranty = False
                 if warranty and _number(self.orders.loc[oid, 'order_total']) != 0:
                     raise _Invalid('conflicting_values', 'warranty visit note conflicts with nonzero ticket money')
             facts.append(dict(order_id=oid, plate=plate, model=model, warranty=warranty))
@@ -580,32 +603,83 @@ class _Builder:
             facts.append(dict(tradein_key=_key(oid, incoming, 'tradein'), order_id=oid, amount=amount, incoming_imei=incoming))
         return _unique(facts, ['order_id', 'incoming_imei'])
 
-    def lots(self, table, rows):
+    def import_scope(self, row):
+        source = row['_source_id']
+        return self.verified_sources.get(source, source), row['_sheet'], _text(row.get('import_id'))
+
+    def receipt_index(self):
         from src.plan.semantic import IMPORT_CANCELLED
-        facts = []
-        receipt_dates = {}
-        cancelled = set()
+        if self.import_receipts is not None:
+            return self.import_receipts
+        receipts = {}
         for source, bindings in self.roles.items():
-            if 'import_id' not in bindings.values() or not set(bindings.values()) & {'imported_at', 'date', 'import_status'}:
+            roles = set(bindings.values())
+            if 'import_id' not in roles or 'order_id' in roles or not roles & {'imported_at', 'date', 'import_status'}:
                 continue
             for receipt in self.load(source):
-                iid = _text(receipt.get('import_id'))
-                if iid and IMPORT_CANCELLED.search(_fold(receipt.get('import_status'))):
-                    cancelled.add(iid)
-                value = receipt.get('imported_at', receipt.get('date'))
-                if iid is None or _text(value) is None:
+                scope = self.import_scope(receipt)
+                if scope[2] is None:
                     continue
-                date = _date(value)
-                if iid in receipt_dates and receipt_dates[iid] != date:
-                    raise _Invalid('conflicting_values', 'import header dates disagree')
-                receipt_dates[iid] = date
+                fact = receipts.setdefault(scope, {'date': None, 'cancelled': None, 'header': False})
+                fact['header'] |= 'lot_id' not in roles
+                status = _text(receipt.get('import_status'))
+                if status is not None:
+                    cancelled = bool(IMPORT_CANCELLED.search(_fold(status)))
+                    if fact['cancelled'] is not None and fact['cancelled'] != cancelled:
+                        raise _Invalid('conflicting_values', 'same scoped import has conflicting cancellation state')
+                    fact['cancelled'] = cancelled
+                value = receipt.get('imported_at', receipt.get('date'))
+                if _text(value) is not None:
+                    date = _date(value)
+                    if fact['date'] is not None and fact['date'] != date:
+                        raise _Invalid('conflicting_values', 'same scoped import has conflicting receipt dates')
+                    fact['date'] = date
+        self.import_receipts = receipts
+        return receipts
+
+    def lot_receipt(self, row):
+        receipts = self.receipt_index()
+        own = self.import_scope(row)
+        candidates = [scope for scope, fact in receipts.items() if scope[2] == own[2] and (fact['date'] is not None or fact['cancelled'])]
+        source_headers = [scope for scope in candidates if scope[0] == own[0] and receipts[scope]['header']]
+        if own in source_headers:
+            chosen = own
+        elif source_headers:
+            if len(source_headers) != 1:
+                raise _Invalid('ambiguous_key', 'lot matches multiple import header sheets in its source')
+            chosen = source_headers[0]
+        elif own in candidates:
+            chosen = own
+        else:
+            matching_source = [scope for scope in candidates if scope[0] == own[0]]
+            candidates = matching_source or candidates
+            if len(candidates) != 1:
+                reason = 'ambiguous_key' if candidates else 'partial_values'
+                raise _Invalid(reason, 'lot must resolve to one source-scoped import receipt')
+            chosen = candidates[0]
+        local = receipts.get(own, {})
+        target = receipts[chosen]
+        if local.get('cancelled') is not None and target['cancelled'] is not None and local['cancelled'] != target['cancelled']:
+            raise _Invalid('conflicting_values', 'lot and matched import header disagree about cancellation')
+        if local.get('date') is not None and target['date'] is not None and local['date'] != target['date']:
+            raise _Invalid('conflicting_values', 'lot and matched import header disagree about receipt date')
+        return target
+
+    def lots(self, table, rows):
+        facts = []
         for row in rows:
             lot, import_id = _text(row.get('lot_id')), _text(row.get('import_id'))
             if lot is None or import_id is None:
                 raise _Invalid('partial_values', 'lot requires import and lot identity')
-            if import_id in cancelled:
-                continue
+            receipt = self.lot_receipt(row)
             ik = self.item(row)
+            scope = self.import_scope(row)
+            key = _key(scope, ik, lot)
+            self.lot_lookup.setdefault((ik, lot), set()).add(key)
+            self.lot_scopes[key] = scope
+            self.lot_items[key] = ik
+            if receipt['cancelled']:
+                continue
             qty = self.quantity(row, ik)
             if qty < 0:
                 raise _Invalid('conflicting_values', 'negative received lot quantity')
@@ -613,10 +687,7 @@ class _Builder:
             cost = price / self.factor(row, ik) if price is not None else None
             if cost is None and _text(row.get('import_amount')) is not None and qty:
                 cost = _number(row['import_amount']) / qty
-            key = _key(ik, lot, import_id)
-            self.lot_lookup.setdefault((ik, lot), set()).add(key)
-            recorded = row.get('imported_at', row.get('date'))
-            received = _date(recorded) if _text(recorded) is not None else receipt_dates.get(import_id)
+            received = receipt['date']
             if received is None:
                 raise _Invalid('partial_values', 'lot has no bound import receipt date')
             self.lot_receipts[key] = received
@@ -638,9 +709,18 @@ class _Builder:
                 matches = [(item, keys) for (item, lot), keys in self.lot_lookup.items() if lot == lot_id]
                 keys = set().union(*(keys for _, keys in matches))
                 ik = matches[0][0] if len(matches) == 1 else None
+            scope = self.import_scope(row)
+            if scope[2] is not None:
+                keys = {key for key in keys if self.lot_scopes[key][2] == scope[2]}
+            exact_scope = {key for key in keys if self.lot_scopes[key][:2] == scope[:2]}
+            source_scope = {key for key in keys if self.lot_scopes[key][0] == scope[0]}
+            keys = exact_scope or source_scope or keys
             if len(keys) != 1:
                 raise _Invalid('ambiguous_key' if keys else 'unmatched_foreign_key', 'allocation must resolve to exactly one imported lot')
             lot_key = next(iter(keys))
+            if lot_key not in self.lot_receipts:
+                raise _Invalid('unmatched_foreign_key', 'allocation refers to a cancelled import')
+            ik = self.lot_items[lot_key]
             receipt = self.lot_receipts[lot_key]
             if receipt > _date(self.orders.loc[oid, 'd']):
                 raise _Invalid('conflicting_values', 'lot allocation predates receipt')
@@ -800,9 +880,10 @@ def build_relations(src, roles, readme, orders, lines, item_labels, coded_items,
                      ('instalment_payments', b.repayments), ('tradeins', b.tradeins), ('lots', b.lots),
                      ('lot_sales', b.allocations), ('price_history', b.prices), ('expenses', b.expenses)]:
         b.run(name, fn)
-        keys = {'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
+        keys = {'invoice_extras': ['extra_key'], 'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
                 'devices': ['order_id', 'imei'], 'obligations': ['order_id'], 'instalment_schedules': ['order_id', 'installment_no'],
-                'instalment_payments': ['payment_key'], 'lots': ['lot_key'], 'price_history': ['ik', 'effective_at']}.get(name)
+                'instalment_payments': ['payment_key'], 'warranty_events': ['event_key'], 'lots': ['lot_key'],
+                'lot_sales': ['allocation_key'], 'expenses': ['expense_key'], 'price_history': ['ik', 'effective_at']}.get(name)
         if keys:
             b.finalize_unique(name, keys, ignore=('device_key',) if name == 'devices' else ())
     b.validate_price_chain()
