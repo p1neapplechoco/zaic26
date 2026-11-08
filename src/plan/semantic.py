@@ -112,7 +112,7 @@ def fold(v) -> str:
 
 
 def _rx_value(value):
-    if value is None or pd.isna(value):
+    if value is None or pd.isna(value) or isinstance(value, str) and not value.strip():
         return None
     key = str(int(value)) if isinstance(value, (bool, int, float, np.number)) and value in (0, 1) else str(value).strip().lower()
     if key not in {"true", "false", "1", "0"}:
@@ -630,6 +630,12 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     """id/name-keyed item attributes and unit factors from catalogs, conversion tables and README."""
     cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}, "cost": {}, "aliases": {}, "alias_targets": {}, "ambiguous_aliases": set(), "attributes": {}, "attribute_fields": set(), "attribute_errors": [], "attribute_basis": {}}
     canonical_names = set()
+    name_codes = {}
+    for table in tables:
+        frame = _resolve(src.data(table), roles[table])
+        if {"item_id", "item_name"} <= set(frame):
+            for code, name in frame[["item_id", "item_name"]].dropna().itertuples(index=False):
+                name_codes.setdefault(fold(name), set()).add(code)
 
     def put(kind, keys, value):
         for k in keys:
@@ -667,6 +673,8 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
                         v = _text(v)
                     for key in keys:
                         if key[1] is None:
+                            continue
+                        if key[0] == "nm" and len(name_codes.get(key[1], ())) > 1:
                             continue
                         values = cat["attributes"].setdefault(key, {})
                         if field in values and values[field] is not None and v is not None and _attribute_key(values[field]) != _attribute_key(v):

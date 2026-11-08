@@ -25,6 +25,7 @@ class NameIndex:
             item = [(n, k) for k, n in q("SELECT ik, label FROM item_labels") if n is not None]
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM lines") if n is not None and k is not None]
             if sem.coded_items:
+                item += [(k, k) for k, _ in q("SELECT ik, label FROM item_labels WHERE ik IS NOT NULL")]
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM lines WHERE ik IS NOT NULL")]
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
