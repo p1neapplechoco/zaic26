@@ -74,37 +74,41 @@ def require_dev_validation(run_id: str, validation: dict, min_precision: float =
     """Require compatible, fully recorded DEV evidence without infrastructure failures."""
     message = "DEV validation is missing, stale, incomplete, failed preparation/solving or below the precision gate; run DEV with these settings first"
 
+    count_keys = ("n", "expected_questions", "recorded_questions", "missing", "prepare_failed", "solve_failed",
+                  "correct", "wrong", "abstained")
+
     def complete(metrics):
-        keys = ("expected_questions", "recorded_questions", "missing", "prepare_failed", "solve_failed",
-                "correct", "wrong", "abstained")
-        if not isinstance(metrics, dict) or any(type(metrics.get(k)) is not int or metrics[k] < 0 for k in keys):
+        if not isinstance(metrics, dict) or any(type(metrics.get(k)) is not int or metrics[k] < 0 for k in count_keys):
             return False
-        n = metrics["expected_questions"]
-        for key in ("PA", "coverage", "precision"):
+        n, correct, wrong = metrics["n"], metrics["correct"], metrics["wrong"]
+        answered = correct + wrong
+        expected = {"PA": (correct - wrong) / n if n else None,
+                    "coverage": answered / n if n else None,
+                    "precision": correct / answered if answered else None}
+        for key, ratio in expected.items():
             value = metrics.get(key)
-            undefined = n == 0 or (key == "precision" and metrics["correct"] + metrics["wrong"] == 0)
-            if key not in metrics or (value is None and not undefined):
+            if key not in metrics or (ratio is None and value is not None):
                 return False
-            if value is not None and (not isinstance(value, (int, float)) or isinstance(value, bool)
-                                      or not math.isfinite(value)):
+            if ratio is not None and (not isinstance(value, (int, float)) or isinstance(value, bool)
+                                      or not math.isfinite(value)
+                                      or not math.isclose(value, ratio, rel_tol=1e-9, abs_tol=1e-12)):
                 return False
-        return (metrics["recorded_questions"] == n
+        return (metrics["expected_questions"] == metrics["recorded_questions"] == n
                 and metrics["missing"] == metrics["prepare_failed"] == metrics["solve_failed"] == 0
-                and metrics["correct"] + metrics["wrong"] + metrics["abstained"] == n)
+                and answered + metrics["abstained"] == n)
 
     if not isinstance(validation, dict):
         raise RuntimeError(message)
     identity = validation.get("identity")
-    precision = validation.get("precision")
     if (validation.get("format") != 2 or validation.get("run_id") != run_id
             or not isinstance(identity, dict) or identity.get("format") != 2
             or identity.get("run_id") != run_id
             or digest({k: v for k, v in identity.items() if k != "run_id"}) != run_id
             or not isinstance(identity.get("config"), dict) or not identity["config"]
             or validation.get("config") != identity["config"]
-            or not isinstance(precision, (int, float)) or isinstance(precision, bool)
-            or not math.isfinite(precision) or not min_precision <= precision <= 1
-            or not complete(validation)):
+            or not complete(validation)
+            or validation["correct"] + validation["wrong"] == 0
+            or validation["correct"] / (validation["correct"] + validation["wrong"]) < min_precision):
         raise RuntimeError(message)
     businesses = validation.get("business_ids")
     per_business = validation.get("per_business")
@@ -113,12 +117,13 @@ def require_dev_validation(run_id: str, validation: dict, min_precision: float =
             or len(set(businesses)) != len(businesses) or businesses != identity.get("business_ids")
             or not isinstance(questions, list) or not questions
             or validation["expected_questions"] != len(questions)
+            or any(type(validation.get(k)) is not int for k in ("expected_businesses", "prepared_businesses"))
             or validation.get("expected_businesses") != len(businesses)
             or validation.get("prepared_businesses") != len(businesses)
             or validation.get("business_preparation_failures") != {}
             or not isinstance(per_business, dict) or set(per_business) != set(businesses)
             or any(not complete(row) or row.get("prepared") is not True for row in per_business.values())):
         raise RuntimeError(message)
-    for key in ("expected_questions", "recorded_questions", "correct", "wrong", "abstained"):
+    for key in count_keys:
         if sum(row[key] for row in per_business.values()) != validation[key]:
             raise RuntimeError(message)

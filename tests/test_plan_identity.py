@@ -84,13 +84,15 @@ def test_public_preflight_rejects_unvalidated_or_changed_run(record):
         require_dev_validation("current", record)
 
 
-def _complete_validation():
+def _complete_validation(*, high_precision=False):
     from src.plan.run_identity import digest
 
-    manifest = {"format": 2, "config": {"n_samples": 3}, "business_ids": ["b1"], "questions": list(range(10))}
+    n = 100 if high_precision else 10
+    manifest = {"format": 2, "config": {"n_samples": 3}, "business_ids": ["b1"], "questions": list(range(n))}
     identity = {**manifest, "run_id": digest(manifest)}
-    metrics = {"expected_questions": 10, "recorded_questions": 10, "missing": 0, "prepare_failed": 0,
-               "solve_failed": 0, "correct": 9, "wrong": 1, "abstained": 0, "PA": 0.8, "precision": 0.9,
+    metrics = {"n": n, "expected_questions": n, "recorded_questions": n, "missing": 0, "prepare_failed": 0,
+               "solve_failed": 0, "correct": 99 if high_precision else 9, "wrong": 1, "abstained": 0,
+               "PA": 0.98 if high_precision else 0.8, "precision": 0.99 if high_precision else 0.9,
                "coverage": 1.0}
     return {"format": 2, "run_id": identity["run_id"], "identity": identity, "config": identity["config"],
             "business_ids": ["b1"], "expected_businesses": 1, "prepared_businesses": 1,
@@ -109,9 +111,8 @@ def test_public_preflight_accepts_complete_matching_validation_at_precision_boun
 def test_public_preflight_rejects_high_precision_incomplete_validation(change):
     from src.plan.run_identity import require_dev_validation
 
-    validation = _complete_validation()
+    validation = _complete_validation(high_precision=True)
     run_id = validation["run_id"]
-    validation["precision"] = 0.99
     if change == "legacy":
         validation = {"run_id": run_id, "precision": 0.99}
     elif change in {"missing", "prepare_failed", "solve_failed"}:
@@ -187,3 +188,96 @@ def test_public_preflight_does_not_impose_arbitrary_answer_coverage_threshold():
     validation.update(metrics)
     validation["per_business"]["b1"].update(metrics)
     require_dev_validation(validation["run_id"], validation)
+
+
+def test_public_preflight_rejects_claimed_precision_when_counts_prove_below_gate():
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    evidence = {"correct": 1, "wrong": 9, "PA": -0.8, "precision": 0.99}
+    validation.update(evidence)
+    validation["per_business"]["b1"].update(evidence)
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(validation["run_id"], validation)
+
+
+@pytest.mark.parametrize("scope", ["aggregate", "business"])
+@pytest.mark.parametrize("metric", ["PA", "coverage", "precision"])
+def test_public_preflight_rejects_metrics_inconsistent_with_counts(scope, metric):
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    target = validation if scope == "aggregate" else validation["per_business"]["b1"]
+    target[metric] = 0.99
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(validation["run_id"], validation)
+
+
+@pytest.mark.parametrize("field,value", [
+    ("n", True), ("n", 10.0), ("n", -1),
+    ("expected_businesses", True), ("expected_businesses", 1.0), ("expected_businesses", -1),
+    ("prepared_businesses", True), ("prepared_businesses", 1.0), ("prepared_businesses", -1),
+])
+def test_public_preflight_rejects_invalid_count_types_and_negative_counts(field, value):
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    validation[field] = value
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(validation["run_id"], validation)
+
+
+@pytest.mark.parametrize("scope", ["aggregate", "business"])
+def test_public_preflight_rejects_n_inconsistent_with_expected_questions(scope):
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    target = validation if scope == "aggregate" else validation["per_business"]["b1"]
+    target["n"] = 9
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(validation["run_id"], validation)
+
+
+@pytest.mark.parametrize("delta", [0.0, -1e-13, 1e-13])
+def test_public_preflight_uses_count_precision_at_boundary_with_roundoff_tolerance(delta):
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    for row in (validation, validation["per_business"]["b1"]):
+        for metric in ("PA", "coverage", "precision"):
+            row[metric] += delta
+    require_dev_validation(validation["run_id"], json.loads(json.dumps(validation)))
+
+
+@pytest.mark.parametrize("abstained_business", [False, True])
+def test_public_preflight_accepts_valid_business_ratios_without_business_precision_floor(abstained_business):
+    from src.plan.run_identity import digest, require_dev_validation
+
+    validation = _complete_validation()
+    validation["business_ids"] = ["b1", "b2"]
+    validation["identity"]["business_ids"] = ["b1", "b2"]
+    validation["run_id"] = validation["identity"]["run_id"] = digest({
+        k: v for k, v in validation["identity"].items() if k != "run_id"})
+    validation.update(expected_businesses=2, prepared_businesses=2)
+    row = validation["per_business"]["b1"]
+    row.update(n=1, expected_questions=1, recorded_questions=1, correct=0,
+               wrong=0 if abstained_business else 1, abstained=1 if abstained_business else 0,
+               PA=0.0 if abstained_business else -1.0, coverage=0.0 if abstained_business else 1.0,
+               precision=None if abstained_business else 0.0)
+    validation["per_business"]["b2"] = {**row, "n": 9, "expected_questions": 9, "recorded_questions": 9,
+                                        "correct": 9, "wrong": 0, "abstained": 0, "PA": 1.0,
+                                        "coverage": 1.0, "precision": 1.0}
+    if abstained_business:
+        validation.update(wrong=0, abstained=1, PA=0.9, coverage=0.9, precision=1.0)
+    require_dev_validation(validation["run_id"], validation)
+
+
+def test_public_preflight_rejects_consistent_evidence_below_precision_boundary():
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    metrics = {"correct": 8, "wrong": 2, "PA": 0.6, "precision": 0.8}
+    validation.update(metrics)
+    validation["per_business"]["b1"].update(metrics)
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(validation["run_id"], validation)
