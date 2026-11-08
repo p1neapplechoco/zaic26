@@ -41,9 +41,9 @@ One JSON object per question, executed over `datamate.norm.canon.canonical(biz)`
   `by: item` over items sold before the period, for "mặt hàng ế") · `stock_big` / `import_qty {unit}`
   (the big unit asked for) · `debt_age {agg: max}` · `price_effect {date, n}` (no `period`).
 
-Not implemented in v1 (the writer marks such questions `unsupported`): `net_profit` (no expenses
-table), `compare` together with `by`, `delivery_batches` with `where`, lot/expiry measures, debt in
-age buckets, `qty` converted to a bigger unit.
+Unsupported in this executor (write `unsupported`; never substitute another measure): `net_profit`, industry-specific measures without enabled templates, lot/expiry measures, debt in age buckets,
+`qty` converted to a bigger unit, `delivery_batches` with `where` or `by`, and `trend`/`gt`/`pct_vs` together with `by`.
+`pct_change`/`diff`/`share` support grouped values. Only enabled measures and comparisons may be used.
 
 ## Measures (rulebook section)
 Counted orders = not cancelled, not returned (§1); "all orders" = every status.
@@ -58,7 +58,7 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | qty | Σ `qty_base` over counted-order lines | `args.base_unit`: only items whose base unit is that unit (§3); service fee is not an item |
 | gross_profit | revenue − Σ qty × line `cost` | §5 |
 | net_profit | gross_profit − Σ expenses of the month | §5 |
-| unit_price | sale-line `unit_price` per base unit on day D, all statuses, before line discount | §5 "Giá bán X ngày D" |
+| unit_price | sale-line `unit_price` per base unit on day D, all statuses, before line discount | one exact item + day, type number, no args/group/compare; train-only §5 "Giá bán X ngày D" |
 | import_total | Σ import totals by import date, cancelled imports excluded | §5 |
 | avg_import_price | Σ import amount / Σ import qty (import unit) | §5 |
 | import_qty | Σ import qty | converted to the unit asked (`args.unit`) |
@@ -70,7 +70,7 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | expiring_value | pharmacy, at D (period `until` D, default today): Σ remaining stock × the lot's own import price per base unit over in-stock lots whose expiry is in D .. D + `args.n` days; no per-lot price in the data → abstain | §6 Nhà thuốc |
 | expiring_lots / expiring_items | # such lots / the items (list, sorted) | §6 Nhà thuốc |
 | nearest_expiry | `type: date`, `where item`: earliest expiry among that item's in-stock lots not yet expired at D ("YYYY-MM-DD") | §6 Nhà thuốc |
-| delivery_batches | # (order, batch) with delivery date in period | §6 VLXD |
+| delivery_batches | # distinct (order, batch) with delivery date in period and through as-of, returned orders retained | type number, no filters/args/group/compare; §6 VLXD |
 | price_effect | % change of qty in N days from D vs N days before D | §5 |
 | active_days | # distinct days with a counted order; `by: customer` → "Khách trung thành nhất" (walk-in excluded), `by: staff` → "Nhân viên, thợ chăm chỉ nhất" | §3 (public rows) |
 | voucher_total / points_total / ship_total | Σ positive voucher / redeemed-points / shipping money of counted invoices, by invoice date | Mẹ và bé §6 (public); goods revenue unchanged |
@@ -124,10 +124,12 @@ order (rulebook preamble).
 - `{kind: share, denom_where?}`: measure with `where` / the same measure and period with
   `denom_where` (default none: shop total incl. walk-in) × 100 (§1).
 - `{kind: pct_vs, where}`: `where` replaces the base's filters on the same fields, e.g. afternoon vs
-  morning: (A − B) / B × 100 with B = morning (§2).
+  morning: (A − B) / B × 100 with B = morning (§2). Type percent; scalar only; preserve filters on fields not replaced; zero B is an error.
 - `{kind: trend, periods: [...], direction: increasing|decreasing}` → boolean (strictly monotonic);
-  the spec has no `period`.
-- `{kind: gt, other: spec}` → boolean comparison of two values.
+  the spec has no `period`, `by`, `pick` or `having`; 2–12 chronological non-overlapping periods, equal adjacent values are false. Use unrounded values; missing coverage is not false.
+- `{kind: gt, other: spec}` → boolean strict comparison of two scalar unrounded values. Other is a complete numeric leaf plan with the same measure and args, no compare/group/list. Quantity/stock/unit-price comparisons require the same filters. Both leaves must pass field and rule guards. For import_qty, trend/gt/pct_vs require an explicit common args.unit.
+
+Output type and pick must agree: table requires by and table output; list accepts key/value output; count requires number; share requires percent. Scalar answers use k=1; request type list for k>1.
 
 ## Output formatting (§9)
 Money → integer đồng (round half up); percent → 2 dp; dates `YYYY-MM-DD`, month answers `YYYY-MM`;

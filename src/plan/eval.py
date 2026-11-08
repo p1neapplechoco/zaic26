@@ -6,7 +6,8 @@ from src.agent.llm import LLMClient
 from src.agent.runner import DEFAULT_GATE, question_category, read_jsonl, scored, summarize
 from src.evaluator import score_single_prediction
 from src.plan.pipeline import PlanConfig
-from src.plan.submit import current_records, make_pipeline, pending, plan, prepare
+from src.plan.run_identity import build_run_identity, save_run_identity
+from src.plan.submit import EXAMPLES, current_records, make_pipeline, pending, plan, prepare
 
 
 def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: str, out_path: Path,
@@ -16,15 +17,20 @@ def run_split(split_dir: Path, business_ids: list[str], base_url: str, model: st
     wanted = set(business_ids)
     questions = [q for q in read_jsonl(split_dir / "questions.jsonl") if q["business_id"] in wanted]
     gold = {a["id"]: a for a in read_jsonl(split_dir / "answers.jsonl")}
-    todo = pending(questions, out_path)
     llm = LLMClient(base_url, model)
+    model_info = llm.check_model() if hasattr(llm, "check_model") else {}
+    identity = build_run_identity(split_dir, questions, cfg, model, examples=EXAMPLES,
+                                  base_url=base_url, model_info=model_info, workers=workers)
+    save_run_identity(out_path, identity)
+    run_id = identity["run_id"]
+    todo = pending(questions, out_path, run_id)
     dbs, _ = prepare(split_dir, {q["business_id"] for q in todo}, work_dir, llm=llm)
     ready = [q for q in todo if q["business_id"] in dbs]
     if ready:
         pipe = make_pipeline(split_dir, dbs, work_dir, llm)
-        plan(pipe, ready, cfg, out_path, workers, gold=gold)
+        plan(pipe, ready, cfg, out_path, workers, gold=gold, run_id=run_id)
     ids = {q["id"] for q in questions}
-    records = [r for qid, r in current_records(out_path).items() if qid in ids]
+    records = [r for qid, r in current_records(out_path, run_id).items() if qid in ids]
     df = scored(records, DEFAULT_GATE)
     seen = set(df["id"]) if len(df) else set()
     # Real submissions abstain on questions that never produced a record (failed build, crashed solve).

@@ -91,6 +91,7 @@ DESC_ROLES = {
 
 # descriptions that vary in wording but name one role; checked after the exact table
 DESC_PATTERNS = [
+    (re.compile(r"^số tiền khách trả cho cả đơn\b"), "order_total"),
     (re.compile(r"^tổng tiền của cả phiếu\b"), "order_total"),
     (re.compile(r"^khách đã trả cho cả đơn\b"), "paid"),
     (re.compile(r"^khách còn nợ của cả đơn\b"), "debt_left"),
@@ -221,7 +222,7 @@ def conv_pairs(conventions: list[dict]) -> dict[str, str]:
     for c in conventions:
         for m in CONV_PAIR.finditer(c["text"]):
             d = norm(m[2])
-            if role := CONV_ROLES.get(d) or DESC_ROLES.get(d):
+            if role := CONV_ROLES.get(d) or desc_role(d):
                 out[norm(m[1])] = role
     return out
 
@@ -245,6 +246,8 @@ def _descs(readme: dict, file: str | None) -> dict[str, str]:
 
 def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, str]) -> dict[str, dict[str, str]]:
     conv = conv_pairs(readme["conventions"])
+    order_heads = {norm(m[1]) for c in readme["conventions"]
+                   for m in re.finditer(r"các dòng cùng \*\*([^*]+)\*\* là một đơn", c["text"].lower())}
     result = {}
     for table, cols in tables.items():
         descs = _descs(readme, sources.get(table))
@@ -257,6 +260,19 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
             if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
                 cv = None
             raw[c] = by_desc[c] or cv or by_name[c]
+        # Short handwritten sales headers are meaningful together, not in unrelated side books.
+        sales = bool(set(raw.values()) & {"qty", "qty_base", "amount"}) and (
+            bool(ITEM_ROLES & set(raw.values())) or any(_plain(c) == "hang" for c in cols)) and not has_imp
+        if sales:
+            short = {"ngay": "ordered_at", "hang": "item_name", "khach": "customer_name", "gia": "unit_price",
+                     "bot": "order_discount", "khach tra": "order_total"}
+            for c in cols:
+                raw[c] = raw[c] or short.get(_plain(c))
+                if norm(c) in order_heads and not by_desc[c]:
+                    raw[c] = "order_id"
+        elif ITEM_ROLES & set(raw.values()) and not has_imp:
+            for c in cols:
+                raw[c] = raw[c] or {"ghi tat": "alias_names", "loai": "item_group"}.get(_plain(c))
         kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
         generic = {**GENERIC[kind], **IMPORT_GENERIC} if has_imp else GENERIC[kind]
         roles = {}

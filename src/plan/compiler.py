@@ -74,6 +74,21 @@ def _need(sem: Semantic, f: str | None):
 
 def available(sem: Semantic, measure: str, where: list, by: str | None):
     """Unanswerable when the shop does not record what the plan asks about; ExecError when the plan cannot run here."""
+    if measure == "delivery_batches":
+        if where or by is not None:
+            raise ExecError("delivery_batches supports no filters or grouping")
+        if sem.profile.get("deliveries_unreadable"):
+            raise ExecError("delivery_batches source is unreadable")
+        if measure not in sem.profile.get("measures", []):
+            raise Unanswerable("shop does not record delivery batches")
+        return
+    if measure == "unit_price":
+        if sem.no_items:
+            raise Unanswerable("shop does not record order lines")
+        if by is not None or len(where) != 1 or where[0]["field"] != "item" or where[0].get("op", "eq") != "eq":
+            raise ExecError("unit_price needs one item filter and no grouping")
+        if measure not in sem.profile.get("measures", []):
+            raise Unanswerable("shop does not record sale-line unit prices")
     if measure in IMPORT:
         return _available_import(sem, measure, where, by)
     if measure in STOCK:
@@ -225,11 +240,8 @@ def _base_units(sem: Semantic, unit, trace) -> list:
 
 
 def _profit(sem: Semantic, cond_sql: str, params: list, trace) -> str:
-    """Gross profit SQL: the cost written on the sale lines, else the catalogue cost per base unit (rulebook §5 Giá vốn)."""
-    n, on_line, in_catalog = run(sem, Query(f"SELECT count(*), count(cost), count(base_cost) FROM lines WHERE {cond_sql}", params),
-                                 trace=trace)[0]
-    if on_line == 0 and in_catalog == n and n:
-        return "coalesce(sum(amount - qty_base * base_cost), 0)"
+    """Gross profit uses only the cost written on each sale line (rulebook §5 Giá vốn)."""
+    n, on_line = run(sem, Query(f"SELECT count(*), count(cost) FROM lines WHERE {cond_sql}", params), trace=trace)[0]
     if on_line == 0 and n:
         raise Unanswerable("shop does not record cost")
     if on_line < n:
@@ -378,13 +390,47 @@ def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Sem
     for w in where:
         sql, ps = _cond(w, names)
         conds.append((f"ik IN (SELECT ik FROM lines WHERE {sql})", ps) if w["field"] == "item_group" else (sql, ps))
+    if measure == "stock_value":
+        missing = _select("count(*)", src, conds + [("stock > 0 AND cost IS NULL", [])], None, pre)
+        if run(sem, missing, trace=trace)[0][0]:
+            raise ExecError("some selected positive-stock items have no cost")
     total = "sum(CASE WHEN stock > 0 THEN stock * cost END)" if measure == "stock_value" else "sum(stock)"
     return _select(f"CASE WHEN bool_or(stock IS NULL) THEN NULL ELSE coalesce({total}, 0) END", src, conds, by, pre)
+
+
+def _unit_price(where, rng, sem, names, as_of, trace):
+    start, end = rng
+    if start is None or start != end:
+        raise ExecError("unit_price needs one day")
+    conds = [("d = ? AND d <= ? AND NOT service", [start, as_of]), *[_cond(w, names) for w in where]]
+    # The recorded price is before discounts and in the line's selling unit. Cancel/return statuses are included.
+    price = "CASE WHEN qty IS NOT NULL AND qty <> 0 AND qty_base IS NOT NULL AND qty_base / qty > 0 THEN round(unit_price * qty / qty_base, 9) END"
+    probe = _select(f"count(*), count(unit_price), count({price}), count(DISTINCT {price}), min({price})", "lines", conds, None)
+    n, prices, converted, distinct, value = run(sem, probe, trace=trace)[0]
+    if not n:
+        raise Unanswerable("no recorded sale price for this item on this day")
+    if prices != n:
+        raise ExecError("some selected sale lines have no unit_price")
+    if converted != n:
+        raise ExecError("unit_price has no valid conversion to the base unit")
+    if distinct != 1 or value is None or value < 0:
+        raise ExecError("unit_price has conflicting or invalid recorded prices")
+    return _select(f"min({price})", "lines", conds, None)
 
 
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by)
+    if measure == "unit_price":
+        if args:
+            raise ExecError("unit_price takes no args")
+        return _unit_price(where, rng, sem, names, as_of, trace)
+    if measure == "delivery_batches":
+        if args:
+            raise ExecError("delivery_batches takes no args")
+        start, end = rng
+        conds = [("d <= ?", [min(end, as_of)])] + ([("d >= ?", [start])] if start is not None else [])
+        return _select("count(DISTINCT (order_id, batch_id))", "deliveries", conds, None)
     if measure in DEBT:
         return _debt(measure, args, where, rng, by, sem, names, as_of, trace)
     if measure in STOCK:

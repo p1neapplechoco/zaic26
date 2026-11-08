@@ -88,7 +88,29 @@ def test_build_metadata_validates_verifies_and_links(ledger, tmp_path):
     assert "order_key: so_ban_hang.STT" in rec["card"] and "⚠" in rec["card"]
     found = EntityLinks(rec["entities"]).annotate(["thang 3 cu sac nhanh 25w samsung ban duoc bao nhieu"], [])
     assert [e["name"] for e in found] == ["Củ sạc nhanh 25W Samsung"]
-    assert build_metadata("biz_l", dbs["biz_l"], "", llm, out, log=lambda s: None) == rec and llm.calls == 2
+    assert build_metadata("biz_l", dbs["biz_l"], (root / "data/biz_l/README.md").read_text(), llm,
+                          out, log=lambda s: None) == rec and llm.calls == 2
+
+
+@pytest.mark.parametrize("change", ["readme", "source", "legacy"])
+def test_metadata_cache_rejects_changed_inputs(ledger, tmp_path, change):
+    root, dbs = ledger
+    out = tmp_path / "meta" / "biz_l.json"
+    llm = ScriptedLLM([json.dumps(LLM_JSON, ensure_ascii=False)])
+    readme = (root / "data/biz_l/README.md").read_text()
+    before = build_metadata("biz_l", dbs["biz_l"], readme, llm, out, log=lambda s: None)
+    if change == "readme":
+        readme += "\nAdditional source convention.\n"
+    elif change == "source":
+        sales = root / "data/biz_l/so_ban_hang.csv"
+        sales.write_text(sales.read_text().replace("250000", "350000"))
+        build_business_db(sales.parent, dbs["biz_l"].parent, root / "calendar.csv")
+    else:
+        before.pop("fingerprint", None)
+        out.write_text(json.dumps(before, ensure_ascii=False))
+    after = build_metadata("biz_l", dbs["biz_l"], readme, llm, out, log=lambda s: None)
+    assert llm.calls == 2
+    assert after.get("fingerprint") and after.get("fingerprint") != before.get("fingerprint")
 
 
 def test_failed_build_is_not_cached_and_retried(ledger, tmp_path):

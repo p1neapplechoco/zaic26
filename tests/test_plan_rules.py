@@ -146,7 +146,7 @@ def test_public_changed_rows_listed():
 @needs_public
 def test_public_rulebook_enables_reviewed_measures():
     # the public rulebook has no "Giá nhập bình quân" and no "Tồn theo đơn vị lớn" row, so those measures stay off
-    assert enabled_measures(PUB) == ENABLED_MEASURES - {"avg_import_price", "stock_big"}
+    assert enabled_measures(PUB) == ENABLED_MEASURES - {"avg_import_price", "stock_big", "unit_price"}
     assert "import_count" in enabled_measures(PUB) and "import_count" not in enabled_measures(TRAIN)
 
 
@@ -155,5 +155,5 @@ def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB
     # debt_left, debt_age, debt_collected do not read the period row (§4 dates by order day up to X, or by payment day)
-    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", *IMPORT - {"avg_import_price"}}
+    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", "delivery_batches", *IMPORT - {"avg_import_price"}}
     assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))

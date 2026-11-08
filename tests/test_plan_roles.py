@@ -35,6 +35,26 @@ def test_generic_roles_by_table_kind():
     assert roles["orders"]["Giảm giá"] == "order_discount"
 
 
+def test_short_sales_columns_use_table_context_and_readme_order_convention():
+    readme = _readme(conventions="- **Đơn**: các dòng cùng **STT** là một đơn; khách lặp lại ở mọi dòng.\n"
+                     "- **Khách trả** là số tiền khách trả cho cả đơn, không phải của dòng.\n")
+    roles = column_roles(readme, {
+        "sales": ["Ngày", "STT", "Khách", "Hàng", "SL", "Giá", "Thành tiền", "Bớt", "Khách trả"],
+        "unrelated": ["Ngày", "Khách", "Giá", "STT"],
+    }, {})
+    assert roles["sales"] == dict(zip(
+        ["Ngày", "STT", "Khách", "Hàng", "SL", "Giá", "Thành tiền", "Bớt", "Khách trả"],
+        ["ordered_at", "order_id", "customer_name", "item_name", "qty", "unit_price", "amount", "order_discount", "order_total"],
+    ))
+    assert roles["unrelated"] == {"STT": "line_no"}
+
+
+def test_short_catalog_columns_resolve_abbreviations_and_groups():
+    roles = column_roles(_readme(), {"catalog": ["Ghi tắt", "Tên hàng", "Loại"], "other": ["Ghi tắt", "Loại"]}, {})
+    assert roles["catalog"] == {"Ghi tắt": "alias_names", "Tên hàng": "item_name", "Loại": "item_group"}
+    assert roles["other"] == {}
+
+
 CONV_README = """# Shop
 
 ## Quy ước

@@ -19,12 +19,15 @@ echo "[predict.sh] Starting DataMate inference pipeline..."
 echo "[predict.sh] Input directory: ${DATA_DIR}"
 echo "[predict.sh] Result directory: ${RESULT_DIR}"
 
-# Run inference agent
-# The OpenAI-compatible vLLM server (VLLM_BASE_URL, default http://localhost:8000/v1) must serve the model under the name
-# in MODEL_NAME (default "gemma"), e.g. `vllm serve google/gemma-4-12B-it --served-model-name gemma`.
-python3 -m src.plan.submit \
+# MODEL_PATH starts local weights with network access disabled; otherwise use an existing local vLLM endpoint.
+# MODEL_NAME defaults to gemma; TENSOR_PARALLEL_SIZE defaults to the target's two GPUs.
+PLAN_ARGS=()
+if [[ "${PLAN_STUB:-0}" == "1" ]]; then
+    PLAN_ARGS+=(--stub)
+fi
+python3 -m src.plan.launch \
     --data-dir "${DATA_DIR}" \
     --output "${RESULT_DIR}/submission.jsonl" \
-    --log-dir "${LOG_DIR}" ${PLAN_STUB:+--stub}
+    --log-dir "${LOG_DIR}" "${PLAN_ARGS[@]}"
 
 echo "[predict.sh] Finished successfully. Output generated at ${RESULT_DIR}/submission.jsonl"

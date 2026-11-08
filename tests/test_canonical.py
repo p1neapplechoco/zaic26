@@ -45,6 +45,11 @@ def test_serial_needs_permission():
     ("Đã hoàn hàng", "returned"), ("hàng trả về", "returned"), ("trả lại", "returned"),
     ("Đang giao hàng", "shipping"), ("Không giao được", "cancelled"), ("Đang hoạt động", "unknown"),
     ("Khách trả", "returned"), ("Khách trả tiền mặt", "unknown"),
+    ("kiểm tra lại tuần sau", "unknown"), ("kiểm tra hàng trước khi giao", "unknown"),
+    ("khách trả lại hàng", "returned"), ("khach tra lai hang", "returned"),
+    ("trả lại tiền thừa cho khách", "unknown"), ("khách trả tiền rồi", "unknown"),
+    ("khách tra lai hang", "returned"), ("tra lai hang bị lỗi", "returned"),
+    ("kiểm tra lai tuần sau", "unknown"), ("kiem tra lại hàng trước khi giao", "unknown"),
 ])
 def test_map_status(raw, state):
     assert map_status(raw) == state

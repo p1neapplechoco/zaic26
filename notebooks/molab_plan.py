@@ -136,7 +136,15 @@ def _(DEPS_READY):
 
 @app.cell
 def _(ROOT, os):
+    from src.plan.launch import pinned_model_settings
+
     MODEL_ID = os.environ.get("MODEL_ID", "google/gemma-4-12B-it")
+    MODEL_SETTINGS = pinned_model_settings(MODEL_ID, os.environ.get("MODEL_REVISION"),
+                                           os.environ.get("TOKENIZER_REVISION"))
+    MODEL_ID, MODEL_ALIAS = MODEL_SETTINGS["root"], MODEL_SETTINGS["alias"]
+    for _key, _field in (("MODEL_REVISION", "revision"), ("TOKENIZER_REVISION", "tokenizer_revision")):
+        if MODEL_SETTINGS[_field]:
+            os.environ[_key] = MODEL_SETTINGS[_field]
     OUTPUT_REPO = os.environ.get("OUTPUT_REPO", "pineapplechoco/zaic26-molab-plan")
     WORKERS = int(os.environ.get("WORKERS", "32"))
     RUN_DEV = os.environ.get("RUN_DEV", "1") == "1"
@@ -144,7 +152,8 @@ def _(ROOT, os):
     RUN_PUBLIC = os.environ.get("RUN_PUBLIC", "1") == "1"
     PUBLIC_LIMIT = os.environ.get("PUBLIC_LIMIT", "")
     VLLM_PORT = 8000
-    MAX_MODEL_LEN = 32768
+    MAX_MODEL_LEN = int(os.environ.get("MAX_MODEL_LEN", "32768"))
+    os.environ["MAX_MODEL_LEN"] = str(MAX_MODEL_LEN)
     BASE_URL = f"http://localhost:{VLLM_PORT}/v1"
 
     DATA = ROOT / "data"
@@ -162,7 +171,9 @@ def _(ROOT, os):
         DATA,
         LOCAL,
         MAX_MODEL_LEN,
+        MODEL_ALIAS,
         MODEL_ID,
+        MODEL_SETTINGS,
         OUTPUT_REPO,
         PUBLIC_LIMIT,
         RUN_DEV,
@@ -185,7 +196,8 @@ def _(OUTPUT_REPO, WORK, os):
     hf = HfApi(token=_token)
     hf.create_repo(OUTPUT_REPO, private=True, exist_ok=True, repo_type="model")
     if [f for f in hf.list_repo_files(OUTPUT_REPO) if f != ".gitattributes"]:
-        snapshot_download(OUTPUT_REPO, local_dir=str(WORK), token=_token)
+        snapshot_download(OUTPUT_REPO, local_dir=str(WORK), token=_token,
+                          ignore_patterns=["holdout*.json*", "**/holdout*.json*"])
         print("restored previous progress from", OUTPUT_REPO)
     _last = {"t": 0.0}
 
@@ -195,7 +207,8 @@ def _(OUTPUT_REPO, WORK, os):
             return
         try:
             hf.upload_folder(repo_id=OUTPUT_REPO, folder_path=str(WORK), commit_message=message,
-                             ignore_patterns=[".gitignore", "**/*.tmp*", "**/.cache/**"])
+                             ignore_patterns=[".gitignore", "**/*.tmp*", "**/.cache/**",
+                                              "holdout*.json*", "**/holdout*.json*"])
             _last["t"] = _time.time()
         except Exception as e:  # a failed upload must not kill a long run; the next sync retries
             print(f"sync failed ({type(e).__name__}: {e}); will retry")
@@ -227,7 +240,7 @@ def _(DATA, URLS):
 
 
 @app.cell
-def _(BASE_URL, MAX_MODEL_LEN, MODEL_ID, VLLM_PORT, WORK, os, subprocess, sys):
+def _(BASE_URL, MAX_MODEL_LEN, MODEL_ALIAS, MODEL_ID, MODEL_SETTINGS, VLLM_PORT, WORK, os, subprocess, sys):
     import signal
     import time as _t
     import urllib.request as _req
@@ -248,11 +261,13 @@ def _(BASE_URL, MAX_MODEL_LEN, MODEL_ID, VLLM_PORT, WORK, os, subprocess, sys):
             except subprocess.TimeoutExpired:
                 os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
 
-    # src/plan talks to the model as "gemma" (submit.py --model default).
+    # The alias identifies both pinned revisions, so a stale healthy service fails model preflight.
     _cmd = [sys.executable, "-m", "vllm.entrypoints.cli.main", "serve", MODEL_ID,
-            "--served-model-name", "gemma", "--port", str(VLLM_PORT), "--max-model-len", str(MAX_MODEL_LEN),
+            "--served-model-name", MODEL_ALIAS, "--port", str(VLLM_PORT), "--max-model-len", str(MAX_MODEL_LEN),
             "--gpu-memory-utilization", "0.85", "--max-num-seqs", "64", "--enable-prefix-caching",
             "--reasoning-parser", "gemma4"]
+    if MODEL_SETTINGS["revision"]:
+        _cmd += ["--revision", MODEL_SETTINGS["revision"], "--tokenizer-revision", MODEL_SETTINGS["tokenizer_revision"]]
     SERVER = None
     if not _healthy():
         _env = os.environ.copy()
@@ -269,24 +284,29 @@ def _(BASE_URL, MAX_MODEL_LEN, MODEL_ID, VLLM_PORT, WORK, os, subprocess, sys):
                 stop_server(SERVER)
                 raise TimeoutError("vLLM not healthy after 40 min")
             _t.sleep(10)
-        print(f"vLLM serving {MODEL_ID} as 'gemma' ({_t.time() - _t0:.0f}s)")
-    LLM = LLMClient(BASE_URL, "gemma")
+        print(f"vLLM serving {MODEL_ID} as {MODEL_ALIAS} ({_t.time() - _t0:.0f}s)")
+    LLM = LLMClient(BASE_URL, MODEL_ALIAS)
+    print("verified model:", LLM.check_model(MODEL_ID))
     print("smoke test:", LLM.chat([{"role": "user", "content": "Trả lời đúng một từ: thủ đô Việt Nam?"}],
                                   max_tokens=16)["content"])
     return LLM, SERVER, stop_server
 
 
 @app.cell
-def _(BASE_URL, LOCAL, ROOT, RUN_DEV, TRAIN_DIR, WORK, WORKERS, json_mod, sync):
+def _(BASE_URL, LOCAL, MODEL_ALIAS, ROOT, RUN_DEV, TRAIN_DIR, WORK, WORKERS, json_mod, sync):
     from src.plan.eval import run_split
     from src.plan.pipeline import PlanConfig
 
     SPLITS = json_mod.loads((ROOT / "src" / "plan" / "splits.json").read_text())
     DEV_SUMMARY = None
     if RUN_DEV:
-        DEV_SUMMARY = run_split(TRAIN_DIR, SPLITS["dev"], BASE_URL, "gemma", WORK / "dev.jsonl", PlanConfig(),
+        DEV_SUMMARY = run_split(TRAIN_DIR, SPLITS["dev"], BASE_URL, MODEL_ALIAS, WORK / "dev.jsonl", PlanConfig(),
                                 LOCAL / "plan_work" / "train", workers=WORKERS)
         DEV_SUMMARY.to_csv(WORK / "dev_summary.csv")
+        _identity = json_mod.loads((WORK / "dev.run.json").read_text())
+        (WORK / "dev_validation.json").write_text(json_mod.dumps({
+            "run_id": _identity["run_id"], "precision": float(DEV_SUMMARY.loc["all", "precision"]),
+            "PA": float(DEV_SUMMARY.loc["all", "PA"])}))
         sync(force=True, message="plan DEV")
         print("DEV\n", DEV_SUMMARY.to_string())
     return DEV_SUMMARY, PlanConfig, SPLITS, run_split
@@ -300,12 +320,12 @@ def _():
 
 
 @app.cell
-def _(BASE_URL, DEV_SUMMARY, LOCAL, PlanConfig, RUN_HOLDOUT, SPLITS, TRAIN_DIR, WORK, WORKERS, run_split, sync):
+def _(BASE_URL, DEV_SUMMARY, LOCAL, MODEL_ALIAS, PlanConfig, RUN_HOLDOUT, SPLITS, TRAIN_DIR, WORK, WORKERS, run_split, sync):
     _ = DEV_SUMMARY  # run after DEV
     HOLDOUT_SUMMARY = None
     if RUN_HOLDOUT:
         # HOLDOUT is read in aggregate only: per-question records stay under local/ and are never uploaded.
-        _df = run_split(TRAIN_DIR, SPLITS["holdout"], BASE_URL, "gemma", LOCAL / "holdout.jsonl", PlanConfig(),
+        _df = run_split(TRAIN_DIR, SPLITS["holdout"], BASE_URL, MODEL_ALIAS, LOCAL / "holdout.jsonl", PlanConfig(),
                         LOCAL / "plan_work" / "train", workers=WORKERS)
         HOLDOUT_SUMMARY = _df.loc[["all"]] if "all" in _df.index else _df
         HOLDOUT_SUMMARY.to_csv(WORK / "holdout_summary.csv")
@@ -315,19 +335,30 @@ def _(BASE_URL, DEV_SUMMARY, LOCAL, PlanConfig, RUN_HOLDOUT, SPLITS, TRAIN_DIR, 
 
 
 @app.cell
-def _(HOLDOUT_SUMMARY, LLM, LOCAL, PUBLIC_DIR, PUBLIC_LIMIT, RUN_PUBLIC, WORK, WORKERS, json_mod, sync):
+def _(BASE_URL, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PUBLIC_DIR, PUBLIC_LIMIT, RUN_PUBLIC, SPLITS, TRAIN_DIR,
+      PlanConfig, WORK, WORKERS, json_mod, sync):
     _ = HOLDOUT_SUMMARY  # run after HOLDOUT
     from collections import Counter
 
     from src.plan import submit
+    from src.plan.run_identity import build_run_identity, require_dev_validation
 
     PUBLIC_OUT = WORK / "public" / "submission.jsonl"
     if RUN_PUBLIC:
+        _dev_qs = [json_mod.loads(l) for l in (TRAIN_DIR / "questions.jsonl").read_text().splitlines() if l.strip()]
+        _dev_qs = [q for q in _dev_qs if q["business_id"] in SPLITS["dev"]]
+        _identity = build_run_identity(TRAIN_DIR, _dev_qs, PlanConfig(), MODEL_ALIAS, examples=submit.EXAMPLES,
+                                       base_url=BASE_URL, model_info=LLM.check_model(), workers=WORKERS)
+        _validation = WORK / "dev_validation.json"
+        require_dev_validation(_identity["run_id"], json_mod.loads(_validation.read_text()) if _validation.exists() else {})
         _argv = ["--data-dir", str(PUBLIC_DIR), "--output", str(PUBLIC_OUT), "--log-dir", str(WORK / "public" / "logs"),
-                 "--work-dir", str(LOCAL / "plan_work" / "public"), "--workers", str(WORKERS)]
+                 "--work-dir", str(LOCAL / "plan_work" / "public"), "--workers", str(WORKERS), "--base-url", BASE_URL,
+                 "--model", MODEL_ALIAS]
         if PUBLIC_LIMIT:
             _argv += ["--limit", PUBLIC_LIMIT]
         _rc = submit.main(_argv, llm=LLM)
+        if _rc:
+            raise RuntimeError(f"public inference failed with exit code {_rc}")
         _lines = [json_mod.loads(l) for l in PUBLIC_OUT.read_text(encoding="utf-8").splitlines()]
         print(f"submit exit {_rc}; {len(_lines)} lines; types:", dict(Counter(l["type"] for l in _lines)))
         sync(force=True, message="plan public submission")

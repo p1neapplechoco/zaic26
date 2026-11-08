@@ -199,6 +199,9 @@ STATUS_RULES = [
 
 def map_status(value) -> str:
     t = fold(value)
+    # Inspection and change-money phrases are not goods returns, including mixed-accent notes.
+    t = re.sub(r"\bkiem tra\b", "kiem xem", t)
+    t = re.sub(r"\btra lai tien thua\b", "tien thua", t)
     if t == "khach tra":
         return "returned"
     for state, keys in STATUS_RULES:

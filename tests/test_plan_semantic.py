@@ -4,6 +4,8 @@ from pathlib import Path
 
 import pytest
 
+from src.agent.metadata import metadata_fingerprint
+
 from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import build_semantic, load_semantic
 
@@ -59,7 +61,7 @@ BAD = {"measures": {"line_revenue": "banhang.Thành tiền"}}
 def test_metadata_card_remaps_failed_roles(tiny_source, tmp_path):
     db = tiny_source("biz_card", "BanHang.csv", CARD_ROWS, CARD_README)
     (tmp_path / "cards").mkdir()
-    (tmp_path / "cards" / "biz_card.json").write_text(json.dumps({"metadata": GOOD}), encoding="utf-8")
+    (tmp_path / "cards" / "biz_card.json").write_text(json.dumps({"metadata": GOOD, "fingerprint": metadata_fingerprint(db, CARD_README)}), encoding="utf-8")
     sem = build_semantic("biz_card", db, CARD_README, tmp_path, metadata_dir=tmp_path / "cards")
     assert sem.status == "ok", sem.checks
     assert sem.connect().execute("SELECT sum(amount) FROM lines").fetchone()[0] == 45000
@@ -70,7 +72,7 @@ def test_metadata_canonical_status_keeps_cancelled_orders_excluded(tiny_source, 
     db = tiny_source("biz_status_card", "BanHang.csv", rows, CARD_README)
     (tmp_path / "cards").mkdir()
     card = {**GOOD, "status": {"column": "banhang._status"}}
-    (tmp_path / "cards" / "biz_status_card.json").write_text(json.dumps({"metadata": card}), encoding="utf-8")
+    (tmp_path / "cards" / "biz_status_card.json").write_text(json.dumps({"metadata": card, "fingerprint": metadata_fingerprint(db, CARD_README)}), encoding="utf-8")
     sem = build_semantic("biz_status_card", db, CARD_README, tmp_path, metadata_dir=tmp_path / "cards")
     assert sem.status == "ok", sem.checks
     with sem.connect() as con:
@@ -87,7 +89,11 @@ def test_multiple_unmerged_sales_sources_fail_instead_of_dropping_one(tiny_sourc
     assert any(c["name"] == "source_coverage" and not c["passed"] for c in sem.checks)
 
 
-def test_repair_ticket_rows_need_no_order_id_or_item_lines(tiny_source, tmp_path):
+@pytest.mark.parametrize("intro", [
+    "Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu, không ghi tên khách.",
+    "Mỗi dòng là một phiếu sửa xe.",
+])
+def test_repair_ticket_rows_need_no_order_id_or_item_lines(tiny_source, tmp_path, intro):
     readme = """# Shop
 Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu, không ghi tên khách.
 ## Cột trong `Repairs.csv`
@@ -98,6 +104,7 @@ Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu,
 - **Tiền**: tổng tiền cả phiếu
 - **Ghi chú**: ghi chú
 """
+    readme = readme.replace("Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu, không ghi tên khách.", intro)
     row = {"Ngày": "01/06/2026", "Xe": "Wave 01", "Làm gì": "Sửa xe", "Thợ": "An", "Tiền": 50000, "Ghi chú": ""}
     rows = [row, row, {**row, "Ngày": "02/06/2026", "Tiền": 0, "Ghi chú": "Bảo hành"}]
     db = tiny_source("biz_tickets", "Repairs.csv", rows, readme)
@@ -108,6 +115,79 @@ Mỗi dòng một lượt xe vào sửa (một phiếu), không ghi mã phiếu,
         assert con.execute("SELECT count(*), count(DISTINCT order_id) FROM orders").fetchone() == (3, 3)
         assert con.execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 100000
     assert "qty" not in sem.profile["measures"]
+    assert sem.profile["ticket_ledger"] is True
+
+
+def test_inspection_notes_keep_ticket_revenue_and_true_returns_are_excluded(tiny_source, tmp_path):
+    readme = """# Shop
+Mỗi dòng một lượt xe vào sửa (một phiếu).
+## Cột trong `Repairs.csv`
+- **Ngày**: ngày sửa
+- **Xe**: dòng xe và biển số ghi chung một ô
+- **Làm gì**: các việc đã làm cho xe, nhiều việc ghi chung một ô
+- **Tiền**: tổng tiền cả phiếu
+- **Ghi chú**: ghi chú
+"""
+    notes = ["kiểm tra lại tuần sau", "khách trả tiền mặt", "khách trả lại hàng", "hủy phiếu", "Bảo hành"]
+    rows = [{"Ngày": "01/06/2026", "Xe": f"Wave {i}", "Làm gì": "Sửa xe", "Tiền": amount, "Ghi chú": note}
+            for i, (note, amount) in enumerate(zip(notes, [50000, 60000, 70000, 80000, 0]))]
+    db = tiny_source("repair_notes", "Repairs.csv", rows, readme)
+    sem = build_semantic("repair_notes", db, readme, tmp_path)
+    assert sem.status == "ok", sem.checks
+    with sem.connect() as con:
+        assert con.execute("SELECT count(*) FROM orders WHERE counted").fetchone()[0] == 3
+        assert con.execute("SELECT sum(amount) FROM lines WHERE counted").fetchone()[0] == 110000
+
+
+def test_profit_profile_requires_sale_line_cost(cost_sem):
+    assert "gross_profit" not in cost_sem("catalog").profile["measures"]
+    assert "gross_profit" in cost_sem("line").profile["measures"]
+    assert "gross_profit" in cost_sem("partial").profile["measures"]
+
+
+def test_ordinary_sales_are_not_repair_ticket_ledgers(tiny_sem):
+    assert tiny_sem.profile["ticket_ledger"] is False
+
+
+def test_readme_sequence_order_ids_restart_inside_monthly_workbook(tmp_path):
+    import pandas as pd
+
+    from src.agent.data_layer import build_business_db
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "source"
+    biz.mkdir()
+    readme = """# Shop
+## Quy ước
+- **Đơn**: các dòng cùng **STT** là một đơn; khách lặp lại ở mọi dòng.
+"""
+    with pd.ExcelWriter(biz / "Ledger.xlsx") as writer:
+        pd.DataFrame([{"Tên hàng": "Tea", "Giá bán": 100}]).to_excel(writer, sheet_name="Catalog", index=False)
+        for month in (1, 2):
+            rows = [{"Ngày": f"01/{month:02d}/2026", "STT": 1, "Khách": "An", "Hàng": item,
+                     "SL": 1, "Giá": amount, "Thành tiền": amount} for item, amount in [("Tea", 100), ("Cake", 200)]]
+            pd.DataFrame(rows).to_excel(writer, sheet_name=f"T{month}-2026", index=False)
+    _write_calendar(tmp_path / "calendar.csv")
+    db = build_business_db(biz, tmp_path / "cache", tmp_path / "calendar.csv")
+    sem = build_semantic("sequence_shop", db, readme, tmp_path / "semantic")
+    assert sem.status == "ok", sem.checks
+    with sem.connect() as con:
+        assert con.execute("SELECT count(*) FROM orders").fetchone()[0] == 2
+        assert con.execute("SELECT count(*), sum(amount) FROM lines").fetchone() == (4, 600)
+
+
+def test_catalog_abbreviations_share_the_full_item_name_and_group(tiny_source, tmp_path):
+    rows = [{"Ngày": "01/06/2026", "Hàng": name, "SL": 1, "Giá": 100, "Thành tiền": 100}
+            for name in ["Cap C", "Cáp C", "Cáp Type-C", "Unknown cable"]]
+    catalog = [{"Ghi tắt": "Cap C, Cáp C", "Tên hàng": "Cáp Type-C", "Loại": "phụ kiện"}]
+    db = tiny_source("catalog_aliases", "Sales.csv", rows, "# Shop\n", extra={"Catalog.csv": catalog})
+    sem = build_semantic("catalog_aliases", db, "# Shop\n", tmp_path)
+    assert sem.status == "ok", sem.checks
+    with sem.connect() as con:
+        assert con.execute("SELECT item_name, i_group, count(*) FROM lines GROUP BY 1,2 ORDER BY 1").fetchall() == [
+            ("Cáp Type-C", "phụ kiện", 3), ("Unknown cable", None, 1)]
+        assert con.execute("SELECT count(*) FROM item_labels").fetchone()[0] == 2
+    assert "item_group" in sem.profile["fields"]
 
 
 def test_export_aliases_keep_dates_amounts_and_return_status(tiny_source, tmp_path):
@@ -158,7 +238,7 @@ def test_llm_asked_again_with_failed_checks(tiny_source, tmp_path, cards, status
 
 
 def test_tiny_sem_fixture(tiny_sem):
-    assert ENABLED_MEASURES - {"gross_profit"} - DEBT - IMPORT - STOCK_ALL <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, debt, imports or stock
+    assert ENABLED_MEASURES - {"gross_profit", "delivery_batches"} - DEBT - IMPORT - STOCK_ALL <= set(tiny_sem.profile["measures"])   # tiny_sem records no cost, debt, imports or stock
     con = tiny_sem.connect()
     rev = con.execute("SELECT sum(amount) FROM lines WHERE counted AND d BETWEEN DATE '2026-06-01' AND DATE '2026-06-16'").fetchone()[0]
     assert rev == 50000
@@ -341,7 +421,7 @@ def test_catalogue_cost_per_base_unit(tiny_source, tmp_path):
     cat = [{"Tên hàng": "Bánh mì", "Giá vốn": 6000, "Đơn vị cơ bản": "cái"}, {"Tên hàng": "Sữa", "Đơn vị cơ bản": "hộp"}]
     sem = _shop(tiny_source, tmp_path, "biz_cost2", rows, extra={"DanhMuc.csv": cat})
     assert _costs(sem) == [("Bánh mì", "cái", None, 6000), ("Sữa", "hộp", None, None)]
-    assert "gross_profit" in sem.profile["measures"]
+    assert "gross_profit" not in sem.profile["measures"]
 
 
 def test_no_cost_recorded_no_gross_profit(tiny_source, tmp_path):
@@ -462,7 +542,7 @@ def test_cached_norm_fail_rebuilt_when_card_appears(tiny_source, tmp_path):
     cards = tmp_path / "cards"
     assert build_semantic("biz_late", db, CARD_README, tmp_path, metadata_dir=cards).status == "norm_fail"
     cards.mkdir()
-    (cards / "biz_late.json").write_text(json.dumps({"metadata": GOOD}), encoding="utf-8")
+    (cards / "biz_late.json").write_text(json.dumps({"metadata": GOOD, "fingerprint": metadata_fingerprint(db, CARD_README)}), encoding="utf-8")
     assert build_semantic("biz_late", db, CARD_README, tmp_path, metadata_dir=cards).status == "ok"
 
 
@@ -480,7 +560,7 @@ def test_first_build_crash_falls_back_to_card(tiny_source, tmp_path, monkeypatch
     monkeypatch.setattr(S, "_build", crash_first)
     db = tiny_source("biz_crash", "BanHang.csv", CARD_ROWS, CARD_README)
     (tmp_path / "cards").mkdir()
-    (tmp_path / "cards" / "biz_crash.json").write_text(json.dumps({"metadata": GOOD}), encoding="utf-8")
+    (tmp_path / "cards" / "biz_crash.json").write_text(json.dumps({"metadata": GOOD, "fingerprint": metadata_fingerprint(db, CARD_README)}), encoding="utf-8")
     sem = build_semantic("biz_crash", db, CARD_README, tmp_path, metadata_dir=tmp_path / "cards")
     assert sem.status == "ok" and len(calls) == 2
 
@@ -735,3 +815,13 @@ def test_unit_factors_do_not_depend_on_row_order():
     want = {("SP1", "thung"): 24.0, ("SP1", "lon"): 6.0, ("SP1", "chai"): 1.0}
     for perm in itertools.permutations(combos):
         assert _unit_factors(perm, fac) == want
+
+
+def test_stale_metadata_card_is_ignored_without_model(tiny_source, tmp_path):
+    db = tiny_source('biz_stale_card', 'BanHang.csv', CARD_ROWS, CARD_README)
+    cards = tmp_path / 'cards'
+    cards.mkdir()
+    (cards / 'biz_stale_card.json').write_text(json.dumps({'metadata': GOOD, 'fingerprint': 'stale-source'}), encoding='utf-8')
+    sem = build_semantic('biz_stale_card', db, CARD_README, tmp_path / 'sem', metadata_dir=cards)
+    assert sem.status == 'norm_fail'
+    assert sem.connect().execute('SELECT coalesce(sum(amount),0) FROM lines').fetchone()[0] == 0

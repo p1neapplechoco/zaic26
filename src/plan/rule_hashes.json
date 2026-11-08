@@ -19,6 +19,16 @@
    "hash": "100023d8865a",
    "reason": "matches: import_count by supplier counts non-cancelled import slips (compiler._import), the public row's rule",
    "ref": "5. Kho, nhập hàng, giá vốn :: Nhà cung cấp chính"
+  },
+  {
+   "hash": "379ad59b66cd",
+   "reason": "Reviewed public delivery rule: semantic deliveries deduplicates (order_id,batch_id), compiler counts delivery dates through as_of and retains delivered batches of returned orders; no counted-order filter or order-date cohort.",
+   "ref": "Vật liệu xây dựng :: Giao nhiều đợt"
+  },
+  {
+   "hash": "f2d3244a31e0",
+   "reason": "Reviewed repair ticket rule: one ledger row is one ticket, warranty tickets remain in order_count, and avg_order_value divides ticket revenue by positive-paying tickets when profile.ticket_ledger is true; edited industry semantics disable these dependent measures for ticket ledgers.",
+   "ref": "Sửa xe :: Lượt xe, phiếu"
   }
  ],
  "train": {

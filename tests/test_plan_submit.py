@@ -65,7 +65,7 @@ def test_resume_retries_questions_lost_to_llm_errors(tmp_path, tiny_sem, FakeLLM
     assert submit.pending([q], records) == [q]
     llm2 = FakeLLM([GOOD_REPLY] * 3)
     run(llm2)
-    assert llm2.calls == 3 and submit.pending([q], records) == []
+    assert llm2.calls == 2 and submit.pending([q], records) == []
     assert {r["id"]: r for r in read_jsonl(records)}["q_t"]["prediction"] == {"type": "number", "answer": 50000}
 
 

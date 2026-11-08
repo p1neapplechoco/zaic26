@@ -12,6 +12,7 @@ from src.agent.runner import read_jsonl
 from src.evaluator import score_single_prediction
 from src.plan.examples import ExamplePool
 from src.plan.pipeline import PlanConfig, PlanPipeline
+from src.plan.run_identity import build_run_identity, question_digest, save_run_identity
 from src.plan.semantic import SEM_VERSION, build_semantic
 
 EXAMPLES = Path(__file__).with_name("examples.jsonl")
@@ -70,22 +71,25 @@ def make_pipeline(split_dir, db_paths, work_dir, llm) -> PlanPipeline:
     return PlanPipeline(split_dir, db_paths, Path(work_dir) / "sem", llm, ExamplePool.load(EXAMPLES))
 
 
-def current_records(records_path):
+def current_records(records_path, run_id=None):
     records = {r["id"]: r for r in read_jsonl(records_path)}
-    current = {qid: r for qid, r in records.items() if r.get("data_version") == DATA_VERSION}
+    current = {qid: r for qid, r in records.items() if r.get("data_version") == DATA_VERSION
+               and (run_id is None or r.get("run_id") == run_id)}
     if len(current) != len(records):
         _log(f"[resume] ignoring {len(records) - len(current)} stale records; data version is {DATA_VERSION}")
     return current
 
 
-def pending(questions, records_path):
+def pending(questions, records_path, run_id=None):
     # a question whose every sample hit an LLM error never reached the model: retry it (the newer record wins)
-    done = {r["id"] for r in current_records(records_path).values()
-            if not (r.get("samples") and all(s.get("status") == "llm_error" for s in r["samples"]))}
-    return [q for q in questions if q["id"] not in done]
+    records = current_records(records_path, run_id)
+    return [q for q in questions if q["id"] not in records
+            or question_digest(q) != records[q["id"]].get("question_hash", question_digest(records[q["id"]]))
+            or (records[q["id"]].get("samples")
+                and all(s.get("status") == "llm_error" for s in records[q["id"]]["samples"]))]
 
 
-def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log=_log) -> None:
+def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log=_log, run_id=None) -> None:
     """Solve `todo` in a thread pool; each record is appended to records_path as soon as it completes."""
     records_path = Path(records_path)
     records_path.parent.mkdir(parents=True, exist_ok=True)
@@ -105,6 +109,9 @@ def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log
                 log(f"[plan] {q['id']} crashed: {type(e).__name__}: {e}")
                 continue
             rec["data_version"] = DATA_VERSION
+            rec["question_hash"] = question_digest(q)
+            if run_id is not None:
+                rec["run_id"] = run_id
             if gold is not None and q["id"] in gold:
                 rec["gold"] = gold[q["id"]]
                 rec["correct"] = score_single_prediction(rec["prediction"], gold[q["id"]]) if rec["prediction"] else 0
@@ -140,14 +147,24 @@ def main(argv: list[str] | None = None, llm=None) -> int:
 
     planned = questions if args.limit is None else questions[: args.limit]
     records_path = work / "records.jsonl"
-    todo = pending(planned, records_path)
     llm = llm or LLMClient(args.base_url, args.model)
+    try:
+        model_info = llm.check_model(os.environ.get("MODEL_PATH") or os.environ.get("MODEL_ID")) if hasattr(llm, "check_model") else {}
+    except Exception as e:
+        _log(f"[model] preflight failed: {type(e).__name__}: {e}")
+        return 2
+    cfg = PlanConfig()
+    identity = build_run_identity(data_dir, planned, cfg, args.model, examples=EXAMPLES,
+                                  base_url=args.base_url, model_info=model_info, workers=args.workers)
+    save_run_identity(records_path, identity)
+    run_id = identity["run_id"]
+    todo = pending(planned, records_path, run_id)
     dbs, failed = prepare(data_dir, {q["business_id"] for q in todo}, work, llm=llm)
     ready = [q for q in todo if q["business_id"] in dbs]
     if ready:
-        plan(make_pipeline(data_dir, dbs, work, llm), ready, PlanConfig(), records_path, args.workers)
+        plan(make_pipeline(data_dir, dbs, work, llm), ready, cfg, records_path, args.workers, run_id=run_id)
 
-    records = current_records(records_path)
+    records = current_records(records_path, run_id)
     planned_ids = {q["id"] for q in planned}
     tmp = out.with_name(out.name + ".tmp")
     with tmp.open("w", encoding="utf-8") as f:

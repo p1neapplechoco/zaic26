@@ -85,6 +85,86 @@ def test_data_layer_types_and_profile(split):
     assert sb.run_python("raise ValueError('x')")["ok"] is False
 
 
+@pytest.mark.parametrize("changed_input", ["sales", "calendar"])
+def test_source_cache_rebuilds_after_same_size_same_mtime_content_change(tmp_path, changed_input):
+    import os
+
+    from src.agent.data_layer import connect_ro, load_meta
+    from src.plan.semantic import build_semantic
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "shop"
+    biz.mkdir()
+    readme = "# Shop\n"
+    (biz / "README.md").write_text(readme, encoding="utf-8")
+    sales = biz / "Sales.csv"
+    sales.write_text("Ngày,Tên hàng,SL,Giá,Thành tiền\n01/06/2026,Tea,1,100,100\n", encoding="utf-8")
+    calendar = tmp_path / "calendar.csv"
+    _write_calendar(calendar)
+    db = build_business_db(biz, tmp_path / "cache", calendar)
+    before = load_meta(db)["fingerprint"]
+    sem = build_semantic("shop", db, readme, tmp_path / "semantic")
+    assert sem.status == "ok", sem.checks
+    with sem.connect() as con:
+        assert con.execute("SELECT SUM(amount) FROM lines WHERE counted").fetchone()[0] == 100
+
+    changed_path = sales if changed_input == "sales" else calendar
+    stat = changed_path.stat()
+    old = changed_path.read_bytes()
+    new = old.replace(b",100,100", b",900,900") if changed_input == "sales" else old.replace(b"2026-06-01,1,", b"2026-06-01,2,")
+    assert len(new) == len(old) and new != old
+    changed_path.write_bytes(new)
+    os.utime(changed_path, ns=(stat.st_atime_ns, stat.st_mtime_ns))
+    db = build_business_db(biz, tmp_path / "cache", calendar)
+    assert load_meta(db)["fingerprint"] != before
+    if changed_input == "sales":
+        sem = build_semantic("shop", db, readme, tmp_path / "semantic")
+        with sem.connect() as con:
+            assert con.execute("SELECT SUM(amount) FROM lines WHERE counted").fetchone()[0] == 900
+    else:
+        with connect_ro(db) as con:
+            assert con.execute("SELECT weekday FROM calendar WHERE date = DATE '2026-06-01'").fetchone()[0] == 2
+
+
+def test_source_cache_tracks_committed_sqlite_wal_changes(tmp_path):
+    import sqlite3
+
+    from src.agent.data_layer import connect_ro, load_meta
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "shop"
+    biz.mkdir()
+    source = biz / "Sales.sqlite"
+    calendar = tmp_path / "calendar.csv"
+    _write_calendar(calendar)
+    writer = sqlite3.connect(source)
+    try:
+        writer.execute("PRAGMA journal_mode=WAL")
+        writer.execute("PRAGMA wal_autocheckpoint=0")
+        writer.execute("CREATE TABLE sales (Amount INTEGER)")
+        writer.execute("INSERT INTO sales VALUES (100)")
+        writer.commit()
+        writer.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+        writer.execute("UPDATE sales SET Amount = 200")
+        writer.commit()
+        db = build_business_db(biz, tmp_path / "cache", calendar)
+        before = load_meta(db)["fingerprint"]
+        with connect_ro(db) as con:
+            assert con.execute("SELECT Amount FROM sales").fetchone()[0] == 200
+
+        # A committed WAL update is readable even though the main database is unchanged.
+        main_bytes = source.read_bytes()
+        writer.execute("UPDATE sales SET Amount = 900")
+        writer.commit()
+        assert source.read_bytes() == main_bytes
+        db = build_business_db(biz, tmp_path / "cache", calendar)
+        assert load_meta(db)["fingerprint"] != before
+        with connect_ro(db) as con:
+            assert con.execute("SELECT Amount FROM sales").fetchone()[0] == 900
+    finally:
+        writer.close()
+
+
 def test_yearly_sales_merge_when_only_one_workbook_has_catalog_sheets(tmp_path):
     import pandas as pd
 
@@ -126,6 +206,32 @@ def test_yearly_workbooks_merge_different_counts_of_monthly_sheets(tmp_path):
     assert len(tables) == 1
     with connect_ro(db) as con:
         assert con.execute(f'SELECT count(*), sum("Amount") FROM "{tables[0]["name"]}"').fetchone() == (5, 500)
+
+
+def test_mixed_workbook_unions_only_compatible_monthly_sheets(tmp_path):
+    import pandas as pd
+
+    from src.agent.data_layer import connect_ro, load_meta
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "mixed_shop"
+    biz.mkdir()
+    with pd.ExcelWriter(biz / "Ledger.xlsx") as writer:
+        pd.DataFrame([{"Tên hàng": "Tea", "Giá bán": 100}]).to_excel(writer, sheet_name="Catalog", index=False)
+        for sheet, amount in [("T1-2026", 100), ("T2-2026", 200)]:
+            pd.DataFrame([{"Ngày": "01/02/2026", "Tên hàng": "Tea", "Thành tiền": amount}]).to_excel(
+                writer, sheet_name=sheet, index=False)
+        pd.DataFrame([{"Ngày": "01/03/2026", "Tên hàng": "Tea", "Thành tiền": 900}]).to_excel(
+            writer, sheet_name="Returns", index=False)
+    _write_calendar(tmp_path / "calendar.csv")
+    db = build_business_db(biz, tmp_path / "cache", tmp_path / "calendar.csv")
+    tables = [t for t in load_meta(db)["tables"] if t["name"] != "calendar"]
+    assert len(tables) == 3
+    monthly = next(t for t in tables if "sheets unioned" in (t["sheet"] or ""))
+    assert monthly["source"] == "Ledger.xlsx"
+    with connect_ro(db) as con:
+        assert con.execute(f'SELECT _sheet, "Thành tiền" FROM "{monthly["name"]}" ORDER BY _sheet').fetchall() == [
+            ("T1-2026", 100), ("T2-2026", 200)]
 
 
 def test_grounding_find_and_snap(split):

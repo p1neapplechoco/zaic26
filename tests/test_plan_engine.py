@@ -214,9 +214,9 @@ def test_gross_profit_uses_cost_on_the_sale_line(cost_sem):
     assert ev(cost_sem("line"), GP) == {"type": "number", "answer": 31000}
 
 
-def test_gross_profit_falls_back_to_catalogue_cost_per_base_unit(cost_sem):
-    # (30000 - 2*5000) + (15000 - 1*1000) + (30000 - 6*1000)
-    assert ev(cost_sem("catalog"), GP) == {"type": "number", "answer": 58000}
+def test_gross_profit_without_sale_line_cost_rejects_catalogue_fallback(cost_sem):
+    # Current catalogue costs cannot reconstruct the costs recorded at sale time.
+    assert ev(cost_sem("catalog"), GP) == {"type": "unanswerable", "reason": "shop does not record cost"}
 
 
 def test_gross_profit_with_some_lines_missing_cost_is_error(cost_sem):
@@ -610,3 +610,132 @@ def test_unreadable_stock_tables_abstain(stock_sem, measure):
     sem.profile["stock_unreadable"] = True
     with pytest.raises(ExecError, match="unreadable"):
         sev(sem, measure, where=MILK)
+
+
+@pytest.mark.parametrize("sold_before", [False, True])
+def test_zero_fill_respects_the_selected_item(tiny_sem, sold_before):
+    plan = {"type": "number", "measure": "revenue", "by": "item", "period": THIS_MONTH if sold_before else MAY,
+            "where": [{"field": "item", "value": "Cà phê sữa" if sold_before else "Bánh mì"}],
+            "having": {"op": "eq", "value": 0}, "pick": {"output": "count"},
+            "args": {"sold_before": sold_before}}
+    assert ev(tiny_sem, plan)["answer"] == 0   # sold bread / no earlier coffee; the other item is outside the filter
+
+
+@pytest.mark.parametrize("sold_before, expected", [(False, 2), (True, 1)])
+def test_zero_fill_counts_items_on_a_covered_day_without_sales(tiny_sem, sold_before, expected):
+    plan = {"type": "number", "measure": "revenue", "by": "item",
+            "period": {"kind": "day", "date": "2026-06-01"}, "args": {"sold_before": sold_before},
+            "having": {"op": "eq", "value": 0}, "pick": {"output": "count"}}
+    assert ev(tiny_sem, plan)["answer"] == expected   # coffee and bread; only bread sold before June
+
+
+def test_empty_groups_can_be_counted_but_cannot_supply_a_winner(tiny_sem):
+    plan = {"type": "number", "measure": "revenue", "by": "day",
+            "period": {"kind": "day", "date": "2026-06-01"}, "pick": {"output": "count"}}
+    assert ev(tiny_sem, plan)["answer"] == 0
+    with pytest.raises(ExecError, match="empty group"):
+        ev(tiny_sem, {**plan, "type": "string", "pick": {"output": "key"}})
+
+
+def test_zero_fill_respects_item_group(stock_sem):
+    sem = stock_sem("snapshot")
+    plan = {"type": "list", "measure": "revenue", "by": "item",
+            "period": {"kind": "day", "date": "2026-06-10"},
+            "where": [{"field": "item_group", "value": "Bánh kẹo"}], "having": {"op": "eq", "value": 0}}
+    assert ev(sem, plan)["answer"] == ["Bánh quy"]   # milk and the unclassified catalogue items are ineligible
+
+
+@pytest.fixture
+def ticket_sem(tiny_sem, tmp_path):
+    import dataclasses
+
+    import pandas as pd
+
+    from src.plan.semantic import write_tables
+
+    orders = pd.DataFrame([
+        ("P1", "2026-06-02", "An", True), ("P2", "2026-06-03", "An", True),
+        ("W1", "2026-06-04", "An", True), ("P3", "2026-06-04", "Bình", True),
+        ("W2", "2026-06-05", "Bình", True), ("C1", "2026-06-06", "An", False),
+        ("F1", "2026-06-20", "An", True),
+    ], columns=["order_id", "d", "staff", "counted"])
+    orders["d"] = pd.to_datetime(orders["d"])
+    orders["status"] = orders["counted"].map({True: "completed", False: "cancelled"})
+    lines = pd.DataFrame([("P1", 40), ("P1", 60), ("P2", 300), ("W1", 0),
+                          ("P3", 200), ("W2", 0), ("C1", 1000), ("F1", 900)],
+                         columns=["order_id", "amount"]).merge(orders, on="order_id")
+    lines["service"] = True
+    path = tmp_path / "tickets.duckdb"
+    write_tables(path, orders, lines, pd.DataFrame(columns=["ik", "label"]), pd.DataFrame(columns=["ckey", "label"]))
+    profile = {**tiny_sem.profile, "ticket_ledger": True, "fields": [*tiny_sem.profile["fields"], "staff"]}
+    return dataclasses.replace(tiny_sem, path=path, profile=profile)
+
+
+def test_ticket_average_counts_positive_paid_tickets_and_keeps_warranty_visits(ticket_sem):
+    plan = {"type": "number", "measure": "avg_order_value", "period": THIS_MONTH}
+    assert ev(ticket_sem, plan)["answer"] == 200   # (100 + 300 + 200) / 3 paid tickets
+    assert ev(ticket_sem, {**plan, "measure": "order_count"})["answer"] == 5   # includes two warranty visits
+    assert ev(ticket_sem, {**plan, "measure": "revenue"})["answer"] == 600
+
+
+def test_ticket_average_uses_paid_denominator_per_filtered_group(ticket_sem):
+    plan = {"type": "table", "measure": "avg_order_value", "period": THIS_MONTH, "by": "staff"}
+    assert ev(ticket_sem, plan)["answer"]["rows"] == [["An", 200], ["Bình", 200]]
+    assert ev(ticket_sem, {**plan, "args": {"min_orders": 2}})["answer"]["rows"] == [["An", 200]]
+    one = {**plan, "type": "number", "where": [{"field": "staff", "value": "Bình"}]}
+    one.pop("by")
+    assert ev(ticket_sem, one)["answer"] == 200
+
+
+def test_ticket_average_without_paid_tickets_is_error(ticket_sem):
+    plan = {"type": "number", "measure": "avg_order_value", "period": {"kind": "day", "date": "2026-06-05"}}
+    with pytest.raises(ExecError, match="division by zero"):
+        ev(ticket_sem, plan)
+
+
+@pytest.mark.parametrize("mode", ["snapshot", "ledger"])
+def test_stock_value_rejects_missing_selected_positive_stock_cost(stock_sem, mode):
+    import duckdb
+
+    sem = stock_sem(mode)
+    with duckdb.connect(str(sem.path)) as con:
+        con.execute("DELETE FROM item_cost WHERE ik = ?", ["sua tuoi"])
+    for where in ([], MILK):
+        with pytest.raises(ExecError, match="cost"):
+            sev(sem, "stock_value", where=where)
+    with pytest.raises(ExecError, match="cost"):
+        sev(sem, "stock_value", type="table", by="item")
+    assert sev(sem, "stock_value", where=[{"field": "item", "value": "Bánh quy"}])["answer"] == 30000
+    assert sev(sem, "stock", where=MILK)["answer"] == 100
+
+
+def test_stock_value_ignores_missing_costs_for_nonpositive_stock(stock_sem):
+    import duckdb
+
+    sem = stock_sem("snapshot")
+    with duckdb.connect(str(sem.path)) as con:
+        con.execute("DELETE FROM item_cost WHERE ik IN (?, ?)", ["keo", "nuoc"])
+    assert sev(sem, "stock_value")["answer"] == 230000
+
+
+def test_zero_fill_respects_selected_size(tiny_sem, tmp_path):
+    sem = variant(tiny_sem, tmp_path, edit=lambda lines: lines.assign(
+        item_name=lines["item_name"] + lines["ik"].map({"ca phe sua": " (L)", "banh mi": " (S)"}).fillna("")))
+    plan = {"type": "number", "measure": "revenue", "by": "item", "period": MAY,
+            "where": [{"field": "size", "value": "S"}], "having": {"op": "eq", "value": 0},
+            "pick": {"output": "count"}}
+    assert ev(sem, plan)["answer"] == 0   # the only small item, bread, sold in May
+
+
+def test_size_zero_fill_includes_never_sold_catalogue_items(tiny_sem, tmp_path):
+    import duckdb
+
+    sem = variant(tiny_sem, tmp_path, edit=lambda lines: lines.assign(
+        item_name=lines["item_name"] + lines["ik"].map({"ca phe sua": " (L)", "banh mi": " (S)"}).fillna("")))
+    with duckdb.connect(str(sem.path)) as con:
+        con.execute("UPDATE item_labels SET label = ? WHERE ik = ?", ["Cà phê sữa (L)", "ca phe sua"])
+        con.execute("INSERT INTO item_labels VALUES (?, ?)", ["tra sua", "Trà sữa (L)"])
+    plan = {"type": "number", "measure": "revenue", "by": "item", "period": MAY,
+            "where": [{"field": "size", "value": "L"}], "having": {"op": "eq", "value": 0},
+            "pick": {"output": "count"}}
+    assert ev(sem, plan)["answer"] == 2   # coffee sells in June; tea has never sold

@@ -18,6 +18,9 @@ Never write an `unanswerable` plan: even if the shop may not record the informat
 - Relative time words (hôm nay, hôm qua, tuần này/trước, tháng này/trước, N ngày qua, từ đầu năm, Tết) always map to the relative period kinds; never compute those dates yourself. Explicit dates and months stay as written.
 - Copy names exactly from "Name candidates" or the profile; never shorten or invent one.
 - Add only the filters the question states; the executor already applies the rulebook (cancelled/returned orders, walk-in customers).
+- Preserve the requested measure, entity role, unit, period and output shape during repairs. If an operation is unsupported, use unsupported; do not substitute revenue for price, orders for delivery batches, a product for a product group, or customers for staff.
+- A repair ledger records tickets, not individual goods: lượt/phiếu counts use order_count; money per ticket uses avg_order_value. A mechanic is staff even when the shop records no customers.
+- A single named winner uses string with by and pick.output=key (date or number for time keys). Multiple names/top-k names use list with by and pick.output=key. Aggregate counts use number with the requested count measure; counts of qualifying groups use by and pick.output=count. A requested table of names and amounts uses table with by and pick.output=table. Do not add amounts or columns that were not requested.
 - Shorthand: dthu = doanh thu, hqua = hôm qua, T3/2026 = tháng 3/2026, sl = số lượng."""
 
 _MEASURE_ROW = re.compile(r"^\|\s*([^|]+?)\s*\|")
@@ -56,11 +59,17 @@ def _dsl() -> list[str]:
     return out
 
 
-def dsl_text(enabled: set[str]) -> str:
-    out, in_table = [], False
+def dsl_text(enabled: set[str], comparisons: set[str] | None = None) -> str:
+    out, in_table, in_compare, skip = [], False, False, False
     for l in _dsl():
         if l.startswith("## "):
             in_table = l.startswith("## Measures")
+            in_compare, skip = l.startswith("## Comparison"), False
+        if in_compare and l.startswith("- "):
+            kind = re.match(r"^- `\{kind: (\w+)", l)
+            skip = bool(kind and comparisons is not None and kind[1] not in comparisons)
+        if skip:
+            continue
         m = _MEASURE_ROW.match(l) if in_table else None
         if m and m.group(1) not in {"measure", "---"} and not m.group(1).startswith("---"):
             if not set(m.group(1).split(" / ")) & enabled:
@@ -73,15 +82,20 @@ def _j(x) -> str:
     return json.dumps(x, ensure_ascii=False, sort_keys=True, default=str)
 
 
-def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict]) -> list[dict]:
+def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict],
+                   comparisons: set[str] | None = None) -> list[dict]:
     profile = dict(sem.profile)
+    profile["recorded_measures"] = sorted(set(profile.get("measures", [])) & enabled)
     profile["measures"] = sorted(enabled)
+    profile["ledger_grain"] = "ticket" if profile.get("ticket_ledger") else "order" if sem.no_items else "order_line"
+    if comparisons is not None:
+        profile["comparisons"] = sorted(comparisons)
     cands = "\n".join(f"- {_j(c['value'])} (in: {', '.join(c.get('where', []))})" for c in candidates) or "(none)"
     parts = ["## Business profile\n" + _j(profile), "## Name candidates\n" + cands, "## Examples"]
     for i, e in enumerate(examples, 1):
         parts.append(f"### Example {i}\nQuestion: {e['question']}\nAs-of date: {e['as_of_date']}\n```json\n{_j(e['plan'])}\n```")
     parts.append(f"## Your task\nQuestion: {question}\nAs-of date: {as_of}")
-    system = HEAD + dsl_text(enabled) + "\n\n" + OUTPUT
+    system = HEAD + dsl_text(enabled, comparisons) + "\n\n" + OUTPUT
     return [{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}]
 
 

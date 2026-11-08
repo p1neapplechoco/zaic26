@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -17,7 +18,7 @@ import pandas as pd
 from src.agent.canonical import canonicalize, notes
 from src.normalizer.vn_text import strip_accents
 
-CACHE_VERSION = 4
+CACHE_VERSION = 6
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.
 READ_CONFIG = {"enable_external_access": False, "threads": 2}
 
@@ -25,6 +26,7 @@ _INT_RE = re.compile(r"^-?(0|[1-9]\d*)$")
 _FLOAT_RE = re.compile(r"^-?(0|[1-9]\d*)\.\d+$")
 _ISO_DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?)?$")
 _DMY_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/\d{4}( \d{1,2}:\d{2}(:\d{2})?)?$")
+_MONTH_SHEET = re.compile(r"^(?:(?:t|thang|month)[ _-]*)?(?:0?[1-9]|1[0-2])(?:[ _/-]+(?:19|20)\d{2})?$|^(?:19|20)\d{2}[ _/-]+(?:0?[1-9]|1[0-2])$")
 
 
 def _is_texty(s: pd.Series) -> bool:
@@ -146,29 +148,18 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
                 sheets = pd.read_excel(path, sheet_name=None)
             frames = {s: _clean(_fix_header(d)) for s, d in sheets.items()}
             frames = {s: d for s, d in frames.items() if len(d.columns)}
-            same = len({tuple(d.columns) for d in frames.values()}) == 1
-            if len(frames) > 1 and same:
-                # Monthly sheets with one layout become one table; `_sheet` keeps the year/month label.
-                parts = [d.assign(_sheet=s) for s, d in frames.items()]
-                df = pd.concat(parts, ignore_index=True)
-                items.append(
-                    {
-                        "name": slug(path.stem),
-                        "source": path.name,
-                        "sheet": f"{len(frames)} sheets unioned, column _sheet",
-                        "df": _clean(df),
-                    }
-                )
-            else:
-                for s, d in frames.items():
-                    name = (
-                        slug(path.stem)
-                        if len(frames) == 1
-                        else f"{slug(path.stem)}__{slug(s)}"
-                    )
-                    items.append(
-                        {"name": name, "source": path.name, "sheet": s, "df": d}
-                    )
+            groups = {}
+            for s, d in frames.items():
+                # Schema agreement alone cannot distinguish sales from returns or other ledgers.
+                key = ("monthly", tuple(sorted(d.columns))) if _MONTH_SHEET.fullmatch(strip_accents(s).lower().strip()) else ("sheet", s)
+                groups.setdefault(key, []).append((s, d))
+            for members in groups.values():
+                s, d = members[0]
+                if len(members) > 1:
+                    d = _clean(pd.concat([frame.assign(_sheet=sheet) for sheet, frame in members], ignore_index=True))
+                    s = f"{len(members)} sheets unioned, column _sheet"
+                name = slug(path.stem) if len(groups) == 1 else f"{slug(path.stem)}__{slug(members[0][0])}"
+                items.append({"name": name, "source": path.name, "sheet": s, "df": d})
         elif suffix in (".sqlite", ".db", ".sqlite3"):
             src = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
             try:
@@ -251,10 +242,16 @@ def _union_families(items: List[Dict]) -> List[Dict]:
 
 
 def _fingerprint(biz_dir: Path, calendar_csv: Path) -> List:
+    # Include SQLite WAL sidecars: committed rows may not be in the main database yet.
     files = [p for p in sorted(biz_dir.iterdir()) if p.is_file()] + [calendar_csv]
-    return [CACHE_VERSION] + [
-        [p.name, p.stat().st_size, int(p.stat().st_mtime)] for p in files
-    ]
+    fingerprint = [CACHE_VERSION]
+    for path in files:
+        digest = hashlib.sha256()
+        with path.open("rb") as source:
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                digest.update(chunk)
+        fingerprint.append([path.name, path.stat().st_size, digest.hexdigest()])
+    return fingerprint
 
 
 def build_business_db(biz_dir: Path, cache_dir: Path, calendar_csv: Path) -> Path:

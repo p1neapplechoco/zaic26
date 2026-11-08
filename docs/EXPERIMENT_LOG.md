@@ -275,3 +275,43 @@ scores: **1715 correct / 45 wrong / 137 abstained**, PA **0.880337**. This repla
 regression in merging yearly workbooks with different counts of monthly sheets. Data/semantic, runner,
 metadata and engine tests pass, including the slow train-gold oracle's ≥97% accuracy requirement.
 Fresh GPU inference and HOLDOUT have not been rerun; weights, example selection and sampling settings are unchanged.
+
+## Run 7 — rework v2 (public PA 0.53300)
+
+Owner-reported score on 2026-11-08. `submissions/rework_v2/submission.jsonl` contains 1000 rows:
+751 answered / 249 abstained. If the reported score is exact, this implies **642 correct / 109 wrong**,
+answered precision **85.49%**. There is no public gold or saved v2 planning trace in this workspace.
+The IDE's `submission(1).jsonl` is absent locally; no separate score or comparison is assigned to it.
+
+The [deep diagnostic](REWORK_V2_DIAGNOSTIC_2026-11-08.md) verifies the historical DEV records against
+train answers: 1715 correct / 45 wrong / 137 abstained, PA 0.880337. Those are earlier saved predictions,
+not a fresh v2 or v3 model run. Another participant's downloaded submission is never used as ground truth.
+
+## Rework v3 — approved implementation, awaiting GPU evaluation
+
+The owner approved the diagnostic fixes and requested additional tools for abstentions. Changes on
+`fix/rework-v3` retain Gemma and the JSON-only deterministic executor. They repair mixed catalog/monthly
+workbook coverage, source-scoped handwritten order numbering, catalog aliases/groups, return-note
+classification, paid-ticket average denominator, filtered zero-fill and missing-cost behavior.
+
+New bounded tools cover strict trends, filtered percentage differences, scalar greater-than, recorded
+train-rule unit prices and delivery batches. Saved DEV evidence identifies 78 abstentions and 11 wrong
+substitutions in the first four relevant intent families; no recovered-answer count has been measured.
+See [tool contracts and remaining source views](REWORK_V3_ABSTENTION_TOOLS.md).
+
+Runtime changes fingerprint complete inputs for resume, check the served model, support packaged local
+weights through the offline launcher, and require matching DEV precision ≥0.90 before notebook public
+inference. Entity-masked examples and output contracts preserve intent. Three-sample runs stop after two
+valid agreeing answers; otherwise the existing third sample resolves the vote.
+
+Fresh structural builds repair dev_012 (6060 tickets) and dev_014 (6334 orders, 10107 lines, 59 canonical
+items) with all semantic checks passing. Structural coverage and deterministic oracle results do not
+measure model planning or public correctness. Fresh DEV/HOLDOUT inference, target-hardware packaging
+and timing, and a new leaderboard score remain pending.
+
+**Final offline verification (2026-11-08, semantic version 15).** Default suite: **546 passed**; explicit
+slow oracle: **1 passed**. Stored DEV plans: **275 correct / 0 wrong / 0 execution errors / 32 skipped**
+of 307. Skips comprise 26 normalization failures and six unsupported price-effect primitives. Of 21
+new-operation candidates, 19 execute correctly and two filtered-percentage plans are skipped. Notebook,
+shell and diff checks pass; model-free stub and unavailable-service smoke checks pass. Fresh structural
+builds retain the counts above. Independent review has no remaining primary-workflow blockers.

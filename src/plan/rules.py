@@ -83,6 +83,8 @@ TIME_REFS = [_r(S2, row) for row in (
     "Tháng M/Y", "Tháng này", "Từ đầu năm, từ đầu năm tới nay", "Tháng M, quý Q không ghi năm", "Tết năm Y, dịp Tết, mùa Tết")]
 
 _MEASURE_ROWS = {
+    "unit_price": [_r(S5, "Giá bán X ngày D"), _r(S9, "Làm tròn")],
+    "delivery_batches": [_r("Vật liệu xây dựng", "Giao nhiều đợt")],
     "revenue": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn tính vào doanh thu"), _r(S1, "Doanh thu một đơn"),
                 _r(S1, "Bán được bao nhiêu tiền, thu về bao nhiêu tiền"), _r(S3, "Mặt hàng")],
     "order_count": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Số đơn"), _r(S1, "Đơn tính vào doanh thu"), _r(S3, "Mặt hàng")],
@@ -120,6 +122,18 @@ MEASURE_RULES: dict[str, list[str]] = {
 }
 
 
+# Comparisons are separately guarded; a measure being available never approves an edited comparison rule.
+COMPARE_RULES = {
+    "pct_change": [_r(S1, "Phần trăm thay đổi, tăng trưởng"), _r(S9, "Làm tròn")],
+    "diff": [_r(S1, "Chênh lệch, hơn / kém, tăng / giảm bao nhiêu (số, không phải %)"), _r(S9, "Làm tròn")],
+    "share": [_r(S1, "Doanh thu theo nhóm khách"), _r(S3, "Mặt hàng"), _r(S9, "Làm tròn")],
+    "pct_vs": [_r(S1, "Phần trăm thay đổi, tăng trưởng"), _r(S2, "Ca sáng, ca chiều"), _r(S9, "Làm tròn")],
+    "trend": [_r(S2, "Quá N, hơn N, trên N, dưới N"), _r(S9, "boolean")],
+    "gt": [_r(S2, "Quá N, hơn N, trên N, dưới N"), _r(S9, "boolean")],
+}
+COMPARE_RULES = {k: sorted({*GLOBAL_REFS, *TIME_REFS, *refs}) for k, refs in COMPARE_RULES.items()}
+
+
 # a new or edited row in these sections may change how every table is read
 GLOBAL_SECTIONS = (PREAMBLE, S8, S10)
 
@@ -139,11 +153,23 @@ def _accepted() -> dict[str, set[str]]:
     return ok
 
 
-def enabled_measures(rulebook_text: str) -> set[str]:
+def enabled_measures(rulebook_text: str, profile: dict | None = None) -> set[str]:
     cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
     if any(r.startswith(f"{s}{SEP}") and h not in ok.get(r, ()) for r, h in cur.items() for s in GLOBAL_SECTIONS):
         return set()
-    return {m for m, refs in MEASURE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
+    enabled = {m for m, refs in MEASURE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
+    if (profile or {}).get("ticket_ledger"):
+        ref = _r("Sửa xe", "Lượt xe, phiếu")
+        if ref not in cur or cur[ref] not in ok.get(ref, ()):
+            enabled -= {"avg_order_value", "order_count"}
+    return enabled
+
+
+def enabled_comparisons(rulebook_text: str) -> set[str]:
+    cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
+    if any(r.startswith(f"{s}{SEP}") and h not in ok.get(r, ()) for r, h in cur.items() for s in GLOBAL_SECTIONS):
+        return set()
+    return {k for k, refs in COMPARE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
 
 
 def changed_refs(rulebook_text: str) -> list[str]:

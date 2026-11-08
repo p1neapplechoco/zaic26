@@ -7,6 +7,7 @@ card for the agent prompt, plus entity links (shorthand, aliases, units) used by
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import threading
@@ -18,7 +19,7 @@ from src.agent.data_layer import _q, connect_ro, load_meta, schema_profile
 from src.agent.grounding import Grounder, _fold
 from src.normalizer.fuzzy_normalizer import EntityMatcher
 
-VERSION = 1
+VERSION = 2
 INDUSTRIES = ("cafe", "pharmacy", "building_materials", "mother_baby", "motorbike_repair", "phone_shop", "other")
 ROLES = (
     "sales_lines", "sales_orders", "order_header", "payments", "returns", "debt_book", "installments", "deliveries",
@@ -497,6 +498,11 @@ def render_link(link: Dict) -> str:
 ATTEMPTS = ((True, 16000), (False, 8000))
 
 
+def metadata_fingerprint(db_path: Path, readme: str) -> str:
+    inputs = {"version": VERSION, "source": load_meta(db_path)["fingerprint"], "readme": readme}
+    return hashlib.sha256(json.dumps(inputs, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
 def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
                    attempts: Sequence[Tuple[bool, int]] = ATTEMPTS, log: Callable[[str], None] = print,
                    hint: str = "") -> Dict:
@@ -504,9 +510,10 @@ def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
     A non-empty `hint` is appended to the prompt and bypasses the cache."""
     out_path = Path(out_path)
     failed_path = out_path.with_suffix(".failed.json")
+    fingerprint = metadata_fingerprint(db_path, readme)
     if out_path.exists() and not hint:
         cached = json.loads(out_path.read_text(encoding="utf-8"))
-        if not cached.get("error"):
+        if not cached.get("error") and cached.get("fingerprint") == fingerprint:
             return cached
     overlaps = value_overlaps(db_path)
     prompt = metadata_prompt(biz, readme, schema_profile(db_path), overlaps)
@@ -525,7 +532,7 @@ def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
     meta, rejected = validate(raw or {}, table_columns(db_path))
     checks = verify(meta, db_path)
     links = entity_links(meta, db_path)
-    record = {"version": VERSION, "business_id": biz, "metadata": meta, "rejected_refs": rejected, "checks": checks,
+    record = {"version": VERSION, "fingerprint": fingerprint, "business_id": biz, "metadata": meta, "rejected_refs": rejected, "checks": checks,
               "entities": links, "overlaps": overlaps, "error": err if raw is None else None, "replies": replies,
               "card": render_card(meta, checks, links)}
     out_path.parent.mkdir(parents=True, exist_ok=True)

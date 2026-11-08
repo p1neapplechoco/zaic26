@@ -8,13 +8,13 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from src.agent.answers import coerce_answer
 from src.plan import periods as P
-from src.plan.compiler import IMPORT, ExecError, Query, Unanswerable, available, big_factor, compile_value, run
+from src.plan.compiler import IMPORT, LINE_FIELDS, ExecError, Query, Unanswerable, _cond, available, big_factor, compile_value, run
 from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
-MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value"}
-COUNTS = {"order_count", "status_count", "customer_count", "import_count"}
+MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value", "unit_price"}
+COUNTS = {"order_count", "status_count", "customer_count", "import_count", "delivery_batches"}
 # state at the end of a day: no period means until today
 STATE = {"debt_left", "debt_age", "stock", "stock_big", "stock_value"}
 NON_NEGATIVE = {"revenue", "avg_order_value"}
@@ -43,6 +43,10 @@ class _Ctx:
 def _span(c: _Ctx, rng, m: str):
     s, e = rng
     lo, hi = c.sem.data_min, c.sem.data_end
+    if m == "delivery_batches":
+        first, last = c.rows("SELECT min(d), max(d) FROM deliveries", [])[0]
+        lo = min(x for x in (lo, first) if x is not None) if lo or first else None
+        hi = max(x for x in (hi, last) if x is not None) if hi or last else None
     if m in IMPORT:  # imports are dated by their own slips; the data end still counts as covered
         lo, last = c.rows("SELECT min(d), max(d) FROM imports", [])[0]
         if lo is None:
@@ -88,7 +92,10 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
         return [whole, v - whole * f]
     if m == "avg_order_value":
         rev = _raw(c, "revenue", args, where, rng, by)
-        n = _raw(c, "order_count", args, where, rng, by)
+        count_where = where
+        if c.sem.profile.get("ticket_ledger", False):
+            count_where = [*where, {"field": "order_revenue", "op": "gt", "value": 0}]
+        n = _raw(c, "order_count", args, count_where, rng, by)
         if by is None:
             if args.get("min_orders") is not None:
                 raise ExecError("min_orders needs by")
@@ -103,8 +110,6 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
     rows = c.rows(q.sql, q.params)
     if by is None:
         return _not_null(m, rows[0][0])
-    if not rows:
-        raise ExecError(f"no {by} has data for this filter and period")
     return {k: _not_null(m, v) for k, v in rows}
 
 
@@ -174,10 +179,25 @@ def _universe(c: _Ctx, spec: dict, v: dict, rng) -> dict:
     if (spec.get("args") or {}).get("sold_before"):
         if rng[0] is None:
             raise ExecError("sold_before needs a period with a start")
-        keys = c.rows("SELECT DISTINCT ik FROM lines WHERE counted AND NOT service AND ik IS NOT NULL AND d < ? AND d <= ?",
-                      [rng[0], c.as_of])
+        sql = "SELECT DISTINCT ik FROM lines WHERE counted AND NOT service AND ik IS NOT NULL AND d < ? AND d <= ?"
+        params = [rng[0], c.as_of]
     else:
-        keys = c.rows("SELECT ik FROM item_labels WHERE ik NOT IN (SELECT ik FROM lines WHERE service AND ik IS NOT NULL)", [])
+        sql = "SELECT ik FROM item_labels WHERE ik NOT IN (SELECT ik FROM lines WHERE service AND ik IS NOT NULL)"
+        params = []
+    for w in spec.get("where") or []:
+        if w["field"] not in LINE_FIELDS:
+            continue
+        cond, ps = _cond(w, c.names)
+        if w["field"] == "item":
+            sql += f" AND ({cond})"
+        elif w["field"] == "size":
+            sql += (f" AND ik IN (SELECT ik FROM lines WHERE {cond} UNION SELECT ik FROM item_labels "
+                    f"WHERE {cond.replace('item_name', 'label')})")
+            params.extend(ps)
+        else:
+            sql += f" AND ik IN (SELECT ik FROM lines WHERE {cond})"
+        params.extend(ps)
+    keys = c.rows(sql, params)
     return {k: v.get(k, 0.0) for (k,) in keys}
 
 
@@ -248,6 +268,19 @@ def _compare(c: _Ctx, spec: dict, cmp: dict, rng):
         if not base:
             raise ExecError("division by zero: base period value is 0")
         return round_half_up((cur - base) * 100 / base, 2)
+    if kind == "pct_vs":
+        replacements = cmp["where"]
+        fields = {w["field"] for w in replacements}
+        base_where = [w for w in spec.get("where") or [] if w["field"] not in fields] + replacements
+        available(c.sem, spec["measure"], base_where, None)
+        base = _value(c, spec, rng, base_where)
+        if not base:
+            raise ExecError("division by zero: base filter value is 0")
+        return round_half_up((cur - base) * 100 / base, 2)
+    if kind == "gt":
+        other = cmp["other"]
+        available(c.sem, other["measure"], other.get("where") or [], None)
+        return cur > _value(c, other, _rng(c, other))
     if kind == "share":
         den = _value(c, spec, rng, cmp.get("denom_where") or [])
         if not den:
@@ -288,8 +321,17 @@ def _compare_by(c: _Ctx, spec: dict, cmp: dict, rng):
 
 def _leaf(c: _Ctx, spec: dict):
     available(c.sem, spec["measure"], spec.get("where") or [], spec.get("by"))
+    cmp = spec.get("compare")
+    if cmp and cmp["kind"] == "trend":
+        spans = [_rng(c, spec, p) for p in cmp["periods"]]
+        if any(start is not None and start > end for start, end in spans):
+            raise ExecError("trend period has a reversed range: start is after end")
+        if any(a[0] is None or b[0] is None or a[1] >= b[0] for a, b in zip(spans, spans[1:])):
+            raise ExecError("trend periods must be chronological and non-overlapping")
+        values = [_value(c, spec, span) for span in spans]
+        return all(b > a if cmp["direction"] == "increasing" else b < a for a, b in zip(values, values[1:]))
     rng = _rng(c, spec)
-    if cmp := spec.get("compare"):
+    if cmp:
         if spec["measure"] == "stock_big":
             raise ExecError("stock_big cannot be compared")
         return _compare(c, spec, cmp, rng)

@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 11
+SEM_VERSION = 15
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -31,7 +31,7 @@ JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi c
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
-DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at", "imported_at", "ledger_at"}
+DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at", "imported_at", "ledger_at", "delivery_date"}
 NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost", "paid",
              "debt_left", "pay_amount", "import_price", "import_amount", "import_total", "stock"}
 IMPORT_SLIP = ["imported_at", "supplier_id", "supplier_name", "import_status", "import_total"]
@@ -66,6 +66,7 @@ SCHEMA = {
                        ("cost", "DOUBLE"), ("base_cost", "DOUBLE")],
     "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
     "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
+    "deliveries": [("order_id", "VARCHAR"), ("batch_id", "VARCHAR"), ("d", "DATE")],
     "payments": [("order_id", "VARCHAR"), ("d", "DATE"), ("amount", "DOUBLE")],
     "imports": [("import_id", "VARCHAR"), ("d", "DATE"), ("status", "VARCHAR"), ("cancelled", "BOOLEAN"), ("supplier", "VARCHAR"),
                 ("ik", "VARCHAR"), ("item_name", "VARCHAR"), ("qty", "DOUBLE"), ("import_unit", "VARCHAR"), ("unit_key", "VARCHAR"),
@@ -162,7 +163,7 @@ def _qty_cell(v) -> tuple:
 def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     if role in DATE_ROLES:
         # a payment's own time, never the order date that preparation joins into __order columns
-        cands = (f"{col}__date", col) if role in {"paid_at", "imported_at"} else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
+        cands = (f"{col}__date", col) if role in {"paid_at", "imported_at", "delivery_date"} else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
         s = df[next(c for c in cands if c in df)]
         if pd.api.types.is_datetime64_any_dtype(s):
             return s
@@ -227,6 +228,8 @@ def _kinds(roles: dict, rows: dict) -> dict:
         r = set(tr.values())
         if "import_id" not in r and ("payment_id" in r or "pay_amount" in r and r & {"paid_at", "ordered_at"}):
             out["payments"].append(t)
+        if r & {"delivery_date", "delivery_batch"} and not r & {"ordered_at", "amount", "order_gross", "order_total", "unit_price"}:
+            continue  # auxiliary delivery item rows are not sale lines or order headers
         if r & NOT_SALES:
             continue
         item = bool(r & ITEM)
@@ -265,6 +268,25 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
     return P[ok], [_check("payments", True, f"{int(ok.sum())} of {len(P)} payment rows with order, day and amount")]
 
 
+def _deliveries(src: _Source, roles: dict) -> tuple:
+    """Normalize item-level delivery records to one event per (order, batch), never through counted sales."""
+    tables = [t for t, tr in roles.items() if set(tr.values()) & {"delivery_date", "delivery_batch"}]
+    if not tables:
+        return _empty("deliveries"), [], False, False
+    frames = []
+    for t in tables:
+        D = _resolve(src.data(t), roles[t])
+        if not {"order_id", "delivery_batch", "delivery_date"} <= set(D):
+            return _empty("deliveries"), [_check("deliveries", True, f"unreadable delivery source {t}: missing roles")], True, True
+        frames.append(pd.DataFrame({"order_id": D["order_id"], "batch_id": D["delivery_batch"],
+                                    "d": D["delivery_date"].dt.normalize()}))
+    D = pd.concat(frames, ignore_index=True)
+    if D.isna().any(axis=None) or (D.groupby(["order_id", "batch_id"])["d"].nunique() > 1).any():
+        return _empty("deliveries"), [_check("deliveries", True, f"unreadable delivery sources {tables}: missing keys/dates or conflicting batch dates")], True, True
+    D = D.drop_duplicates(["order_id", "batch_id"]).sort_values(["order_id", "batch_id"])
+    return D, [_check("deliveries", True, f"{len(D)} batches from sources {tables}")], True, False
+
+
 def _empty(name: str) -> pd.DataFrame:
     return pd.DataFrame(columns=[c for c, _ in SCHEMA[name]])
 
@@ -283,8 +305,20 @@ def _import_head(R: pd.DataFrame) -> pd.DataFrame:
     return R.groupby("import_id", sort=False)[[c for c in IMPORT_SLIP if c in R]].first()
 
 
+def _canonical_item_names(names: pd.Series, kid: pd.Series, cat: dict) -> pd.Series:
+    """Declared catalogue aliases share one name in every ledger; an explicit item code has precedence."""
+    ambiguous = _umap(names, lambda n: fold(n) in cat.get("ambiguous_aliases", set())).eq(True)
+    if (ambiguous & kid.isna()).any():
+        raise ValueError("ambiguous catalogue alias without an item code")
+    mapped = _umap(names, lambda n: cat["aliases"].get(fold(n), n))
+    by_id = kid.map(lambda k: cat["name"].get(("id", k)) if k is not None else None)
+    alias = _umap(names, lambda n: fold(n) in cat["aliases"]).eq(True) | ambiguous
+    return _key(mapped.where(~alias | by_id.isna(), by_id).where(lambda x: x.notna(), by_id))
+
+
 def _item_keys(kid: pd.Series, knm: pd.Series, lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> pd.Series:
     """The sales lines' item key (code in coded shops, else folded name) for rows of another table."""
+    knm = _key(_canonical_item_names(knm, kid, cat), fold)
     name_ik = {}
     for k, v in item_labels.items():
         name_ik.setdefault(fold(v), k)
@@ -329,9 +363,11 @@ def _imports(src: _Source, roles: dict, lines: pd.DataFrame, item_labels: dict, 
     supplier = _key(snm.where(snm.notna(), sid.map(names).where(sid.isin(names), sid)))
     status = col("import_status")
     cancelled = _umap(status, lambda v: bool(IMPORT_CANCELLED.search(fold(v)))).eq(True)
-    kid, knm = _key(col("item_id"), _text), _key(col("item_name"), fold)
+    kid = _key(col("item_id"), _text)
+    recorded_names = _canonical_item_names(col("item_name"), kid, cat)
+    knm = _key(recorded_names, fold)
     ik = _item_keys(kid, knm, lines, item_labels, coded, cat)
-    item_name = col("item_name").where(col("item_name").notna(), ik.map(item_labels))
+    item_name = recorded_names.where(recorded_names.notna(), ik.map(item_labels))
     unit = col("import_unit")
     if "unit" in rows:
         unit = unit.where(unit.notna(), rows["unit"])
@@ -391,7 +427,7 @@ def _stock_frame(src: _Source, t: str, troles: dict, lines: pd.DataFrame, item_l
     R = _resolve(src.data(t), troles)
     none = pd.Series(None, index=R.index, dtype=object)
     kid = _key(R["item_id"], _text) if "item_id" in R else none
-    knm = _key(R["item_name"], fold) if "item_name" in R else none
+    knm = _key(_canonical_item_names(R["item_name"], kid, cat), fold) if "item_name" in R else none
     at = next((R[c] for c in LEDGER_AT if c in R), pd.Series(pd.NaT, index=R.index))
     return pd.DataFrame({"ik": _item_keys(kid, knm, lines, item_labels, coded, cat), "stock": R["stock"], "at": at,
                          "cost": pd.to_numeric(_lookup(cat["cost"], kid, knm), errors="coerce")})
@@ -449,10 +485,9 @@ def _catalog_factors(lines: pd.DataFrame, item_labels: dict, coded: bool, cat: d
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
     df = src.data(t)
     troles = dict(troles)
-    conv = None
+    heads = {norm(m[1]) for c in readme["conventions"] for m in CONV_ORDER.finditer(c["text"].lower())}
+    conv = next((c for c in src.raw[t] if norm(c) in heads), None)
     if "order_id" not in troles.values():
-        heads = {norm(m[1]) for c in readme["conventions"] for m in CONV_ORDER.finditer(c["text"].lower())}
-        conv = next((c for c in src.raw[t] if norm(c) in heads), None)
         if conv:
             troles = {conv: "order_id", **{c: r for c, r in troles.items() if c != conv}}
     real = "order_id" in troles.values()
@@ -534,7 +569,8 @@ def _lookup(kind: dict, kid: pd.Series, knm: pd.Series) -> pd.Series:
 
 def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     """id/name-keyed item attributes and unit factors from catalogs, conversion tables and README."""
-    cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}, "cost": {}}
+    cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}, "cost": {}, "aliases": {}, "alias_targets": {}, "ambiguous_aliases": set()}
+    canonical_names = set()
 
     def put(kind, keys, value):
         for k in keys:
@@ -559,7 +595,13 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
             iid, nm = row.get("item_id"), row.get("item_name")
             keys = [("id", iid), ("nm", fold(nm) if nm else None)]
             if nm:
+                if not has_factor and ("alias_names" in tr.values() or "stock" not in tr.values()):
+                    canonical_names.add(nm)
                 put("name", keys, nm)
+                if row.get("alias_names"):
+                    for alias in re.split(r"[,;]", row["alias_names"]):
+                        if alias.strip():
+                            cat["alias_targets"].setdefault(fold(alias), set()).add(nm)
             for src_col, kind in (("item_group", "group"), ("base_unit", "base_label")):
                 if row.get(src_col):
                     put(kind, keys, row[src_col])
@@ -578,6 +620,26 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
                 for k in keys:
                     if k[1] is not None:
                         cat["fac"].setdefault((k, fold(big)), float(f))
+    for alias, targets in cat["alias_targets"].items():
+        targets.update(n for n in canonical_names if fold(n) == alias)
+    cat["ambiguous_aliases"] = {alias for alias, names in cat["alias_targets"].items() if len({fold(n) for n in names}) > 1}
+    cat["aliases"] = {alias: sorted(names)[0] for alias, names in cat["alias_targets"].items() if alias not in cat["ambiguous_aliases"]}
+    # Conversion books may use aliases too. Rekey all name attributes/factors once, with canonical entries winning.
+    def canonical_key(k):
+        return ("nm", fold(cat["aliases"][k[1]])) if k[0] == "nm" and k[1] in cat["aliases"] else k
+
+    for kind in ("name", "group", "base", "base_label", "cost"):
+        values = cat[kind]
+        merged = {k: v for k, v in values.items() if canonical_key(k) == k}
+        for k, v in values.items():
+            key = canonical_key(k)
+            merged.setdefault(key, cat["aliases"].get(k[1], v) if kind == "name" and key != k else v)
+        cat[kind] = merged
+    factors = cat["fac"]
+    merged = {(k, u): f for (k, u), f in factors.items() if canonical_key(k) == k}
+    for (k, u), f in factors.items():
+        merged.setdefault((canonical_key(k), u), f)
+    cat["fac"] = merged
     return cat
 
 
@@ -586,6 +648,7 @@ def _items(L: pd.DataFrame, cat: dict, coded: bool) -> pd.DataFrame:
     if "item_name" not in L:
         L["item_name"] = None
     L["item_name"] = L["item_name"].where(L["item_name"].notna(), kid.map(lambda k: cat["name"].get(("id", k))))
+    L["item_name"] = _canonical_item_names(L["item_name"], kid, cat)
     knm = _key(L["item_name"], fold)
     L["ik"] = kid.where(kid.notna(), knm)
 
@@ -761,10 +824,14 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     factors = pd.concat([factors, pd.DataFrame([(i, u, f) for (i, u), f in sorted(extra.items()) if (i, u) not in have],
                                                columns=list(factors.columns))], ignore_index=True).sort_values(["ik", "unit"])
     stock_now, stock_ledger, item_cost, stock_checks, stock_bad = _try_stock(src, roles, lines, item_labels, coded_i, cat)
-    checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks + stock_checks
+    deliveries, delivery_checks, delivery_recorded, delivery_bad = _deliveries(src, roles)
+    checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks + stock_checks + delivery_checks
     return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
             "imports": imp, "unit_factors": factors, "imports_unreadable": imp_bad,
+            "deliveries": deliveries, "delivery_recorded": delivery_recorded, "deliveries_unreadable": delivery_bad,
             "stock_now": stock_now, "stock_ledger": stock_ledger, "item_cost": item_cost, "stock_unreadable": stock_bad,
+            "item_aliases": {alias: sorted(k for k, label in item_labels.items() if fold(label) in {fold(n) for n in names})
+                             for alias, names in cat["alias_targets"].items()},
             "no_items": no_items, "coded_items": coded_i, "coded_customers": coded_c, "has_customers": coded_c or named,
             "has_status": has_status}
 
@@ -801,12 +868,13 @@ def _checks(O, lines, cal, no_items) -> list:
 
 
 def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None, imports=None,
-                 unit_factors=None, stock_now=None, stock_ledger=None, item_cost=None) -> None:
+                 unit_factors=None, stock_now=None, stock_ledger=None, item_cost=None, deliveries=None) -> None:
     path = Path(path)
     tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
     tmp.unlink(missing_ok=True)
     frames = {"orders": orders, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels,
               "payments": pd.DataFrame() if payments is None else payments,
+              "deliveries": pd.DataFrame() if deliveries is None else deliveries,
               "imports": pd.DataFrame() if imports is None else imports,
               "unit_factors": pd.DataFrame() if unit_factors is None else unit_factors,
               "stock_now": pd.DataFrame() if stock_now is None else stock_now,
@@ -828,7 +896,8 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
 
 
 def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, data_min, data_end, imports_unreadable: bool = False,
-                 stock_unreadable: bool = False) -> dict:
+                 stock_unreadable: bool = False, ticket_ledger: bool = False, delivery_recorded: bool = False,
+                 deliveries_unreadable: bool = False) -> dict:
     def one(sql):
         return con.execute(sql).fetchone()[0]
 
@@ -842,7 +911,11 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("customer_count")
     if one("SELECT count(qty_base) FROM lines"):
         measures.add("qty")
-    if one("SELECT count(cost) + count(base_cost) FROM lines"):
+    if one("SELECT count(unit_price) FROM lines") and not no_items:
+        measures.add("unit_price")
+    if (delivery_recorded or one("SELECT count(*) FROM deliveries")) and not deliveries_unreadable:
+        measures.add("delivery_batches")
+    if one("SELECT count(cost) FROM lines"):
         measures.add("gross_profit")
     total, paid, left, debt, pays = con.execute("SELECT count(order_total), count(paid), count(debt_left), count(debt), "
                                                 "(SELECT count(*) FROM payments) FROM orders").fetchone()
@@ -891,7 +964,8 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         fields.append("status")
     iso = lambda x: x.isoformat() if x else None  # noqa: E731
     return {"measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv,
-            "imports_unreadable": imports_unreadable, "stock_unreadable": stock_unreadable}
+            "imports_unreadable": imports_unreadable, "stock_unreadable": stock_unreadable, "ticket_ledger": ticket_ledger,
+            "deliveries_unreadable": deliveries_unreadable, "delivery_recorded": delivery_recorded}
 
 
 def save_semantic(sem: Semantic, fingerprint) -> None:
@@ -928,16 +1002,18 @@ def card_roles(roles: dict, card: dict, columns: dict) -> dict:
 
 
 def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm=None, metadata_dir: Path | None = None) -> Semantic:
-    from src.agent.metadata import build_metadata
+    from src.agent.metadata import build_metadata, metadata_fingerprint
 
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     fp = load_meta(db_path)["fingerprint"]
     js, path = out_dir / f"{biz}.semantic.json", out_dir / f"{biz}.sem.duckdb"
     card_path = Path(metadata_dir or out_dir / "metadata") / f"{biz}.json"
+    card = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else None
+    valid_card = bool(card and not card.get("error") and card.get("fingerprint") == metadata_fingerprint(db_path, readme_text))
     if js.exists() and path.exists():
         rec = json.loads(js.read_text(encoding="utf-8"))
-        retry = rec["status"] == "norm_fail" and (llm is not None or card_path.exists())
+        retry = rec["status"] == "norm_fail" and (llm is not None or valid_card)
         if rec.get("version") == SEM_VERSION and rec.get("fingerprint") == fp and not retry:
             return load_semantic(out_dir, biz)
     readme = parse_readme(readme_text)
@@ -946,9 +1022,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     try:
         roles = column_roles(readme, src.raw, table_sources(meta))
         res = _try_build(src, readme, roles)
-        if not _ok(res) and (card_path.exists() or llm is not None):
-            rec = json.loads(card_path.read_text(encoding="utf-8")) if card_path.exists() else \
-                build_metadata(biz, db_path, readme_text, llm, card_path)
+        if not _ok(res) and (valid_card or llm is not None):
+            rec = card if valid_card and llm is None else build_metadata(biz, db_path, readme_text, llm, card_path)
             for attempt in range(3):
                 cand = card_roles(roles, rec.get("metadata") or {}, src.columns)
                 trial = _try_build(src, readme, cand)
@@ -973,13 +1048,17 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
     labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
     write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"], res["imports"],
-                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"), res.get("item_cost"))
+                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"), res.get("item_cost"), res.get("deliveries"))
     con = connect_ro(path)
     try:
+        ticket_ledger = res["no_items"] and any({"vehicle", "job", "order_total"} <= set(r.values()) for r in roles.values()) and bool(
+            re.search(r"moi dong (?:la )?mot (?:luot xe vao sua|phieu sua xe)\b", fold(readme["intro"])))
         profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end,
-                               res.get("imports_unreadable", False), res.get("stock_unreadable", False))
+                               res.get("imports_unreadable", False), res.get("stock_unreadable", False), ticket_ledger=ticket_ledger,
+                               delivery_recorded=res.get("delivery_recorded", False), deliveries_unreadable=res.get("deliveries_unreadable", False))
     finally:
         con.close()
+    profile["item_aliases"] = res.get("item_aliases", {})
     sem = Semantic(biz=biz, path=path, status="ok" if all(c["passed"] for c in res["checks"]) else "norm_fail", roles=roles,
                    checks=res["checks"], data_min=data_min, data_end=data_end, coded_items=res["coded_items"],
                    coded_customers=res["coded_customers"], has_customers=res["has_customers"], no_items=res["no_items"],

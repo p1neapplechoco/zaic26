@@ -45,7 +45,7 @@ def test_llm_down_is_llm_error(pipe_tiny, FakeLLM):
 
 def test_seeds_fixed_per_question_and_sample(pipe_tiny, FakeLLM):
     llm = FakeLLM([GOOD_REPLY] * 3)
-    rec = pipe_tiny(llm).solve(Q, PlanConfig(), {}, 3, 0.6)
+    rec = pipe_tiny(llm).solve(Q, PlanConfig(early_stop=False), {}, 3, 0.6)
     assert llm.seeds == [zlib.crc32(f"{Q['id']}|{i}".encode()) for i in range(3)]
     assert rec["prediction"] == {"type": "number", "answer": 50000} and rec["features"]["disagree"] is False
 

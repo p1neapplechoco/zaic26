@@ -8,15 +8,20 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
 
 ---
 
-## 1. Status at a glance (2026-11-03)
+## 1. Status at a glance (2026-11-08)
 
-- Best public score: **0.069** (run 2). Best DEV configuration not yet submitted: **full thinking**, DEV PA 0.592.
-- The agent pipeline, canonical data layer, learned abstain gate, LoRA self-training and a resumable molab
-  notebook all exist and are tested (116 tests).
-- Known blockers, in priority order: line-level aggregation errors, order-id detection gap, unrepresentative
-  DEV split, thinking modes excluded from model selection, LoRA label bug, and **no offline Docker entrypoint**
-  (`predict.sh` still runs the all-abstain baseline). See [§10 Roadmap](#10-roadmap).
-- Deadline: Docker solution package **2026-11-16 23:59 GMT+7**.
+- Current pipeline: `src/plan/`, driven by `notebooks/molab_plan.py`. Gemma produces JSON; deterministic
+  templates execute it against normalized DuckDB views. No model-generated SQL/Python or learned gate.
+- Best reported public score: **0.53300**, rework v2; 751 answered and 249 abstained out of 1000.
+  This implies 642 correct / 109 wrong if the reported PA is exact. Public gold and v2 planning traces are unavailable.
+- Approved v3 work repairs monthly source coverage, repeated order numbering, repair-ticket semantics,
+  missing-cost handling, zero-fill and run identity; adds bounded comparison, delivery and train-price tools.
+  Fresh GPU inference, public scoring and target-hardware timing remain pending.
+- Read [the diagnostic](REWORK_V2_DIAGNOSTIC_2026-11-08.md),
+  [abstention tools and remaining views](REWORK_V3_ABSTENTION_TOOLS.md), and the
+  [implementation plan](superpowers/plans/2026-11-08-rework-v3.md).
+- Sections describing the free-form agent, encoder, learned gates and LoRA below are historical workflows;
+  they do not describe the current structured pipeline.
 
 ---
 
@@ -31,13 +36,21 @@ do not tune against individual HOLDOUT or public questions.
 
 After ingestion changes, replay saved DEV plans against rebuilt data as an executor regression check.
 This needs no model inference, but does not test how new business profiles change the model's plans.
-A fresh DEV/HOLDOUT inference run checks that end-to-end behavior. Once satisfied, set `RUN_DEV=0 RUN_HOLDOUT=0`
-to run public only with identical model settings.
+A fresh DEV inference run checks end-to-end behavior. Public execution in the notebook requires the current
+DEV identity and answered precision ≥0.90. `RUN_DEV=0` only reuses a matching validated run;
+changed source, question, code, examples, model or sampling settings require another DEV run. HOLDOUT is
+aggregate confirmation; do not inspect or publish its question-level traces.
 
-Source and semantic caches have versioned fingerprints. Saved plan records also carry their data/semantic
-version: records from an older version (including unversioned runs) are retained but ignored by resume,
-evaluation and submission. A rerun regenerates them instead of reusing stale answers. Use a new work/output
-directory when changing input data, model settings or prompts without changing those versions.
+Source and semantic caches have versioned fingerprints. Production records also carry a `run_id` and question
+fingerprint. The adjacent `*.run.json` manifest hashes source contents, questions, rulebook/calendar, code,
+examples, model service identity, local weight/tokenizer files when available, runtime and sampling settings.
+Resume retains old records but regenerates incompatible questions. The primary notebook resolves weight and
+tokenizer commit SHAs, passes them to vLLM, and includes both in the served alias. For an externally managed
+remote service, pin and set `MODEL_REVISION` and `TOKENIZER_REVISION`; standard service metadata cannot
+independently establish an undisclosed weight revision. The historical training notebook does not provide
+the primary notebook's complete model-revision guarantees.
+The model service is checked before data preparation so a missing service cannot silently become a completed
+all-abstain run. `predict.sh` uses the structured launcher; `MODEL_PATH` enables owned offline vLLM startup.
 
 Partitioned exports are merged by source-file family, sheet and schema, regardless of whether one workbook
 also contains catalog sheets. Unmerged competing sales/header tables fail the semantic coverage check instead
@@ -46,7 +59,8 @@ are resolved before metadata fallback. Normalization failures print their health
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # uv also works
-.venv/bin/python -m pytest tests -q                                  # 116 tests, ~20 s (one uses the GPU if present)
+.venv/bin/python -m pytest tests -q
+.venv/bin/python -m pytest -m slow tests/test_plan_oracle.py -q
 ```
 
 - Always use `.venv/bin/python`; the system Python lacks pandas.
@@ -55,7 +69,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt   # uv also wo
 - Local GPU is an RTX 3050 (4 GB): enough for the encoder and tiny-model tests, not for Gemma. Real runs happen
   on **molab** (RTX Pro 6000, 96 GB).
 - Disk is ~90% full: avoid pulling full model weights locally. `outputs/` is gitignored and holds large artifacts.
-- The shell is **fish**: inline `python -c "..."` with `$` or nested quotes breaks; put code in a file instead.
+- Use the active shell's quoting rules; the current development session uses **bash**.
   `/tmp` can be wiped on reboot, so keep scratch scripts under `outputs/` (gitignored) or `scripts/`.
 
 ---
@@ -70,8 +84,17 @@ src/
     encoder_normalizer.py XLM-R token-classification normalizer (train / infer)
     fuzzy_normalizer.py   model-free normalizer + EntityMatcher + LogisticCalibrator
   legacy/
-    baseline.py           all-abstain placeholder; still what predict.sh runs (python -m src.legacy.baseline)
+    baseline.py           historical all-abstain placeholder
     data_loader.py        loader used by baseline.py and scripts/eda.py
+  plan/
+    schema.py, dsl.md      bounded plan shape and capability contract
+    semantic.py, roles.py normalized views and structural health checks
+    compiler.py, engine.py fixed SQL templates and deterministic comparisons
+    prompt.py, examples.py profiles and cross-business few-shot retrieval
+    pipeline.py, vote.py   seeded planning/repair and two-of-three agreement
+    submit.py, eval.py     inference, strict resume, evaluation and export
+    run_identity.py        content fingerprints and DEV validation
+    launch.py             optional offline local-weight vLLM lifecycle
   agent/
     canonical.py          non-destructive cleaning of messy tables (dates, numbers, rows, orders, status)
     data_layer.py         per-business DuckDB build (CSV/XLSX/SQLite + calendar), schema profile
@@ -84,7 +107,8 @@ src/
     runner.py             Pipeline, resumable run_arm, abstain gates (rules + logistic), metrics, submission
     sft.py                trajectories -> LoRA SFT (resumable) -> merged weights for vLLM
 notebooks/
-  molab_train_infer.py    MAIN: train + evaluate + infer, resumable, mirrored to HF (marimo)
+  molab_plan.py           CURRENT: structured plans, DEV validation, aggregate HOLDOUT, public
+  molab_train_infer.py    historical agent training + evaluation + inference
   molab_lora_eval.py      evaluate a trained LoRA (DEV, CAL, gates, public) from the same HF repo (marimo)
   kaggle_finetune_encoder.ipynb   encoder training (Kaggle)
   legacy/                 molab_agent_pipeline.py (run 1), test_encoder_normalizer.ipynb, colab_setup_and_finetune.ipynb
@@ -108,14 +132,22 @@ outputs/ (gitignored)     molab_runs/ (pulled HF mirror), diag/, diag_cache/, en
    only in-place edits are rulebook §8 fill-down (flagged `_filled`) and whitespace trimming.
 4. **Format strictness matters.** A number sent as a string, or `1` for `true`, is wrong (rulebook §9). Use
    `src/evaluator.py` for all local scoring.
-5. **Determinism.** The organizers re-run the container and require |ΔPA| ≤ 0.03. Sample 0 is greedy
-   (temperature 0); keep parsing deterministic and report uncertainty as features, not randomness.
+5. **Determinism.** The organizers re-run the container and require |ΔPA| ≤ 0.03. Current structured samples
+   use seeds `crc32(question_id|sample_index)` with configured temperature (default 0.6). Two agreeing valid
+   answers stop a three-sample run; disagreement uses the third sample and the existing agreement rule.
 6. **Limits.** ≤ 15B total parameters across all models at inference, weights released before 2026-10-01,
    offline (`--network none`), 6 h wall clock on 2 × RTX 5090 (32 GB each).
 
 ---
 
 ## 5. How a question is answered
+
+The current path is `data_layer/canonical → semantic views + name index → profile/examples → Gemma JSON
+→ schema/rule validation → fixed SQL/comparisons → typed answer → agreement`. The prompt separates
+rule-enabled capabilities from fields actually recorded by the business. Repair preserves the requested
+measure, entity role, unit, period and answer shape. Missing implementations abstain; missing recorded
+information may yield a validated `unanswerable` answer. The following diagram and episode description
+document the historical free-form agent only.
 
 ```mermaid
 flowchart LR

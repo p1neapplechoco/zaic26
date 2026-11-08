@@ -26,6 +26,7 @@ class NameIndex:
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM lines WHERE ik IS NOT NULL")]
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
+            item += [(alias, key) for alias, keys in sem.profile.get("item_aliases", {}).items() for key in keys]
             pairs["item"] = item
             pairs["customer"] = [(n, k) for k, n in q("SELECT ckey, label FROM cust_labels") if n is not None]
             ckeys = {k for (k,) in q("SELECT DISTINCT ckey FROM orders WHERE ckey IS NOT NULL")}

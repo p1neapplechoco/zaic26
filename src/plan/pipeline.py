@@ -14,7 +14,7 @@ from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
 from src.plan.names import NameIndex
 from src.plan.prompt import build_messages, extract_plan, repair_message
-from src.plan.rules import enabled_measures
+from src.plan.rules import enabled_comparisons, enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
 from src.plan.vote import decide
@@ -30,6 +30,7 @@ class PlanConfig:
     max_tokens: int = 4096
     max_repairs: int = 2
     n_examples: int = 2
+    early_stop: bool = True
 
 
 def _err(e: Exception) -> str:
@@ -44,6 +45,7 @@ class PlanPipeline:
         self.rulebook = (self.split_dir / "rulebook.md").read_text(encoding="utf-8")
         # the shop's own data decides availability in the engine; the prompt shows every rulebook-enabled measure
         self.enabled = enabled_measures(self.rulebook)
+        self.comparisons = enabled_comparisons(self.rulebook)
         self.cal = periods.load_calendar(str(self.split_dir / "calendar.csv"))
         self._sems: dict[str, tuple[Semantic, NameIndex]] = {}
         self._grounders: dict[str, Grounder] = {}
@@ -77,15 +79,16 @@ class PlanPipeline:
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
             return rec
-        enabled = self.enabled
+        enabled = enabled_measures(self.rulebook, sem.profile)
         if not enabled:
             rec["status"] = "guarded"
             rec["errors"].append("rulebook_guard")
             return rec
         if candidates is None:
             candidates = self.candidates(q)
-        examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled)
-        messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples)
+        examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
+                                      candidates=candidates, comparisons=self.comparisons)
+        messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples, self.comparisons)
         rec["messages"] = messages
         for attempt in range(cfg.max_repairs + 1):
             try:
@@ -103,7 +106,7 @@ class PlanPipeline:
                 if reply.get("finish_reason") == "length":
                     raise ValueError("the reply was cut off at the token limit; answer with a shorter reasoning and one complete ```json block")
                 plan = extract_plan(content)
-                validate(plan, enabled)
+                validate(plan, enabled, self.comparisons)
                 # only the engine may answer unanswerable; the LLM's own claim is abstained on
                 if plan["type"] in {"unsupported", "unanswerable"} \
                         or any(s["type"] == "unanswerable" for s in plan.get("items") or []):
@@ -131,7 +134,12 @@ class PlanPipeline:
     def solve(self, q: dict, cfg: PlanConfig, enc: dict, n_samples: int, temperature2: float) -> dict:
         t0 = time.time()
         cands = self.candidates(q)
-        samples = [self.run_sample(q, i, cfg, cands) for i in range(n_samples)]
+        samples = []
+        for i in range(n_samples):
+            samples.append(self.run_sample(q, i, cfg, cands))
+            if cfg.early_stop and n_samples == 3 and len(samples) == 2:
+                if decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
+                    break
         pred, reason = decide(samples, self.semantic(q["business_id"]).status)
         features = {
             "exec_failure": pred is None and reason in ("all_failed", "norm_fail"),

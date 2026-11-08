@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import time
+from pathlib import Path
 from typing import Dict, List, Optional
 
 from openai import OpenAI
@@ -69,3 +70,16 @@ class LLMClient:
             "completion_tokens": usage.completion_tokens if usage else None,
             "latency_s": round(time.time() - t0, 3),
         }
+
+    def check_model(self, expected_root: Optional[str] = None) -> Dict:
+        """Fail before a batch if its model alias is unavailable or serves a different artifact."""
+        models = self.client.with_options(timeout=10, max_retries=0).models.list().data
+        match = next((m for m in models if m.id == self.model), None)
+        if match is None:
+            raise RuntimeError(f"model {self.model!r} is not served by this endpoint")
+        root = getattr(match, "root", None)
+        same_path = bool(expected_root and root and Path(expected_root).is_dir()
+                         and Path(root).is_dir() and Path(root).resolve() == Path(expected_root).resolve())
+        if expected_root and root != expected_root and match.id != expected_root and not same_path:
+            raise RuntimeError(f"model {self.model!r} serves {root!r}, expected {expected_root!r}")
+        return {"id": match.id, "root": root, "parent": getattr(match, "parent", None)}

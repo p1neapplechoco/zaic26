@@ -214,7 +214,8 @@ def _(OUTPUT_REPO, WORK, os):
     hf = HfApi(token=os.environ.get("HF_TOKEN") or None)
     hf.create_repo(OUTPUT_REPO, private=True, exist_ok=True, repo_type="model")
     if [f for f in hf.list_repo_files(OUTPUT_REPO) if f != ".gitattributes"]:
-        snapshot_download(OUTPUT_REPO, local_dir=str(WORK), token=os.environ.get("HF_TOKEN") or None)
+        snapshot_download(OUTPUT_REPO, local_dir=str(WORK), token=os.environ.get("HF_TOKEN") or None,
+                          ignore_patterns=["holdout*.json*", "**/holdout*.json*"])
         print("restored previous progress from", OUTPUT_REPO)
 
     _STAGES = WORK / "stages.json"
@@ -226,7 +227,8 @@ def _(OUTPUT_REPO, WORK, os):
             return
         try:
             hf.upload_folder(repo_id=OUTPUT_REPO, folder_path=str(WORK), commit_message=message,
-                             ignore_patterns=[".gitignore", "**/*.tmp*", "**/.cache/**"])
+                             ignore_patterns=[".gitignore", "**/*.tmp*", "**/.cache/**",
+                                              "holdout*.json*", "**/holdout*.json*"])
             _last["t"] = _time.time()
         except Exception as e:  # a failed upload must not kill a long run; the next sync retries
             print(f"sync failed ({type(e).__name__}: {e}); will retry")
@@ -723,7 +725,9 @@ def _(LOCAL, MODEL_ID, ROOT, TRAIN_DIR, VLLM_PORT, WORK, WORKERS, json, os, star
                    work_dir=LOCAL / "plan_work" / "train", workers=WORKERS)
         _dev = run_split(TRAIN_DIR, _splits["dev"], out_path=WORK / "plan" / "dev.jsonl", **_kw)
         print("PLAN DEV\n", _dev.to_string())
-        _hold = run_split(TRAIN_DIR, _splits["holdout"], out_path=WORK / "plan" / "holdout.jsonl", **_kw)
+        _hold = run_split(TRAIN_DIR, _splits["holdout"], out_path=LOCAL / "plan" / "holdout.jsonl", **_kw)
+        _hold = _hold.loc[["all"]]
+        _hold.to_csv(WORK / "plan" / "holdout_summary.csv")
         print("PLAN HOLDOUT (aggregate)\n", _hold.to_string())
         stop_server()
         sync(force=True, message="plan run")

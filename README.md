@@ -9,6 +9,12 @@
 > **Start here:** [docs/DEVELOPER_GUIDE.md](docs/DEVELOPER_GUIDE.md) (architecture, workflows, known issues, roadmap)
 > and [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) (every run, score and diagnosis).
 
+Current approach: **Gemma → validated JSON plan → fixed DuckDB templates → typed answer → agreement**.
+Rework v2 scored **0.53300** on the public leaderboard (owner reported). The v3 changes have offline
+verification only; fresh model inference and a new public score are pending. See the
+[v2 diagnostic](docs/REWORK_V2_DIAGNOSTIC_2026-11-08.md) and
+[abstention tool plan](docs/REWORK_V3_ABSTENTION_TOOLS.md).
+
 ## 📁 Workspace Structure
 
 ```
@@ -23,14 +29,16 @@ zaic26/
 │   ├── RULEBOOK_ANALYSIS.md          # Business rules
 │   └── COLAB_KAGGLE_GUIDE.md         # Cloud training guide
 ├── notebooks/
-│   ├── molab_train_infer.py          # Main marimo notebook: train + evaluate + infer, resumable via HF
+│   ├── molab_plan.py                 # Current structured-plan DEV / HOLDOUT / public workflow
+│   ├── molab_train_infer.py          # Legacy agent training and inference
 │   ├── kaggle_finetune_encoder.ipynb # Encoder normalizer training
 │   └── legacy/                       # Run-1 molab notebook, old Colab/encoder-analysis notebooks
 ├── src/
 │   ├── evaluator.py                  # Official PA scorer (strict formats, aliases)
 │   ├── normalizer/                   # vn_text, encoder_normalizer, fuzzy_normalizer (question normalization)
-│   ├── legacy/                       # baseline.py (all-abstain, still used by predict.sh), data_loader.py
-│   └── agent/                        # Agent pipeline: canonical data layer, sandbox, loop, gates, LoRA
+│   ├── legacy/                       # Historical baseline and loader
+│   ├── plan/                         # Current DSL, compiler, semantic views, voting and run identity
+│   └── agent/                        # Shared ingestion/client and historical agent/LoRA pipeline
 ├── scripts/                          # evaluate.py, eda.py, diagnostics/
 ├── tests/                            # Unit + offline end-to-end tests
 ├── submissions/                      # Submitted public files per run
@@ -47,19 +55,31 @@ zaic26/
 python3 scripts/eda.py
 ```
 
-### 2. Run Baseline Pipeline on Public Test
+### 2. Run the Current Pipeline
+
+Use `notebooks/molab_plan.py` on the GPU host. Run DEV first; public execution requires a matching
+DEV run identity and answered precision of at least 0.90. Keep HOLDOUT for aggregate confirmation.
+
+For an already-running local Gemma service:
+
 ```bash
-python3 -m src.legacy.baseline \
-    --data-dir data/public_test \
-    --output results/submission.jsonl \
-    --log-dir results/logs
+DATA_DIR=data/public_test RESULT_DIR=results bash predict.sh
 ```
 
-### 3. Evaluate Predictions
-Score your predictions against ground-truth references:
+Set `MODEL_NAME` to the service's alias if it differs from `gemma`.
+To start vLLM from packaged local weights, also set `MODEL_PATH=/path/to/weights`.
+The launcher uses offline mode and waits for the served model before inference. Model-free packaging smoke check:
+
+```bash
+PLAN_STUB=1 DATA_DIR=data/public_test RESULT_DIR=outputs/stub bash predict.sh
+```
+
+### 3. Evaluate Train Predictions
+Use matching train question IDs and references; public gold is unavailable:
+
 ```bash
 python3 scripts/evaluate.py \
-    --pred results/submission.jsonl \
+    --pred outputs/train_submission.jsonl \
     --ref data/train/answers.jsonl
 ```
 

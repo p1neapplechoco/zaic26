@@ -37,6 +37,10 @@ def plan_parts(spec: dict) -> tuple[set, set]:
         m, k = plan_parts(s)
         measures |= m
         kinds |= k
+    if other := (spec.get("compare") or {}).get("other"):
+        m, k = plan_parts(other)
+        measures |= m
+        kinds |= k
     if spec.get("measure"):
         measures.add(spec["measure"])
     if (spec.get("compare") or {}).get("kind"):
