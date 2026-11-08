@@ -98,6 +98,52 @@ def test_failed_sample_recovery_is_opt_in_and_reported_separately(historical_dev
     assert recovered["mode"] == "all-plans"
 
 
+def test_format_one_derives_full_requested_business_scope_without_records(historical_dev, tmp_path):
+    from shutil import copytree
+
+    from scripts.diagnostics.replay_dev import replay
+    from src.plan.run_identity import digest
+
+    split, path, records, manifest = historical_dev
+    copytree(split / "data/biz_102", split / "data/biz_103")
+    extra = {"id": "synthetic-missing-business", "business_id": "biz_103", "question": "Doanh thu tháng này?",
+             "as_of_date": "2026-06-16"}
+    with (split / "questions.jsonl").open("a") as f:
+        f.write(json.dumps(extra) + "\n")
+    with (split / "answers.jsonl").open("a") as f:
+        f.write(json.dumps({"id": extra["id"], "type": "number", "answer": 123}) + "\n")
+    manifest.pop("business_ids")
+    manifest.update(format=1, questions=manifest["questions"] + [question_digest(extra)])
+    manifest["run_id"] = digest({k: v for k, v in manifest.items() if k != "run_id"})
+    for record in records:
+        record["run_id"] = manifest["run_id"]
+    path.write_text("".join(json.dumps(r) + "\n" for r in records))
+    save_run_identity(path, manifest)
+    report = replay(path, split, tmp_path / "legacy-cache", tmp_path / "legacy.json")
+    assert report["legacy_business_scope_derived"] is True
+    assert report["business_ids"] == ["biz_102", "biz_103"]
+    assert report["historical_missing_records"] == 2
+    assert report["paired"]["before"]["per_business"]["biz_103"]["missing"] == 1
+    assert report["paired"]["after"]["per_business"]["biz_103"]["abstained"] == 1
+    assert report["paired"]["after"]["all"]["n"] == 4
+    assert report["paired"]["after"]["all"]["PA"] == .25
+
+
+@pytest.mark.parametrize("version", [1, 2])
+def test_missing_scope_only_allows_legacy_manifests_with_resolvable_hashes(historical_dev, tmp_path, version):
+    from scripts.diagnostics.replay_dev import replay
+
+    split, path, _, manifest = historical_dev
+    manifest.pop("business_ids")
+    manifest["format"] = version
+    if version == 1:
+        manifest["questions"].append("unresolved-question-hash")
+    save_run_identity(path, manifest)
+    with pytest.raises(ValueError):
+        replay(path, split, tmp_path / "unused", tmp_path / "rejected.json")
+    assert not (tmp_path / "unused").exists()
+
+
 @pytest.mark.parametrize("fault", ["missing_manifest", "holdout_scope", "changed_question", "foreign_record"])
 def test_unpinned_or_non_dev_inputs_fail_before_preparation(historical_dev, tmp_path, fault):
     from scripts.diagnostics.replay_dev import replay

@@ -32,18 +32,23 @@ from src.plan.vote import decide
 def _scope(data_dir, records, manifest):
     allowed = set(json.loads((ROOT / "src/plan/splits.json").read_text())["dev"])
     businesses = manifest.get("business_ids")
-    if (not isinstance(businesses, list) or not businesses or any(b not in allowed for b in businesses)
-            or len(set(businesses)) != len(businesses)):
+    legacy_scope = manifest.get("format") == 1 and "business_ids" not in manifest
+    if not legacy_scope and (not isinstance(businesses, list) or not businesses
+                            or any(not isinstance(b, str) or b not in allowed for b in businesses)
+                            or len(set(businesses)) != len(businesses)):
         raise ValueError("run business scope must contain only distinct DEV businesses")
     hashes = manifest.get("questions")
     if (not isinstance(hashes, list) or not hashes or any(not isinstance(h, str) for h in hashes)
             or len(set(hashes)) != len(hashes)):
         raise ValueError("run manifest must pin distinct requested question hashes")
-    questions = [q for q in read_jsonl(data_dir / "questions.jsonl") if q.get("business_id") in businesses]
+    pool = allowed if legacy_scope else businesses
+    questions = [q for q in read_jsonl(data_dir / "questions.jsonl") if q.get("business_id") in pool]
     by_hash = {question_digest(q): q for q in questions}
     if any(h not in by_hash for h in hashes):
         raise ValueError("requested question hashes do not resolve to current DEV inputs")
     questions = [by_hash[h] for h in hashes]
+    if legacy_scope:
+        businesses = sorted({q["business_id"] for q in questions})
     by_id = {q["id"]: q for q in questions}
     if len(by_id) != len(questions):
         raise ValueError("requested questions have duplicate IDs")
@@ -55,7 +60,7 @@ def _scope(data_dir, records, manifest):
     gold = {r["id"]: r for r in read_jsonl(data_dir / "answers.jsonl") if r.get("id") in by_id}
     if set(gold) != set(by_id):
         raise ValueError("missing authoritative DEV reference answers")
-    return questions, gold, sorted(businesses)
+    return questions, gold, sorted(businesses), legacy_scope
 
 
 def _same_answer(before, after):
@@ -84,7 +89,7 @@ def replay(records_path, data_dir, work_dir, out, *, details=None, successful_on
     if work_dir.exists() and (not work_dir.is_dir() or any(work_dir.iterdir())):
         raise ValueError("work-dir must be a fresh or empty cache directory")
     records, manifest = load_run_records(records_path)
-    questions, gold, businesses = _scope(data_dir, records, manifest)
+    questions, gold, businesses, legacy_scope = _scope(data_dir, records, manifest)
     rulebook = (data_dir / "rulebook.md").read_text(encoding="utf-8")
     comparisons = enabled_comparisons(rulebook)
     calendar = periods.load_calendar(str(data_dir / "calendar.csv"))
@@ -187,6 +192,7 @@ def replay(records_path, data_dir, work_dir, out, *, details=None, successful_on
                   "separate from the successful-only executor control. Current rule-authorized DSL capabilities are used.",
         "historical_run_id": manifest["run_id"], "historical_config": manifest.get("config"),
         "business_ids": businesses, "requested_question_hashes": manifest["questions"],
+        "legacy_business_scope_derived": legacy_scope,
         "paired": paired_report(questions, gold, records, replayed),
         "executed_question_intersection": paired_report(executed_questions, gold, records, replayed),
         "historical_missing_records": len(questions) - len(records), "changed_outputs_by_scorer": changed,
