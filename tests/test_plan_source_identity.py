@@ -120,3 +120,29 @@ def test_raw_iso_dates_keep_year_month_day_and_slash_dates_remain_day_first(role
     parsed = _series(raw, "When", role)
     assert list(parsed.iloc[:3]) == [pd.Timestamp("2026-04-01"), pd.Timestamp("2026-04-01"), pd.Timestamp("2026-04-01 12:34:56")]
     assert parsed.iloc[3:].isna().all()
+
+
+@pytest.mark.parametrize("auxiliary", ["- **Delivered**: ngày giao\n", "- **Receipt**: mã phiếu thu\n", "- **Balance**: tồn kho (đơn vị cơ bản)\n", "- **Slip**: mã phiếu nhập\n"])
+def test_missing_mixed_sales_remains_critical_before_optional_roles(tiny_source, tmp_path, auxiliary):
+    from src.plan.compiler import ExecError
+
+    sem = _sales_with_missing(tiny_source, tmp_path, "OtherSales.csv",
+        "- **Order**: mã đơn\n- **Date**: ngày bán\n- **Product**: tên hàng\n- **Volume**: số lượng\n- **Value**: thành tiền sau giảm\n" + auxiliary)
+    assert sem.status == "norm_fail"
+    assert any(not c["passed"] and "OtherSales.csv" in c["detail"] for c in sem.checks)
+    with pytest.raises(ExecError, match="OtherSales.csv"):
+        _answer(sem)
+
+
+def test_missing_optional_mixed_source_keeps_union_of_dependencies(tiny_source, tmp_path):
+    from src.plan.compiler import ExecError, Unanswerable
+
+    sem = _sales_with_missing(tiny_source, tmp_path, "Auxiliary.csv",
+        "- **Product**: tên hàng\n- **Balance**: tồn kho (đơn vị cơ bản)\n- **Category**: nhóm hàng\n"
+        "- **Cost**: giá vốn\n- **Delivered**: ngày giao\n- **Batch**: đợt giao 1 2 3\n")
+    assert sem.status == "ok" and _answer(sem)["answer"] == 123
+    for measure, where in [("delivery_batches", []), ("stock", []), ("gross_profit", []),
+                            ("revenue", [{"field": "item_group", "value": "Drink"}])]:
+        with pytest.raises(ExecError, match="Auxiliary.csv") as exc:
+            _answer(sem, measure, where)
+        assert not isinstance(exc.value, Unanswerable)

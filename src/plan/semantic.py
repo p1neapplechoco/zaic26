@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 17
+SEM_VERSION = 18
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -1014,14 +1014,22 @@ def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
     for name, roles in declared_roles.items():
         r = set(roles.values())
         measures, fields = set(), set()
-        if r & {"delivery_date", "delivery_batch"}:
-            family, measures = "deliveries", {"delivery_batches"}
-        elif r & {"import_id", "imported_at", "import_amount", "import_total", "import_price", "supplier_id", "supplier_name"}:
-            family, measures = "imports", {"import_total", "import_count", "import_qty", "avg_import_price"}
-        elif r & {"payment_id", "paid_at", "pay_amount"}:
-            family, measures = "payments", {"debt_left", "debt_age", "debt_added", "debt_collected"}
-        elif r & {"stock", "ledger_at"}:
-            family, measures = "stock", {"stock", "stock_big", "stock_value"}
+        families = []
+        for candidate, evidence, dependencies in (
+            ("deliveries", {"delivery_date", "delivery_batch"}, {"delivery_batches"}),
+            ("imports", {"import_id", "imported_at", "import_amount", "import_total", "import_price", "supplier_id", "supplier_name"},
+             {"import_total", "import_count", "import_qty", "avg_import_price"}),
+            ("payments", {"payment_id", "paid_at", "pay_amount"}, {"debt_left", "debt_age", "debt_added", "debt_collected"}),
+            ("stock", {"stock", "ledger_at"}, {"stock", "stock_big", "stock_value"}),
+        ):
+            if r & evidence:
+                families.append(candidate)
+                measures |= dependencies
+        # Mixed ledgers still carry shared sales; auxiliary facts cannot hide missing revenue.
+        if r & {"amount", "order_total", "order_gross", "refund_amount", "returned_qty"} and r & {"order_id", "ordered_at", "item_id", "item_name"}:
+            family = "sales"
+        elif families:
+            family = families[0]
         elif r & {"ordered_at", "amount", "order_total", "order_gross", "status_raw", "refund_amount", "returned_qty"}:
             family = "sales"
         elif r & {"item_id", "item_name", "item_group", "cost", "factor", "base_unit", "big_unit", "alias_names", "size", "brand", "rx", "ingredient"}:
@@ -1035,13 +1043,12 @@ def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
         if r & {"factor", "base_unit", "big_unit"}:
             measures |= {"qty", "import_qty", "stock_big", "unit_price"}
         # Auxiliary transaction rows identify items/customers without supplying their dimensions.
-        if family in {"catalogue", "customers"}:
-            for role, field in {"item_id": "item", "item_name": "item", "alias_names": "item",
-                                "item_group": "item_group", "size": "size", "brand": "brand",
-                                "rx": "rx", "ingredient": "ingredient", "customer_id": "customer",
-                                "customer_name": "customer", "customer_group": "customer_group"}.items():
-                if role in r:
-                    fields.add(field)
+        for role, field in {"item_id": "item", "item_name": "item", "alias_names": "item",
+                            "item_group": "item_group", "size": "size", "brand": "brand",
+                            "rx": "rx", "ingredient": "ingredient", "customer_id": "customer",
+                            "customer_name": "customer", "customer_group": "customer_group"}.items():
+            if role in r and (family in {"catalogue", "customers"} or role in {"item_group", "size", "brand", "rx", "ingredient", "customer_group", "alias_names"}):
+                fields.add(field)
         errors.append({"source": name, "family": family, "roles": sorted(r), "measures": sorted(measures),
                        "fields": sorted(fields), "critical": family in {"sales", "unknown"},
                        "error": "declared source is missing or unbound"})
@@ -1111,8 +1118,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     finally:
         con.close()
     profile["source_errors"] = source_errors
-    for family, flag in (("imports", "imports_unreadable"), ("stock", "stock_unreadable"), ("deliveries", "deliveries_unreadable")):
-        if any(error["family"] == family for error in source_errors):
+    for dependency, flag in (("import_count", "imports_unreadable"), ("stock", "stock_unreadable"), ("delivery_batches", "deliveries_unreadable")):
+        if any(dependency in error["measures"] for error in source_errors):
             profile[flag] = True
     blocked_measures = {m for error in source_errors for m in error["measures"]}
     blocked_fields = {f for error in source_errors for f in error["fields"]}
