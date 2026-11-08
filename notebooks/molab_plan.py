@@ -33,8 +33,10 @@ def _():
     | 2 HOLDOUT | 10 HOLDOUT businesses, **aggregate only** (per-question records stay local, never uploaded) | summary row |
     | 3 public | the full public test through `src.plan.submit` | `runs_plan/public/submission.jsonl`, `logs/` |
 
-    Gate before submitting public: DEV precision ≥ 0.9. Env overrides: `RUN_DEV`, `RUN_HOLDOUT`, `RUN_PUBLIC` (each
-    `1`/`0`), `PUBLIC_LIMIT` (plan only the first N public questions), `WORKERS`, `MODEL_ID`, `OUTPUT_REPO`.
+    Gate before public: complete DEV preparation/records, no infrastructure failures, precision ≥ 0.9.
+    `PLAN_PRESET` selects `source-only` (default), `tools`, `planner` or `v4`; run separate DEV comparisons first.
+    `PLAN_OVERRIDES` is JSON, `EXAMPLES_PATH` selects the example pool. Other env overrides: `RUN_DEV`,
+    `RUN_HOLDOUT`, `RUN_PUBLIC` (each `1`/`0`), `PUBLIC_LIMIT`, `WORKERS`, `MODEL_ID`, `OUTPUT_REPO`.
 
     DEV and HOLDOUT are evaluation only: they never update model weights, examples, or a learned gate. After a
     data-layer fix, validate DEV and inspect HOLDOUT only in aggregate. Once validated, `RUN_DEV=0 RUN_HOLDOUT=0`

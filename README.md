@@ -14,6 +14,9 @@ Rework v3 scored **0.59200** on the public leaderboard (owner reported), up from
 The downloaded run matches the local v3 submission byte-for-byte. See the
 [v3 diagnostic and performance priorities](docs/REWORK_V3_DIAGNOSTIC_2026-11-08.md) and
 [abstention tool plan](docs/REWORK_V3_ABSTENTION_TOOLS.md).
+Rework v4 implements the approved source, validation, tool and planner changes. Start with the
+[`source-only` preset and rerun guide](docs/REWORK_V4.md); tools and planner treatments are opt-in,
+and v4 has no fresh inference or leaderboard result yet.
 
 ## 📁 Workspace Structure
 
@@ -59,6 +62,8 @@ python3 scripts/eda.py
 
 Use `notebooks/molab_plan.py` on the GPU host. Run DEV first; public execution requires a matching
 DEV run identity and answered precision of at least 0.90. Keep HOLDOUT for aggregate confirmation.
+Validation also requires complete preparation and question records without infrastructure failures.
+`PLAN_PRESET=source-only` is the default; use `tools`, `planner` or `v4` for separate comparisons.
 
 For an already-running local Gemma service:
 

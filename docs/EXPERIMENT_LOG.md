@@ -381,3 +381,33 @@ First-valid selection loses 12 net DEV points; two-sample-only agreement loses f
 Recommended order: source completeness/binding and visible failures, a source-only DEV rerun, then
 separate cutoff/JSON/intent/retrieval experiments and small debt/catalogue/industry capability batches.
 Reproducible audits and isolated replays pass; production code, raw inputs and submissions are unchanged.
+
+## Rework v4 — approved implementation, no fresh inference score
+
+The owner approved the v3 diagnostic's source, validation, capability and planner work. V4 repairs dotted
+monthly sheets and verified filename bindings, bounds metadata requests and persists their failures, and
+records preparation/solve failures for every requested question. DEV validation now checks complete
+business/question scope and count-derived metrics against the exact configuration and example pool.
+
+The optional tool surface adds recorded catalogue dimensions, dated debt predicates/buckets, invoice
+extras, repair/commission/vehicle/warranty relations, phone obligations/instalments/trade-ins/IMEIs,
+lot expiry, price events, expense-backed monthly net profit, delivery order cohorts, compatible import
+minus sales and multi-hop units. Optional source errors remain scoped. The rule guard still disables
+public `unit_price`; `active_days` is restricted to staff/time, and `new_members`/`cash_in` remain unsupported.
+
+Four explicit presets separate the core/source control from extended tools and planner strategies.
+Short cutoff recovery, deterministic intent checks and tagged retrieval are opt-in. Structured decoding
+and model-based intent extraction remain separate experimental overrides. Gemma4-12B, two-answer
+agreement, seeds and repair limits are retained. Controls exclude new selector/argument surfaces and
+auxiliary-debt calculations; shared source and ordinary-debt correctness fixes apply to all arms.
+
+Independent reviews prompted fixes for optional-source isolation, metric consistency, receipt/lot
+identity, nullable attributes, normalized entity-role ambiguity, recursive JSON leaves, experiment scope,
+sample accounting and grouped/time-bound auxiliary queries. Synthetic tests cover these corrections.
+The [v4 guide](REWORK_V4.md) records presets, preparation, business-separated comparisons and remaining
+GPU checks. Final offline evidence is retained under `outputs/rework_v4/verification/`.
+
+The best reported public PA remains **0.59200 from v3**. No new end-to-end inference, target-GPU
+throughput or full-schema server compatibility result is claimed. Historical-plan replay is explicitly
+counterfactual. Local `dev_004` raw files remain absent; preparation reports that boundary rather than
+manufacturing data. Historical submissions and raw source inputs are preserved.

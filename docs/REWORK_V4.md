@@ -1,0 +1,85 @@
+# Rework v4
+
+Rework v4 addresses source loss, incomplete validation and executable coverage before changing planner behavior. The best measured public score remains **0.59200 from v3**. Implementation checks and historical-plan replays do not establish a new inference score.
+
+The model remains Gemma4-12B. It emits a bounded JSON plan; code owns parameterized DuckDB queries, answer formatting, at most two repairs per sample and the two-answer agreement rule. No new model, dependency or model-generated SQL/Python is introduced.
+
+## Source and execution changes
+
+- Dotted monthly worksheet names are recognized without merging unrelated same-schema sheets. Filename bindings use exact/Unicode-normalized identity or strictly reversible encoding repair; ambiguous matches fail visibly. Physical source names and provenance remain available.
+- Metadata failures are saved. Real-server token budgeting counts the rendered request, compacts repeated schema families and bounds output to the remaining context. A failed optional source affects its dependent capability; missing shared sales still fails preparation.
+- Preparation failures and solve crashes get retryable terminal records. DEV validation checks expected businesses/questions, missing records, preparation/solve failures and count-derived precision/PA, together with the exact run identity.
+- Recorded catalogue attributes retain unknown prescription flags, exact ingredient combinations, explicit blank sizes and canonical item codes. Debt filters use the requested cutoff, due dates and explicit age buckets; receipts retain source identity rather than collapsing equal-looking payments.
+- Auxiliary tools use separate fixed-grain relations for invoice adjustments, repair tickets/jobs, devices/warranty visits, instalments, trade-ins, lots, price events and expenses. Unsupported conventions and missing facts remain explicit failures or source-backed unanswerable results. Each tool also requires an approved rulebook row; public `unit_price` remains disabled.
+
+See [the diagnostic](REWORK_V3_DIAGNOSTIC_2026-11-08.md), [implementation plan](superpowers/plans/2026-11-08-rework-v4.md) and [DSL](../src/plan/dsl.md) for the detailed contracts. Final verification evidence belongs in [the experiment log](EXPERIMENT_LOG.md).
+
+## Run comparable treatments
+
+| Preset | Core/source corrections | Extended tools | Short cutoff recovery, intent retrieval/checks |
+|---|---|---|---|
+| `source-only` (default) | yes | off | off |
+| `tools` | yes | on | off |
+| `planner` | yes | off | on |
+| `v4` | yes | on | on |
+
+Structured decoding is off in every preset. The optional blind-model intent extractor is also off; deterministic intent checks leave ambiguous evidence unknown. The vote, seeds and early stop stay unchanged. Short recovery uses a fresh nonthinking 1024-token request within the existing repair budget. `cutoff_recovery="larger"` is a separate explicit 8192-token arm that requires sufficient reported context.
+
+The control uses the previously executable core selector/argument surface and the frozen legacy DSL prompt. Shared source and ordinary-debt correctness fixes apply to all arms; this is not an exact replica of the v3 executor. Core mode excludes debt queries on businesses that require the new obligation/instalment ledgers, and excludes catalogue-size filters while retaining known café suffix sizes. Extended mode enables those capabilities under their rule/source guards.
+
+On the GPU host, set these before running `notebooks/molab_plan.py`:
+
+```bash
+export PLAN_PRESET=source-only
+export RUN_DEV=1 RUN_HOLDOUT=0 RUN_PUBLIC=0
+```
+
+Run source-only DEV first, then tools and planner separately, then v4. The notebook prints one effective config and passes it to all phases and their identities. Changing config, source, code, model or example contents invalidates the old DEV gate. After selecting an arm and completing matching DEV validation, run aggregate HOLDOUT confirmation and public inference. Preserve each arm's records and adjacent `.run.json` manifest before switching arms; use separate output repositories/directories when comparing runs.
+
+`PLAN_OVERRIDES` accepts a JSON object of explicit PlanConfig overrides. `EXAMPLES_PATH` selects an example JSONL file. The same environment variables reach `predict.sh`; the direct submission CLI also supports `--preset`, `--config-json` and `--examples`. Keep the production configuration identical to the one validated.
+
+## Offline preflight
+
+No planning server is used by preparation-only diagnostics:
+
+```bash
+.venv/bin/python scripts/diagnostics/rework_v4.py prepare \
+  --data-dir data/train --work-dir outputs/v4_preflight/dev \
+  --out outputs/v4_preflight/dev.json
+```
+
+The default cohort is the 20 DEV businesses. For another source cohort, pass `--businesses` explicitly. Exit status2 means incomplete preparation. Reports retain saved source bindings/checks even for failed semantic builds; a flag distinguishes saved diagnostics that may be stale. Optional capability errors should be inspected separately from successful core preparation.
+
+## Check business generalization
+
+The ordinary full-DEV notebook is a development diagnostic. Use a discovery-only example pool for a business-separated comparison:
+
+```bash
+.venv/bin/python scripts/diagnostics/rework_v4.py partition \
+  --salt rework-v4 --out outputs/v4_study/partition.json
+
+.venv/bin/python scripts/diagnostics/rework_v4.py run --preset tools \
+  --partition outputs/v4_study/partition.json --role evaluation \
+  --records outputs/v4_study/tools/dev.jsonl \
+  --work-dir outputs/v4_study/tools/work \
+  --out outputs/v4_study/tools/validation.json
+```
+
+Repeat with `source-only`, `planner` and `v4`, using separate paths. The deterministic partition is 10 discovery /5 calibration /5 evaluation businesses. The run command restricts the entire selectable example pool to discovery businesses. Fix the partition, examples, sampling and service settings across arms. These are DEV-derived controls, not proof of unseen-domain performance; reserve HOLDOUT for aggregate confirmation after decisions are fixed.
+
+Compare two completed or interrupted DEV runs:
+
+```bash
+.venv/bin/python scripts/diagnostics/rework_v4.py compare \
+  --before outputs/v4_study/source-only/dev.jsonl \
+  --after outputs/v4_study/tools/dev.jsonl \
+  --out outputs/v4_study/source_vs_tools.json
+```
+
+Comparison uses exact manifest run IDs and the complete requested question-hash union. Missing terminal records count as abstentions; unresolved input hashes fail. It reports C/W/A/PA, per-business results, answer transitions and net points. Candidate-correct coverage and selector regret use only actual recorded answers. Attempt counts, cutoff events versus affected questions, known/unknown token usage and latency quantiles are separate. Old logs without attempt telemetry cannot establish actual call costs. Input/model/runtime/example differences are displayed as confounders.
+
+## Remaining GPU checks
+
+Fresh inference is required to measure score, cost and throughput. Before enabling `structured_output`, probe the **full recursive schema** against the actual vLLM/Gemma stack with thinking on and off, then check procedural validation and executor behavior. HTTP payload tests alone do not prove server support. The option fails visibly on server rejection; it does not silently downgrade decoding. Target-hardware startup and total runtime must also be measured.
+
+The local public bundle has 13 business folders; `dev_004` is absent. Its questions receive visible preparation-failure abstentions until the official files are available. The selected extension batch also leaves `new_members` and `cash_in` unsupported. `active_days` supports staff/time scopes, and repeat-plate grouping supports plate only. These boundaries should remain explicit when interpreting coverage.

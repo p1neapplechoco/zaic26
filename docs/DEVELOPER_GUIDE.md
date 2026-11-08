@@ -21,9 +21,12 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
   HOLDOUT aggregate PA is **0.59927**; target-hardware startup/timing remain pending.
 - Current diagnostic: dotted monthly sheets affect 237 DEV questions; filename encoding loses group and
   delivery roles. Isolated replays restore execution; fresh inference after fixes is still required.
+- Rework v4 implements the approved source fixes, complete failure validation and optional tool/planner
+  treatments. [V4 configuration and experiments](REWORK_V4.md) explains the default source-only control,
+  preparation-only checks and discovery-only example pools. No fresh v4 score is available.
 - Read [the v3 diagnostic and priorities](REWORK_V3_DIAGNOSTIC_2026-11-08.md),
   [abstention tools and remaining views](REWORK_V3_ABSTENTION_TOOLS.md), and the
-  [implementation plan](superpowers/plans/2026-11-08-rework-v3.md).
+  [v4 implementation plan](superpowers/plans/2026-11-08-rework-v4.md).
 - Sections describing the free-form agent, encoder, learned gates and LoRA below are historical workflows;
   they do not describe the current structured pipeline.
 
