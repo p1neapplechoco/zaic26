@@ -186,3 +186,62 @@ def test_source_only_profile_hides_new_executable_attributes(tiny_sem):
     assert extended["fields"]==["staff","brand","rx","size"] and extended["attribute_values"]["brand"]==["North"]
     sem.profile={**sem.profile,"size_basis":"cafe_suffix"}
     assert profile(False)["fields"]==["staff","size"]
+
+
+@pytest.fixture
+def capability_stress_sem(tiny_sem):
+    from copy import copy
+    sem=copy(tiny_sem)
+    row_keys=[f"{i:064x}" for i in range(100_000)]
+    sem.profile={**tiny_sem.profile,"capabilities":{
+        "invoice_extras":{"status":"available","reason":None,"rows":100_000,"valid_rows":90_000,"null_rows":10_000,
+            "date_range":["2026-01-01","2026-06-30"],
+            "row_details":{"keys":row_keys},
+            "sources":[{"table":"sales","source_id":"source-a","source_ids":["source-a","source-b"],
+                        "columns":{"order_id":"Ticket","amount":"Discount"},
+                        "roles":{"Ticket":"order_id","Discount":"amount"},
+                        "row_keys":row_keys,"row_provenance":{"keys":row_keys}}]},
+        "lots":{"status":"error","reason":"missing expiry column","rows":3,"valid_rows":0,"null_rows":3,
+                "date_range":[None,None],"sources":[]}}}
+    return sem
+
+
+_COMPACT_CAPABILITIES={
+    "invoice_extras":{"status":"available","reason":None,"rows":100_000,"valid_rows":90_000,"null_rows":10_000,
+        "date_range":["2026-01-01","2026-06-30"],
+        "sources":[{"table":"sales","source_id":"source-a","source_ids":["source-a","source-b"],
+                    "columns":{"order_id":"Ticket","amount":"Discount"},
+                    "roles":{"Ticket":"order_id","Discount":"amount"}}]},
+    "lots":{"status":"error","reason":"missing expiry column","rows":3,"valid_rows":0,"null_rows":3,
+            "date_range":[None,None],"sources":[]}}
+
+
+def test_extended_prompt_summarizes_100k_row_provenance_without_mutating_cache(capability_stress_sem):
+    import hashlib
+    sem=capability_stress_sem
+    before=hashlib.sha256(json.dumps(sem.profile,sort_keys=True).encode()).hexdigest()
+    keys=sem.profile["capabilities"]["invoice_extras"]["sources"][0]["row_keys"]
+    messages=build_messages("X","2026-06-16",sem,{"revenue"},[],[],extended_tools=True)
+    assert sum(len(m["content"]) for m in messages)<40_000
+    profile=json.loads(messages[1]["content"].split("## Business profile\n",1)[1].split("\n\n",1)[0])
+    assert profile["capabilities"]==_COMPACT_CAPABILITIES
+    assert keys is sem.profile["capabilities"]["invoice_extras"]["sources"][0]["row_keys"] and len(keys)==100_000
+    assert hashlib.sha256(json.dumps(sem.profile,sort_keys=True).encode()).hexdigest()==before
+
+
+def test_blind_extractor_uses_same_compact_capability_metadata(capability_stress_sem):
+    import hashlib
+    from src.plan.names import NameIndex
+    from src.plan.pipeline import PlanConfig
+    from tests.test_plan_pipeline import Q,ScriptedPlanner,_pipe
+    sem=capability_stress_sem
+    before=hashlib.sha256(json.dumps(sem.profile,sort_keys=True).encode()).hexdigest()
+    llm=ScriptedPlanner([('{}',"stop")])
+    pipe=_pipe(sem,llm)
+    pipe._sems[Q["business_id"]]=(sem,NameIndex.from_semantic(sem))
+    contract,telemetry=pipe._intent(Q,PlanConfig(intent_checks=True,intent_source="model",extended_tools=True))
+    messages=llm.calls[0][0]
+    assert sum(len(m["content"]) for m in messages)<40_000
+    assert json.loads(messages[1]["content"])["profile"]["capabilities"]==_COMPACT_CAPABILITIES
+    assert hashlib.sha256(json.dumps(sem.profile,sort_keys=True).encode()).hexdigest()==before
+    assert telemetry["call_error"] is None and contract["origin"]=="model"

@@ -235,6 +235,17 @@ def profile_for_surface(profile, *, fields=None, extended_tools=False):
         if out.get("size_basis") != "cafe_suffix":
             out.pop("size_basis", None)
     else:
+        if "capabilities" in out:
+            # Row-level provenance stays in the cache; the model needs schema and coverage.
+            summaries = {}
+            for name, capability in out["capabilities"].items():
+                summary = {key: capability[key] for key in
+                           ("status", "reason", "rows", "valid_rows", "null_rows", "date_range") if key in capability}
+                summary["sources"] = [{key: source[key] for key in
+                                       ("table", "source_id", "source_ids", "columns", "roles") if key in source}
+                                      for source in capability.get("sources", [])]
+                summaries[name] = summary
+            out["capabilities"] = summaries
         for key in ("attribute_values", "attribute_basis"):
             if key in out:
                 out[key] = {f: values for f, values in out[key].items() if f in allowed}
