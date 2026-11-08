@@ -107,6 +107,19 @@ def test_unmatched_warranty_imei_is_error_not_a_dropped_event():
     assert status(r, 'warranty_events') == 'error'
 
 
+def test_documented_spaced_slash_separates_sold_imeis_for_warranty_linkage():
+    r = build({'sales': [dict(order_id='O1', item_id='P', imei='S1 / S2')],
+               'warranty': [dict(warranty_received_at='2026-04-01', imei='S2')]})
+    assert r.frames['devices'].imei.tolist() == ['S1', 'S2']
+    assert status(r, 'warranty_events') == 'available'
+    assert r.frames['warranty_events'].imei.tolist() == ['S2']
+
+
+def test_spaced_slash_repeated_sold_imei_remains_an_identity_error():
+    r = build({'sales': [dict(order_id='O1', item_id='P', imei='S1 / S1')]})
+    assert status(r, 'devices') == 'error'
+
+
 def test_instalments_monthly_dates_upfront_and_receipts_remain_separate():
     r = build({'contracts': [dict(order_id='O1', upfront=10, term_count=3, monthly_amount=30, due_day=15)],
                'receipts': [dict(order_id='O1', payment_id='R1', instalment_paid_at='2026-02-01', instalment_pay_amount=5),

@@ -476,7 +476,7 @@ class _Builder:
             if not imeis:
                 continue  # accessories are not devices
             oid, ik = self.order(row, table), self.item(row)
-            tokens = [x.strip() for x in re.split(r'[,;\n]', imeis) if x.strip()]
+            tokens = [x.strip() for x in re.split(r'[,;\n]|\s+/\s+', imeis) if x.strip()]
             if len(tokens) != len(set(tokens)):
                 raise _Invalid('ambiguous_key', 'same sold IMEI repeated in one source row')
             for imei in tokens:
