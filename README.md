@@ -10,9 +10,9 @@
 > and [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) (every run, score and diagnosis).
 
 Current approach: **Gemma → validated JSON plan → fixed DuckDB templates → typed answer → agreement**.
-Rework v2 scored **0.53300** on the public leaderboard (owner reported). The v3 changes have offline
-verification only; fresh model inference and a new public score are pending. See the
-[v2 diagnostic](docs/REWORK_V2_DIAGNOSTIC_2026-11-08.md) and
+Rework v3 scored **0.59200** on the public leaderboard (owner reported), up from v2's **0.53300**.
+The downloaded run matches the local v3 submission byte-for-byte. See the
+[v3 diagnostic and performance priorities](docs/REWORK_V3_DIAGNOSTIC_2026-11-08.md) and
 [abstention tool plan](docs/REWORK_V3_ABSTENTION_TOOLS.md).
 
 ## 📁 Workspace Structure

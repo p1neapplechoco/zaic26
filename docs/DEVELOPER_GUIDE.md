@@ -12,12 +12,16 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
 
 - Current pipeline: `src/plan/`, driven by `notebooks/molab_plan.py`. Gemma produces JSON; deterministic
   templates execute it against normalized DuckDB views. No model-generated SQL/Python or learned gate.
-- Best reported public score: **0.53300**, rework v2; 751 answered and 249 abstained out of 1000.
-  This implies 642 correct / 109 wrong if the reported PA is exact. Public gold and v2 planning traces are unavailable.
-- Approved v3 work repairs monthly source coverage, repeated order numbering, repair-ticket semantics,
+- Best reported public score: **0.59200**, rework v3; 820 attempted and 180 abstained out of 1000.
+  This implies 706 correct / 114 wrong, precision 86.10%, from the reported PA; public gold is unavailable.
+  V3 artifacts match the local submission byte-for-byte and are pinned at Hub revision `cfa153b84bbe`.
+- V3 work repairs monthly source coverage, repeated order numbering, repair-ticket semantics,
   missing-cost handling, zero-fill and run identity; adds bounded comparison, delivery and train-price tools.
-  Fresh GPU inference, public scoring and target-hardware timing remain pending.
-- Read [the diagnostic](REWORK_V2_DIAGNOSTIC_2026-11-08.md),
+  Fresh DEV PA is **0.81339**, answered precision **98.49%**; all 118 `biz_128` questions lack current records.
+  HOLDOUT aggregate PA is **0.59927**; target-hardware startup/timing remain pending.
+- Current diagnostic: dotted monthly sheets affect 237 DEV questions; filename encoding loses group and
+  delivery roles. Isolated replays restore execution; fresh inference after fixes is still required.
+- Read [the v3 diagnostic and priorities](REWORK_V3_DIAGNOSTIC_2026-11-08.md),
   [abstention tools and remaining views](REWORK_V3_ABSTENTION_TOOLS.md), and the
   [implementation plan](superpowers/plans/2026-11-08-rework-v3.md).
 - Sections describing the free-form agent, encoder, learned gates and LoRA below are historical workflows;

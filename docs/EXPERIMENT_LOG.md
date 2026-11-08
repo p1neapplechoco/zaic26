@@ -315,3 +315,69 @@ of 307. Skips comprise 26 normalization failures and six unsupported price-effec
 new-operation candidates, 19 execute correctly and two filtered-percentage plans are skipped. Notebook,
 shell and diff checks pass; model-free stub and unavailable-service smoke checks pass. Fresh structural
 builds retain the counts above. Independent review has no remaining primary-workflow blockers.
+
+## Run 8 — rework v3 (public PA 0.59200)
+
+Owner-reported score on 2026-11-08, **+0.05900** versus v2. Pulled 1007 result files (249,405,107 bytes)
+from `pineapplechoco/zaic26-molab-plan`, pinned revision
+`cfa153b84bbe89965a6dafc85112d28eb7360e29`, into
+`outputs/molab_plan/rework_v3/cfa153b84bbe/`. Each downloaded file's size and remote Git/LFS digest
+were checked. The public submission byte-matches `submissions/rework_v3/submission.jsonl`:
+SHA256 `a08744c8e8425868509cafccb041a10c2e7b769bf257e5e73bc9c02fb742c43a`.
+
+Public: **820 attempted / 180 abstained**. The reported PA implies **706 correct / 114 wrong**, precision
+**86.10%**; these are inferred totals, not public-gold scoring. Relative to v2, 80 abstentions become attempts,
+11 attempts become abstentions, and 41 retained attempts change their JSON answer; 867 objects are unchanged.
+The score/counts imply +64 correct and +5 wrong overall. Per-question correctness remains unknown.
+
+Fresh DEV records reproduce the saved summary with the official scorer: **1567 correct / 24 wrong /
+306 abstained of 1897**, PA **0.81338956**, coverage **83.87%**, answered precision **98.49%**.
+The 306 abstentions comprise 188 recorded abstentions and **118 missing current records, all `biz_128`**.
+The append-only log contains 5573 rows: 1897 unversioned, 1897 version `4:11`, and 1779 current version `6:15`.
+Only current run `41115aacd5135d1272bfe0075f1f9ee1c93ebafa66c56e8fbff3f354a83e56d0` was scored.
+Its manifest, question hashes, embedded references, signed saved scores and DEV validation agree.
+
+HOLDOUT aggregate only: **688 correct / 27 wrong / 388 abstained of 1103**, PA **0.59927471**, answered
+precision **96.22%**, with 118 missing records included as abstentions. Only its summary CSV was pulled;
+individual HOLDOUT records were neither downloaded nor diagnosed.
+
+Run settings: Gemma/model and tokenizer revision `43c9d014b231474fa7212dbb48a762566c2b255d`, thinking,
+4096-token replies, two repairs, two examples, three samples with early agreement stopping, 32 workers.
+The 1779 current DEV records use two samples for 1566 questions and three for 213; recorded completion
+tokens total 3,689,688. All 43 implementation-file hashes and the example-pool hash match this checkout.
+Source contents also match locally; five archive filenames differ in text encoding and were matched by hash.
+
+All 1000 public logs are present: 820 `agree`, 149 `all_failed`, 31 `no_agreement`.
+There are 447 token-cutoff error events across repair/sample traces; events are not unique questions.
+Root-cause diagnosis follows below.
+Provenance and aggregate checks are saved in `pull_manifest.json` and `analysis_summary.json` under the
+pinned local artifact directory; score metadata is beside the local v3 submission.
+
+### Rework v3 diagnostic — no new model run
+
+The [deep diagnostic and next-run priorities](REWORK_V3_DIAGNOSTIC_2026-11-08.md) reproduce two data-path
+defects. Monthly names such as `04.2025` are not unioned, affecting all 119 `biz_103` and 118 `biz_128`
+DEV questions: **237 of 306 abstentions**. An isolated in-process recognition change restores healthy
+semantic builds with 18,133 orders / 45,534 lines and 26,505 orders / 98,507 lines respectively.
+Replaying historical successful sample plans yields **223 correct / 2 wrong / 12 abstained** across these
+237 questions. This is frozen-plan counterfactual evidence, not a new DEV or public inference score.
+
+The garbled GPU filenames also lose README role bindings despite identical file bytes. Replaying the
+source-name change removes delivery roles and catalog groups; all six wrong DEV delivery plans produce
+correct answers unchanged on the properly bound local cache. There are 32 item-group-related recorded
+abstentions; this is affected scope, not a measured recovery count.
+
+The reconstructed `biz_128` metadata input alone is 34,065 tokens versus the server's 32,768 limit.
+The uncaught metadata request exception can remove the business, and DEV evaluation discards its failed
+reason map. The saved preparation-time HTTP 400 is consistent with this path, but its response body is
+unavailable. `biz_103` input is 24,219 tokens; vLLM clamps requested output to remaining context, so its
+input-plus-output sum does not prove rejection. The precision-only gate misses lost preparation coverage.
+
+Public abstentions classify structurally as **115 unexposed relation/operator requests, 50 existing
+capability/planning/binding cases, and 15 information-boundary cases**; these counts do not predict gains.
+The 447 cutoff events span 153 questions, including 391 events over 122 abstentions; repeated cutoffs
+overlap capability gaps. All 24 wrong DEV answers and 188 recorded abstentions were reviewed.
+First-valid selection loses 12 net DEV points; two-sample-only agreement loses five versus current voting.
+Recommended order: source completeness/binding and visible failures, a source-only DEV rerun, then
+separate cutoff/JSON/intent/retrieval experiments and small debt/catalogue/industry capability batches.
+Reproducible audits and isolated replays pass; production code, raw inputs and submissions are unchanged.
