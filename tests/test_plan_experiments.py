@@ -218,3 +218,66 @@ def test_preparation_cli_is_offline_and_reports_failure_exit(tmp_path):
                           "--out", str(report)], capture_output=True, text=True)
     assert run.returncode == 2, run.stderr
     assert json.loads(report.read_text())["prepared_businesses"] == 1
+
+
+def test_submission_honors_notebook_environment_config(tmp_path, monkeypatch):
+    from src.plan import submit
+
+    split = _source_split(tmp_path)
+    examples = tmp_path / "discovery.jsonl"
+    examples.write_text("")
+    monkeypatch.setenv("PLAN_PRESET", "tools")
+    monkeypatch.setenv("PLAN_OVERRIDES", '{"n_samples":2,"temperature":0.2}')
+    monkeypatch.setenv("EXAMPLES_PATH", str(examples))
+    work = tmp_path / "work"
+    assert submit.main(["--data-dir", str(split), "--output", str(tmp_path / "submission.jsonl"),
+                        "--log-dir", str(tmp_path / "logs"), "--work-dir", str(work), "--workers", "1"],
+                       llm=_PlannerBoundary()) == 0
+    manifest = json.loads((work / "records.run.json").read_text())
+    assert manifest["config"]["extended_tools"] and manifest["config"]["temperature"] == .2
+    assert manifest["examples"] == __import__("hashlib").sha256(b"").hexdigest()
+
+
+@pytest.mark.parametrize("status", ["prepare_failed", "solve_failed"])
+def test_failure_placeholders_are_not_counted_as_generated_samples(status):
+    from src.plan.experiments import paired_report
+    from src.plan.submit import terminal_failure
+
+    q = {"id": "q", "business_id": "synthetic", "question": "Synthetic?"}
+    recs = {"q": terminal_failure(q, status, "synthetic infrastructure failure")}
+    runtime = paired_report([q], {"q": {"type": "number", "answer": 1}}, recs, recs)["after"]["runtime"]
+    assert runtime["actual_samples"] == 0
+    assert runtime["records_without_attempt_telemetry"] == 0
+
+
+def test_failed_preflight_retains_saved_semantic_source_diagnostics(tmp_path):
+    from src.plan.experiments import preparation_report
+
+    split = _source_split(tmp_path)
+    (split / "data/synthetic/sales.csv").write_text("Unknown,Other\nA,B\n")
+    result = preparation_report(split, ["synthetic"], tmp_path / "work")["businesses"]["synthetic"]
+    assert result["status"] == "failed" and result["semantic_status"] == "norm_fail"
+    assert result["checks"] and any(not c["passed"] for c in result["checks"])
+    assert result["source_bindings"][0]["source_identities"][0]["identity"] == "sales.csv"
+
+
+def test_compare_rejects_unresolved_manifest_questions(tmp_path, monkeypatch):
+    from scripts.diagnostics import rework_v4 as cli
+    from src.plan.run_identity import question_digest
+
+    root = tmp_path / "root"
+    (root / "src/plan").mkdir(parents=True)
+    (root / "src/plan/splits.json").write_text(json.dumps({"dev": ["synthetic"]}))
+    monkeypatch.setattr(cli, "ROOT", root)
+    split = _source_split(tmp_path)
+    q = json.loads((split / "questions.jsonl").read_text())
+    manifest = {"run_id": "synthetic-run", "business_ids": ["synthetic"],
+                "questions": [question_digest({**q, "question": "Old synthetic wording"})]}
+    paths = [tmp_path / "before.jsonl", tmp_path / "after.jsonl"]
+    for path in paths:
+        path.write_text("")
+        path.with_suffix(".run.json").write_text(json.dumps(manifest))
+    with pytest.raises(SystemExit) as error:
+        cli.main(["compare", "--data-dir", str(split), "--before", str(paths[0]), "--after", str(paths[1]),
+                  "--out", str(tmp_path / "comparison.json")])
+    assert error.value.code == 2

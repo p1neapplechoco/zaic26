@@ -175,8 +175,9 @@ def main(argv: list[str] | None = None, llm=None, *, cfg=None, examples_path=Non
         raise ValueError("supply explicit cfg or CLI preset/config, not both")
     if cfg is None:
         from src.plan.experiments import preset_config
-        cfg = preset_config(args.preset or "source-only", **json.loads(args.config_json or "{}"))
-    examples_path = examples_path or args.examples
+        cfg = preset_config(args.preset or os.environ.get("PLAN_PRESET", "source-only"),
+                            **json.loads(args.config_json or os.environ.get("PLAN_OVERRIDES", "{}")))
+    examples_path = examples_path or args.examples or os.environ.get("EXAMPLES_PATH")
     data_dir, work = Path(args.data_dir), Path(args.work_dir)
     questions = [json.loads(l) for l in (data_dir / "questions.jsonl").read_text().splitlines() if l.strip()]
     out, logs = Path(args.output), Path(args.log_dir)

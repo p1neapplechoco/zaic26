@@ -69,7 +69,10 @@ def _arm_report(questions, gold, records):
     latencies = []
     for q in questions:
         rec = records.get(q["id"], {})
-        candidates = rec.get("samples") or []
+        # Terminal failures carry a diagnostic placeholder even when no sample ran.
+        candidates = [s for s in (rec.get("samples") or [])
+                      if s.get("status") not in {"prepare_failed", "solve_failed"}
+                      or any(k in s for k in ("i", "attempts", "plans", "answer"))]
         samples += len(candidates)
         answers = [s["answer"] for s in candidates if s.get("answer")]
         if answers:
@@ -139,6 +142,20 @@ def preparation_report(split_dir, businesses, work_dir):
     for b in businesses:
         if b not in dbs:
             result[b] = {"status": "failed", "error": failed.get(b, "missing database")}
+            artifact = Path(work_dir) / "sem" / f"{b}.semantic.json"
+            if artifact.is_file():
+                try:
+                    sem = load_semantic(Path(work_dir) / "sem", b)
+                    result[b].update(semantic_status=sem.status, checks=sem.checks,
+                                     diagnostics_from_saved_artifact=True,
+                                     diagnostics_current=failed.get(b, "").startswith("norm_fail:"),
+                                     source_errors=sem.profile.get("source_errors", []),
+                                     source_bindings=sem.profile.get("source_bindings", []),
+                                     capabilities=sem.profile.get("capabilities", {}))
+                except Exception as error:
+                    result[b]["diagnostics_error"] = f"{type(error).__name__}: {error}"
+            else:
+                result[b]["diagnostics_error"] = "preparation failed before saving semantic diagnostics"
             continue
         sem = load_semantic(Path(work_dir) / "sem", b)
         with sem.connect() as conn:

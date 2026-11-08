@@ -58,6 +58,9 @@ def main(argv=None):
         qs = [q for q in qs if q["business_id"] in scope]
         expected = set(before_id.get("questions", [])) | set(after_id.get("questions", []))
         if expected:
+            unresolved = expected - {question_digest(q) for q in qs}
+            if unresolved:
+                parser.error(f"comparison has {len(unresolved)} unresolved manifest question hashes in the DEV input; restore matching inputs")
             qs = [q for q in qs if question_digest(q) in expected]
         ids = {q["id"] for q in qs}
         gold = {r["id"]: r for r in read_jsonl(args.data_dir / "answers.jsonl") if r["id"] in ids}
