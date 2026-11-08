@@ -34,6 +34,7 @@ class LLMClient:
         thinking: bool = False,
         seed: Optional[int] = None,
         stop: Optional[List[str]] = None,
+        response_format: Optional[Dict] = None,
     ) -> Dict:
         extra = {
             "chat_template_kwargs": {"enable_thinking": thinking},
@@ -42,6 +43,7 @@ class LLMClient:
         if thinking:
             # The gemma4 reasoning parser needs the channel delimiters, which are special tokens.
             extra["skip_special_tokens"] = False
+        options = {"response_format": response_format} if response_format is not None else {}
         t0 = time.time()
         resp = self.client.chat.completions.create(
             model=self.model,
@@ -52,6 +54,7 @@ class LLMClient:
             seed=seed,
             stop=stop,
             extra_body=extra,
+            **options,
         )
         msg = resp.choices[0].message
         raw = msg.content or ""
@@ -61,6 +64,7 @@ class LLMClient:
             or ""
         )
         usage = resp.usage
+        details = getattr(usage, "completion_tokens_details", None)
         return {
             "content": strip_reasoning(raw),
             "raw_content": raw,
@@ -69,6 +73,8 @@ class LLMClient:
             "prompt_tokens": usage.prompt_tokens if usage else None,
             "completion_tokens": usage.completion_tokens if usage else None,
             "latency_s": round(time.time() - t0, 3),
+            "reasoning_tokens": getattr(details, "reasoning_tokens", None),
+            "request_id": getattr(resp, "id", None),
         }
 
     def context_budget(self, messages: List[Dict], max_tokens: int, thinking: bool = False) -> Dict:

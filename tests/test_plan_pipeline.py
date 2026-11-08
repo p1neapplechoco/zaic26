@@ -105,3 +105,146 @@ def test_norm_fail_makes_no_llm_call(tiny_sem_broken, FakeLLM):
     llm = FakeLLM([GOOD_REPLY])
     s = _pipe(tiny_sem_broken, llm).run_sample({**Q, "business_id": "biz_bad"}, 0, PlanConfig())
     assert s["status"] == "failed" and s["errors"] == ["norm_fail"] and llm.calls == 0
+
+class ScriptedPlanner:
+    def __init__(self, replies, budget=None):
+        self.replies = iter(replies)
+        self.calls = []
+        self.budget = budget
+        self.budget_calls = []
+
+    def chat(self, messages, **kwargs):
+        self.calls.append((messages, kwargs))
+        reply = next(self.replies)
+        if isinstance(reply, Exception):
+            raise reply
+        return {"content": reply[0], "finish_reason": reply[1], "prompt_tokens": 31,
+                "completion_tokens": 17, "latency_s": .1, "reasoning": "private thought"}
+
+    def context_budget(self, messages, max_tokens, thinking=False):
+        self.budget_calls.append((messages, max_tokens, thinking))
+        if self.budget is None:
+            raise RuntimeError("unknown tokenizer")
+        return self.budget
+
+
+def test_short_cutoff_restarts_original_request_and_consumes_repair_slot(pipe_tiny):
+    llm = ScriptedPlanner([("TRUNCATED PRIVATE", "length"), ("bad", "stop"), (GOOD_REPLY, "stop")])
+    rec = pipe_tiny(llm).run_sample(Q, 0, PlanConfig(cutoff_recovery="short"))
+    assert rec["status"] == "answered" and len(llm.calls) == 3
+    fresh, kwargs = llm.calls[1]
+    assert kwargs["thinking"] is False and kwargs["max_tokens"] == 1024
+    assert fresh[:2] == llm.calls[0][0]
+    assert "TRUNCATED PRIVATE" not in str(fresh) and "private thought" not in str(rec)
+    assert llm.calls[2][1]["max_tokens"] == 4096
+    assert [(a["mode"], a["finish_reason"], a["completion_tokens"]) for a in rec["attempts"]] == [
+        ("initial", "length", 17), ("cutoff_fresh", "stop", 17), ("repair", "stop", 17)]
+
+
+@pytest.mark.parametrize("budget,want", [({"input_tokens": 100, "max_model_len": 9000, "max_tokens":8192},8192),
+                                       ({"input_tokens": 1000, "max_model_len": 9000, "max_tokens":8000},4096), (None,4096)])
+def test_large_retry_requires_exact_fresh_request_fit(pipe_tiny, budget, want):
+    llm = ScriptedPlanner([("cut", "length"), (GOOD_REPLY,"stop")], budget)
+    rec = pipe_tiny(llm).run_sample(Q, 0, PlanConfig(cutoff_recovery="larger"))
+    assert rec["status"] == "answered" and llm.calls[1][1]["max_tokens"] == want
+    assert llm.budget_calls[0][1:] == (8192, True)
+    if want == 8192:
+        assert llm.budget_calls[0][0] == llm.calls[1][0]
+    else:
+        assert "cutoff_large_skipped_context" in rec["errors"]
+
+
+def test_legacy_cutoff_keeps_history_and_unstructured_client_compatibility(pipe_tiny):
+    llm = ScriptedPlanner([("cut", "length"), (GOOD_REPLY,"stop")])
+    rec = pipe_tiny(llm).run_sample(Q, 0, PlanConfig())
+    assert rec["status"] == "answered"
+    assert llm.calls[1][0][2] == {"role":"assistant", "content":"cut"}
+    assert "response_format" not in llm.calls[0][1]
+
+
+def test_attempt_error_has_unknown_usage_instead_of_zero(pipe_tiny):
+    llm = ScriptedPlanner([ConnectionError("offline")])
+    rec = pipe_tiny(llm).run_sample(Q, 0, PlanConfig())
+    assert rec["attempts"][0]["completion_tokens"] is None
+    assert rec["attempts"][0]["finish_reason"] is None
+    assert rec["attempts"][0]["call_error"] == "ConnectionError: offline"
+
+
+def test_structured_arm_parses_whole_final_and_never_downgrades(pipe_tiny):
+    llm = ScriptedPlanner([('prefix {"type":"number","measure":"revenue"}', "stop"),
+                           ('{"type":"number","measure":"revenue","period":{"kind":"this_month"}}', "stop")])
+    rec = pipe_tiny(llm).run_sample(Q, 0, PlanConfig(structured_output=True))
+    assert rec["status"] == "answered" and len(rec["errors"]) == 1
+    assert all(c[1]["response_format"]["type"] == "json_schema" for c in llm.calls)
+
+
+def test_model_intent_extraction_is_blind_once_before_candidates(tiny_sem):
+    import json
+    contract = {"fields":{"measure":{"state":"known","value":"order_count", "evidence":[
+        {"source":"question","start":0,"end":9,"text":"doanh thu"}]}}}
+    llm = ScriptedPlanner([(json.dumps(contract),"stop"), (GOOD_REPLY,"stop"), (GOOD_REPLY,"stop")])
+    pipe = _pipe(tiny_sem,llm)
+    def candidates(q):
+        assert len(llm.calls) == 1
+        return [{"value":"candidate-secret", "where":["item"]}]
+    pipe.candidates = candidates
+    rec = pipe.solve(Q,PlanConfig(intent_checks=True,intent_source="model"),{},3,.6)
+    assert rec["prediction"] == {"type":"number","answer":50000}
+    assert len(llm.calls)==3 and llm.calls[0][1]["max_tokens"]==1024
+    assert llm.calls[0][1]["thinking"] is False
+    assert "candidate-secret" not in str(llm.calls[0][0]) and "Examples" not in str(llm.calls[0][0])
+    assert rec["intent"]["origin"] == "model" and rec["intent_extraction"]["completion_tokens"] == 17
+    # Same-model hypotheses are recorded, never treated as proof against a valid plan.
+    assert rec["samples"][0]["intent_findings"][0]["state"] == "contradiction"
+
+
+def test_legitimate_corrective_measure_repair_is_retained(pipe_tiny):
+    import json
+    from src.plan.intent import validate_evidence
+    q={**Q,"question":"X"}
+    contract=validate_evidence("X",{"origin":"curated_fixture","fields":{"measure":{
+        "state":"known","value":"order_count","evidence":[{"source":"question","start":0,"end":1,"text":"X"}]}}})
+    llm=ScriptedPlanner([(GOOD_REPLY,"stop"),(GOOD_REPLY.replace("revenue","order_count"),"stop")])
+    rec=pipe_tiny(llm).run_sample(q,0,PlanConfig(intent_checks=True),intent=contract)
+    assert rec["status"]=="answered" and rec["answer"]=={"type":"number","answer":1}
+    assert [p["measure"] for p in rec["plans"]]==["revenue","order_count"]
+    assert "intent contradiction" in rec["errors"][0] and len(llm.calls)==2
+
+
+def test_requested_unit_repair_produces_distinct_executed_amount(pipe_tiny):
+    from src.plan.intent import validate_evidence
+    q={**Q,"question":"ly"}
+    contract=validate_evidence("ly",{"origin":"curated_fixture","fields":{"unit":{
+        "state":"known","value":"ly","evidence":[{"source":"question","start":0,"end":2,"text":"ly"}]}}})
+    all_units=GOOD_REPLY.replace("revenue","qty")
+    cups=all_units.replace('"measure":"qty"','"measure":"qty","args":{"base_unit":"ly"}')
+    llm=ScriptedPlanner([(all_units,"stop"),(cups,"stop")])
+    rec=pipe_tiny(llm).run_sample(q,0,PlanConfig(intent_checks=True),intent=contract)
+    assert rec["status"]=="answered" and rec["answer"]=={"type":"number","answer":2}
+    assert len(llm.calls)==2
+
+
+def test_unknown_model_contract_never_rejects_valid_plan(tiny_sem):
+    import json
+    bad={"fields":{"measure":{"state":"known","value":"inexistent","evidence":[
+        {"source":"question","start":0,"end":9,"text":"doanh thu"}]}}}
+    llm=ScriptedPlanner([(json.dumps(bad),"stop"),(GOOD_REPLY,"stop"),(GOOD_REPLY,"stop")])
+    rec=_pipe(tiny_sem,llm).solve(Q,PlanConfig(intent_checks=True,intent_source="model"),{},3,.6)
+    assert rec["prediction"]=={"type":"number","answer":50000}
+    assert rec["intent"]["fields"]["measure"]["state"]=="unknown"
+
+
+def test_second_cutoff_does_not_get_second_fresh_retry(pipe_tiny):
+    llm=ScriptedPlanner([("cut","length"),("cut again","length"),(GOOD_REPLY,"stop")])
+    rec=pipe_tiny(llm).run_sample(Q,0,PlanConfig(cutoff_recovery="short"))
+    assert rec["status"]=="answered"
+    assert [kwargs["max_tokens"] for _,kwargs in llm.calls]==[4096,1024,4096]
+    assert llm.calls[2][0][3]=={"role":"assistant","content":"cut again"}
+
+
+def test_default_disallows_new_args_but_extended_tools_consumes_live_catalog(pipe_tiny):
+    bad='{"type":"number","measure":"debt_left","args":{"age_buckets":[0,10]},"by":"debt_age_bucket","pick":{"output":"count"}}'
+    # The default source-only surface must reject the v4 AST before execution.
+    llm=ScriptedPlanner([(bad,"stop"),(GOOD_REPLY,"stop")])
+    rec=pipe_tiny(llm).run_sample(Q,0,PlanConfig())
+    assert rec["answer"]=={"type":"number","answer":50000} and len(rec["errors"])==1

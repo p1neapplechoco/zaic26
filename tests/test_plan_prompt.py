@@ -132,3 +132,22 @@ def test_repair_message():
     m = repair_message("unknown measure 'x'")
     assert m["role"] == "user"
     assert m["content"] == "The plan failed: unknown measure 'x'. Return a corrected plan in one ```json block."
+
+
+def test_structured_prompt_and_parser_require_bare_whole_object(tiny_sem):
+    msgs=build_messages("X", "2026-01-01", tiny_sem, {"revenue"}, [], [], structured_output=True)
+    assert "one bare JSON object" in msgs[0]["content"]
+    assert "finish with exactly one ```json" not in msgs[0]["content"]
+    assert "```json" not in repair_message("invalid",structured_output=True)["content"]
+    assert extract_plan('{"type":"unsupported"}',structured_output=True)=={"type":"unsupported"}
+    with pytest.raises(PlanError):
+        extract_plan('extra {"type":"unsupported"}',structured_output=True)
+
+
+def test_prompt_limits_recorded_fields_to_selected_surface(tiny_sem):
+    from copy import copy
+    sem=copy(tiny_sem)
+    sem.profile={**tiny_sem.profile,"fields":["staff","debt_age"]}
+    msgs=build_messages("X","2026-01-01",sem,{"revenue"},[],[],fields={"staff"})
+    profile=json.loads(msgs[1]["content"].split("## Business profile\n",1)[1].split("\n\n",1)[0])
+    assert profile["fields"]==["staff"]

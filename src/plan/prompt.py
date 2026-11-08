@@ -83,8 +83,10 @@ def _j(x) -> str:
 
 
 def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict],
-                   comparisons: set[str] | None = None) -> list[dict]:
+                   comparisons: set[str] | None = None, *, structured_output: bool = False, intent=None, fields=None) -> list[dict]:
     profile = dict(sem.profile)
+    if fields is not None:
+        profile["fields"] = [f for f in profile.get("fields", []) if f in fields]
     profile["recorded_measures"] = sorted(set(profile.get("measures", [])) & enabled)
     profile["measures"] = sorted(enabled)
     profile["ledger_grain"] = "ticket" if profile.get("ticket_ledger") else "order" if sem.no_items else "order_line"
@@ -95,12 +97,19 @@ def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates
     for i, e in enumerate(examples, 1):
         parts.append(f"### Example {i}\nQuestion: {e['question']}\nAs-of date: {e['as_of_date']}\n```json\n{_j(e['plan'])}\n```")
     parts.append(f"## Your task\nQuestion: {question}\nAs-of date: {as_of}")
-    system = HEAD + dsl_text(enabled, comparisons) + "\n\n" + OUTPUT
+    output = OUTPUT
+    if structured_output:
+        output = output.replace("Optionally reason briefly first, then finish with exactly one ```json block holding the plan and nothing after it.",
+                                "Finish with exactly one bare JSON object holding the plan and nothing else in the final channel.")
+    if intent is not None:
+        parts.append("## Established intent evidence\n" + _j(intent))
+    system = HEAD + dsl_text(enabled, comparisons) + "\n\n" + output
     return [{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}]
 
 
-def repair_message(error: str) -> dict:
-    return {"role": "user", "content": f"The plan failed: {error}. Return a corrected plan in one ```json block."}
+def repair_message(error: str, *, structured_output: bool = False) -> dict:
+    form = "one bare JSON object" if structured_output else "one ```json block"
+    return {"role": "user", "content": f"The plan failed: {error}. Return a corrected plan in {form}."}
 
 
 _FENCE = re.compile(r"```json\s*(.*?)```", re.DOTALL)
@@ -136,9 +145,9 @@ def _last_object(text: str) -> str | None:
     return last
 
 
-def extract_plan(text: str) -> dict:
+def extract_plan(text: str, *, structured_output: bool = False) -> dict:
     fences = _FENCE.findall(text)
-    raw = fences[-1] if fences else _last_object(text)
+    raw = text if structured_output else (fences[-1] if fences else _last_object(text))
     if raw is None:
         raise PlanError("no JSON plan found")
     try:

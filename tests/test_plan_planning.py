@@ -51,3 +51,24 @@ def test_larger_sample_budget_does_not_stop_at_two(tiny_sem, FakeLLM):
     llm = FakeLLM([GOOD_REPLY] * 4)
     record = _pipe(tiny_sem, llm).solve(Q, PlanConfig(), {}, 4, 0.6)
     assert len(record["samples"]) == 4 and llm.calls == 4
+
+
+def test_intent_retrieval_uses_allowlist_and_known_tags_without_changing_lexical():
+    from src.plan.intent import validate_evidence
+    def row(b,q,plan):
+        return {"business_id":b,"question":q,"as_of_date":"2026-01-01","plan":plan}
+    plain={"type":"number","measure":"revenue"}
+    tagged={"type":"table","measure":"order_count","by":"staff","pick":{"output":"table"}}
+    rows=[row("evaluation","X",tagged),row("discovery","X",plain),row("discovery","X Y",tagged)]
+    pool=ExamplePool(rows)
+    fields={k:{"state":"known","value":v,"evidence":[{"source":"question","start":0,"end":1,"text":"X"}]}
+            for k,v in [("grouping","staff"),("output",{"type":"table","output":"table"}),("measure","order_count")]}
+    evidence=validate_evidence("X",{"origin":"curated_fixture","fields":fields})
+    lexical=pool.pick("X","target",allowed_businesses=("discovery",))
+    audit=[]
+    result=pool.pick("X","target",policy="intent",intent=evidence,allowed_businesses=("discovery",),audit=audit)
+    assert [r["question"] for r in lexical]==["X","X Y"]
+    assert [r["question"] for r in result]==["X Y","X"]
+    assert all(r["business_id"]=="discovery" for r in result) and len(result)==2
+    assert pool.pick("X","target",policy="intent",allowed_businesses=("discovery",))==lexical
+    assert audit[0]["known_dimensions"]==["measure","output","role"]

@@ -1,4 +1,6 @@
 """One question -> N seeded LLM samples (plan + bounded repair rounds) -> typed answer, in the old runner's record shape."""
+import hashlib
+import json
 import threading
 import time
 import zlib
@@ -12,9 +14,11 @@ from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
+from src.plan.intent import check_intent, extraction_messages, question_evidence, unknown_contract, validate_evidence, walk_plans
+from src.plan.json_schema import CORE_FIELDS, CORE_MEASURES, build_plan_json_schema, validate_surface
 from src.plan.names import NameIndex
 from src.plan.prompt import build_messages, extract_plan, repair_message
-from src.plan.rules import enabled_comparisons, enabled_measures
+from src.plan.rules import enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
 from src.plan.vote import decide
@@ -31,10 +35,47 @@ class PlanConfig:
     max_repairs: int = 2
     n_examples: int = 2
     early_stop: bool = True
+    extended_tools: bool = False
+    cutoff_recovery: str = "legacy"
+    retrieval: str = "lexical"
+    intent_checks: bool = False
+    intent_source: str = "deterministic"
+    structured_output: bool = False
+    allowed_example_businesses: tuple[str, ...] | None = None
+
+    def __post_init__(self):
+        for field, choices in (("cutoff_recovery", {"legacy", "short", "larger"}),
+                               ("retrieval", {"lexical", "intent"}), ("intent_source", {"deterministic", "model"})):
+            if getattr(self, field) not in choices:
+                raise ValueError(f"invalid {field}")
+        if not isinstance(self.max_repairs, int) or not 0 <= self.max_repairs <= 2:
+            raise ValueError("max_repairs must be between zero and two")
+        if self.allowed_example_businesses is not None:
+            if not isinstance(self.allowed_example_businesses, (tuple, list)) or not all(
+                    isinstance(b, str) for b in self.allowed_example_businesses):
+                raise ValueError("allowed_example_businesses must be a sorted sequence or null")
+            self.allowed_example_businesses = tuple(sorted(set(self.allowed_example_businesses)))
 
 
 def _err(e: Exception) -> str:
     return str(e) if isinstance(e, (ValueError, ExecError)) and str(e) else f"{type(e).__name__}: {e}"
+
+
+def _hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
+def _attempt(index, mode, messages, thinking, max_tokens, temperature, structured):
+    return {"attempt_index": index, "mode": mode, "thinking": thinking, "requested_max_tokens": max_tokens,
+            "temperature": temperature, "output_mode": "json_schema" if structured else "fenced",
+            "message_hash": _hash(messages), "finish_reason": None, "prompt_tokens": None,
+            "completion_tokens": None, "reasoning_tokens": None, "latency_s": None, "call_error": None,
+            "request_id": None, "plan_hash": None, "intent_findings": []}
+
+
+def _usage(attempt, reply):
+    for field in ("finish_reason", "prompt_tokens", "completion_tokens", "reasoning_tokens", "latency_s", "request_id"):
+        attempt[field] = reply.get(field)
 
 
 class PlanPipeline:
@@ -71,48 +112,114 @@ class PlanPipeline:
             grounder = self._grounders[biz]
         return grounder.find([q["question"]])
 
-    def run_sample(self, q: dict, i: int, cfg: PlanConfig, candidates: list[dict] | None = None) -> dict:
+    def _intent(self, q, cfg):
+        sem, names = self._sem_names(q["business_id"])
+        if not (cfg.intent_checks or cfg.retrieval == "intent") or not enabled_measures(self.rulebook, sem.profile):
+            return None, None
+        deterministic = question_evidence(q["question"], names, sem.profile)
+        if cfg.intent_source == "deterministic" or sem.status != "ok":
+            return deterministic, None
+        messages = extraction_messages(q["question"], q["as_of_date"], sem.profile)
+        telemetry = _attempt(0, "intent_extraction", messages, False, 1024, 0, False)
+        telemetry["output_mode"] = "bare_json"
+        try:
+            reply = self.llm.chat(messages, temperature=0, max_tokens=1024, thinking=False)
+            _usage(telemetry, reply)
+            if reply.get("finish_reason") == "length":
+                raise ValueError("intent extraction cut off")
+            raw = extract_plan(reply["content"], structured_output=True)
+            contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names)
+            # Entity roles can only come from the independently bound source slice.
+            contract["fields"]["entities"] = deterministic["fields"]["entities"]
+            return contract, telemetry
+        except Exception as e:
+            telemetry["call_error"] = f"{type(e).__name__}: {e}"
+            return unknown_contract("model"), telemetry
+
+    def run_sample(self, q: dict, i: int, cfg: PlanConfig, candidates: list[dict] | None = None,
+                   *, intent=None) -> dict:
         seed = zlib.crc32(f"{q['id']}|{i}".encode())
         rec = {"i": i, "seed": seed, "status": "failed", "answer": None, "plans": [], "errors": [], "sql": [],
-               "messages": [], "llm_time_s": 0.0, "completion_tokens": 0}
+               "messages": [], "llm_time_s": 0.0, "completion_tokens": 0, "attempts": [], "intent_findings": [],
+               "example_audit": [], "token_accounting_complete": True}
         sem, names = self._sem_names(q["business_id"])
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
             return rec
         enabled = enabled_measures(self.rulebook, sem.profile)
+        fields = enabled_fields(self.rulebook, sem.profile)
+        if not cfg.extended_tools:
+            enabled &= CORE_MEASURES
+            fields &= CORE_FIELDS
         if not enabled:
             rec["status"] = "guarded"
             rec["errors"].append("rulebook_guard")
             return rec
+        if intent is None and (cfg.intent_checks or cfg.retrieval == "intent"):
+            intent, rec["intent_extraction"] = self._intent(q, cfg)
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
-                                      candidates=candidates, comparisons=self.comparisons)
-        messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples, self.comparisons)
+                                      candidates=candidates, comparisons=self.comparisons, policy=cfg.retrieval,
+                                      intent=intent, allowed_businesses=cfg.allowed_example_businesses, audit=rec["example_audit"],
+                                      fields=fields, extended_tools=cfg.extended_tools)
+        base_messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples,
+                                       self.comparisons, structured_output=cfg.structured_output, fields=fields)
+        messages = base_messages
+        response_format = None
+        if cfg.structured_output:
+            response_format = {"type": "json_schema", "json_schema": {"name": "plan_v4", "schema":
+                build_plan_json_schema(enabled, self.comparisons, extended_tools=cfg.extended_tools, fields=fields)}}
         rec["messages"] = messages
+        mode, thinking, max_tokens = "initial", cfg.thinking, cfg.max_tokens
+        recovery_used, budget = False, None
         for attempt in range(cfg.max_repairs + 1):
+            telemetry = _attempt(attempt, mode, messages, thinking, max_tokens, cfg.temperature, cfg.structured_output)
+            telemetry.update({"sample_index": i, "seed": seed, "schema_hash": _hash(response_format) if response_format else None,
+                              "context_budget": budget, "cutoff_recovery": cfg.cutoff_recovery})
+            rec["attempts"].append(telemetry)
+            kwargs = dict(temperature=cfg.temperature, max_tokens=max_tokens, thinking=thinking, seed=seed)
+            if response_format is not None:
+                kwargs["response_format"] = response_format
             try:
-                reply = self.llm.chat(messages, temperature=cfg.temperature, max_tokens=cfg.max_tokens,
-                                      thinking=cfg.thinking, seed=seed)
+                reply = self.llm.chat(messages, **kwargs)
             except Exception as e:
+                telemetry["call_error"] = f"{type(e).__name__}: {e}"
+                rec["token_accounting_complete"] = False
                 rec["status"] = "llm_error"
-                rec["errors"].append(f"{type(e).__name__}: {e}")
+                rec["errors"].append(telemetry["call_error"])
                 return rec
+            _usage(telemetry, reply)
+            if reply.get("completion_tokens") is None or reply.get("prompt_tokens") is None:
+                rec["token_accounting_complete"] = False
             rec["llm_time_s"] = round(rec["llm_time_s"] + (reply.get("latency_s") or 0), 3)
             rec["completion_tokens"] += reply.get("completion_tokens") or 0
             content = reply["content"]
             plan, trace = None, []
             try:
                 if reply.get("finish_reason") == "length":
-                    raise ValueError("the reply was cut off at the token limit; answer with a shorter reasoning and one complete ```json block")
-                plan = extract_plan(content)
-                validate(plan, enabled, self.comparisons)
-                # only the engine may answer unanswerable; the LLM's own claim is abstained on
-                if plan["type"] in {"unsupported", "unanswerable"} \
-                        or any(s["type"] == "unanswerable" for s in plan.get("items") or []):
+                    raise ValueError("the reply was cut off at the token limit; answer with a shorter reasoning and one complete ```json block"
+                                     if not cfg.structured_output else "the reply was cut off at the token limit; return one complete bare JSON object")
+                plan = extract_plan(content, structured_output=cfg.structured_output)
+                validate(plan, enabled, self.comparisons, fields=fields)
+                validate_surface(plan, cfg.extended_tools)
+                telemetry["plan_hash"] = _hash(plan)
+                # Only the engine may answer unanswerable; no nested model abstention is executable.
+                if any(leaf["type"] in {"unsupported", "unanswerable"} for _, leaf in walk_plans(plan)):
                     rec["plans"].append(plan)
                     rec["status"] = "unsupported"
                     return rec
+                if cfg.intent_checks and intent is not None:
+                    findings = check_intent(plan, intent)
+                    telemetry["intent_findings"] = findings
+                    rec["intent_findings"].extend(findings)
+                    # Blind same-model interpretations are hypotheses, never independent proof.
+                    conflicts = [f for f in findings if f["state"] == "contradiction" and
+                                 (intent.get("origin") != "model" or f["field"] == "entities")]
+                    if conflicts:
+                        if attempt == cfg.max_repairs:
+                            rec["status"] = "intent_conflict"
+                        raise ValueError("intent contradiction: " + json.dumps(conflicts, ensure_ascii=False))
                 try:
                     answer = evaluate(plan, sem, names, q["as_of_date"], self.cal, trace)
                 except Unanswerable as e:
@@ -127,16 +234,45 @@ class PlanPipeline:
                 rec["sql"].extend(trace)
                 rec["plans"].append(plan)
                 rec["errors"].append(_err(e))
-                messages = messages + [{"role": "assistant", "content": content}, repair_message(rec["errors"][-1])]
+                telemetry["repair_error"] = _err(e)
+                if attempt == cfg.max_repairs:
+                    break
+                mode, thinking, max_tokens, budget = "repair", cfg.thinking, cfg.max_tokens, None
+                if reply.get("finish_reason") == "length" and not recovery_used and cfg.cutoff_recovery != "legacy":
+                    recovery_used = True
+                    form = "one bare JSON object" if cfg.structured_output else "one complete ```json block"
+                    fresh = base_messages + [{"role": "user", "content": f"Return a concise complete plan in {form}."}]
+                    if cfg.cutoff_recovery == "short":
+                        messages, mode, thinking, max_tokens = fresh, "cutoff_fresh", False, 1024
+                        rec["messages"] = messages
+                        continue
+                    try:
+                        budget = self.llm.context_budget(fresh, 8192, thinking=True)
+                        fits = (type(budget.get("input_tokens")) is int and type(budget.get("max_model_len")) is int
+                                and budget["input_tokens"] >= 0 and budget["input_tokens"] + 8192 <= budget["max_model_len"]
+                                and budget.get("max_tokens") == 8192)
+                    except Exception as context_error:
+                        budget = {"error": f"{type(context_error).__name__}: {context_error}"}
+                        fits = False
+                    telemetry["large_recovery_context"] = budget
+                    if fits:
+                        messages, mode, thinking, max_tokens = fresh, "cutoff_fresh", True, 8192
+                        rec["messages"] = messages
+                        continue
+                    rec["errors"].append("cutoff_large_skipped_context")
+                    budget = None
+                messages = messages + [{"role": "assistant", "content": content},
+                                       repair_message(_err(e), structured_output=cfg.structured_output)]
                 rec["messages"] = messages
         return rec
 
     def solve(self, q: dict, cfg: PlanConfig, enc: dict, n_samples: int, temperature2: float) -> dict:
         t0 = time.time()
+        intent, extraction = self._intent(q, cfg)
         cands = self.candidates(q)
         samples = []
         for i in range(n_samples):
-            samples.append(self.run_sample(q, i, cfg, cands))
+            samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
             if cfg.early_stop and n_samples == 3 and len(samples) == 2:
                 if decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
                     break
@@ -163,5 +299,7 @@ class PlanPipeline:
             "status": reason,
             "features": features,
             "samples": samples,
+            "intent": intent,
+            "intent_extraction": extraction,
             "latency_s": round(time.time() - t0, 2),
         }

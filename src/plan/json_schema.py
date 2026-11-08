@@ -1,0 +1,158 @@
+"""Decoding syntax from the live DSL catalog; procedural validation remains authoritative.
+
+The frozen core surface supports the source-only control. New capabilities must
+publish typed argument properties and opt in through extended_tools.
+"""
+from copy import deepcopy
+
+from src.plan import schema
+
+CORE_MEASURES = frozenset({"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
+    "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
+    "import_qty", "import_count", "stock", "stock_big", "stock_value", "unit_price", "delivery_batches"})
+CORE_FIELDS = frozenset({"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "shift",
+    "size", "order_revenue", "table", "area", "supplier", "status", "weekday", "rx", "ingredient", "brand",
+    "warranty", "model", "plate", "job", "tradein", "model_line"})
+CORE_BY = frozenset({"day", "week", "month", "item", "item_group", "customer", "customer_group", "staff", "payment_method", "channel",
+    "shift", "table", "supplier", "order", "hour", "model", "plate", "brand", "model_line"})
+CORE_ARGS = {"status": {"type": "string", "enum": ["completed", "cancelled", "returned", "shipping"]},
+    "base_unit": {"type": "string"}, "unit": {"type": "string"}, "sold_before": {"type": "boolean"},
+    "per_day": {"type": "boolean"}, "min_orders": {"type": "integer", "minimum": 1},
+    "agg": {"type": "string", "enum": ["max", "min"]}}
+
+
+def arg_properties(extended_tools=False, enabled=None):
+    properties = deepcopy(CORE_ARGS)
+    if extended_tools:
+        live = getattr(schema, "ARG_PROPERTIES", {})
+        supported = set().union(*(schema.MEASURE_ARGS[m] for m in (enabled or schema.MEASURES)))
+        properties.update({k: deepcopy(v) for k, v in live.items() if k in supported})
+    return properties
+
+
+def validate_surface(plan, extended_tools=False):
+    """Enforce the selected surface even when the model is unconstrained."""
+    from src.plan.intent import walk_plans
+    fields = schema.FIELDS if extended_tools else CORE_FIELDS
+    by = schema.BY if extended_tools else CORE_BY
+    args = arg_properties(extended_tools)
+    for _, leaf in walk_plans(plan):
+        if set(leaf.get("args") or {}) - args.keys():
+            raise schema.PlanError("unknown or disabled plan arguments")
+        if leaf.get("by") is not None and leaf["by"] not in by:
+            raise schema.PlanError("unknown or disabled grouping")
+        scopes = [leaf.get("where") or []]
+        scopes += [(leaf.get("compare") or {}).get(key) or [] for key in ("where", "denom_where")]
+        if any(w["field"] not in fields for scope in scopes for w in scope):
+            raise schema.PlanError("unknown or disabled filter field")
+
+
+def _obj(properties, required=()):
+    return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
+
+
+def _ref(name):
+    return {"$ref": "#/$defs/" + name}
+
+
+def _nullable(value):
+    return {"anyOf": [value, {"type": "null"}]}
+
+
+def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None):
+    catalog_fields, by = (schema.FIELDS, schema.BY) if extended_tools else (CORE_FIELDS, CORE_BY)
+    fields = set(catalog_fields) if fields is None else set(fields) & catalog_fields
+    source_field = {"day": None, "week": None, "month": None, "order": None,
+                    "hour": "shift", "debt_age_bucket": "debt_age"}
+    by = {key for key in by if source_field.get(key, key) is None or source_field.get(key, key) in fields}
+    enabled = set(enabled) & schema.MEASURES
+    if not extended_tools:
+        enabled &= CORE_MEASURES
+    comparisons = schema.COMPARE if comparisons is None else set(comparisons) & schema.COMPARE
+    scalar = {"type": ["string", "number", "boolean", "null"]}
+    filter_props = {"field": {"type": "string", "enum": sorted(fields)} if fields else {"not": {}},
+                    "op": {"type": "string", "enum": sorted(schema.OPS)},
+                    "value": {"anyOf": [scalar, {"type": "array", "items": scalar}]}}
+    filt = _obj(filter_props, ("field", "value"))
+    filt["allOf"] = [{"if": {"properties": {"op": {"const": "in"}}, "required": ["op"]},
+                       "then": {"properties": {"value": {"type": "array", "items": scalar}}}}]
+    periods = []
+    for kind, required in sorted(schema.PERIOD_KEYS.items()):
+        props = {"kind": {"const": kind}}
+        for key in sorted(required):
+            props[key] = {"type": "integer"} if key in {"year", "q", "n"} else {"type": ["string", "integer"]} if key == "month" else {"type": "string"}
+        if kind in {"month", "quarter"}:
+            props["year"] = {"type": "integer"}
+        periods.append(_obj(props, ["kind", *sorted(required)]))
+    defs = {"filter": filt, "filters": {"type": "array", "items": _ref("filter")},
+            "period": {"anyOf": periods}, "args": _obj(arg_properties(extended_tools, enabled)),
+            "pick": _obj({"order": {"enum": ["asc", "desc"]}, "k": {"type": "integer", "minimum": 1},
+                          "output": {"enum": ["key", "value", "table", "count", "share"]}}),
+            "having": _obj({"op": {"enum": sorted(schema.OPS - {"in"})}, "value": {"type": "number"}}, ["value"])}
+    variants = []
+    for kind in sorted(comparisons):
+        props, required = {"kind": {"const": kind}}, ["kind"]
+        if kind in {"diff", "pct_change"}:
+            props["vs"] = {"anyOf": [{"enum": ["previous", "same_period_last_year"]}, _ref("period")]}
+        elif kind == "share":
+            props["denom_where"] = _nullable(_ref("filters"))
+        elif kind == "pct_vs":
+            props["where"] = {"type": "array", "items": _ref("filter"), "minItems": 1}
+            required += ["where"]
+        elif kind == "trend":
+            props.update({"direction": {"enum": ["increasing", "decreasing"]},
+                          "periods": {"type": "array", "items": _ref("period"), "minItems": 2, "maxItems": 12}})
+            required += ["direction", "periods"]
+        elif kind == "gt":
+            props["other"] = _ref("numeric")
+            required += ["other"]
+        variants.append(_obj(props, required))
+    defs["compare"] = {"anyOf": variants} if variants else {"not": {}}
+    leaf_props = {"type": {"enum": sorted(schema.TYPES - {"unsupported", "unanswerable"})},
+                  "measure": {"enum": sorted(enabled)} if enabled else {"not": {}},
+                  "args": _ref("args"), "where": _nullable(_ref("filters")), "period": _nullable(_ref("period")),
+                  "by": _nullable({"enum": sorted(by)}), "pick": _nullable(_ref("pick")),
+                  "having": _nullable(_ref("having")), "compare": _nullable(_ref("compare"))}
+    defs["numeric"] = _obj({key: deepcopy(value) for key, value in leaf_props.items()
+                            if key not in {"by", "pick", "having", "compare"}}, ["type", "measure"])
+    defs["numeric"]["properties"]["type"] = {"enum": ["number", "percent"]}
+    defs["aggregate"] = _obj(leaf_props, ["type", "measure"])
+    defs["ordered"] = _obj({"type": {"const": "list"}, "items": {"type": "array", "items": _ref("plan"), "minItems": 1}}, ["type", "items"])
+    defs["unsupported"] = _obj({"type": {"const": "unsupported"}, "reason": {"type": "string"}}, ["type"])
+    # Keep defaults optional while narrowing args for the actual selected measure.
+    argument_rules = []
+    for measure in sorted(enabled):
+        allowed = schema.MEASURE_ARGS[measure]
+        props = {k: v for k, v in arg_properties(extended_tools, enabled).items() if k in allowed}
+        argument_rules.append({"if": {"properties": {"measure": {"const": measure}}, "required": ["measure"]},
+                               "then": {"properties": {"args": _obj(props)}}})
+    defs["numeric"]["allOf"] = deepcopy(argument_rules)
+    shapes = []
+    for t in sorted(schema.TYPES - {"unsupported", "unanswerable"}):
+        props = {"type": {"const": t}}
+        required = []
+        if t == "table":
+            props.update({"by": {"enum": sorted(by)}, "pick": _nullable(_obj({
+                "order": {"enum": ["asc", "desc"]}, "k": {"type": "integer", "minimum": 1},
+                "output": {"const": "table"}}))})
+            required = ["by"]
+        elif t == "boolean":
+            props.update({"by": {"type": "null"}, "pick": {"type": "null"}})
+        elif t == "list":
+            props["pick"] = _nullable(_obj({"order": {"enum": ["asc", "desc"]},
+                "k": {"type": "integer", "minimum": 1}, "output": {"enum": ["key", "value"]}}))
+        else:
+            outputs = ["key", "value"] + (["count"] if t == "number" else ["share"] if t == "percent" else [])
+            props["pick"] = _nullable(_obj({"order": {"enum": ["asc", "desc"]},
+                "k": {"type": "integer", "minimum": 1}, "output": {"enum": outputs}}))
+        shapes.append({"properties": props, "required": ["type", *required]})
+    defs["aggregate"]["allOf"] = argument_rules + [{"anyOf": shapes},
+        {"if": {"properties": {"pick": {"type": "object"}}, "required": ["pick"]},
+         "then": {"properties": {"by": {"enum": sorted(by)}}, "required": ["by"]}},
+        {"if": {"properties": {"type": {"enum": ["number", "percent", "string", "date"]},
+                              "by": {"type": "string"},
+                              "pick": {"not": {"type": "object", "properties": {"output": {"enum": ["count", "share"]}}, "required": ["output"]}}},
+                "required": ["type", "by"]},
+         "then": {"properties": {"pick": _nullable({"type": "object", "properties": {"k": {"const": 1}}})}}}]
+    defs["plan"] = {"anyOf": [_ref("aggregate"), _ref("ordered"), _ref("unsupported")]}
+    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$ref": "#/$defs/plan", "$defs": defs}
