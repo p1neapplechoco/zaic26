@@ -596,3 +596,48 @@ def test_missing_lot_receipt_never_inherits_other_lot_sources_date_or_cancellati
     assert status(r, 'lots') == 'error'
     assert r.capabilities['lots']['reason'] == 'partial_values'
     assert not any(row.import_id == 'I1' and row.qty_base == 8 for row in r.frames['lots'].itertuples())
+
+
+def test_zero_sum_shipping_events_remain_events_when_header_is_zero():
+    r = build({'sales': [dict(order_id='O1', item_name='Phí ship', amount=5, ship_fee=0),
+                        dict(order_id='O1', item_name='Phí ship', amount=-5, ship_fee=0)]})
+    assert status(r, 'invoice_extras') == 'available'
+    assert r.frames['invoice_extras'].signed_amount.tolist() == [5, -5]
+    assert r.frames['invoice_extras'].extra_key.nunique() == 2
+
+
+def test_zero_sum_events_do_not_match_nonzero_header():
+    r = build({'sales': [dict(order_id='O1', item_name='Phí ship', amount=5, ship_fee=1),
+                        dict(order_id='O1', item_name='Phí ship', amount=-5, ship_fee=1)]})
+    assert status(r, 'invoice_extras') == 'error'
+
+
+def test_signed_extra_kinds_reconcile_independently_before_header_only_fees():
+    r = build({'sales': [dict(order_id='O1', item_name='Voucher', amount=-10, voucher_amount=-10, ship_fee=5),
+                        dict(order_id='O1', item_name='Dùng 1 điểm', amount=-2, points_amount=-2, ship_fee=5),
+                        dict(order_id='O1', item_name='Phí ship', amount=5, ship_fee=5),
+                        dict(order_id='O2', item_name='Other', qty=1, amount=200, ship_fee=0)]})
+    assert status(r, 'invoice_extras') == 'available'
+    assert r.frames['invoice_extras'][['order_id', 'kind', 'signed_amount']].to_dict('records') == [
+        dict(order_id='O1', kind='voucher', signed_amount=-10),
+        dict(order_id='O1', kind='points', signed_amount=-2),
+        dict(order_id='O1', kind='shipping', signed_amount=5),
+        dict(order_id='O2', kind='shipping', signed_amount=0),
+    ]
+
+
+def test_many_zero_headers_and_repeated_header_event_pairs_keep_exact_grain():
+    orders, rows = [], []
+    for i in range(1000):
+        oid = f'ORDER{i}'
+        orders.append(dict(order_id=oid, d='2026-01-01', order_total=100))
+        rows.append(dict(order_id=oid, item_name='Phone', qty=1, amount=100, ship_fee=0 if i % 2 == 0 else 5))
+        if i % 2:
+            rows.append(dict(order_id=oid, item_name='Phí ship', qty=None, amount=5, ship_fee=5))
+    r = build({'sales': rows}, orders=orders)
+    extras = r.frames['invoice_extras']
+    assert status(r, 'invoice_extras') == 'available'
+    assert len(extras) == 1000
+    assert extras.extra_key.nunique() == 1000
+    assert extras.signed_amount.sum() == 2500
+    assert extras.order_id.tolist() == [f'ORDER{i}' for i in range(1, 1000, 2)] + [f'ORDER{i}' for i in range(0, 1000, 2)]

@@ -385,10 +385,14 @@ class _Builder:
                 if key in headers and headers[key] != value:
                     raise _Invalid('conflicting_values', 'repeated invoice header amounts disagree')
                 headers[key] = value
+        event_totals = {}
+        for fact in facts:
+            key = (fact['order_id'], fact['kind'])
+            event_totals[key] = event_totals.get(key, 0) + fact['signed_amount']
         for (oid, kind), value in headers.items():
-            matching = [f for f in facts if f['order_id'] == oid and f['kind'] == kind]
-            if matching:
-                if not math.isclose(sum(f['signed_amount'] for f in matching), value, abs_tol=1e-8):
+            key = (oid, kind)
+            if key in event_totals:
+                if not math.isclose(event_totals[key], value, abs_tol=1e-8):
                     raise _Invalid('conflicting_values', 'invoice header and extra rows disagree')
             else:
                 key = _key(table, oid, kind, 'header')
