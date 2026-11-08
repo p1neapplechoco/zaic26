@@ -60,6 +60,13 @@ def _metrics(questions, gold, records):
             "coverage": (c + w) / n if n else None}
 
 
+def actual_samples(record):
+    """Real saved sample slots, excluding infrastructure diagnostic placeholders."""
+    return [s for s in (record.get("samples") or [])
+            if s.get("status") not in {"prepare_failed", "solve_failed"}
+            or any(k in s for k in ("i", "attempts", "plans", "answer"))]
+
+
 def _arm_report(questions, gold, records):
     measured = correct_pool = regret = calls = cutoff_events = cutoff_questions = samples = 0
     usage = {k: {"sum_known": 0, "known_attempts": 0, "unknown_attempts": 0}
@@ -69,10 +76,7 @@ def _arm_report(questions, gold, records):
     latencies = []
     for q in questions:
         rec = records.get(q["id"], {})
-        # Terminal failures carry a diagnostic placeholder even when no sample ran.
-        candidates = [s for s in (rec.get("samples") or [])
-                      if s.get("status") not in {"prepare_failed", "solve_failed"}
-                      or any(k in s for k in ("i", "attempts", "plans", "answer"))]
+        candidates = actual_samples(rec)
         samples += len(candidates)
         answers = [s["answer"] for s in candidates if s.get("answer")]
         if answers:
