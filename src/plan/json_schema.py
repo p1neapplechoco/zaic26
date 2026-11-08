@@ -21,6 +21,8 @@ CORE_MEASURE_ARGS.update({"status_count": frozenset({"sold_before", "per_day", "
     "qty": frozenset({"sold_before", "per_day", "base_unit"}),
     "import_qty": frozenset({"sold_before", "per_day", "unit"}),
     "stock_big": frozenset({"sold_before", "per_day", "unit"}),
+    "avg_import_price": frozenset({"sold_before", "per_day", "unit"}),
+    "stock": frozenset({"sold_before", "per_day", "base_unit"}),
     "avg_order_value": frozenset({"sold_before", "per_day", "min_orders"}),
     "debt_age": frozenset({"sold_before", "per_day", "agg"}),
     "unit_price": frozenset(), "delivery_batches": frozenset()})

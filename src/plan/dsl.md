@@ -38,8 +38,9 @@ One JSON object per question, executed over `datamate.norm.canon.canonical(biz)`
   "Mặt hàng được ưa chuộng nhất" = `order_count` by item (items present in most counted orders);
   "Ngày đắt khách nhất" = `order_count` by day. All `pick {k: 1, output: key}`.
 - Measure args: `status_count {status}` · `qty {base_unit, sold_before}` (`sold_before: true` zero-fills
-  `by: item` over items sold before the period, for "mặt hàng ế") · `stock_big` / `import_qty {unit}`
-  (the big unit asked for) · `debt_age {agg: max|min, age_buckets?}` / `debt_left {age_buckets?}` · `price_effect {date, n}` (no `period`).
+  `by: item` over items sold before the period, for "mặt hàng ế") · `stock_big` / `import_qty {unit}` (the unit asked for)
+  · `avg_import_price {unit}` / `stock {base_unit}` (checked native-unit assertions; no conversion)
+  · `debt_age {agg: max|min, age_buckets?}` / `debt_left {age_buckets?}` · `price_effect {date, n}` (no `period`).
 
 Unsupported in this executor (write `unsupported`; never substitute another measure): `net_profit`, industry-specific measures without enabled templates, lot/expiry measures,
 `delivery_batches` with `where` or `by`, and `trend`/`gt`/`pct_vs` together with `by`.
@@ -206,6 +207,19 @@ unknown per-measure arguments are rejected. Core arguments retain their establis
 meaning. `date`, `n`, `target_price`, `direction`, `occurrence`, and `min_batches`
 enable only on the corresponding implemented measures listed below.
 `having` requires a recognized comparison and a finite numeric value.
+
+`avg_import_price.args.unit` asserts the recorded native unit of every contributing
+import row after date, cancellation, item/supplier and nonnull quantity/amount
+filters. Unknown, blank or mismatching units fail; the result remains native import
+amount divided by native import quantity. Mixed native units remain an error.
+`stock.args.base_unit` asserts that every item in the selected current, ledger or
+replayed stock relation has a recorded, consistent factor of 1 for that unit.
+Missing or nonbase evidence fails. Neither assertion converts values or filters
+away mismatching items. Empty selections retain the measure's existing no-value
+or zero behavior. Stock availability is checked first. These compatibility
+annotations are accepted on both core and extended surfaces; the frozen legacy
+prompt did not advertise them. `qty.args.base_unit` remains an item filter, and
+`args.debt_age` remains invalid (use a supported debt-age where predicate).
 
 
 ## Auxiliary relations and bounded operations (rework v4)

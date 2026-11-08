@@ -395,6 +395,12 @@ def _import(measure: str, args: dict, where: list[dict], rng: tuple, by: str | N
         if _mixed_units(sem, conds, trace):
             raise ExecError("avg_import_price: an item was imported in several units")
         conds.append(("qty IS NOT NULL AND import_amount IS NOT NULL", []))
+        if "unit" in args:
+            selected = conds + ([(f"{BY_KEY[by]} IS NOT NULL", [])] if by else [])
+            missing = _select("count(*)", "imports", selected + [
+                ("unit_key IS NULL OR trim(unit_key) = '' OR unit_key <> ?", [fold(str(args["unit"]))])], None)
+            if run(sem, missing, trace=trace)[0][0]:
+                raise ExecError("avg_import_price unit must match every contributing row's recorded native unit")
         return _select("sum(import_amount) / NULLIF(sum(qty), 0)", "imports", conds, by)
     if args.get("unit"):
         # NULL marks a quantity in a unit with no conversion to the asked unit
@@ -428,7 +434,7 @@ def big_factor(args: dict, where: list[dict], sem: Semantic, names: NameIndex, t
     return max(f for _, f in rows)
 
 
-def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Semantic, names: NameIndex, as_of: date, trace) -> Query:
+def _stock(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic, names: NameIndex, as_of: date, trace) -> Query:
     """Stock SQL (rulebook §5), following dm:src/datamate/exec/run.py `_stock_at`, `m_stock`, `m_stock_value`."""
     top = min(rng[1], as_of)
     if run(sem, Query("SELECT count(*) FROM stock_ledger", []), trace=trace)[0][0]:
@@ -447,11 +453,19 @@ def _stock(measure: str, where: list[dict], rng: tuple, by: str | None, sem: Sem
                  f"FROM stock_now n LEFT JOIN ({qty.format('lines', 'counted AND d > ? AND d <= ?')}) s ON s.ik = n.ik "
                  f"LEFT JOIN ({qty.format('imports', 'NOT cancelled AND d > ?')}) g ON g.ik = n.ik")
         pre = [top, sem.data_end, top]
-    src = f"(SELECT p.ik, p.stock, c.cost FROM ({inner}) p LEFT JOIN item_cost c ON c.ik = p.ik)"
+    src = f"(SELECT p.ik, p.stock, c.cost FROM ({inner}) p LEFT JOIN item_cost c ON c.ik = p.ik) AS selected_stock"
     conds = [("TRUE", [])]
     for w in where:
         sql, ps = _cond(w, names)
         conds.append((f"ik IN (SELECT ik FROM lines WHERE {sql})", ps) if w["field"] == "item_group" else (sql, ps))
+    if measure == "stock" and "base_unit" in args:
+        unit = fold(str(args["base_unit"]))
+        invalid = ("NOT EXISTS (SELECT 1 FROM unit_factors f WHERE f.ik = selected_stock.ik AND f.unit = ? AND f.factor = 1) "
+                   "OR EXISTS (SELECT 1 FROM unit_factors f WHERE f.ik = selected_stock.ik AND f.unit = ? "
+                   "AND (f.factor IS NULL OR f.factor <> 1))")
+        selected = conds + ([(f"{BY_KEY[by]} IS NOT NULL", [])] if by else [])
+        if run(sem, _select("count(*)", src, selected + [(invalid, [unit, unit])], None, pre), trace=trace)[0][0]:
+            raise ExecError("stock base unit needs a recorded, consistent factor of 1 for every selected item")
     if measure == "stock_value":
         missing = _select("count(*)", src, conds + [("stock > 0 AND cost IS NULL", [])], None, pre)
         if run(sem, missing, trace=trace)[0][0]:
@@ -499,7 +513,7 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     if measure in DEBT:
         return _debt(measure, args, where, rng, by, sem, names, as_of, trace)
     if measure in STOCK:
-        return _stock(measure, where, rng, by, sem, names, as_of, trace)
+        return _stock(measure, args, where, rng, by, sem, names, as_of, trace)
     if measure in IMPORT:
         return _import(measure, args, where, rng, by, sem, names, as_of, trace)
     start, end = rng

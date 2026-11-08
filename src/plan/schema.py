@@ -51,6 +51,7 @@ _GLOBAL_ARGS = frozenset({"sold_before", "per_day"})
 MEASURE_ARGS = {m: _GLOBAL_ARGS for m in MEASURES}
 MEASURE_ARGS.update({"status_count": _GLOBAL_ARGS | {"status"}, "qty": _GLOBAL_ARGS | {"base_unit"},
                      "import_qty": _GLOBAL_ARGS | {"unit"}, "stock_big": _GLOBAL_ARGS | {"unit"},
+                     "avg_import_price": _GLOBAL_ARGS | {"unit"}, "stock": _GLOBAL_ARGS | {"base_unit"},
                      "avg_order_value": _GLOBAL_ARGS | {"min_orders"},
                      "debt_left": _GLOBAL_ARGS | {"age_buckets"},
                      "debt_age": _GLOBAL_ARGS | {"agg", "age_buckets"},
