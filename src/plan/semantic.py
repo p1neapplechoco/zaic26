@@ -22,7 +22,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 20
+SEM_VERSION = 21
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -538,13 +538,14 @@ def _try_stock(*args) -> tuple:
 
 def _catalog_factors(lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> dict:
     """{(ik, unit): factor} for every item the catalogue or README converts, whether or not it was ever imported."""
-    if not cat["fac"]:
-        return {}
-    keys = sorted({k for k, _ in cat["fac"]}, key=lambda k: (k[0], str(k[1])))
+    keys = sorted({k for k, _ in cat["fac"]} | set(cat["base"]), key=lambda k: (k[0], str(k[1])))
     kid = pd.Series([k[1] if k[0] == "id" else None for k in keys], dtype=object)
     knm = pd.Series([k[1] if k[0] == "nm" else None for k in keys], dtype=object)
     ik, base = _item_keys(kid, knm, lines, item_labels, coded, cat), _lookup(cat["base"], kid, knm)
-    return _unit_factors(set(zip(kid, knm, ik, base)), cat["fac"])
+    factors = _unit_factors(set(zip(kid, knm, ik, base)), cat["fac"])
+    for item, unit in lines[["ik", "i_base_unit"]].dropna().drop_duplicates().itertuples(index=False):
+        factors.setdefault((item, fold(unit)), 1.0)
+    return factors
 
 
 def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
