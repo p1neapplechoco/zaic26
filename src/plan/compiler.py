@@ -28,17 +28,19 @@ class Query:
     params: list
 
 
-LINE_FIELDS = {"item", "item_group", "size"}
+ATTR_FIELDS = {"rx", "ingredient", "brand", "size", "model_line"}
+DEBT_FIELDS = {"debt_age", "due_date", "days_overdue"}
+LINE_FIELDS = {"item", "item_group"} | ATTR_FIELDS
 CUSTOMER_FIELDS = {"customer", "customer_group", "walk_in"}
 # fields that exist only when the shop records them (semantic profile["fields"])
 RECORDED = {"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "table",
-            "shift", "status"}
+            "shift", "status"} | ATTR_FIELDS | DEBT_FIELDS
 NAMED_COL = {"item": "ik", "item_group": "i_group", "customer": "ckey", "customer_group": "customer_group",
              "channel": "channel", "staff": "staff", "table": "tbl", "payment_method": "pmc", "supplier": "supplier"}
 STATUSES = {"completed", "cancelled", "returned", "shipping"}
 SHIFTS = {"morning": (6, 13), "afternoon": (14, 21)}
 CMP = {"eq": "=", "gt": ">", "gte": ">=", "lt": "<", "lte": "<="}
-ITEM_BY = {"item", "item_group"}
+ITEM_BY = {"item", "item_group", "ingredient", "brand", "size", "model_line"}
 BY_KEY = {
     "day": "strftime(d, '%Y-%m-%d')",
     "week": "strftime(date_trunc('week', d), '%Y-%m-%d')",
@@ -47,8 +49,10 @@ BY_KEY = {
     "channel": "channel", "payment_method": "pmc", "order": "order_id", "table": "tbl", "supplier": "supplier",
     "shift": "CASE WHEN hour BETWEEN 6 AND 13 THEN 'morning' WHEN hour BETWEEN 14 AND 21 THEN 'afternoon' END",
     "hour": "lpad(CAST(hour AS VARCHAR), 2, '0')",
+    "ingredient": "ingredient", "brand": "brand", "size": "size", "model_line": "model_line",
+    "debt_age_bucket": "debt_age_bucket",
 }
-BY_FIELD = {"hour": "shift", "day": None, "week": None, "month": None, "order": None}
+BY_FIELD = {"hour": "shift", "day": None, "week": None, "month": None, "order": None, "debt_age_bucket": "debt_age"}
 DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
 DEBT_AGG = {"max", "min"}
 # orders that can owe (rulebook §4): not cancelled, not COD, not sold on a marketplace
@@ -68,6 +72,8 @@ def _need(sem: Semantic, f: str | None):
         raise Unanswerable("shop does not record order lines")
     if f in CUSTOMER_FIELDS and not sem.has_customers:
         raise Unanswerable("shop does not record customers")
+    if f in ATTR_FIELDS | {"due_date", "days_overdue"} and f not in sem.profile.get("fields", []):
+        raise Unanswerable(f"shop does not record {f}")
     if f in RECORDED and f not in sem.profile.get("fields", []):
         raise ExecError(f"shop does not record {f}")
 
@@ -97,6 +103,8 @@ def available(sem: Semantic, measure: str, where: list, by: str | None):
         return _available_import(sem, measure, where, by)
     if measure in STOCK:
         return _available_stock(sem, measure, where, by)
+    if fields & DEBT_FIELDS and measure not in {"debt_left", "debt_age"}:
+        raise ExecError("debt state predicates require debt_left or debt_age")
     if by == "supplier" or any(w["field"] == "supplier" for w in where):
         raise ExecError("supplier applies to import measures only")
     if measure == "qty" and sem.no_items:
@@ -206,6 +214,23 @@ def _cond(w: dict, names: NameIndex) -> tuple:
         if op not in CMP:
             raise ExecError("order_revenue takes eq, gt, gte, lt or lte")
         return f"order_id IN (SELECT order_id FROM lines GROUP BY order_id HAVING sum(amount) {CMP[op]} ?)", [_float(v)]
+    if f in DEBT_FIELDS:
+        if op not in CMP:
+            raise ExecError(f"{f} takes a scalar comparison")
+        column = {"debt_age": "age", "due_date": "due_date", "days_overdue": "days_overdue"}[f]
+        value = date.fromisoformat(v) if f == "due_date" else _float(v)
+        return f"{column} {CMP[op]} ?", [value]
+    if f in ATTR_FIELDS:
+        if op not in {"eq", "in"}:
+            raise ExecError(f"filter {f} takes eq or in")
+        if f == "size" and getattr(names, "size_basis", None) == "cafe_suffix":
+            return " OR ".join("suffix(lower(trim(item_name)), ?)" for _ in vals), [f"({str(x).strip().lower()})" for x in vals]
+        keys = sorted({_bool(x) for x in vals}) if f == "rx" else sorted({k for x in vals for k in names.resolve(f, x)})
+        column = "coalesce(rx, false)" if f == "rx" and getattr(names, "rx_complement", False) else f
+        inner = f"SELECT ik FROM item_attributes WHERE {column} IN ({_qs(keys)})"
+        if f == "rx" and getattr(names, "rx_complement", False) and False in keys:
+            inner += " UNION SELECT ik FROM item_labels WHERE ik NOT IN (SELECT ik FROM item_attributes)"
+        return f"ik IN ({inner})", keys
     if op not in {"eq", "in"}:
         raise ExecError(f"filter {f} takes eq or in, not {op}")
     if f in NAMED_COL:
@@ -229,8 +254,6 @@ def _cond(w: dict, names: NameIndex) -> tuple:
                 raise ExecError(f"weekday must be 1 (Monday) .. 7 (Sunday), got {x!r}")
             days.append(int(str(x).strip()))
         return f"isodow(d) IN ({_qs(days)})", days
-    if f == "size":
-        return " OR ".join("suffix(lower(trim(item_name)), ?)" for _ in vals), [f"({str(x).strip().lower()})" for x in vals]
     raise ExecError(f"filter {f} is not supported")
 
 
@@ -271,6 +294,8 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
     start, end = rng
     top = min(end, as_of)
     filters = [_cond(w, names) for w in where]
+    if any(w["field"] in {"due_date", "days_overdue"} for w in where) and "due_date" not in sem.profile.get("fields", []):
+        raise Unanswerable("shop does not record debt due dates")
     if measure in {"debt_left", "debt_age"}:
         if measure == "debt_age" and args.get("agg", "max") not in DEBT_AGG:
             raise ExecError(f"debt_age agg must be one of {sorted(DEBT_AGG)}")
@@ -291,9 +316,18 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
             owed, pre = "order_total - paid", []
         else:
             raise ExecError("no payments table, paid or debt column to find the debt")
-        src = f"(SELECT *, {owed} AS owed, date_diff('day', d, ?) AS age FROM orders o)"
+        src = f"(SELECT o.*, {owed} AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id))"
+        if by == "debt_age_bucket":
+            edges = args.get("age_buckets")
+            if (not isinstance(edges, list) or not 1 <= len(edges) <= 32 or
+                    not all(isinstance(x, int) and not isinstance(x, bool) and x >= 0 for x in edges) or
+                    edges[0] != 0 or any(a >= b for a, b in zip(edges, edges[1:]))):
+                raise ExecError("debt_age_bucket needs ordered age_buckets starting at 0")
+            cases = " ".join(f"WHEN age < {upper} THEN '[{lower},{upper})'" for lower, upper in zip(edges, edges[1:]))
+            bucket = f"CASE {cases} ELSE '[{edges[-1]},inf)' END" if cases else "'[0,inf)'"
+            src = f"(SELECT *, {bucket} AS debt_age_bucket FROM {src})"
         val = "coalesce(sum(owed), 0)" if measure == "debt_left" else f"{args.get('agg', 'max')}(age)"
-        return _select(val, src, base + [("owed > 0", [])] + filters, by, pre + [end])
+        return _select(val, src, base + [("owed > 0", [])] + filters, by, pre + [top, top])
     if not n["pays"]:
         raise ExecError("no payments table")
     if not n["debt"]:
@@ -492,6 +526,8 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
             sub = " AND ".join(f"({s})" for s, _ in line_conds)
             conds.append((f"order_id IN (SELECT order_id FROM lines WHERE {sub})", [p for _, ps in line_conds for p in ps]))
     src = "lines" if lines_src else "orders"
+    if by in ATTR_FIELDS:
+        src = "(SELECT l.*, a.* EXCLUDE (ik) FROM lines l LEFT JOIN item_attributes a USING (ik))"
     cond_sql = " AND ".join(f"({s})" for s, _ in conds)
     params = [p for _, ps in conds for p in ps]
     if val is None:

@@ -47,6 +47,11 @@ ROLES = {
     "child_name": "name of the child of a member", "points": "loyalty points left", "promo_name": "name of a promotion",
     "promo_items": "items a promotion applies to", "promo_from": "first day of a promotion", "promo_to": "last day of a promotion",
     "size": "catalogue size / number of a product (Số / Size), blank = none", "brand": "catalogue brand of a product",
+    "model_line": "recorded device model line",
+    "upfront": "initial payment at purchase, not later repayment", "initial_debt": "original debt principal, not a current remaining snapshot",
+    "term_count": "number of instalment periods", "monthly_amount": "contract amount due each period", "due_day": "monthly due day",
+    "first_due_date": "first instalment due date", "instalment_paid_at": "date of one instalment repayment",
+    "instalment_pay_amount": "amount of one instalment repayment",
     "registered_at": "date a customer registered as a member",
     "vehicle": "vehicle model and plate written in one cell", "job": "jobs done on a repair ticket, several in one cell",
     "commission_pct": "commission percent of a mechanic", "tradein": "money taken for the customer's old phone, deducted from the order (blank = none)",
@@ -57,6 +62,9 @@ ROLES = {
 
 # normalized README description -> role
 DESC_ROLES = {
+    "tiền trả trước": "upfront", "nợ ban đầu": "initial_debt", "số kỳ góp": "term_count",
+    "tiền góp mỗi kỳ": "monthly_amount", "ngày đến hạn mỗi tháng": "due_day",
+    "ngày trả góp": "instalment_paid_at", "số tiền góp lần đó": "instalment_pay_amount", "dòng máy": "model_line",
     "biển số xe": "plate", "bàn": "table", "còn nợ": "debt_left", "cột trống không có dữ liệu": "empty", "ghi chú": "note",
     "giá bán hiện tại": "price", "giá bán áp dụng từ ngày đó đơn vị cơ bản": "new_price",
     "giá nhập một đơn vị theo đơn vị nhập của dòng": "import_price", "giá trước lần đổi trống ở dòng đầu mỗi mặt hàng": "old_price",
@@ -93,6 +101,15 @@ DESC_ROLES = {
 
 # descriptions that vary in wording but name one role; checked after the exact table
 DESC_PATTERNS = [
+    (re.compile(r"^tiền trả trước\b|^số tiền trả trước\b"), "upfront"),
+    (re.compile(r"^(?:số tiền )?nợ ban đầu\b|^nợ gốc ban đầu\b"), "initial_debt"),
+    (re.compile(r"^số (?:kỳ|tháng) (?:trả )?góp\b"), "term_count"),
+    (re.compile(r"^(?:số )?tiền góp (?:mỗi|một) kỳ\b|^tiền góp hàng tháng\b"), "monthly_amount"),
+    (re.compile(r"^ngày (?:đến hạn|phải góp) (?:mỗi|hàng) tháng\b"), "due_day"),
+    (re.compile(r"^ngày (?:góp|đến hạn) (?:kỳ )?đầu\b"), "first_due_date"),
+    (re.compile(r"^ngày (?:trả|thu) góp\b"), "instalment_paid_at"),
+    (re.compile(r"^(?:số )?tiền góp lần\b|^(?:số )?tiền (?:trả|thu) góp\b"), "instalment_pay_amount"),
+    (re.compile(r"^dòng máy\b"), "model_line"),
     (re.compile(r"^số tiền khách trả cho cả đơn\b"), "order_total"),
     (re.compile(r"^tổng tiền của cả phiếu\b"), "order_total"),
     (re.compile(r"^khách đã trả cho cả đơn\b"), "paid"),
@@ -148,7 +165,11 @@ CONV_NEEDS_IMPORT_ID = {"import_price", "import_amount", "import_total"}
 
 # normalized column name -> role, for columns with no README description (KiotViet-style exports)
 NAME_ROLES = {
-    "imei": "imei",
+    "imei": "imei", "brand": "brand", "hãng": "brand", "size": "size", "số / size": "size",
+    "model_line": "model_line", "model line": "model_line", "dòng máy": "model_line", "rx": "rx", "ingredient": "ingredient",
+    "upfront": "upfront", "tiền trả trước": "upfront", "nợ ban đầu": "initial_debt", "số kỳ": "term_count",
+    "số kỳ góp": "term_count", "góp mỗi kỳ": "monthly_amount", "ngày hạn": "due_day", "ngày trả góp": "instalment_paid_at",
+    "tiền góp lần này": "instalment_pay_amount",
     "mã hóa đơn": "order_id", "mã phiếu": "payment_id", "mã nhập hàng": "import_id", "mã ncc": "supplier_id",
     "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id",
     "khách hàng": "customer_name", "tên khách hàng": "customer_name", "điện thoại": "phone",

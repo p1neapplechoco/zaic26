@@ -1,10 +1,12 @@
 from src.evaluator import normalize_string
 from src.plan.schema import PlanError
-from src.plan.semantic import Semantic, _cn, _ckey, _pm, fold
+from src.plan.semantic import Semantic, _attribute_key, _cn, _ckey, _pm, fold
 
 TIERS = (normalize_string, fold)
 RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SELECT DISTINCT customer_group FROM orders",
        "channel": "SELECT DISTINCT channel FROM orders", "staff": "SELECT DISTINCT staff FROM orders",
+       "ingredient": "SELECT DISTINCT ingredient FROM item_attributes", "brand": "SELECT DISTINCT brand FROM item_attributes",
+       "size": "SELECT DISTINCT size FROM item_attributes", "model_line": "SELECT DISTINCT model_line FROM item_attributes",
        "table": "SELECT DISTINCT tbl FROM orders", "supplier": "SELECT DISTINCT supplier FROM imports"}
 
 
@@ -35,9 +37,14 @@ class NameIndex:
             pmc = {c for (c,) in q("SELECT DISTINCT pmc FROM orders WHERE pmc IS NOT NULL")}
         finally:
             con.close()
-        return cls(pairs, ckeys, pmc)
+        index = cls(pairs, ckeys, pmc)
+        index.size_basis = sem.profile.get("size_basis")
+        index.rx_complement = sem.profile.get("rx_complement", False)
+        return index
 
     def _lookup(self, field: str, value) -> set:
+        if field in {"ingredient", "brand", "size", "model_line"}:
+            return {k for n, k in self.pairs[field] if _attribute_key(n) == _attribute_key(value)}
         for norm in TIERS:
             want = norm(value)
             hits = {k for n, k in self.pairs[field] if norm(n) == want}
@@ -71,6 +78,8 @@ class NameIndex:
                 raise PlanError(f"{field} not found: {value!r}")
             return sorted(hits)
         hits = self._lookup(field, value)
+        if field in {"ingredient", "brand", "size", "model_line"}:
+            return self._one(field, value, hits)
         if not hits:
             raise PlanError(f"{field} not found: {value!r}")
         return sorted(hits)

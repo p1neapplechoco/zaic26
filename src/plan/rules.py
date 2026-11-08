@@ -175,3 +175,41 @@ def enabled_comparisons(rulebook_text: str) -> set[str]:
 def changed_refs(rulebook_text: str) -> list[str]:
     cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
     return sorted(r for r, h in cur.items() if h not in ok.get(r, ()))
+
+
+# Field semantics need their own guard: revenue availability does not approve an
+# altered prescription/complement, catalogue-size or debt-age definition.
+FIELD_RULES = {
+    "rx": [[_r("Nhà thuốc", "Thuốc kê đơn")]],
+    "ingredient": [[_r("Nhà thuốc", "Doanh thu theo hoạt chất")]],
+    "size": [[_r("Cà phê", "Size M, size L")], [_r("Mẹ và bé", "Số sữa, size bỉm")]],
+    "brand": [[_r("Mẹ và bé", "Số sữa, size bỉm")], [_r("Cửa hàng điện thoại", "Dòng máy, hãng")]],
+    "model_line": [[_r("Cửa hàng điện thoại", "Dòng máy, hãng")]],
+    "debt_age": [[_r(S4, "Tuổi nợ"), _r(S4, "Nợ một đơn tại ngày X"), _r(S4, "Đơn được tính vào nợ")]],
+    "due_date": [[_r(S4, "Tuổi nợ"), _r(S4, "Nợ một đơn tại ngày X")]],
+    "days_overdue": [[_r(S4, "Tuổi nợ"), _r(S4, "Nợ một đơn tại ngày X")]],
+}
+
+
+def enabled_fields(rulebook_text: str, profile: dict | None = None) -> set[str]:
+    """Rule-authorized field names, independent of whether a shop records facts."""
+    from src.plan.schema import FIELDS
+
+    cur, ok = hashes(parse_rulebook(rulebook_text)), _accepted()
+    if any(r.startswith(f"{s}{SEP}") and h not in ok.get(r, ()) for r, h in cur.items() for s in GLOBAL_SECTIONS):
+        return set()
+    rules = dict(FIELD_RULES)
+    basis = (profile or {}).get("size_basis")
+    if basis == "catalogue":
+        rules["size"] = [[_r("Mẹ và bé", "Số sữa, size bỉm")]]
+    elif basis == "cafe_suffix":
+        rules["size"] = [[_r("Cà phê", "Size M, size L")]]
+    if profile is not None and (profile.get("attribute_basis") or {}).get("brand") == "device_name":
+        rules["brand"] = [[_r("Cửa hàng điện thoại", "Dòng máy, hãng")]]
+    elif profile is not None and (profile.get("attribute_basis") or {}).get("brand") == "catalogue":
+        rules["brand"] = [[_r("Mẹ và bé", "Số sữa, size bỉm")]]
+    enabled = FIELDS - rules.keys()
+    for field, alternatives in rules.items():
+        if any(all(r in cur and cur[r] in ok.get(r, ()) for r in [*GLOBAL_REFS, *refs]) for refs in alternatives):
+            enabled.add(field)
+    return enabled

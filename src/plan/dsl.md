@@ -39,9 +39,9 @@ One JSON object per question, executed over `datamate.norm.canon.canonical(biz)`
   "Ngày đắt khách nhất" = `order_count` by day. All `pick {k: 1, output: key}`.
 - Measure args: `status_count {status}` · `qty {base_unit, sold_before}` (`sold_before: true` zero-fills
   `by: item` over items sold before the period, for "mặt hàng ế") · `stock_big` / `import_qty {unit}`
-  (the big unit asked for) · `debt_age {agg: max}` · `price_effect {date, n}` (no `period`).
+  (the big unit asked for) · `debt_age {agg: max|min, age_buckets?}` / `debt_left {age_buckets?}` · `price_effect {date, n}` (no `period`).
 
-Unsupported in this executor (write `unsupported`; never substitute another measure): `net_profit`, industry-specific measures without enabled templates, lot/expiry measures, debt in age buckets,
+Unsupported in this executor (write `unsupported`; never substitute another measure): `net_profit`, industry-specific measures without enabled templates, lot/expiry measures,
 `qty` converted to a bigger unit, `delivery_batches` with `where` or `by`, and `trend`/`gt`/`pct_vs` together with `by`.
 `pct_change`/`diff`/`share` support grouped values. Only enabled measures and comparisons may be used.
 
@@ -87,10 +87,11 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 Fields: `item` (name, any spelling in the data, or code), `item_group`, `customer` (code or name),
 `customer_group`, `walk_in`, `channel`, `payment_method` (cash/transfer/ewallet/cod/debt as written
 on the order, §1), `staff`, `shift` (morning 06:00–13:59, afternoon 14:00–21:59 by order time, §2),
-`weekday` (1 = Monday … 6 = Saturday, 7 = Chủ nhật, as `calendar.csv`; "thứ Hai" = 1), `size` (item name ends with `(M)`/`(L)`, case-insensitive, §6), `order_revenue` (order-level revenue,
+`weekday` (1 = Monday … 6 = Saturday, 7 = Chủ nhật, as `calendar.csv`; "thứ Hai" = 1), `size` (recorded catalogue value; café suffix mode only when the source/profile establishes a café and no size column is declared), `order_revenue` (order-level revenue,
 for "đơn có doanh thu từ X trở lên"), `table`, `area`, `rx` (true = prescription drug, false = all other items; Nhà thuốc),
 `ingredient` (active ingredient string, exact; a combination is its own class; Nhà thuốc),
 `brand` / `size` (catalogue Hãng / Số, Size of Mẹ và bé; a blank size is no size; share of a size or brand = `compare share` with `denom_where` the product group), `brand` / `model_line` (phones: first word of the item name, iPhone = Apple / the name before the `…GB` part), `tradein` (true = the order has an old-phone trade-in),
+`debt_age` (days since the order), `due_date` (YYYY-MM-DD) and `days_overdue` (D minus due date; negative before due, zero on the due date), all scalar comparisons on `debt_left` / `debt_age` only;
 `job` (repair: a job as named; plain "nhớt" = engine oil, plain "ruột" = new tube, "sửa điện" excludes bulb and battery; warranty tickets never match), `model`, `plate`, `warranty` (true = warranty ticket). Ops: `eq`, `in`, `gt`, `gte`, `lt`, `lte`
 (§2: "quá/hơn/trên/dưới N" exclude N; "từ N trở lên" includes N). Value matching for names: exact
 after `normalize_text`, then any spelling present in the data; no match → error (the executor never
@@ -108,7 +109,7 @@ order (rulebook preamble).
 
 ## Grouping and ranking
 - `by`: `day` | `week` | `month` | `item` | `item_group` | `customer` | `customer_group` | `staff` |
-  `payment_method` | `channel` | `shift` | `table` | `supplier` | `order` | `model` | `plate` | `brand` | `model_line`. Values: shift `morning` /
+  `payment_method` | `channel` | `shift` | `table` | `supplier` | `order` | `model` | `plate` | `brand` | `model_line` | `ingredient` | `size` | `debt_age_bucket`. Values: shift `morning` /
   `afternoon`; `hour` = hour of order creation (answer = start hour: `type: number`, `pick {k: 1, output: key}`); payment method as a class (`cash`, `transfer`, `ewallet`, `cod`, `debt`) or the raw
   spelling. `where` also takes `supplier` and `status`. Items and customers use their code when the shop
   has codes (§3 customer identity).
@@ -150,3 +151,58 @@ names exactly as in the data (most frequent spelling for the chosen code).
 The LLM parser emits a free reasoning draft, then this JSON (X14, DECO-G/DCCD), with few-shot
 examples chosen by masked question template (X13, DAIL-SQL) and the business profile from
 `canonical()["profile"]` in the prompt (X11). Tested in the parser probe (11-01 → 11-05), not here.
+
+
+## Recorded catalogue and dated debt (rework v4)
+
+`item_attributes` has exactly one row per canonical item key and nullable recorded
+`rx`, `ingredient`, `brand`, `size`, `model_line`. Attribute filters select matching
+sale lines; order counts use an item-existence filter, so two matching lines never
+duplicate an order. Attribute grouping joins the fixed item relation once.
+Names include catalogue-only and stock-only items. Equality normalizes Unicode,
+case and spacing while preserving punctuation: `A + B` is one combination and is
+different from `A` or `A B`. Explicit blank catalogue size remains absent even when
+the product name contains digits or a parenthesized suffix. Café suffix behavior
+requires profile `size_basis: cafe_suffix`; a declared catalogue size column wins.
+Device-name brand/model derivation requires an IMEI-backed sold item: trim at an
+actual numeric `GB` capacity marker, retain `4G`, and map iPhone to Apple.
+
+`rx` accepts boolean filter values. Stored true, false and unknown remain distinct.
+A declared, bound, readable prescription catalogue authorizes the pharmacy rule's
+non-prescription complement, including blank flags and non-drug items outside the
+medicine subset. This is exposed as `profile.rx_complement`; absent or malformed
+catalogues never authorize the complement. Missing source dimensions produce
+source-backed absence; malformed/conflicting dimensions fail dependent queries.
+`enabled_fields(rulebook, profile)` guards the exact rules for new fields, including
+comparison filters and debt-age bucket grouping, independently of measure guards.
+
+Debt state uses `D = min(requested period end, as_of_date)`. Receipts through D and
+orders dated through D determine positive outstanding balances; age and due-date
+filters apply only to those balances. Age is D minus order date, never due-date age.
+`order_terms` persists explicit due dates and credit days; credit days derive a due
+date from order date, and conflicting explicit/derived dates fail due predicates.
+Unknown due dates never satisfy either overdue or not-overdue comparisons.
+Cancellation/COD/marketplace exclusions remain the debt-state rules; returned
+orders can still owe. Collection events do not accept state-age/due predicates.
+
+For explicit age groups use, for example:
+```json
+{"type":"table","measure":"debt_left","by":"debt_age_bucket",
+ "args":{"age_buckets":[0,30,60,90]},"period":{"kind":"until","date":"2026-06-15"}}
+```
+Edges must be 1–32 nonnegative integers, strictly increasing and starting at zero.
+Labels are `[0,30)`, `[30,60)`, `[60,90)`, `[90,inf)`; empty buckets are omitted.
+A single edge `[0]` produces `[0,inf)`. All bounds are half open.
+
+Every compatible ordinary receipt ledger is bound. Receipt identity is scoped to
+physical source/sheet plus receipt code; duplicate copies count once, conflicting
+copies fail dependent debt queries. Without a receipt code, source-row identity
+preserves distinct equal-date/equal-amount receipts. Payments retain provenance.
+Contract summaries and instalment repayments use distinct roles and are reserved
+for the obligation builders, rather than treated as ordinary payment receipts.
+
+Arguments come from the shared `ARG_PROPERTIES` / `MEASURE_ARGS` catalogue;
+unknown per-measure arguments are rejected. Core arguments retain their established
+meaning. `date`, `n`, `target_price`, `direction`, `occurrence`, and `min_batches`
+are reserved definitions until their corresponding capabilities enable them.
+`having` requires a recognized comparison and a finite numeric value.

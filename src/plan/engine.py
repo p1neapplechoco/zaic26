@@ -8,7 +8,7 @@ from decimal import ROUND_HALF_UP, Decimal
 
 from src.agent.answers import coerce_answer
 from src.plan import periods as P
-from src.plan.compiler import IMPORT, LINE_FIELDS, ExecError, Query, Unanswerable, _cond, available, big_factor, compile_value, run
+from src.plan.compiler import ATTR_FIELDS, IMPORT, LINE_FIELDS, ExecError, Query, Unanswerable, _cond, available, big_factor, compile_value, run
 from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
@@ -190,10 +190,12 @@ def _universe(c: _Ctx, spec: dict, v: dict, rng) -> dict:
         cond, ps = _cond(w, c.names)
         if w["field"] == "item":
             sql += f" AND ({cond})"
-        elif w["field"] == "size":
+        elif w["field"] == "size" and c.names.size_basis == "cafe_suffix":
             sql += (f" AND ik IN (SELECT ik FROM lines WHERE {cond} UNION SELECT ik FROM item_labels "
                     f"WHERE {cond.replace('item_name', 'label')})")
             params.extend(ps)
+        elif w["field"] in ATTR_FIELDS:
+            sql += f" AND ({cond})"
         else:
             sql += f" AND ik IN (SELECT ik FROM lines WHERE {cond})"
         params.extend(ps)

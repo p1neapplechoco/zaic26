@@ -29,6 +29,16 @@
    "hash": "f2d3244a31e0",
    "reason": "Reviewed repair ticket rule: one ledger row is one ticket, warranty tickets remain in order_count, and avg_order_value divides ticket revenue by positive-paying tickets when profile.ticket_ledger is true; edited industry semantics disable these dependent measures for ticket ledgers.",
    "ref": "Sửa xe :: Lượt xe, phiếu"
+  },
+  {
+   "hash": "e0511a81ac02",
+   "reason": "Reviewed recorded catalogue size/brand semantics only: one attribute row per canonical item; explicit blank size remains NULL, including numeric-looking names; exact filters select lines and order filters use EXISTS. No inference from product-name digits.",
+   "ref": "Mẹ và bé :: Số sữa, size bỉm"
+  },
+  {
+   "hash": "44db5614115d",
+   "reason": "Reviewed device attribute semantics only: derive brand/model_line on IMEI-backed sold device items, preserve 4G, trim at actual digits+GB capacity, iPhone brand Apple; recorded catalogue values take precedence; accessories and incoming devices excluded.",
+   "ref": "Cửa hàng điện thoại :: Dòng máy, hãng"
   }
  ],
  "train": {
