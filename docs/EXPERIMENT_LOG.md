@@ -407,6 +407,58 @@ sample accounting and grouped/time-bound auxiliary queries. Synthetic tests cove
 The [v4 guide](REWORK_V4.md) records presets, preparation, business-separated comparisons and remaining
 GPU checks. Final offline evidence is retained under `outputs/rework_v4/verification/`.
 
+**Final offline verification (2026-11-08, source version 7 / semantic version 24, implementation `b01bf69`).**
+The default suite passed **1,055 tests**, with one slow test excluded, in 850.89 s. The explicit slow DEV
+oracle passed separately in 28.47 s using prepared semantic caches. Independent whole-branch review approved the final source tree.
+Python 3.13 fork deprecation warnings remain visible in the test logs. CLI checks produced 1,000 valid
+unique stub abstentions; an unavailable server exited 2 without creating a submission. Notebook, Python
+and shell checks passed; the checked entry-point files stayed unchanged through the final source fixes.
+
+Fresh semantic preparation at `1bccaaa` succeeded for **20/20 DEV businesses** and **13/13 existing public businesses**.
+Requesting all 14 public businesses reports only missing `dev_004` as failed. The live all-source audit
+found no source errors and no base-capability errors: across 182 family/business instances, 23 are
+available, 6 empty and 153 absent. Five field-level errors remain scoped to lot costs, missing return
+dates and unknown repair-warranty notes. Recorded duplicate-lot prices without a proven unit basis
+remain a conservative value-query limitation, even when another representation has a converted cost.
+
+The final audit also caught and fixed ingestion-owned compound file/sheet provenance, unused canonical
+auxiliary dates and declared ordinal debt references. Those corrections reuse recorded facts and retain
+event identities. Two quadratic adjustment passes were replaced with indexed processing. A paired
+1,000-header reconciliation benchmark changed from 14.39 s to 0.007 s with identical output. A compact
+capability-projection snapshot reduced one real no-example prompt from 2,544,488 to 16,158 characters; full row
+provenance stays in the cache. These local stage measurements do not establish target-GPU throughput.
+
+The initial full-population saved-plan replay exposed a compatibility gap: stricter argument validation
+rejected 18 previously correct average-import-price questions carrying a native-unit annotation and one
+stock question carrying a base-unit annotation. V3 had ignored those annotations. The final compiler
+accepts them only with recorded unit proofs, retaining its calculations, filters, availability behavior
+and original mixed-unit guard. Runtime, core JSON and extended JSON validation agree; unknown or
+incompatible units remain errors. Semantic source files are unchanged from the audited version 24.
+
+The final successful-only replay retained the exact historical run identity, full requested **N=1,897**
+and all **3,771 actual saved sample slots**. Historical **1,567C / 24W / 306A** becomes
+**1,573C / 18W / 306A**: PA **0.8133895625 → 0.8197153400**, precision
+**0.9849151477 → 0.9886863608**, and **+12 net points**. Transitions are 1,567 C→C, six W→C,
+18 W→W and 306 A→A; none of the previously correct answers regress. The 19 compatibility
+regressions in the first replay are resolved. Preparation and execution report no failures. Of 3,771
+slots, 3,217 execute and answer, 553 historically unsuccessful samples remain skipped and one
+incompatible debt-argument plan fails validation. Historical voting reproduces exactly; failed-sample
+recovery and invented third samples contribute nothing. The source implementation stayed unchanged
+during replay.
+
+The executed-question intersection has N=1,604 and PA 0.9619700748 → 0.9694513716; the full requested
+population above is the headline comparison. The final actual candidate pool has 1,604 measured
+questions, 1,585 with a correct candidate and 12 selector regrets. The 119 historical preparation-failure
+questions without saved plans and 118 missing historical records stay abstentions. Diagnostic rows
+make the replay file complete but do not turn those missing predictions into answers. Fresh inference
+is required to test the source repairs, new tools and planner options on these questions.
+
+Input identity has one disclosed caveat: five historical source paths use reversible mojibake filenames
+where the current paths use Unicode; all five pairs have identical SHA256 content, and the other 88
+source paths/hashes match. `sources_match_historical` remains false. The audit retains those mappings;
+no source files were renamed or modified by this implementation. Replay summaries, details and
+independent audits are preserved in `outputs/rework_v4/verification/`.
+
 The best reported public PA remains **0.59200 from v3**. No new end-to-end inference, target-GPU
 throughput or full-schema server compatibility result is claimed. Historical-plan replay is explicitly
 counterfactual. Local `dev_004` raw files remain absent; preparation reports that boundary rather than

@@ -11,8 +11,43 @@ The model remains Gemma4-12B. It emits a bounded JSON plan; code owns parameteri
 - Preparation failures and solve crashes get retryable terminal records. DEV validation checks expected businesses/questions, missing records, preparation/solve failures and count-derived precision/PA, together with the exact run identity.
 - Recorded catalogue attributes retain unknown prescription flags, exact ingredient combinations, explicit blank sizes and canonical item codes. Debt filters use the requested cutoff, due dates and explicit age buckets; receipts retain source identity rather than collapsing equal-looking payments.
 - Auxiliary tools use separate fixed-grain relations for invoice adjustments, repair tickets/jobs, devices/warranty visits, instalments, trade-ins, lots, price events and expenses. Unsupported conventions and missing facts remain explicit failures or source-backed unanswerable results. Each tool also requires an approved rulebook row; public `unit_price` remains disabled.
+- Role binding uses paired ledger schemas and table-scoped conventions for effective prices, expense dates and recorded medicine attributes. Verified single-sheet metadata can establish a declared sheet when row-level sheet provenance is absent. Duplicate lot representations require verified physical-source identity and an explicit unique-lot contract; unknown costs remain separate from quantity and expiry availability.
+- Auxiliary dates reuse ingestion-owned parsed date columns. Documented ordinal order references resolve consistently in debt books and receipts, with exact canonical IDs taking priority and unmatched references remaining errors. Monthly-file provenance is checked against the verified filename and its own sheet without changing event identities.
+- Average-import-price and stock unit annotations require recorded units matching the existing native or base result. Mismatches, missing evidence and conflicting conversion factors are execution errors. The average's original mixed-unit guard remains in place.
+- Planner context includes compact capability summaries while full row provenance stays in the semantic cache. Invoice-header reconciliation indexes adjustment totals once rather than rescanning every event for each header.
 
 See [the diagnostic](REWORK_V3_DIAGNOSTIC_2026-11-08.md), [implementation plan](superpowers/plans/2026-11-08-rework-v4.md) and [DSL](../src/plan/dsl.md) for the detailed contracts. Final verification evidence belongs in [the experiment log](EXPERIMENT_LOG.md).
+
+## Offline verification
+
+The source audit uses frozen implementation `1bccaaa`, source cache version 7 and semantic version 24. All **20/20 DEV businesses** and **13/13 existing public businesses** prepare successfully. Requesting all 14 public businesses correctly reports the missing `dev_004` folder as the sole failure.
+
+The final default suite passed **1,055 tests** in 850.89s (one slow test excluded by default). The separately requested slow DEV oracle also passed. Independent whole-branch review approved final implementation `b01bf69`. Its compiler/schema compatibility correction leaves the audited source transformations and semantic version unchanged. CLI checks produced 1,000 valid unique stub abstentions and rejected an unavailable model server without writing a submission. Notebook, shell and Python syntax checks passed. Historical v3 submission bytes are unchanged.
+
+Across 14 relation families × 13 public businesses, the audit found **23 available, 6 empty and 153 absent capability instances**, with **zero base-capability errors** and no source errors. Five derived fields retain scoped errors: lot cost and historical return timing in two businesses, and repair warranty in one. These match the limitations described below. No public questions, labels or answer calculations were used in that audit.
+
+The successful-only historical-plan replay used the same **1,897 DEV questions**, historical run identity and 3,771 actual saved sample slots:
+
+| Full requested scope | Historical v3 | Current executor |
+|---|---:|---:|
+| Correct | 1,567 | 1,573 |
+| Wrong | 24 | 18 |
+| Abstained | 306 | 306 |
+| PA | 0.813390 | 0.819715 |
+
+All previously correct answers remain correct; six wrong answers become correct, for 12 additional net points under the official scorer. Of the saved samples, 3,217 execute and answer, 553 historically unsuccessful samples stay skipped, and one incompatible plan fails validation. No failed-sample recovery or new third samples are credited. The executed-question intersection is 1,604; it is reported separately and does not replace the full population. Actual candidate answers cover 1,585 correct-candidate questions, with 12 selector regrets.
+
+This replay cannot measure coverage gains from fresh planning: 119 old preparation-failure questions have no plans, and 118 questions have no historical records. All remain abstentions; newly written diagnostic rows do not recover predictions. Historical source paths also differ for five reversibly encoded filenames, each with identical content hashes; the source-path fingerprint mismatch remains disclosed. These are executor-only counterfactual results, not a new inference or leaderboard score.
+
+Local checks also measured the following stages; they do not establish GPU throughput or a fresh score:
+
+| Check | Earlier implementation | Corrected implementation |
+|---|---:|---:|
+| Capability projection, one real no-example prompt snapshot | 2,544,488 characters | 16,158 characters |
+| Header adjustment matching, 8,000 headers | 2.32s | 0.185s |
+| Cross-source adjustment reconciliation, 1,000 header groups | 14.39s | 0.007s |
+
+These are local stage measurements. Header-matching checks verified row counts, distinct keys and signed totals; the reconciliation benchmark asserted full output equality in paired runs under the same load. Synthetic compatibility checks also preserve the previous signed-sum behavior. Full provenance stays in the cache.
 
 ## Run comparable treatments
 
@@ -78,8 +113,10 @@ Compare two completed or interrupted DEV runs:
 
 Comparison uses exact manifest run IDs and the complete requested question-hash union. Missing terminal records count as abstentions; unresolved input hashes fail. It reports C/W/A/PA, per-business results, answer transitions and net points. Candidate-correct coverage and selector regret use only actual recorded answers. Attempt counts, cutoff events versus affected questions, known/unknown token usage and latency quantiles are separate. Old logs without attempt telemetry cannot establish actual call costs. Input/model/runtime/example differences are displayed as confounders.
 
-## Remaining GPU checks
+## Remaining checks and coverage limits
 
 Fresh inference is required to measure score, cost and throughput. Before enabling `structured_output`, probe the **full recursive schema** against the actual vLLM/Gemma stack with thinking on and off, then check procedural validation and executor behavior. HTTP payload tests alone do not prove server support. The option fails visibly on server rejection; it does not silently downgrade decoding. Target-hardware startup and total runtime must also be measured.
 
 The local public bundle has 13 business folders; `dev_004` is absent. Its questions receive visible preparation-failure abstentions until the official files are available. The selected extension batch also leaves `new_members` and `cash_in` unsupported. `active_days` supports staff/time scopes, and repeat-plate grouping supports plate only. These boundaries should remain explicit when interpreting coverage.
+
+Recorded lots can support quantity and expiry queries while value remains unavailable. The current duplicate-lot guard keeps cost unknown if a representation records a price without a proven unit basis, even when another representation has a converted cost. It does not guess the conversion. Positive returns without recorded return dates also cannot support exact historical return timing. Repair warranty blanks remain unknown unless an explicit source convention defines them.
