@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 16
+SEM_VERSION = 17
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -169,7 +169,11 @@ def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
             return s
         if pd.api.types.is_numeric_dtype(s):
             return pd.Series(pd.NaT, index=df.index, dtype="datetime64[ns]")
-        return pd.to_datetime(s.map(_text), errors="coerce", dayfirst=True, format="mixed")
+        text = s.map(_text)
+        iso = text.str.match(r"^\d{4}-\d{2}-\d{2}(?:$|[ T])", na=False)
+        parsed = pd.to_datetime(text.where(~iso), errors="coerce", dayfirst=True, format="mixed")
+        parsed.loc[iso] = pd.to_datetime(text.loc[iso], errors="coerce", format="ISO8601")
+        return parsed
     if role in NUM_ROLES:
         return pd.to_numeric(df[f"{col}__num" if f"{col}__num" in df else col], errors="coerce")
     return _umap(df[col], _text)
@@ -203,6 +207,7 @@ def _resolve(df: pd.DataFrame, troles: dict, used: dict | None = None) -> pd.Dat
 
 class _Source:
     def __init__(self, db_path: Path, meta: dict):
+        self.meta = meta
         self.con = connect_ro(db_path)
         self.rows = {t["name"]: t.get("rows", 0) for t in meta["tables"]}
         self.columns = {t: [c for c, *_ in self.con.execute(f'DESCRIBE "{t}"').fetchall()] for t in self.rows if t != "calendar"}
@@ -1001,6 +1006,48 @@ def card_roles(roles: dict, card: dict, columns: dict) -> dict:
     return new
 
 
+def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
+    """Use declared column roles to isolate missing auxiliary ledgers from shared sales."""
+    columns = {name: [c["column"] for c in readme["columns"] if c["file"] == name] for name in unmatched}
+    declared_roles = column_roles(readme, columns, {name: name for name in unmatched})
+    errors = []
+    for name, roles in declared_roles.items():
+        r = set(roles.values())
+        measures, fields = set(), set()
+        if r & {"delivery_date", "delivery_batch"}:
+            family, measures = "deliveries", {"delivery_batches"}
+        elif r & {"import_id", "imported_at", "import_amount", "import_total", "import_price", "supplier_id", "supplier_name"}:
+            family, measures = "imports", {"import_total", "import_count", "import_qty", "avg_import_price"}
+        elif r & {"payment_id", "paid_at", "pay_amount"}:
+            family, measures = "payments", {"debt_left", "debt_age", "debt_added", "debt_collected"}
+        elif r & {"stock", "ledger_at"}:
+            family, measures = "stock", {"stock", "stock_big", "stock_value"}
+        elif r & {"ordered_at", "amount", "order_total", "order_gross", "status_raw", "refund_amount", "returned_qty"}:
+            family = "sales"
+        elif r & {"item_id", "item_name", "item_group", "cost", "factor", "base_unit", "big_unit", "alias_names", "size", "brand", "rx", "ingredient"}:
+            family = "catalogue"
+        elif r & {"customer_id", "customer_name", "customer_group"}:
+            family, measures = "customers", {"customer_count"}
+        else:
+            family = "unknown"
+        if "cost" in r:
+            measures |= {"gross_profit", "stock_value"}
+        if r & {"factor", "base_unit", "big_unit"}:
+            measures |= {"qty", "import_qty", "stock_big", "unit_price"}
+        # Auxiliary transaction rows identify items/customers without supplying their dimensions.
+        if family in {"catalogue", "customers"}:
+            for role, field in {"item_id": "item", "item_name": "item", "alias_names": "item",
+                                "item_group": "item_group", "size": "size", "brand": "brand",
+                                "rx": "rx", "ingredient": "ingredient", "customer_id": "customer",
+                                "customer_name": "customer", "customer_group": "customer_group"}.items():
+                if role in r:
+                    fields.add(field)
+        errors.append({"source": name, "family": family, "roles": sorted(r), "measures": sorted(measures),
+                       "fields": sorted(fields), "critical": family in {"sales", "unknown"},
+                       "error": "declared source is missing or unbound"})
+    return errors
+
+
 def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm=None, metadata_dir: Path | None = None) -> Semantic:
     from src.agent.metadata import build_metadata, metadata_fingerprint
 
@@ -1036,10 +1083,11 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
                 rec = build_metadata(biz, db_path, readme_text, llm, card_path, hint=f"Previous column mapping failed these checks: {failed}")
     finally:
         src.con.close()
-    unmatched = meta.get("unmatched_declared_sources", [])
-    if unmatched:
+    source_errors = _missing_source_errors(readme, meta.get("unmatched_declared_sources", []))
+    critical = [error["source"] for error in source_errors if error["critical"]]
+    if critical:
         res["checks"].append({"name": "declared_source_binding", "passed": False,
-                              "detail": "README sources not bound: " + ", ".join(unmatched)})
+                              "detail": "README sales/unknown sources not bound: " + ", ".join(critical)})
     if "orders" not in res:  # no mapping built: empty tables, norm_fail
         empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
         res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "imports": None, "unit_factors": None, "stock_now": None, "stock_ledger": None, "item_cost": None, "no_items": False,
@@ -1062,6 +1110,14 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
                                delivery_recorded=res.get("delivery_recorded", False), deliveries_unreadable=res.get("deliveries_unreadable", False))
     finally:
         con.close()
+    profile["source_errors"] = source_errors
+    for family, flag in (("imports", "imports_unreadable"), ("stock", "stock_unreadable"), ("deliveries", "deliveries_unreadable")):
+        if any(error["family"] == family for error in source_errors):
+            profile[flag] = True
+    blocked_measures = {m for error in source_errors for m in error["measures"]}
+    blocked_fields = {f for error in source_errors for f in error["fields"]}
+    profile["measures"] = [m for m in profile["measures"] if m not in blocked_measures]
+    profile["fields"] = [f for f in profile["fields"] if f not in blocked_fields]
     profile["item_aliases"] = res.get("item_aliases", {})
     profile["source_identities"] = meta.get("source_identities", [])
     profile["source_bindings"] = [{"table": t["name"], "source_identities": t.get("source_identities", []),

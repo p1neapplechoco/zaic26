@@ -35,18 +35,69 @@ def test_source_identity_and_bound_roles_survive_cache_and_semantic_build(tiny_s
     assert binding["roles"]["Category"] == "item_group"
 
 
-def test_unmatched_declared_ledger_is_visible_in_semantic_checks(tiny_source, tmp_path):
-    readme = """# Shop
+SALES_README = """# Shop
 ## Cột trong `Sales.csv`
-- **Mã đơn**: mã đơn
-## Cột trong `Deliveries.csv`
-- **Batch**: đợt giao
+- **Code**: mã đơn
+- **When**: ngày bán
+- **Product**: tên hàng
+- **Count**: số lượng
+- **Price**: đơn giá
+- **Value**: thành tiền sau giảm
 """
-    db = tiny_source("shop", "Sales.csv", [{"Mã đơn": "A", "Ngày bán": "01/06/2026", "Tên hàng": "Tea", "Số lượng": "1", "Thành tiền": "123"}], readme)
-    sem = build_semantic("shop", db, readme, tmp_path / "semantic", llm=None)
-    assert sem.status == "norm_fail"
+
+
+def _sales_with_missing(tiny_source, tmp_path, filename, columns):
+    readme = SALES_README + f"\n## Cột trong `{filename}`\n" + columns
+    rows = [{"Code": "A", "When": "01/06/2026", "Product": "Tea", "Count": "1", "Price": "123", "Value": "123"}]
+    db = tiny_source("shop", "Sales.csv", rows, readme)
+    return build_semantic("shop", db, readme, tmp_path / "semantic", llm=None)
+
+
+def _answer(sem, measure="revenue", where=None):
+    from src.plan.engine import evaluate
+    from src.plan.names import NameIndex
+    return evaluate({"type": "number", "measure": measure, "where": where or [],
+                     "period": {"kind": "month", "month": "2026-06"}}, sem,
+                    NameIndex.from_semantic(sem), "2026-06-30", None)
+
+
+def test_unmatched_delivery_keeps_healthy_sales_and_raises_scoped_execution_error(tiny_source, tmp_path):
+    from src.plan.compiler import ExecError, Unanswerable
+
+    sem = _sales_with_missing(tiny_source, tmp_path, "Deliveries.csv",
+        "- **Order**: mã đơn\n- **Date**: ngày giao\n- **Batch**: đợt giao 1 2 3\n- **Volume**: số lượng\n")
+    assert sem.status == "ok" and all(c["passed"] for c in sem.checks)
+    assert _answer(sem)["answer"] == 123 and _answer(sem, "order_count")["answer"] == 1
     assert sem.profile["unmatched_declared_sources"] == ["Deliveries.csv"]
-    assert any(not c["passed"] and "Deliveries.csv" in c["detail"] for c in sem.checks)
+    assert any(e["source"] == "Deliveries.csv" for e in sem.profile["source_errors"])
+    with pytest.raises(ExecError, match="Deliveries.csv") as exc:
+        _answer(sem, "delivery_batches")
+    assert not isinstance(exc.value, Unanswerable)
+
+
+@pytest.mark.parametrize("filename,columns,measure,where", [
+    ("Imports.csv", "- **Slip**: mã phiếu nhập\n- **Date**: ngày nhập\n- **Product**: tên hàng\n- **Value**: tiền nhập của cả dòng\n", "import_total", []),
+    ("Payments.csv", "- **Receipt**: mã phiếu thu\n- **Date**: thời điểm thu\n- **Value**: số tiền\n", "debt_left", []),
+    ("Stock.csv", "- **Product**: tên hàng\n- **Balance**: tồn kho (đơn vị cơ bản)\n", "stock", []),
+    ("Catalog.csv", "- **Product**: tên hàng\n- **Cost**: giá vốn\n", "gross_profit", []),
+    ("Catalog.csv", "- **Product**: tên hàng\n- **Category**: nhóm hàng\n", "revenue", [{"field": "item_group", "value": "Drink"}]),
+])
+def test_missing_optional_source_blocks_only_dependent_capability(tiny_source, tmp_path, filename, columns, measure, where):
+    from src.plan.compiler import ExecError, Unanswerable
+
+    sem = _sales_with_missing(tiny_source, tmp_path, filename, columns)
+    assert sem.status == "ok" and all(c["passed"] for c in sem.checks)
+    assert _answer(sem)["answer"] == 123
+    with pytest.raises(ExecError, match=filename) as exc:
+        _answer(sem, measure, where)
+    assert not isinstance(exc.value, Unanswerable)
+
+
+def test_missing_declared_sales_still_fails_shared_preparation(tiny_source, tmp_path):
+    sem = _sales_with_missing(tiny_source, tmp_path, "OtherSales.csv",
+                             "- **Order**: mã đơn\n- **Date**: ngày bán\n- **Value**: thành tiền sau giảm\n")
+    assert sem.status == "norm_fail"
+    assert any(not c["passed"] and "OtherSales.csv" in c["detail"] for c in sem.checks)
 
 
 def test_only_readme_file_sections_declare_source_paths(tiny_source):
@@ -58,3 +109,14 @@ def test_only_readme_file_sections_declare_source_paths(tiny_source):
 """
     db = tiny_source("shop", "Sales.csv", [{"Value": "123"}], readme)
     assert load_meta(db)["unmatched_declared_sources"] == []
+
+
+@pytest.mark.parametrize("role", ["ordered_at", "paid_at", "imported_at", "delivery_date"])
+def test_raw_iso_dates_keep_year_month_day_and_slash_dates_remain_day_first(role):
+    import pandas as pd
+    from src.plan.semantic import _series
+
+    raw = pd.DataFrame({"When": ["2026-04-01", "01/04/2026", "2026-04-01 12:34:56", "", None]})
+    parsed = _series(raw, "When", role)
+    assert list(parsed.iloc[:3]) == [pd.Timestamp("2026-04-01"), pd.Timestamp("2026-04-01"), pd.Timestamp("2026-04-01 12:34:56")]
+    assert parsed.iloc[3:].isna().all()

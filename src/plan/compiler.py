@@ -74,6 +74,10 @@ def _need(sem: Semantic, f: str | None):
 
 def available(sem: Semantic, measure: str, where: list, by: str | None):
     """Unanswerable when the shop does not record what the plan asks about; ExecError when the plan cannot run here."""
+    fields = {w["field"] for w in where} | ({BY_FIELD.get(by, by)} if by else set())
+    for error in sem.profile.get("source_errors", []):
+        if error.get("critical") or measure in error.get("measures", []) or fields.intersection(error.get("fields", [])):
+            raise ExecError(f"{measure} source {error['source']} unreadable: {error['error']}")
     if measure == "delivery_batches":
         if where or by is not None:
             raise ExecError("delivery_batches supports no filters or grouping")
