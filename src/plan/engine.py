@@ -13,10 +13,15 @@ from src.plan.names import NameIndex
 from src.plan.schema import validate
 from src.plan.semantic import Semantic
 
+from src.plan.compiler_relations import EXPIRY, PRICES, INSTALMENTS, EXTRAS
+
 MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value", "unit_price"}
+MONEY |= set(EXTRAS) | INSTALMENTS - {"overdue_customers"} | {"net_profit", "commission", "tradein_total", "customer_pays", "expiring_value"}
 COUNTS = {"order_count", "status_count", "customer_count", "import_count", "delivery_batches"}
+COUNTS |= {"plate_count", "repeat_plates", "warranty_events", "expiring_lots", "expiring_items", "overdue_customers", "delivery_orders", "active_days"}
 # state at the end of a day: no period means until today
 STATE = {"debt_left", "debt_age", "stock", "stock_big", "stock_value"}
+STATE |= INSTALMENTS | EXPIRY | PRICES
 NON_NEGATIVE = {"revenue", "avg_order_value"}
 ZERO_CHECKED = {"revenue", "qty", "order_count", "gross_profit"}
 NAMED_FIELDS = {"item", "item_group", "customer", "customer_group", "staff", "channel"}
@@ -43,6 +48,14 @@ class _Ctx:
 def _span(c: _Ctx, rng, m: str):
     s, e = rng
     lo, hi = c.sem.data_min, c.sem.data_end
+    event_relation = {"warranty_events":"warranty_events", "price_effect":"price_history", "price_change_date":"price_history"}.get(m)
+    if m == "warranty_rate" and not c.sem.profile.get("ticket_ledger"): event_relation="warranty_events"
+    if m in EXPIRY: event_relation = "lots"
+    if event_relation:
+        date_col = "received_date" if event_relation == "lots" else "effective_at" if event_relation == "price_history" else "d"
+        first,last = c.rows(f"SELECT min({date_col}), max({date_col}) FROM {event_relation}", [])[0]
+        lo = min(x for x in (lo,first) if x is not None) if lo or first else None
+        hi = max(x for x in (hi,last) if x is not None) if hi or last else None
     if m == "delivery_batches":
         first, last = c.rows("SELECT min(d), max(d) FROM deliveries", [])[0]
         lo = min(x for x in (lo, first) if x is not None) if lo or first else None
@@ -81,10 +94,14 @@ def _not_null(m: str, v):
         if m in {"stock", "stock_value"}:
             raise ExecError("stock replay meets a quantity with no unit conversion to the base unit")
         raise ExecError(f"division by zero: no orders for {m}")
-    return float(v)
+    return v if isinstance(v, (dt.date, str)) else float(v)
 
 
 def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
+    if m in {"delivery_orders", "expiring_items"} and args.get("_list"):
+        q = compile_value(m,args,where,rng,by,c.sem,c.names,c.as_of,trace=c.trace)
+        rows = c.rows(q.sql,q.params)
+        return _labels(c,"item",[r[0] for r in rows]) if m == "expiring_items" else [r[0] for r in rows]
     if m == "stock_big":
         f = big_factor(args, where, c.sem, c.names, c.trace)
         v = _raw(c, "stock", args, where, rng, by)
@@ -114,7 +131,8 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
 
 
 def _value(c: _Ctx, spec: dict, rng, where=None):
-    m, args, by = spec["measure"], spec.get("args") or {}, spec.get("by")
+    m, args, by = spec["measure"], dict(spec.get("args") or {}), spec.get("by")
+    if spec["type"] == "list" and m in {"expiring_items", "delivery_orders"}: args["_list"] = True
     where = (spec.get("where") or []) if where is None else where
     _span(c, rng, m)
     v = _raw(c, m, args, where, rng, by)
@@ -140,6 +158,9 @@ def _value(c: _Ctx, spec: dict, rng, where=None):
 
 def _fmt_value(spec: dict, v):
     t, m = spec["type"], spec["measure"]
+    if t == "date": return v.isoformat() if isinstance(v, dt.date) else str(v)
+    if t == "string": return str(v)
+    if t == "list" and isinstance(v, list): return v
     if m == "stock_big":
         rem = round_half_up(v[1], 2)
         return [int(v[0]), int(rem) if float(rem).is_integer() else rem]
@@ -264,7 +285,12 @@ def _compare(c: _Ctx, spec: dict, cmp: dict, rng):
     kind = cmp["kind"]
     cur = _value(c, spec, rng)
     if kind in {"pct_change", "diff"}:
-        base = _value(c, spec, _base_rng(c, spec, cmp))
+        if kind == "diff" and "other" in cmp:
+            other = cmp["other"]
+            available(c.sem, other["measure"], other.get("where") or [], None)
+            base = _value(c, other, _rng(c, other))
+        else:
+            base = _value(c, spec, _base_rng(c, spec, cmp))
         if kind == "diff":
             return _fmt_value(spec, cur - base)
         if not base:
@@ -322,7 +348,7 @@ def _compare_by(c: _Ctx, spec: dict, cmp: dict, rng):
 
 
 def _leaf(c: _Ctx, spec: dict):
-    available(c.sem, spec["measure"], spec.get("where") or [], spec.get("by"))
+    available(c.sem, spec["measure"], spec.get("where") or [], spec.get("by"), spec.get("args"))
     cmp = spec.get("compare")
     if cmp and cmp["kind"] == "trend":
         spans = [_rng(c, spec, p) for p in cmp["periods"]]

@@ -42,7 +42,7 @@ One JSON object per question, executed over `datamate.norm.canon.canonical(biz)`
   (the big unit asked for) · `debt_age {agg: max|min, age_buckets?}` / `debt_left {age_buckets?}` · `price_effect {date, n}` (no `period`).
 
 Unsupported in this executor (write `unsupported`; never substitute another measure): `net_profit`, industry-specific measures without enabled templates, lot/expiry measures,
-`qty` converted to a bigger unit, `delivery_batches` with `where` or `by`, and `trend`/`gt`/`pct_vs` together with `by`.
+`delivery_batches` with `where` or `by`, and `trend`/`gt`/`pct_vs` together with `by`.
 `pct_change`/`diff`/`share` support grouped values. Only enabled measures and comparisons may be used.
 
 ## Measures (rulebook section)
@@ -68,11 +68,11 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | stock / stock_big | stock at end of day X (base unit; `stock_big` → `[big, rest]`) | §5 |
 | stock_value | Σ stock × catalog cost per base unit, stock > 0 | §5 |
 | expiring_value | pharmacy, at D (period `until` D, default today): Σ remaining stock × the lot's own import price per base unit over in-stock lots whose expiry is in D .. D + `args.n` days; no per-lot price in the data → abstain | §6 Nhà thuốc |
-| expiring_lots / expiring_items | # such lots / the items (list, sorted) | §6 Nhà thuốc |
+| expiring_lots / expiring_items | # such lots / distinct item count (`number`) or item names (`list`, nearest expiry then code) | §6 Nhà thuốc |
 | nearest_expiry | `type: date`, `where item`: earliest expiry among that item's in-stock lots not yet expired at D ("YYYY-MM-DD") | §6 Nhà thuốc |
 | delivery_batches | # distinct (order, batch) with delivery date in period and through as-of, returned orders retained | type number, no filters/args/group/compare; §6 VLXD |
 | price_effect | % change of qty in N days from D vs N days before D | §5 |
-| active_days | # distinct days with a counted order; `by: customer` → "Khách trung thành nhất" (walk-in excluded), `by: staff` → "Nhân viên, thợ chăm chỉ nhất" | §3 (public rows) |
+| active_days | staff: distinct days with any recorded order, including warranty tickets; filters staff/weekday, grouping staff/day/week/month only; customer loyalty is unsupported | §3 staff row |
 | voucher_total / points_total / ship_total | Σ positive voucher / redeemed-points / shipping money of counted invoices, by invoice date | Mẹ và bé §6 (public); goods revenue unchanged |
 | new_members | # member-list customers whose registration date is in the period, buyers or not | Mẹ và bé §6 |
 | warranty_rate | repair shop: warranty tickets / paying tickets of the period ×100; phones: warranty visits received in the quarter / devices (IMEI lines) sold in it, counted orders ×100 (`where brand` / `model_line` allowed) | 2 dp; Sửa xe and Cửa hàng điện thoại §6 |
@@ -204,5 +204,79 @@ for the obligation builders, rather than treated as ordinary payment receipts.
 Arguments come from the shared `ARG_PROPERTIES` / `MEASURE_ARGS` catalogue;
 unknown per-measure arguments are rejected. Core arguments retain their established
 meaning. `date`, `n`, `target_price`, `direction`, `occurrence`, and `min_batches`
-are reserved definitions until their corresponding capabilities enable them.
+enable only on the corresponding implemented measures listed below.
 `having` requires a recognized comparison and a finite numeric value.
+
+
+## Auxiliary relations and bounded operations (rework v4)
+
+These operations require `extended_tools=True`. The constrained decoder reads the
+live `ARG_PROPERTIES` / `MEASURE_ARGS` catalogue; the executor independently checks
+source capabilities and the reviewed rule rows. Public `unit_price` remains disabled.
+`new_members` and `cash_in` remain unsupported. Rule permission does not imply a
+source exists: every auxiliary family reports `available`, `empty`, `absent`, or
+`error`, with source columns, physical row identities and coverage. Absent required
+facts produce typed unanswerable; malformed or unbound declared facts raise a scoped
+execution error. They do not disable unrelated sales revenue.
+
+- `voucher_total`, `points_total`, `ship_total`: positive magnitudes of their invoice
+  adjustments, counted invoices by invoice date. Header/row duplicates reconcile;
+  goods revenue remains the goods sum. Standard order filters and grouping apply.
+- Repair `job` predicates are ANDed existence checks on non-warranty tickets.
+  `by: job` supports `order_count` only. Ticket money is never split or multiplied
+  by jobs. `commission` joins one recorded staff rate to each ticket's money;
+  missing rates fail. `plate_count` includes warranty-only plates. `repeat_plates`
+  counts plates with at least two paying tickets; `by: plate` returns those paying
+  counts and supports table/list/pick. Other repeat-plate grouping is rejected.
+  Repair `warranty_rate` is warranty tickets / paying tickets ×100, not a fraction
+  of all tickets. `active_days` supports staff and time scopes only.
+- `tradein_total` counts each incoming offset once. `customer_pays` sums the already
+  net order payable once; it includes unpaid principal and never subtracts the
+  trade-in again. Sold `devices` and incoming IMEI identities are separate.
+- Phone `warranty_events` counts receipt events in the period. `warranty_rate`
+  divides those events by counted sold-device occurrences in the same period;
+  repeated visits and devices sold before the period remain in the numerator.
+  Exact item/brand/model-line filters apply independently to both sides.
+- `instalments_left` is all principal less receipts through D, including future
+  instalments. `instalments_due` uses schedules due on or before D;
+  `instalments_overdue` and `overdue_customers` use strictly earlier due dates.
+  Receipts are deducted once from cumulative scheduled amounts (earliest due
+  allocation), never joined to each schedule row. Upfront is separate. Explicit
+  same-day instalment receipts are repayments; later/future receipts obey D.
+  General debt includes recorded ordinary obligations and instalments. Ambiguous
+  overlap between separate receipt books errors instead of counting twice.
+  A bound readable empty ordinary receipt ledger supports zero-receipt replay.
+  `profile.extended_debt` marks declared obligation/instalment dependencies so the
+  source-only control excludes those debt measures when extended tools are off.
+- `expiring_value`, `expiring_lots`, `expiring_items` require `args.n` (1..100).
+  D is min(period end, as-of); omitted period means as-of. Qualifying lots have
+  positive remaining base quantity and D <= expiry <= D+N. Physical allocations
+  exclude cancelled orders, retain returned-order movement, and restore returns
+  on their recorded date. Missing return timing cannot support historical replay.
+  Missing lot cost blocks value only. `nearest_expiry` returns a date and accepts
+  an item filter; no qualifying date is an execution failure, not a fabricated date.
+- `net_profit` requires one calendar-month scalar without filters/grouping: counted
+  sale-line gross profit minus every expense in that month. A readable empty
+  expense ledger contributes zero; absent expenses are unanswerable; incomplete
+  costs/expense amounts error. Month-only costs remain month facts.
+- `price_change_date` requires `type: date`, one exact item, no period/group/compare.
+  Optional `target_price` or `date` selects a recorded event. `direction` is
+  increase (default), decrease or any change; `occurrence` is first (default) or
+  last. The opening price is not an increase. `price_effect` requires percent,
+  `args.n` and exactly one `date`/`target_price`, always selecting the first increase
+  to a target. An explicit event date is supplied by the question and does not
+  require price history; resolving a target price or an unstated date does. Compare base quantity [D,D+N-1] with [D-N,D-1]. Incomplete future
+  windows and zero pre-event quantities fail; all event-day sales are included.
+- `compare: {kind: diff, other: <numeric scalar leaf>}` supports exactly
+  `import_qty` minus `qty`, each with the same explicit `args.unit` and same item
+  scope. Both leaves retain independent periods and run normal guards. No `vs`
+  alongside `other`, nesting, grouped operands or arbitrary arithmetic is allowed.
+  Legacy `diff.vs` and `gt` retain their behavior. Multi-hop unit conversion follows
+  declared ratios and rejects inconsistent cycles; it never guesses a conversion.
+- `delivery_orders` requires `args.min_batches` and number or list output. Its
+  period selects the order cohort; distinct delivered batches count through as-of.
+  Returned orders remain eligible. Lists contain order keys, sorted ascending;
+  an empty count/list is 0/[]. Legacy scalar `delivery_batches` remains unchanged.
+
+Dates and strings preserve their types through execution and formatting. List
+expiry results sort by each item's nearest qualifying expiry, then its code.

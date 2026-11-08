@@ -60,6 +60,11 @@ ROLES = {
     "discount": "generic discount (line / order by table kind)", "status": "generic status (order / import by table kind)",
 }
 
+ROLES.update({"imei":"sold device IMEI", "incoming_imei":"incoming trade-in IMEI", "warranty_received_at":"warranty receipt date",
+              "warranty":"explicit repair warranty flag", "model":"vehicle model", "staff_aliases":"declared staff aliases",
+              "expense_month":"expense calendar month", "returned_at":"physical return date",
+              "extra_kind":"invoice adjustment kind", "voucher_amount":"order voucher amount", "points_amount":"order points discount"})
+
 # normalized README description -> role
 DESC_ROLES = {
     "tiền trả trước": "upfront", "nợ ban đầu": "initial_debt", "số kỳ góp": "term_count",
@@ -144,6 +149,11 @@ DESC_PATTERNS = [
     (re.compile(r"^kênh bán\b"), "channel"),
     (re.compile(r"^số thứ tự (?:đơn|hoá đơn|hóa đơn|phiếu)\b"), "order_id"),
     (re.compile(r"^ghi chú\b"), "note"),
+    (re.compile(r"^ngày (?:nhận|tiếp nhận).*bảo hành|^ngày nhận$"), "warranty_received_at"),
+    (re.compile(r"^imei.*(?:thu|đổi|khách đưa)|^imei máy cũ nhận"), "incoming_imei"),
+    (re.compile(r"^ngày (?:khách )?trả lại"), "returned_at"),
+    (re.compile(r"^tháng (?:chi phí|chi)"), "expense_month"),
+    (re.compile(r"^cờ bảo hành|^phiếu bảo hành"), "warranty"),
     (re.compile(r"\bimei\b|\bserial\b"), "imei"),
 ]
 
@@ -278,7 +288,7 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
         identity = identities.get(sources.get(table), {})
         descs = _descs(readme, identity.get("declared") or sources.get(table))
         by_desc = {c: desc_role(descs.get(norm(c))) for c in cols}
-        by_name = {c: NAME_ROLES.get(norm(c)) or PLAIN_NAME_ROLES.get(_plain(c)) for c in cols}
+        by_name = {c: (c if c in ROLES else NAME_ROLES.get(norm(c)) or PLAIN_NAME_ROLES.get(_plain(c))) for c in cols}
         has_imp = "import_id" in {by_desc[c] or by_name[c] for c in cols}
         raw = {}
         for c in cols:
@@ -286,6 +296,20 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
             if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
                 cv = None
             raw[c] = by_desc[c] or cv or by_name[c]
+        plain = {_plain(c): c for c in cols}
+        conventions = strip_accents(norm(" ".join((c.get("title") or "") + " " + c["text"] for c in readme["conventions"])))
+        contextual = {}
+        if {"tra truoc", "so ky", "gop thang", "han gop ngay"} <= plain.keys():
+            contextual = {"stt":"order_id", "tra truoc":"upfront", "so ky":"term_count", "gop thang":"monthly_amount",
+                          "han gop ngay":"due_day", "ngay gop":"instalment_paid_at", "da gop":"instalment_pay_amount", "gia":"order_total"}
+        elif {"no", "da tra", "ngay tra", "ghi chu"} <= plain.keys() and "ghi chu ghi so thu tu don" in conventions:
+            contextual = {"ghi chu":"order_id", "no":"initial_debt", "da tra":"pay_amount", "ngay tra":"paid_at"}
+        elif {"gia thu", "tru vao stt so ban"} <= plain.keys():
+            contextual = {"gia thu":"tradein", "tru vao stt so ban":"order_id", "imei":"incoming_imei"}
+        elif {"ngay nhan", "imei"} <= plain.keys() and "bao hanh" in conventions:
+            contextual = {"ngay nhan":"warranty_received_at", "imei":"imei"}
+        for key, role in contextual.items():
+            if key in plain: raw[plain[key]] = role
         # Short handwritten sales headers are meaningful together, not in unrelated side books.
         sales = bool(set(raw.values()) & {"qty", "qty_base", "amount"}) and (
             bool(ITEM_ROLES & set(raw.values())) or any(_plain(c) == "hang" for c in cols)) and not has_imp
@@ -293,7 +317,7 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
             short = {"ngay": "ordered_at", "hang": "item_name", "khach": "customer_name", "gia": "unit_price",
                      "bot": "order_discount", "khach tra": "order_total"}
             for c in cols:
-                raw[c] = raw[c] or short.get(_plain(c))
+                raw[c] = "item_name" if norm(c) == "hàng" and not by_desc[c] else raw[c] or short.get(_plain(c))
                 if norm(c) in order_heads and not by_desc[c]:
                     raw[c] = "order_id"
         elif ITEM_ROLES & set(raw.values()) and not has_imp:

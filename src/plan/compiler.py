@@ -41,7 +41,7 @@ STATUSES = {"completed", "cancelled", "returned", "shipping"}
 SHIFTS = {"morning": (6, 13), "afternoon": (14, 21)}
 CMP = {"eq": "=", "gt": ">", "gte": ">=", "lt": "<", "lte": "<="}
 ITEM_BY = {"item", "item_group", "ingredient", "brand", "size", "model_line"}
-BY_KEY = {
+BY_KEY = {"plate": "plate", "model": "model", "job": "job_key",
     "day": "strftime(d, '%Y-%m-%d')",
     "week": "strftime(date_trunc('week', d), '%Y-%m-%d')",
     "month": "strftime(d, '%Y-%m')",
@@ -78,12 +78,17 @@ def _need(sem: Semantic, f: str | None):
         raise ExecError(f"shop does not record {f}")
 
 
-def available(sem: Semantic, measure: str, where: list, by: str | None):
+def available(sem: Semantic, measure: str, where: list, by: str | None, args=None):
     """Unanswerable when the shop does not record what the plan asks about; ExecError when the plan cannot run here."""
     fields = {w["field"] for w in where} | ({BY_FIELD.get(by, by)} if by else set())
     for error in sem.profile.get("source_errors", []):
+        if measure == "price_effect" and (args or {}).get("date") and error.get("family") == "price_history":
+            continue
         if error.get("critical") or measure in error.get("measures", []) or fields.intersection(error.get("fields", [])):
             raise ExecError(f"{measure} source {error['source']} unreadable: {error['error']}")
+    from src.plan.compiler_relations import available_relations
+    if available_relations(sem, measure, where, by):
+        return
     if measure == "delivery_batches":
         if where or by is not None:
             raise ExecError("delivery_batches supports no filters or grouping")
@@ -170,7 +175,10 @@ def _available_stock(sem: Semantic, measure: str, where: list, by: str | None):
 def _debt_inputs(sem: Semantic, trace=None) -> dict:
     row = run(sem, Query("SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) "
                          "FROM orders", []), trace=trace)[0]
-    return dict(zip(("total", "paid", "left", "debt", "pays"), row))
+    result = dict(zip(("total", "paid", "left", "debt", "pays"), row))
+    result["pays"] = result["pays"] or sem.profile.get("payments_recorded", False)
+    result["obligations"] = bool(run(sem, Query("SELECT count(*) FROM obligations", []), trace=trace)[0][0])
+    return result
 
 
 def _no_debt(sem: Semantic, measure: str):
@@ -247,6 +255,18 @@ def _cond(w: dict, names: NameIndex) -> tuple:
         if not set(vals) <= SHIFTS.keys():
             raise ExecError("shift must be morning or afternoon")
         return " OR ".join("hour BETWEEN ? AND ?" for _ in vals), [h for x in vals for h in SHIFTS[x]]
+    if f in {"plate", "model", "job"}:
+        keys = [k for v in vals for k in names.resolve(f, v)]
+        table, col = ("repair_jobs", "job_key") if f == "job" else ("repair_tickets", f)
+        extra = " AND order_id IN (SELECT order_id FROM repair_tickets WHERE NOT warranty)" if f == "job" else ""
+        return f"order_id IN (SELECT order_id FROM {table} WHERE {col} IN ({_qs(keys)}){extra})", keys
+    if f == "warranty":
+        return f"order_id IN (SELECT order_id FROM repair_tickets WHERE warranty IN ({_qs(vals)}))", [_bool(v) for v in vals]
+    if f == "tradein":
+        states = {_bool(v) for v in vals}
+        if len(states) == 2:
+            return "TRUE", []
+        return ("order_id IN (SELECT order_id FROM tradeins WHERE amount > 0)" if True in states else "order_id NOT IN (SELECT order_id FROM tradeins WHERE amount > 0)"), []
     if f == "weekday":
         days = []
         for x in vals:
@@ -300,10 +320,14 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
         if measure == "debt_age" and args.get("agg", "max") not in DEBT_AGG:
             raise ExecError(f"debt_age agg must be one of {sorted(DEBT_AGG)}")
         base = [(OPEN_ORDER, []), ("d <= ?", [top])]
-        if n["pays"]:
+        if n["pays"] or n["obligations"]:
             if not n["total"]:
                 raise ExecError("orders without a total to take the paid money from")
-            owed = "order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ?), 0)"
+            owed = "coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0)"
+            missing = _select("count(*)", "orders", base + [_cond(w, names) for w in where if w["field"] not in DEBT_FIELDS] +
+                              [("order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=orders.order_id)", [])], None)
+            if run(sem, missing, trace=trace)[0][0]:
+                raise ExecError("selected order has no payable total or original principal")
             pre = [top]
         elif sem.data_end is None or top < sem.data_end:
             raise ExecError("no payments table to replay debt before the last day of data")
@@ -328,7 +352,7 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
             src = f"(SELECT *, {bucket} AS debt_age_bucket FROM {src})"
         val = "coalesce(sum(owed), 0)" if measure == "debt_left" else f"{args.get('agg', 'max')}(age)"
         return _select(val, src, base + [("owed > 0", [])] + filters, by, pre + [top, top])
-    if not n["pays"]:
+    if not (n["pays"] or n["obligations"]):
         raise ExecError("no payments table")
     if not n["debt"]:
         raise Unanswerable("shop does not record debt orders")
@@ -336,13 +360,13 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
         if not n["total"]:
             raise ExecError("orders without a total")
         # money paid on the order day is paid at purchase, not debt
-        src = ("(SELECT *, order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id "
-               "AND p.d = o.d), 0) AS added FROM orders o)")
+        src = ("(SELECT *, coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id "
+               "AND p.d = o.d), 0)) AS added FROM orders o)")
         conds = [(DEBT_ORDER, []), ("d <= ?", [top])] + ([("d >= ?", [start])] if start is not None else [])
         return _select("coalesce(sum(added), 0)", src, conds + filters, by)
     # one row per payment; d is the payment day, od the order day
-    src = "(SELECT o.* EXCLUDE (d), o.d AS od, p.d AS d, p.amount AS pay_amt FROM payments p JOIN orders o ON p.order_id = o.order_id)"
-    conds = [(DEBT_ORDER, []), ("od <= ? AND d > od AND d <= ?", [as_of, top])] + ([("d >= ?", [start])] if start is not None else [])
+    src = "(SELECT o.* EXCLUDE (d), o.d AS od, p.d AS d, p.amount AS pay_amt, p.kind AS pay_kind FROM payments p JOIN orders o ON p.order_id = o.order_id)"
+    conds = [(DEBT_ORDER, []), ("od <= ? AND (d > od OR pay_kind='instalment') AND d <= ?", [as_of, top])] + ([("d >= ?", [start])] if start is not None else [])
     return _select("coalesce(sum(pay_amt), 0)", src, conds + filters, by)
 
 
@@ -458,7 +482,10 @@ def _unit_price(where, rng, sem, names, as_of, trace):
 
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
-    available(sem, measure, where, by)
+    available(sem, measure, where, by, args)
+    from src.plan.compiler_relations import EXTENDED, compile_relation
+    if measure in EXTENDED:
+        return compile_relation(measure, args, where, rng, by, sem, names, as_of, trace)
     if measure == "unit_price":
         if args:
             raise ExecError("unit_price takes no args")
@@ -526,13 +553,20 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
             sub = " AND ".join(f"({s})" for s, _ in line_conds)
             conds.append((f"order_id IN (SELECT order_id FROM lines WHERE {sub})", [p for _, ps in line_conds for p in ps]))
     src = "lines" if lines_src else "orders"
+    if measure == "qty" and args.get("unit"):
+        src = "(SELECT l.*, f.factor FROM lines l LEFT JOIN unit_factors f ON l.ik=f.ik AND f.unit=?)"
+        val = "CASE WHEN bool_or(qty IS NOT NULL AND (qty_base IS NULL OR factor IS NULL)) THEN NULL ELSE coalesce(sum(qty_base/factor),0) END"
+    if by in {"model", "plate"}:
+        src = f"(SELECT b.*, r.model, r.plate FROM {src} b JOIN repair_tickets r USING(order_id))"
+    elif by == "job":
+        src = "(SELECT o.*, j.job_key FROM orders o JOIN repair_jobs j USING(order_id) JOIN repair_tickets r USING(order_id) WHERE NOT r.warranty)"
     if by in ATTR_FIELDS:
-        src = "(SELECT l.*, a.* EXCLUDE (ik) FROM lines l LEFT JOIN item_attributes a USING (ik))"
+        src = f"(SELECT l.*, a.* EXCLUDE (ik) FROM {src} l LEFT JOIN item_attributes a USING (ik))"
     cond_sql = " AND ".join(f"({s})" for s, _ in conds)
     params = [p for _, ps in conds for p in ps]
     if val is None:
         val = _profit(sem, cond_sql, params, trace)
-    return _select(val, src, conds, by)
+    return _select(val, src, conds, by, [fold(args["unit"])] if measure == "qty" and args.get("unit") else None)
 
 
 def run(sem: Semantic, q: Query, timeout_s: int = 30, trace: list | None = None) -> list[tuple]:

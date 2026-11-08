@@ -7,6 +7,7 @@ RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SE
        "channel": "SELECT DISTINCT channel FROM orders", "staff": "SELECT DISTINCT staff FROM orders",
        "ingredient": "SELECT DISTINCT ingredient FROM item_attributes", "brand": "SELECT DISTINCT brand FROM item_attributes",
        "size": "SELECT DISTINCT size FROM item_attributes", "model_line": "SELECT DISTINCT model_line FROM item_attributes",
+       "model": "SELECT DISTINCT model FROM repair_tickets", "plate": "SELECT DISTINCT plate FROM repair_tickets",
        "table": "SELECT DISTINCT tbl FROM orders", "supplier": "SELECT DISTINCT supplier FROM imports"}
 
 
@@ -30,6 +31,7 @@ class NameIndex:
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
             item += [(alias, key) for alias, keys in sem.profile.get("item_aliases", {}).items() for key in keys]
+            pairs["job"] = [(n,k) for k,n in q("SELECT DISTINCT job_key,job FROM repair_jobs")] + [(k,k) for k, in q("SELECT DISTINCT job_key FROM repair_jobs")]
             pairs["item"] = item
             pairs["customer"] = [(n, k) for k, n in q("SELECT ckey, label FROM cust_labels") if n is not None]
             ckeys = {k for (k,) in q("SELECT DISTINCT ckey FROM orders WHERE ckey IS NOT NULL")}

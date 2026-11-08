@@ -9,7 +9,7 @@ MEASURES = {
     "debt_collected", "debt_age", "stock", "stock_big", "stock_value", "delivery_batches", "price_effect",
     "active_days", "import_count", "cash_in", "voucher_total", "points_total", "ship_total", "new_members",
     "warranty_rate", "plate_count", "repeat_plates", "commission", "tradein_total", "customer_pays", "overdue_customers",
-    "instalments_due", "instalments_left", "instalments_overdue", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry",
+    "instalments_due", "instalments_left", "instalments_overdue", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry", "delivery_orders", "price_change_date", "warranty_events",
 }
 ENABLED_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
                     "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
@@ -19,7 +19,7 @@ FIELDS = {"item", "item_group", "customer", "customer_group", "walk_in", "channe
           "warranty", "model", "plate", "job", "tradein", "model_line", "debt_age", "due_date", "days_overdue"}
 OPS = {"eq", "in", "gt", "gte", "lt", "lte"}
 BY = {"day", "week", "month", "item", "item_group", "customer", "customer_group", "staff", "payment_method", "channel",
-      "shift", "table", "supplier", "order", "hour", "model", "plate", "brand", "model_line", "ingredient", "size", "debt_age_bucket"}
+      "shift", "table", "supplier", "order", "hour", "model", "plate", "brand", "model_line", "ingredient", "size", "debt_age_bucket", "job"}
 PERIOD_KEYS = {  # kind -> required keys
     "day": {"date"}, "range": {"from", "to"}, "month": {"month"}, "quarter": {"q"}, "year": {"year"}, "today": set(),
     "yesterday": set(), "this_week": set(), "last_week": set(), "this_month": set(), "last_month": set(),
@@ -55,6 +55,15 @@ MEASURE_ARGS.update({"status_count": _GLOBAL_ARGS | {"status"}, "qty": _GLOBAL_A
                      "debt_left": _GLOBAL_ARGS | {"age_buckets"},
                      "debt_age": _GLOBAL_ARGS | {"agg", "age_buckets"},
                      "unit_price": frozenset(), "delivery_batches": frozenset()})
+
+MEASURE_ARGS["qty"] |= {"unit"}
+for _m in ("expiring_value", "expiring_lots", "expiring_items"):
+    MEASURE_ARGS[_m] = frozenset({"n"})
+MEASURE_ARGS["price_effect"] = frozenset({"date", "target_price", "n"})
+MEASURE_ARGS["price_change_date"] = frozenset({"date", "target_price", "direction", "occurrence"})
+MEASURE_ARGS["delivery_orders"] = frozenset({"min_batches"})
+for _m in ("nearest_expiry", "net_profit", "repeat_plates", "warranty_events", "warranty_rate"):
+    MEASURE_ARGS[_m] = frozenset()
 
 
 class PlanError(ValueError):
@@ -207,11 +216,39 @@ def validate(plan: dict, enabled: set[str] | None = None, comparisons: set[str] 
             _where(c["where"], fields)
         elif k == "share":
             _where(c.get("denom_where"), fields)
-        if k in {"pct_change", "diff"}:
+        if k == "diff" and "other" in c:
+            other = c["other"]
+            _req("vs" not in c and plan["type"] == "number" and not any(plan.get(x) for x in ("by", "pick", "having")), "diff.other needs numeric scalar and no vs")
+            _req(isinstance(other, dict) and other.get("type") == "number" and not any(other.get(x) for x in ("by", "pick", "having", "compare", "items")), "diff.other needs numeric scalar leaf")
+            validate(other, enabled, comparisons, fields)
+            _req(plan["measure"] == "import_qty" and other["measure"] == "qty", "diff.other supports import_qty minus qty")
+            unit = (plan.get("args") or {}).get("unit")
+            _req(bool(unit) and (plan.get("args") or {}) == (other.get("args") or {}) and (plan.get("where") or []) == (other.get("where") or []), "diff.other needs common unit and item scope")
+        elif k in {"pct_change", "diff"}:
             v = c.get("vs", "previous")
             _req(isinstance(v, dict) or _in(v, {"previous", "same_period_last_year"}), f"bad vs {v!r}")
             if isinstance(v, dict):
                 validate_period(v)
+    m, args = plan["measure"], plan.get("args") or {}
+    if m in {"price_effect", "price_change_date"}:
+        ws = plan.get("where") or []
+        _req(len(ws) == 1 and ws[0]["field"] == "item" and ws[0].get("op", "eq") == "eq"
+             and plan.get("period") is None and not any(plan.get(x) is not None for x in ("by", "pick", "having", "compare")),
+             f"{m} needs one exact item and no period/grouping/comparison")
+        _req(not ({"date", "target_price"} <= args.keys()), "price selector needs date or target_price, not both")
+        if m == "price_effect":
+            _req("n" in args and bool({"date", "target_price"} & args.keys()) and plan["type"] == "percent", "price_effect needs n, event selector and percent output")
+        else:
+            _req(plan["type"] == "date", "price_change_date needs date output")
+        if "date" in args:
+            try: _req(dt.date.fromisoformat(args["date"]).isoformat() == args["date"], "bad args.date")
+            except ValueError: raise PlanError("bad args.date") from None
+    if m in {"expiring_value", "expiring_lots", "expiring_items"}:
+        _req("n" in args, f"{m} needs args.n")
+    if m == "nearest_expiry":
+        _req(plan["type"] == "date", "nearest_expiry needs date output")
+    if m == "delivery_orders":
+        _req("min_batches" in args and plan["type"] in {"number", "list"} and not any(plan.get(x) for x in ("by", "pick", "having", "compare")), "delivery_orders needs min_batches and scalar count or list output")
     if plan["measure"] == "unit_price":
         ws = plan.get("where") or []
         _req(plan["type"] == "number" and (plan.get("period") or {}).get("kind") == "day"

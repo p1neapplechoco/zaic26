@@ -11,7 +11,8 @@ IMPORT = {"import_total", "import_qty", "avg_import_price", "import_count"}
 
 TRAIN = Path("data/train/rulebook.md").read_text(encoding="utf-8")
 # the "Nhà cung cấp chính" row exists only in the public rulebook
-TRAIN_ENABLED = ENABLED_MEASURES - {"import_count"}
+TRAIN_EXTENDED = {"delivery_orders", "expiring_items", "expiring_lots", "expiring_value", "nearest_expiry", "net_profit", "price_effect", "price_change_date"}
+TRAIN_ENABLED = ENABLED_MEASURES - {"import_count"} | TRAIN_EXTENDED
 
 
 def test_train_rulebook_enables_all_enabled_measures():
@@ -26,13 +27,14 @@ def test_edited_row_disables_dependents():
 
 
 def test_measure_rules_cover_exactly_enabled_measures():
-    assert set(MEASURE_RULES) == ENABLED_MEASURES
+    from src.plan.compiler_relations import EXTENDED
+    assert set(MEASURE_RULES) == ENABLED_MEASURES | EXTENDED
 
 
 def test_edited_gross_profit_row_disables_only_gross_profit():
     edited = TRAIN.replace("Không tự tính lại giá vốn từ phiếu nhập hay từ lô", "Tính lại giá vốn từ phiếu nhập")
     assert edited != TRAIN
-    assert enabled_measures(edited) == TRAIN_ENABLED - {"gross_profit"}
+    assert enabled_measures(edited) == TRAIN_ENABLED - {"gross_profit", "net_profit"}
     assert any("Lãi gộp" in r for r in changed_refs(edited))
 
 
@@ -146,7 +148,8 @@ def test_public_changed_rows_listed():
 @needs_public
 def test_public_rulebook_enables_reviewed_measures():
     # the public rulebook has no "Giá nhập bình quân" and no "Tồn theo đơn vị lớn" row, so those measures stay off
-    assert enabled_measures(PUB) == ENABLED_MEASURES - {"avg_import_price", "stock_big", "unit_price"}
+    from src.plan.compiler_relations import EXTENDED
+    assert enabled_measures(PUB) == (ENABLED_MEASURES | EXTENDED) - {"avg_import_price", "stock_big", "unit_price"}
     assert "import_count" in enabled_measures(PUB) and "import_count" not in enabled_measures(TRAIN)
 
 
@@ -155,5 +158,7 @@ def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB
     # debt_left, debt_age, debt_collected do not read the period row (§4 dates by order day up to X, or by payment day)
-    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", "delivery_batches", *IMPORT - {"avg_import_price"}}
+    assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", "delivery_batches", *IMPORT - {"avg_import_price"},
+        "active_days", "commission", "plate_count", "repeat_plates", "warranty_rate", "warranty_events", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry",
+        "instalments_due", "instalments_left", "instalments_overdue", "overdue_customers"}
     assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))

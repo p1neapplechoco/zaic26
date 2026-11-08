@@ -39,6 +39,51 @@
    "hash": "44db5614115d",
    "reason": "Reviewed device attribute semantics only: derive brand/model_line on IMEI-backed sold device items, preserve 4G, trim at actual digits+GB capacity, iPhone brand Apple; recorded catalogue values take precedence; accessories and incoming devices excluded.",
    "ref": "Cửa hàng điện thoại :: Dòng máy, hãng"
+  },
+  {
+   "hash": "830f41438b79",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "3. Xếp hạng :: Nhân viên, thợ chăm chỉ nhất"
+  },
+  {
+   "hash": "abd0e0708822",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Cửa hàng điện thoại :: Bảo hành"
+  },
+  {
+   "hash": "a042c120e49e",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Cửa hàng điện thoại :: Thu máy cũ"
+  },
+  {
+   "hash": "bffa66aab327",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Cửa hàng điện thoại :: Trả góp"
+  },
+  {
+   "hash": "45513dc65831",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Mẹ và bé :: Tiền giảm voucher, tiền giảm nhờ dùng điểm, phí ship"
+  },
+  {
+   "hash": "08630a7ce307",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Sửa xe :: Bảo hành"
+  },
+  {
+   "hash": "c7c742bb20c2",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Sửa xe :: Dòng xe, biển số"
+  },
+  {
+   "hash": "50be67ee6d4c",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Sửa xe :: Khách quen, xe tới nhiều lần"
+  },
+  {
+   "hash": "d87f49dfd1ae",
+   "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
+   "ref": "Sửa xe :: Việc ghi trong ô Làm gì"
   }
  ],
  "train": {

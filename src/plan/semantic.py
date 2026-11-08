@@ -22,7 +22,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 19
+SEM_VERSION = 20
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -57,6 +57,8 @@ CARD_ROLES = {
 LINE_MATH_MIN, LINE_MATH_SHARE, ORDER_SUM_SHARE = 20, 0.97, 0.99
 _ORDER = [("order_id", "VARCHAR"), ("d", "DATE"), ("hour", "INTEGER"), ("status", "VARCHAR"), ("counted", "BOOLEAN"),
           ("walk_in", "BOOLEAN"), ("ckey", "VARCHAR"), ("customer_group", "VARCHAR"), ("channel", "VARCHAR")]
+from src.plan.semantic_relations import RELATION_SCHEMA, build_relations
+
 SCHEMA = {
     "orders": _ORDER + [("payment_method", "VARCHAR"), ("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"),
                         ("order_gross", "DOUBLE"), ("order_total", "DOUBLE"), ("paid", "DOUBLE"), ("debt_left", "DOUBLE"),
@@ -82,6 +84,7 @@ SCHEMA = {
     "stock_ledger": [("ik", "VARCHAR"), ("at", "TIMESTAMP"), ("stock", "DOUBLE"), ("seq", "INTEGER")],
 }
 
+SCHEMA.update(RELATION_SCHEMA)
 
 @dataclass
 class Semantic:
@@ -256,7 +259,7 @@ def _kinds(roles: dict, rows: dict) -> dict:
             out["payments"].append(t)
         if r & {"delivery_date", "delivery_batch"} and not r & {"ordered_at", "amount", "order_gross", "order_total", "unit_price"}:
             continue  # auxiliary delivery item rows are not sale lines or order headers
-        if r & NOT_SALES:
+        if r & NOT_SALES or r & {"warranty_received_at", "price_from", "expense_amount", "expense_month", "extra_kind"} or "lot_id" in r:
             continue
         item = bool(r & ITEM)
         stock_book = "stock" in r and not r & {"amount", "unit_price"}
@@ -287,7 +290,7 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
     for t in tables:
         tr, have = dict(roles[t]), set(roles[t].values())
         # Contract summaries/instalments belong to the explicit obligation builders.
-        if have & {"upfront", "initial_debt", "term_count", "instalment_paid_at", "instalment_pay_amount"}:
+        if have & {"upfront", "term_count", "instalment_paid_at", "instalment_pay_amount"}:
             continue
         for a, b in (("ordered_at", "paid_at"), ("paid", "pay_amount")):
             if b not in have and a in have:
@@ -297,6 +300,9 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
             P = _resolve(raw, tr)
             if not {"order_id", "paid_at", "pay_amount"} <= set(P):
                 raise ValueError("receipt ledger requires order, payment date and amount")
+            if "initial_debt" in have:
+                P = P.loc[~(P["paid_at"].isna() & P["pay_amount"].isna())].copy()
+                raw = raw.loc[P.index]
             if P[["order_id", "paid_at", "pay_amount"]].isna().any().any():
                 raise ValueError("receipt ledger has missing/invalid order, date or amount")
             if (P["pay_amount"] < 0).any() or not np.isfinite(P["pay_amount"]).all():
@@ -630,6 +636,7 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     """id/name-keyed item attributes and unit factors from catalogs, conversion tables and README."""
     cat = {"name": {}, "group": {}, "base": {}, "base_label": {}, "fac": {}, "cost": {}, "aliases": {}, "alias_targets": {}, "ambiguous_aliases": set(), "attributes": {}, "attribute_fields": set(), "attribute_errors": [], "attribute_basis": {}}
     canonical_names = set()
+    edges, declared_bases = {}, {}
     name_codes = {}
     for table in tables:
         frame = _resolve(src.data(table), roles[table])
@@ -648,6 +655,7 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
             cat["fac"].setdefault((k, fold(u["big_unit"])), float(u["factor"]))
         put("base", [k], fold(u["base_unit"]))
         put("base_label", [k], u["base_unit"])
+        edges.setdefault(k, []).append((fold(u["big_unit"]), fold(u["base_unit"]), u["factor"]))
     for t in tables:
         tr = roles[t]
         has_factor = "factor" in tr.values()
@@ -696,6 +704,9 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
                     put(kind, keys, row[src_col])
             if row.get("base_unit"):
                 put("base", keys, fold(row["base_unit"]))
+                if not has_factor:
+                    for key in keys:
+                        if key[1] is not None: declared_bases.setdefault(key, set()).add(fold(row["base_unit"]))
             if pd.notna(row.get("cost")):
                 put("cost", keys, float(row["cost"]))
             f, big = row.get("factor_raw"), row.get("big_unit")
@@ -709,6 +720,9 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
                 for k in keys:
                     if k[1] is not None:
                         cat["fac"].setdefault((k, fold(big)), float(f))
+                        base_unit = m[3] if m else row.get("base_unit")
+                        if base_unit and not (k[0] == "nm" and len(name_codes.get(k[1], ())) > 1):
+                            edges.setdefault(k, []).append((fold(big), fold(base_unit), float(f)))
     for alias, targets in cat["alias_targets"].items():
         targets.update(n for n in canonical_names if fold(n) == alias)
     cat["ambiguous_aliases"] = {alias for alias, names in cat["alias_targets"].items() if len({fold(n) for n in names}) > 1}
@@ -738,6 +752,25 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     for (k, u), f in factors.items():
         merged.setdefault((canonical_key(k), u), f)
     cat["fac"] = merged
+    from src.plan.unit_graph import conversion_factors
+    canonical_edges = {}
+    for key, values in edges.items(): canonical_edges.setdefault(canonical_key(key), []).extend(values)
+    for key, values in canonical_edges.items():
+        try:
+            terminals = {b for _, b, _ in values} - {a for a, _, _ in values}
+            bases = declared_bases.get(key) or terminals
+            if len(bases) != 1:
+                # A cyclic graph can still have one explicit source base.
+                base = cat["base"].get(key)
+                if not base: raise ValueError("conversion graph has no unique base unit")
+            else: base = next(iter(bases))
+            factors = conversion_factors(values, base)
+            cat["base"][key] = base
+            cat["base_label"][key] = base
+            for unit, factor in factors.items(): cat["fac"][(key,unit)] = factor
+        except ValueError as exc:
+            cat["attribute_errors"].append(_source_error("unit conversions", "units", exc,
+                {"qty", "import_qty", "stock", "stock_big", "stock_value", "unit_price", "price_effect", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}))
     return cat
 
 
@@ -1014,10 +1047,27 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
                                                columns=list(factors.columns))], ignore_index=True).sort_values(["ik", "unit"])
     stock_now, stock_ledger, item_cost, stock_checks, stock_bad = _try_stock(src, roles, lines, item_labels, coded_i, cat)
     deliveries, delivery_checks, delivery_recorded, delivery_bad = _deliveries(src, roles)
+    relation_catalog = {**cat, **{field: {("id", row["ik"]): row[field] for row in attributes.to_dict("records") if pd.notna(row[field])} for field in ("brand", "model_line")}}
+    relations = build_relations(src, roles, readme, O, lines, item_labels, coded_i, relation_catalog)
+    repayment = relations.frames["instalment_payments"]
+    if len(repayment):
+        # Separate books without shared receipt identity cannot prove equal events are duplicates.
+        ordinary = pay.assign(d=pd.to_datetime(pay["d"]).dt.date)
+        overlap = ordinary.merge(repayment, on=["order_id", "d", "amount"])
+        if len(overlap):
+            pay_errors.append(_source_error("payments", "payments", "ambiguous overlapping ordinary and instalment receipts",
+                                           {"debt_left", "debt_age", "debt_added", "debt_collected", "instalments_left", "instalments_due", "instalments_overdue", "overdue_customers"}))
+        pay = pd.concat([pay, repayment], ignore_index=True)
+    obligations = relations.frames["obligations"]
+    if len(obligations):
+        O.loc[O["order_id"].isin(obligations["order_id"]), "debt"] = True
+    payments_recorded = any(not set(roles[t].values()) & {"upfront", "term_count", "instalment_paid_at", "instalment_pay_amount"} for t in kinds["payments"])
     checks = _checks(O, lines, src.calendar(), no_items) + pay_checks + imp_checks + stock_checks + delivery_checks
     return {"orders": O, "lines": lines, "item_labels": item_labels, "cust_labels": cust_labels, "payments": pay, "checks": checks,
             "item_attributes": attributes, "order_terms": terms, "attribute_fields": sorted(cat["attribute_fields"]),
             "attribute_basis": cat["attribute_basis"],
+            "relations": relations.frames, "capabilities": relations.capabilities, "relation_checks": relations.checks,
+            "payments_recorded": payments_recorded,
             "source_errors": pay_errors + term_errors + cat["attribute_errors"],
             "rx_complement": bool(readme.get("files") and any("rx" in roles[t].values() for t in kinds["catalog"]) and not any("rx" in e["fields"] for e in cat["attribute_errors"])),
             "size_basis": "catalogue" if "size" in cat["attribute_fields"] else "cafe_suffix" if any(re.search(r"\bca phe\b|\btra sua\b", fold(v)) for v in item_labels.values()) else None,
@@ -1062,7 +1112,7 @@ def _checks(O, lines, cal, no_items) -> list:
 
 
 def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_labels, cust_labels, payments=None, imports=None,
-                 unit_factors=None, stock_now=None, stock_ledger=None, item_cost=None, deliveries=None, item_attributes=None, order_terms=None) -> None:
+                 unit_factors=None, stock_now=None, stock_ledger=None, item_cost=None, deliveries=None, item_attributes=None, order_terms=None, relations=None) -> None:
     path = Path(path)
     tmp = path.with_name(f"{path.name}.tmp{os.getpid()}")
     tmp.unlink(missing_ok=True)
@@ -1076,6 +1126,7 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
               "item_cost": pd.DataFrame() if item_cost is None else item_cost,
               "item_attributes": pd.DataFrame() if item_attributes is None else item_attributes,
               "order_terms": pd.DataFrame() if order_terms is None else order_terms}
+    frames.update({name: (relations or {}).get(name, pd.DataFrame()) for name in RELATION_SCHEMA})
     con = duckdb.connect(str(tmp))
     try:
         for name, df in frames.items():
@@ -1093,7 +1144,7 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
 
 def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, data_min, data_end, imports_unreadable: bool = False,
                  stock_unreadable: bool = False, ticket_ledger: bool = False, delivery_recorded: bool = False,
-                 deliveries_unreadable: bool = False, attribute_fields=None, size_basis=None) -> dict:
+                 deliveries_unreadable: bool = False, attribute_fields=None, size_basis=None, capabilities=None, payments_recorded=False) -> dict:
     def one(sql):
         return con.execute(sql).fetchone()[0]
 
@@ -1115,9 +1166,9 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("gross_profit")
     total, paid, left, debt, pays = con.execute("SELECT count(order_total), count(paid), count(debt_left), count(debt), "
                                                 "(SELECT count(*) FROM payments) FROM orders").fetchone()
-    if left or total and (pays or paid):
+    if left or total and (pays or paid or payments_recorded):
         measures |= {"debt_left", "debt_age"}
-    if debt and pays:
+    if debt and (pays or payments_recorded):
         measures.add("debt_collected")
         if total:
             measures.add("debt_added")
@@ -1173,8 +1224,18 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         fields.append("size")
     if has_status:
         fields.append("status")
+    from src.plan.compiler_relations import profile_relations
+    auxiliary = profile_relations(con, capabilities or {})
+    measures.update(auxiliary.pop("measures"))
+    new_fields = auxiliary.pop("fields")
+    fields.extend(new_fields)
+    for field in new_fields:
+        if field in {"plate", "model", "warranty"}:
+            tv[field] = top(f"SELECT DISTINCT {field} FROM repair_tickets WHERE {field} IS NOT NULL ORDER BY 1")
+        elif field == "job":
+            tv[field] = top("SELECT DISTINCT job_key FROM repair_jobs ORDER BY 1")
     iso = lambda x: x.isoformat() if x else None  # noqa: E731
-    return {"measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv, "attribute_values": legal_values,
+    return {**auxiliary, "payments_recorded": payments_recorded, "capabilities": capabilities or {}, "measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv, "attribute_values": legal_values,
             "imports_unreadable": imports_unreadable, "stock_unreadable": stock_unreadable, "ticket_ledger": ticket_ledger,
             "deliveries_unreadable": deliveries_unreadable, "delivery_recorded": delivery_recorded,
             "size_basis": size_basis or ("catalogue" if "size" in fields else None)}
@@ -1220,10 +1281,27 @@ def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
     errors = []
     for name, roles in declared_roles.items():
         r = set(roles.values())
+        if not r:
+            from src.plan.roles import _plain
+            title = _plain(Path(name).stem)
+            declared = {_plain(c.get("title") or "") for c in readme.get("conventions", [])}
+            if title in declared and title in {"so no", "so gop", "so bao hanh", "thu may cu"}:
+                for section, implied in (("so no", {"initial_debt", "paid_at", "pay_amount"}),
+                                         ("so gop", {"upfront", "instalment_paid_at"}),
+                                         ("so bao hanh", {"warranty_received_at"}),
+                                         ("thu may cu", {"tradein"})):
+                    if section in declared: r |= implied
         measures, fields = set(), set()
         families = []
         for candidate, evidence, dependencies in (
-            ("deliveries", {"delivery_date", "delivery_batch"}, {"delivery_batches"}),
+            ("deliveries", {"delivery_date", "delivery_batch"}, {"delivery_batches", "delivery_orders"}),
+            ("expenses", {"expense_amount", "expense_month", "expense_date"}, {"net_profit"}),
+            ("invoice_extras", {"extra_kind", "ship_fee", "voucher_amount", "points_amount"}, {"ship_total", "voucher_total", "points_total"}),
+            ("warranty_events", {"warranty_received_at"}, {"warranty_events", "warranty_rate"}),
+            ("tradeins", {"tradein", "incoming_imei"}, {"tradein_total", "customer_pays"}),
+            ("price_history", {"price_from", "new_price", "old_price"}, {"price_change_date", "price_effect"}),
+            ("lots", {"lot_id", "expiry", "returned_at"}, {"expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}),
+            ("staff_rates", {"commission_pct", "staff_aliases"}, {"commission"}),
             ("imports", {"import_id", "imported_at", "import_amount", "import_total", "import_price", "supplier_id", "supplier_name"},
              {"import_total", "import_count", "import_qty", "avg_import_price"}),
             ("payments", {"payment_id", "paid_at", "pay_amount"}, {"debt_left", "debt_age", "debt_added", "debt_collected"}),
@@ -1321,7 +1399,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     data_min, data_end = (dmin.date() if dmin is not None else None), (max(ends) if ends else None)
     labels = lambda d, k: pd.DataFrame(sorted(d.items()), columns=[k, "label"])  # noqa: E731
     write_tables(path, O, L, labels(res["item_labels"], "ik"), labels(res["cust_labels"], "ckey"), res["payments"], res["imports"],
-                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"), res.get("item_cost"), res.get("deliveries"), res.get("item_attributes"), res.get("order_terms"))
+                 res["unit_factors"], res.get("stock_now"), res.get("stock_ledger"), res.get("item_cost"), res.get("deliveries"), res.get("item_attributes"), res.get("order_terms"), res.get("relations"))
     con = connect_ro(path)
     try:
         ticket_ledger = res["no_items"] and any({"vehicle", "job", "order_total"} <= set(r.values()) for r in roles.values()) and bool(
@@ -1329,10 +1407,18 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
         profile = make_profile(con, res["has_status"], res["has_customers"], res["no_items"], data_min, data_end,
                                res.get("imports_unreadable", False), res.get("stock_unreadable", False), ticket_ledger=ticket_ledger,
                                delivery_recorded=res.get("delivery_recorded", False), deliveries_unreadable=res.get("deliveries_unreadable", False),
-                               attribute_fields=res.get("attribute_fields"), size_basis=res.get("size_basis"))
+                               attribute_fields=res.get("attribute_fields"), size_basis=res.get("size_basis"),
+                               capabilities=res.get("capabilities"), payments_recorded=res.get("payments_recorded", False))
     finally:
         con.close()
+    profile["relation_checks"] = res.get("relation_checks", [])
     profile["source_errors"] = source_errors
+    for error in source_errors:
+        cap = profile.get("capabilities", {}).get(error["family"])
+        if cap is not None:
+            cap.update(status="error", reason="unbound_or_unreadable_source", detail=error["error"])
+    profile["extended_debt"] = any(profile.get("capabilities", {}).get(name, {}).get("status", "absent") != "absent"
+                                   for name in ("obligations", "instalment_payments"))
     profile["attribute_basis"] = res.get("attribute_basis", {})
     profile["rx_complement"] = res.get("rx_complement", False) and not any("rx" in error["fields"] or error["critical"] for error in source_errors)
     for dependency, flag in (("import_count", "imports_unreadable"), ("stock", "stock_unreadable"), ("delivery_batches", "deliveries_unreadable")):

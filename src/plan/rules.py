@@ -112,6 +112,27 @@ _MEASURE_ROWS = {
     "import_count": [_r(S5, "Nhà cung cấp chính")],
 }
 
+_EXTRAS_ROW = _r("Mẹ và bé", "Tiền giảm voucher, tiền giảm nhờ dùng điểm, phí ship")
+_REPAIR_TICKETS = _r("Sửa xe", "Lượt xe, phiếu")
+_PHONE_DEBT = _r("Cửa hàng điện thoại", "Trả góp")
+_WARRANTY_ROWS = [_r("Sửa xe", "Bảo hành"), _r("Cửa hàng điện thoại", "Bảo hành")]
+_MEASURE_ROWS.update({
+    **{m: [_EXTRAS_ROW, _r(S1, "Đơn thuộc kỳ nào")] for m in ("voucher_total", "points_total", "ship_total")},
+    "commission": [_REPAIR_TICKETS, _r(S9, "Làm tròn")],
+    "plate_count": [_r("Sửa xe", "Dòng xe, biển số"), _REPAIR_TICKETS],
+    "repeat_plates": [_r("Sửa xe", "Khách quen, xe tới nhiều lần"), _REPAIR_TICKETS],
+    "warranty_rate": [_r(S9, "Làm tròn")],
+    "warranty_events": [_r("Cửa hàng điện thoại", "Bảo hành")],
+    **{m: [_r("Cửa hàng điện thoại", "Thu máy cũ"), _r(S1, "Đơn thuộc kỳ nào")] for m in ("tradein_total", "customer_pays")},
+    **{m: [_PHONE_DEBT, *_MEASURE_ROWS["debt_left"]] for m in ("instalments_due", "instalments_left", "instalments_overdue", "overdue_customers")},
+    **{m: [_r("Nhà thuốc", "Hàng hết hạn trong N ngày tới")] for m in ("expiring_value", "expiring_lots", "expiring_items")},
+    "nearest_expiry": [_r("Nhà thuốc", "Lô gần hết hạn nhất của một thuốc")],
+    "net_profit": [*_MEASURE_ROWS["gross_profit"], _r(S5, "Lãi ròng một tháng")],
+    **{m: [_r(S5, "Hiệu ứng tăng giá"), *_MEASURE_ROWS["qty"]] for m in ("price_effect", "price_change_date")},
+    "delivery_orders": [_r("Vật liệu xây dựng", "Giao nhiều đợt"), _r(S1, "Đơn thuộc kỳ nào")],
+    "active_days": [_r(S3, "Nhân viên, thợ chăm chỉ nhất")],
+})
+
 # normaliser conventions the semantic layer applies to every measure
 GLOBAL_REFS = [PREAMBLE, *(_r(S8, row) for row in (
     "Ô để trống ở các dòng sau của cùng một nhóm dòng", "Trạng thái đơn", "Hai dòng của **cùng một đơn** giống nhau ở mọi ô",
@@ -158,10 +179,15 @@ def enabled_measures(rulebook_text: str, profile: dict | None = None) -> set[str
     if any(r.startswith(f"{s}{SEP}") and h not in ok.get(r, ()) for r, h in cur.items() for s in GLOBAL_SECTIONS):
         return set()
     enabled = {m for m, refs in MEASURE_RULES.items() if all(r in cur and cur[r] in ok.get(r, ()) for r in refs)}
+    warranty = [_WARRANTY_ROWS[0]] if (profile or {}).get("ticket_ledger") else [_WARRANTY_ROWS[1]] if profile is not None else _WARRANTY_ROWS
+    if not any(ref in cur and cur[ref] in ok.get(ref, ()) for ref in warranty):
+        enabled.discard("warranty_rate")
+    if (profile or {}).get("extended_debt") and cur.get(_PHONE_DEBT) not in ok.get(_PHONE_DEBT, ()):
+        enabled -= {"debt_left", "debt_age", "debt_added", "debt_collected"}
     if (profile or {}).get("ticket_ledger"):
         ref = _r("Sửa xe", "Lượt xe, phiếu")
         if ref not in cur or cur[ref] not in ok.get(ref, ()):
-            enabled -= {"avg_order_value", "order_count"}
+            enabled -= {"avg_order_value", "order_count", "active_days"}
     return enabled
 
 
@@ -180,6 +206,11 @@ def changed_refs(rulebook_text: str) -> list[str]:
 # Field semantics need their own guard: revenue availability does not approve an
 # altered prescription/complement, catalogue-size or debt-age definition.
 FIELD_RULES = {
+    "job": [[_r("Sửa xe", "Việc ghi trong ô Làm gì"), _REPAIR_TICKETS]],
+    "plate": [[_r("Sửa xe", "Dòng xe, biển số")]],
+    "model": [[_r("Sửa xe", "Dòng xe, biển số")]],
+    "warranty": [[_r("Sửa xe", "Bảo hành"), _REPAIR_TICKETS]],
+    "tradein": [[_r("Cửa hàng điện thoại", "Thu máy cũ")]],
     "rx": [[_r("Nhà thuốc", "Thuốc kê đơn")]],
     "ingredient": [[_r("Nhà thuốc", "Doanh thu theo hoạt chất")]],
     "size": [[_r("Cà phê", "Size M, size L")], [_r("Mẹ và bé", "Số sữa, size bỉm")]],
