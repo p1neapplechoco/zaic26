@@ -2,13 +2,12 @@ import argparse
 import json
 import os
 import sys
-import threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
 from src.agent.data_layer import CACHE_VERSION, prepare_split
 from src.agent.llm import LLMClient
-from src.agent.runner import read_jsonl
+from src.agent.runner import question_category, read_jsonl
 from src.evaluator import score_single_prediction
 from src.plan.examples import ExamplePool
 from src.plan.pipeline import PlanConfig, PlanPipeline
@@ -58,10 +57,14 @@ def prepare(split_dir, bizs, work_dir, log=_log, llm=None):
             sem = build_semantic(b, dbs[b], readme.read_text(encoding="utf-8") if readme.exists() else "",
                                  work_dir / "sem", llm=llm, metadata_dir=work_dir / "metadata")
             if sem.status != "ok":
-                log(f"[prepare] {b} norm_fail: " + "; ".join(c["detail"] for c in sem.checks if not c["passed"]))
+                failed[b] = "norm_fail: " + "; ".join(c["detail"] for c in sem.checks if not c["passed"])
+                del dbs[b]
         except Exception as e:
             failed[b] = f"{type(e).__name__}: {e}"
             del dbs[b]
+    for b in bizs:
+        if b not in dbs and b not in failed:
+            failed[b] = "preparation returned no database"
     for b, err in failed.items():
         log(f"[prepare] {b} failed: {err}")
     return dbs, failed
@@ -85,39 +88,68 @@ def pending(questions, records_path, run_id=None):
     records = current_records(records_path, run_id)
     return [q for q in questions if q["id"] not in records
             or question_digest(q) != records[q["id"]].get("question_hash", question_digest(records[q["id"]]))
+            or records[q["id"]].get("retryable", False)
             or (records[q["id"]].get("samples")
                 and all(s.get("status") == "llm_error" for s in records[q["id"]]["samples"]))]
 
 
-def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log=_log, run_id=None) -> None:
-    """Solve `todo` in a thread pool; each record is appended to records_path as soon as it completes."""
+def terminal_failure(question, status, error, *, samples=None):
+    """An infrastructure failure abstains visibly and may be retried on resume."""
+    return {**question, "category": question_category(question.get("question", "")),
+            "prediction": None, "status": status, "error": error, "retryable": True,
+            "features": {"exec_failure": True, "invalid": False, "empty_result": False, "enc_min_conf": 1.0},
+            "samples": samples or [{"status": status, "errors": [error]}], "latency_s": 0.0}
+
+
+def append_records(records_path, records, *, run_id=None, gold=None):
+    """Append stamped terminal records, keeping a truncated previous tail separate."""
     records_path = Path(records_path)
     records_path.parent.mkdir(parents=True, exist_ok=True)
-    lock = threading.Lock()
     if records_path.exists() and records_path.stat().st_size:
-        with records_path.open("rb+") as f:  # a cut last line must not swallow the next record
+        with records_path.open("rb+") as f:
             f.seek(-1, os.SEEK_END)
             if f.read(1) != b"\n":
                 f.write(b"\n")
-    with ThreadPoolExecutor(max_workers=workers) as pool, records_path.open("a", encoding="utf-8") as f:
+    with records_path.open("a", encoding="utf-8") as f:
+        for record in records:
+            rec = {**record, "data_version": DATA_VERSION, "question_hash": question_digest(record)}
+            if run_id is not None:
+                rec["run_id"] = run_id
+            if gold is not None and rec["id"] in gold:
+                rec["gold"] = gold[rec["id"]]
+                rec["correct"] = score_single_prediction(rec["prediction"], rec["gold"]) if rec["prediction"] else 0
+            f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
+            f.flush()
+
+
+def record_prepare_failures(questions, dbs, failed, records_path, *, run_id=None, gold=None):
+    failures = []
+    for q in questions:
+        if q["business_id"] not in dbs:
+            error = failed.setdefault(q["business_id"], "preparation returned no database")
+            failures.append(terminal_failure(q, "prepare_failed", error))
+    append_records(records_path, failures, run_id=run_id, gold=gold)
+    return [q for q in questions if q["business_id"] in dbs]
+
+
+def plan(pipe, todo, cfg: PlanConfig, records_path, workers: int, gold=None, log=_log, run_id=None) -> None:
+    """Solve in a thread pool; append an answer or failure for every completed question."""
+    with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = {pool.submit(pipe.solve, q, cfg, {}, cfg.n_samples, cfg.temperature): q for q in todo}
         for k, fut in enumerate(as_completed(futures), 1):
             q = futures[fut]
             try:
-                rec = fut.result()
+                rec = {**q, **fut.result()}
+                samples = rec.get("samples") or []
+                if samples and all(s.get("status") == "llm_error" for s in samples):
+                    error = "; ".join(e for sample in samples for e in sample.get("errors", [])) or "all samples hit LLM errors"
+                    rec = {**rec, **terminal_failure(q, "solve_failed", error, samples=samples),
+                           "latency_s": rec.get("latency_s", 0.0)}
             except Exception as e:
-                log(f"[plan] {q['id']} crashed: {type(e).__name__}: {e}")
-                continue
-            rec["data_version"] = DATA_VERSION
-            rec["question_hash"] = question_digest(q)
-            if run_id is not None:
-                rec["run_id"] = run_id
-            if gold is not None and q["id"] in gold:
-                rec["gold"] = gold[q["id"]]
-                rec["correct"] = score_single_prediction(rec["prediction"], gold[q["id"]]) if rec["prediction"] else 0
-            with lock:
-                f.write(json.dumps(rec, ensure_ascii=False, default=str) + "\n")
-                f.flush()
+                error = f"{type(e).__name__}: {e}"
+                log(f"[plan] {q['id']} crashed: {error}")
+                rec = terminal_failure(q, "solve_failed", error)
+            append_records(records_path, [rec], run_id=run_id, gold=gold)
             if k % 25 == 0 or k == len(todo):
                 log(f"[plan] {k}/{len(todo)}")
 
@@ -160,7 +192,7 @@ def main(argv: list[str] | None = None, llm=None) -> int:
     run_id = identity["run_id"]
     todo = pending(planned, records_path, run_id)
     dbs, failed = prepare(data_dir, {q["business_id"] for q in todo}, work, llm=llm)
-    ready = [q for q in todo if q["business_id"] in dbs]
+    ready = record_prepare_failures(todo, dbs, failed, records_path, run_id=run_id)
     if ready:
         plan(make_pipeline(data_dir, dbs, work, llm), ready, cfg, records_path, args.workers, run_id=run_id)
 
@@ -176,6 +208,8 @@ def main(argv: list[str] | None = None, llm=None) -> int:
             if rec:
                 entry = {"question_id": q["id"], "answer": pred or None, "elapsed_time": rec["latency_s"],
                          "status": rec["status"], "trace": rec["samples"]}
+                if "error" in rec:
+                    entry["error"] = rec["error"]
             elif q["id"] not in planned_ids:
                 entry = {"question_id": q["id"], "answer": None, "elapsed_time": 0.0, "status": "not_planned", "trace": {}}
             else:

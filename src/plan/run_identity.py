@@ -25,10 +25,12 @@ def file_digest(path: Path) -> str:
 
 
 def build_run_identity(split_dir: Path, questions: list[dict], cfg, model: str, *, examples: Path,
-                       base_url: str = "", model_info: dict | None = None, workers: int | None = None) -> dict:
+                       base_url: str = "", model_info: dict | None = None, workers: int | None = None,
+                       business_ids: list[str] | None = None) -> dict:
     split_dir = Path(split_dir)
     files = {split_dir / name for name in ("rulebook.md", "calendar.csv")}
-    for biz in {q["business_id"] for q in questions}:
+    businesses = sorted(set(business_ids) if business_ids is not None else {q["business_id"] for q in questions})
+    for biz in businesses:
         folder = split_dir / "data" / biz
         if folder.is_dir():
             files.update(p for p in folder.rglob("*") if p.is_file())
@@ -42,7 +44,8 @@ def build_run_identity(split_dir: Path, questions: list[dict], cfg, model: str, 
         model_files = [[str(p.relative_to(local_model)), file_digest(p)]
                        for p in sorted(local_model.rglob("*")) if p.is_file() and p.suffix in suffixes]
     manifest = {
-        "format": 1,
+        "format": 2,
+        "business_ids": businesses,
         "questions": [question_digest(q) for q in questions],
         "source_files": [[str(p.relative_to(split_dir)), file_digest(p) if p.is_file() else None]
                          for p in sorted(files)],
@@ -68,7 +71,54 @@ def save_run_identity(records_path: Path, manifest: dict) -> None:
 
 
 def require_dev_validation(run_id: str, validation: dict, min_precision: float = 0.9) -> None:
+    """Require compatible, fully recorded DEV evidence without infrastructure failures."""
+    message = "DEV validation is missing, stale, incomplete, failed preparation/solving or below the precision gate; run DEV with these settings first"
+
+    def complete(metrics):
+        keys = ("expected_questions", "recorded_questions", "missing", "prepare_failed", "solve_failed",
+                "correct", "wrong", "abstained")
+        if not isinstance(metrics, dict) or any(type(metrics.get(k)) is not int or metrics[k] < 0 for k in keys):
+            return False
+        n = metrics["expected_questions"]
+        for key in ("PA", "coverage", "precision"):
+            value = metrics.get(key)
+            undefined = n == 0 or (key == "precision" and metrics["correct"] + metrics["wrong"] == 0)
+            if key not in metrics or (value is None and not undefined):
+                return False
+            if value is not None and (not isinstance(value, (int, float)) or isinstance(value, bool)
+                                      or not math.isfinite(value)):
+                return False
+        return (metrics["recorded_questions"] == n
+                and metrics["missing"] == metrics["prepare_failed"] == metrics["solve_failed"] == 0
+                and metrics["correct"] + metrics["wrong"] + metrics["abstained"] == n)
+
+    if not isinstance(validation, dict):
+        raise RuntimeError(message)
+    identity = validation.get("identity")
     precision = validation.get("precision")
-    if (validation.get("run_id") != run_id or not isinstance(precision, (int, float))
-            or not math.isfinite(precision) or precision < min_precision):
-        raise RuntimeError("DEV validation is missing, stale or below the precision gate; run DEV with these settings first")
+    if (validation.get("format") != 2 or validation.get("run_id") != run_id
+            or not isinstance(identity, dict) or identity.get("format") != 2
+            or identity.get("run_id") != run_id
+            or digest({k: v for k, v in identity.items() if k != "run_id"}) != run_id
+            or not isinstance(identity.get("config"), dict) or not identity["config"]
+            or validation.get("config") != identity["config"]
+            or not isinstance(precision, (int, float)) or isinstance(precision, bool)
+            or not math.isfinite(precision) or not min_precision <= precision <= 1
+            or not complete(validation)):
+        raise RuntimeError(message)
+    businesses = validation.get("business_ids")
+    per_business = validation.get("per_business")
+    questions = identity.get("questions")
+    if (not isinstance(businesses, list) or not businesses or any(not isinstance(b, str) for b in businesses)
+            or len(set(businesses)) != len(businesses) or businesses != identity.get("business_ids")
+            or not isinstance(questions, list) or not questions
+            or validation["expected_questions"] != len(questions)
+            or validation.get("expected_businesses") != len(businesses)
+            or validation.get("prepared_businesses") != len(businesses)
+            or validation.get("business_preparation_failures") != {}
+            or not isinstance(per_business, dict) or set(per_business) != set(businesses)
+            or any(not complete(row) or row.get("prepared") is not True for row in per_business.values())):
+        raise RuntimeError(message)
+    for key in ("expected_questions", "recorded_questions", "correct", "wrong", "abstained"):
+        if sum(row[key] for row in per_business.values()) != validation[key]:
+            raise RuntimeError(message)

@@ -303,10 +303,8 @@ def _(BASE_URL, LOCAL, MODEL_ALIAS, ROOT, RUN_DEV, TRAIN_DIR, WORK, WORKERS, jso
         DEV_SUMMARY = run_split(TRAIN_DIR, SPLITS["dev"], BASE_URL, MODEL_ALIAS, WORK / "dev.jsonl", PlanConfig(),
                                 LOCAL / "plan_work" / "train", workers=WORKERS)
         DEV_SUMMARY.to_csv(WORK / "dev_summary.csv")
-        _identity = json_mod.loads((WORK / "dev.run.json").read_text())
-        (WORK / "dev_validation.json").write_text(json_mod.dumps({
-            "run_id": _identity["run_id"], "precision": float(DEV_SUMMARY.loc["all", "precision"]),
-            "PA": float(DEV_SUMMARY.loc["all", "PA"])}))
+        (WORK / "dev_validation.json").write_text(
+            json_mod.dumps(DEV_SUMMARY.attrs["validation"], ensure_ascii=False, indent=2, allow_nan=False))
         sync(force=True, message="plan DEV")
         print("DEV\n", DEV_SUMMARY.to_string())
     return DEV_SUMMARY, PlanConfig, SPLITS, run_split
@@ -348,7 +346,7 @@ def _(BASE_URL, HOLDOUT_SUMMARY, LLM, LOCAL, MODEL_ALIAS, PUBLIC_DIR, PUBLIC_LIM
         _dev_qs = [json_mod.loads(l) for l in (TRAIN_DIR / "questions.jsonl").read_text().splitlines() if l.strip()]
         _dev_qs = [q for q in _dev_qs if q["business_id"] in SPLITS["dev"]]
         _identity = build_run_identity(TRAIN_DIR, _dev_qs, PlanConfig(), MODEL_ALIAS, examples=submit.EXAMPLES,
-                                       base_url=BASE_URL, model_info=LLM.check_model(), workers=WORKERS)
+                                       base_url=BASE_URL, model_info=LLM.check_model(), workers=WORKERS, business_ids=SPLITS["dev"])
         _validation = WORK / "dev_validation.json"
         require_dev_validation(_identity["run_id"], json_mod.loads(_validation.read_text()) if _validation.exists() else {})
         _argv = ["--data-dir", str(PUBLIC_DIR), "--output", str(PUBLIC_OUT), "--log-dir", str(WORK / "public" / "logs"),
@@ -370,8 +368,15 @@ def _(DEV_SUMMARY, HOLDOUT_SUMMARY, PUBLIC_OUT, SERVER, mo, stop_server):
     stop_server(SERVER)
     _parts = [mo.md("## Results")]
     if DEV_SUMMARY is not None:
-        _p = float(DEV_SUMMARY.loc["all", "precision"])
-        _parts += [mo.md(f"**DEV** (gate: precision ≥ 0.9 → {'PASS' if _p >= 0.9 else 'FAIL'})"), DEV_SUMMARY]
+        from src.plan.run_identity import require_dev_validation as _require_validation
+
+        _validation = DEV_SUMMARY.attrs["validation"]
+        try:
+            _require_validation(_validation["run_id"], _validation)
+            _gate = "PASS"
+        except RuntimeError:
+            _gate = "FAIL"
+        _parts += [mo.md(f"**DEV** (complete preparation and records, precision ≥ 0.9 → {_gate})"), DEV_SUMMARY]
     if HOLDOUT_SUMMARY is not None:
         _parts += [mo.md("**HOLDOUT (aggregate)**"), HOLDOUT_SUMMARY]
     if PUBLIC_OUT.exists():

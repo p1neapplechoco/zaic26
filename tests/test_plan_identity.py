@@ -84,10 +84,52 @@ def test_public_preflight_rejects_unvalidated_or_changed_run(record):
         require_dev_validation("current", record)
 
 
-def test_public_preflight_accepts_matching_validated_run():
+def _complete_validation():
+    from src.plan.run_identity import digest
+
+    manifest = {"format": 2, "config": {"n_samples": 3}, "business_ids": ["b1"], "questions": list(range(10))}
+    identity = {**manifest, "run_id": digest(manifest)}
+    metrics = {"expected_questions": 10, "recorded_questions": 10, "missing": 0, "prepare_failed": 0,
+               "solve_failed": 0, "correct": 9, "wrong": 1, "abstained": 0, "PA": 0.8, "precision": 0.9,
+               "coverage": 1.0}
+    return {"format": 2, "run_id": identity["run_id"], "identity": identity, "config": identity["config"],
+            "business_ids": ["b1"], "expected_businesses": 1, "prepared_businesses": 1,
+            "business_preparation_failures": {}, "per_business": {"b1": {**metrics, "prepared": True}}, **metrics}
+
+
+def test_public_preflight_accepts_complete_matching_validation_at_precision_boundary():
     from src.plan.run_identity import require_dev_validation
 
-    require_dev_validation("current", {"run_id": "current", "precision": 0.95})
+    validation = _complete_validation()
+    require_dev_validation(validation["run_id"], validation)
+
+
+@pytest.mark.parametrize("change", ["legacy", "missing", "prepare_failed", "solve_failed", "business_failed",
+                                    "wrong_run", "wrong_config", "wrong_scope", "business_incomplete", "business_metrics_missing"])
+def test_public_preflight_rejects_high_precision_incomplete_validation(change):
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    run_id = validation["run_id"]
+    validation["precision"] = 0.99
+    if change == "legacy":
+        validation = {"run_id": run_id, "precision": 0.99}
+    elif change in {"missing", "prepare_failed", "solve_failed"}:
+        validation[change] = 1
+    elif change == "business_failed":
+        validation["business_preparation_failures"] = {"b1": "source broke"}
+    elif change == "wrong_run":
+        validation["run_id"] = "another-run"
+    elif change == "wrong_config":
+        validation["config"] = {"n_samples": 1}
+    elif change == "wrong_scope":
+        validation["business_ids"] = ["b2"]
+    elif change == "business_incomplete":
+        validation["per_business"]["b1"]["recorded_questions"] = 9
+    else:
+        del validation["per_business"]["b1"]["PA"]
+    with pytest.raises(RuntimeError, match="DEV"):
+        require_dev_validation(run_id, validation)
 
 
 @pytest.mark.parametrize("models,expected", [
@@ -135,3 +177,13 @@ def test_model_preflight_accepts_equivalent_local_paths(tmp_path, monkeypatch):
     llm.client = SimpleNamespace(with_options=lambda **kw: SimpleNamespace(
         models=SimpleNamespace(list=lambda: SimpleNamespace(data=[model]))))
     assert llm.check_model("./weights/")["id"] == "gemma"
+
+
+def test_public_preflight_does_not_impose_arbitrary_answer_coverage_threshold():
+    from src.plan.run_identity import require_dev_validation
+
+    validation = _complete_validation()
+    metrics = {"correct": 1, "wrong": 0, "abstained": 9, "precision": 1.0, "coverage": 0.1, "PA": 0.1}
+    validation.update(metrics)
+    validation["per_business"]["b1"].update(metrics)
+    require_dev_validation(validation["run_id"], validation)
