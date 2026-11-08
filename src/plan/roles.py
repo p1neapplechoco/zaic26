@@ -304,6 +304,16 @@ def _ledger_roles(table: str, plain: dict, raw: dict, conventions: list[dict]) -
     return roles
 
 
+def uses_sales_ordinal_notes(readme: dict, roles: dict) -> bool:
+    if "initial_debt" not in roles.values() or not any(
+        _plain(column) == "ghi chu" and role == "order_id" for column, role in roles.items()
+    ):
+        return False
+    conventions = [strip_accents(norm(c["text"])) for c in readme.get("conventions", [])]
+    return (any("cac dong cung stt la mot don" in text for text in conventions)
+            and any("ghi chu ghi so thu tu don o so ban" in text for text in conventions))
+
+
 def _descs(readme: dict, file: str | None) -> dict[str, str]:
     # sheet-less sections win; a column described only under a sheet still counts
     def matches(template):

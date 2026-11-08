@@ -20,9 +20,9 @@ from src.agent.data_layer import connect_ro, load_meta
 from src.evaluator import normalize_string
 from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
-from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
+from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 23
+SEM_VERSION = 24
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -32,7 +32,10 @@ JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi c
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
 FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
-DATE_ROLES = {"ordered_at", "order_time", "created_at", "paid_at", "imported_at", "ledger_at", "delivery_date", "due_date", "instalment_paid_at", "first_due_date"}
+SOURCE_DATE_ROLES = {"paid_at", "imported_at", "delivery_date", "due_date", "instalment_paid_at", "first_due_date",
+                     "price_from", "expense_date", "warranty_received_at", "returned_at", "expiry", "registered_at",
+                     "promo_from", "promo_to"}
+DATE_ROLES = SOURCE_DATE_ROLES | {"ordered_at", "order_time", "created_at", "ledger_at"}
 NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost", "paid",
              "debt_left", "debt_days", "upfront", "initial_debt", "term_count", "monthly_amount", "due_day", "instalment_pay_amount", "pay_amount", "import_price", "import_amount", "import_total", "stock"}
 IMPORT_SLIP = ["imported_at", "supplier_id", "supplier_name", "import_status", "import_total"]
@@ -184,8 +187,8 @@ def _qty_cell(v) -> tuple:
 
 def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     if role in DATE_ROLES:
-        # a payment's own time, never the order date that preparation joins into __order columns
-        cands = (f"{col}__date", col) if role in {"paid_at", "imported_at", "delivery_date", "due_date", "instalment_paid_at", "first_due_date"} else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
+        # Auxiliary dates belong to their source, never an order date joined into __order columns.
+        cands = (f"{col}__date", col) if role in SOURCE_DATE_ROLES else (f"{col}__date__order", f"{col}__order", f"{col}__date", col)
         s = df[next(c for c in cands if c in df)]
         if pd.api.types.is_datetime64_any_dtype(s):
             return s
@@ -203,7 +206,7 @@ def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     return _umap(df[col], _text)
 
 
-def _resolve(df: pd.DataFrame, troles: dict, used: dict | None = None) -> pd.DataFrame:
+def _resolve(df: pd.DataFrame, troles: dict, used: dict | None = None, *, readme=None, order_ids=None) -> pd.DataFrame:
     """Role-named frame: first column per role; a second order date is the creation time. `used` gets role -> column."""
     out, used = pd.DataFrame(index=df.index), {} if used is None else used
     for c, r in troles.items():
@@ -221,6 +224,21 @@ def _resolve(df: pd.DataFrame, troles: dict, used: dict | None = None) -> pd.Dat
     if "_qty_unit" in out:
         u = out.pop("_qty_unit")
         out["unit"] = out["unit"].where(out["unit"].notna(), u) if "unit" in out else u
+    if readme is not None and order_ids is not None and "order_id" in out and uses_sales_ordinal_notes(readme, troles):
+        known = pd.Index([_text(value) for value in order_ids])
+        if not known.is_unique:
+            raise ValueError("canonical order identity is not unique")
+        known = set(known)
+
+        def reference(value):
+            if value in known:
+                return value
+            match = re.fullmatch(r"STT\s+([0-9]+)", value, re.I)
+            if match and match[1] in known:
+                return match[1]
+            raise ValueError(f"order reference {value!r} has no unique canonical match")
+
+        out["order_id"] = _umap(out["order_id"], reference)
     return out
 
 
@@ -283,7 +301,7 @@ def _source_error(source, family, error, measures=(), fields=()):
             "fields": sorted(fields), "critical": False, "error": str(error)}
 
 
-def _payments(src: _Source, tables: list, roles: dict) -> tuple:
+def _payments(src: _Source, tables: list, roles: dict, *, readme=None, order_ids=None) -> tuple:
     """All ordinary receipt ledgers; receipt identity deduplicates, equal amounts never do."""
     frames, checks, errors = [], [], []
     measures = {"debt_left", "debt_age", "debt_added", "debt_collected"}
@@ -297,7 +315,7 @@ def _payments(src: _Source, tables: list, roles: dict) -> tuple:
                 tr = {c: (b if r == a else r) for c, r in tr.items()}
         try:
             raw = src.data(t)
-            P = _resolve(raw, tr)
+            P = _resolve(raw, tr, readme=readme, order_ids=order_ids)
             if not {"order_id", "paid_at", "pay_amount"} <= set(P):
                 raise ValueError("receipt ledger requires order, payment date and amount")
             if "initial_debt" in have:
@@ -1038,7 +1056,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     lines = L.reindex(columns=line_cols).merge(O[order_cols], on="order_id", how="left")
     for c in ("counted", "walk_in"):
         lines[c] = lines[c].astype(object).where(lines[c].notna(), None)
-    pay, pay_checks, pay_errors = _payments(src, kinds["payments"], roles)
+    pay, pay_checks, pay_errors = _payments(src, kinds["payments"], roles, readme=readme, order_ids=O["order_id"])
     if len(pay) and not pay["order_id"].isin(O["order_id"]).all():
         pay_errors.append(_source_error("payments", "payments", "receipt references unknown order", {"debt_left", "debt_age", "debt_added", "debt_collected"}))
     attributes = _item_attributes(cat, item_labels, L, coded_i)
