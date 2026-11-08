@@ -335,7 +335,7 @@ def _deliveries(src: _Source, roles: dict) -> tuple:
     frames = []
     for t in tables:
         D = _resolve(src.data(t), roles[t])
-        if not {"order_id", "delivery_batch", "delivery_date", "due_date", "instalment_paid_at", "first_due_date"} <= set(D):
+        if not {"order_id", "delivery_batch", "delivery_date"} <= set(D):
             return _empty("deliveries"), [_check("deliveries", True, f"unreadable delivery source {t}: missing roles")], True, True
         frames.append(pd.DataFrame({"order_id": D["order_id"], "batch_id": D["delivery_batch"],
                                     "d": D["delivery_date"].dt.normalize()}))
