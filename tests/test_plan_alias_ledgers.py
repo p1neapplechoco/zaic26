@@ -117,7 +117,14 @@ def test_alias_cannot_silently_merge_a_distinct_canonical_catalogue_name(alias_s
 
 
 def test_alias_canonical_name_collision_preserves_explicit_codes(alias_sem):
+    from src.plan.schema import PlanError
+
     sem = alias_sem(coded=True, collision=True)
     assert run(sem,'stock',item='A')['answer'] == 12
+    assert run(sem,'import_qty',item='A',args={'unit':'cái'})['answer'] == 2
     with sem.connect() as con:
         assert con.execute('SELECT ik,label FROM item_labels ORDER BY ik').fetchall() == [('A','Cáp A'),('B','Cap C')]
+        assert con.execute('SELECT ik,unit,factor FROM unit_factors ORDER BY ik,unit').fetchall() == [
+            ('A','cai',1.0),('B','cai',1.0)]
+    with pytest.raises(PlanError,match='ambiguous'):
+        run(sem,'stock',item='Cap C')

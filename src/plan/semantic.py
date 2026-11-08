@@ -22,7 +22,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 21
+SEM_VERSION = 22
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -539,6 +539,8 @@ def _try_stock(*args) -> tuple:
 def _catalog_factors(lines: pd.DataFrame, item_labels: dict, coded: bool, cat: dict) -> dict:
     """{(ik, unit): factor} for every item the catalogue or README converts, whether or not it was ever imported."""
     keys = sorted({k for k, _ in cat["fac"]} | set(cat["base"]), key=lambda k: (k[0], str(k[1])))
+    # Ambiguous names cannot add a catalogue identity; explicit code rows retain their factors.
+    keys = [k for k in keys if not (coded and k[0] == "nm" and k[1] in cat.get("ambiguous_aliases", set()))]
     kid = pd.Series([k[1] if k[0] == "id" else None for k in keys], dtype=object)
     knm = pd.Series([k[1] if k[0] == "nm" else None for k in keys], dtype=object)
     ik, base = _item_keys(kid, knm, lines, item_labels, coded, cat), _lookup(cat["base"], kid, knm)
