@@ -366,3 +366,25 @@ def test_exec_failure_is_bounded(split, tmp_path):
     assert (
         rec["status"] == "exec_failure" and rec["prediction"] is None and llm.calls == 3
     )
+
+
+@pytest.mark.parametrize("sheets", [("04.2025", "05.2025"), ("2025.04", "2025.05"), ("T04.2025", "T05.2025")])
+def test_dotted_months_keep_amounts_and_returns_separate(tmp_path, sheets):
+    import pandas as pd
+    from src.agent.data_layer import connect_ro, load_meta
+    from tests.conftest import _write_calendar
+
+    biz = tmp_path / "shop"
+    biz.mkdir()
+    with pd.ExcelWriter(biz / "Ledger.xlsx") as writer:
+        for sheet, amount in [*zip(sheets, [123, 456]), ("Returns", 999)]:
+            pd.DataFrame([{ "Amount": amount }]).to_excel(writer, sheet_name=sheet, index=False)
+    _write_calendar(tmp_path / "calendar.csv")
+    db = build_business_db(biz, tmp_path / "cache", tmp_path / "calendar.csv")
+    tables = [t for t in load_meta(db)["tables"] if t["name"] != "calendar"]
+    assert len(tables) == 2
+    monthly = next(t for t in tables if "sheets unioned" in (t["sheet"] or ""))
+    returns = next(t for t in tables if t["sheet"] == "Returns")
+    with connect_ro(db) as con:
+        assert con.execute(f'SELECT _sheet, "Amount" FROM "{monthly["name"]}" ORDER BY _sheet').fetchall() == list(zip(sheets, [123, 456]))
+        assert con.execute(f'SELECT "Amount" FROM "{returns["name"]}"').fetchall() == [(999,)]

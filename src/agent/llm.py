@@ -71,6 +71,24 @@ class LLMClient:
             "latency_s": round(time.time() - t0, 3),
         }
 
+    def context_budget(self, messages: List[Dict], max_tokens: int, thinking: bool = False) -> Dict:
+        """Count the served chat template, including the generation prefix, without inference."""
+        from urllib.parse import urlsplit, urlunsplit
+
+        base = urlsplit(str(self.client.base_url))
+        # vLLM serves /tokenize alongside /v1, including deployments under a URL prefix.
+        prefix = base.path.rstrip("/").removesuffix("/v1")
+        endpoint = urlunsplit((base.scheme, base.netloc, prefix + "/tokenize", "", ""))
+        result = self.client.post(endpoint, cast_to=dict, body={
+            "model": self.model, "messages": messages, "add_generation_prompt": True,
+            "add_special_tokens": False, "chat_template_kwargs": {"enable_thinking": thinking},
+        })
+        count, context = result["count"], result["max_model_len"]
+        if not isinstance(count, int) or not isinstance(context, int) or count < 0 or context <= 0:
+            raise ValueError("invalid tokenizer context budget")
+        return {"input_tokens": count, "max_model_len": context,
+                "max_tokens": min(max_tokens, max(0, context - count))}
+
     def check_model(self, expected_root: Optional[str] = None) -> Dict:
         """Fail before a batch if its model alias is unavailable or serves a different artifact."""
         models = self.client.with_options(timeout=10, max_retries=0).models.list().data

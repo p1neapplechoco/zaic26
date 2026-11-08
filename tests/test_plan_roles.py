@@ -174,3 +174,29 @@ def test_roles_biz102(train_db):
     assert roles[sales]["Tổng tiền"] == "amount"
     assert roles[sales]["Trạng thái đơn hàng"] == "status_raw"
     assert roles[sales]["Tên sản phẩm"] == "item_name"
+
+
+@pytest.mark.parametrize("encoding", ["NFD", "cp437", "cp850"])
+def test_reversible_filename_binding_restores_declared_roles(encoding):
+    import unicodedata
+    declared = "Danh sách hàng hóa.xlsx"
+    physical = unicodedata.normalize("NFD", declared) if encoding == "NFD" else declared.encode("utf-8").decode(encoding)
+    readme = _readme(f"## Cột trong `{declared}`\n- **Category**: nhóm hàng\n- **Delivered**: ngày giao\n- **Batch**: đợt giao 1 2 3\n- **Volume**: số lượng\n- **Vehicle**: biển số xe\n")
+    roles = column_roles(readme, {"catalog": ["Category", "Delivered", "Batch", "Volume", "Vehicle"]}, {"catalog": physical})
+    assert roles["catalog"] == {"Category": "item_group", "Delivered": "delivery_date", "Batch": "delivery_batch", "Volume": "qty", "Vehicle": "plate"}
+
+
+def test_filename_identity_refuses_two_physical_candidates():
+    declared = "Danh sách hàng hóa.xlsx"
+    physical = declared.encode("utf-8").decode("cp437")
+    readme = _readme(f"## Cột trong `{declared}`\n- **Category**: nhóm hàng\n")
+    with pytest.raises(ValueError, match="[Aa]mbigu"):
+        column_roles(readme, {"a": ["Category"], "b": ["Category"]}, {"a": declared, "b": physical})
+
+
+def test_filename_identity_refuses_two_declared_candidates():
+    declared = "Danh sách hàng hóa.xlsx"
+    physical = declared.encode("utf-8").decode("cp437")
+    readme = _readme(f"## Cột trong `{declared}`\n- **Category**: nhóm hàng\n## Cột trong `{physical}`\n- **Category**: số lượng\n")
+    with pytest.raises(ValueError, match="[Aa]mbigu"):
+        column_roles(readme, {"a": ["Category"]}, {"a": physical})

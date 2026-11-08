@@ -21,7 +21,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources
 
-SEM_VERSION = 15
+SEM_VERSION = 16
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -1036,6 +1036,10 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
                 rec = build_metadata(biz, db_path, readme_text, llm, card_path, hint=f"Previous column mapping failed these checks: {failed}")
     finally:
         src.con.close()
+    unmatched = meta.get("unmatched_declared_sources", [])
+    if unmatched:
+        res["checks"].append({"name": "declared_source_binding", "passed": False,
+                              "detail": "README sources not bound: " + ", ".join(unmatched)})
     if "orders" not in res:  # no mapping built: empty tables, norm_fail
         empty = {k: pd.DataFrame(columns=[c for c, _ in SCHEMA[k]]) for k in ("orders", "lines")}
         res = {**empty, "item_labels": {}, "cust_labels": {}, "payments": None, "imports": None, "unit_factors": None, "stock_now": None, "stock_ledger": None, "item_cost": None, "no_items": False,
@@ -1059,6 +1063,10 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     finally:
         con.close()
     profile["item_aliases"] = res.get("item_aliases", {})
+    profile["source_identities"] = meta.get("source_identities", [])
+    profile["source_bindings"] = [{"table": t["name"], "source_identities": t.get("source_identities", []),
+                                  "roles": roles.get(t["name"], {})} for t in meta["tables"] if t["name"] != "calendar"]
+    profile["unmatched_declared_sources"] = meta.get("unmatched_declared_sources", [])
     sem = Semantic(biz=biz, path=path, status="ok" if all(c["passed"] for c in res["checks"]) else "norm_fail", roles=roles,
                    checks=res["checks"], data_min=data_min, data_end=data_end, coded_items=res["coded_items"],
                    coded_customers=res["coded_customers"], has_customers=res["has_customers"], no_items=res["no_items"],

@@ -1,6 +1,8 @@
 """Column roles: dictionaries mapping README descriptions / column names to canonical roles, and the resolver."""
 import re
 
+from src.agent.source_names import resolve_sources
+
 from src.evaluator import normalize_string
 from src.normalizer.vn_text import strip_accents
 
@@ -248,9 +250,12 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
     conv = conv_pairs(readme["conventions"])
     order_heads = {norm(m[1]) for c in readme["conventions"]
                    for m in re.finditer(r"các dòng cùng \*\*([^*]+)\*\* là một đơn", c["text"].lower())}
+    declared = set(readme.get("files", [])) | {c["file"] for c in readme["columns"]}
+    identities = resolve_sources(declared, (s for s in sources.values() if s is not None))
     result = {}
     for table, cols in tables.items():
-        descs = _descs(readme, sources.get(table))
+        identity = identities.get(sources.get(table), {})
+        descs = _descs(readme, identity.get("declared") or sources.get(table))
         by_desc = {c: desc_role(descs.get(norm(c))) for c in cols}
         by_name = {c: NAME_ROLES.get(norm(c)) or PLAIN_NAME_ROLES.get(_plain(c)) for c in cols}
         has_imp = "import_id" in {by_desc[c] or by_name[c] for c in cols}
@@ -287,6 +292,10 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
 def table_sources(meta: dict) -> dict[str, str]:
     out = {}
     for t in meta["tables"]:
+        identities = t.get("source_identities") or []
+        if identities:
+            out[t["name"]] = identities[0]["identity"]
+            continue
         src = re.sub(r"^\d+ files unioned \(column _source\):\s*", "", t.get("source") or "")
         out[t["name"]] = src.split(",")[0].strip()
     return out

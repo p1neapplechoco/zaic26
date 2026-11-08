@@ -140,3 +140,112 @@ def test_pipeline_uses_metadata_only_when_enabled(ledger, tmp_path):
     assert "## Business metadata" not in seen[0][0]["content"] and plain["links"] == []
     assert "## Business metadata" in seen[1][0]["content"] and "Sạc 25W SS" in seen[1][1]["content"]
     assert with_meta["links"] == ["Củ sạc nhanh 25W Samsung"]
+
+
+@pytest.mark.parametrize("recover", [True, False])
+def test_metadata_http_exception_is_serialized_and_fallback_is_bounded(ledger, tmp_path, recover, model_http):
+    from src.agent.llm import LLMClient
+
+    calls = []
+    def boundary(path, body):
+        if path == "/tokenize":
+            return 200, {"count": 24219, "max_model_len": 32768, "tokens": []}
+        calls.append(body)
+        if len(calls) == 1 or not recover:
+            return 400, {"error": {"message": "request rejected"}}
+        return 200, {"id": "r", "object": "chat.completion", "created": 1, "model": "gemma",
+            "choices": [{"index": 0, "message": {"role": "assistant", "content": "{}"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 24219, "completion_tokens": 1, "total_tokens": 24220}}
+    llm = LLMClient(model_http(boundary), "gemma")
+    out = tmp_path / "meta.json"
+    rec = build_metadata("shop", ledger[1]["biz_l"], "", llm, out, log=lambda s: None)
+    assert len(calls) == 2
+    assert [c["max_tokens"] for c in calls] == [8549, 8000]
+    assert rec["replies"][0]["error"]
+    persisted = out if recover else out.with_suffix(".failed.json")
+    assert json.loads(persisted.read_text())["replies"][0]["error"]
+    assert bool(rec["error"]) is not recover
+
+
+def test_over_context_metadata_never_sends_invalid_chat(ledger, tmp_path, model_http):
+    from src.agent.llm import LLMClient
+
+    counted, chats = [], []
+    def boundary(path, body):
+        if path == "/tokenize":
+            counted.append(body)
+            return 200, {"count": 34065, "max_model_len": 32768, "tokens": []}
+        chats.append(body)
+        return 400, {"error": {"message": "over-context input reached chat"}}
+    llm = LLMClient(model_http(boundary), "gemma")
+    out = tmp_path / "meta.json"
+    rec = build_metadata("shop", ledger[1]["biz_l"], "", llm, out, log=lambda s: None)
+    assert not chats and len(counted) >= 2
+    assert rec["error"] and out.with_suffix(".failed.json").exists()
+    assert all(c["chat_template_kwargs"]["enable_thinking"] in (True, False) for c in counted)
+
+
+@pytest.fixture
+def model_http():
+    """Only replace the external model HTTP service; use the real SDK and client."""
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from threading import Thread
+
+    servers = []
+    def start(boundary):
+        class Handler(BaseHTTPRequestHandler):
+            def do_POST(self):
+                body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+                status, result = boundary(self.path, body)
+                data = json.dumps(result).encode()
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+
+            def log_message(self, *args):
+                pass
+        server = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        servers.append((server, thread))
+        return f"http://127.0.0.1:{server.server_port}/v1"
+    yield start
+    for server, thread in servers:
+        server.shutdown()
+        server.server_close()
+        thread.join()
+
+
+def test_metadata_compacts_repeated_schema_and_preserves_references(ledger, tmp_path, model_http):
+    from src.agent.llm import LLMClient
+
+    root, dbs = ledger
+    source = root / "data/biz_l/so_ban_hang.csv"
+    (source.parent / "archive.csv").write_text(source.read_text())
+    db = build_business_db(source.parent, dbs["biz_l"].parent, root / "calendar.csv")
+    counted, chats = [], []
+    def boundary(path, body):
+        prompt = body["messages"][0]["content"]
+        if path == "/tokenize":
+            counted.append(prompt)
+            count = 34065 if "sample rows:" in prompt else 24219
+            return 200, {"count": count, "max_model_len": 32768, "tokens": []}
+        chats.append(body)
+        return 200, {"id": "r", "object": "chat.completion", "created": 1, "model": "gemma",
+            "choices": [{"index": 0, "message": {"role": "assistant", "content": "{}"}, "finish_reason": "stop"}],
+            "usage": {"prompt_tokens": 24219, "completion_tokens": 1, "total_tokens": 24220}}
+    llm = LLMClient(model_http(boundary), "gemma")
+    rec = build_metadata("shop", db, "", llm, tmp_path / "meta.json", log=lambda s: None)
+    assert rec["error"] is None and len(counted) == 2 and len(chats) == 1
+    compact = chats[0]["messages"][0]["content"]
+    assert len(compact) < len(counted[0])
+    for table in ("so_ban_hang", "archive"):
+        for column in ("Ngày", "STT", "Hàng", "SL", "Thành tiền", "Ghi chú"):
+            assert f"{table}.{column}" in compact
+    for column in ("Ghi tắt", "Tên hàng", "Loại"):
+        assert f"ghi_tat.{column}" in compact
+    for column in ("date", "weekday", "lunar_day", "lunar_month", "lunar_year", "lunar_leap", "holiday"):
+        assert f"calendar.{column}" in compact
+    assert chats[0]["max_tokens"] == 8549

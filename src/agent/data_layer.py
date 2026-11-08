@@ -16,9 +16,10 @@ import duckdb
 import pandas as pd
 
 from src.agent.canonical import canonicalize, notes
+from src.agent.source_names import declared_files, resolve_sources
 from src.normalizer.vn_text import strip_accents
 
-CACHE_VERSION = 6
+CACHE_VERSION = 7
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.
 READ_CONFIG = {"enable_external_access": False, "threads": 2}
 
@@ -26,7 +27,7 @@ _INT_RE = re.compile(r"^-?(0|[1-9]\d*)$")
 _FLOAT_RE = re.compile(r"^-?(0|[1-9]\d*)\.\d+$")
 _ISO_DT_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([ T]\d{2}:\d{2}(:\d{2}(\.\d+)?)?)?$")
 _DMY_RE = re.compile(r"^(\d{1,2})/(\d{1,2})/\d{4}( \d{1,2}:\d{2}(:\d{2})?)?$")
-_MONTH_SHEET = re.compile(r"^(?:(?:t|thang|month)[ _-]*)?(?:0?[1-9]|1[0-2])(?:[ _/-]+(?:19|20)\d{2})?$|^(?:19|20)\d{2}[ _/-]+(?:0?[1-9]|1[0-2])$")
+_MONTH_SHEET = re.compile(r"^(?:(?:t|thang|month)[ _-]*)?(?:0?[1-9]|1[0-2])(?:[ _/.-]+(?:19|20)\d{2})?$|^(?:19|20)\d{2}[ _/.-]+(?:0?[1-9]|1[0-2])$")
 
 
 def _is_texty(s: pd.Series) -> bool:
@@ -109,7 +110,7 @@ def _clean(df: pd.DataFrame) -> pd.DataFrame:
     df = df.copy()
     df.columns = names
     for c in df.columns:
-        if not _is_texty(df[c]):
+        if c in ("_sheet", "_source") or not _is_texty(df[c]):
             continue
         df[c] = _infer_text_column(df[c])
         if not _is_texty(df[c]):
@@ -181,6 +182,11 @@ def _read_sources(biz_dir: Path) -> List[Dict]:
                     )
             finally:
                 src.close()
+    readme_path = biz_dir / "README.md"
+    declared = declared_files(readme_path.read_text(encoding="utf-8")) if readme_path.exists() else []
+    identities = resolve_sources(declared, (item["source"] for item in items))
+    for item in items:
+        item["source_identities"] = [identities[item["source"]]]
     used: Dict[str, int] = {"calendar": 1}
     for item in items:
         base = item["name"]
@@ -236,6 +242,7 @@ def _union_families(items: List[Dict]) -> List[Dict]:
                 + ", ".join(m["source"] for m in members),
                 "sheet": None,
                 "df": pd.concat(parts, ignore_index=True),
+                "source_identities": [identity for m in members for identity in m["source_identities"]],
             }
         )
     return out
@@ -292,7 +299,12 @@ def build_business_db(biz_dir: Path, cache_dir: Path, calendar_csv: Path) -> Pat
     finally:
         con.close()
     os.replace(tmp, db_path)
-    meta = {"business_id": biz_dir.name, "fingerprint": fp, "tables": tables}
+    identities = {i["extracted"]: i for t in tables for i in t.get("source_identities", [])}
+    readme_path = biz_dir / "README.md"
+    declared = declared_files(readme_path.read_text(encoding="utf-8")) if readme_path.exists() else []
+    meta = {"business_id": biz_dir.name, "fingerprint": fp, "tables": tables,
+            "source_identities": list(identities.values()),
+            "unmatched_declared_sources": sorted(set(declared) - {i["declared"] for i in identities.values()})}
     meta_path.write_text(
         json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8"
     )

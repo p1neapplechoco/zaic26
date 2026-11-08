@@ -19,7 +19,7 @@ from src.agent.data_layer import _q, connect_ro, load_meta, schema_profile
 from src.agent.grounding import Grounder, _fold
 from src.normalizer.fuzzy_normalizer import EntityMatcher
 
-VERSION = 2
+VERSION = 3
 INDUSTRIES = ("cafe", "pharmacy", "building_materials", "mother_baby", "motorbike_repair", "phone_shop", "other")
 ROLES = (
     "sales_lines", "sales_orders", "order_header", "payments", "returns", "debt_book", "installments", "deliveries",
@@ -177,6 +177,27 @@ def metadata_prompt(biz: str, readme: str, profile: str, overlaps: List[Dict]) -
     return PROMPT.format(biz=biz, roles=", ".join(ROLES), readme=readme.strip() or "(no README)",
                          overlaps="\n".join(lines) or "(none)", profile=profile, template=TEMPLATE)
 
+
+
+def compact_schema_profile(db_path: Path) -> str:
+    """Describe each schema family once while retaining every exact table.column reference."""
+    con = connect_ro(db_path)
+    try:
+        families = {}
+        for table in load_meta(db_path)["tables"]:
+            columns = tuple((c, dtype) for c, dtype, *_ in con.execute(f"DESCRIBE {_q(table['name'])}").fetchall())
+            families.setdefault(columns, []).append(table)
+        parts = []
+        for columns, tables in families.items():
+            parts.append("Schema family: " + ", ".join(f"{c} {dtype}" for c, dtype in columns))
+            for table in tables:
+                parts.append(f"### {table['name']} ({table['source']}; sheet {table.get('sheet')}; {table['rows']} rows)")
+                parts.append("References: " + "; ".join(f"{table['name']}.{c}" for c, _ in columns))
+                if table.get("notes"):
+                    parts.append("Cleaning: " + "; ".join(table["notes"]))
+        return "\n".join(parts)
+    finally:
+        con.close()
 
 def extract_json(text: str) -> Tuple[Optional[Dict], Optional[str]]:
     text = re.sub(r"```(?:json)?", "", text or "")
@@ -516,19 +537,44 @@ def build_metadata(biz: str, db_path: Path, readme: str, llm, out_path: Path,
         if not cached.get("error") and cached.get("fingerprint") == fingerprint:
             return cached
     overlaps = value_overlaps(db_path)
-    prompt = metadata_prompt(biz, readme, schema_profile(db_path), overlaps)
-    if hint:
-        prompt += f"\n\n# Note\n{hint}\n"
+    profile = schema_profile(db_path)
     raw, err, replies = None, None, []
-    for thinking, max_tokens in attempts:
-        reply = llm.chat([{"role": "user", "content": prompt}], temperature=0.0, max_tokens=max_tokens,
-                         thinking=thinking, seed=7)
-        replies.append({"thinking": thinking, **{k: reply.get(k) for k in ("content", "finish_reason", "completion_tokens", "latency_s")}})
-        raw, err = extract_json(reply["content"])
+    budget_helper = getattr(llm, "context_budget", None)
+    compact = False
+    for thinking, requested_tokens in attempts:
+        diagnostics = {"thinking": thinking, "requested_max_tokens": requested_tokens}
+        try:
+            prompt = metadata_prompt(biz, readme, profile, overlaps)
+            if hint:
+                prompt += f"\n\n# Note\n{hint}\n"
+            messages = [{"role": "user", "content": prompt}]
+            max_tokens = requested_tokens
+            if callable(budget_helper):
+                budget = budget_helper(messages, max_tokens=requested_tokens, thinking=thinking)
+                if budget["max_tokens"] <= 0 and not compact:
+                    profile, compact = compact_schema_profile(db_path), True
+                    prompt = metadata_prompt(biz, readme, profile, overlaps)
+                    if hint:
+                        prompt += f"\n\n# Note\n{hint}\n"
+                    messages = [{"role": "user", "content": prompt}]
+                    budget = budget_helper(messages, max_tokens=requested_tokens, thinking=thinking)
+                diagnostics.update(budget, compact_profile=compact)
+                max_tokens = budget["max_tokens"]
+                if max_tokens <= 0:
+                    raise ValueError(f"metadata input {budget['input_tokens']} tokens leaves no output space in context {budget['max_model_len']}")
+            reply = llm.chat(messages, temperature=0.0, max_tokens=max_tokens, thinking=thinking, seed=7)
+            diagnostics.update({k: reply.get(k) for k in ("content", "finish_reason", "prompt_tokens", "completion_tokens", "latency_s")})
+            raw, err = extract_json(reply["content"])
+            if raw is None and reply.get("finish_reason") == "length":
+                err = f"{err} (cut off at {max_tokens} tokens)"
+            if err:
+                diagnostics["error"] = err
+        except Exception as exc:
+            err = f"{type(exc).__name__}: {exc}"
+            diagnostics["error"] = err
+        replies.append(diagnostics)
         if raw is not None:
             break
-        if reply.get("finish_reason") == "length":
-            err = f"{err} (cut off at {max_tokens} tokens)"
     meta, rejected = validate(raw or {}, table_columns(db_path))
     checks = verify(meta, db_path)
     links = entity_links(meta, db_path)
