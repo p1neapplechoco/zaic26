@@ -1,0 +1,824 @@
+"""Bounded optional source ledgers at their economic grain.
+
+Only role-bound sources are read. Invalid optional facts remain capability errors;
+callers must gate dependent queries on capabilities before consuming these frames.
+"""
+from __future__ import annotations
+
+import calendar
+import datetime as dt
+import hashlib
+import json
+import math
+import re
+from dataclasses import dataclass
+
+import pandas as pd
+
+
+RELATION_SCHEMA = {
+    'invoice_extras': [('extra_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('kind', 'VARCHAR'), ('signed_amount', 'DOUBLE')],
+    'repair_tickets': [('order_id', 'VARCHAR'), ('plate', 'VARCHAR'), ('model', 'VARCHAR'), ('warranty', 'BOOLEAN')],
+    'repair_jobs': [('order_id', 'VARCHAR'), ('job_key', 'VARCHAR'), ('job', 'VARCHAR')],
+    'staff_rates': [('staff', 'VARCHAR'), ('commission_pct', 'DOUBLE')],
+    'devices': [('device_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('imei', 'VARCHAR'), ('ik', 'VARCHAR')],
+    'warranty_events': [('event_key', 'VARCHAR'), ('d', 'DATE'), ('imei', 'VARCHAR'), ('ik', 'VARCHAR'), ('brand', 'VARCHAR'), ('model_line', 'VARCHAR')],
+    'obligations': [('order_id', 'VARCHAR'), ('principal', 'DOUBLE'), ('initial_paid', 'DOUBLE'), ('debt_kind', 'VARCHAR'), ('origin_date', 'DATE')],
+    'instalment_schedules': [('order_id', 'VARCHAR'), ('installment_no', 'INTEGER'), ('due_date', 'DATE'), ('amount', 'DOUBLE')],
+    'instalment_payments': [('payment_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('d', 'DATE'), ('amount', 'DOUBLE'), ('kind', 'VARCHAR')],
+    'tradeins': [('tradein_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('amount', 'DOUBLE'), ('incoming_imei', 'VARCHAR')],
+    'lots': [('lot_key', 'VARCHAR'), ('ik', 'VARCHAR'), ('import_id', 'VARCHAR'), ('received_date', 'DATE'), ('expiry', 'DATE'), ('qty_base', 'DOUBLE'), ('unit_cost_base', 'DOUBLE')],
+    'lot_sales': [('allocation_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('lot_key', 'VARCHAR'), ('qty_base', 'DOUBLE'), ('returned_qty_base', 'DOUBLE'), ('returned_at', 'DATE')],
+    'price_history': [('ik', 'VARCHAR'), ('effective_at', 'DATE'), ('price_base', 'DOUBLE'), ('old_price', 'DOUBLE')],
+    'expenses': [('expense_key', 'VARCHAR'), ('month', 'DATE'), ('d', 'DATE'), ('amount', 'DOUBLE'), ('category', 'VARCHAR')],
+}
+
+
+@dataclass
+class RelationBuild:
+    frames: dict[str, pd.DataFrame]
+    capabilities: dict[str, dict]
+    checks: list[dict]
+
+
+class _Invalid(ValueError):
+    def __init__(self, reason, detail):
+        super().__init__(detail)
+        self.reason = reason
+
+
+def _text(value):
+    from src.plan.semantic import _text as text
+    return text(value)
+
+
+def _fold(value):
+    from src.plan.semantic import fold
+    return fold(value) if _text(value) is not None else ''
+
+
+def _number(value, optional=False):
+    from src.agent.canonical import parse_number
+    if _text(value) is None:
+        if optional:
+            return None
+        raise _Invalid('partial_values', 'missing numeric value')
+    if isinstance(value, bool):
+        raise _Invalid('parse_error', 'boolean is not money or quantity')
+    parsed = parse_number(str(value).strip().removesuffix('%'))
+    if not parsed or not math.isfinite(parsed[0]):
+        raise _Invalid('parse_error', f'invalid numeric value: {value!r}')
+    return float(parsed[0])
+
+
+def _date(value, optional=False):
+    if _text(value) is None:
+        if optional:
+            return None
+        raise _Invalid('partial_values', 'missing date')
+    if isinstance(value, (int, float)):
+        raise _Invalid('parse_error', 'numeric date has no declared epoch')
+    iso = bool(re.match(r'^\d{4}-\d{2}-\d{2}(?:$|[ T])', str(value)))
+    parsed = pd.to_datetime(value, errors='coerce', dayfirst=not iso, format='mixed')
+    if pd.isna(parsed):
+        raise _Invalid('parse_error', f'invalid date: {value!r}')
+    return parsed.date()
+
+
+def _boolean(value):
+    text = _fold(value)
+    if text in {'true', '1'}:
+        return True
+    if text in {'false', '0'}:
+        return False
+    if not text:
+        return None
+    raise _Invalid('parse_error', f'unknown boolean: {value!r}')
+
+
+def _key(*parts):
+    return hashlib.sha256(json.dumps(parts, ensure_ascii=False, default=str).encode()).hexdigest()[:24]
+
+
+def _unique(rows, keys):
+    """Deduplicate only facts whose economic grain explicitly specifies these keys."""
+    result = {}
+    for row in rows:
+        key = tuple(row.get(k) for k in keys)
+        if key in result and result[key] != row:
+            raise _Invalid('conflicting_values', f'conflicting fact at {keys}: {key}')
+        result[key] = row
+    return list(result.values())
+
+
+# Exact aliases only. Unknown jobs retain their exact normalized text.
+_JOB_ALIASES = {
+    'thay nhot may': 'engine_oil', 'thay dau may': 'engine_oil', 'thay nhot': 'engine_oil',
+    'thay nhot lap': 'gear_oil', 'thay dau lap': 'gear_oil', 'thay nhot hop so': 'gear_oil',
+    'thay sam': 'tube_replace', 'thay ruot': 'tube_replace',
+    'va sam': 'tube_patch', 'va ruot': 'tube_patch', 'va lop': 'tyre_patch',
+    'sua dien': 'electrical_repair', 'thay bong den': 'bulb_replace',
+    'thay binh': 'battery_replace', 'thay ac quy': 'battery_replace', 'thay binh ac quy': 'battery_replace',
+}
+
+
+def _families(roles):
+    r = set(roles)
+    result = []
+    if r & {'ship_fee', 'voucher_amount', 'points_amount', 'extra_kind'} or {'item_name', 'amount'} <= r:
+        result += ['invoice_extras']
+    if r & {'vehicle', 'job', 'warranty'} and not r & {'warranty_received_at'}:
+        result += ['repair_tickets', 'repair_jobs']
+    if 'commission_pct' in r:
+        result += ['staff_rates']
+    if 'imei' in r and 'warranty_received_at' not in r :
+        if r & {'order_id', 'item_id', 'item_name'}:
+            result += ['devices']
+    if 'warranty_received_at' in r:
+        result += ['warranty_events']
+    if r & {'upfront', 'term_count', 'monthly_amount', 'due_day', 'first_due_date'}:
+        result += ['instalment_schedules', 'obligations']
+    elif 'initial_debt' in r:
+        result += ['obligations']
+    if r & {'instalment_paid_at', 'instalment_pay_amount'}:
+        result += ['instalment_payments']
+    if r & {'tradein', 'incoming_imei'}:
+        result += ['tradeins']
+    if 'lot_id' in r:
+        result += ['lot_sales' if 'order_id' in r and 'import_id' not in r else 'lots']
+    if r & {'price_from', 'new_price', 'old_price'}:
+        result += ['price_history']
+    if r & {'expense_amount', 'expense_date', 'expense_month', 'expense_group'}:
+        result += ['expenses']
+    return result
+
+
+class _Builder:
+    def __init__(self, src, roles, readme, orders, lines, labels, coded, catalog):
+        self.src, self.roles, self.readme = src, roles, readme
+        self.orders = orders.set_index('order_id', drop=False)
+        self.lines = lines.reindex(columns=['ik', 'item_name', 'i_base_unit']).drop_duplicates()
+        self.labels = dict(labels[['ik', 'label']].itertuples(index=False)) if isinstance(labels, pd.DataFrame) else labels
+        self.coded = coded
+        self.cat = {'name': {}, 'aliases': {}, 'fac': {}, 'base': {}, **catalog}
+        self.item_cache = {}
+        self.known_items = set(self.labels or {}) | set(self.lines.ik.dropna()) | {k for typ, k in self.cat['name'] if typ == 'id'}
+        self.cache = {}
+        self.frames = {n: pd.DataFrame(columns=[c for c, _ in schema]) for n, schema in RELATION_SCHEMA.items()}
+        self.caps, self.checks = {}, []
+        self.tables = {n: [t for t, tr in roles.items() if n in _families(tr.values())] for n in RELATION_SCHEMA}
+        self.conventions = _fold(readme.get('intro', '')) + ' ' + ' '.join(_fold(c.get('text', '')) for c in readme.get('conventions', []))
+        self.lot_lookup = {}
+        self.lot_receipts = {}
+        self.extra_header_keys = set()
+
+    def load(self, table):
+        if table in self.cache:
+            return self.cache[table]
+        from src.plan.semantic import _resolve
+        try:
+            raw = self.src.data(table).copy()
+        except Exception as exc:
+            raise _Invalid('parse_error', f'{table}: source cannot be read: {exc}') from exc
+        missing = set(self.roles[table]) - set(raw)
+        if missing and len(raw):
+            raise _Invalid('missing_roles', f'{table}: missing bound columns {sorted(missing)}')
+        for col in missing:
+            raw[col] = pd.Series(dtype=object)
+        resolved = _resolve(raw, self.roles[table])
+        rows = []
+        source_counts = {}
+        previous_order = {}
+        previous_import = {}
+        sales_rows = {'item_name', 'amount'} <= set(self.roles[table].values())
+        for index, row in resolved.iterrows():
+            data = row.to_dict()
+            original = raw.loc[index]
+            source = _text(original.get('_source')) or table
+            sheet = _text(original.get('_sheet')) or ''
+            group = (source, sheet)
+            pos = source_counts.get(group, 0)
+            source_counts[group] = pos + 1
+            source_row = next((_text(original.get(c)) for c in ('_source_row', '_row', '_row_id') if _text(original.get(c)) is not None), str(pos))
+            data['_row_key'] = _key(table, source, sheet, source_row)
+            data['_source_id'] = source
+            data['_sheet'] = sheet
+            data['_index'] = index
+            data['_group'] = '|'.join(group) if sheet else source if '_source' in raw else ''
+            oid = _text(data.get('order_id'))
+            if oid is None and sales_rows and 'order_id' in resolved:
+                oid = previous_order.get(group)
+            if oid is not None:
+                previous_order[group] = oid
+                scoped = f"{data['_group']}|{oid}"
+                data['order_id'] = scoped if scoped in self.orders.index else oid
+            if 'import_id' in resolved:
+                iid = _text(data.get('import_id')) or previous_import.get(group)
+                data['import_id'] = iid
+                if iid is not None:
+                    previous_import[group] = iid
+            rows.append(data)
+        self.cache[table] = rows
+        return rows
+
+    def order(self, row, table, synthetic=False):
+        oid = _text(row.get('order_id'))
+        if oid is None and synthetic:
+            oid = f"{table}|{row['_index']}"
+        if oid not in self.orders.index:
+            raise _Invalid('unmatched_foreign_key', f'order {oid!r} not in canonical orders')
+        if not self.orders.index.is_unique:
+            raise _Invalid('ambiguous_key', 'canonical order identity is not unique')
+        return oid
+
+    def item(self, row):
+        from src.plan.semantic import _item_keys
+        kid, name = _text(row.get('item_id')), _text(row.get('item_name'))
+        if (kid, name) in self.item_cache:
+            return self.item_cache[kid, name]
+        labels = self.labels or {}
+        matches = {k for k, label in labels.items() if _fold(label) == _fold(name)} if name else set()
+        if kid is None and len(matches) > 1:
+            raise _Invalid('ambiguous_key', 'item name resolves to multiple item codes')
+        key = _item_keys(pd.Series([kid], dtype=object), pd.Series([name], dtype=object), self.lines, labels, self.coded, self.cat).iloc[0]
+        if _text(key) is None or (self.coded and key not in self.known_items):
+            raise _Invalid('unmatched_foreign_key', f'unmatched item {kid or name!r}')
+        self.item_cache[kid, name] = key
+        return key
+
+    def factor(self, row, ik):
+        unit = _fold(row.get('import_unit', row.get('unit')))
+        if not unit:
+            return 1.0
+        keys = [('id', _text(row.get('item_id'))), ('nm', _fold(row.get('item_name')))]
+        for key in keys:
+            if (key, unit) in self.cat['fac']:
+                value = _number(self.cat['fac'][(key, unit)])
+                if value <= 0:
+                    raise _Invalid('conflicting_values', 'unit factor must be positive')
+                return value
+            if _fold(self.cat['base'].get(key)) == unit:
+                return 1.0
+        base = self.lines[self.lines.ik.eq(ik)]
+        if 'i_base_unit' in base and any(base.i_base_unit.map(_fold).eq(unit)):
+            return 1.0
+        raise _Invalid('partial_values', f'unknown unit conversion: {unit}')
+
+    def quantity(self, row, ik):
+        if _text(row.get('qty_base')) is not None:
+            return _number(row['qty_base'])
+        return _number(row.get('qty')) * self.factor(row, ik)
+
+    def run(self, name, fn):
+        tables = self.tables[name]
+        provenance = []
+        cap = dict(status='absent', reason=None, sources=provenance, rows=0, valid_rows=0, null_rows=0, date_range=[None, None])
+        self.caps[name] = cap
+        if not tables:
+            return
+        rows = []
+        try:
+            for table in tables:
+                self.require_roles(name, table)
+                records = self.load(table)
+                provenance.append({'table': table, 'source_id': sorted({r['_source_id'] for r in records}) or [table],
+                                   'columns': {role: col for col, role in self.roles[table].items()},
+                                   'row_keys': [r['_row_key'] for r in records]})
+                cap['rows'] += len(records)
+                rows.extend(fn(table, records))
+            self.frames[name] = pd.DataFrame(rows, columns=[c for c, _ in RELATION_SCHEMA[name]])
+            cap['status'] = 'available' if rows else 'empty'
+            cap['valid_rows'] = len(rows)
+            dates = [v for row in rows for key, v in row.items() if key in {'d', 'received_date', 'effective_at', 'origin_date'} and v is not None]
+            if dates:
+                cap['date_range'] = [str(min(dates)), str(max(dates))]
+            self.checks.append({'name': name, 'passed': True, 'detail': f'{len(rows)} facts from {len(tables)} sources'})
+        except (ValueError, KeyError, TypeError, OverflowError) as exc:
+            cap.update(status='error', reason=getattr(exc, 'reason', 'parse_error'), null_rows=max(cap['rows'] - len(rows), 0))
+            cap['detail'] = str(exc)
+            self.checks.append({'name': name, 'passed': False, 'detail': str(exc)})
+
+    def require_roles(self, name, table):
+        r = set(self.roles[table].values())
+        required = {
+            'repair_jobs': [{'job'}], 'staff_rates': [{'staff'}, {'commission_pct'}],
+            'devices': [{'imei'}, {'item_id', 'item_name'}],
+            'warranty_events': [{'warranty_received_at'}, {'imei'}],
+            'obligations': [{'order_id'}, {'upfront', 'initial_debt'}],
+            'instalment_schedules': [{'order_id'}, {'upfront'}, {'term_count'}, {'monthly_amount'}, {'due_day'}],
+            'instalment_payments': [{'order_id'}, {'instalment_paid_at'}, {'instalment_pay_amount'}],
+            'tradeins': [{'order_id'}, {'tradein'}],
+            'lots': [{'import_id'}, {'lot_id'}, {'item_id', 'item_name'}, {'qty', 'qty_base'}, {'expiry'}],
+            'lot_sales': [{'order_id'}, {'lot_id'}, {'qty', 'qty_base'}],
+            'price_history': [{'item_id', 'item_name'}, {'price_from'}, {'new_price'}],
+            'expenses': [{'expense_amount'}, {'expense_date', 'expense_month', 'date'}],
+        }.get(name, [])
+        missing = [sorted(group) for group in required if not group & r]
+        if missing:
+            raise _Invalid('missing_roles', f'{table}: {name} needs roles {missing}')
+
+    def finalize_unique(self, name, keys, ignore=()):
+        if self.caps[name]['status'] == 'error':
+            return
+        rows = self.frames[name].to_dict('records')
+        try:
+            seen, kept = {}, []
+            for row in rows:
+                key = tuple(row[k] for k in keys)
+                content = {k: (None if pd.isna(v) else v) for k, v in row.items() if k not in ignore}
+                if key in seen:
+                    if content != seen[key]:
+                        raise _Invalid('conflicting_values', f'{name}: conflicting {keys} at {key}')
+                else:
+                    seen[key] = content
+                    kept.append(row)
+            self.frames[name] = pd.DataFrame(kept, columns=self.frames[name].columns)
+            self.caps[name]['valid_rows'] = len(kept)
+        except _Invalid as exc:
+            self.caps[name].update(status='error', reason=exc.reason, detail=str(exc))
+            self.checks.append({'name': name, 'passed': False, 'detail': str(exc)})
+
+    def extras(self, table, rows):
+        facts, headers = [], {}
+        for row in rows:
+            kind = _fold(row.get('extra_kind'))
+            label = _fold(row.get('item_name'))
+            no_qty = all(_text(row.get(c)) is None for c in ('qty', 'qty_base'))
+            if not kind and no_qty:
+                if re.fullmatch(r'voucher(?:\s+.*)?', label):
+                    kind = 'voucher'
+                elif re.fullmatch(r'dung \d+ diem', label):
+                    kind = 'points'
+                elif label in {'phi ship', 'phi giao', 'phi giao hang', 'shipping'}:
+                    kind = 'shipping'
+                elif label.startswith('giam gia') and _text(row.get('amount')) is not None:
+                    raise _Invalid('parse_error', 'discount row has no bound voucher/points kind')
+            header_present = any(_text(row.get(c)) is not None for c in ('ship_fee', 'voucher_amount', 'points_amount'))
+            if not kind and not header_present:
+                continue
+            oid = self.order(row, table, synthetic=True)
+            if kind:
+                if kind not in {'voucher', 'points', 'shipping'}:
+                    raise _Invalid('parse_error', f'unknown invoice extra kind {kind}')
+                facts.append(dict(extra_key=row['_row_key'], order_id=oid, kind=kind, signed_amount=_number(row.get('amount'))))
+            for role, header_kind in [('ship_fee', 'shipping'), ('voucher_amount', 'voucher'), ('points_amount', 'points')]:
+                if _text(row.get(role)) is None:
+                    continue
+                value = _number(row[role])
+                key = (oid, header_kind)
+                if key in headers and headers[key] != value:
+                    raise _Invalid('conflicting_values', 'repeated invoice header amounts disagree')
+                headers[key] = value
+        for (oid, kind), value in headers.items():
+            matching = [f for f in facts if f['order_id'] == oid and f['kind'] == kind]
+            if matching:
+                if not math.isclose(sum(f['signed_amount'] for f in matching), value, abs_tol=1e-8):
+                    raise _Invalid('conflicting_values', 'invoice header and extra rows disagree')
+            else:
+                key = _key(table, oid, kind, 'header')
+                self.extra_header_keys.add(key)
+                facts.append(dict(extra_key=key, order_id=oid, kind=kind, signed_amount=value))
+        return facts
+
+    def tickets(self, table, rows):
+        facts = []
+        for row in rows:
+            oid = self.order(row, table, synthetic=True)
+            plate, model = _text(row.get('plate')), _text(row.get('model'))
+            vehicle = _text(row.get('vehicle'))
+            if vehicle:
+                match = re.fullmatch(r'\s*(.*?)\s*[-–,(]?\s*(\d{2}[A-Za-z]{1,2}[\d]?[- .]\d{3,5}(?:\.\d{2})?)\s*\)?\s*', vehicle)
+                if not match:
+                    raise _Invalid('parse_error', 'vehicle does not have an unambiguous model/plate')
+                inferred_model, inferred_plate = match.groups()
+                if plate and _fold(plate) != _fold(inferred_plate):
+                    raise _Invalid('conflicting_values', 'vehicle and plate columns disagree')
+                plate, model = plate or inferred_plate, model or inferred_model.strip(' -,(')
+            warranty = _boolean(row.get('warranty'))
+            if 'warranty' not in row and 'note' in row:
+                note = _fold(row.get('note'))
+                warranty = bool(re.match(r'(?:bao hanh|warranty)\b', note))
+                if warranty and _number(self.orders.loc[oid, 'order_total']) != 0:
+                    raise _Invalid('conflicting_values', 'warranty visit note conflicts with nonzero ticket money')
+            facts.append(dict(order_id=oid, plate=plate, model=model, warranty=warranty))
+        return _unique(facts, ['order_id'])
+
+    def jobs(self, table, rows):
+        facts = []
+        for row in rows:
+            oid = self.order(row, table, synthetic=True)
+            text = _text(row.get('job'))
+            if not text:
+                raise _Invalid('partial_values', 'missing repair job')
+            seen = set()
+            for job in re.split(r'[,;+\n]|\s+và\s+', text):
+                normalized = _fold(job)
+                if not normalized:
+                    continue
+                key = _JOB_ALIASES.get(normalized, normalized)
+                if key not in seen:
+                    facts.append(dict(order_id=oid, job_key=key, job=job.strip()))
+                    seen.add(key)
+        return facts
+
+    def rates(self, table, rows):
+        candidates = {}
+        for row in rows:
+            staff = _fold(row.get('staff'))
+            if not staff:
+                raise _Invalid('partial_values', 'missing staff name')
+            rate = _number(row.get('commission_pct'))
+            if not 0 <= rate <= 100:
+                raise _Invalid('conflicting_values', 'commission percent outside 0..100')
+            aliases = {staff} | {_fold(x) for x in re.split(r'[,;]', _text(row.get('staff_aliases')) or '') if x.strip()}
+            if 'ten goi' in self.conventions:
+                aliases.add(staff.split()[-1])
+            for alias in aliases:
+                candidates.setdefault(alias, []).append((staff, rate))
+        facts = []
+        for canonical in self.orders.get('staff', pd.Series(dtype=object)).dropna().unique():
+            values = set(candidates.get(_fold(canonical), []))
+            if len(values) > 1:
+                raise _Invalid('ambiguous_key', f'ambiguous staff alias: {canonical}')
+            if values:
+                facts.append(dict(staff=canonical, commission_pct=next(iter(values))[1]))
+        if rows and not facts:
+            raise _Invalid('unmatched_foreign_key', 'no commission staff matches canonical order staff')
+        return facts
+
+    def devices(self, table, rows):
+        facts = []
+        for row in rows:
+            imeis = _text(row.get('imei'))
+            if not imeis:
+                continue  # accessories are not devices
+            oid, ik = self.order(row, table), self.item(row)
+            tokens = [x.strip() for x in re.split(r'[,;\n]', imeis) if x.strip()]
+            if len(tokens) != len(set(tokens)):
+                raise _Invalid('ambiguous_key', 'same sold IMEI repeated in one source row')
+            for imei in tokens:
+                facts.append(dict(device_key=_key(row['_row_key'], imei), order_id=oid, imei=imei, ik=ik))
+        return facts
+
+    def warranty(self, table, rows):
+        if self.caps['devices']['status'] == 'error':
+            raise _Invalid('unmatched_foreign_key', 'sold device linkage is invalid')
+        facts = []
+        for row in rows:
+            imei = _text(row.get('imei'))
+            d = _date(row.get('warranty_received_at'))
+            matching = self.frames['devices'][self.frames['devices'].imei.eq(imei)]
+            if len(matching) != 1:
+                raise _Invalid('ambiguous_key' if len(matching) > 1 else 'unmatched_foreign_key', 'warranty IMEI must match exactly one sold occurrence')
+            sold = matching.iloc[0]
+            if _date(self.orders.loc[sold.order_id, 'd']) > d:
+                raise _Invalid('conflicting_values', 'warranty receipt predates the sold device')
+            ik = sold.ik
+            name = self.labels.get(ik) or self.cat['name'].get(('id', ik))
+            model = re.split(r'\b\d+\s*GB\b', name, maxsplit=1, flags=re.I)[0].strip() if name else None
+            brand = 'Apple' if name and _fold(name).startswith('iphone') else name.split()[0] if name else None
+            brand = self.cat.get('brand', {}).get(('id', ik), brand)
+            model = self.cat.get('model_line', {}).get(('id', ik), model)
+            facts.append(dict(event_key=row['_row_key'], d=d, imei=imei, ik=ik, brand=brand, model_line=model))
+        return facts
+
+    def contract(self, table, row):
+        oid = self.order(row, table)
+        total = _number(self.orders.loc[oid, 'order_total'])
+        if _text(row.get('order_total')) is not None and not math.isclose(total, _number(row['order_total']), rel_tol=0, abs_tol=1e-8):
+            raise _Invalid('conflicting_values', 'contract payable disagrees with canonical sale')
+        origin = _date(self.orders.loc[oid, 'd'])
+        upfront = _number(row.get('upfront'))
+        principal = total - upfront
+        if upfront < 0 or principal < 0:
+            raise _Invalid('conflicting_values', 'upfront exceeds payable or is negative')
+        if _text(row.get('initial_debt')) is not None and not math.isclose(_number(row['initial_debt']), principal, abs_tol=1e-8):
+            raise _Invalid('conflicting_values', 'initial debt disagrees with contract principal')
+        return oid, origin, principal, upfront
+
+    def obligations(self, table, rows):
+        facts = []
+        for row in rows:
+            if all(_text(row.get(c)) is None for c in ('upfront', 'initial_debt', 'term_count', 'monthly_amount', 'due_day')):
+                if any(_text(row.get(c)) is not None for c in ('instalment_pay_amount', 'pay_amount')):
+                    continue
+            if 'upfront' in row:
+                oid, origin, principal, upfront = self.contract(table, row)
+                kind = 'instalment'
+            elif 'initial_debt' in row:
+                oid = self.order(row, table)
+                origin = _date(self.orders.loc[oid, 'd'])
+                principal = _number(row['initial_debt'])
+                upfront = _number(self.orders.loc[oid, 'order_total']) - principal
+                kind = 'debt'
+                if principal < 0 or upfront < 0:
+                    raise _Invalid('conflicting_values', 'invalid original debt')
+            else:
+                raise _Invalid('missing_roles', 'contract requires explicit upfront or original debt')
+            facts.append(dict(order_id=oid, principal=principal, initial_paid=upfront, debt_kind=kind, origin_date=origin))
+        return _unique(facts, ['order_id'])
+
+    def schedules(self, table, rows):
+        facts = []
+        clip = bool(re.search(r'(vuot|khong co|khong ton tai).{0,90}(cuoi thang)|clip.{0,30}month.?end', self.conventions))
+        for row in rows:
+            if all(_text(row.get(c)) is None for c in ('upfront', 'term_count', 'monthly_amount', 'due_day')):
+                if _text(row.get('instalment_pay_amount')) is not None:
+                    continue
+            oid, origin, principal, _ = self.contract(table, row)
+            count = _number(row.get('term_count'))
+            amount = _number(row.get('monthly_amount'))
+            due_day = _number(row.get('due_day'))
+            if not count.is_integer() or not 1 <= count <= 600 or not due_day.is_integer() or not 1 <= due_day <= 31 or amount < 0:
+                raise _Invalid('conflicting_values', 'invalid monthly contract terms')
+            if not math.isclose(count * amount, principal, rel_tol=0, abs_tol=1e-8):
+                raise _Invalid('conflicting_values', 'monthly schedule does not reconcile to original principal')
+            for number in range(1, int(count) + 1):
+                month_index = origin.year * 12 + origin.month - 1 + number
+                year, month = divmod(month_index, 12)
+                month += 1
+                last = calendar.monthrange(year, month)[1]
+                if due_day > last and not clip:
+                    raise _Invalid('ambiguous_key', 'monthly due-day overflow convention is not declared')
+                due = dt.date(year, month, min(int(due_day), last))
+                if number == 1 and _text(row.get('first_due_date')) is not None and _date(row['first_due_date']) != due:
+                    raise _Invalid('conflicting_values', 'explicit first due date disagrees with monthly terms')
+                facts.append(dict(order_id=oid, installment_no=number, due_date=due, amount=amount))
+        return _unique(facts, ['order_id', 'installment_no'])
+
+    def repayments(self, table, rows):
+        facts = []
+        contracts = set(self.frames['obligations'].query("debt_kind == 'instalment'").order_id)
+        for row in rows:
+            if all(_text(row.get(c)) is None for c in ('instalment_paid_at', 'instalment_pay_amount')):
+                if _text(row.get('upfront')) is not None:
+                    continue
+            oid = self.order(row, table)
+            if oid not in contracts or self.caps['obligations']['status'] == 'error':
+                raise _Invalid('unmatched_foreign_key', 'repayment has no valid instalment obligation')
+            d = _date(row.get('instalment_paid_at'))
+            amount = _number(row.get('instalment_pay_amount'))
+            if d < _date(self.orders.loc[oid, 'd']) or amount < 0:
+                raise _Invalid('conflicting_values', 'invalid instalment repayment date/amount')
+            receipt = _text(row.get('payment_id'))
+            key = _key(table, row['_source_id'], row['_sheet'], receipt) if receipt else row['_row_key']
+            facts.append(dict(payment_key=key, order_id=oid, d=d, amount=amount, kind='instalment'))
+        return _unique(facts, ['payment_key'])
+
+    def tradeins(self, table, rows):
+        facts = []
+        for row in rows:
+            if _text(row.get('tradein')) is None:
+                if re.search(r'trong.{0,30}(khong thu may|khong co|none)', self.conventions):
+                    continue
+                raise _Invalid('partial_values', 'blank trade-in offset lacks a blank-means-none convention')
+            amount = _number(row['tradein'])
+            if amount < 0:
+                raise _Invalid('conflicting_values', 'negative trade-in offset')
+            oid = self.order(row, table)
+            incoming = _text(row.get('incoming_imei'))
+            facts.append(dict(tradein_key=_key(oid, incoming, 'tradein'), order_id=oid, amount=amount, incoming_imei=incoming))
+        return _unique(facts, ['order_id', 'incoming_imei'])
+
+    def lots(self, table, rows):
+        from src.plan.semantic import IMPORT_CANCELLED
+        facts = []
+        receipt_dates = {}
+        cancelled = set()
+        for source, bindings in self.roles.items():
+            if 'import_id' not in bindings.values() or not set(bindings.values()) & {'imported_at', 'date', 'import_status'}:
+                continue
+            for receipt in self.load(source):
+                iid = _text(receipt.get('import_id'))
+                if iid and IMPORT_CANCELLED.search(_fold(receipt.get('import_status'))):
+                    cancelled.add(iid)
+                value = receipt.get('imported_at', receipt.get('date'))
+                if iid is None or _text(value) is None:
+                    continue
+                date = _date(value)
+                if iid in receipt_dates and receipt_dates[iid] != date:
+                    raise _Invalid('conflicting_values', 'import header dates disagree')
+                receipt_dates[iid] = date
+        for row in rows:
+            lot, import_id = _text(row.get('lot_id')), _text(row.get('import_id'))
+            if lot is None or import_id is None:
+                raise _Invalid('partial_values', 'lot requires import and lot identity')
+            if import_id in cancelled:
+                continue
+            ik = self.item(row)
+            qty = self.quantity(row, ik)
+            if qty < 0:
+                raise _Invalid('conflicting_values', 'negative received lot quantity')
+            price = _number(row.get('import_price'), optional=True)
+            cost = price / self.factor(row, ik) if price is not None else None
+            if cost is None and _text(row.get('import_amount')) is not None and qty:
+                cost = _number(row['import_amount']) / qty
+            key = _key(ik, lot, import_id)
+            self.lot_lookup.setdefault((ik, lot), set()).add(key)
+            recorded = row.get('imported_at', row.get('date'))
+            received = _date(recorded) if _text(recorded) is not None else receipt_dates.get(import_id)
+            if received is None:
+                raise _Invalid('partial_values', 'lot has no bound import receipt date')
+            self.lot_receipts[key] = received
+            facts.append(dict(lot_key=key, ik=ik, import_id=import_id, received_date=received,
+                              expiry=_date(row.get('expiry')), qty_base=qty, unit_cost_base=cost))
+        return _unique(facts, ['lot_key'])
+
+    def allocations(self, table, rows):
+        if self.caps['lots']['status'] == 'error':
+            raise _Invalid('unmatched_foreign_key', 'lot imports are invalid')
+        facts = []
+        for row in rows:
+            oid = self.order(row, table)
+            lot_id = _text(row.get('lot_id'))
+            if any(_text(row.get(c)) is not None for c in ('item_id', 'item_name')):
+                ik = self.item(row)
+                keys = self.lot_lookup.get((ik, lot_id), set())
+            else:
+                matches = [(item, keys) for (item, lot), keys in self.lot_lookup.items() if lot == lot_id]
+                keys = set().union(*(keys for _, keys in matches))
+                ik = matches[0][0] if len(matches) == 1 else None
+            if len(keys) != 1:
+                raise _Invalid('ambiguous_key' if keys else 'unmatched_foreign_key', 'allocation must resolve to exactly one imported lot')
+            lot_key = next(iter(keys))
+            receipt = self.lot_receipts[lot_key]
+            if receipt > _date(self.orders.loc[oid, 'd']):
+                raise _Invalid('conflicting_values', 'lot allocation predates receipt')
+            qty = self.quantity(row, ik)
+            returned = _number(row.get('returned_qty'), optional=True)
+            if returned is None:
+                returned = 0 if 'returned_qty' not in self.roles[table].values() else None
+                if self.orders.loc[oid].get('status') == 'returned':
+                    raise _Invalid('partial_values', 'returned order has no recorded lot return quantity')
+            if returned is None:
+                raise _Invalid('partial_values', 'blank recorded returned quantity')
+            # Existing returned_qty role is explicitly base quantity (sl_tra_quy_doi).
+            if qty < 0 or not 0 <= returned <= qty:
+                raise _Invalid('conflicting_values', 'returned lot quantity outside allocated quantity')
+            returned_at = _date(row.get('returned_at'), optional=True)
+            if returned_at and returned_at < _date(self.orders.loc[oid, 'd']):
+                raise _Invalid('conflicting_values', 'return predates sale')
+            facts.append(dict(allocation_key=row['_row_key'], order_id=oid, lot_key=lot_key, qty_base=qty,
+                              returned_qty_base=returned, returned_at=returned_at))
+        return facts
+
+    def prices(self, table, rows):
+        return [dict(ik=self.item(r), effective_at=_date(r.get('price_from')), price_base=_number(r.get('new_price')),
+                     old_price=_number(r.get('old_price'), optional=True)) for r in rows]
+
+    def expenses(self, table, rows):
+        facts = []
+        for row in rows:
+            d = _date(row.get('expense_date', row.get('date')), optional=True)
+            month_text = _text(row.get('expense_month'))
+            month = d.replace(day=1) if d else None
+            if month_text:
+                parsed = None
+                for fmt in ('%Y-%m', '%m/%Y', '%Y-%m-%d'):
+                    try:
+                        parsed = dt.datetime.strptime(month_text, fmt).date().replace(day=1)
+                        break
+                    except ValueError:
+                        pass
+                if parsed is None:
+                    raise _Invalid('parse_error', 'unrecognized expense month')
+                if month and month != parsed:
+                    raise _Invalid('conflicting_values', 'expense month disagrees with date')
+                month = parsed
+            if month is None:
+                raise _Invalid('partial_values', 'expense needs date or explicit calendar month')
+            facts.append(dict(expense_key=row['_row_key'], month=month, d=d, amount=_number(row.get('expense_amount')),
+                              category=_text(row.get('expense_group'))))
+        return facts
+
+    def field_capability(self, name, parent, invalid, reason='partial_values'):
+        cap = {**self.caps[parent]}
+        if cap['status'] in {'available', 'empty'} and invalid:
+            cap.update(status='error', reason=reason, null_rows=int(invalid))
+        self.caps[name] = cap
+
+    def validate_price_chain(self):
+        if self.caps['price_history']['status'] == 'error':
+            return
+        frame = self.frames['price_history'].sort_values(['ik', 'effective_at'])
+        for _, group in frame.groupby('ik', sort=False):
+            previous = None
+            for row in group.itertuples(index=False):
+                if row.price_base < 0 or (pd.notna(row.old_price) and row.old_price < 0):
+                    self.caps['price_history'].update(status='error', reason='conflicting_values', detail='negative recorded price')
+                if previous is not None and pd.notna(row.old_price) and not math.isclose(previous, row.old_price, abs_tol=1e-8):
+                    self.caps['price_history'].update(status='error', reason='conflicting_values', detail='old price disagrees with preceding recorded price')
+                previous = row.price_base
+        self.frames['price_history'] = frame.reset_index(drop=True)
+
+    def reconcile_extras(self):
+        if self.caps['invoice_extras']['status'] == 'error':
+            return
+        facts = []
+        for _, group in self.frames['invoice_extras'].groupby(['order_id', 'kind'], sort=False):
+            headers = group[group.extra_key.isin(self.extra_header_keys)]
+            events = group[~group.extra_key.isin(self.extra_header_keys)]
+            values = headers.signed_amount.unique()
+            if len(values) > 1 or (len(values) and len(events) and not math.isclose(values[0], events.signed_amount.sum(), rel_tol=0, abs_tol=1e-8)):
+                self.caps['invoice_extras'].update(status='error', reason='conflicting_values', detail='header and event representations disagree across sources')
+                return
+            facts.extend((events if len(events) else headers.iloc[:1]).to_dict('records'))
+        self.frames['invoice_extras'] = pd.DataFrame(facts, columns=self.frames['invoice_extras'].columns)
+        self.caps['invoice_extras']['valid_rows'] = len(facts)
+
+    def reconcile_tradeins(self):
+        if self.caps['tradeins']['status'] == 'error':
+            return
+        facts = []
+        for _, group in self.frames['tradeins'].groupby('order_id', sort=False):
+            headers = group[group.incoming_imei.isna()]
+            details = group[group.incoming_imei.notna()]
+            values = headers.amount.unique()
+            try:
+                events = _unique(details.to_dict('records'), ['order_id', 'incoming_imei'])
+                if len(values) > 1 or (len(values) and events and not math.isclose(values[0], sum(e['amount'] for e in events), rel_tol=0, abs_tol=1e-8)):
+                    raise _Invalid('conflicting_values', 'trade-in device offsets disagree with header')
+            except _Invalid as exc:
+                self.caps['tradeins'].update(status='error', reason=exc.reason, detail=str(exc))
+                return
+            facts.extend(events if events else headers.iloc[:1].to_dict('records'))
+        self.frames['tradeins'] = pd.DataFrame(facts, columns=self.frames['tradeins'].columns)
+        self.caps['tradeins']['valid_rows'] = len(facts)
+
+    def declared_sources(self):
+        """A declared family without verified role-bound source coverage is repairable."""
+        from src.agent.source_names import resolve_sources
+        from src.plan.roles import NAME_ROLES, PLAIN_NAME_ROLES, ROLES, _plain, desc_role, norm
+        extra_roles = {'upfront', 'term_count', 'monthly_amount', 'due_day', 'first_due_date', 'initial_debt',
+                       'instalment_paid_at', 'instalment_pay_amount', 'warranty_received_at', 'incoming_imei',
+                       'expense_month', 'returned_at', 'warranty', 'model', 'staff_aliases'}
+        declarations = {}
+        for column in self.readme.get('columns', []):
+            label = column.get('column', '')
+            role = column.get('role') or desc_role(norm(column.get('description', '')))
+            role = role or (label if label in set(ROLES) | extra_roles else None)
+            role = role or NAME_ROLES.get(norm(label)) or PLAIN_NAME_ROLES.get(_plain(label))
+            if role:
+                declarations.setdefault((column.get('file'), column.get('sheet')), set()).add(role)
+        meta = getattr(self.src, 'meta', {})
+        table_meta = {t['name']: t for t in meta.get('tables', [])}
+        for (source, sheet), roles in declarations.items():
+            for family in _families(roles):
+                bound = False
+                for table in self.tables[family]:
+                    metadata = table_meta.get(table, {})
+                    identities = metadata.get('source_identities', [])
+                    if any(i.get('declared') == source for i in identities):
+                        bound = True
+                    physical = {r['_source_id'] for r in self.cache.get(table, [])}
+                    physical |= {metadata['source']} if metadata.get('source') else set()
+                    if source:
+                        try:
+                            matches = resolve_sources([source], physical)
+                            bound |= any(i.get('declared') == source for i in matches.values())
+                        except ValueError:
+                            bound = False
+                    if bound and sheet:
+                        sheets = {r['_sheet'] for r in self.cache.get(table, [])}
+                        if sheets and sheet not in sheets:
+                            bound = False
+                    if bound:
+                        break
+                if not bound:
+                    cap = self.caps[family]
+                    cap.update(status='error', reason='unbound_declared_source', detail=f'declared {source!r}/{sheet!r} has no verified {family} binding')
+                    cap['sources'].append({'table': None, 'source_id': source, 'columns': {}, 'declared_roles': sorted(roles)})
+                    self.checks.append({'name': family, 'passed': False, 'detail': cap['detail']})
+
+
+def build_relations(src, roles, readme, orders, lines, item_labels, coded_items, catalog) -> RelationBuild:
+    """Build fixed optional tables. Base payments/attributes/order terms belong to semantic.py."""
+    b = _Builder(src, roles, readme, orders, lines, item_labels, coded_items, catalog)
+    for name, fn in [('invoice_extras', b.extras), ('repair_tickets', b.tickets), ('repair_jobs', b.jobs),
+                     ('staff_rates', b.rates), ('devices', b.devices), ('warranty_events', b.warranty),
+                     ('obligations', b.obligations), ('instalment_schedules', b.schedules),
+                     ('instalment_payments', b.repayments), ('tradeins', b.tradeins), ('lots', b.lots),
+                     ('lot_sales', b.allocations), ('price_history', b.prices), ('expenses', b.expenses)]:
+        b.run(name, fn)
+        keys = {'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
+                'devices': ['order_id', 'imei'], 'obligations': ['order_id'], 'instalment_schedules': ['order_id', 'installment_no'],
+                'instalment_payments': ['payment_key'], 'lots': ['lot_key'], 'price_history': ['ik', 'effective_at']}.get(name)
+        if keys:
+            b.finalize_unique(name, keys, ignore=('device_key',) if name == 'devices' else ())
+    b.validate_price_chain()
+    b.reconcile_extras()
+    b.reconcile_tradeins()
+    b.declared_sources()
+    for dependent, parent in [('warranty_events', 'devices'), ('lot_sales', 'lots'), ('instalment_payments', 'obligations')]:
+        if b.caps[dependent]['status'] in {'available', 'empty'} and b.caps[parent]['status'] == 'error':
+            b.caps[dependent].update(status='error', reason='unmatched_foreign_key', detail=f'{parent} source coverage is invalid')
+    b.field_capability('repair_tickets.warranty', 'repair_tickets', b.frames['repair_tickets'].warranty.isna().sum())
+    b.field_capability('repair_tickets.plate', 'repair_tickets', b.frames['repair_tickets'].plate.isna().sum())
+    b.field_capability('repair_tickets.model', 'repair_tickets', b.frames['repair_tickets'].model.isna().sum())
+    b.field_capability('lots.cost', 'lots', b.frames['lots'].unit_cost_base.isna().sum())
+    allocations = b.frames['lot_sales']
+    b.field_capability('lot_sales.return_timing', 'lot_sales', (allocations.returned_qty_base.gt(0) & allocations.returned_at.isna()).sum())
+    for name, capability in b.caps.items():
+        if capability['status'] == 'error' and not any(c['name'] == name and not c['passed'] for c in b.checks):
+            b.checks.append({'name': name, 'passed': False, 'detail': capability.get('detail') or capability['reason']})
+    return RelationBuild(b.frames, b.caps, b.checks)
