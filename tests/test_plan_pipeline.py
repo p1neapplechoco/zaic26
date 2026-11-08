@@ -257,3 +257,61 @@ def test_pipeline_routes_source_and_extended_prompt_surfaces(pipe_tiny):
     assert pipe_tiny(extended).run_sample(Q,0,PlanConfig(extended_tools=True))["status"]=="answered"
     assert "age_buckets" not in default.calls[0][0][0]["content"]
     assert "age_buckets" in extended.calls[0][0][0]["content"]
+
+
+def test_source_only_blocks_new_rx_execution_and_filters_its_examples(tmp_path):
+    import json
+    from tests.test_plan_attributes_debt import build,sale
+    from src.plan.semantic import save_semantic
+    sem=build(tmp_path,{"sales":[sale("A","I1",100),sale("B","I2",500)],
+        "catalogue":[{"item_id":"I1","item_name":"I1","rx":True},
+                     {"item_id":"I2","item_name":"I2","rx":False}]})
+    target=sem.path.with_name("fixture.sem.duckdb")
+    sem.path.rename(target)
+    sem.path=target
+    save_semantic(sem,"isolation")
+    plan={"type":"number","measure":"revenue","period":{"kind":"this_month"},"where":[{"field":"rx","value":True}]}
+    plain={k:v for k,v in plan.items() if k!="where"}
+    rows=[{"business_id":"other","question":"X","as_of_date":"2026-06-16","plan":p} for p in [plan,plain]]
+    core_llm=ScriptedPlanner([(json.dumps(plan),"stop"),(json.dumps(plain),"stop")])
+    extended_llm=ScriptedPlanner([(json.dumps(plan),"stop")])
+    q={**Q,"business_id":"fixture","question":"X"}
+    core,extended=_pipe(sem,core_llm),_pipe(sem,extended_llm)
+    core.examples=extended.examples=ExamplePool(rows)
+    a=core.run_sample(q,0,PlanConfig())
+    b=extended.run_sample(q,0,PlanConfig(extended_tools=True))
+    assert a["answer"]=={"type":"number","answer":600} and len(core_llm.calls)==2
+    assert b["answer"]=={"type":"number","answer":100} and len(extended_llm.calls)==1
+    assert len(a["example_audit"])==1 and len(b["example_audit"])==2
+
+
+def test_source_only_cannot_use_auxiliary_debt_principal(tiny_sem):
+    from copy import copy
+    from src.plan.names import NameIndex
+    sem=copy(tiny_sem)
+    sem.profile={**tiny_sem.profile,"extended_debt":True,"measures":[*tiny_sem.profile["measures"],"debt_left"]}
+    llm=ScriptedPlanner([('{"type":"number","measure":"debt_left"}',"stop"),(GOOD_REPLY,"stop")])
+    pipe=_pipe(tiny_sem,llm)
+    pipe._sems[Q["business_id"]]=(sem,NameIndex.from_semantic(sem))
+    rec=pipe.run_sample(Q,0,PlanConfig())
+    assert rec["answer"]=={"type":"number","answer":50000} and len(llm.calls)==2
+    assert "measure debt_left is not available" in rec["errors"][0]
+    import json
+    profile=json.loads(llm.calls[0][0][1]["content"].split("## Business profile\n",1)[1].split("\n\n",1)[0])
+    assert "debt_left" not in profile["measures"] and "debt_left" not in profile["recorded_measures"]
+
+
+def test_blind_core_extractor_sees_only_control_profile(tiny_sem):
+    import json
+    from copy import copy
+    from src.plan.names import NameIndex
+    sem=copy(tiny_sem)
+    sem.profile={**tiny_sem.profile,"measures":[*tiny_sem.profile["measures"],"active_days","debt_left"],"extended_debt":True}
+    llm=ScriptedPlanner([('{}',"stop"),(GOOD_REPLY,"stop"),(GOOD_REPLY,"stop")])
+    pipe=_pipe(tiny_sem,llm)
+    pipe._sems[Q["business_id"]]=(sem,NameIndex.from_semantic(sem))
+    rec=pipe.solve(Q,PlanConfig(intent_checks=True,intent_source="model"),{},3,.6)
+    assert rec["prediction"]=={"type":"number","answer":50000}
+    payload=json.loads(llm.calls[0][0][1]["content"])
+    assert not {"active_days","debt_left"} & set(payload["profile"]["measures"])
+    assert not {"active_days","debt_left"} & set(payload["measures"])

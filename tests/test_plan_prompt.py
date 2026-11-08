@@ -166,3 +166,23 @@ def test_source_only_prompt_freezes_legacy_dsl_while_extended_reads_live_docs(ti
     default=build_messages("X","2026-01-01",tiny_sem,set(CORE_MEASURES),[],[])[0]["content"]
     enabled=build_messages("X","2026-01-01",tiny_sem,set(CORE_MEASURES),[],[],extended_tools=True)[0]["content"]
     assert "age_buckets" not in default and "age_buckets" in enabled
+
+
+def test_source_only_profile_hides_new_executable_attributes(tiny_sem):
+    from copy import copy
+    sem=copy(tiny_sem)
+    sem.profile={**tiny_sem.profile,"fields":["staff","brand","rx","size"],"size_basis":"catalogue",
+        "top_values":{"staff":["A"],"brand":["North"],"rx":[True],"size":["S"]},
+        "attribute_values":{"brand":["North"],"rx":[True],"size":["S"]},
+        "attribute_basis":{"brand":"catalogue","size":"catalogue"},
+        "capabilities":{"repair_tickets":{"status":"available"}},"rx_complement":True}
+    def profile(extended):
+        content=build_messages("X","2026-06-16",sem,{"revenue"},[],[],extended_tools=extended)[1]["content"]
+        return json.loads(content.split("## Business profile\n",1)[1].split("\n\n",1)[0])
+    core,extended=profile(False),profile(True)
+    assert core["fields"]==["staff"] and core["top_values"]=={"staff":["A"]}
+    assert not core.get("attribute_values") and not core.get("attribute_basis") and not core.get("capabilities")
+    assert "size_basis" not in core and "rx_complement" not in core
+    assert extended["fields"]==["staff","brand","rx","size"] and extended["attribute_values"]["brand"]==["North"]
+    sem.profile={**sem.profile,"size_basis":"cafe_suffix"}
+    assert profile(False)["fields"]==["staff","size"]

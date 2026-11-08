@@ -52,7 +52,7 @@ class ExamplePool:
 
     def pick(self, question: str, business_id: str, k: int = 2, enabled: set[str] | None = None,
              candidates=(), comparisons: set[str] | None = None, *, policy="lexical", intent=None,
-             allowed_businesses=None, audit=None, fields=None, extended_tools=None) -> list[dict]:
+             allowed_businesses=None, audit=None, fields=None, extended_tools=None, profile=None) -> list[dict]:
         if policy not in {"lexical", "intent"}:
             raise ValueError("unknown retrieval policy")
         q = _tokens(question, (c["value"] for c in candidates))
@@ -65,11 +65,11 @@ class ExamplePool:
                 continue
             if enabled is not None and not plan_measures(row["plan"]) <= enabled:
                 continue
-            if comparisons is not None:
+            if comparisons is not None or fields is not None or extended_tools is not None:
                 try:
                     validate(row["plan"], enabled, comparisons, fields=fields)
                     if extended_tools is not None:
-                        validate_surface(row["plan"], extended_tools)
+                        validate_surface(row["plan"], extended_tools, profile=profile)
                 except PlanError:
                     continue
             union = q | tok

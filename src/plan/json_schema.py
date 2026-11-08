@@ -10,15 +10,40 @@ from src.plan import schema
 CORE_MEASURES = frozenset({"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
     "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
     "import_qty", "import_count", "stock", "stock_big", "stock_value", "unit_price", "delivery_batches"})
+# Executable selectors in v3 compiler 1e98bde, excluding schema placeholders.
 CORE_FIELDS = frozenset({"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "shift",
-    "size", "order_revenue", "table", "area", "supplier", "status", "weekday", "rx", "ingredient", "brand",
-    "warranty", "model", "plate", "job", "tradein", "model_line"})
+    "size", "order_revenue", "table", "supplier", "status", "weekday"})
 CORE_BY = frozenset({"day", "week", "month", "item", "item_group", "customer", "customer_group", "staff", "payment_method", "channel",
-    "shift", "table", "supplier", "order", "hour", "model", "plate", "brand", "model_line"})
+    "shift", "table", "supplier", "order", "hour"})
+CORE_DEBT = frozenset({"debt_left", "debt_age", "debt_added", "debt_collected"})
+CORE_MEASURE_ARGS = {m: frozenset({"sold_before", "per_day"}) for m in CORE_MEASURES}
+CORE_MEASURE_ARGS.update({"status_count": frozenset({"sold_before", "per_day", "status"}),
+    "qty": frozenset({"sold_before", "per_day", "base_unit"}),
+    "import_qty": frozenset({"sold_before", "per_day", "unit"}),
+    "stock_big": frozenset({"sold_before", "per_day", "unit"}),
+    "avg_order_value": frozenset({"sold_before", "per_day", "min_orders"}),
+    "debt_age": frozenset({"sold_before", "per_day", "agg"}),
+    "unit_price": frozenset(), "delivery_batches": frozenset()})
 CORE_ARGS = {"status": {"type": "string", "enum": ["completed", "cancelled", "returned", "shipping"]},
     "base_unit": {"type": "string"}, "unit": {"type": "string"}, "sold_before": {"type": "boolean"},
     "per_day": {"type": "boolean"}, "min_orders": {"type": "integer", "minimum": 1},
     "agg": {"type": "string", "enum": ["max", "min"]}}
+
+
+def surface_fields(profile=None, extended_tools=False):
+    fields = set(schema.FIELDS if extended_tools else CORE_FIELDS)
+    if not extended_tools and (profile or {}).get("size_basis") != "cafe_suffix":
+        fields.discard("size")
+    return fields
+
+
+def surface_measures(enabled, profile=None, extended_tools=False):
+    measures = set(enabled) & schema.MEASURES
+    if not extended_tools:
+        measures &= CORE_MEASURES
+        if (profile or {}).get("extended_debt"):
+            measures -= CORE_DEBT
+    return measures
 
 
 def arg_properties(extended_tools=False, enabled=None):
@@ -30,17 +55,23 @@ def arg_properties(extended_tools=False, enabled=None):
     return properties
 
 
-def validate_surface(plan, extended_tools=False):
+def validate_surface(plan, extended_tools=False, *, profile=None):
     """Enforce the selected surface even when the model is unconstrained."""
     from src.plan.intent import walk_plans
-    fields = schema.FIELDS if extended_tools else CORE_FIELDS
+    fields = surface_fields(profile, extended_tools)
     by = schema.BY if extended_tools else CORE_BY
     args = arg_properties(extended_tools)
     for _, leaf in walk_plans(plan):
-        if set(leaf.get("args") or {}) - args.keys():
+        measure = leaf.get("measure")
+        if measure and measure not in surface_measures(schema.MEASURES, profile, extended_tools):
+            raise schema.PlanError("unknown or disabled measure")
+        allowed_args = schema.MEASURE_ARGS.get(measure, args.keys()) if extended_tools else CORE_MEASURE_ARGS.get(measure, args.keys())
+        if set(leaf.get("args") or {}) - set(allowed_args):
             raise schema.PlanError("unknown or disabled plan arguments")
         if leaf.get("by") is not None and leaf["by"] not in by:
             raise schema.PlanError("unknown or disabled grouping")
+        if not extended_tools and (leaf.get("compare") or {}).get("kind") == "diff" and "other" in leaf["compare"]:
+            raise schema.PlanError("cross-measure diff needs extended tools")
         scopes = [leaf.get("where") or []]
         scopes += [(leaf.get("compare") or {}).get(key) or [] for key in ("where", "denom_where")]
         if any(w["field"] not in fields for scope in scopes for w in scope):
@@ -59,15 +90,14 @@ def _nullable(value):
     return {"anyOf": [value, {"type": "null"}]}
 
 
-def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None):
-    catalog_fields, by = (schema.FIELDS, schema.BY) if extended_tools else (CORE_FIELDS, CORE_BY)
+def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None):
+    catalog_fields = surface_fields(profile, extended_tools)
+    by = schema.BY if extended_tools else CORE_BY
     fields = set(catalog_fields) if fields is None else set(fields) & catalog_fields
     source_field = {"day": None, "week": None, "month": None, "order": None,
                     "hour": "shift", "debt_age_bucket": "debt_age"}
     by = {key for key in by if source_field.get(key, key) is None or source_field.get(key, key) in fields}
-    enabled = set(enabled) & schema.MEASURES
-    if not extended_tools:
-        enabled &= CORE_MEASURES
+    enabled = surface_measures(enabled, profile, extended_tools)
     comparisons = schema.COMPARE if comparisons is None else set(comparisons) & schema.COMPARE
     scalar = {"type": ["string", "number", "boolean", "null"]}
     filter_props = {"field": {"type": "string", "enum": sorted(fields)} if fields else {"not": {}},
@@ -107,6 +137,8 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
             props["other"] = _ref("numeric")
             required += ["other"]
         variants.append(_obj(props, required))
+        if kind == "diff" and extended_tools:
+            variants.append(_obj({"kind": {"const": "diff"}, "other": _ref("numeric")}, ["kind", "other"]))
     defs["compare"] = {"anyOf": variants} if variants else {"not": {}}
     leaf_props = {"type": {"enum": sorted(schema.TYPES - {"unsupported", "unanswerable"})},
                   "measure": {"enum": sorted(enabled)} if enabled else {"not": {}},
@@ -123,7 +155,7 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
     # Keep defaults optional while narrowing args for the actual selected measure.
     argument_rules = []
     for measure in sorted(enabled):
-        allowed = schema.MEASURE_ARGS[measure]
+        allowed = schema.MEASURE_ARGS[measure] if extended_tools else CORE_MEASURE_ARGS[measure]
         props = {k: v for k, v in arg_properties(extended_tools, enabled).items() if k in allowed}
         argument_rules.append({"if": {"properties": {"measure": {"const": measure}}, "required": ["measure"]},
                                "then": {"properties": {"args": _obj(props)}}})

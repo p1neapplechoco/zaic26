@@ -5,9 +5,9 @@ import subprocess
 import pytest
 
 
-def schema_accepts(plans, enabled=None, comparisons=None):
+def schema_accepts(plans, enabled=None, comparisons=None, *, extended_tools=False, profile=None):
     from src.plan.json_schema import build_plan_json_schema
-    schema = build_plan_json_schema(enabled or {"revenue", "qty", "import_qty"}, comparisons)
+    schema = build_plan_json_schema(enabled or {"revenue", "qty", "import_qty"}, comparisons, extended_tools=extended_tools, profile=profile)
     code = '''import json,sys
 from jsonschema import Draft202012Validator
 s,plans=json.load(sys.stdin)
@@ -102,3 +102,63 @@ def test_gt_numeric_other_accepts_only_null_optional_selectors(selector):
              "compare":{"kind":"diff"}}[selector]
     invalid={"type":"boolean","measure":"revenue","compare":{"kind":"gt","other":other|{selector:nonnull}}}
     assert schema_accepts([invalid])==[False]
+
+
+@pytest.mark.parametrize("field", ["rx","ingredient","brand","model_line","tradein","job","model","plate","warranty","area"])
+def test_source_only_rejects_previously_unimplemented_filter_placeholders(field):
+    from src.plan.json_schema import validate_surface
+    from src.plan.schema import PlanError
+    plan={"type":"number","measure":"revenue","where":[{"field":field,"value":True if field in {"rx","warranty","tradein"} else "X"}]}
+    with pytest.raises(PlanError):
+        validate_surface(plan)
+    validate_surface(plan,True)
+    assert schema_accepts([plan])==[False]
+    assert schema_accepts([plan],extended_tools=True)==[True]
+
+
+@pytest.mark.parametrize("by", ["brand","model_line","plate","model"])
+def test_source_only_rejects_previously_unimplemented_grouping_placeholders(by):
+    from src.plan.json_schema import validate_surface
+    from src.plan.schema import PlanError
+    plan={"type":"table","measure":"revenue","by":by}
+    with pytest.raises(PlanError):
+        validate_surface(plan)
+    validate_surface(plan,True)
+    assert schema_accepts([plan])==[False]
+    assert schema_accepts([plan],extended_tools=True)==[True]
+
+
+def test_source_only_size_requires_cafe_profile_and_qty_unit_stays_extended():
+    from src.plan.json_schema import build_plan_json_schema,validate_surface
+    from src.plan.schema import PlanError
+    size={"type":"number","measure":"revenue","where":[{"field":"size","value":"M"}]}
+    validate_surface(size,profile={"size_basis":"cafe_suffix"})
+    with pytest.raises(PlanError):
+        validate_surface(size)
+    with pytest.raises(PlanError):
+        validate_surface(size,profile={"size_basis":"catalogue"})
+    core=build_plan_json_schema({"revenue"},profile={"size_basis":"catalogue"})
+    cafe=build_plan_json_schema({"revenue"},profile={"size_basis":"cafe_suffix"})
+    assert "size" not in core["$defs"]["filter"]["properties"]["field"]["enum"]
+    assert "size" in cafe["$defs"]["filter"]["properties"]["field"]["enum"]
+    with pytest.raises(PlanError):
+        validate_surface({"type":"number","measure":"qty","args":{"unit":"pack"}})
+
+
+def test_extended_diff_other_is_distinct_from_legacy_period_diff():
+    from src.plan.json_schema import build_plan_json_schema,validate_surface
+    from src.plan.schema import PlanError,validate
+    where=[{"field":"item","value":"X"}]
+    other={"type":"number","measure":"qty","args":{"unit":"piece"},"where":where}
+    plan={"type":"number","measure":"import_qty","args":{"unit":"piece"},"where":where,
+          "compare":{"kind":"diff","other":other}}
+    validate(plan,{"import_qty","qty"})
+    validate_surface(plan,True)
+    with pytest.raises(PlanError):
+        validate_surface(plan)
+    payloads=[plan,{"type":"list","items":[plan]},
+              {**plan,"compare":{"kind":"diff","other":{**other,"by":"item"}}},
+              {**plan,"compare":{"kind":"diff","other":other,"vs":"previous"}}]
+    assert schema_accepts(payloads,{"import_qty","qty"},extended_tools=True)==[True,True,False,False]
+    legacy={"type":"number","measure":"revenue","compare":{"kind":"diff","vs":"previous"}}
+    assert schema_accepts([plan,legacy])==[False,True]

@@ -5,6 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from src.plan.schema import PlanError
+from src.plan.json_schema import surface_fields, surface_measures
 
 HEAD = ("You turn a Vietnamese business question into one JSON query plan in the DSL below. A fixed executor runs the "
         "plan over the shop's normalised data; you never see data rows, only the profile.\n\n")
@@ -219,11 +220,31 @@ def _j(x) -> str:
     return json.dumps(x, ensure_ascii=False, sort_keys=True, default=str)
 
 
+def profile_for_surface(profile, *, fields=None, extended_tools=False):
+    out = dict(profile)
+    out["measures"] = sorted(surface_measures(out.get("measures", []), profile, extended_tools))
+    allowed = surface_fields(profile, extended_tools)
+    if fields is not None:
+        allowed &= set(fields)
+    out["fields"] = [f for f in out.get("fields", []) if f in allowed]
+    if "top_values" in out:
+        out["top_values"] = {f: values for f, values in out["top_values"].items() if f in allowed}
+    if not extended_tools:
+        for key in ("attribute_values", "attribute_basis", "capabilities", "relation_checks", "rx_complement", "extended_debt"):
+            out.pop(key, None)
+        if out.get("size_basis") != "cafe_suffix":
+            out.pop("size_basis", None)
+    else:
+        for key in ("attribute_values", "attribute_basis"):
+            if key in out:
+                out[key] = {f: values for f, values in out[key].items() if f in allowed}
+    return out
+
+
 def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict],
                    comparisons: set[str] | None = None, *, structured_output: bool = False, intent=None, fields=None, extended_tools: bool = False) -> list[dict]:
-    profile = dict(sem.profile)
-    if fields is not None:
-        profile["fields"] = [f for f in profile.get("fields", []) if f in fields]
+    enabled = surface_measures(enabled, sem.profile, extended_tools)
+    profile = profile_for_surface(sem.profile, fields=fields, extended_tools=extended_tools)
     profile["recorded_measures"] = sorted(set(profile.get("measures", [])) & enabled)
     profile["measures"] = sorted(enabled)
     profile["ledger_grain"] = "ticket" if profile.get("ticket_ledger") else "order" if sem.no_items else "order_line"

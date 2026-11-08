@@ -15,9 +15,9 @@ from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
 from src.plan.intent import check_intent, extraction_messages, question_evidence, unknown_contract, validate_evidence, walk_plans
-from src.plan.json_schema import CORE_FIELDS, CORE_MEASURES, build_plan_json_schema, validate_surface
+from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_plan_json_schema, validate_surface
 from src.plan.names import NameIndex
-from src.plan.prompt import build_messages, extract_plan, repair_message
+from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message
 from src.plan.rules import enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
@@ -119,7 +119,14 @@ class PlanPipeline:
         deterministic = question_evidence(q["question"], names, sem.profile)
         if cfg.intent_source == "deterministic" or sem.status != "ok":
             return deterministic, None
-        messages = extraction_messages(q["question"], q["as_of_date"], sem.profile)
+        fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
+        visible = profile_for_surface(sem.profile, fields=fields, extended_tools=cfg.extended_tools)
+        messages = extraction_messages(q["question"], q["as_of_date"], visible)
+        if not cfg.extended_tools:
+            payload = json.loads(messages[1]["content"])
+            payload["measures"] = sorted(surface_measures(payload["measures"], sem.profile))
+            payload["groupings"] = sorted(set(payload["groupings"]) & CORE_BY)
+            messages[1]["content"] = json.dumps(payload, ensure_ascii=False)
         telemetry = _attempt(0, "intent_extraction", messages, False, 1024, 0, False)
         telemetry["output_mode"] = "bare_json"
         try:
@@ -146,11 +153,8 @@ class PlanPipeline:
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
             return rec
-        enabled = enabled_measures(self.rulebook, sem.profile)
-        fields = enabled_fields(self.rulebook, sem.profile)
-        if not cfg.extended_tools:
-            enabled &= CORE_MEASURES
-            fields &= CORE_FIELDS
+        enabled = surface_measures(enabled_measures(self.rulebook, sem.profile), sem.profile, cfg.extended_tools)
+        fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
         if not enabled:
             rec["status"] = "guarded"
             rec["errors"].append("rulebook_guard")
@@ -162,7 +166,7 @@ class PlanPipeline:
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
                                       candidates=candidates, comparisons=self.comparisons, policy=cfg.retrieval,
                                       intent=intent, allowed_businesses=cfg.allowed_example_businesses, audit=rec["example_audit"],
-                                      fields=fields, extended_tools=cfg.extended_tools)
+                                      fields=fields, extended_tools=cfg.extended_tools, profile=sem.profile)
         base_messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples,
                                        self.comparisons, structured_output=cfg.structured_output, fields=fields,
                                        extended_tools=cfg.extended_tools)
@@ -170,7 +174,7 @@ class PlanPipeline:
         response_format = None
         if cfg.structured_output:
             response_format = {"type": "json_schema", "json_schema": {"name": "plan_v4", "schema":
-                build_plan_json_schema(enabled, self.comparisons, extended_tools=cfg.extended_tools, fields=fields)}}
+                build_plan_json_schema(enabled, self.comparisons, extended_tools=cfg.extended_tools, fields=fields, profile=sem.profile)}}
         rec["messages"] = messages
         mode, thinking, max_tokens = "initial", cfg.thinking, cfg.max_tokens
         recovery_used, budget = False, None
@@ -203,7 +207,7 @@ class PlanPipeline:
                                      if not cfg.structured_output else "the reply was cut off at the token limit; return one complete bare JSON object")
                 plan = extract_plan(content, structured_output=cfg.structured_output)
                 validate(plan, enabled, self.comparisons, fields=fields)
-                validate_surface(plan, cfg.extended_tools)
+                validate_surface(plan, cfg.extended_tools, profile=sem.profile)
                 telemetry["plan_hash"] = _hash(plan)
                 # Only the engine may answer unanswerable; no nested model abstention is executable.
                 if any(leaf["type"] in {"unsupported", "unanswerable"} for _, leaf in walk_plans(plan)):

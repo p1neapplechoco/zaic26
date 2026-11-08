@@ -72,3 +72,22 @@ def test_intent_retrieval_uses_allowlist_and_known_tags_without_changing_lexical
     assert all(r["business_id"]=="discovery" for r in result) and len(result)==2
     assert pool.pick("X","target",policy="intent",allowed_businesses=("discovery",))==lexical
     assert audit[0]["known_dimensions"]==["measure","output","role"]
+
+
+def test_direct_example_retrieval_enforces_explicit_surface_without_comparison_filter():
+    rows=[{"business_id":"other","question":"X","as_of_date":"2026-06-16","plan":plan} for plan in [
+        {"type":"number","measure":"revenue","where":[{"field":"rx","value":True}]},
+        {"type":"number","measure":"revenue"}]]
+    pool=ExamplePool(rows)
+    assert pool.pick("X","target",extended_tools=False)==[rows[1]]
+    assert pool.pick("X","target",fields={"staff"})==[rows[1]]
+    assert pool.pick("X","target",extended_tools=True)==rows
+
+
+def test_cafe_size_examples_require_target_profile_evidence():
+    row={"business_id":"other","question":"X","as_of_date":"2026-06-16",
+         "plan":{"type":"number","measure":"revenue","where":[{"field":"size","value":"M"}]}}
+    pool=ExamplePool([row])
+    assert pool.pick("X","target",extended_tools=False)==[]
+    assert pool.pick("X","target",extended_tools=False,profile={"size_basis":"catalogue"})==[]
+    assert pool.pick("X","target",extended_tools=False,profile={"size_basis":"cafe_suffix"})==[row]
