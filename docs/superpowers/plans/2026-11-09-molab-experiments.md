@@ -53,4 +53,20 @@
 - [x] Add explicit named-study/experiment/cohort settings, DEV-only defaults, on-demand public download and keep-server behavior. Preserve owned processes across reruns, clean up requested servers in `finally`, and test dirty-safe `CODE_REF` branch/commit selection.
 - [x] Document one-arm, quick DEV subset, comparison queue, resume and opt-in full confirmation/submission commands. Explain identity-scoped HF paths and canonical gate.
 - [x] Validate notebook graph and run applicable existing experiment/identity/eval/submit/launch tests plus new tests.
-- [ ] Obtain independent whole-change review, resolve findings, integrate and verify repository/HF backups. Keep the completed pod study untouched.
+- [x] Obtain independent whole-change review, resolve findings, integrate and verify repository/HF backups. Keep the completed pod study untouched.
+
+## Verification
+
+The selected existing/runtime/study regression suite passed 165 tests; notebook checks passed
+27 tests. Marimo graph, CLI help and staged-source checks passed. Independent runtime,
+runner, notebook and whole-change reviews approved the result. No inference source files changed.
+
+The workflow was integrated into `main` and pulled onto the pod. Private HF backup
+`workflow_releases/542bd78436f676e3c98038baf104b3dad5d5ebaf` includes the versioned
+source and sanitized recovery copies of the completed controller cells. The exact released
+checkpoint helper passed a synthetic upload and fresh restore on Molab at HF revision
+`79ad0530f0d9af3134617f168832385a2b55325a`, without inference.
+
+The live notebook now uses the versioned cells. Its study cell is disabled pending an explicit
+next experiment. Marimo began preparation during the live migration; it was interrupted before
+any DEV prediction record was written. The completed v4 submission remains byte-for-byte unchanged.
