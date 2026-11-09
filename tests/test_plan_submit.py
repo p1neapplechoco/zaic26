@@ -61,7 +61,7 @@ def test_resume_retries_questions_lost_to_llm_errors(tmp_path, tiny_sem, FakeLLM
         submit.plan(pipe, submit.pending([q], records), PlanConfig(), records, 1)
 
     run(FakeLLM(raise_exc=ConnectionError("vllm not up")))
-    assert [s["status"] for r in read_jsonl(records) for s in r["samples"]] == ["llm_error"] * 3
+    assert [s["status"] for r in read_jsonl(records) for s in r["samples"]] == ["llm_error"] * 2
     assert read_jsonl(records)[0]["status"] == "solve_failed"
     assert read_jsonl(records)[0]["retryable"] is True
     assert "vllm not up" in read_jsonl(records)[0]["error"]

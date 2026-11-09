@@ -1,6 +1,6 @@
 from src.evaluator import normalize_string
 from src.plan.schema import PlanError
-from src.plan.semantic import Semantic, _attribute_key, _cn, _ckey, _pm, fold
+from src.plan.semantic import Semantic, _attribute_key, _cn, _ckey, _pm, _text, fold
 
 TIERS = (normalize_string, fold)
 RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SELECT DISTINCT customer_group FROM orders",
@@ -31,7 +31,11 @@ class NameIndex:
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
             item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
             item += [(alias, key) for alias, keys in sem.profile.get("item_aliases", {}).items() for key in keys]
-            pairs["job"] = [(n,k) for k,n in q("SELECT DISTINCT job_key,job FROM repair_jobs")] + [(k,k) for k, in q("SELECT DISTINCT job_key FROM repair_jobs")]
+            from src.plan.semantic_relations import _JOB_ALIASES
+            jobs = q("SELECT DISTINCT job_key,job FROM repair_jobs")
+            job_keys = {k for k, _ in jobs if k is not None}
+            pairs["job"] = ([(n, k) for k, n in jobs] + [(k, k) for k in sorted(job_keys)] +
+                            [(alias, k) for alias, k in _JOB_ALIASES.items() if k in job_keys])
             pairs["item"] = item
             pairs["customer"] = [(n, k) for k, n in q("SELECT ckey, label FROM cust_labels") if n is not None]
             ckeys = {k for (k,) in q("SELECT DISTINCT ckey FROM orders WHERE ckey IS NOT NULL")}
@@ -42,6 +46,7 @@ class NameIndex:
             con.close()
         index = cls(pairs, ckeys, pmc)
         index.staff_aliases = sem.profile.get("staff_aliases", {})
+        index.staff_codes = sem.profile.get("staff_codes", {})
         index.size_basis = sem.profile.get("size_basis")
         index.rx_complement = sem.profile.get("rx_complement", False)
         return index
@@ -82,6 +87,9 @@ class NameIndex:
                 raise PlanError(f"{field} not found: {value!r}")
             return sorted(hits)
         if field == "staff":
+            codes = getattr(self, "staff_codes", {}).get(_text(value))
+            if codes:
+                return self._one(field, value, set(codes))
             for norm in TIERS:
                 hits = {key for alias, keys in getattr(self, "staff_aliases", {}).items()
                         if norm(alias) == norm(value) for key in keys}

@@ -358,7 +358,7 @@ class _Builder:
     def require_roles(self, name, table):
         r = set(self.roles[table].values())
         required = {
-            'repair_jobs': [{'job'}], 'staff_rates': [{'staff'}, {'commission_pct'}],
+            'repair_jobs': [{'job'}], 'staff_rates': [{'staff', 'staff_id'}, {'commission_pct'}],
             'devices': [{'imei'}, {'item_id', 'item_name'}],
             'warranty_events': [{'warranty_received_at'}, {'imei'}],
             'obligations': [{'order_id'}, {'upfront', 'initial_debt'}],
@@ -497,20 +497,26 @@ class _Builder:
         identity = self.staff_identity or StaffIdentity(self.src, self.roles, self.readme)
         candidates = {}
         for row in rows:
-            staff = _text(row.get('staff'))
+            code = _text(row.get('staff_id'))
+            staff = code or _text(row.get('staff'))
             if not staff:
-                raise _Invalid('partial_values', 'missing staff name')
+                raise _Invalid('partial_values', 'missing staff identity')
             rate = _number(row.get('commission_pct'))
             if not 0 <= rate <= 100:
                 raise _Invalid('conflicting_values', 'commission percent outside 0..100')
-            canonical = identity.canonical(staff)
+            matches = identity.code_matches(code) if code else identity.matches(staff)
+            if len(matches) > 1:
+                raise _Invalid('ambiguous_key', f'ambiguous staff alias: {staff}')
+            canonical = next(iter(matches)) if matches else staff
             candidates.setdefault(canonical, set()).add(rate)
         facts = []
         for canonical in self.orders.get('staff', pd.Series(dtype=object)).dropna().unique():
-            matches = identity.matches(canonical)
+            matches = identity.code_matches(canonical) or identity.matches(canonical)
             if len(matches) > 1:
                 raise _Invalid('ambiguous_key', f'ambiguous staff alias: {canonical}')
-            values = candidates.get(identity.canonical(canonical), set())
+            # The standalone builder also accepts orders with raw staff aliases.
+            key = canonical if self.staff_identity is not None else identity.canonical(canonical)
+            values = candidates.get(key, set())
             if len(values) > 1:
                 raise _Invalid('conflicting_values', f'conflicting commission rates: {canonical}')
             if values:

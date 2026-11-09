@@ -1,0 +1,18 @@
+{
+  "base_commit": "ca5aed435c7b86fe959a61919aac7216e411aa57",
+  "scope": "catalog identities, sanctioned repair-job aliases, impossible-quorum early exit; value hints excluded",
+  "input_files": {
+    "pytest.ini": "f95ab0b1907096aac370b934c1d9cbe2f23dcd90e442d9ce91e0964b403ff95d",
+    "src/plan/names.py": "ba3acc80a0ff8b062de52ff296753e68cc488fb802841f1de33f3a19ac5e96b6",
+    "src/plan/roles.py": "6263accae34806552bc1064c513413385bdb35db36536cbc9bc069795bc96ab5",
+    "src/plan/semantic.py": "c90025f1993ba2d32b333e27ee09b278528c2ea9a3d5e4c300165eead7d1fe02",
+    "src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "tests/test_plan_auxiliary.py": "30d91d88045be80f8c85c361a4ad0bc68e3efe3cbfa7a8f74995351bbd751392",
+    "tests/test_plan_catalog_identities.py": "34607047598b1c3869589fcf14ae9f2f3e7af1c42fe8a07b49c7de40ba218027",
+    "src/plan/pipeline.py": "06b11c1eed38dc12fb214d60af5a080652740b8744010df1eff99a113951d7a3"
+  },
+  "selection_rulings": [
+    "Concurrent advisory name/value hints are excluded; names.py starts from V5 plus sanctioned present-job aliases only.",
+    "Original working tree remains untouched; this candidate is the only experiment source."
+  ]
+}

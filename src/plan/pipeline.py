@@ -311,7 +311,9 @@ class PlanPipeline:
         for i in range(n_samples):
             samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
             if cfg.early_stop and n_samples == 3 and len(samples) == 2:
-                if decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
+                # One remaining sample cannot meet quorum without a prior answer.
+                if (not any(s.get("answer") is not None for s in samples) or
+                        decide(samples, self.semantic(q["business_id"]).status)[0] is not None):
                     break
         pred, reason = decide(samples, self.semantic(q["business_id"]).status)
         features = {

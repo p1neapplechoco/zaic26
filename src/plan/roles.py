@@ -181,8 +181,8 @@ NAME_ROLES = {
     "số kỳ góp": "term_count", "góp mỗi kỳ": "monthly_amount", "ngày hạn": "due_day", "ngày trả góp": "instalment_paid_at",
     "tiền góp lần này": "instalment_pay_amount",
     "mã hóa đơn": "order_id", "mã phiếu": "payment_id", "mã nhập hàng": "import_id", "mã ncc": "supplier_id",
-    "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id",
-    "khách hàng": "customer_name", "tên khách hàng": "customer_name", "điện thoại": "phone",
+    "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id", "mã kh mua": "customer_id",
+    "khách hàng": "customer_name", "tên khách hàng": "customer_name", "khách hàng mua": "customer_name", "điện thoại": "phone",
     "thời gian": "date", "thời gian tạo": "created_at", "ngày tạo": "created_at",
     "tổng tiền hàng": "order_gross", "giảm giá": "discount", "tổng sau giảm giá": "order_total", "khách đã trả": "paid",
     "phương thức thanh toán": "payment_method", "trạng thái": "status", "kênh bán": "channel", "người bán": "staff",
@@ -190,7 +190,7 @@ NAME_ROLES = {
     "số lượng quy đổi": "qty_base", "đơn giá": "unit_price", "thành tiền": "amount", "giá vốn": "cost", "giá bán": "price",
     "giá trị": "pay_amount", "cần trả ncc": "import_total", "quy đổi": "factor", "tồn cuối kỳ": "stock",
     "nhóm hàng 3 cấp": "item_group", "nhóm khách hàng": "customer_group",
-    "kiểu khách": "customer_group", "loại khách": "customer_group", "hạng khách": "customer_group", "phân loại khách": "customer_group",
+    "kiểu khách": "customer_group", "loại khách": "customer_group", "loại khách hàng": "customer_group", "hạng khách": "customer_group", "phân loại khách": "customer_group",
     "nhóm kh": "customer_group", "đối tượng kh": "customer_type", "đối tượng khách": "customer_type",
     "người tạo": "creator", "người lập": "creator", "nguoi tao": "creator", "ca": "shift_name", "tiền mặt thu": "shift_cash", "tiền mặt ròng của ca": "shift_net", "sl": "qty",
     "tiền chi": "expense_amount", "số tiền chi": "expense_amount", "khoản chi": "expense_amount",
@@ -209,7 +209,7 @@ PLAIN_NAME_ROLES = {
     "ma don": "order_id", "ma don hang": "order_id", "ngay lap": "date", "thoi gian lap": "order_time",
     "tinh trang": "status", "tong thanh toan": "order_total", "con phai thu": "debt_left",
     "phuong thuc tt": "payment_method", "hinh thuc thanh toan": "payment_method",
-    "kenh ban hang": "channel", "ma nhan vien": "staff",
+    "kenh ban hang": "channel", "ma nhan vien": "staff", "ma nv": "staff",
     "ma hang hoa": "item_id", "ten goi": "name", "danh muc": "item_group", "don vi co so": "base_unit",
     "sl quy doi": "qty_base", "gia don vi": "unit_price", "tri gia": "amount", "chiet khau": "discount",
     "gia von luc ban": "cost", "phi van chuyen": "ship_fee", "dien giai": "note",
@@ -376,6 +376,15 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
         elif ITEM_ROLES & set(raw.values()) and not has_imp:
             for c in cols:
                 raw[c] = raw[c] or {"ghi tat": "alias_names", "loai": "item_group"}.get(_plain(c))
+        # In a standalone staff roster, the generic name belongs to the staff code.
+        if not set(raw.values()) & {"order_id", "ordered_at", "customer_id", "item_id", "item_name", "qty", "amount"}:
+            codes = [c for c in cols if raw[c] == "staff_id" or
+                     raw[c] == "staff" and _plain(c) in {"ma nhan vien", "ma nv"}]
+            names = [c for c in cols if raw[c] == "name"]
+            if len(codes) == 1:
+                raw[codes[0]] = "staff_id"
+                if len(names) == 1:
+                    raw[names[0]] = "staff"
         kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
         generic = {**GENERIC[kind], **IMPORT_GENERIC} if has_imp else GENERIC[kind]
         roles = {}

@@ -98,7 +98,7 @@ def test_changed_global_rulebook_row_makes_no_llm_call(tiny_sem, FakeLLM, tmp_pa
     p = PlanPipeline(tmp_path, {}, tiny_sem.path.parent, llm, ExamplePool.load(ROOT / "src" / "plan" / "examples.jsonl"))
     rec = p.solve(Q, PlanConfig(), {}, 3, 0.6)
     assert llm.calls == 0 and rec["prediction"] is None
-    assert [s["status"] for s in rec["samples"]] == ["guarded"] * 3
+    assert [s["status"] for s in rec["samples"]] == ["guarded"] * 2
 
 
 def test_norm_fail_makes_no_llm_call(tiny_sem_broken, FakeLLM):

@@ -1,0 +1,24 @@
+{
+  "final_pod_tests": {
+    "exit_code": 0,
+    "started_at": 1794240150.5355434,
+    "finished_at": 1794240746.6730855
+  },
+  "final_pod_test_log_sha256": "98f6ae149837cf543db5b95bf993f06128b69c5e00672960f3ab98148ffacac1",
+  "final_pod_result": "1351 passed, 2 skipped, 1 deselected, 268 warnings in 594.40s",
+  "command": "python -m pytest tests research/v5-submission/test_release.py -q",
+  "candidate_source_freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "linked_regressions": {
+    "result": "301 passed, 3 deselected in 101.84s",
+    "log_sha256": "c28035e6797d320c6942f4fe5e67b98b68a3e26e8d4873b305c1b4025539c1ad"
+  },
+  "early_stop_red_green": {
+    "red": "3 failed, 3 passed",
+    "connected_green": "48 passed, 7 deselected"
+  },
+  "coverage_notes": [
+    "Two linked exclusions required missing local corpus files; complete corpus fixtures were available for final pod suite.",
+    "One slow test excluded by existing pytest default; two skips remain explicit.",
+    "268 existing Python 3.13 fork/thread deprecation warnings; no failure."
+  ]
+}

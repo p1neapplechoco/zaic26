@@ -22,7 +22,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 25
+SEM_VERSION = 28
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -1093,6 +1093,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             "relations": relations.frames, "capabilities": relations.capabilities, "relation_checks": relations.checks,
             "payments_recorded": payments_recorded,
             "staff_aliases": staff_identity.profile(),
+            "staff_codes": staff_identity.code_profile(),
             "source_errors": pay_errors + term_errors + cat["attribute_errors"],
             "rx_complement": bool(readme.get("files") and any("rx" in roles[t].values() for t in kinds["catalog"]) and not any("rx" in e["fields"] for e in cat["attribute_errors"])),
             "size_basis": "catalogue" if "size" in cat["attribute_fields"] else "cafe_suffix" if any(re.search(r"\bca phe\b|\btra sua\b", fold(v)) for v in item_labels.values()) else None,
@@ -1455,7 +1456,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     profile["fields"] = [f for f in profile["fields"] if f not in blocked_fields]
     profile["item_aliases"] = res.get("item_aliases", {})
     profile["staff_aliases"] = res.get("staff_aliases", {})
-    profile["staff_label_basis"] = "recorded roster full name; original spelling when unmatched or ambiguous"
+    profile["staff_codes"] = res.get("staff_codes", {})
+    profile["staff_label_basis"] = "unique recorded roster full name; recorded staff code for shared names or collisions with other codes; exact code lookup; original spelling when unmatched or ambiguous"
     profile["source_identities"] = meta.get("source_identities", [])
     profile["source_bindings"] = [{"table": t["name"], "source_identities": t.get("source_identities", []),
                                   "roles": roles.get(t["name"], {})} for t in meta["tables"] if t["name"] != "calendar"]
