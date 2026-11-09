@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 
 from src.plan import schema
-from src.plan.json_schema import arg_properties, build_plan_json_schema, measure_arg_properties, surface_fields, surface_measures
+from src.plan.json_schema import arg_properties, build_plan_json_schema, decoder_ordered_plan, measure_arg_properties, surface_fields, surface_measures
 
 # Retrieval affects detailed examples only. Every enabled operation stays in the
 # index with its arguments and limits; an unfamiliar request receives all cards.
@@ -134,7 +134,7 @@ def tool_cards(enabled, *, extended_tools=False, profile=None):
     return cards
 
 
-def compact_text(question, enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None):
+def compact_text(question, enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None, structured_output=False):
     from src.plan.semantic import fold
     cards = tool_cards(enabled, extended_tools=extended_tools, profile=profile)
     normalized = fold(question)
@@ -182,6 +182,11 @@ def compact_text(question, enabled, comparisons=None, *, extended_tools=False, f
         "format": "money integer đồng half-up; percent 2dp; dates YYYY-MM-DD; names exactly from source",
     }
     dump = lambda value: json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    examples = {m: {k: cards[m][k] for k in ("arguments", "example")} for m in sorted(selected)}
+    if structured_output:
+        examples = {m: {**card, "example": decoder_ordered_plan(card["example"], extended_tools=extended_tools)}
+                    for m, card in examples.items()}
+    encoded_examples = json.dumps(examples, ensure_ascii=False, sort_keys=not structured_output, separators=(",", ":"))
     return "\n\n".join(["# Query plan DSL\nEach measure leaf requires type and measure. Optional args, where, period, by, pick, having, compare. Types number/percent/date/string/list/table/boolean. Use only enabled tools below.",
                            "## Tool index\n" + dump(index), "## Syntax\n" + dump(grammar),
-                           "## Tool cards\n" + dump({m: {k: cards[m][k] for k in ("arguments", "example")} for m in sorted(selected)})])
+                           "## Tool cards\n" + encoded_examples])

@@ -27,6 +27,7 @@ tqdm>=4.66.0
 
 # Testing & Quality
 pytest>=8.0.0
+jsonschema
 
 # Jupyter notebook
 jupyter>=1.0.0

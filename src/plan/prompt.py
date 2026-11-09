@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from src.plan.schema import PlanError
-from src.plan.json_schema import surface_fields, surface_measures
+from src.plan.json_schema import decoder_ordered_plan, surface_fields, surface_measures
 
 HEAD = ("You turn a Vietnamese business question into one JSON query plan in the DSL below. A fixed executor runs the "
         "plan over the shop's normalised data; you never see data rows, only the profile.\n\n")
@@ -267,7 +267,9 @@ def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates
     cands = "\n".join(f"- {_j(c['value'])} (in: {', '.join(c.get('where', []))})" for c in candidates) or "(none)"
     parts = ["## Business profile\n" + _j(profile), "## Name candidates\n" + cands, "## Examples"]
     for i, e in enumerate(examples, 1):
-        parts.append(f"### Example {i}\nQuestion: {e['question']}\nAs-of date: {e['as_of_date']}\n```json\n{_j(e['plan'])}\n```")
+        encoded = (json.dumps(decoder_ordered_plan(e["plan"], extended_tools=extended_tools), ensure_ascii=False, default=str)
+                   if structured_output else _j(e["plan"]))
+        parts.append(f"### Example {i}\nQuestion: {e['question']}\nAs-of date: {e['as_of_date']}\n```json\n{encoded}\n```")
     parts.append(f"## Your task\nQuestion: {question}\nAs-of date: {as_of}")
     output = OUTPUT
     if structured_output:
@@ -277,7 +279,10 @@ def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates
         parts.append("## Established intent evidence\n" + _j(intent))
     if tool_docs == "compact":
         from src.plan.tool_contracts import compact_text
-        documentation = compact_text(question, enabled, comparisons, extended_tools=extended_tools, fields=fields, profile=sem.profile)
+        documentation = compact_text(question, enabled, comparisons, extended_tools=extended_tools, fields=fields, profile=sem.profile,
+                                     structured_output=structured_output)
+        if structured_output:
+            output += "\nEmit measure-plan keys in this order: type, measure, args, where, period, by, pick, having, compare. Omit unused keys; follow the nested object order shown in the examples."
     else:
         documentation = dsl_text(enabled, comparisons, extended_tools=extended_tools)
     if source_fact_checks:

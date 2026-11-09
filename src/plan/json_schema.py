@@ -268,3 +268,45 @@ def build_decoder_json_schema(enabled, comparisons=None, *, extended_tools=False
             return [structural(value) for value in node]
         return node
     return structural(result)
+
+
+def decoder_ordered_plan(plan, *, extended_tools=False):
+    """Copy a plan in the declared object order required by native xgrammar.
+
+    Reordering examples must not relax required keys or change their semantics.
+    Argument and period orders follow the same live catalogues as the decoder.
+    """
+    orders = {
+        "plan": ("type", "measure", "args", "where", "period", "by", "pick", "having", "compare", "items", "reason", "fact"),
+        "filter": ("field", "op", "value"), "pick": ("order", "k", "output"),
+        "having": ("op", "value"), "compare": ("kind", "vs", "denom_where", "where", "direction", "periods", "other"),
+    }
+    children = {
+        "plan": {"args": "args", "where": "filter", "period": "period", "pick": "pick", "having": "having",
+                 "compare": "compare", "items": "plan"},
+        "compare": {"where": "filter", "denom_where": "filter", "periods": "period", "vs": "period", "other": "plan"},
+    }
+
+    def ordered(value, context, measure=None):
+        if isinstance(value, list):
+            return [ordered(item, context, measure) for item in value]
+        if not isinstance(value, dict):
+            return value
+        if context == "plan":
+            measure = value.get("measure")
+        if context == "args":
+            catalog = schema.MEASURES if extended_tools else CORE_MEASURES
+            keys = tuple(measure_arg_properties(measure, extended_tools)) if measure in catalog else ()
+        elif context == "period":
+            kind = value.get("kind")
+            keys = ("kind", *sorted(schema.PERIOD_KEYS.get(kind, ())))
+            if kind in {"month", "quarter"}:
+                keys += ("year",)
+        else:
+            keys = orders[context]
+        # Retain unknown keys too: presentation must never silently edit a plan.
+        keys = list(dict.fromkeys([*keys, *value]))
+        return {key: ordered(value[key], children[context][key], measure)
+                if key in children.get(context, {}) else deepcopy(value[key]) for key in keys if key in value}
+
+    return ordered(plan, "plan")
