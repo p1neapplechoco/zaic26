@@ -1,8 +1,31 @@
 # Rework v4
 
-Rework v4 addresses source loss, incomplete validation and executable coverage before changing planner behavior. The best measured public score remains **0.59200 from v3**. Implementation checks and historical-plan replays do not establish a new inference score.
+Rework v4 addresses source loss, incomplete validation and executable coverage before changing planner behavior. Its selected **`tools` preset scored 0.66100 on the public leaderboard**, reported by the owner on 2026-11-09, up from v3's 0.59200. The submission SHA256 is `566afe1f64a59500a4dcd6f76284a66cc842ca0618751f06975a36041929315c`. Public gold is unavailable; this score is owner reported.
 
 The model remains Gemma4-12B. It emits a bounded JSON plan; code owns parameterized DuckDB queries, answer formatting, at most two repairs per sample and the two-answer agreement rule. No new model, dependency or model-generated SQL/Python is introduced.
+
+For future GPU runs, use the [versioned Molab experiment workflow](MOLAB_EXPERIMENTS.md).
+It defaults to `tools` on DEV, supports named comparison arms and small cohorts, and backs up
+identity-scoped progress and source snapshots to private HF storage.
+
+## Completed GPU comparison
+
+All four arms completed the same 1,897 DEV questions across 20 businesses with matching recorded input, implementation, model, examples and runtime identities. Every arm passed the complete DEV gate without preparation or solve failures.
+
+| Preset | Correct | Wrong | Abstained | DEV PA |
+|---|---:|---:|---:|---:|
+| `source-only` | 1,835 | 18 | 44 | 0.95783 |
+| **`tools`** | **1,851** | **15** | **31** | **0.96784** |
+| `planner` | 1,835 | 19 | 43 | 0.95730 |
+| Combined `v4` | 1,836 | 19 | 42 | 0.95783 |
+
+Selection used one whole preset by DEV PA, then precision and simpler configuration. The selected `tools` arm retains legacy cutoff recovery, lexical retrieval and disabled intent checks. The combined planner treatment loses 19 net DEV points versus `tools`; these bundled arms do not isolate the individual planner changes.
+
+After selection, aggregate HOLDOUT confirmation recorded all 1,103 questions across 10 businesses: **955 correct / 56 wrong / 92 abstained**, PA **0.81505**, answered precision **0.94461**, with no infrastructure failures. HOLDOUT question records were not inspected or uploaded. The DEV-to-HOLDOUT gap remains material; this is one selected-arm confirmation, without a paired HOLDOUT treatment comparison.
+
+Public inference produced 1,000 unique predictions, including **883 attempted / 117 abstained**. The fresh official public bundle contained all 14 business folders, including `dev_004`, and public preparation had no failures. The owner-reported PA gain versus v3 is **+0.06900**, with 63 fewer abstentions; hidden public answers cannot be reconstructed as measured labels from this aggregate score.
+
+The submitted file and metadata are in `submissions/rework_v4/`. Pinned HF run revisions and comparisons are recorded in the [experiment log](EXPERIMENT_LOG.md). Local download manifests verify remote byte sizes and Git/LFS hashes; the independent artifact audit passed 17 checks. Historical-plan replay results below remain separate executor-only counterfactual evidence.
 
 ## Source and execution changes
 
@@ -115,8 +138,8 @@ Comparison uses exact manifest run IDs and the complete requested question-hash 
 
 ## Remaining checks and coverage limits
 
-Fresh inference is required to measure score, cost and throughput. Before enabling `structured_output`, probe the **full recursive schema** against the actual vLLM/Gemma stack with thinking on and off, then check procedural validation and executor behavior. HTTP payload tests alone do not prove server support. The option fails visibly on server rejection; it does not silently downgrade decoding. Target-hardware startup and total runtime must also be measured.
+Changed configurations require fresh inference to measure score, cost and throughput. The completed arms above do not test `structured_output`: before enabling it, probe the **full recursive schema** against the actual vLLM/Gemma stack with thinking on and off, then check procedural validation and executor behavior. HTTP payload tests alone do not prove server support. The option fails visibly on server rejection; it does not silently downgrade decoding. Recorded question latency does not establish startup time or official total-runtime compliance.
 
-The local public bundle has 13 business folders; `dev_004` is absent. Its questions receive visible preparation-failure abstentions until the official files are available. The selected extension batch also leaves `new_members` and `cash_in` unsupported. `active_days` supports staff/time scopes, and repeat-plate grouping supports plate only. These boundaries should remain explicit when interpreting coverage.
+The older local public bundle has 13 business folders and lacks `dev_004`; the fresh official bundle used for the submitted GPU run has all 14. Runs using the older bundle still report visible preparation-failure abstentions. The selected extension batch also leaves `new_members` and `cash_in` unsupported. `active_days` supports staff/time scopes, and repeat-plate grouping supports plate only. These boundaries should remain explicit when interpreting coverage.
 
 Recorded lots can support quantity and expiry queries while value remains unavailable. The current duplicate-lot guard keeps cost unknown if a representation records a price without a proven unit basis, even when another representation has a converted cost. It does not guess the conversion. Positive returns without recorded return dates also cannot support exact historical return timing. Repair warranty blanks remain unknown unless an explicit source convention defines them.

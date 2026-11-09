@@ -10,13 +10,17 @@
 > and [docs/EXPERIMENT_LOG.md](docs/EXPERIMENT_LOG.md) (every run, score and diagnosis).
 
 Current approach: **Gemma → validated JSON plan → fixed DuckDB templates → typed answer → agreement**.
-Rework v3 scored **0.59200** on the public leaderboard (owner reported), up from v2's **0.53300**.
-The downloaded run matches the local v3 submission byte-for-byte. See the
+Rework v4 scored **0.66100** on the public leaderboard (owner reported), up from v3's **0.59200**
+and v2's **0.53300**. The selected v4 submission uses the **`tools` preset**: DEV PA **0.96784**,
+aggregate HOLDOUT PA **0.81505**, and 117 public abstentions out of 1,000 questions.
+The downloaded run matches the local v4 submission byte-for-byte. See the
 [v3 diagnostic and performance priorities](docs/REWORK_V3_DIAGNOSTIC_2026-11-08.md) and
 [abstention tool plan](docs/REWORK_V3_ABSTENTION_TOOLS.md).
-Rework v4 implements the approved source, validation, tool and planner changes. Start with the
-[`source-only` preset and rerun guide](docs/REWORK_V4.md); tools and planner treatments are opt-in,
-and v4 has no fresh inference or leaderboard result yet.
+Rework v4 implements the approved source, validation, tool and planner changes. The
+[four-preset comparison and rerun guide](docs/REWORK_V4.md) retains `source-only` as the experimental
+control; the planner and combined `v4` presets did not beat `tools` on DEV.
+Use the [Molab experiment workflow](docs/MOLAB_EXPERIMENTS.md) for future GPU tests:
+small DEV cohorts, named comparison arms, private HF checkpoints and fresh-pod resume.
 
 ## 📁 Workspace Structure
 

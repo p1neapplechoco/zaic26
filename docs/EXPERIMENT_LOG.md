@@ -382,7 +382,7 @@ Recommended order: source completeness/binding and visible failures, a source-on
 separate cutoff/JSON/intent/retrieval experiments and small debt/catalogue/industry capability batches.
 Reproducible audits and isolated replays pass; production code, raw inputs and submissions are unchanged.
 
-## Rework v4 — approved implementation, no fresh inference score
+## Rework v4 — approved implementation and offline verification (2026-11-08)
 
 The owner approved the v3 diagnostic's source, validation, capability and planner work. V4 repairs dotted
 monthly sheets and verified filename bindings, bounds metadata requests and persists their failures, and
@@ -459,7 +459,66 @@ source paths/hashes match. `sources_match_historical` remains false. The audit r
 no source files were renamed or modified by this implementation. Replay summaries, details and
 independent audits are preserved in `outputs/rework_v4/verification/`.
 
-The best reported public PA remains **0.59200 from v3**. No new end-to-end inference, target-GPU
-throughput or full-schema server compatibility result is claimed. Historical-plan replay is explicitly
-counterfactual. Local `dev_004` raw files remain absent; preparation reports that boundary rather than
-manufacturing data. Historical submissions and raw source inputs are preserved.
+At this offline checkpoint, the best reported public PA was **0.59200 from v3**. No new end-to-end
+inference, target-GPU throughput or full-schema server compatibility result was claimed. Historical-plan
+replay is explicitly counterfactual. The local public bundle lacked `dev_004`; preparation reported that
+boundary rather than manufacturing data. Historical submissions and raw source inputs were preserved.
+
+## Rework v4 — completed GPU comparison and public PA 0.66100 (2026-11-09)
+
+The owner reported **public PA 0.66100** for `submissions/rework_v4/submission.jsonl`, an absolute
+gain of **0.06900** over v3's 0.59200. This file uses the **`tools` preset**, selected from four completed
+DEV arms; the combined `v4` preset was not selected. Public gold is unavailable, so the leaderboard
+score is recorded as owner reported and public correct/wrong counts are not presented as measured.
+
+| Preset | Correct | Wrong | Abstained | DEV PA | Pinned HF revision |
+|---|---:|---:|---:|---:|---|
+| `source-only` | 1,835 | 18 | 44 | 0.95783 | `8550b9ba6c3e085fbc2ac487799e7761f4dd3c4a` |
+| **`tools`** | **1,851** | **15** | **31** | **0.96784** | `f95d303e824ee5720e647fcb36e6fdf4d5ff4dda` |
+| `planner` | 1,835 | 19 | 43 | 0.95730 | `74631e2cfbd657366e272e7fbc3005aaf4f3f3cc` |
+| Combined `v4` | 1,836 | 19 | 42 | 0.95783 | `fe20c4be9db1c5de856ddd431b25854d5c0e1419` |
+
+Repos are `pineapplechoco/zaic26-molab-plan` for source-only and
+`pineapplechoco/zaic26-molab-plan-v4-{tools,planner,v4}` for the other arms. The combined arm's repo
+therefore ends in `-v4-v4`. Each arm has 1,897/1,897 questions and 20/20 prepared DEV businesses,
+with no missing records or preparation/solve failures. Full identity/config gates pass: all 93 source
+hashes, 50 implementation hashes and recorded model/example/runtime identities match across arms;
+only treatment configuration changes. Installed serving versions were captured separately on the pod.
+
+Tools gains 19 net DEV points over source-only. Planner alone loses one; combined v4 loses 19 versus
+tools. The latter creates 23 previously correct regressions, of which 18 retain a correct actual
+candidate, and raises selector regret from 14 to 24. Cutoff events change 83→86 and mean question
+latency 55.13→54.81 seconds. These bundled comparisons do not isolate the effect of each planner
+option or establish a business-held-out treatment effect.
+
+Selection used full DEV PA, then precision and simpler preset, without per-question stitching. The
+selected tools arm completed aggregate HOLDOUT confirmation: **N=1,103, 955 correct / 56 wrong /
+92 abstained, PA 0.81505, precision 0.94461**, with all 10 businesses prepared and no infrastructure
+failures. Only aggregate HOLDOUT summaries were inspected and uploaded; question records remain
+local to the pod. The gap from DEV remains substantial, and no paired HOLDOUT control was run.
+
+Public inference used a fresh official bundle containing all 14 business folders, including `dev_004`.
+It completed 1,000 unique IDs without preparation/solve failures: **883 attempted / 117 abstained**,
+compared with v3's 820 attempted / 180 abstained. Coverage rises 82.0%→88.3% and abstentions fall
+by 63. Public gold and per-question correctness remain unavailable; the public score gain cannot be
+attributed separately to source completeness, tools or other shared corrections.
+
+Submission SHA256: `566afe1f64a59500a4dcd6f76284a66cc842ca0618751f06975a36041929315c`.
+Downloaded records/manifests and submission bytes match pinned HF sizes and Git/LFS digests. The
+independent final artifact audit passed 17 checks. All 1,000 public logs and resumable public records
+are backed up in the private tools repo; HOLDOUT backups contain aggregates only. Four-arm paired
+reports, identity evidence and final verification are backed up under `completed_study_review/` in
+that repo. Historical submitted JSONL files remain unchanged.
+
+## Molab experiment workflow (2026-11-09)
+
+Future runs use the [versioned notebook and study runner](MOLAB_EXPERIMENTS.md), with a
+`tools` DEV-only default, small fixed DEV cohorts, isolated named arms, explicit source
+branch/commit selection and a reusable model server. Private HF checkpoints run during
+inference and include recoverable source snapshots; exact identities restore DEV/public
+progress on a fresh pod. Full DEV and optional aggregate HOLDOUT gates precede public work.
+
+The selected regression suite passed 165 tests, notebook lifecycle/bootstrap checks passed
+27 tests, and marimo graph/CLI checks passed. An actual Molab-to-private-HF upload and
+fresh restore passed without inference. Independent review approved the workflow.
+These changes preserve inference code and the submitted v4 bytes; they establish no new score.
