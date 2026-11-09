@@ -17,7 +17,7 @@
     "connected_green": "48 passed, 7 deselected"
   },
   "coverage_notes": [
-    "Two linked exclusions required missing local corpus files; complete corpus fixtures were available for final pod suite.",
+    "Three linked cases were excluded because local corpus fixtures were incomplete; the final pod suite used complete corpus fixtures.",
     "One slow test excluded by existing pytest default; two skips remain explicit.",
     "268 existing Python 3.13 fork/thread deprecation warnings; no failure."
   ],

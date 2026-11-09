@@ -1,0 +1,15 @@
+{
+  "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+  "type": "model",
+  "revision": "42cd601c1335f8d0df95db44f6de22730f59e1f7",
+  "prefix": "studies/v6-newpod-5a73e154/analysis",
+  "artifacts": {
+    "dev-gate.json": "f9925b1f1bef9575212743d6ecb60a8cbedc31ebb8b561ce023bb59607834c26",
+    "dev-diagnostics.json": "3a92d4280d6afa8774f495967cb1df45da534bc5557db3856e5e9880cf57e9e7",
+    "diagnostic.exit.json": "9f6bfafe28fc6fd877a27cdce6dd94f35e8353249c558b8a85a595e43bf83ef4",
+    "dev-mechanisms-summary.json": "beba133fc8e714d57aa26289257b208ab25eb98a80f3b7b39ab8c4d7e0d8aba7",
+    "catalog-audit-summary.json": "95eff81633c2d743b78b7251ffbce525157ed60b9c50d0c6de64f3c79a597faf",
+    "raw-db-confirmation-seed.json": "604019197e22c427d676e1af842822e08cd0a8aba35544da46e0d7681512b79a",
+    "candidate-readiness.json": "544763bd3ae6344be8d4ec55c94b81fa26b97679d8b25f198ad69bbfd4ba384c"
+  }
+}

@@ -1,0 +1,68 @@
+# V6 evaluation on the new Molab pod
+
+Status: the frozen candidate won full DEV by six net points. Fresh aggregate confirmation on the reused split is running. No new public submission has been promoted yet.
+
+The reference is the V5 file with user-reported leaderboard score **0.674**, SHA256 `c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e`. This score is supplied by the user, not reproduced by local scoring.
+
+## What changed
+
+- Recognize recorded customer catalog headers and attach customer groups by their recorded IDs.
+- Bind staff codes to roster identities. Keep different employees separate when their names match, their names overlap other codes, or roster names conflict. Block ambiguous commission rates.
+- Resolve existing repair-job aliases only when their canonical job occurs in the source.
+- Stop a three-sample solve after two samples without answers, because one remaining answer cannot meet the two-vote quorum. This preserves the vote for those saved samples; infrastructure retry status and fresh inference can differ.
+
+The six implementation files, complete before/after hashes, model revision and scope are in [source-freeze.json](source-freeze.json). Production examples and configuration stay fixed. Concurrent name/value hints, the public diagnostic reference parser and the optional teaching pool are excluded.
+
+## Verified behavior
+
+The final full Molab command `python -m pytest tests research/v5-submission/test_release.py -q` returned **1,351 passed, 2 skipped, 1 deselected** in 594.40 seconds. The excluded test uses the existing `slow` marker. The 268 warnings concern Python 3.13 forking from a process with threads. The phase driver separately passed 20 synthetic checks on Molab and the local project environment. See [readiness.json](readiness.json).
+
+A source-only comparison of the released public catalogs used separate SEM25/SEM28 caches, no LLM and no answer labels:
+
+| Released business | Orders with a customer group, V5 | Candidate | Recorded customer IDs | Groups |
+|---|---:|---:|---:|---:|
+| `dev_003` | 0 | 37,849 | 220 | 3 |
+| `dev_006` | 0 | 22,633 | 320 | 3 |
+
+Order counts, distinct IDs, totals, per-order money hashes and line-money hashes match between implementations. In `dev_006`, all three exact staff codes and their full names select the same source-backed staff totals in six explicit checks. These establish data binding improvements, not public answer accuracy.
+
+The independently verified [audit summary](catalog-audit-summary.json) records the source hashes, conservation checks, worker hashes and private backup receipt for the full audit.
+
+Remaining source/tool limits: `customer_type` is recognized during role inference but is not exposed by the semantic/query schema; neither audited business has commission-rate data; `dev_003` has staff codes without roster names. Null customer groups in these two sources are exactly walk-ins. Missing source facts remain unsupported.
+
+## Evaluation protocol
+
+V5 control commit: `ca5aed435c7b86fe959a61919aac7216e411aa57`. Candidate implementation commit: `65c7b77404f333c4a655baba6ef4478887815434`, pushed on `work/v6-newpod`.
+
+The pod candidate started as a V5 clone with the frozen patch applied, so its native provenance records the baseline Git HEAD and a dirty tree. Run identities and native code snapshots bind the actual implementation bytes; all 53 source-file hashes match the committed candidate. The live notebook retains baseline imports and launches candidate processes separately.
+
+Both arms use the pinned Gemma model/tokenizer revision `43c9d014b231474fa7212dbb48a762566c2b255d`, context 32,768, workers 64, tools plus legacy planner, three seeded samples, temperature 0.6, 4,096 completion tokens and two repairs. Each implementation runs in a fresh subprocess on Molab. Separate semantic caches prevent stale source bindings. Raw DB reuse is restricted to unchanged importer output.
+
+Full DEV has 1,897 questions across 20 businesses. Selection ranks integer correct-minus-wrong, answered precision, then lower fully known completion-token cost. Unknown or equal cost retains control on a preceding tie. Completeness, identities, configuration, source scope and zero infrastructure failures are mandatory. [dev_gate.py](dev_gate.py) recomputes scores and verifies these conditions.
+
+Both fresh DEV runs completed all questions with zero preparation, solving or transport failures:
+
+| Arm | Correct | Wrong | Abstained | Net points | PA | Answered precision | Completion tokens |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| V5 control | 1,848 | 18 | 31 | 1,830 | 0.964681 | 0.990354 | 2,915,450 |
+| Frozen V6 | 1,851 | 15 | 31 | 1,836 | 0.967844 | 0.991961 | 2,768,529 |
+
+V6 won by **6 net points**, or **0.3163 PA percentage points**, using **5.0394% fewer completion tokens**. Coverage stayed 98.3658%. Planner calls fell from 4,076 to 4,025; repairs from 222 to 194. These are observed token/call differences, not dollar or isolated wall-time savings. The [DEV gate](evidence/dev-gate.json) verifies configuration, source scope, input/runtime identities, recomputed scores and fully known completion usage.
+
+Across paired questions, 16 outcomes improved and 11 worsened: 8 wrong-to-correct, 5 abstain-to-correct and 3 wrong-to-abstain, offset by 7 correct-to-wrong, 3 correct-to-abstain and 1 abstain-to-wrong. Gained points total 24 and lost points total 18. The gain is not six independently fixed questions.
+
+The exploratory paired business bootstrap gives a 95% PA-difference interval of **−0.495 to +1.319 percentage points**. It includes zero. This single run does not establish a statistically reliable accuracy improvement or a causal effect of an individual feature. Changed staff profile metadata also changes model prompts; the source bundle and resulting generated plans must be evaluated together.
+
+The [sanitized diagnostics](evidence/dev-diagnostics.json) show 31 remaining abstentions: 23 all-failed and 8 without agreement. Forty-three questions encountered a completion-token cutoff. Regressions include output-shape and measure changes, an omitted explicit base unit, schema failures and cutoffs. Selector-regret statistics are censored by the new early exit and cannot be interpreted as a selector-quality improvement.
+
+The independent [mechanism audit](evidence/dev-mechanisms-summary.json) found that all 1,897 first-sample initial prompt hashes changed. New `staff_codes` and changed `staff_label_basis` survive the serialized profile. Neither arm had a DEV `job not found` error, and none of the improved-to-correct DEV plans used a job filter. This run therefore provides no direct demonstration that job aliases caused the accuracy gain. Alias behavior is covered by regression tests; customer/staff catalog bindings are covered by the separate real-source audit.
+
+An isolated replay of the **same saved control samples** confirms the early-exit efficiency mechanism: 23 third samples, 42 planner calls and **85,970 completion tokens (2.9488%)** can be removed while preserving every final prediction. This replay cannot measure fresh decoding or infrastructure-retry changes. It also censors four correct third candidates that could not win quorum; apparent selector regret drops from 16 to 12 through censoring alone. The fresh cross-arm change from 16 to 7 is not evidence of a better selector.
+
+A DEV winner must then pass aggregate confirmation on the **reused** 1,103-question split, with precision at least 0.90 and net points no lower than the fresh control. This split has been evaluated before and a separate quarantined diagnostic parser used its labels. It is not unseen evaluation. The production candidate does not use that parser or its derived teaching examples.
+
+Only a confirmed winner may generate a 1,000-row public file. The existing V5 file is retained if either selection gate fails. Official leaderboard upload remains manual. [advance.py](advance.py) enforces this sequence, source immutability, private backups and typed public-file validation.
+
+[diagnose.py](diagnose.py) reuses the existing sanitized DEV diagnostics for gained/lost answers, abstentions, repair errors, token cutoffs and calls. Its paired business bootstrap is exploratory: one decoding pair cannot establish each change's causal effect or quantify model decoding variation. Overlapping source preparation, tests and audits also prevent a clean wall-time comparison.
+
+The live notebook displays progress and gated downloads; its reusable cell bodies are in [notebook_dashboard.py](notebook_dashboard.py). No notebook credentials are included in repository artifacts.

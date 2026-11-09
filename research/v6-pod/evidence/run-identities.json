@@ -1,0 +1,168 @@
+{
+  "control": {
+    "run_id": "06295abbc68faed9e4fdc19f2df977ca417220a7f60b5c192e69a6c8ecd6952e",
+    "model": {
+      "endpoint": "http://localhost:8000/v1",
+      "local_files": null,
+      "requested": "gemma-43c9d014b231-43c9d014b231",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "served": {
+        "id": "gemma-43c9d014b231-43c9d014b231",
+        "parent": null,
+        "root": "google/gemma-4-12B-it"
+      },
+      "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+    },
+    "runtime": {
+      "MAX_MODEL_LEN": "32768",
+      "TENSOR_PARALLEL_SIZE": null,
+      "VLLM_ATTENTION_BACKEND": null,
+      "workers": 64
+    },
+    "config": {
+      "allowed_example_businesses": null,
+      "cutoff_recovery": "legacy",
+      "early_stop": true,
+      "extended_tools": true,
+      "intent_checks": false,
+      "intent_source": "deterministic",
+      "max_repairs": 2,
+      "max_tokens": 4096,
+      "n_examples": 2,
+      "n_samples": 3,
+      "retrieval": "lexical",
+      "source_fact_checks": false,
+      "structured_output": false,
+      "temperature": 0.6,
+      "thinking": true,
+      "tool_docs": "legacy"
+    },
+    "examples": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "business_ids": [
+      "biz_102",
+      "biz_103",
+      "biz_105",
+      "biz_106",
+      "biz_107",
+      "biz_108",
+      "biz_109",
+      "biz_110",
+      "biz_111",
+      "biz_112",
+      "biz_113",
+      "biz_114",
+      "biz_116",
+      "biz_117",
+      "biz_118",
+      "biz_125",
+      "biz_126",
+      "biz_127",
+      "biz_128",
+      "biz_130"
+    ],
+    "questions": 1897,
+    "questions_digest": "259f2ede2db0f57253ed109d556c42b5eaa4f84110c48a3c48901ad9572a6768",
+    "source_files_digest": "0b462faed1322b4d1bd2372b0f01823eaa6ea77325521c8ae51238d86cd74175",
+    "implementation_digest": "b48d1af73091df481fb20f99cfcd5f4cacfb9eb1016ab8185d52206445f2cb39",
+    "manifest_sha256": "d96a56a801a69a47ae9cee27f23f3e009620840e39f29c15b92ca1d2c511be8b",
+    "validation_sha256": "10d74f46713ff18b4d3cb61306a3ca59416717907053e6135c0e1fd35fd823e2",
+    "code_snapshot_sha256": "44cbd5a4854e7aa5b87318e652bc724c35d92fcbb93981d24ffdaf95c46ac234",
+    "provenance": {
+      "git_commit": "ca5aed435c7b86fe959a61919aac7216e411aa57",
+      "git_dirty": false,
+      "helpers": {
+        "molab_study.py": "8aeb3c0cf0eeaf00f575c02267e7585be3cee8878816ddfb3b897cc766090dcd",
+        "molab_runtime.py": "dafc3a5e0b65b24704a5bc247eb08d163dc29bc96d444064ea61c0922f0a703c"
+      },
+      "packages": {
+        "pandas": "3.0.3",
+        "huggingface-hub": "2.4.0",
+        "openai": "3.19.1",
+        "duckdb": "1.5.4"
+      }
+    }
+  },
+  "candidate": {
+    "run_id": "448af9fd64dc5402c42cf3f5e3890fc4abab50f0dc4197f43f149c0dcebf6a5c",
+    "model": {
+      "endpoint": "http://localhost:8000/v1",
+      "local_files": null,
+      "requested": "gemma-43c9d014b231-43c9d014b231",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "served": {
+        "id": "gemma-43c9d014b231-43c9d014b231",
+        "parent": null,
+        "root": "google/gemma-4-12B-it"
+      },
+      "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+    },
+    "runtime": {
+      "MAX_MODEL_LEN": "32768",
+      "TENSOR_PARALLEL_SIZE": null,
+      "VLLM_ATTENTION_BACKEND": null,
+      "workers": 64
+    },
+    "config": {
+      "allowed_example_businesses": null,
+      "cutoff_recovery": "legacy",
+      "early_stop": true,
+      "extended_tools": true,
+      "intent_checks": false,
+      "intent_source": "deterministic",
+      "max_repairs": 2,
+      "max_tokens": 4096,
+      "n_examples": 2,
+      "n_samples": 3,
+      "retrieval": "lexical",
+      "source_fact_checks": false,
+      "structured_output": false,
+      "temperature": 0.6,
+      "thinking": true,
+      "tool_docs": "legacy"
+    },
+    "examples": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "business_ids": [
+      "biz_102",
+      "biz_103",
+      "biz_105",
+      "biz_106",
+      "biz_107",
+      "biz_108",
+      "biz_109",
+      "biz_110",
+      "biz_111",
+      "biz_112",
+      "biz_113",
+      "biz_114",
+      "biz_116",
+      "biz_117",
+      "biz_118",
+      "biz_125",
+      "biz_126",
+      "biz_127",
+      "biz_128",
+      "biz_130"
+    ],
+    "questions": 1897,
+    "questions_digest": "259f2ede2db0f57253ed109d556c42b5eaa4f84110c48a3c48901ad9572a6768",
+    "source_files_digest": "0b462faed1322b4d1bd2372b0f01823eaa6ea77325521c8ae51238d86cd74175",
+    "implementation_digest": "ee46de0794de950caf28e9b15f9a7330a5c5f1d36ad1ad1b61d8fb092a48c1b0",
+    "manifest_sha256": "4a00cce87a0cc2dc494646ab40bf1fb885465276ac9e76d9b34aefdd776bdfac",
+    "validation_sha256": "5477ce1d497f75bf83bd02e7df0b08ae98c06023d54047ca12b6ae96bbbe302d",
+    "code_snapshot_sha256": "d57059cd772d590982548d4dc996fff9d721bf5b19e5a4a845fc2388d26e7de0",
+    "provenance": {
+      "git_commit": "ca5aed435c7b86fe959a61919aac7216e411aa57",
+      "git_dirty": true,
+      "helpers": {
+        "molab_study.py": "8aeb3c0cf0eeaf00f575c02267e7585be3cee8878816ddfb3b897cc766090dcd",
+        "molab_runtime.py": "dafc3a5e0b65b24704a5bc247eb08d163dc29bc96d444064ea61c0922f0a703c"
+      },
+      "packages": {
+        "pandas": "3.0.3",
+        "huggingface-hub": "2.4.0",
+        "openai": "3.19.1",
+        "duckdb": "1.5.4"
+      }
+    }
+  }
+}

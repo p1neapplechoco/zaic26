@@ -1,0 +1,189 @@
+{
+  "status": "complete",
+  "interpretation": "Source-only preparation audit of released public data; no model calls, labels or reference-answer accuracy assessment.",
+  "semantic_versions": {
+    "control": 25,
+    "candidate": 28
+  },
+  "source_freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "source_files": {
+    "data/dev_003/BanHang_PhieuThu.xlsx": "2854c67c6d37b24d6c9be4768b9716c3a1b09933812b13ebd4bf0c315cb507cb",
+    "data/dev_003/BanHang_TongHop_2025.xlsx": "3ad16d5df3e1cb6e615f34c26cc1d53886160fae5279eb5c94fbe860f0ce4692",
+    "data/dev_003/BanHang_TongHop_2026.xlsx": "dd7bfee7e257979b1c6de4244f44c34808e7b796fa65dc90ca64875ca012deb2",
+    "data/dev_003/BaoCaoCa.xlsx": "eaa36568f825f8e3c77f3b5f4d37f0c4f481b4aa7b259b196a3164c748dbaa62",
+    "data/dev_003/README.md": "8d45483cea461c3dd2d95c284ce75dd140dee5d06c2712ed549a0a442c09dc13",
+    "data/dev_003/SoTay_ChiPhi.xlsx": "2124e39b01f296157340dbe980aa8fd212f82c5c186c6a5a29a16e4b6e0fb938",
+    "data/dev_003/SoTay_NhapHang.xlsx": "78a483c0ddf3d2a1ed9d28267e6dd89c209d6ebb07bbacb67301cb2565bb0fd3",
+    "data/dev_003/ton_kho.csv": "fce05d26d7d30b5fa58194de740f3ad89f0853028709dcbc58cde489d86cfe4f",
+    "data/dev_006/README.md": "4fdcfdb174b0f28d0473e7ca870d8be34f8e754a99c7fc99ef441520c7729040",
+    "data/dev_006/pos.sqlite": "6602bc3d75368904fd52fcd6785aeb4c6ce0f694aef2ed50eea80a13f42a6740"
+  },
+  "raw_db_seed_policy": "Raw DB and raw metadata only; semantic and role metadata rebuilt independently.",
+  "known_gaps": {
+    "dev_003": {
+      "customer_type_bound_in_catalog_roles": true,
+      "customer_type_supported_field": false,
+      "staff_rates_capability": {
+        "status": "absent",
+        "reason": null,
+        "sources": [],
+        "rows": 0,
+        "valid_rows": 0,
+        "null_rows": 0,
+        "date_range": [
+          null,
+          null
+        ]
+      },
+      "null_customer_group_orders": 24990,
+      "null_group_identity_counts": {
+        "null_group_orders": 24990,
+        "walk_in_orders": 24990,
+        "non_null_customer_keys": 0
+      },
+      "interpretation": "Null groups are source-backed walk-ins without customer keys. Customer type remains unsupported; absent commissions and absent roster names are not invented."
+    },
+    "dev_006": {
+      "customer_type_bound_in_catalog_roles": false,
+      "customer_type_supported_field": false,
+      "staff_rates_capability": {
+        "status": "absent",
+        "reason": null,
+        "sources": [],
+        "rows": 0,
+        "valid_rows": 0,
+        "null_rows": 0,
+        "date_range": [
+          null,
+          null
+        ]
+      },
+      "null_customer_group_orders": 15200,
+      "null_group_identity_counts": {
+        "null_group_orders": 15200,
+        "walk_in_orders": 15200,
+        "non_null_customer_keys": 0
+      },
+      "interpretation": "Null groups are source-backed walk-ins without customer keys. Customer type remains unsupported; absent commissions and absent roster names are not invented."
+    }
+  },
+  "staff_lookup_raw_money_conservation": {
+    "NV001": {
+      "code": true,
+      "full_name": true
+    },
+    "NV002": {
+      "code": true,
+      "full_name": true
+    },
+    "NV003": {
+      "code": true,
+      "full_name": true
+    }
+  },
+  "audit_workers_sha256": {
+    "worker.py": "b051b60f34f879bda905adc3b976be94d619185634265662358c57c25a831be3",
+    "runner.py": "3c201fb801f795f7a8c9d0fc087fa16d68e2656b0ae313c520ff8bcf2936218a",
+    "lookup-worker.py": "777d2ca86d14e12a837eb0525fafcc4d42fb79be8395d7ce183f16ed8a2a15f7",
+    "finalize.py": "50e4247e198e5e9de566221fb72b2146ad60a414b95d89fbd5e2c9358c41504d"
+  },
+  "full_report_sha256": "ccca72aa3d54d2b146c1707b7871fe3ab465902663770a7171d37a26cdd1cfd5",
+  "private_backup": {
+    "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+    "type": "model",
+    "revision": "476b6c6765fa8290ef929731d32a7370bc40c351",
+    "prefix": "studies/v6-newpod-5a73e154/catalog-audit"
+  },
+  "businesses": {
+    "dev_003": {
+      "money_integrity": {
+        "orders": true,
+        "distinct_orders": true,
+        "order_money": true,
+        "counted_order_money": true,
+        "orders_hash": true,
+        "line_money_hash": true
+      },
+      "line_integrity_equal": true,
+      "added_fields": [
+        "customer_group"
+      ],
+      "removed_fields": [],
+      "control": {
+        "status": "ok",
+        "orders": 62839,
+        "lines": 100210,
+        "orders_with_customer_group": 0,
+        "non_null_customer_groups": []
+      },
+      "candidate": {
+        "status": "ok",
+        "orders": 62839,
+        "lines": 100210,
+        "orders_with_customer_group": 37849,
+        "non_null_customer_groups": [
+          {
+            "customer_group": "lẻ",
+            "orders": 23608,
+            "customers": 137
+          },
+          {
+            "customer_group": "sỉ",
+            "orders": 2934,
+            "customers": 17
+          },
+          {
+            "customer_group": "thân thiết",
+            "orders": 11307,
+            "customers": 66
+          }
+        ]
+      }
+    },
+    "dev_006": {
+      "money_integrity": {
+        "orders": true,
+        "distinct_orders": true,
+        "order_money": true,
+        "counted_order_money": true,
+        "orders_hash": true,
+        "line_money_hash": true
+      },
+      "line_integrity_equal": true,
+      "added_fields": [
+        "customer_group"
+      ],
+      "removed_fields": [],
+      "control": {
+        "status": "ok",
+        "orders": 37833,
+        "lines": 71061,
+        "orders_with_customer_group": 0,
+        "non_null_customer_groups": []
+      },
+      "candidate": {
+        "status": "ok",
+        "orders": 37833,
+        "lines": 71061,
+        "orders_with_customer_group": 22633,
+        "non_null_customer_groups": [
+          {
+            "customer_group": "lẻ",
+            "orders": 13277,
+            "customers": 187
+          },
+          {
+            "customer_group": "sỉ",
+            "orders": 2742,
+            "customers": 39
+          },
+          {
+            "customer_group": "thân thiết",
+            "orders": 6614,
+            "customers": 94
+          }
+        ]
+      }
+    }
+  }
+}

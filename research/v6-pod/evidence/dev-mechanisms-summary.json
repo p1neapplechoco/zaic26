@@ -1,0 +1,262 @@
+{
+  "scope": "Completed DEV only; no raw HOLDOUT/public labels or model calls. Saved-plan replays use immutable semantic caches.",
+  "source_freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "dev_gate_sha256": "f9925b1f1bef9575212743d6ecb60a8cbedc31ebb8b561ce023bb59607834c26",
+  "dev_records_sha256": {
+    "control": "e0bc3787a440323c5eb6a7270c164b2c78564587e5982dafb61cb7381112d5f9",
+    "candidate": "a09cb89622ac46b2563c9deed1b5463d38162d45c408f9fd306657da0a9f206f"
+  },
+  "transitions": {
+    "C->C": 1838,
+    "C->W": 7,
+    "A->A": 25,
+    "W->W": 7,
+    "W->A": 3,
+    "A->C": 5,
+    "W->C": 8,
+    "C->A": 3,
+    "A->W": 1
+  },
+  "job_alias_same_initial_plan_evidence": [],
+  "counterfactual_early_stop_on_control": {
+    "eligible_questions": 23,
+    "predictions_preserved": true,
+    "third_planner_calls_removed": 42,
+    "third_completion_tokens_removed": 85970,
+    "selector_regret_before": 16,
+    "selector_regret_after_censoring_only": 12,
+    "correct_third_candidates_censored": 4
+  },
+  "selector_regret_interpretation": "16 to 7 across arms is not a selector-quality ablation: early stopping censors third samples that cannot win quorum. The matched control replay quantifies censoring without new model outputs.",
+  "fixed_plan_replay": {
+    "plans_replayed_per_arm": 0,
+    "control_error_candidate_success": [],
+    "unique_questions_with_conditional_execution_fix": 0,
+    "interpretation": "Conditional execution evidence for the same saved plan. This does not isolate the end-to-end causal effect on stochastic generation or attribute the whole net-score change."
+  },
+  "worker_sha256": "f4da39dcaf796eb1b24b78add7d38c5b5347d5cbcdc0b2c52aae78942679bdb2",
+  "generated_at": 1794244180.5006006,
+  "prompt_profile_observations": {
+    "first_sample_initial_requests_with_both_hashes": 1897,
+    "identical_first_sample_initial_message_hashes": 0,
+    "different_first_sample_initial_message_hashes": 1897,
+    "per_business_raw_profile_key_differences": {
+      "biz_102": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_103": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_105": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_106": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_107": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_108": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_109": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_110": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_111": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_112": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_113": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_114": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_116": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_117": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_118": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_125": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_126": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_127": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_128": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      },
+      "biz_130": {
+        "added_keys": [
+          "staff_codes"
+        ],
+        "removed_keys": [],
+        "changed_common_keys": [
+          "staff_label_basis"
+        ]
+      }
+    },
+    "job_not_found_error_events_all_DEV": {
+      "control": 0,
+      "candidate": 0
+    },
+    "code_observation": "profile_for_surface starts with dict(profile); staff_codes and staff_label_basis survive into the serialized business profile.",
+    "interpretation": "Prompt-metadata changes are part of the frozen bundle. The observed planning changes cannot be attributed solely to execution lookup fixes, early stopping, or scheduling stochasticity."
+  },
+  "regression_summary": {
+    "questions": 11,
+    "transitions": {
+      "C->W": 7,
+      "C->A": 3,
+      "A->W": 1
+    },
+    "overlapping_saved_plan_change_counts": {
+      "changed_args": 5,
+      "changed_by": 5,
+      "changed_pick": 5,
+      "changed_having": 1,
+      "changed_type": 7,
+      "changed_measure": 6,
+      "changed_period": 4,
+      "changed_items": 3,
+      "changed_where": 4,
+      "changed_compare": 2,
+      "base_unit_removed": 1
+    },
+    "interpretation": "Plan-shape and error-template differences are descriptive, overlapping observations. Empty shapes mean there was no qualifying saved winning plan; they do not by themselves establish measure drift."
+  },
+  "context_worker_sha256": "5c5cc6017d5154973c2d83c570aa9289145a37a0c5efaf92d2a1a5fa17301ce6",
+  "full_report_sha256": "6c96d85dce0ed42f99d02850af751122538670f785d3657327d431d3abedcae7",
+  "private_backup": {
+    "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+    "type": "model",
+    "revision": "891209b3daa9273c0d4714291adf3b9c0b8743d5",
+    "prefix": "studies/v6-newpod-5a73e154/dev-mechanisms"
+  }
+}
