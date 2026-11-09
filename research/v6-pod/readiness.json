@@ -20,5 +20,12 @@
     "Two linked exclusions required missing local corpus files; complete corpus fixtures were available for final pod suite.",
     "One slow test excluded by existing pytest default; two skips remain explicit.",
     "268 existing Python 3.13 fork/thread deprecation warnings; no failure."
-  ]
+  ],
+  "phase_driver_checks": {
+    "command": "python research/v6-pod/test_advance.py",
+    "result": "20 passed on local project venv and Molab",
+    "driver_sha256": "9fe41e81b214bc8418a64e8689fc3808b71056ae96c1f362da40a4363a829797",
+    "tests_sha256": "be4cfac66589ca79f889298affb5cd578f05e778fd718f11840015fff9dc6216",
+    "scope": "source/model mutation, duplicate ownership, stale receipt, missing/infra/malformed results, confirmation regression, backup failure, typed public validation"
+  }
 }
