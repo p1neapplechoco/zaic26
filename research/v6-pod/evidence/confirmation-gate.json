@@ -1,0 +1,76 @@
+{
+  "public_authorized": true,
+  "freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "aggregates": {
+    "control": {
+      "n": 1103,
+      "correct": 959,
+      "wrong": 50,
+      "abstained": 94,
+      "missing": 0,
+      "prepare_failed": 0,
+      "solve_failed": 0,
+      "PA": 0.8241160471441523,
+      "precision": 0.9504459861248761,
+      "coverage": 0.914777878513146
+    },
+    "candidate": {
+      "n": 1103,
+      "correct": 963,
+      "wrong": 49,
+      "abstained": 91,
+      "missing": 0,
+      "prepare_failed": 0,
+      "solve_failed": 0,
+      "PA": 0.828649138712602,
+      "precision": 0.9515810276679841,
+      "coverage": 0.9174977334542158
+    }
+  },
+  "run_ids": {
+    "control": "959087dd6c49dd657719d21d209c941d7fd063bd82024d7cf794ce0c6a976584",
+    "candidate": "5d5b8f33746333ecf25ef9866beb64bcf26ac388411f40ba3f09f0560677dc32"
+  },
+  "comparability": {
+    "same_inputs_and_runtime": true,
+    "differences": [],
+    "config_before": {
+      "allowed_example_businesses": null,
+      "cutoff_recovery": "legacy",
+      "early_stop": true,
+      "extended_tools": true,
+      "intent_checks": false,
+      "intent_source": "deterministic",
+      "max_repairs": 2,
+      "max_tokens": 4096,
+      "n_examples": 2,
+      "n_samples": 3,
+      "retrieval": "lexical",
+      "source_fact_checks": false,
+      "structured_output": false,
+      "temperature": 0.6,
+      "thinking": true,
+      "tool_docs": "legacy"
+    },
+    "config_after": {
+      "allowed_example_businesses": null,
+      "cutoff_recovery": "legacy",
+      "early_stop": true,
+      "extended_tools": true,
+      "intent_checks": false,
+      "intent_source": "deterministic",
+      "max_repairs": 2,
+      "max_tokens": 4096,
+      "n_examples": 2,
+      "n_samples": 3,
+      "retrieval": "lexical",
+      "source_fact_checks": false,
+      "structured_output": false,
+      "temperature": 0.6,
+      "thinking": true,
+      "tool_docs": "legacy"
+    },
+    "implementation_changed": true
+  },
+  "interpretation": "Reused confirmation split; not unseen evaluation."
+}

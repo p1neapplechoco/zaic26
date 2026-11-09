@@ -9,6 +9,9 @@ filled down (`_filled`), and surrounding whitespace is trimmed from text cells.
 from __future__ import annotations
 
 import re
+import hashlib
+import json
+import math
 from datetime import datetime, timedelta
 from typing import Callable, Dict, List, Optional, Tuple
 
@@ -34,6 +37,20 @@ def _umap(s: pd.Series, fn: Callable) -> pd.Series:
     vals = s.dropna().unique()
     lookup = {v: fn(v) for v in vals}
     return s.map(lambda v: None if (v is None or (not isinstance(v, (list, dict)) and pd.isna(v))) else lookup.get(v))
+
+
+def preserve_original_rows(df: pd.DataFrame) -> None:
+    """Keep equality evidence before type inference, trimming or invoice filling."""
+    if '_original_row_hash' in df:
+        return
+    columns = sorted(c for c in df if not str(c).startswith('_'))
+    def fingerprint(row):
+        cells = [(c, None if pd.isna(v) else (type(v).__name__,
+                  repr(v) if isinstance(v, float) and not math.isfinite(v) else v))
+                 for c, v in zip(columns, row)]
+        return hashlib.sha256(json.dumps(cells, ensure_ascii=False, default=str,
+                                         allow_nan=False).encode()).hexdigest()
+    df['_original_row_hash'] = [fingerprint(row) for row in df[columns].itertuples(index=False, name=None)]
 
 
 # ---------------------------------------------------------------------------
@@ -278,8 +295,10 @@ def _year_hints(df: pd.DataFrame, source: str) -> pd.Series:
 def canonicalize(df: pd.DataFrame, source: str = "") -> Tuple[pd.DataFrame, Dict]:
     """Return the table with annotation columns added, and a report of every decision."""
     df = df.copy()
+    preserve_original_rows(df)
     cols = [c for c in df.columns if not str(c).startswith("_")]
-    report: Dict = {"rows": int(len(df)), "columns": {}}
+    report: Dict = {"rows": int(len(df)), "columns": {},
+                    "original_row_identity_column": "_original_row_hash"}
 
     trimmed = 0
     for c in cols:

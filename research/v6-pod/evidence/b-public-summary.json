@@ -1,0 +1,62 @@
+{
+  "candidate": {
+    "label": "candidate public",
+    "prediction_sha256": "2509abbc510ce3aed3a7ba022262ff064f6aaf65bf40d3b8dd0bb0fd07d2a9bc",
+    "report_sha256": "f7f25cccedba523ee19fae247b0a2274f6b5bd56d9f8c46e01d31113133abd08",
+    "hashes": {
+      "reference": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+      "prediction": "2509abbc510ce3aed3a7ba022262ff064f6aaf65bf40d3b8dd0bb0fd07d2a9bc",
+      "questions": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+      "receipt": "62d7c9b158512567f6286d5ce81b82db9533341b56127057d74ec1d893fa8295",
+      "evaluator": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+      "aliases": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61"
+    },
+    "strict": {
+      "n": 1000,
+      "correct": 792,
+      "wrong": 122,
+      "abstained": 86,
+      "PA_vs_reference": 0.67,
+      "precision": 0.8665207877461707,
+      "coverage": 0.914
+    },
+    "source_alias_aware": {
+      "n": 1000,
+      "correct": 796,
+      "wrong": 118,
+      "abstained": 86,
+      "PA_vs_reference": 0.678,
+      "precision": 0.8708971553610503,
+      "coverage": 0.914
+    },
+    "completeness": {
+      "expected": 1000,
+      "recorded": 1000,
+      "missing": 0,
+      "complete": true
+    },
+    "alias_registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+    "native_run_id": "b6d2682e4ae2fcf91250c788f463de6bae2d26024594ff015a4ca26c8a9fa8e5",
+    "promoted": true
+  },
+  "release": {
+    "status": "complete",
+    "submission": "/marimo/zaic26/outputs/v6-newpod/candidate-study/candidate/448af9fd64dc5402c42cf3f5e3890fc4abab50f0dc4197f43f149c0dcebf6a5c/public/b6d2682e4ae2fcf91250c788f463de6bae2d26024594ff015a4ca26c8a9fa8e5/submission.jsonl",
+    "sha256": "2509abbc510ce3aed3a7ba022262ff064f6aaf65bf40d3b8dd0bb0fd07d2a9bc",
+    "questions": 1000,
+    "answered": 914,
+    "freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+    "confirmation_gate_sha256": "02dba9d4a70834285f815a2b4bcce169060d027000b9121b67d38004e3a9a633",
+    "official_upload": "manual"
+  },
+  "advance": {
+    "exit_code": 0,
+    "reason": "validated candidate public file ready",
+    "new_public_file": true,
+    "freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+    "private_backup_revision": "e2cd696be9ef1ddd2ef469bd76cce32ce4e2b97a",
+    "finished_at": 1794252346.0940242
+  },
+  "performance_backup": "6d61a4143ff1e6a164ab4c779afc240a0cfde6ea",
+  "interpretation": "PA against owner-confirmed max reference, source aliases; no new official leaderboard score. This is frozen B, before extras correction."
+}

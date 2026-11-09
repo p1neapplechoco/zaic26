@@ -202,6 +202,7 @@ class _Builder:
         identities = meta.get('source_identities', []) + [i for t in meta.get('tables', []) for i in t.get('source_identities', [])]
         self.verified_sources = {i['extracted']: i.get('identity') or i['extracted'] for i in identities if i.get('extracted')}
         self.extra_header_keys = set()
+        self.extra_original_rows = set()
 
     def verified_table_source(self, table):
         metadata = self.table_meta.get(table, {})
@@ -397,6 +398,10 @@ class _Builder:
 
     def extras(self, table, rows):
         facts, headers = [], {}
+        original_rows, local_original_rows = {}, set()
+        raw = self.src.data(table)
+        columns = sorted(c for c in raw if not c.startswith('_') and '__' not in c)
+        order_col = next((c for c, role in self.roles[table].items() if role == 'order_id'), None)
         for row in rows:
             kind = _fold(row.get('extra_kind'))
             label = _fold(row.get('item_name'))
@@ -417,7 +422,19 @@ class _Builder:
             if kind:
                 if kind not in {'voucher', 'points', 'shipping'}:
                     raise _Invalid('parse_error', f'unknown invoice extra kind {kind}')
-                facts.append(dict(extra_key=row['_row_key'], order_id=oid, kind=kind, signed_amount=_number(row.get('amount'))))
+                original = raw.loc[row['_index']]
+                identity = None
+                filled = original.get('_filled', False)
+                filled = False if pd.isna(filled) else bool(filled)
+                if order_col is not None and _text(original[order_col]) is not None and not filled:
+                    # §8 compares original business cells, before projection or invoice filling.
+                    content = [(c, None if pd.isna(original[c]) else original[c]) for c in columns]
+                    identity = (oid, _text(original.get('_original_row_hash')) or _key(content))
+                if identity is None or identity not in local_original_rows:
+                    facts.append(dict(extra_key=row['_row_key'], order_id=oid, kind=kind, signed_amount=_number(row.get('amount'))))
+                    if identity is not None:
+                        local_original_rows.add(identity)
+                        original_rows[row['_row_key']] = identity
             for role, header_kind in [('ship_fee', 'shipping'), ('voucher_amount', 'voucher'), ('points_amount', 'points')]:
                 if _text(row.get(role)) is None:
                     continue
@@ -439,7 +456,11 @@ class _Builder:
                 key = _key(table, oid, kind, 'header')
                 self.extra_header_keys.add(key)
                 facts.append(dict(extra_key=key, order_id=oid, kind=kind, signed_amount=value))
-        return facts
+        # Reconcile each source's complete event set before removing overlap with
+        # another source. Otherwise a partial overlap can make a valid header fail.
+        kept = [fact for fact in facts if original_rows.get(fact['extra_key']) not in self.extra_original_rows]
+        self.extra_original_rows.update(local_original_rows)
+        return kept
 
     def tickets(self, table, rows):
         facts = []

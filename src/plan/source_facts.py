@@ -107,6 +107,8 @@ def verify_source_fact(question, fact, *, db_path, readme_text, profile):
                 cursor = con.execute(f'SELECT * FROM {_q(t["name"])}')
                 quality = t.get("quality", {})
                 generated = {"_source", "_sheet", "_row_kind"}
+                if quality.get("original_row_identity_column") == "_original_row_hash":
+                    generated.add("_original_row_hash")
                 for section in ("columns", "order_dates"):
                     for info in quality.get(section, {}).values():
                         generated.update(info[key] for key in ("canonical", "unit_column") if key in info)

@@ -15,11 +15,11 @@ from typing import Dict, List, Optional, Sequence
 import duckdb
 import pandas as pd
 
-from src.agent.canonical import canonicalize, notes
+from src.agent.canonical import canonicalize, notes, preserve_original_rows
 from src.agent.source_names import declared_files, resolve_sources
 from src.normalizer.vn_text import strip_accents
 
-CACHE_VERSION = 7
+CACHE_VERSION = 8
 # Every read-only connection to a file must use the same config, or DuckDB refuses to open it twice.
 READ_CONFIG = {"enable_external_access": False, "threads": 2}
 
@@ -109,6 +109,7 @@ def _clean(df: pd.DataFrame) -> pd.DataFrame:
         names.append(name)
     df = df.copy()
     df.columns = names
+    preserve_original_rows(df)
     for c in df.columns:
         if c in ("_sheet", "_source") or not _is_texty(df[c]):
             continue

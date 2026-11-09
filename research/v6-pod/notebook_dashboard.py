@@ -41,6 +41,11 @@ def new_pod_progress():
         if public:
             rows.append({"step": name + " public records", "status": f"{count(public)}/1000"})
     rows.append({"step": "Candidate status", "status": progress.get("candidate_status", "pending")})
+    extras = list((root / "cache" / "extras").glob("studies/*/extras/*/public/*/records.jsonl"))
+    if extras:
+        rows.append({"step": "Extras correction public benchmark", "status": f"{count(extras)}/1000"})
+    extras_tests = read(root / "extras-tests-final.exit.json")
+    rows.append({"step": "Extras correction full tests", "status": "passed" if extras_tests.get("exit_code") == 0 else "running"})
     parts = [mo.md("# New pod: V6 validation"), pod_progress_refresh, mo.ui.table(rows, selection=None)]
     if results:
         parts.append(mo.ui.table(results, selection=None))
@@ -72,6 +77,10 @@ def new_pod_progress():
         path = Path(result["report"])
         if path.is_file():
             downloads.append(mo.download(path.read_bytes(), filename="evaluation-" + result["prediction_sha256"][:12] + ".json", mimetype="application/json", label="Download " + result["label"] + " evaluation"))
+        if result["label"] == "extras public" and read(root / "extras-benchmark.exit.json").get("exit_code") == 0:
+            prediction = Path(result["prediction"])
+            if prediction.is_file() and hashlib.sha256(prediction.read_bytes()).hexdigest() == result["prediction_sha256"]:
+                downloads.append(mo.download(prediction.read_bytes(), filename="pipeline_extras_predictions.jsonl", mimetype="application/x-ndjson", label="Download corrected pipeline benchmark"))
     release = read(root / "release.json")
     if release.get("status") == "complete":
         path = Path(release["submission"])

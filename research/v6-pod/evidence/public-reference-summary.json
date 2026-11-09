@@ -1,0 +1,549 @@
+{
+  "schema_version": 1,
+  "scope": {
+    "split": "public_test",
+    "purpose": "Evaluation and automatic performance tracking only. Reference answers are not training, prompt, retrieval or answer-copy inputs.",
+    "reference_status": "Owner-confirmed maximum-scoring submission; not an independently released official answer key.",
+    "raw_questions_answers_individual_ids_and_traces_exported": false,
+    "source_changes_or_model_calls_by_this_diagnostic": false
+  },
+  "provenance": {
+    "source_report_pod_path": "/marimo/zaic26/outputs/v6-newpod/public-reference-diagnostics.json",
+    "source_report_sha256": "2b82710fdd0799e2138a4aba5feb29a03e3aedc2ba585aaf04e33ac8276398c5",
+    "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "alias_registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+    "published_submission_sha256": "c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e",
+    "historical_records_run_id": "059f26e87cc18bb64821122578e7aa45dc014f12068a6ac2c329052129c212c4",
+    "records_match_published_predictions": 1000,
+    "baseline_source_files_matching_historical_manifest": 53,
+    "trace_restore_receipt": {
+      "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+      "revision": "4f73ec18267dd633ec73f965e3bbf1203c8e85e8",
+      "prefix": "studies/v5-submission-2026-11-09/control/06295abbc68faed9e4fdc19f2df977ca417220a7f60b5c192e69a6c8ecd6952e/public/ce0ceca5563d979690584791bc822dbf53251dbc0eef2209cf9ec73b3871dd06",
+      "sha256": {
+        "records.jsonl": "6cd7d884ee3ef5c946bcd68cce134609fa0ce2bd471e4e4bbf3d5dda5bad4740",
+        "records.run.json": "d12ff530061b5a14f750502a5a80e152aeec9795edc888cc09ac8c8ccb4939a7",
+        "submission.jsonl": "c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e",
+        "info.json": "6dc6f5320929850013bfa11b79afec76cc69c5c146bbe4335956ff4d18be9cb1"
+      }
+    },
+    "private_backup_receipt": {
+      "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+      "private": true,
+      "revision": "57f6e7b8abe61a2b1dc9ef18b48f6d9f55ca2840",
+      "prefix": "studies/v6-newpod-5a73e154/public-reference-diagnostic",
+      "files_sha256": {
+        "public-reference-diagnostics.json": "2b82710fdd0799e2138a4aba5feb29a03e3aedc2ba585aaf04e33ac8276398c5",
+        "diagnose.py": "5a108993b81e3da5463d5b848370a34a5b3031343752d3f0947709a933adf147",
+        "restore.py": "433c8e5da47f8c0f30c838a4aacc3c79c8f31f88e0026ade4884727a9b723984",
+        "augment.py": "840819cdd0e7480f4648b8a423367a9e7883682f45405b0ed05aca0916559589",
+        "finalize.py": "6d983df8d9027fb9c0cb7e7927b5b7ef21a7ad411ca34e42760f71c252c11b5e",
+        "restore-receipt.json": "b32a452ce42bfbe531f56e0d94cc5c582ad4533c6d633398fbb144033557b6fc",
+        "source-policy-summary.json": "8898cc36ffb4db1f991aa688263a65c7bf6b1d7b3ba2b5dd3cf51c5f14ed376b",
+        "bundle-manifest.json": "f5fc68674aed485a0729548cd85f3e2c76e0661d337c26eaa953e1ffaf414f37"
+      },
+      "verified_downloads": 8,
+      "created_at": 1794250118.901171
+    }
+  },
+  "historical_config": {
+    "allowed_example_businesses": null,
+    "cutoff_recovery": "legacy",
+    "early_stop": true,
+    "extended_tools": true,
+    "intent_checks": false,
+    "intent_source": "deterministic",
+    "max_repairs": 2,
+    "max_tokens": 4096,
+    "n_examples": 2,
+    "n_samples": 3,
+    "retrieval": "lexical",
+    "source_fact_checks": false,
+    "structured_output": false,
+    "temperature": 0.6,
+    "thinking": true,
+    "tool_docs": "legacy"
+  },
+  "metrics": {
+    "n": 1000,
+    "correct": 789,
+    "wrong": 115,
+    "abstained": 96,
+    "PA_vs_reference": 0.674,
+    "precision": 0.8727876106194691,
+    "coverage": 0.904
+  },
+  "literal_reference_metrics": {
+    "n": 1000,
+    "correct": 785,
+    "wrong": 119,
+    "abstained": 96,
+    "PA_vs_reference": 0.666,
+    "precision": 0.8683628318584071,
+    "coverage": 0.904
+  },
+  "outcomes_by_reference_type": {
+    "unanswerable": {
+      "W": 12,
+      "A": 18,
+      "C": 1
+    },
+    "number": {
+      "A": 51,
+      "C": 474,
+      "W": 72
+    },
+    "list": {
+      "C": 48,
+      "W": 8,
+      "A": 8
+    },
+    "percent": {
+      "C": 157,
+      "W": 18,
+      "A": 14
+    },
+    "date": {
+      "C": 40
+    },
+    "string": {
+      "C": 51,
+      "W": 5,
+      "A": 1
+    },
+    "boolean": {
+      "C": 11
+    },
+    "table": {
+      "C": 7,
+      "A": 4
+    }
+  },
+  "cohorts": {
+    "all": {
+      "questions": 1000,
+      "terminal_statuses": {
+        "agree": 904,
+        "all_failed": 83,
+        "no_agreement": 13
+      },
+      "sample_statuses": {
+        "answered": 1859,
+        "failed": 131,
+        "unsupported": 148
+      },
+      "questions_with_any_answer_candidate": 917,
+      "questions_without_answer_candidate": 83,
+      "questions_with_reference_correct_candidate": 799,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 71,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 148,
+      "questions_with_token_cutoff": 98,
+      "planner_calls": 2706,
+      "repair_calls": 568,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "correct": {
+      "questions": 789,
+      "terminal_statuses": {
+        "agree": 789
+      },
+      "sample_statuses": {
+        "answered": 1597,
+        "failed": 1,
+        "unsupported": 1
+      },
+      "questions_with_any_answer_candidate": 789,
+      "questions_without_answer_candidate": 0,
+      "questions_with_reference_correct_candidate": 789,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 1,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 1,
+      "questions_with_token_cutoff": 11,
+      "planner_calls": 1677,
+      "repair_calls": 78,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "wrong": {
+      "questions": 115,
+      "terminal_statuses": {
+        "agree": 115
+      },
+      "sample_statuses": {
+        "answered": 247,
+        "unsupported": 3,
+        "failed": 1
+      },
+      "questions_with_any_answer_candidate": 115,
+      "questions_without_answer_candidate": 0,
+      "questions_with_reference_correct_candidate": 7,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 3,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 3,
+      "questions_with_token_cutoff": 17,
+      "planner_calls": 336,
+      "repair_calls": 85,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "abstained": {
+      "questions": 96,
+      "terminal_statuses": {
+        "all_failed": 83,
+        "no_agreement": 13
+      },
+      "sample_statuses": {
+        "failed": 129,
+        "unsupported": 144,
+        "answered": 15
+      },
+      "questions_with_any_answer_candidate": 13,
+      "questions_without_answer_candidate": 83,
+      "questions_with_reference_correct_candidate": 3,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 67,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 144,
+      "questions_with_token_cutoff": 70,
+      "planner_calls": 693,
+      "repair_calls": 405,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "reference_unanswerable": {
+      "questions": 31,
+      "terminal_statuses": {
+        "agree": 13,
+        "all_failed": 17,
+        "no_agreement": 1
+      },
+      "sample_statuses": {
+        "answered": 28,
+        "unsupported": 47,
+        "failed": 7
+      },
+      "questions_with_any_answer_candidate": 14,
+      "questions_without_answer_candidate": 17,
+      "questions_with_reference_correct_candidate": 1,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 19,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 47,
+      "questions_with_token_cutoff": 11,
+      "planner_calls": 135,
+      "repair_calls": 53,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "unanswerable_abstained": {
+      "questions": 18,
+      "terminal_statuses": {
+        "all_failed": 17,
+        "no_agreement": 1
+      },
+      "sample_statuses": {
+        "unsupported": 46,
+        "failed": 7,
+        "answered": 1
+      },
+      "questions_with_any_answer_candidate": 1,
+      "questions_without_answer_candidate": 17,
+      "questions_with_reference_correct_candidate": 0,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 18,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 46,
+      "questions_with_token_cutoff": 9,
+      "planner_calls": 94,
+      "repair_calls": 40,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "answerable_abstained": {
+      "questions": 78,
+      "terminal_statuses": {
+        "all_failed": 66,
+        "no_agreement": 12
+      },
+      "sample_statuses": {
+        "failed": 122,
+        "unsupported": 98,
+        "answered": 14
+      },
+      "questions_with_any_answer_candidate": 12,
+      "questions_without_answer_candidate": 66,
+      "questions_with_reference_correct_candidate": 3,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 49,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 98,
+      "questions_with_token_cutoff": 61,
+      "planner_calls": 599,
+      "repair_calls": 365,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    },
+    "false_unanswerable": {
+      "questions": 2,
+      "terminal_statuses": {
+        "agree": 2
+      },
+      "sample_statuses": {
+        "answered": 4
+      },
+      "questions_with_any_answer_candidate": 2,
+      "questions_without_answer_candidate": 0,
+      "questions_with_reference_correct_candidate": 0,
+      "questions_with_discarded_model_unanswerable": 0,
+      "questions_with_discarded_model_unsupported": 0,
+      "discarded_unanswerable_samples": 0,
+      "discarded_unsupported_samples": 0,
+      "questions_with_token_cutoff": 0,
+      "planner_calls": 4,
+      "repair_calls": 0,
+      "call_errors": 0,
+      "source_fact_certificates": 0,
+      "certified_absent": 0
+    }
+  },
+  "wrong_output_type_transitions": {
+    "unanswerable->string": 7,
+    "number->number": 72,
+    "percent->percent": 17,
+    "string->unanswerable": 2,
+    "list->list": 3,
+    "unanswerable->list": 1,
+    "unanswerable->number": 3,
+    "string->string": 3,
+    "list->table": 5,
+    "unanswerable->percent": 1,
+    "percent->number": 1
+  },
+  "wrong_winning_plan_measures_descriptive_only": {
+    "qty": 20,
+    "revenue": 43,
+    "order_count": 16,
+    "import_count": 3,
+    "<other_or_missing>": 3,
+    "voucher_total": 2,
+    "status_count": 3,
+    "import_total": 1,
+    "debt_left": 7,
+    "ship_total": 3,
+    "customer_pays": 3,
+    "avg_order_value": 6,
+    "customer_purchase_days": 1,
+    "instalments_due": 1,
+    "import_qty": 1,
+    "gross_profit": 1,
+    "points_total": 1
+  },
+  "abstention_error_buckets_lexical_heuristic": {
+    "other_repair_error": 338,
+    "cutoff": 192,
+    "parse_or_schema": 1,
+    "name_or_execution": 3
+  },
+  "abstention_sanitized_error_template_events": {
+    "cutoff (unmatched source template)": 192,
+    "<value> not found: <value>": 89,
+    "shop does not record <value>": 68,
+    "no payments table to replay debt before the last day of data": 39,
+    "filter matches no sales in any period": 25,
+    "shop data has no <value>": 21,
+    "debt predicates require a debt state measure": 19,
+    "no payments table": 12,
+    "age_buckets needs 1..32 strictly increasing nonnegative integer edges starting at 0": 10,
+    "sale lines in a unit with no conversion factor to the base unit": 8,
+    "bad period <value>": 7,
+    "<value> source unreadable: <value>": 7,
+    "bad where <value>": 7,
+    "bad type <value>": 6,
+    "delivery_batches supports only an unfiltered scalar batch count": 6,
+    "answer does not fit type <value>: <value>": 4,
+    "debt_age_bucket needs debt state and explicit age_buckets": 4,
+    "<value> unsupported filters/grouping: <value> / <value>": 3,
+    "pick table needs type table": 3,
+    "no item has base unit <value>": 1,
+    "pick needs by": 1,
+    "period <value> misses <value>": 1,
+    "scalar output needs pick k=1; use list for multiple values": 1
+  },
+  "output_shape_check": {
+    "list_reference_table_prediction": 5,
+    "same_numeric_multiset_but_wrong_type": 3,
+    "wrong_type_and_numeric_values_or_cardinality": 2,
+    "interpretation": "Numeric multiset equality does not make a published table a correct ordered list; it only separates numeric agreement from type/order requirements."
+  },
+  "duplicate_row_correction_check": {
+    "corrections_checked": 6,
+    "V5_matches_pre_correction_values": 6,
+    "V5_matches_double_checked_values": 0,
+    "winning_plan_measures": {
+      "voucher_total": 2,
+      "ship_total": 3,
+      "points_total": 1
+    },
+    "verification_sha256": "7e94278bea9df8f5916c88b2c3ab0698567701fcbef88bda24fef339117d0d7b",
+    "private_witness_sha256": "24f9d90379754b28eca8b83ea13ad620f4c5762deb0688c2e0cb2f2fad3107ae",
+    "reported_correction_cause": "Duplicate voucher/point-redemption/shipping rows within an invoice were counted more than once; rulebook §8 requires retaining one identical row.",
+    "interpretation": "This corroborates the independent reference audit on these exact values. It is not a fresh raw-ledger replay proving a general execution defect."
+  },
+  "same_control_early_exit_counterfactual": {
+    "eligible_questions": 86,
+    "predictions_preserved": true,
+    "planner_calls_removed": 200,
+    "completion_tokens_removed": 498068,
+    "known_completion_attempts": 200
+  },
+  "source_policy": {
+    "source_files": {
+      "src/plan/schema.py": {
+        "sha256": "02052b4caa4dd891995ea19b208e1818d6c37eacdc3d750eb3ac4bdf8cb875cc",
+        "line_ranges": [
+          [
+            180,
+            185
+          ]
+        ]
+      },
+      "src/plan/pipeline.py": {
+        "sha256": "8216056e09166a63c843850f625996aae77a561f83d95679de79d5d806be9f4f",
+        "line_ranges": [
+          [
+            220,
+            244
+          ],
+          [
+            260,
+            268
+          ]
+        ]
+      },
+      "src/plan/compiler.py": {
+        "sha256": "f3dcf12bf6475249681de2c1eea556cb171e27e136ae5a01163fb593e78fc260",
+        "line_ranges": [
+          [
+            17,
+            22
+          ],
+          [
+            68,
+            76
+          ],
+          [
+            115,
+            128
+          ]
+        ]
+      },
+      "src/plan/engine.py": {
+        "sha256": "771b0fb39e4f10f328a5570aa97d1a0fa8d98010c58823b26204c12eda4cf18e",
+        "line_ranges": [
+          [
+            68,
+            72
+          ],
+          [
+            403,
+            408
+          ]
+        ]
+      },
+      "src/plan/vote.py": {
+        "sha256": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4",
+        "line_ranges": [
+          [
+            12,
+            26
+          ]
+        ]
+      },
+      "src/evaluator.py": {
+        "sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+        "line_ranges": [
+          [
+            207,
+            223
+          ]
+        ]
+      },
+      "src/plan/source_facts.py": {
+        "sha256": "77a594a81c384d559a6f8d4588829528dc087cdede100f2a4dc623f31a90d82b",
+        "line_ranges": []
+      }
+    },
+    "historical_source_fact_checks": false,
+    "model_authored_unanswerable_plans_discarded": 0,
+    "model_authored_unsupported_samples_discarded": 148,
+    "source_fact_certificates": 0,
+    "guards": [
+      "schema.validate accepts model unanswerable/unsupported plan forms without proving source absence.",
+      "With historical source_fact_checks=False, pipeline skips the bounded source-fact proof branch.",
+      "Any root or nested unsupported/unanswerable leaf returns status unsupported and no answer before execution; this ends that sample without repair.",
+      "An executable plan can yield a typed unanswerable through compiler.Unanswerable. That result depends on the selected plan and profile and is not a source-fact certificate.",
+      "Voting groups non-null typed answers by mutual official-score agreement and requires two agreeing samples.",
+      "The evaluator matches unanswerable answers by type; reason text does not cause vote disagreement.",
+      "The optional proof branch covers only a root unanswerable fact request from a bounded supported fact set, and requires verify_source_fact to certify absent from the original question, source inventory, fingerprints, raw-column checks and explicit README absence.",
+      "Unsupported model choices on answerable questions rule out a safe blanket conversion to typed unanswerable."
+    ],
+    "action": "Read-only inspection. No flags enabled, no model calls, no source changes."
+  },
+  "failure_taxonomy": [
+    {
+      "category": "Token-limit cutoffs",
+      "observed": "70 of 96 abstained questions have at least one cutoff; 61 of 78 answerable abstentions have a cutoff. Cutoffs also appear among 11 correct and 17 wrong questions.",
+      "suggestion": "Compare bounded, compact plan generation and cutoff recovery on the same frozen question IDs and source manifest, tracking correctness, coverage, calls and token use.",
+      "limit": "The cutoff counts are correlations from saved traces, not proof that every affected abstention is recoverable."
+    },
+    {
+      "category": "Unsupported model plans and source absence",
+      "observed": "148 model-authored unsupported samples occur across 71 questions. No model-authored unanswerable plan was discarded. All 18 abstained gold-unanswerable questions have unsupported choices, as do 49 answerable abstentions. Historical source-fact checks were disabled and produced no source-fact certificates.",
+      "suggestion": "Keep unsupported choices separate from proven source absence. Diagnose plan expressiveness, selected capabilities and bounded source proof independently.",
+      "limit": "A blanket unsupported-to-unanswerable conversion would misclassify answerable questions."
+    },
+    {
+      "category": "Output type and list shape",
+      "observed": "20 of 115 wrong answers have an incorrect output type. Five required lists were emitted as tables; three preserve the numeric multiset, while two also differ numerically or in cardinality.",
+      "suggestion": "Validate requested output type, list ordering and cardinality before accepting an execution result.",
+      "limit": "Numeric multiset agreement cannot establish ordered-list correctness; dropping table labels alone is not a validated repair."
+    },
+    {
+      "category": "False typed unanswerable from executable plans",
+      "observed": "Two answerable questions received typed unanswerable outputs associated with imports-capability reasons. These came from selected executable plans, not independently certified source absence.",
+      "suggestion": "Audit import-capability selection and the corresponding source evidence before treating the selected plan capability as a statement about the entire source.",
+      "limit": "The diagnostic does not establish that all compiler unanswerable outputs are incorrect."
+    },
+    {
+      "category": "Invoice extras duplicate-row semantics",
+      "observed": "All six independently audited reference corrections match the historical V5 pre-correction values and none match corrected values. Their winning measures are voucher_total (2), ship_total (3) and points_total (1). The reference audit attributes the corrections to duplicate within-invoice rows.",
+      "suggestion": "Replay the invoice-level duplicate-row rule against source data and verify both repeated identical extras and distinct legitimate extras before changing aggregation.",
+      "limit": "This comparison corroborates the source audit on those six cases; it is not a fresh raw-ledger replay proving a general defect."
+    },
+    {
+      "category": "Same-type disagreements and candidate selection",
+      "observed": "95 wrong answers have the expected output type. Saved samples include a reference-correct candidate for seven wrong final answers and three abstentions.",
+      "suggestion": "Use source-backed traces to separate measure, filter, date, unit and ordering errors; assess any candidate-selection change on a frozen evaluation set.",
+      "limit": "Saved-plan measure frequencies do not prove semantic drift. The existence of a correct candidate is an oracle ceiling, not an available production selection rule."
+    }
+  ],
+  "interpretation_limits": [
+    "Reference agreement is a local metric; it reproduces the known V5 score with conservative source aliases, not a fresh official leaderboard receipt.",
+    "Model-authored unsupported/unanswerable choices are not source-absence proof. Discarded choices on answerable questions prevent treating all of them as correct unanswerability.",
+    "Typed compiler-unanswerable answers are conditional on the selected executable plan and profile; they are not automatically source_fact certificates.",
+    "Output-type transitions and saved-plan measures are descriptive. No reference execution plan exists to prove arbitrary measure, unit or calendar drift.",
+    "Error buckets are lexical heuristics and source templates are sanitized; no raw error values, question text, answer values or customer/staff identities are exported."
+  ]
+}

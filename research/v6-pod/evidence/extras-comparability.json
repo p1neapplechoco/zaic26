@@ -1,0 +1,14 @@
+{
+  "same_inputs_runtime_config_model_examples": true,
+  "different_fields": [],
+  "source_changes": [
+    "agent/canonical.py",
+    "agent/data_layer.py",
+    "plan/semantic.py",
+    "plan/semantic_relations.py",
+    "plan/source_facts.py"
+  ],
+  "baseline_run_id": "51b6ba56880e86a705d312634efd959e5c6f89a3260113a6985b5a8be1fcab9f",
+  "extras_run_id": "7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83",
+  "frozen_source_sha256": "e826c0cdc9f9973860cb3327e3ea1867557b4eaca9c3b9a94a075bc032c2010d"
+}

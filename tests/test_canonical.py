@@ -126,5 +126,6 @@ def test_leaves_clean_and_code_columns_alone():
                         "IMEI": ["354292272342416 / 357115905813536", "350635399019180"],
                         "Số lượng": [1, 2], "Tên": ["A", "B"]})
     df, rep = canonicalize(raw)
-    assert list(df.columns) == list(raw.columns)
+    assert list(df.columns) == [*raw.columns, '_original_row_hash']
+    pd.testing.assert_frame_equal(df[raw.columns], raw, check_dtype=False)
     assert rep["columns"] == {}
