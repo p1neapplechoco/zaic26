@@ -1,0 +1,41 @@
+{
+  "first_initial_prompt_hashes_changed": 76,
+  "prompt_hash_changes_by_business": {
+    "dev_013": 57,
+    "dev_008": 6,
+    "dev_005": 2,
+    "dev_007": 2,
+    "dev_012": 2,
+    "dev_004": 2,
+    "dev_014": 4,
+    "dev_001": 1
+  },
+  "audited_case_abstentions": [
+    {
+      "status": "all_failed",
+      "samples": 2,
+      "planner_calls": 6,
+      "cutoff_attempts": 2,
+      "goods_revenue_item_lookup_plans": 4,
+      "dedicated_shipping_measure_plans": 0,
+      "correct_saved_plan_replay_passed": true,
+      "behavior": "Misroutes an invoice shipping fee to a goods-item lookup; source execution is verified. Cutoffs cooccur, with no isolated causal recovery claim."
+    }
+  ],
+  "b_records_sha256": "b22fb8b5c76657faf7f5e4657d97279c84742652c74119868b2f7b1b2345af99",
+  "c_records_sha256": "8b0f957be7dd54f7615445346421bfce57b027db6200243430d80088a88766ab",
+  "source_fix_cases": {
+    "candidate public": {
+      "-1": 6
+    },
+    "extras public": {
+      "1": 5,
+      "0": 1
+    }
+  },
+  "other_business_prompt_changes": {
+    "candidate_content_or_selection_changed": 6,
+    "candidate_order_only": 13
+  },
+  "grounder_code_observation": "Grounder reads unordered SELECT DISTINCT values and does not add a name tie-breaker to equal ranking scores. Across all19 changed outside-business first prompts, system text, profile, examples and task are unchanged; differences are confined to name candidates. This establishes a reproducibility gap, not a causal attribution to the row correction."
+}

@@ -1,0 +1,77 @@
+{
+  "status": "passed",
+  "arms": {
+    "b": {
+      "hashes": {
+        "reference": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+        "prediction": "2509abbc510ce3aed3a7ba022262ff064f6aaf65bf40d3b8dd0bb0fd07d2a9bc",
+        "questions": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+        "receipt": "66885a6cd1c3a9eb4cb04af00ab659b1b3085be791aca5928728857cc2142a7e",
+        "evaluator": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+        "aliases": "9b71d969c7eff3269cdb5a0132ce3ee86a2f633ac7a879dd72a1ae0f630ec3a4"
+      },
+      "strict": {
+        "n": 1000,
+        "correct": 792,
+        "wrong": 122,
+        "abstained": 86,
+        "PA_vs_reference": 0.67,
+        "precision": 0.8665207877461707,
+        "coverage": 0.914
+      },
+      "source_alias_aware": {
+        "n": 1000,
+        "correct": 796,
+        "wrong": 118,
+        "abstained": 86,
+        "PA_vs_reference": 0.678,
+        "precision": 0.8708971553610503,
+        "coverage": 0.914
+      },
+      "completeness": {
+        "expected": 1000,
+        "recorded": 1000,
+        "missing": 0,
+        "complete": true
+      }
+    },
+    "c": {
+      "hashes": {
+        "reference": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+        "prediction": "12a5b37d92759ac9d9e73aae1b266d6fbcd4fce43c65dee949412bff627228b8",
+        "questions": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+        "receipt": "66885a6cd1c3a9eb4cb04af00ab659b1b3085be791aca5928728857cc2142a7e",
+        "evaluator": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+        "aliases": "9b71d969c7eff3269cdb5a0132ce3ee86a2f633ac7a879dd72a1ae0f630ec3a4"
+      },
+      "strict": {
+        "n": 1000,
+        "correct": 795,
+        "wrong": 114,
+        "abstained": 91,
+        "PA_vs_reference": 0.681,
+        "precision": 0.8745874587458746,
+        "coverage": 0.909
+      },
+      "source_alias_aware": {
+        "n": 1000,
+        "correct": 799,
+        "wrong": 110,
+        "abstained": 91,
+        "PA_vs_reference": 0.689,
+        "precision": 0.878987898789879,
+        "coverage": 0.909
+      },
+      "completeness": {
+        "expected": 1000,
+        "recorded": 1000,
+        "missing": 0,
+        "complete": true
+      }
+    }
+  },
+  "typed_C_predictions": 1000,
+  "frozen_source_files": 53,
+  "source_freeze_sha256": "e826c0cdc9f9973860cb3327e3ea1867557b4eaca9c3b9a94a075bc032c2010d",
+  "note": "Local alias registry rebases the one content-identical source filename; evaluator and prediction bytes are unchanged."
+}

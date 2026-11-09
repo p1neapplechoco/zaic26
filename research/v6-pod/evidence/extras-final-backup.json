@@ -1,0 +1,27 @@
+{
+  "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+  "private_verified": true,
+  "prefix": "studies/v6-newpod-5a73e154/extras-final",
+  "revision": "62a5f8e369aa543fbfde6ce93f385e88988a383c",
+  "download_hash_verified": 18,
+  "sha256": {
+    "extras-public-summary.json": "a1759dce0ede24c0a9254318f4a971b1aa1d79a7b2f80ff5449f3dc9d5fcacca",
+    "public-comparison.json": "8984abba8e0e719a8ac3ed1edc5a3803aaccc66d938493e2371c8a225d750115",
+    "public-comparison.log": "9dce823aeef36c77f8a540be60b5a3bbebae79c6c1efd3e06ad3bbc271e309cd",
+    "extras-benchmark.exit.json": "5b71796bcded1f0b65f225eb9aa25de59997c031302ead6fa2c5a60ee0c17ec3",
+    "extras-benchmark-backup.json": "9bafd62dede8c9f729662154769601e163f3bd9dbd2e906257188b823b0e3244",
+    "extras-tests-final.exit.json": "27536bd14224fd3f69c774456213c5fe2a9d130139a43f9d2679ff7bfff609de",
+    "extras-tests-final.log": "7eec83bf79fef4052524cd133c9ef2ccdeee08d07141d82d7938ee55bd96a92c",
+    "extras-corrected-final-replay.json": "8cd62302e87293b77653fce73035ec656b4c16f35a2af41fa6671f3f5b0561e2",
+    "extras-comparability.json": "c2cf3202fe17c648017f277f214362a72861ca153d59568c41dd3066a38c4332",
+    "extras-correctness-backup.json": "89e980cbe648f09536ff4ec99630afc463f9b271655f74da1bb09b23dc3acf6e",
+    "performance-backup.json": "82cca3ffc49af480118b898d58c29e0acb7dcfa87e134944b2461dcefcb4ab1b",
+    "performance-index.json": "5a66748aa2a638dedd123042ef36b3022c4565928e13b2b38c45ebcf80c868b1",
+    "advance.exit.json": "fcd9432af70e3ae3bd7d1d7744b6c099f5dfab4e512b84dd2eb14864f676b287",
+    "release.json": "53b6feeeef365efd39f1210b514eca66b28747becea07d5757024ee80d9fe02e",
+    "finalize-extras.py": "ff0d3996255d5d327be94211a5f996f4afaae17f915546bb18a0b68f3833231a",
+    "public_compare.py": "b45d9a07fc83de4bebf46fe0ca1b261d3b4167a90c8dfb37143372ebb4f0c7fc",
+    "source-freeze.json": "e826c0cdc9f9973860cb3327e3ea1867557b4eaca9c3b9a94a075bc032c2010d",
+    "native-benchmark.json": "f2eaa187e0fc7a8b95568e0e55ff6708498a5409d46ff41d19451db40f0d1b73"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "status": "complete",
+  "evaluation_only": true,
+  "promoted": false,
+  "official_leaderboard_score": null,
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "metrics": {
+    "V5 baseline": {
+      "strict": {
+        "n": 1000,
+        "correct": 785,
+        "wrong": 119,
+        "abstained": 96,
+        "PA_vs_reference": 0.666,
+        "precision": 0.8683628318584071,
+        "coverage": 0.904
+      },
+      "source_alias_aware": {
+        "n": 1000,
+        "correct": 789,
+        "wrong": 115,
+        "abstained": 96,
+        "PA_vs_reference": 0.674,
+        "precision": 0.8727876106194691,
+        "coverage": 0.904
+      },
+      "prediction_sha256": "c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e"
+    },
+    "candidate public": {
+      "strict": {
+        "n": 1000,
+        "correct": 792,
+        "wrong": 122,
+        "abstained": 86,
+        "PA_vs_reference": 0.67,
+        "precision": 0.8665207877461707,
+        "coverage": 0.914
+      },
+      "source_alias_aware": {
+        "n": 1000,
+        "correct": 796,
+        "wrong": 118,
+        "abstained": 86,
+        "PA_vs_reference": 0.678,
+        "precision": 0.8708971553610503,
+        "coverage": 0.914
+      },
+      "prediction_sha256": "2509abbc510ce3aed3a7ba022262ff064f6aaf65bf40d3b8dd0bb0fd07d2a9bc"
+    },
+    "extras public": {
+      "strict": {
+        "n": 1000,
+        "correct": 795,
+        "wrong": 114,
+        "abstained": 91,
+        "PA_vs_reference": 0.681,
+        "precision": 0.8745874587458746,
+        "coverage": 0.909
+      },
+      "source_alias_aware": {
+        "n": 1000,
+        "correct": 799,
+        "wrong": 110,
+        "abstained": 91,
+        "PA_vs_reference": 0.689,
+        "precision": 0.878987898789879,
+        "coverage": 0.909
+      },
+      "prediction_sha256": "12a5b37d92759ac9d9e73aae1b266d6fbcd4fce43c65dee949412bff627228b8"
+    }
+  },
+  "native_validation": {
+    "status": "complete",
+    "evaluation_only": true,
+    "promoted": false,
+    "identity_run_id": "7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83",
+    "public": {
+      "run_id": "eeb0f0b7ee05a00575ca343b64217ab94a3a1aeebb916ad24acd269eb19d3dc0",
+      "status": "complete",
+      "work_dir": "/marimo/zaic26/outputs/v6-newpod/cache/extras/studies/v6-newpod-5a73e154-extras/extras/7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83/public/eeb0f0b7ee05a00575ca343b64217ab94a3a1aeebb916ad24acd269eb19d3dc0",
+      "submission": "/marimo/zaic26/outputs/v6-newpod/extras-study/extras/7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83/public/eeb0f0b7ee05a00575ca343b64217ab94a3a1aeebb916ad24acd269eb19d3dc0/submission.jsonl",
+      "output_repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+      "hf_revision": "63e389e7f6fa0b15421594e49c23a424d4f37f7d",
+      "checkpoint_prefix": "studies/v6-newpod-5a73e154-extras/extras/7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83/public/eeb0f0b7ee05a00575ca343b64217ab94a3a1aeebb916ad24acd269eb19d3dc0",
+      "absent_source_businesses": [],
+      "limit": null,
+      "complete_public": true,
+      "preview": false
+    },
+    "questions": 1000,
+    "answered": 909,
+    "prepare_failed": 0,
+    "solve_failed": 0,
+    "retryable": 0,
+    "prediction_sha256": "12a5b37d92759ac9d9e73aae1b266d6fbcd4fce43c65dee949412bff627228b8",
+    "records_sha256": "8b0f957be7dd54f7615445346421bfce57b027db6200243430d80088a88766ab"
+  },
+  "comparability": {
+    "same_inputs_runtime_config_model_examples": true,
+    "different_fields": [],
+    "source_changes": [
+      "agent/canonical.py",
+      "agent/data_layer.py",
+      "plan/semantic.py",
+      "plan/semantic_relations.py",
+      "plan/source_facts.py"
+    ],
+    "baseline_run_id": "51b6ba56880e86a705d312634efd959e5c6f89a3260113a6985b5a8be1fcab9f",
+    "extras_run_id": "7f8a80e13c8e205688cc876047cd8b19258b15f10ae2771f64efd4f5d1932c83",
+    "frozen_source_sha256": "e826c0cdc9f9973860cb3327e3ea1867557b4eaca9c3b9a94a075bc032c2010d"
+  },
+  "six_source_correction_cases": {
+    "candidate public": {
+      "-1": 6
+    },
+    "extras public": {
+      "1": 5,
+      "0": 1
+    }
+  },
+  "private_correctness_backup": "3c4c542a6c838389f65274c043b7cb774c9f9893",
+  "private_performance_backup": "00c732bfb5d7b5e7ea2df94ce2f576b7bdfb32a5",
+  "scope": "Complete independently generated public benchmark against the owner-confirmed reference. Public labels guided source diagnosis; not unseen validation. No reference answers in generation."
+}
