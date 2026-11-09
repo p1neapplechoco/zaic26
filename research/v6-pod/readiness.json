@@ -27,5 +27,25 @@
     "driver_sha256": "9fe41e81b214bc8418a64e8689fc3808b71056ae96c1f362da40a4363a829797",
     "tests_sha256": "be4cfac66589ca79f889298affb5cd578f05e778fd718f11840015fff9dc6216",
     "scope": "source/model mutation, duplicate ownership, stale receipt, missing/infra/malformed results, confirmation regression, backup failure, typed public validation"
+  },
+  "reference_tracking_checks": {
+    "molab_linked_result": "50 passed in1.62s",
+    "command": "python -m pytest research/v6-pod/test_public_eval.py research/v6-pod/test_performance_watch.py tests/test_evaluator.py -q",
+    "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "aliases_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+    "verified_V5_PA_vs_reference": 0.674,
+    "platforms": [
+      "Molab",
+      "local project environment"
+    ],
+    "source_alias_identity_tests": 6,
+    "source_alias_substitution_probes": 232,
+    "reference_self_check_questions": 1000,
+    "files": {
+      "public_eval.py": "f4540874c2023c266a552e2f8b6050b5768216dd459f1954ca648f7d3a80d352",
+      "performance_watch.py": "494d32729040930e5d3e04242fe1ad38e72d3e8f8f5b95f5e556e984d52210d9",
+      "test_public_eval.py": "1463a6a4d2353eebf8c6ab9fc8408d49a638487456f95b6b35cc143aa5566323",
+      "test_performance_watch.py": "c6f05d3ea0890500b3024af8d0bcb03a027e68c2df4672fade4330e72d9f6daa"
+    }
   }
 }

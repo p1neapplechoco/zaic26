@@ -1,0 +1,18 @@
+{
+  "aggregate": {
+    "n": 1103,
+    "correct": 959,
+    "wrong": 50,
+    "abstained": 94,
+    "missing": 0,
+    "prepare_failed": 0,
+    "solve_failed": 0,
+    "PA": 0.8241160471441523,
+    "precision": 0.9504459861248761,
+    "coverage": 0.914777878513146
+  },
+  "records_sha256": "952230693339d76ca73e477643c13c129b2f3e8e78e946cae7adcbac1fb12fb5",
+  "native_report_sha256": "5a4099f05c51f706e8d639ffcc1b568df26132f2dd1da1999fa578526d787e80",
+  "freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "interpretation": "Reused confirmation split; not unseen evaluation."
+}

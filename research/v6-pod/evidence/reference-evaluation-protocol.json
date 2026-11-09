@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "user_steering": "Use owner-produced maximum-scoring public_test_answers_double_checked for automatic pipeline performance tracking without leaderboard uploads.",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "alias_registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+  "candidate_source_freeze_sha256": "d53077e87001ac3c4718b6a9d291afca992bbcc1c00c9ae3451fba78aebbc731",
+  "timing": "Reference was supplied after candidate source freeze and completed full DEV comparison, before candidate public generation.",
+  "benchmark_only_generation_if_confirmation_rejects": true,
+  "infrastructure_failure_policy": "Stop and diagnose failed native phases; do not bypass incomplete or changed source/model evidence.",
+  "original_promotion_gate": "Preserve original DEV/confirmation decision. Diagnostic public predictions do not overwrite release.json or promote a rejected candidate.",
+  "scoring": "PA_vs_reference plus literal and source-verified-alias metrics; numeric, type, and order rules remain unchanged.",
+  "baseline_anchor": {
+    "user_reported_PA": 0.674,
+    "strict_PA_vs_reference": 0.666,
+    "source_alias_PA_vs_reference": 0.674
+  },
+  "reference_is_generation_input": false,
+  "official_upload_required_for_tracking": false,
+  "reference_scope": "Owner-confirmed maximum-score accepted answer forms, with a conservative source-verified alias registry; not an independently downloaded full official alias set."
+}

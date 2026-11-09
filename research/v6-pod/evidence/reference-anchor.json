@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+  "questions": 1000,
+  "reference_provenance": "owner_confirmed_max_submission",
+  "owner_reported_PA": 1.0,
+  "reference_source": "submissions/public_test_answers_double_checked/submission.jsonl",
+  "leaderboard_receipt": "research/public-test-double-check/leaderboard-result.json",
+  "purpose": "Evaluation and diagnostics only; excluded from inference, retrieval, training and model examples.",
+  "metric_name": "PA_vs_reference",
+  "official_alias_set_available": false
+}

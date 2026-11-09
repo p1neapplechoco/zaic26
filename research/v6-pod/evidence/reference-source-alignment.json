@@ -1,0 +1,16 @@
+{
+  "status": "complete",
+  "source_files_verified": 97,
+  "exact_path_matches": 96,
+  "equivalent_paths": [
+    {
+      "expected_path": "data/dev_001/Danh sách hàng hóa.xlsx",
+      "actual_path": "data/dev_001/Danh s├ích h├áng h├│a.xlsx",
+      "sha256": "92ef8720f07501ae4a71b843169d75ffaf2af2a0ed465c64d11df77b50a6f6a5",
+      "reason": "ZIP filename encoding variant; exact content bytes and same business. Native source-name resolver supports the declared spelling."
+    }
+  ],
+  "manifest_sha256": "3e0b5af023c5604876c135befedad24a6796e3bc6d7e6313e9fa2beba6692bb3",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "policy": "No input files renamed, overwritten or duplicated."
+}

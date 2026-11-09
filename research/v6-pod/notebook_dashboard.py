@@ -1,4 +1,4 @@
-"""Read-only Molab progress and downloads; install both bodies through code mode."""
+"""Read-only Molab progress, automatic reference scores and prediction downloads."""
 
 SETUP = '''pod_progress_refresh = mo.ui.refresh(options=[10, 30, 60], default_interval=30, label="Pod progress")
 
@@ -23,7 +23,8 @@ def new_pod_progress():
             {"step": "Pinned model server", "status": "ready" if healthy else "warming up"},
             {"step": "Current phase", "status": progress.get("phase", "pending")},
             {"step": "Final Molab tests", "status": "1,351 passed / 2 skipped / 1 slow test excluded" if tests.get("exit_code") == 0 else "running"},
-            {"step": "Reference submission", "status": "V5: user-reported leaderboard score 0.674"}]
+            {"step": "Scoring reference", "status": "Owner-confirmed maximum-score file, 1,000 frozen answers"},
+            {"step": "V5 pipeline baseline", "status": "0.674 reported and reproduced with source aliases"}]
     results = []
     for name in ("control", "candidate"):
         arm = root / (name + "-study") / name
@@ -43,6 +44,18 @@ def new_pod_progress():
     parts = [mo.md("# New pod: V6 validation"), pod_progress_refresh, mo.ui.table(rows, selection=None)]
     if results:
         parts.append(mo.ui.table(results, selection=None))
+    performance = read(root / "performance-index.json")
+    score_rows = []
+    for result in performance.get("results", []):
+        score = result.get("source_alias_aware") or result["strict"]
+        score_rows.append({"pipeline": result["label"], "PA vs maximum-score reference": round(score["PA_vs_reference"], 6),
+                           "correct": score["correct"], "wrong": score["wrong"], "abstained": score["abstained"]})
+    if score_rows:
+        parts.append(mo.ui.table(score_rows, selection=None))
+        parts.append(mo.md("Completed Molab study outputs are scored automatically against the frozen maximum-score reference. Recorded name/code aliases are verified against source identities; literal scores are retained in the evaluation reports."))
+    tracking = read(root / "performance-watch-status.json")
+    if tracking.get("status") == "failed":
+        parts.append(mo.md("Automatic scoring needs attention; see `performance-watch.log`."))
     gate = read(root / "dev-gate.json")
     if gate:
         parts.append(mo.md(f"DEV selected **{gate['selected_arm']}** by **{gate['selection_metric']}**. This compares the frozen bundle; it is not a separate causal test of each change."))
@@ -55,15 +68,19 @@ def new_pod_progress():
         path = root / name
         if path.is_file():
             downloads.append(mo.download(path.read_bytes(), filename="v6-" + name, mimetype="application/json", label="Download " + name))
+    for result in performance.get("results", []):
+        path = Path(result["report"])
+        if path.is_file():
+            downloads.append(mo.download(path.read_bytes(), filename="evaluation-" + result["prediction_sha256"][:12] + ".json", mimetype="application/json", label="Download " + result["label"] + " evaluation"))
     release = read(root / "release.json")
     if release.get("status") == "complete":
         path = Path(release["submission"])
         if path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest() == release["sha256"]:
-            parts.append(mo.md("The validated **V6 submission is ready**. Official leaderboard upload remains manual; its score is not known yet."))
-            downloads.insert(0, mo.download(path.read_bytes(), filename="submission_v6.jsonl", mimetype="application/x-ndjson", label="Download V6 submission"))
+            parts.append(mo.md("The validated **V6 pipeline predictions are ready**. Their reference score appears automatically in the table above; no leaderboard upload is needed for performance comparisons."))
+            downloads.insert(0, mo.download(path.read_bytes(), filename="pipeline_v6_predictions.jsonl", mimetype="application/x-ndjson", label="Download V6 pipeline predictions"))
     finished = read(root / "advance.exit.json")
     if finished.get("exit_code") == 0 and not finished.get("new_public_file"):
-        parts.append(mo.md("Evaluation retained the existing V5 submission. No new public submission was promoted."))
+        parts.append(mo.md("V6 did not pass the original DEV/confirmation promotion gate. Reference performance is tracked separately for completed pipeline outputs."))
     if downloads:
         parts.append(mo.hstack(downloads, wrap=True))
     return mo.vstack(parts)
@@ -71,4 +88,3 @@ def new_pod_progress():
 
 DISPLAY = '''_ = pod_progress_refresh.value
 new_pod_progress()'''
-

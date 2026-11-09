@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "source_path_equivalences": [
+    {
+      "from": "data/dev_001/Danh s├ích h├áng h├│a.xlsx",
+      "to": "data/dev_001/Danh sách hàng hóa.xlsx",
+      "sha256": "92ef8720f07501ae4a71b843169d75ffaf2af2a0ed465c64d11df77b50a6f6a5"
+    }
+  ],
+  "local_alias_registry_sha256": "9b71d969c7eff3269cdb5a0132ce3ee86a2f633ac7a879dd72a1ae0f630ec3a4",
+  "canonical_registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+  "strict": {
+    "n": 1000,
+    "correct": 785,
+    "wrong": 119,
+    "abstained": 96,
+    "PA_vs_reference": 0.666,
+    "precision": 0.8683628318584071,
+    "coverage": 0.904
+  },
+  "source_alias_aware": {
+    "n": 1000,
+    "correct": 789,
+    "wrong": 115,
+    "abstained": 96,
+    "PA_vs_reference": 0.674,
+    "precision": 0.8727876106194691,
+    "coverage": 0.904
+  },
+  "completeness": {
+    "expected": 1000,
+    "recorded": 1000,
+    "missing": 0,
+    "complete": true
+  }
+}

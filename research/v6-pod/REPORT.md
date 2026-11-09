@@ -1,8 +1,8 @@
 # V6 evaluation on the new Molab pod
 
-Status: the frozen candidate won full DEV by six net points. Fresh aggregate confirmation on the reused split is running. No new public submission has been promoted yet.
+Status: the frozen candidate won full DEV by six net points. V5 confirmation is complete; V6 confirmation is running. Automatic public-reference scoring is live. No new pipeline predictions have been promoted yet.
 
-The reference is the V5 file with user-reported leaderboard score **0.674**, SHA256 `c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e`. This score is supplied by the user, not reproduced by local scoring.
+The pipeline baseline is the V5 file with user-reported leaderboard score **0.674**, SHA256 `c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e`. The new source-aware reference evaluator reproduces **0.674** on both Molab and the local workspace.
 
 ## What changed
 
@@ -61,7 +61,26 @@ An isolated replay of the **same saved control samples** confirms the early-exit
 
 A DEV winner must then pass aggregate confirmation on the **reused** 1,103-question split, with precision at least 0.90 and net points no lower than the fresh control. This split has been evaluated before and a separate quarantined diagnostic parser used its labels. It is not unseen evaluation. The production candidate does not use that parser or its derived teaching examples.
 
-Only a confirmed winner may generate a 1,000-row public file. The existing V5 file is retained if either selection gate fails. Official leaderboard upload remains manual. [advance.py](advance.py) enforces this sequence, source immutability, private backups and typed public-file validation.
+The original promotion gate requires confirmation nonregression. [advance.py](advance.py) preserves that decision, source immutability, private backups and typed public-file validation. Following the owner's new maximum-score reference, the frozen candidate will also receive a complete **evaluation-only** public run if confirmation rejects it. This supplies its benchmark score without promoting a rejected pipeline or overwriting the original decision. The [protocol extension](evidence/reference-evaluation-protocol.json) was recorded before candidate public generation.
+
+## Automatic public performance tracking
+
+After source freeze and the DEV comparison, the owner supplied `submissions/public_test_answers_double_checked/submission.jsonl`: 1,000 answers, zero abstentions, owner-confirmed maximum score 1.0. Its frozen SHA256 is `39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3`. The reference stays outside generation inputs, retrieval, training and model examples.
+
+All 97 reference source-file content hashes match the Molab data. One catalog has a ZIP filename encoding variant with identical bytes; the existing source-name resolver handles it, and no input file was renamed or duplicated. See [source alignment](evidence/reference-source-alignment.json).
+
+Literal answer forms give V5 **785 correct / 119 wrong / 96 abstentions**, PA 0.666. A prediction-independent registry built from unique recorded source identities supplies 232 alternative spellings across 51 reference questions. With these source-verified aliases, V5 becomes **789 correct / 115 wrong / 96 abstentions**, PA **0.674**, matching the known result. Numeric, type and ordering rules remain unchanged. The registry is conservative; the full official accepted-alias set has not been released. Both metrics are retained as `PA_vs_reference`, with no fabricated new official leaderboard score. See [baseline metrics](evidence/v5-public-reference-summary.json) and [alias summary](evidence/reference-aliases-summary.json).
+
+[public_eval.py](public_eval.py) validates reference hashes, exact question identities, formats and live alias-source fingerprints. [performance_watch.py](performance_watch.py) scores complete native study outputs automatically in fresh subprocesses, ignores partial/preview files, preserves immutable result versions and updates the live notebook. On Molab, 50 linked scorer/watcher/evaluator tests passed; the real 1,000-row baseline also passed end-to-end locally. Every new result is backed up to the existing private model repository. The reference, alias registry and detailed score histories remain private; repository evidence contains hashes and aggregate metrics.
+
+The watcher is already running on the pod. Its launch command is:
+
+```bash
+python research/v6-pod/performance_watch.py \
+  --output-repo pineapplechoco/zaic26-molab-plan-v4-tools
+```
+
+The default output root is `/marimo/zaic26/outputs/v6-newpod`; `performance-index.json` contains current comparisons, `performance/*.json` preserves versioned evaluations, and `performance-backup.json` identifies the acknowledged private checkpoint. Performance tracking no longer requires another leaderboard upload or a manually reported score.
 
 [diagnose.py](diagnose.py) reuses the existing sanitized DEV diagnostics for gained/lost answers, abstentions, repair errors, token cutoffs and calls. Its paired business bootstrap is exploratory: one decoding pair cannot establish each change's causal effect or quantify model decoding variation. Overlapping source preparation, tests and audits also prevent a clean wall-time comparison.
 

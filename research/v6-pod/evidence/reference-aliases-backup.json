@@ -1,0 +1,20 @@
+{
+  "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+  "type": "model",
+  "revision": "61bf0e9c2a2b2012a492ed0f700d8fb99481931e",
+  "prefix": "studies/v6-newpod-5a73e154/reference-aliases",
+  "registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+  "raw_db_manifest_sha256": "e6e93cb5c75c9a8f172e091d044593912382395c0960291c78d24015109e14ee",
+  "artifacts": {
+    "builder.py": "9d8c1ae8162bf92246d05785b1b06eb985c63d0a7975a25019ea546d1adf63e9",
+    "unit-tests.py": "2bde542b44be800e67534ca354fc61c14bd9f76b86e95a5c3a36b864913a5962",
+    "unit-tests.log": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+    "self-check.py": "90dae1173f3b18846926f70a2a4f62e84681b794c292ea4a8091482e13897352",
+    "self-check.log": "712b3aafe1dd807b9b42b37e10491339ec74906d13a4bef08bd6a8a65c367c1f",
+    "source-aliases.json": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+    "alias-witnesses.json": "98d1ac7e6950171f759f54da39da61861e64daafb097c0d6b4532ba7d52f9dc4",
+    "alias-validation.json": "d56d895b3b26d314ebe0d4d7531b4d411bdecc77fb344c4e625a238c3585a296",
+    "alias-self-check.json": "4df224b253eeb9eada3fced822216bd5a28518dfaa69f30ac46b47a4f663a44c",
+    "raw-db-manifest.json": "e6e93cb5c75c9a8f172e091d044593912382395c0960291c78d24015109e14ee"
+  }
+}

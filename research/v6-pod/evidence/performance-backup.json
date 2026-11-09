@@ -1,0 +1,20 @@
+{
+  "repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+  "prefix": "studies/v6-newpod-5a73e154/performance",
+  "revision": "5b5b17ba79bbe6a8cb52a2dafa3c35455813135d",
+  "signature": "3fa01c8ccd44cda09034bee16e052e7669638cd44a309e8fba788b0adec15d10",
+  "artifacts": {
+    "performance-index.json": "f8321c57b5b367e363467554fd723e5c66f3ef5488067995cd2fdb47881ce786",
+    "evaluation-reference/answers.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "evaluation-reference/receipt.json": "62d7c9b158512567f6286d5ce81b82db9533341b56127057d74ec1d893fa8295",
+    "performance/a39e5de8a4cc994e48660a065796023815de5da491a3ca822720c32f41688dd0.json": "1da72e3f5960d3888e8480c3ea4f01229875734eeae02b526ea105f86a3f3951",
+    "performance/3918ceb2243ec41438a72bae34238d419eae67a88cf0d25c2e3fffde07227bf3.json": "cd520733ce91f1255559d15239d56b952a54b5227ac1746aab428b6f60c0994f",
+    "code/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "code/public_eval.py": "f4540874c2023c266a552e2f8b6050b5768216dd459f1954ca648f7d3a80d352",
+    "code/performance_watch.py": "494d32729040930e5d3e04242fe1ad38e72d3e8f8f5b95f5e556e984d52210d9",
+    "evaluation-reference/source-manifest.json": "3e0b5af023c5604876c135befedad24a6796e3bc6d7e6313e9fa2beba6692bb3",
+    "evaluation-reference/source-alignment.json": "521793347cc26171062d0a6f44ac347efbf6bd52db0e8fe3e0501b50296579aa",
+    "evaluation-reference/aliases-backup.json": "24df9e670659f9406e733b44247cc255a9963ddbfadd0c8c7fb6013cfb1facff",
+    "evaluation-reference/source-aliases.json": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61"
+  }
+}

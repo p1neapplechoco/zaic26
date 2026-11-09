@@ -1,0 +1,10 @@
+{
+  "registry_sha256": "bb5b28da70abce08a36c5bd60b1859f4b7bfd5d9fcb472734acffd501299df61",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+  "questions_with_alternatives": 51,
+  "alternative_forms": 232,
+  "source_files": 96,
+  "prediction_independent": true,
+  "policy": "Only unique recorded source identities and explicit source alias declarations; no numeric, type or order relaxation. Raw registry and reference retained privately."
+}
