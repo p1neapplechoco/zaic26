@@ -47,6 +47,6 @@ Generate all 1,000 public predictions only after those gates pass. No claim of a
 - [x] Freeze selection, run fresh aggregate HOLDOUT confirmation and apply the predefined gate/fallback (959 correct / 51 wrong / 93 abstained; precision 0.949505).
 - [x] Generate the full public file, verify exact ordered IDs, schema/types, uniqueness, finite values, line count, completeness, provenance and SHA-256 (1,000 rows; 96 abstentions; SHA-256 `c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e`).
 - [x] Copy the verified prediction file locally and expose it for download in marimo (56 source/protocol files match; download panel has no errors).
-- [ ] Commit/push the runner, aggregate report, selected config and new prediction file; verify the remote branch and provide direct links.
+- [x] Commit/push the runner, aggregate report, selected config and new prediction file; verify the remote branch and provide direct links (artifact commit `b26d9bc2f2425a744a6811d7075195e5c2efb102` matches the remote `work/v5-submission` branch).
 
 Ruling: The user explicitly authorized molab generation and commit/push; no redundant plan-approval pause is required. The leaderboard upload remains the user's action.
