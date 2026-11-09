@@ -4,6 +4,8 @@ Fresh full DEV selected one complete configuration. Aggregate HOLDOUT compared t
 
 Frozen DEV choice: **control**. Approved public configuration: **control**.
 
+User-reported leaderboard result: **V5 0.674**, versus **V4 0.661** — an absolute gain of **0.013**, or **1.3 percentage points**. The result measures the complete submitted pipeline; individual changes were not causally isolated. The score is tied to the generated file in [the leaderboard result receipt](../../submissions/rework_v5/leaderboard-result.json).
+
 The compact-only and combined configurations lost 162 and 97 DEV net points respectively and were excluded. The generated file uses the V5 source/executor corrections with the standard planner. See [the detailed behavior diagnosis](diagnostic-notes.md).
 
 | DEV arm | Correct | Wrong | Abstained | PA | Precision | Coverage |
@@ -22,7 +24,7 @@ HOLDOUT denominator: 1,103 questions across 10 businesses. Approved configuratio
 
 Historical v4 HOLDOUT: 955 correct / 56 wrong / 92 abstained, PA 0.815050 and precision 0.944609. Historical differences are descriptive and did not set the adoption threshold.
 
-Generated **1000** public predictions: **904 answered / 96 abstained**. SHA256 confirms this is the exact final file validated on the pod; released ID order, public configuration and typed JSON formats were also checked during collection. No leaderboard upload or measured leaderboard gain is claimed.
+Generated **1000** public predictions: **904 answered / 96 abstained**. SHA256 confirms this is the exact final file validated on the pod; released ID order, public configuration and typed JSON formats were also checked during collection. The user subsequently reported the leaderboard result recorded above.
 
 Compared with the saved V4 file, 51 JSON answers changed: 24 abstentions became answered and three answered questions became abstentions. These are output differences, without public correctness labels. [Verification receipt](../../submissions/rework_v5/verification.json) records the comparison, matching local/pod source hashes, pinned server settings, successful process exit and working notebook download panel.
 
