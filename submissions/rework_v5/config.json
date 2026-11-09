@@ -1,0 +1,18 @@
+{
+  "n_samples": 3,
+  "temperature": 0.6,
+  "thinking": true,
+  "max_tokens": 4096,
+  "max_repairs": 2,
+  "n_examples": 2,
+  "early_stop": true,
+  "extended_tools": true,
+  "cutoff_recovery": "legacy",
+  "retrieval": "lexical",
+  "intent_checks": false,
+  "intent_source": "deterministic",
+  "structured_output": false,
+  "source_fact_checks": false,
+  "tool_docs": "legacy",
+  "allowed_example_businesses": null
+}

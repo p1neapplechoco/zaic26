@@ -1,0 +1,28 @@
+{
+  "pod_source_mismatches": [],
+  "source_files_checked": 56,
+  "server_flags": {
+    "--revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "--tokenizer-revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "--served-model-name": "gemma-43c9d014b231-43c9d014b231",
+    "--max-model-len": "32768",
+    "--max-num-seqs": "64",
+    "--gpu-memory-utilization": "0.85",
+    "--reasoning-parser": "gemma4"
+  },
+  "release_exit": {
+    "exit_code": 0,
+    "finished_at": 1794231810.0780106
+  },
+  "dashboard_errors": [],
+  "local_source_mismatches": [],
+  "local_source_commit": "755dba8d1e9cc13bed2054cb29bea0908c490d3e",
+  "public_vs_saved_v4": {
+    "changed_json_answers": 51,
+    "abstain_to_answered": 24,
+    "answered_to_abstain": 3,
+    "old_abstentions": 117,
+    "new_abstentions": 96,
+    "interpretation": "Output differences only; no public correctness labels were read."
+  }
+}

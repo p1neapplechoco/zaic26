@@ -1,0 +1,31 @@
+{
+  "sha256": "c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e",
+  "questions": 1000,
+  "by_type": {
+    "string": 61,
+    "abstain": 96,
+    "number": 550,
+    "list": 52,
+    "percent": 175,
+    "date": 40,
+    "unanswerable": 3,
+    "boolean": 11,
+    "table": 12
+  },
+  "abstained": 96,
+  "answered": 904,
+  "public": {
+    "run_id": "ce0ceca5563d979690584791bc822dbf53251dbc0eef2209cf9ec73b3871dd06",
+    "status": "complete",
+    "work_dir": "/marimo/zaic26-v5/outputs/v5-submission/local/studies/v5-submission-2026-11-09/control/06295abbc68faed9e4fdc19f2df977ca417220a7f60b5c192e69a6c8ecd6952e/public/ce0ceca5563d979690584791bc822dbf53251dbc0eef2209cf9ec73b3871dd06",
+    "submission": "/marimo/zaic26-v5/outputs/v5-submission/dev-study/control/06295abbc68faed9e4fdc19f2df977ca417220a7f60b5c192e69a6c8ecd6952e/public/ce0ceca5563d979690584791bc822dbf53251dbc0eef2209cf9ec73b3871dd06/submission.jsonl",
+    "output_repo": "pineapplechoco/zaic26-molab-plan-v4-tools",
+    "hf_revision": "4f73ec18267dd633ec73f965e3bbf1203c8e85e8",
+    "checkpoint_prefix": "studies/v5-submission-2026-11-09/control/06295abbc68faed9e4fdc19f2df977ca417220a7f60b5c192e69a6c8ecd6952e/public/ce0ceca5563d979690584791bc822dbf53251dbc0eef2209cf9ec73b3871dd06",
+    "absent_source_businesses": [],
+    "limit": null,
+    "complete_public": true,
+    "preview": false
+  },
+  "approved_arm": "control"
+}

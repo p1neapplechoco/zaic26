@@ -1,0 +1,27 @@
+{
+  "selected_arm": "control",
+  "approved_arm": "control",
+  "criterion": "complete; precision >= .90; selected net points >= fresh control; otherwise control",
+  "arms": {
+    "control": {
+      "n": 1103,
+      "PA": 0.8232094288,
+      "coverage": 0.9156844968,
+      "precision": 0.9495049505,
+      "correct": 959,
+      "wrong": 51,
+      "latency_s": 116.2721668178,
+      "expected_questions": 1103,
+      "recorded_questions": 1103,
+      "missing": 0,
+      "prepare_failed": 0,
+      "solve_failed": 0,
+      "abstained": 93,
+      "expected_businesses": 10,
+      "prepared_businesses": 10,
+      "run_id": "959087dd6c49dd657719d21d209c941d7fd063bd82024d7cf794ce0c6a976584",
+      "historical_PA_delta": 0.008159564823209342,
+      "historical_precision_delta": 0.004895652770024683
+    }
+  }
+}

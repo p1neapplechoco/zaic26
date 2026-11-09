@@ -1,8 +1,247 @@
 {
-  "generated_at": 1794221966.9588816,
+  "generated_at": 1794225562.7196338,
   "diagnostic_script_sha256": "67e2bc7bda946d9cee06b698002d9bbd475932597f6bd618f8a820e6b3dfc8a9",
   "scope": "completed DEV arms only; no HOLDOUT read; error buckets are lexical diagnostics",
   "arms": {
+    "combined": {
+      "run_id": "6cab473959b8dbe668cd5ab217f9e0e19a11db864a154ec13b57edf961fcd122",
+      "records_sha256": "2eb144263b626079c54b7d020bfd85218448cb728f6ca35f71e7d5f4a2879a1f",
+      "config": {
+        "allowed_example_businesses": null,
+        "cutoff_recovery": "legacy",
+        "early_stop": true,
+        "extended_tools": true,
+        "intent_checks": true,
+        "intent_source": "deterministic",
+        "max_repairs": 2,
+        "max_tokens": 4096,
+        "n_examples": 2,
+        "n_samples": 3,
+        "retrieval": "lexical",
+        "source_fact_checks": true,
+        "structured_output": true,
+        "temperature": 0.6,
+        "thinking": true,
+        "tool_docs": "compact"
+      },
+      "metrics": {
+        "n": 1897,
+        "correct": 1773,
+        "wrong": 38,
+        "abstained": 86,
+        "PA": 0.9146020031628888,
+        "precision": 0.9790171176145775,
+        "coverage": 0.9546652609383237
+      },
+      "outcomes": {
+        "C": 1773,
+        "W": 38,
+        "A": 86
+      },
+      "terminal_statuses": {
+        "agree": 1811,
+        "all_failed": 58,
+        "no_agreement": 28
+      },
+      "abstention_statuses": {
+        "all_failed": 58,
+        "no_agreement": 28
+      },
+      "question_category_outcomes": {
+        "inventory:C": 364,
+        "revenue:C": 355,
+        "count:C": 132,
+        "ranking:C": 232,
+        "other:C": 337,
+        "ratio:C": 164,
+        "ranking:W": 3,
+        "other:W": 7,
+        "change:C": 130,
+        "debt:C": 59,
+        "revenue:W": 7,
+        "other:A": 10,
+        "debt:W": 5,
+        "ranking:A": 16,
+        "count:W": 3,
+        "inventory:A": 10,
+        "debt:A": 6,
+        "change:A": 3,
+        "revenue:A": 18,
+        "ratio:A": 11,
+        "count:A": 12,
+        "change:W": 1,
+        "inventory:W": 5,
+        "ratio:W": 7
+      },
+      "sample_statuses": {
+        "answered": 3701,
+        "unsupported": 52,
+        "intent_conflict": 87,
+        "failed": 79
+      },
+      "repair_error_buckets": {
+        "other_repair_error": 283,
+        "cutoff": 173,
+        "source_fact_unproven": 11,
+        "name_or_execution": 6,
+        "intent_contradiction": 287
+      },
+      "sanitized_error_template_events": {
+        "intent contradiction: <value>": 287,
+        "cutoff (unmatched source template)": 173,
+        "compare <value> needs scalar values": 51,
+        "price selector needs date or target_price, not both": 47,
+        "share per group needs denom_where": 44,
+        "period <value> needs a valid ISO date": 42,
+        "compare trend needs boolean output and no period": 24,
+        "sale lines in a unit with no conversion factor to the base unit": 22,
+        "shop does not record <value>": 15,
+        "source fact not proven absent: <value>": 11,
+        "diff.other needs common unit and item scope": 6,
+        "age_buckets needs by debt_age_bucket": 5,
+        "debt predicates require a debt state measure": 4,
+        "compare pct_vs needs percent output": 4,
+        "pick count/share of a compared value is ambiguous": 4,
+        "per_day with by is not supported": 3,
+        "scalar output needs pick k=1; use list for multiple values": 3,
+        "shift must be morning or afternoon": 3,
+        "empty group result": 2,
+        "having needs a recognized comparison and finite numeric value": 2,
+        "<value> not found: <value>": 2,
+        "<value> needs one exact item and no period/grouping/comparison": 1,
+        "period month needs 1..12 or YYYY-MM": 1,
+        "compare <value> needs numeric scalar values": 1,
+        "unit_price needs one item, one day, number output and no grouping/compare/args": 1,
+        "stock base unit needs a recorded, consistent factor of 1 for every selected item": 1,
+        "no big unit for this item": 1
+      },
+      "sample_statuses_by_outcome": {
+        "C": {
+          "answered": 3564,
+          "failed": 7,
+          "unsupported": 1
+        },
+        "W": {
+          "answered": 88,
+          "intent_conflict": 1
+        },
+        "A": {
+          "unsupported": 51,
+          "intent_conflict": 86,
+          "answered": 49,
+          "failed": 72
+        }
+      },
+      "repair_error_buckets_by_outcome": {
+        "C": {
+          "other_repair_error": 121,
+          "cutoff": 51,
+          "name_or_execution": 3,
+          "intent_contradiction": 10
+        },
+        "W": {
+          "other_repair_error": 13,
+          "intent_contradiction": 16,
+          "cutoff": 4
+        },
+        "A": {
+          "source_fact_unproven": 11,
+          "intent_contradiction": 261,
+          "other_repair_error": 149,
+          "cutoff": 118,
+          "name_or_execution": 3
+        }
+      },
+      "intent_findings": {
+        "period:match": 2736,
+        "measure:match": 787,
+        "output:match": 62,
+        "entities:match": 702,
+        "comparison:match": 6,
+        "period:contradiction": 236,
+        "measure:contradiction": 60
+      },
+      "source_fact_certificates": {
+        "staff_rating:unbound": 9,
+        "customer_address:unbound": 2
+      },
+      "candidate_pool": {
+        "questions_with_correct_candidate": 1796,
+        "selector_regret_questions": 23,
+        "selector_regret_by_outcome": {
+          "W": 8,
+          "A": 15
+        }
+      },
+      "runtime": {
+        "planner_calls": 4513,
+        "repair_calls": 594,
+        "actual_samples": 3919,
+        "two_sample_early_stops": 1772,
+        "call_errors": 0,
+        "finish_reasons": {
+          "stop": 4340,
+          "length": 173
+        },
+        "questions_with_token_cutoff": 89,
+        "usage": {
+          "prompt_tokens": {
+            "sum_known": 32830026,
+            "known_calls": 4513,
+            "unknown_calls": 0
+          },
+          "completion_tokens": {
+            "sum_known": 4302631,
+            "known_calls": 4513,
+            "unknown_calls": 0
+          },
+          "reasoning_tokens": {
+            "sum_known": 4027137,
+            "known_calls": 4513,
+            "unknown_calls": 0
+          }
+        },
+        "usage_by_mode": {
+          "initial": {
+            "calls": 3919,
+            "prompt_tokens": 28430533,
+            "completion_tokens": 2862559,
+            "unknown_prompt_calls": 0,
+            "unknown_completion_calls": 0
+          },
+          "repair": {
+            "calls": 594,
+            "prompt_tokens": 4399493,
+            "completion_tokens": 1440072,
+            "unknown_prompt_calls": 0,
+            "unknown_completion_calls": 0
+          }
+        },
+        "first_sample_initial_prompt_tokens": {
+          "questions_known": 1897,
+          "sum": 13756781,
+          "mean": 7251.861360042172
+        },
+        "latency_p50_s": 48.88,
+        "latency_p95_s": 517.27,
+        "latency_max_s": 1728.78,
+        "latency_by_cutoff": {
+          "with_cutoff": {
+            "questions": 89,
+            "p50_s": 822.17,
+            "p95_s": 1569.35,
+            "max_s": 1728.78
+          },
+          "without_cutoff": {
+            "questions": 1808,
+            "p50_s": 47.36,
+            "p95_s": 269.6,
+            "max_s": 1094.57
+          }
+        },
+        "slowest_ten_questions_with_cutoff": 10
+      }
+    },
     "compact": {
       "run_id": "cf347f7e4d88a3cddabd880eee7abd9f6669367705f3a2d950137e049159d349",
       "records_sha256": "f6853cc6caed8fa008019321dba6a473b7cffa6599648069eaf25f9425388d5e",
@@ -437,6 +676,158 @@
     }
   },
   "paired_vs_control": {
+    "combined": {
+      "transitions": {
+        "C->C": 1757,
+        "C->W": 26,
+        "C->A": 66,
+        "W->W": 11,
+        "A->A": 19,
+        "W->C": 5,
+        "A->C": 11,
+        "W->A": 1,
+        "A->W": 1
+      },
+      "net_points_vs_control": -97,
+      "regression_diagnosis": {
+        "C->A": {
+          "questions": 66,
+          "sample_statuses": {
+            "failed": 66,
+            "intent_conflict": 85,
+            "answered": 40,
+            "unsupported": 7
+          },
+          "questions_without_answer_candidate": 44,
+          "questions_with_one_answer_candidate": 11,
+          "error_template_events": {
+            "intent contradiction: <value>": 259,
+            "cutoff (unmatched source template)": 108,
+            "share per group needs denom_where": 39,
+            "period <value> needs a valid ISO date": 34,
+            "compare trend needs boolean output and no period": 22,
+            "compare <value> needs scalar values": 14,
+            "pick count/share of a compared value is ambiguous": 3,
+            "shop does not record <value>": 3,
+            "debt predicates require a debt state measure": 2,
+            "having needs a recognized comparison and finite numeric value": 1
+          },
+          "questions_with_error_template": {
+            "cutoff (unmatched source template)": 42,
+            "intent contradiction: <value>": 42,
+            "period <value> needs a valid ISO date": 14,
+            "share per group needs denom_where": 10,
+            "compare <value> needs scalar values": 8,
+            "compare trend needs boolean output and no period": 7,
+            "pick count/share of a compared value is ambiguous": 2,
+            "debt predicates require a debt state measure": 2,
+            "shop does not record <value>": 1,
+            "having needs a recognized comparison and finite numeric value": 1
+          },
+          "schema_failure_events_reproduced_from_saved_plans": {
+            "period <value> needs a valid ISO date": 34,
+            "compare trend needs boolean output and no period": 22,
+            "compare <value> needs scalar values": 14,
+            "debt predicates require a debt state measure": 2,
+            "having needs a recognized comparison and finite numeric value": 1
+          },
+          "reproduced_invalid_shape_instances": {}
+        },
+        "C->W": {
+          "questions": 26,
+          "sample_statuses": {
+            "answered": 60,
+            "intent_conflict": 1
+          },
+          "questions_without_answer_candidate": 0,
+          "questions_with_one_answer_candidate": 0,
+          "error_template_events": {
+            "intent contradiction: <value>": 16,
+            "cutoff (unmatched source template)": 4,
+            "sale lines in a unit with no conversion factor to the base unit": 3,
+            "age_buckets needs by debt_age_bucket": 2,
+            "per_day with by is not supported": 2,
+            "debt predicates require a debt state measure": 1
+          },
+          "questions_with_error_template": {
+            "intent contradiction: <value>": 5,
+            "cutoff (unmatched source template)": 4,
+            "sale lines in a unit with no conversion factor to the base unit": 3,
+            "debt predicates require a debt state measure": 1,
+            "age_buckets needs by debt_age_bucket": 1,
+            "per_day with by is not supported": 1
+          },
+          "schema_failure_events_reproduced_from_saved_plans": {
+            "age_buckets needs by debt_age_bucket": 2,
+            "debt predicates require a debt state measure": 1
+          },
+          "reproduced_invalid_shape_instances": {},
+          "plan_fields_differ": {
+            "type": 11,
+            "measure": 3,
+            "args": 6,
+            "where": 2,
+            "period": 5,
+            "by": 2,
+            "pick": 7,
+            "compare": 1,
+            "having": 1,
+            "items": 2
+          },
+          "period_kind_transitions": {
+            "last_week->last_week": 3,
+            "yesterday->yesterday": 2,
+            "ytd->today": 3,
+            "month->month": 9,
+            "until->until": 4,
+            "None->until": 1,
+            "None->month": 1,
+            "this_month->this_month": 1,
+            "quarter->quarter": 1,
+            "last_n_days->last_n_days": 1
+          },
+          "period_year_policy_transitions": {
+            "default/relative->default/relative": 10,
+            "explicit->explicit": 14,
+            "default/relative->explicit": 2
+          },
+          "where_field_set_transitions": {
+            "->": 20,
+            "shift->": 1,
+            "->channel": 1,
+            "item_group->item_group": 4
+          },
+          "argument_key_set_transitions": {
+            "->": 20,
+            "base_unit->": 4,
+            "->age_buckets": 1,
+            "->sold_before": 1
+          },
+          "final_answer_type_transitions": {
+            "string->list": 2,
+            "number->number": 13,
+            "percent->percent": 2,
+            "list->number": 2,
+            "percent->number": 5,
+            "table->list": 2
+          },
+          "measure_transitions": {
+            "qty->qty": 6,
+            "revenue->revenue": 10,
+            "order_count->order_count": 3,
+            "debt_left->debt_left": 4,
+            "None->debt_left": 1,
+            "None->revenue": 1,
+            "order_count->revenue": 1
+          },
+          "explicitly_named_question_filter_omitted": {},
+          "explicitly_named_question_unit_omitted": {
+            "base_unit": 4
+          },
+          "explicit_question_year_not_honored_after_control_honored": 0
+        }
+      }
+    },
     "compact": {
       "transitions": {
         "C->C": 1683,
@@ -627,7 +1018,5 @@
       }
     }
   },
-  "pending": [
-    "combined"
-  ]
+  "pending": []
 }

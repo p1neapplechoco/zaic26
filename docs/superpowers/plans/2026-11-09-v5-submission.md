@@ -43,10 +43,10 @@ Generate all 1,000 public predictions only after those gates pass. No claim of a
 - [x] Audit and push the existing three V5 commits on the new branch.
 - [x] Implement/review the minimal release wrapper and synthetic gate/file-validation tests; run them on molab (14 new and 43 connected checks passed).
 - [x] Record protocol/configuration hashes; verify pinned server, source equality and data counts; seed valid copied caches (80 files; server revision verified).
-- [ ] Run fresh complete DEV arms with periodic private checkpoints and live notebook status.
-- [ ] Freeze selection, run fresh aggregate HOLDOUT confirmation and apply the predefined gate/fallback.
-- [ ] Generate the full public file, verify exact ordered IDs, schema/types, uniqueness, finite values, line count, completeness, provenance and SHA-256.
-- [ ] Copy the verified prediction file locally and expose it for download in marimo.
+- [x] Run fresh complete DEV arms with periodic private checkpoints and live notebook status (control won; optional arms lost 162 and 97 net points).
+- [x] Freeze selection, run fresh aggregate HOLDOUT confirmation and apply the predefined gate/fallback (959 correct / 51 wrong / 93 abstained; precision 0.949505).
+- [x] Generate the full public file, verify exact ordered IDs, schema/types, uniqueness, finite values, line count, completeness, provenance and SHA-256 (1,000 rows; 96 abstentions; SHA-256 `c76b5423799dc3a9abcfc8f1826b04e2c9f35aa5c53637fea93825ff2377560e`).
+- [x] Copy the verified prediction file locally and expose it for download in marimo (56 source/protocol files match; download panel has no errors).
 - [ ] Commit/push the runner, aggregate report, selected config and new prediction file; verify the remote branch and provide direct links.
 
 Ruling: The user explicitly authorized molab generation and commit/push; no redundant plan-approval pause is required. The leaderboard upload remains the user's action.
