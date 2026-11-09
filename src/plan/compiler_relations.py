@@ -7,7 +7,7 @@ EXTRAS = {'voucher_total':'voucher','points_total':'points','ship_total':'shippi
 INSTALMENTS = {'instalments_due','instalments_left','instalments_overdue','overdue_customers'}
 EXPIRY = {'expiring_value','expiring_lots','expiring_items','nearest_expiry'}
 PRICES = {'price_effect','price_change_date'}
-EXTENDED = set(EXTRAS) | INSTALMENTS | EXPIRY | PRICES | {'net_profit','commission','plate_count','repeat_plates','warranty_rate','warranty_events','tradein_total','customer_pays','active_days','delivery_orders'}
+EXTENDED = set(EXTRAS) | INSTALMENTS | EXPIRY | PRICES | {'net_profit','commission','plate_count','repeat_plates','warranty_rate','warranty_events','tradein_total','customer_pays','active_days','delivery_orders','customer_purchase_days'}
 REPAIR_FIELDS = {'plate','model','job','warranty'}
 DEPENDENCIES = {
     **{m:['invoice_extras'] for m in EXTRAS},
@@ -48,6 +48,8 @@ def profile_relations(con, caps):
         measures.add('price_effect')
     if con.execute('SELECT count(staff) FROM orders').fetchone()[0]:
         measures.add('active_days')
+    if con.execute('SELECT count(ckey) FROM orders WHERE NOT walk_in').fetchone()[0]:
+        measures.add('customer_purchase_days')
     if good('obligations'):
         measures |= {'debt_left','debt_age','debt_added','debt_collected'}
     fields = [f for f, r in [('plate','repair_tickets.plate'),('model','repair_tickets.model'),('job','repair_jobs'),('warranty','repair_tickets.warranty'),('tradein','tradeins')] if good(r)]
@@ -88,6 +90,8 @@ def available_relations(sem, m, where, by):
         require(sem,'instalment_payments',optional=True)
     if m in EXPIRY:
         if m == 'expiring_value': require(sem,'lots.cost')
+    if m == 'customer_purchase_days' and not sem.has_customers:
+        raise Unanswerable('shop does not record customers')
     allowed = {'customer','customer_group','walk_in','channel','payment_method','staff','status','weekday','order_revenue'}
     groups = {None,'day','week','month','customer','customer_group','staff','channel','payment_method','order'}
     if m in EXPIRY | PRICES:
@@ -101,6 +105,12 @@ def available_relations(sem, m, where, by):
     if m == 'repeat_plates': groups = {None,'plate'}
     if m == 'active_days':
         allowed, groups = {'staff','weekday'}, {None,'staff','day','week','month'}
+    if m == 'customer_purchase_days':
+        allowed, groups = {'customer','customer_group','weekday'}, {None,'customer'}
+        scoped = [w for w in where if w['field'] == 'customer' and
+                  (w.get('op','eq') == 'eq' or w.get('op') == 'in' and len(w['value']) == 1)]
+        if by != 'customer' and not scoped:
+            raise ExecError('customer_purchase_days needs an exact customer or customer grouping')
     unsupported = {w['field'] for w in where} - allowed
     if unsupported or by not in groups:
         raise ExecError(f'{m} unsupported filters/grouping: {sorted(unsupported)} / {by}')
@@ -114,6 +124,8 @@ def compile_relation(m,args,where,rng,by,sem,names,as_of,trace):
     conds = [('d <= ?',[top])] + ([('d >= ?',[start])] if start else [])
     filters = [_cond(w,names) for w in where]
     counted = [('counted',[])]
+    if m == 'customer_purchase_days':
+        return _select('count(DISTINCT d)','orders',conds+counted+filters+[('NOT walk_in AND ckey IS NOT NULL',[])],by)
     if m in EXTRAS:
         src = '(SELECT o.*, e.kind, e.signed_amount FROM invoice_extras e JOIN orders o USING(order_id))'
         return _select('coalesce(sum(abs(signed_amount)),0)',src,conds+counted+filters+[('kind = ?',[EXTRAS[m]])],by)
@@ -153,7 +165,12 @@ def compile_relation(m,args,where,rng,by,sem,names,as_of,trace):
               FROM lots l WHERE l.received_date <= ?'''
         pre=[top,bool(sem.data_end and top>=sem.data_end),top,top]
         cs=[('remaining > 0',[]),('expiry >= ?',[top])]+filters
-        if m!='nearest_expiry': cs += [('expiry <= ?',[top+timedelta(days=args['n'])])]
+        if m!='nearest_expiry':
+            try:
+                endpoint = top + timedelta(days=args['n'])
+            except (OverflowError, ValueError):
+                raise ExecError('expiry horizon is outside the valid date range') from None
+            cs += [('expiry <= ?',[endpoint])]
         if m=='expiring_items' and args.get('_list'):
             q=_select('ik, min(expiry)',f'({sql})',cs,None,pre)
             return Query(q.sql+' GROUP BY ik ORDER BY min(expiry), ik',q.params)

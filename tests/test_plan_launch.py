@@ -35,6 +35,11 @@ def test_local_server_cleans_up_when_submission_raises(tmp_path, monkeypatch):
         return Process()
 
     monkeypatch.setattr(launch.subprocess, "Popen", start)
+    # This test owns a synthetic launcher; a real vLLM on molab must not affect it.
+    def endpoint_not_listening(*args, **kwargs):
+        raise OSError("synthetic endpoint is unused")
+
+    monkeypatch.setattr(launch.socket, "create_connection", endpoint_not_listening)
     monkeypatch.setattr(launch.LLMClient, "check_model", lambda *a, **kw: {"id": "gemma"})
     monkeypatch.setattr(launch.os, "getpgid", lambda pid: pid)
     monkeypatch.setattr(launch.os, "killpg", lambda *args: events.append("stop"))

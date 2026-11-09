@@ -253,7 +253,10 @@ def profile_for_surface(profile, *, fields=None, extended_tools=False):
 
 
 def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates: list[dict], examples: list[dict],
-                   comparisons: set[str] | None = None, *, structured_output: bool = False, intent=None, fields=None, extended_tools: bool = False) -> list[dict]:
+                   comparisons: set[str] | None = None, *, structured_output: bool = False, intent=None, fields=None, extended_tools: bool = False,
+                   tool_docs: str = "legacy", source_fact_checks: bool = False) -> list[dict]:
+    if tool_docs not in {"legacy", "compact"}:
+        raise ValueError("tool_docs must be legacy or compact")
     enabled = surface_measures(enabled, sem.profile, extended_tools)
     profile = profile_for_surface(sem.profile, fields=fields, extended_tools=extended_tools)
     profile["recorded_measures"] = sorted(set(profile.get("measures", [])) & enabled)
@@ -272,7 +275,20 @@ def build_messages(question: str, as_of: str, sem, enabled: set[str], candidates
                                 "Finish with exactly one bare JSON object holding the plan and nothing else in the final channel.")
     if intent is not None:
         parts.append("## Established intent evidence\n" + _j(intent))
-    system = HEAD + dsl_text(enabled, comparisons, extended_tools=extended_tools) + "\n\n" + output
+    if tool_docs == "compact":
+        from src.plan.tool_contracts import compact_text
+        documentation = compact_text(question, enabled, comparisons, extended_tools=extended_tools, fields=fields, profile=sem.profile)
+    else:
+        documentation = dsl_text(enabled, comparisons, extended_tools=extended_tools)
+    if source_fact_checks:
+        from src.plan.source_facts import FACTS
+        output = output.replace("Never write an `unanswerable` plan: even if the shop may not record the information or the period may lie outside the data, still write the measure plan; the executor checks the data and answers `unanswerable` itself.",
+            'For a question requesting exactly one supported source fact, you may request {"type":"unanswerable","fact":"<fact>"} at the top level only (never inside items or compare). Supported facts: '
+            + ", ".join(sorted(FACTS)) + ". The pipeline independently verifies the question and complete raw source evidence; model text is never absence evidence. Otherwise write the measure plan; the executor checks data availability.")
+        # The legacy prose repeats the prohibition; remove those statements only
+        # for the explicitly enabled source-fact request contract.
+        documentation = documentation.replace("- `unanswerable` is never written in a plan: the executor returns it when the shop does not record the measure\n  or the period lies entirely outside the business's data range (rulebook §7); partial overlap uses the covered part.\n", "")
+    system = HEAD + documentation + "\n\n" + output
     return [{"role": "system", "content": system}, {"role": "user", "content": "\n\n".join(parts)}]
 
 

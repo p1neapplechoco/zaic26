@@ -1,6 +1,8 @@
 """Plan language validation (src/plan/dsl.md). `validate` raises PlanError with a one-line message the LLM can act on."""
 import datetime as dt
 import math
+import re
+from copy import deepcopy
 
 TYPES = {"number", "percent", "date", "string", "list", "table", "boolean", "unanswerable", "unsupported"}
 MEASURES = {
@@ -8,6 +10,7 @@ MEASURES = {
     "net_profit", "unit_price", "import_total", "avg_import_price", "import_qty", "debt_left", "debt_added",
     "debt_collected", "debt_age", "stock", "stock_big", "stock_value", "delivery_batches", "price_effect",
     "active_days", "import_count", "cash_in", "voucher_total", "points_total", "ship_total", "new_members",
+    "customer_purchase_days",
     "warranty_rate", "plate_count", "repeat_plates", "commission", "tradein_total", "customer_pays", "overdue_customers",
     "instalments_due", "instalments_left", "instalments_overdue", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry", "delivery_orders", "price_change_date", "warranty_events",
 }
@@ -15,7 +18,7 @@ ENABLED_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", 
                     "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
                     "import_qty", "import_count", "stock", "stock_big", "stock_value", "unit_price", "delivery_batches"}
 FIELDS = {"item", "item_group", "customer", "customer_group", "walk_in", "channel", "payment_method", "staff", "shift",
-          "size", "order_revenue", "table", "area", "supplier", "status", "weekday", "rx", "ingredient", "brand",
+          "size", "order_revenue", "table", "supplier", "status", "weekday", "rx", "ingredient", "brand",
           "warranty", "model", "plate", "job", "tradein", "model_line", "debt_age", "due_date", "days_overdue"}
 OPS = {"eq", "in", "gt", "gte", "lt", "lte"}
 BY = {"day", "week", "month", "item", "item_group", "customer", "customer_group", "staff", "payment_method", "channel",
@@ -65,6 +68,16 @@ MEASURE_ARGS["price_change_date"] = frozenset({"date", "target_price", "directio
 MEASURE_ARGS["delivery_orders"] = frozenset({"min_batches"})
 for _m in ("nearest_expiry", "net_profit", "repeat_plates", "warranty_events", "warranty_rate"):
     MEASURE_ARGS[_m] = frozenset()
+MEASURE_ARGS["customer_purchase_days"] = frozenset()
+
+
+def argument_properties(measure: str) -> dict:
+    """Per-measure argument contract shared by runtime and decoding schemas."""
+    properties = {key: deepcopy(ARG_PROPERTIES[key]) for key in MEASURE_ARGS[measure]}
+    if measure in {"expiring_value", "expiring_lots", "expiring_items"}:
+        # Date arithmetic checks the requested endpoint; price-effect keeps its own cap.
+        properties["n"].pop("maximum", None)
+    return properties
 
 
 class PlanError(ValueError):
@@ -84,6 +97,37 @@ def validate_period(p):
     _req(isinstance(p, dict) and _in(p.get("kind"), PERIOD_KEYS), f"bad period {p!r}")
     miss = PERIOD_KEYS[p["kind"]] - p.keys()
     _req(not miss, f"period {p['kind']} misses {sorted(miss)}")
+    kind = p["kind"]
+    integer = lambda value: isinstance(value, int) and not isinstance(value, bool)
+    year = p.get("year")
+    if year is not None:
+        _req(integer(year) and 1 <= year <= 9999, "period year needs an integer in 1..9999")
+    if kind in {"day", "range", "until"}:
+        keys = ("from", "to") if kind == "range" else ("date",)
+        dates = []
+        for key in keys:
+            try:
+                _req(isinstance(p[key], str), f"period {key} needs an ISO date")
+                dates.append(dt.date.fromisoformat(p[key]))
+            except (TypeError, ValueError):
+                raise PlanError(f"period {key} needs a valid ISO date") from None
+        _req(kind != "range" or dates[0] <= dates[-1], "period range starts after it ends")
+    elif kind == "last_n_days":
+        _req(integer(p["n"]) and p["n"] >= 1, "last_n_days needs a positive integer n")
+    elif kind == "month":
+        month = p["month"]
+        match = re.fullmatch(r"(\d{4})-(\d{1,2})", month) if isinstance(month, str) else None
+        if match:
+            explicit_year, number = map(int, match.groups())
+            _req(1 <= explicit_year <= 9999 and 1 <= number <= 12, "period month is invalid")
+            _req(year is None or year == explicit_year, "period month and year conflict")
+        else:
+            _req(integer(month) or isinstance(month, str) and month.isdecimal(), "period month needs 1..12 or YYYY-MM")
+            _req(1 <= int(month) <= 12, "period month needs 1..12")
+    elif kind == "quarter":
+        _req(integer(p["q"]) and 1 <= p["q"] <= 4, "period quarter needs 1..4")
+    elif kind in {"year", "tet"}:
+        _req(integer(year) and 1 <= year <= 9999, "period year needs an integer in 1..9999")
 
 
 def _where(where, fields=None):
@@ -108,8 +152,9 @@ def _where(where, fields=None):
 def _args(plan):
     args, m = plan.get("args", {}), plan["measure"]
     _req(not (args.keys() - MEASURE_ARGS[m]), f"{m} unknown args {sorted(args.keys() - MEASURE_ARGS[m])}")
+    properties = argument_properties(m)
     for k, v in args.items():
-        s = ARG_PROPERTIES[k]
+        s = properties[k]
         t = s["type"]
         valid = ((t == "boolean" and isinstance(v, bool)) or
                  (t == "integer" and isinstance(v, int) and not isinstance(v, bool)) or

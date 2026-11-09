@@ -1,9 +1,10 @@
-"""Decoding syntax from the live DSL catalog; procedural validation remains authoritative.
+"""Semantic and serving JSON schemas from the live DSL catalog.
 
 The frozen core surface supports the source-only control. New capabilities must
 publish typed argument properties and opt in through extended_tools.
 """
 from copy import deepcopy
+import json
 
 from src.plan import schema
 
@@ -33,14 +34,14 @@ CORE_ARGS = {"status": {"type": "string", "enum": ["completed", "cancelled", "re
 
 
 def surface_fields(profile=None, extended_tools=False):
-    fields = set(schema.FIELDS if extended_tools else CORE_FIELDS)
+    fields = set(schema.FIELDS if extended_tools else CORE_FIELDS) - {"area"}
     if not extended_tools and (profile or {}).get("size_basis") != "cafe_suffix":
         fields.discard("size")
     return fields
 
 
 def surface_measures(enabled, profile=None, extended_tools=False):
-    measures = set(enabled) & schema.MEASURES
+    measures = set(enabled) & schema.MEASURES - {"cash_in", "new_members"}
     if not extended_tools:
         measures &= CORE_MEASURES
         if (profile or {}).get("extended_debt"):
@@ -49,11 +50,17 @@ def surface_measures(enabled, profile=None, extended_tools=False):
 
 
 def arg_properties(extended_tools=False, enabled=None):
-    properties = deepcopy(CORE_ARGS)
-    if extended_tools:
-        live = getattr(schema, "ARG_PROPERTIES", {})
-        supported = set().union(*(schema.MEASURE_ARGS[m] for m in (enabled or schema.MEASURES)))
-        properties.update({k: deepcopy(v) for k, v in live.items() if k in supported})
+    if not extended_tools:
+        return deepcopy(CORE_ARGS)
+    properties = {}
+    for measure in sorted(schema.MEASURES if enabled is None else enabled):
+        for key, value in sorted(schema.argument_properties(measure).items()):
+            if key not in properties:
+                properties[key] = deepcopy(value)
+            elif properties[key] != value:
+                alternatives = properties[key].get("anyOf", [properties[key]])
+                if value not in alternatives:
+                    properties[key] = {"anyOf": [*alternatives, deepcopy(value)]}
     return properties
 
 
@@ -92,7 +99,14 @@ def _nullable(value):
     return {"anyOf": [value, {"type": "null"}]}
 
 
-def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None):
+def measure_arg_properties(measure, extended_tools=False):
+    """Per-measure bounds come from the runtime catalogue; core stays frozen."""
+    if extended_tools:
+        return dict(sorted(deepcopy(schema.argument_properties(measure)).items()))
+    return {key: deepcopy(value) for key, value in CORE_ARGS.items() if key in CORE_MEASURE_ARGS[measure]}
+
+
+def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None, source_fact_checks=False):
     catalog_fields = surface_fields(profile, extended_tools)
     by = schema.BY if extended_tools else CORE_BY
     fields = set(catalog_fields) if fields is None else set(fields) & catalog_fields
@@ -157,8 +171,7 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
     # Keep defaults optional while narrowing args for the actual selected measure.
     argument_rules = []
     for measure in sorted(enabled):
-        allowed = schema.MEASURE_ARGS[measure] if extended_tools else CORE_MEASURE_ARGS[measure]
-        props = {k: v for k, v in arg_properties(extended_tools, enabled).items() if k in allowed}
+        props = measure_arg_properties(measure, extended_tools)
         argument_rules.append({"if": {"properties": {"measure": {"const": measure}}, "required": ["measure"]},
                                "then": {"properties": {"args": _obj(props)}}})
     defs["numeric"]["allOf"] = deepcopy(argument_rules)
@@ -190,4 +203,68 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
                 "required": ["type", "by"]},
          "then": {"properties": {"pick": _nullable({"type": "object", "properties": {"k": {"const": 1}}})}}}]
     defs["plan"] = {"anyOf": [_ref("aggregate"), _ref("ordered"), _ref("unsupported")]}
-    return {"$schema": "https://json-schema.org/draft/2020-12/schema", "$ref": "#/$defs/plan", "$defs": defs}
+    result = {"$schema": "https://json-schema.org/draft/2020-12/schema", "$ref": "#/$defs/plan", "$defs": defs}
+    if source_fact_checks:
+        from src.plan.source_facts import FACTS
+        defs["fact_request"] = _obj({"type": {"const": "unanswerable"},
+                                     "fact": {"enum": sorted(FACTS)}}, ["type", "fact"])
+        # Recursive items refer to plan, so source-fact requests stay root-only.
+        defs["root"] = {"anyOf": [_ref("plan"), _ref("fact_request")]}
+        result["$ref"] = "#/$defs/root"
+    return result
+
+
+def build_decoder_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None,
+                              source_fact_checks=False):
+    """Closed structural grammar for the pinned serving backend.
+
+    Encode required fields and measure-specific arguments directly in alternatives.
+    Conditional output/group/compare relationships and increasing age edges remain
+    mandatory checks in validate/validate_surface; this grammar is not their replacement.
+    """
+    result = build_plan_json_schema(enabled, comparisons, extended_tools=extended_tools, fields=fields,
+                                    profile=profile, source_fact_checks=source_fact_checks)
+    defs = result["$defs"]
+    native = deepcopy(defs["aggregate"])
+    # Plain object alternatives retain filter `in` list requirements without if/then.
+    filt = defs["filter"]
+    props = deepcopy(filt["properties"])
+    scalar = props["value"]["anyOf"][0]
+    ordinary = deepcopy(props)
+    ordinary["op"] = {"enum": sorted(schema.OPS - {"in"})}
+    ordinary["value"] = scalar
+    member = deepcopy(props)
+    member["op"] = {"const": "in"}
+    member["value"] = {"type": "array", "items": scalar}
+    defs["filter"] = {"anyOf": [_obj(ordinary, ["field", "value"]), _obj(member, ["field", "op", "value"])]}
+    # Reuse shapes from the authoritative schema, but compile them into complete
+    # objects rather than relying on allOf semantics the backend can discard.
+    shapes = native["allOf"][-3]["anyOf"]
+    grouped = {}
+    for measure in sorted(surface_measures(enabled, profile, extended_tools)):
+        arguments = measure_arg_properties(measure, extended_tools)
+        signature = json.dumps(arguments, sort_keys=True)
+        grouped.setdefault(signature, (arguments, []))[1].append(measure)
+    aggregates, numerics = [], []
+    for arguments, measures in grouped.values():
+        for shape in shapes:
+            properties = deepcopy(native["properties"])
+            properties.update(deepcopy(shape["properties"]))
+            properties.update(measure={"enum": measures}, args=_obj(arguments))
+            aggregates.append(_obj(properties, dict.fromkeys(["type", "measure", *shape.get("required", [])])))
+        numeric = deepcopy(defs["numeric"])
+        numeric.pop("allOf", None)
+        numeric["properties"].update(measure={"enum": measures}, args=_obj(arguments))
+        numerics.append(numeric)
+    defs["aggregate"] = {"anyOf": aggregates} if aggregates else {"not": {}}
+    defs["numeric"] = {"anyOf": numerics} if numerics else {"not": {}}
+    def structural(node):
+        if isinstance(node, dict):
+            unexpected = set(node) & {"if", "then", "else", "allOf"}
+            if unexpected:
+                raise ValueError(f"uncompiled decoder constraints: {sorted(unexpected)}")
+            return {key: structural(value) for key, value in node.items() if key != "uniqueItems"}
+        if isinstance(node, list):
+            return [structural(value) for value in node]
+        return node
+    return structural(result)

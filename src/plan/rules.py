@@ -131,6 +131,8 @@ _MEASURE_ROWS.update({
     **{m: [_r(S5, "Hiệu ứng tăng giá"), *_MEASURE_ROWS["qty"]] for m in ("price_effect", "price_change_date")},
     "delivery_orders": [_r("Vật liệu xây dựng", "Giao nhiều đợt"), _r(S1, "Đơn thuộc kỳ nào")],
     "active_days": [_r(S3, "Nhân viên, thợ chăm chỉ nhất")],
+    "customer_purchase_days": [_r(S3, "Khách trung thành nhất"), _r(S3, "Xác định khách"),
+                               _r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn tính vào doanh thu")],
 })
 
 # normaliser conventions the semantic layer applies to every measure

@@ -15,13 +15,14 @@ from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
 from src.plan.intent import check_intent, extraction_messages, question_evidence, unknown_contract, validate_evidence, walk_plans
-from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_plan_json_schema, validate_surface
+from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
 from src.plan.names import NameIndex
 from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message
 from src.plan.rules import enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
 from src.plan.vote import decide
+from src.plan.source_facts import FACTS, verify_source_fact
 
 REPAIRABLE = (ValueError, TypeError, KeyError, IndexError, ExecError)
 
@@ -41,11 +42,14 @@ class PlanConfig:
     intent_checks: bool = False
     intent_source: str = "deterministic"
     structured_output: bool = False
+    source_fact_checks: bool = False
+    tool_docs: str = "legacy"
     allowed_example_businesses: tuple[str, ...] | None = None
 
     def __post_init__(self):
         for field, choices in (("cutoff_recovery", {"legacy", "short", "larger"}),
-                               ("retrieval", {"lexical", "intent"}), ("intent_source", {"deterministic", "model"})):
+                               ("retrieval", {"lexical", "intent"}), ("intent_source", {"deterministic", "model"}),
+                               ("tool_docs", {"legacy", "compact"})):
             if getattr(self, field) not in choices:
                 raise ValueError(f"invalid {field}")
         if not isinstance(self.max_repairs, int) or not 0 <= self.max_repairs <= 2:
@@ -148,7 +152,7 @@ class PlanPipeline:
         seed = zlib.crc32(f"{q['id']}|{i}".encode())
         rec = {"i": i, "seed": seed, "status": "failed", "answer": None, "plans": [], "errors": [], "sql": [],
                "messages": [], "llm_time_s": 0.0, "completion_tokens": 0, "attempts": [], "intent_findings": [],
-               "example_audit": [], "token_accounting_complete": True}
+               "example_audit": [], "source_fact_certificates": [], "token_accounting_complete": True}
         sem, names = self._sem_names(q["business_id"])
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
@@ -161,6 +165,7 @@ class PlanPipeline:
             return rec
         if intent is None and (cfg.intent_checks or cfg.retrieval == "intent"):
             intent, rec["intent_extraction"] = self._intent(q, cfg)
+        deterministic_intent = question_evidence(q["question"], names, sem.profile) if cfg.intent_checks else None
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
@@ -169,12 +174,14 @@ class PlanPipeline:
                                       fields=fields, extended_tools=cfg.extended_tools, profile=sem.profile)
         base_messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples,
                                        self.comparisons, structured_output=cfg.structured_output, fields=fields,
-                                       extended_tools=cfg.extended_tools)
+                                       extended_tools=cfg.extended_tools, tool_docs=cfg.tool_docs,
+                                       source_fact_checks=cfg.source_fact_checks)
         messages = base_messages
         response_format = None
         if cfg.structured_output:
             response_format = {"type": "json_schema", "json_schema": {"name": "plan_v4", "schema":
-                build_plan_json_schema(enabled, self.comparisons, extended_tools=cfg.extended_tools, fields=fields, profile=sem.profile)}}
+                build_decoder_json_schema(enabled, self.comparisons, extended_tools=cfg.extended_tools, fields=fields,
+                                          profile=sem.profile, source_fact_checks=cfg.source_fact_checks)}}
         rec["messages"] = messages
         mode, thinking, max_tokens = "initial", cfg.thinking, cfg.max_tokens
         recovery_used, budget = False, None
@@ -209,18 +216,43 @@ class PlanPipeline:
                 validate(plan, enabled, self.comparisons, fields=fields)
                 validate_surface(plan, cfg.extended_tools, profile=sem.profile)
                 telemetry["plan_hash"] = _hash(plan)
-                # Only the engine may answer unanswerable; no nested model abstention is executable.
+                # A standalone bounded request needs independent original-question/source proof.
+                if plan["type"] == "unanswerable" and cfg.source_fact_checks:
+                    if set(plan) != {"type", "fact"} or not isinstance(plan.get("fact"), str) or plan["fact"] not in FACTS:
+                        raise ValueError("unanswerable requires only type and a supported fact")
+                    readme_path = self.split_dir / "data" / q["business_id"] / "README.md"
+                    try:
+                        readme_text = readme_path.read_text(encoding="utf-8")
+                    except (OSError, UnicodeError):
+                        readme_text = ""
+                    certificate = verify_source_fact(q["question"], plan["fact"],
+                        db_path=self.db_paths.get(q["business_id"]), readme_text=readme_text, profile=sem.profile)
+                    rec["source_fact_certificates"].append(certificate)
+                    telemetry["source_fact_certificate"] = certificate
+                    if certificate["decision"] != "absent":
+                        raise ValueError("source fact not proven absent: " + certificate["reason"])
+                    answer, error = coerce_answer("unanswerable", "Source does not record " + plan["fact"])
+                    if error:
+                        raise ExecError(error)
+                    rec["plans"].append(plan)
+                    rec["answer"], rec["status"] = answer, "answered"
+                    return rec
+                # Nested model abstention and unsupported requests remain non-answers.
                 if any(leaf["type"] in {"unsupported", "unanswerable"} for _, leaf in walk_plans(plan)):
                     rec["plans"].append(plan)
                     rec["status"] = "unsupported"
                     return rec
                 if cfg.intent_checks and intent is not None:
-                    findings = check_intent(plan, intent)
+                    findings = [dict(f, origin=intent.get("origin")) for f in check_intent(plan, intent)]
+                    # Keep model hypotheses for audit, but independently enforce the original
+                    # question on every repair. Extraction failure cannot erase these facts.
+                    if intent != deterministic_intent:
+                        findings += [dict(f, origin="deterministic") for f in check_intent(plan, deterministic_intent)]
                     telemetry["intent_findings"] = findings
                     rec["intent_findings"].extend(findings)
                     # Blind same-model interpretations are hypotheses, never independent proof.
                     conflicts = [f for f in findings if f["state"] == "contradiction" and
-                                 (intent.get("origin") != "model" or f["field"] == "entities")]
+                                 (f.get("origin") != "model" or f["field"] == "entities")]
                     if conflicts:
                         if attempt == cfg.max_repairs:
                             rec["status"] = "intent_conflict"

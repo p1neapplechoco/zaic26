@@ -104,7 +104,7 @@ def test_gt_numeric_other_accepts_only_null_optional_selectors(selector):
     assert schema_accepts([invalid])==[False]
 
 
-@pytest.mark.parametrize("field", ["rx","ingredient","brand","model_line","tradein","job","model","plate","warranty","area"])
+@pytest.mark.parametrize("field", ["rx","ingredient","brand","model_line","tradein","job","model","plate","warranty"])
 def test_source_only_rejects_previously_unimplemented_filter_placeholders(field):
     from src.plan.json_schema import validate_surface
     from src.plan.schema import PlanError
@@ -162,3 +162,13 @@ def test_extended_diff_other_is_distinct_from_legacy_period_diff():
     assert schema_accepts(payloads,{"import_qty","qty"},extended_tools=True)==[True,True,False,False]
     legacy={"type":"number","measure":"revenue","compare":{"kind":"diff","vs":"previous"}}
     assert schema_accepts([plan,legacy])==[False,True]
+
+
+def test_area_is_unimplemented_on_both_surfaces():
+    from src.plan.json_schema import validate_surface
+    from src.plan.schema import PlanError
+    plan={"type":"number","measure":"revenue","where":[{"field":"area","value":"Upstairs"}]}
+    for extended in (False,True):
+        with pytest.raises(PlanError):
+            validate_surface(plan,extended)
+        assert schema_accepts([plan],extended_tools=extended)==[False]

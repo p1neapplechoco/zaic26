@@ -22,7 +22,7 @@ from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 24
+SEM_VERSION = 25
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -61,6 +61,7 @@ LINE_MATH_MIN, LINE_MATH_SHARE, ORDER_SUM_SHARE = 20, 0.97, 0.99
 _ORDER = [("order_id", "VARCHAR"), ("d", "DATE"), ("hour", "INTEGER"), ("status", "VARCHAR"), ("counted", "BOOLEAN"),
           ("walk_in", "BOOLEAN"), ("ckey", "VARCHAR"), ("customer_group", "VARCHAR"), ("channel", "VARCHAR")]
 from src.plan.semantic_relations import RELATION_SCHEMA, build_relations
+from src.plan.staff_identity import StaffIdentity
 
 SCHEMA = {
     "orders": _ORDER + [("payment_method", "VARCHAR"), ("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"),
@@ -1020,6 +1021,8 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     O["tbl"] = col("table")
     for c in ("channel", "payment_method", "staff", "order_gross", "order_total", "paid", "debt_left"):
         O[c] = col(c)
+    staff_identity = StaffIdentity(src, roles, readme)
+    O["staff"] = O["staff"].map(staff_identity.canonical)
     # orders recorded as debt (rulebook §4): by payment method, else by a debt-terms table; neither -> unknown
     if O["payment_method"].notna().any():
         O["debt"] = O["pmc"].eq("debt")
@@ -1069,7 +1072,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     stock_now, stock_ledger, item_cost, stock_checks, stock_bad = _try_stock(src, roles, lines, item_labels, coded_i, cat)
     deliveries, delivery_checks, delivery_recorded, delivery_bad = _deliveries(src, roles)
     relation_catalog = {**cat, **{field: {("id", row["ik"]): row[field] for row in attributes.to_dict("records") if pd.notna(row[field])} for field in ("brand", "model_line")}}
-    relations = build_relations(src, roles, readme, O, lines, item_labels, coded_i, relation_catalog)
+    relations = build_relations(src, roles, readme, O, lines, item_labels, coded_i, relation_catalog, staff_identity=staff_identity)
     repayment = relations.frames["instalment_payments"]
     if len(repayment):
         # Separate books without shared receipt identity cannot prove equal events are duplicates.
@@ -1089,6 +1092,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             "attribute_basis": cat["attribute_basis"],
             "relations": relations.frames, "capabilities": relations.capabilities, "relation_checks": relations.checks,
             "payments_recorded": payments_recorded,
+            "staff_aliases": staff_identity.profile(),
             "source_errors": pay_errors + term_errors + cat["attribute_errors"],
             "rx_complement": bool(readme.get("files") and any("rx" in roles[t].values() for t in kinds["catalog"]) and not any("rx" in e["fields"] for e in cat["attribute_errors"])),
             "size_basis": "catalogue" if "size" in cat["attribute_fields"] else "cafe_suffix" if any(re.search(r"\bca phe\b|\btra sua\b", fold(v)) for v in item_labels.values()) else None,
@@ -1450,6 +1454,8 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     profile["measures"] = [m for m in profile["measures"] if m not in blocked_measures]
     profile["fields"] = [f for f in profile["fields"] if f not in blocked_fields]
     profile["item_aliases"] = res.get("item_aliases", {})
+    profile["staff_aliases"] = res.get("staff_aliases", {})
+    profile["staff_label_basis"] = "recorded roster full name; original spelling when unmatched or ambiguous"
     profile["source_identities"] = meta.get("source_identities", [])
     profile["source_bindings"] = [{"table": t["name"], "source_identities": t.get("source_identities", []),
                                   "roles": roles.get(t["name"], {})} for t in meta["tables"] if t["name"] != "calendar"]

@@ -41,6 +41,7 @@ class NameIndex:
         finally:
             con.close()
         index = cls(pairs, ckeys, pmc)
+        index.staff_aliases = sem.profile.get("staff_aliases", {})
         index.size_basis = sem.profile.get("size_basis")
         index.rx_complement = sem.profile.get("rx_complement", False)
         return index
@@ -80,6 +81,12 @@ class NameIndex:
             if not hits:
                 raise PlanError(f"{field} not found: {value!r}")
             return sorted(hits)
+        if field == "staff":
+            for norm in TIERS:
+                hits = {key for alias, keys in getattr(self, "staff_aliases", {}).items()
+                        if norm(alias) == norm(value) for key in keys}
+                if hits:
+                    return self._one(field, value, hits)
         hits = self._lookup(field, value)
         if field in {"ingredient", "brand", "size", "model_line"}:
             return self._one(field, value, hits)

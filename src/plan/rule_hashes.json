@@ -1,6 +1,11 @@
 {
  "compatible": [
   {
+   "hash": "3a20f17729c6",
+   "reason": "Reviewed published loyalty rule: customer_purchase_days counts distinct dates of counted orders per canonical identified customer, excluding walk-ins. Separate from staff active_days; edits to this row disable the tool.",
+   "ref": "3. Xếp hạng :: Khách trung thành nhất"
+  },
+  {
    "hash": "b7fe4874ca87",
    "reason": "matches: an order's status has no date (semantic.py _build: status/counted from any line, NEG_QTY) and compile_value filters on order date + counted, so a return after the period or after today still drops the order",
    "ref": "1. Đơn hàng và doanh thu :: Đơn thuộc kỳ nào"

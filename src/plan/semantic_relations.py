@@ -122,12 +122,25 @@ _JOB_ALIASES = {
 }
 
 
+def _free_warranty_contract(readme):
+    """Accept affirmative whole-ticket conventions, preserving clause boundaries."""
+    texts = [readme.get('intro', '')] + [c.get('text', '') for c in readme.get('conventions', [])]
+    patterns = (
+        r'(?:(?:tat ca |cac )?phieu )?bao hanh (?:la |duoc )?mien phi(?: tien cong va tien phu tung bang 0)?',
+        r'(?:all )?warranty visits? (?:are |is )?free(?: of charge)?',
+        r'phieu ghi chu bao hanh tien 0 xe quay lai bao hanh viec cua mot phieu truoc tiem khong thu tien',
+    )
+    return any(re.fullmatch(pattern, _fold(clause)) for text in texts
+               for clause in re.split(r'[.;\n]', text) for pattern in patterns)
+
+
 def _families(roles):
     r = set(roles)
     result = []
     if r & {'ship_fee', 'voucher_amount', 'points_amount', 'extra_kind'} or {'item_name', 'amount'} <= r:
         result += ['invoice_extras']
-    if r & {'vehicle', 'plate', 'model', 'job', 'warranty'} and not r & {'warranty_received_at'}:
+    delivery_only = bool(r & {'delivery_date', 'delivery_batch', 'driver'}) and not r & {'job', 'warranty'}
+    if r & {'vehicle', 'plate', 'model', 'job', 'warranty'} and not r & {'warranty_received_at'} and not delivery_only:
         result += ['repair_tickets']
         if 'job' in r:
             result += ['repair_jobs']
@@ -156,8 +169,9 @@ def _families(roles):
 
 
 class _Builder:
-    def __init__(self, src, roles, readme, orders, lines, labels, coded, catalog):
+    def __init__(self, src, roles, readme, orders, lines, labels, coded, catalog, staff_identity=None):
         self.src, self.roles, self.readme = src, roles, readme
+        self.staff_identity = staff_identity
         self.orders = orders.set_index('order_id', drop=False)
         self.lines = lines.reindex(columns=['ik', 'item_name', 'i_base_unit']).drop_duplicates()
         self.labels = dict(labels[['ik', 'label']].itertuples(index=False)) if isinstance(labels, pd.DataFrame) else labels
@@ -169,6 +183,7 @@ class _Builder:
         self.frames = {n: pd.DataFrame(columns=[c for c, _ in schema]) for n, schema in RELATION_SCHEMA.items()}
         self.caps, self.checks = {}, []
         self.tables = {n: [t for t, tr in roles.items() if n in _families(tr.values())] for n in RELATION_SCHEMA}
+        self.free_warranty = _free_warranty_contract(readme)
         self.conventions = _fold(readme.get('intro', '')) + ' ' + ' '.join(_fold(c.get('text', '')) for c in readme.get('conventions', []))
         self.lot_lookup = {}
         self.lot_receipts = {}
@@ -451,8 +466,11 @@ class _Builder:
                     warranty = True
                 elif re.match(r'(?:khong bao hanh|no warranty)\b', note) or complete_notes:
                     warranty = False
-                if warranty and _number(self.orders.loc[oid, 'order_total']) != 0:
-                    raise _Invalid('conflicting_values', 'warranty visit note conflicts with nonzero ticket money')
+            money = _number(self.orders.loc[oid, 'order_total'], optional=True)
+            if warranty and money is not None and money != 0:
+                raise _Invalid('conflicting_values', 'warranty visit conflicts with nonzero ticket money')
+            if warranty is None and self.free_warranty and money is not None and money > 0:
+                warranty = False
             facts.append(dict(order_id=oid, plate=plate, model=model, warranty=warranty))
         return _unique(facts, ['order_id'])
 
@@ -475,26 +493,28 @@ class _Builder:
         return facts
 
     def rates(self, table, rows):
+        from src.plan.staff_identity import StaffIdentity
+        identity = self.staff_identity or StaffIdentity(self.src, self.roles, self.readme)
         candidates = {}
         for row in rows:
-            staff = _fold(row.get('staff'))
+            staff = _text(row.get('staff'))
             if not staff:
                 raise _Invalid('partial_values', 'missing staff name')
             rate = _number(row.get('commission_pct'))
             if not 0 <= rate <= 100:
                 raise _Invalid('conflicting_values', 'commission percent outside 0..100')
-            aliases = {staff} | {_fold(x) for x in re.split(r'[,;]', _text(row.get('staff_aliases')) or '') if x.strip()}
-            if 'ten goi' in self.conventions:
-                aliases.add(staff.split()[-1])
-            for alias in aliases:
-                candidates.setdefault(alias, []).append((staff, rate))
+            canonical = identity.canonical(staff)
+            candidates.setdefault(canonical, set()).add(rate)
         facts = []
         for canonical in self.orders.get('staff', pd.Series(dtype=object)).dropna().unique():
-            values = set(candidates.get(_fold(canonical), []))
-            if len(values) > 1:
+            matches = identity.matches(canonical)
+            if len(matches) > 1:
                 raise _Invalid('ambiguous_key', f'ambiguous staff alias: {canonical}')
+            values = candidates.get(identity.canonical(canonical), set())
+            if len(values) > 1:
+                raise _Invalid('conflicting_values', f'conflicting commission rates: {canonical}')
             if values:
-                facts.append(dict(staff=canonical, commission_pct=next(iter(values))[1]))
+                facts.append(dict(staff=canonical, commission_pct=next(iter(values))))
         if rows and not facts:
             raise _Invalid('unmatched_foreign_key', 'no commission staff matches canonical order staff')
         return facts
@@ -990,9 +1010,9 @@ class _Builder:
                     self.checks.append({'name': family, 'passed': False, 'detail': cap['detail']})
 
 
-def build_relations(src, roles, readme, orders, lines, item_labels, coded_items, catalog) -> RelationBuild:
+def build_relations(src, roles, readme, orders, lines, item_labels, coded_items, catalog, *, staff_identity=None) -> RelationBuild:
     """Build fixed optional tables. Base payments/attributes/order terms belong to semantic.py."""
-    b = _Builder(src, roles, readme, orders, lines, item_labels, coded_items, catalog)
+    b = _Builder(src, roles, readme, orders, lines, item_labels, coded_items, catalog, staff_identity)
     for name, fn in [('invoice_extras', b.extras), ('repair_tickets', b.tickets), ('repair_jobs', b.jobs),
                      ('staff_rates', b.rates), ('devices', b.devices), ('warranty_events', b.warranty),
                      ('obligations', b.obligations), ('instalment_schedules', b.schedules),

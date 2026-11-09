@@ -48,6 +48,15 @@ def tet_range(year: int, cal: pd.DataFrame):
 
 def resolve(p: dict, as_of, cal=None):
     validate_period(p)
+    try:
+        return _resolve(p, as_of, cal)
+    except PlanError:
+        raise
+    except (TypeError, ValueError, OverflowError):
+        raise PlanError("period is outside the valid date range") from None
+
+
+def _resolve(p: dict, as_of, cal=None):
     t, k = _date(as_of), p["kind"]
     if k == "all":
         return None, t
@@ -80,9 +89,9 @@ def resolve(p: dict, as_of, cal=None):
         m = p["month"]
         if isinstance(m, str) and "-" in m:
             y, mm = map(int, m.split("-"))
-        else:  # month without year: this year unless after today
+        else:
             mm = int(m)
-            y = t.year if D(t.year, mm, 1) <= t else t.year - 1
+            y = p.get("year") if p.get("year") is not None else (t.year if D(t.year, mm, 1) <= t else t.year - 1)
         return _month_range(y, mm)
     if k == "quarter":
         q = int(p["q"])

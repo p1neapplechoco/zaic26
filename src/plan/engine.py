@@ -18,7 +18,7 @@ from src.plan.compiler_relations import EXPIRY, PRICES, INSTALMENTS, EXTRAS
 MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value", "unit_price"}
 MONEY |= set(EXTRAS) | INSTALMENTS - {"overdue_customers"} | {"net_profit", "commission", "tradein_total", "customer_pays", "expiring_value"}
 COUNTS = {"order_count", "status_count", "customer_count", "import_count", "delivery_batches"}
-COUNTS |= {"plate_count", "repeat_plates", "warranty_events", "expiring_lots", "expiring_items", "overdue_customers", "delivery_orders", "active_days"}
+COUNTS |= {"plate_count", "repeat_plates", "warranty_events", "expiring_lots", "expiring_items", "overdue_customers", "delivery_orders", "active_days", "customer_purchase_days"}
 # state at the end of a day: no period means until today
 STATE = {"debt_left", "debt_age", "stock", "stock_big", "stock_value"}
 STATE |= INSTALMENTS | EXPIRY | PRICES

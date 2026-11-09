@@ -73,7 +73,8 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | nearest_expiry | `type: date`, `where item`: earliest expiry among that item's in-stock lots not yet expired at D ("YYYY-MM-DD") | §6 Nhà thuốc |
 | delivery_batches | # distinct (order, batch) with delivery date in period and through as-of, returned orders retained | type number, no filters/args/group/compare; §6 VLXD |
 | price_effect | % change of qty in N days from D vs N days before D | §5 |
-| active_days | staff: distinct days with any recorded order, including warranty tickets; filters staff/weekday, grouping staff/day/week/month only; customer loyalty is unsupported | §3 staff row |
+| active_days | staff: distinct days with any recorded order, including warranty tickets; filters staff/weekday, grouping staff/day/week/month only | §3 staff row |
+| customer_purchase_days | distinct dates with a counted order per identified customer, excluding walk-ins; requires `by: customer` or one exact customer filter; filters customer/customer_group/weekday | §3 customer loyalty row |
 | voucher_total / points_total / ship_total | Σ positive voucher / redeemed-points / shipping money of counted invoices, by invoice date | Mẹ và bé §6 (public); goods revenue unchanged |
 | new_members | # member-list customers whose registration date is in the period, buyers or not | Mẹ và bé §6 |
 | warranty_rate | repair shop: warranty tickets / paying tickets of the period ×100; phones: warranty visits received in the quarter / devices (IMEI lines) sold in it, counted orders ×100 (`where brand` / `model_line` allowed) | 2 dp; Sửa xe and Cửa hàng điện thoại §6 |
@@ -89,7 +90,7 @@ Fields: `item` (name, any spelling in the data, or code), `item_group`, `custome
 `customer_group`, `walk_in`, `channel`, `payment_method` (cash/transfer/ewallet/cod/debt as written
 on the order, §1), `staff`, `shift` (morning 06:00–13:59, afternoon 14:00–21:59 by order time, §2),
 `weekday` (1 = Monday … 6 = Saturday, 7 = Chủ nhật, as `calendar.csv`; "thứ Hai" = 1), `size` (recorded catalogue value; café suffix mode only when the source/profile establishes a café and no size column is declared), `order_revenue` (order-level revenue,
-for "đơn có doanh thu từ X trở lên"), `table`, `area`, `rx` (true = prescription drug, false = all other items; Nhà thuốc),
+for "đơn có doanh thu từ X trở lên"), `table`, `rx` (true = prescription drug, false = all other items; Nhà thuốc),
 `ingredient` (active ingredient string, exact; a combination is its own class; Nhà thuốc),
 `brand` / `size` (catalogue Hãng / Số, Size of Mẹ và bé; a blank size is no size; share of a size or brand = `compare share` with `denom_where` the product group), `brand` / `model_line` (phones: first word of the item name, iPhone = Apple / the name before the `…GB` part), `tradein` (true = the order has an old-phone trade-in),
 `debt_age` (days since the order), `due_date` (YYYY-MM-DD) and `days_overdue` (D minus due date; negative before due, zero on the due date), all scalar comparisons on `debt_left` / `debt_age` only;
@@ -262,7 +263,8 @@ execution error. They do not disable unrelated sales revenue.
   A bound readable empty ordinary receipt ledger supports zero-receipt replay.
   `profile.extended_debt` marks declared obligation/instalment dependencies so the
   source-only control excludes those debt measures when extended tools are off.
-- `expiring_value`, `expiring_lots`, `expiring_items` require `args.n` (1..100).
+- `expiring_value`, `expiring_lots`, `expiring_items` require positive integer `args.n`;
+  the horizon endpoint must be a representable calendar date. There is no 100-day cap.
   D is min(period end, as-of); omitted period means as-of. Qualifying lots have
   positive remaining base quantity and D <= expiry <= D+N. Physical allocations
   exclude cancelled orders, retain returned-order movement, and restore returns

@@ -276,10 +276,10 @@ def test_sales_table_with_delivery_columns_keeps_sales_grain(tiny_source, tmp_pa
 
 
 
-def test_trend_rejects_reversed_resolved_range(tiny_sem):
+def test_trend_rejects_reversed_range_before_execution(tiny_sem):
     p = {'type':'boolean','measure':'revenue','compare':{'kind':'trend','direction':'increasing','periods':[
         {'kind':'range','from':'2026-06-10','to':'2026-06-01'}, {'kind':'day','date':'2026-06-02'}]}}
-    with pytest.raises(ExecError,match='reversed|start'):
+    with pytest.raises(PlanError,match='reversed|start'):
         ev(tiny_sem,p)
 
 

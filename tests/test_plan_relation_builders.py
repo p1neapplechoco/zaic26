@@ -255,7 +255,9 @@ def test_monthly_receipt_number_reset_does_not_delete_equal_events():
 
 def test_warranty_true_false_and_blank_remain_distinct():
     r = build({'tickets': [dict(order_id='O1', job='repair', warranty=True),
-                          dict(order_id='O2', job='repair', warranty=None)]})
+                          dict(order_id='O2', job='repair', warranty=None)]},
+              orders=[dict(order_id='O1', d='2026-01-31', order_total=0, staff='an', counted=True),
+                      dict(order_id='O2', d='2026-03-01', order_total=200, staff='binh', counted=True)])
     assert r.frames['repair_tickets'].warranty.tolist()[0] == True
     assert pd.isna(r.frames['repair_tickets'].warranty.tolist()[1])
     assert status(r, 'repair_tickets.warranty') == 'error'
