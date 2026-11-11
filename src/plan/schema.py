@@ -242,6 +242,8 @@ def validate(plan: dict, enabled: set[str] | None = None, comparisons: set[str] 
     if t in {"number", "percent", "string", "date"} and by and out not in {"count", "share"}:
         _req(pick.get("k", 1) == 1, "scalar output needs pick k=1; use list for multiple values")
     _req(t != "boolean" or by is None, "boolean output cannot have grouping")
+    if by == "hour" and t not in {"list", "table"} and (out == "key" or out is None and t in {"string", "date"}):
+        _req(t == "number", "hour key output needs type=number with pick.output=key; preserve the hour selector, measure and filters")
     c = plan.get("compare")
     if c is not None:
         _req(isinstance(c, dict) and _in(c.get("kind"), COMPARE), f"bad compare {c!r}")
