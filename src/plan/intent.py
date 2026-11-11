@@ -272,8 +272,10 @@ def _colloquial_order_count_spans(question, text, profile, names):
     if len(matches) != 1:
         return None
     row = matches[0]
+    discourse = re.fullmatch(r"\s+roi\s*[?.!]?\s*", text[row.end():])
+    guard_text = text[:row.end()] if discourse else text
     # These new spellings establish no status, delivery, ratio or discourse scope.
-    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|cung|roi|lan luot|tuong ung|moi|tung|theo|nhom|huy|tra lai|dang giao|giao|van chuyen|dot|luot|trung binh|binh quan|phan tram|ty le|cum|ghi lai|ghi chu|chu thich|nhac den|noi den|tieu de|bao cao|kiem tra)\b|%|[;\n]|[?.](?![0-9])(?=\s*\S)", text):
+    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|cung|roi|lan luot|tuong ung|moi|tung|theo|nhom|huy|tra lai|dang giao|giao|van chuyen|dot|luot|trung binh|binh quan|phan tram|ty le|cum|ghi lai|ghi chu|chu thich|nhac den|noi den|tieu de|bao cao|kiem tra)\b|%|[;\n]|[?.](?![0-9])(?=\s*\S)", guard_text):
         return None
     if re.search(r"\b(?:ai|nao|gi|tai sao|vi sao|ky hieu|ma so|so hieu)\b", text):
         return None
@@ -1593,6 +1595,20 @@ def source_plan(question, names, contract):
     return None
 
 
+def _without_period_spans(question, contract):
+    """Reserve independently proved temporal spans, preserving question offsets."""
+    period = (contract or {}).get('fields', {}).get('period', {})
+    if (contract or {}).get('origin') != 'deterministic' or period.get('state') != 'known':
+        return question
+    masked = list(question)
+    for span in period.get('evidence', []):
+        start, end = span.get('start'), span.get('end')
+        if (span.get('source') == 'question' and type(start) is int and type(end) is int
+                and 0 <= start < end <= len(question) and question[start:end] == span.get('text')):
+            masked[start:end] = ' ' * (end - start)
+    return ''.join(masked)
+
+
 def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None):
     result = _question_semantics(question, profile, names=names)
     ordered = _ordered_month_evidence(question, names, profile, as_of)
@@ -1638,6 +1654,7 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
         return result
     counter_aliases = getattr(names, "counter_channel_aliases", ())
     counter_month = counter_revenue_share_month(question) if counter_aliases else None
+    entity_request = _without_period_spans(question, result)
     mentioned = {}
     for role, pairs in names.pairs.items():
         if role not in ENTITY_ROLES:
@@ -1647,7 +1664,8 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
                 continue
             if role == "channel" and counter_aliases and fold(label) in counter_aliases and counter_month is None:
                 continue
-            for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", question, re.IGNORECASE):
+            request = entity_request if label.isdecimal() else question
+            for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", request, re.IGNORECASE):
                 entry = mentioned.setdefault((match.start(), match.end()), {"roles": set(), "keys": set()})
                 entry["roles"].add(role)
                 entry["keys"].add((role, key))

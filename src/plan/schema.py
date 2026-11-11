@@ -75,6 +75,13 @@ MEASURE_ARGS["new_members"] = frozenset()
 for _m in ("avg_customer_pays", "avg_unit_revenue"):
     MEASURE_ARGS[_m] = frozenset()
 
+# Endpoint balances/ages and pooled ratios are not sums of daily observations.
+PER_DAY_INCOMPATIBLE = frozenset({"stock", "stock_big", "stock_value", "debt_left", "debt_age",
+    "instalments_due", "instalments_left", "instalments_overdue", "overdue_customers",
+    "avg_order_value", "avg_import_price", "cancel_rate"})
+for _m in PER_DAY_INCOMPATIBLE:
+    MEASURE_ARGS[_m] -= {"per_day"}
+
 
 def argument_properties(measure: str) -> dict:
     """Per-measure argument contract shared by runtime and decoding schemas."""

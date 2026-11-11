@@ -105,12 +105,19 @@ def test_solve_counts_distinct_debtors_at_proven_cutoff(source, debt_sem, tmp_pa
     plan(having={"op": "gt", "value": 10}),
     plan(having={"op": "lt", "value": 0}),
     plan(where=[{"field": "customer", "value": "Hạ Vân"}]),
-    plan(args={"per_day": True}),
     plan(period=UNTIL, compare={"kind": "diff", "vs": "previous"}),
     {"type": "list", "items": [plan(), plan()]},
 ])
 def test_wrong_count_grain_cutoff_balance_or_scope_conflicts(source, value):
     assert contradictions(value, contract(source))
+
+
+def test_per_day_debtor_count_is_rejected_by_schema_and_original_intent(source):
+    value = plan(args={"per_day": True})
+    with pytest.raises(schema.PlanError, match="per_day"):
+        schema.validate(value)
+    findings = intent.check_intent(value, contract(source), as_of=AS_OF)
+    assert any(row["field"] == "predicates" and row["state"] == "contradiction" for row in findings)
 
 
 @pytest.mark.parametrize("question", [
