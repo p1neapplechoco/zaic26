@@ -6,6 +6,7 @@ FACTS = frozenset({"member_registration", "customer_address", "customer_gender",
 RATING_FACTS = frozenset({"staff_rating", "customer_rating", "supplier_rating", "item_rating"})
 
 import hashlib
+from datetime import date
 import math
 import re
 import unicodedata
@@ -412,6 +413,17 @@ def _valid_column_value(contract, value):
     return False
 
 
+def _date_only_value(value):
+    """TIMESTAMP midnight and numeric serials do not prove a date-only source."""
+    if type(value) is date:
+        return True
+    if not isinstance(value, str):
+        return False
+    text = _text(value).strip()
+    whole = r"(?:\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[/.-]\d{1,2}[/.-]\d{4}|\d{1,2}\s+thg\s+\d{1,2}\s+\d{4})"
+    return bool(re.fullmatch(whole, text)) and _valid_column_value("date", value)
+
+
 @lru_cache(maxsize=32)
 def _raw_inventory(db_path, readme_text, signature):
     """Cache source-only evidence; request spans and decisions stay per question."""
@@ -439,7 +451,7 @@ def _raw_inventory(db_path, readme_text, signature):
             documented_catalog = _documented_catalog(readme, table, roles.get(table["name"], {}),
                                                       sheets.get(table["name"]))
             contracts[table["name"]] = {
-                c: {"contract": contract, "invalid": False}
+                c: {"contract": contract, "invalid": False, "date_only_nonblank": 0}
                 for c in counts if (contract := _column_contract(c, roles.get(table["name"], {}),
                                                                documented_catalog=documented_catalog)) is not None}
             domains = {c: set() for c in counts if re.search(
@@ -454,6 +466,8 @@ def _raw_inventory(db_path, readme_text, signature):
                         if col in counts and value is not None and str(value).strip():
                             counts[col] += 1
                             proof = contracts[table["name"]].get(col)
+                            if proof and proof["contract"] == "date" and _date_only_value(value):
+                                proof["date_only_nonblank"] += 1
                             if proof and not proof["invalid"] and not _valid_column_value(proof["contract"], value):
                                 proof["invalid"] = True
                             if col in domains and len(domains[col]) <= 4096:
@@ -625,15 +639,26 @@ def verify_source_fact(question, fact, *, db_path, readme_text, profile):
         if opaque:
             return done("unknown", "opaque_or_free_text_columns")
         if fact == "order_time":
-            # A raw order-date cell can carry its clock even without a separate
-            # hour column. No date-only value coverage has been proved here.
+            # Raw order/creation dates may carry clocks. Only their original
+            # date-only value representations can close that possibility.
             order_dates = [{"source": "raw_order_date", "table": table, "column": column,
                             "role": roles.get(table, {}).get(column), "nonblank": nonblank[table][column]}
                            for table, cols in columns.items() for column in cols
-                           if roles.get(table, {}).get(column) in {"ordered_at", "date"} and nonblank[table][column]]
+                           if roles.get(table, {}).get(column) in {"ordered_at", "created_at", "date"} and nonblank[table][column]]
             if order_dates:
                 cert["source_evidence"].extend(order_dates)
-                return done("unknown", "raw_order_date_may_include_clock_values")
+                # Other date-role columns may carry a creation clock too. Require
+                # full date-only coverage before relaxing this existing veto.
+                dates = [(table, column, proof) for table, entries in contracts.items()
+                         for column, proof in entries.items()
+                         if proof["contract"] == "date" and nonblank[table][column]]
+                if not dates or any(proof["invalid"] or proof["date_only_nonblank"] != nonblank[table][column]
+                                    for table, column, proof in dates):
+                    return done("unknown", "raw_order_date_may_include_clock_values")
+                cert["source_evidence"].extend({"source": "closed_date_only_domain", "table": table,
+                    "column": column, "validated_nonblank": nonblank[table][column],
+                    "contract": "genuine_DATE_or_complete_lexical_date_only"}
+                    for table, column, proof in dates)
         if recorded_blank:
             if fact == "member_registration":
                 return done("unknown", "recorded_registration_dates_missing")
