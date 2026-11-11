@@ -69,7 +69,10 @@ def test_original_metric_contract_is_preserved_through_repair(tiny_sem, FakeLLM)
 
 
 def test_model_hypothesis_cannot_erase_original_metric(tiny_sem, FakeLLM):
-    pipe = _pipe(tiny_sem, FakeLLM(['{}', GOOD_REPLY.replace('"revenue"', '"qty"'), GOOD_REPLY]))
+    pipe = _pipe(tiny_sem, FakeLLM(['{"fields":{}}', GOOD_REPLY.replace('"revenue"', '"qty"'), GOOD_REPLY]))
     sample = pipe.run_sample(Q, 0, PlanConfig(intent_checks=True, intent_source="model"))
+    assert sample["intent_extraction"]["call_error"] is None
     assert sample["answer"] == {"type": "number", "answer": 50000}
     assert len(sample["attempts"]) == 2
+    assert [plan["measure"] for plan in sample["plans"]] == ["qty", "revenue"]
+    assert any(f["field"] == "measure" and f["state"] == "contradiction" for f in sample["intent_findings"])

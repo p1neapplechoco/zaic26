@@ -236,7 +236,7 @@ def test_blind_extractor_uses_same_compact_capability_metadata(capability_stress
     from tests.test_plan_pipeline import Q,ScriptedPlanner,_pipe
     sem=capability_stress_sem
     before=hashlib.sha256(json.dumps(sem.profile,sort_keys=True).encode()).hexdigest()
-    llm=ScriptedPlanner([('{}',"stop")])
+    llm=ScriptedPlanner([('{"fields":{}}',"stop")])
     pipe=_pipe(sem,llm)
     pipe._sems[Q["business_id"]]=(sem,NameIndex.from_semantic(sem))
     contract,telemetry=pipe._intent(Q,PlanConfig(intent_checks=True,intent_source="model",extended_tools=True))

@@ -367,7 +367,7 @@ class _FakeLLM:
         self.replies, self.raise_exc = list(replies), raise_exc
         self.seeds, self.calls = [], 0
 
-    def chat(self, messages, temperature=0.0, max_tokens=1024, thinking=False, seed=None, stop=None):
+    def chat(self, messages, temperature=0.0, max_tokens=1024, thinking=False, seed=None, stop=None, response_format=None):
         self.calls += 1
         self.seeds.append(seed)
         if self.raise_exc is not None:
