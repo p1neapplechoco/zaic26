@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "completed_utc": "2026-11-11T09:49:22.269142+00:00",
+  "study_id": "edc42e236c5d2b665e59928f3c2ed446d17ddc1e3bd858e3c97cec519bde8a04",
+  "cases_verified": 748,
+  "questions": 100,
+  "focused_tests_passed": 37,
+  "full_suite_claimed": false,
+  "hf_revision": "200e6a486e83692a36abee4093511b967a203c43",
+  "hf_files_verified": 54,
+  "hf_bytes": 17715220,
+  "hf_private": true,
+  "source_or_weight_changes": false,
+  "weights_trained": false,
+  "file_sha256": {
+    "REPORT.md": "ff79d4bd4ef2837483dc6438b4ce1761be1e51f0ddecbdb59fb3c2918fbcf82c",
+    "VERIFICATION.json": "6710f1361abd0c84ef7c9bfb078f921e50798dba42e30b0a51215e792326c3f3",
+    "HF_UPLOAD_RECEIPT.json": "cec54568d69a5598f2dbc56444aa090a7c93476b385ec152996c18a258064390",
+    "NOTEBOOK_VERIFICATION.json": "9ad7a7af7e208380bf383dd0beb8044d0d666bce62879a5c70a382b693e0099d",
+    "NOTEBOOK_HF_VERIFICATION.json": "cf66de1c2fa52ae088c03dcff7108082e9f6473c79bc0521c4c712e7f4734250",
+    "RUN_STATE.json": "e1c74f44f58265b6d08dfbfb9ac7e5919748329af920495b12d945240bdf26c7",
+    "PILOT_DIAGNOSTIC.md": "30afd8f68d1c8e722b9db34a4d5f87e5a7f9df370f636e1499e45edd4db9fd06",
+    "analysis/result.json": "ff078e844ab15c8ccf6745ed9388d86230441259c675daa2891bb39d48f0faf1"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "V38": {
+    "before": {
+      "n": 1000,
+      "correct": 934,
+      "wrong": 23,
+      "abstain": 43,
+      "PA": 0.911
+    },
+    "after": {
+      "n": 1000,
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931
+    },
+    "signed_points_gain": 20,
+    "transitions": [
+      {
+        "old_score": -1,
+        "new_score": -1,
+        "n": 13
+      },
+      {
+        "old_score": -1,
+        "new_score": 0,
+        "n": 4
+      },
+      {
+        "old_score": -1,
+        "new_score": 1,
+        "n": 6
+      },
+      {
+        "old_score": 0,
+        "new_score": -1,
+        "n": 1
+      },
+      {
+        "old_score": 0,
+        "new_score": 0,
+        "n": 28
+      },
+      {
+        "old_score": 0,
+        "new_score": 1,
+        "n": 14
+      },
+      {
+        "old_score": 1,
+        "new_score": -1,
+        "n": 3
+      },
+      {
+        "old_score": 1,
+        "new_score": 0,
+        "n": 3
+      },
+      {
+        "old_score": 1,
+        "new_score": 1,
+        "n": 928
+      }
+    ],
+    "source_score_sha256": "1d876aebe59e833ad810b2cd56ff1c21eab0ce27d413e4a17ca6745c4048a7dc"
+  },
+  "V43": {
+    "before": {
+      "n": 1000,
+      "correct": 930,
+      "wrong": 25,
+      "abstain": 45,
+      "PA": 0.905
+    },
+    "after": {
+      "n": 1000,
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931
+    },
+    "signed_points_gain": 26,
+    "transitions": [
+      {
+        "old_score": -1,
+        "new_score": -1,
+        "n": 14
+      },
+      {
+        "old_score": -1,
+        "new_score": 0,
+        "n": 4
+      },
+      {
+        "old_score": -1,
+        "new_score": 1,
+        "n": 7
+      },
+      {
+        "old_score": 0,
+        "new_score": -1,
+        "n": 2
+      },
+      {
+        "old_score": 0,
+        "new_score": 0,
+        "n": 29
+      },
+      {
+        "old_score": 0,
+        "new_score": 1,
+        "n": 14
+      },
+      {
+        "old_score": 1,
+        "new_score": -1,
+        "n": 1
+      },
+      {
+        "old_score": 1,
+        "new_score": 0,
+        "n": 2
+      },
+      {
+        "old_score": 1,
+        "new_score": 1,
+        "n": 927
+      }
+    ],
+    "source_score_sha256": "c7e0acf114867bf1157a4166986415545cac7eb067791bb9e4030e31847fa739"
+  }
+}

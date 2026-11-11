@@ -1,0 +1,294 @@
+{
+  "study_id": "edc42e236c5d2b665e59928f3c2ed446d17ddc1e3bd858e3c97cec519bde8a04",
+  "conditions": {
+    "original/baseline": {
+      "n": 100,
+      "correct": 92,
+      "wrong": 1,
+      "abstain": 7,
+      "PA": 0.91,
+      "calls": 220,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 2,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2193163,
+      "completion_tokens": 127524,
+      "reasoning_tokens": 116781
+    },
+    "original/control_repeat": {
+      "n": 100,
+      "correct": 90,
+      "wrong": 3,
+      "abstain": 7,
+      "PA": 0.87,
+      "calls": 221,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 1,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2208676,
+      "completion_tokens": 133094,
+      "reasoning_tokens": 122101
+    },
+    "original/neither": {
+      "n": 100,
+      "correct": 89,
+      "wrong": 3,
+      "abstain": 8,
+      "PA": 0.86,
+      "calls": 227,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 8,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2145849,
+      "completion_tokens": 208810,
+      "reasoning_tokens": 198133
+    },
+    "original/no_examples": {
+      "n": 100,
+      "correct": 91,
+      "wrong": 2,
+      "abstain": 7,
+      "PA": 0.89,
+      "calls": 230,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 4,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2250294,
+      "completion_tokens": 180885,
+      "reasoning_tokens": 170344
+    },
+    "original/no_intent": {
+      "n": 100,
+      "correct": 90,
+      "wrong": 3,
+      "abstain": 7,
+      "PA": 0.87,
+      "calls": 221,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 4,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2140909,
+      "completion_tokens": 160349,
+      "reasoning_tokens": 149469
+    },
+    "paraphrase/baseline": {
+      "n": 24,
+      "correct": 23,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.9583333333333334,
+      "calls": 52,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 1,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 513112,
+      "completion_tokens": 36960,
+      "reasoning_tokens": 33860
+    },
+    "paraphrase/neither": {
+      "n": 24,
+      "correct": 22,
+      "wrong": 1,
+      "abstain": 1,
+      "PA": 0.875,
+      "calls": 61,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 6,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 562528,
+      "completion_tokens": 77365,
+      "reasoning_tokens": 73954
+    },
+    "polite_prefix/baseline": {
+      "n": 100,
+      "correct": 90,
+      "wrong": 2,
+      "abstain": 8,
+      "PA": 0.88,
+      "calls": 226,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 9,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2203084,
+      "completion_tokens": 155721,
+      "reasoning_tokens": 144926
+    },
+    "polite_prefix/neither": {
+      "n": 100,
+      "correct": 88,
+      "wrong": 4,
+      "abstain": 8,
+      "PA": 0.84,
+      "calls": 227,
+      "solve_failures": 0,
+      "call_errors": 0,
+      "cutoffs": 7,
+      "missing_call_telemetry_cases": 0,
+      "missing_telemetry": {
+        "finish_reason": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 2082393,
+      "completion_tokens": 197474,
+      "reasoning_tokens": 186925
+    }
+  },
+  "paired": {
+    "original/baseline": {
+      "n": 100,
+      "delta_PA": 0.0,
+      "transitions": {
+        "1->1": 92,
+        "0->0": 7,
+        "-1->-1": 1
+      }
+    },
+    "original/control_repeat": {
+      "n": 100,
+      "delta_PA": -0.04,
+      "transitions": {
+        "1->1": 90,
+        "0->0": 7,
+        "1->-1": 2,
+        "-1->-1": 1
+      }
+    },
+    "original/neither": {
+      "n": 100,
+      "delta_PA": -0.05,
+      "transitions": {
+        "1->1": 89,
+        "0->0": 7,
+        "1->-1": 2,
+        "-1->-1": 1,
+        "1->0": 1
+      }
+    },
+    "original/no_examples": {
+      "n": 100,
+      "delta_PA": -0.02,
+      "transitions": {
+        "1->1": 91,
+        "0->0": 7,
+        "1->-1": 1,
+        "-1->-1": 1
+      }
+    },
+    "original/no_intent": {
+      "n": 100,
+      "delta_PA": -0.04,
+      "transitions": {
+        "1->1": 90,
+        "0->0": 6,
+        "1->-1": 1,
+        "1->0": 1,
+        "0->-1": 1,
+        "-1->-1": 1
+      }
+    },
+    "paraphrase/baseline": {
+      "n": 24,
+      "delta_PA": 0.0,
+      "transitions": {
+        "1->1": 23,
+        "0->0": 1
+      }
+    },
+    "paraphrase/neither": {
+      "n": 24,
+      "delta_PA": -0.08333333333333333,
+      "transitions": {
+        "1->1": 22,
+        "1->-1": 1,
+        "0->0": 1
+      }
+    },
+    "polite_prefix/baseline": {
+      "n": 100,
+      "delta_PA": -0.03,
+      "transitions": {
+        "1->1": 90,
+        "0->0": 7,
+        "-1->-1": 1,
+        "1->0": 1,
+        "1->-1": 1
+      }
+    },
+    "polite_prefix/neither": {
+      "n": 100,
+      "delta_PA": -0.07,
+      "transitions": {
+        "1->1": 88,
+        "-1->-1": 1,
+        "1->-1": 3,
+        "0->0": 7,
+        "1->0": 1
+      }
+    }
+  },
+  "interpretation": {
+    "paraphrase": "authored wording pairs; original business/date retained; equivalence reviewed separately",
+    "polite_prefix": "wrapper sensitivity; not full paraphrase robustness",
+    "no_intent": "intent_checks=False only; source facts, check_scope, aliases, schema, rulebook, compiler/executor, grounding and voting retained",
+    "control_repeat": "fresh independent solve with baseline config and original question sampling seeds",
+    "calls": "logical LLMClient.chat invocations; SDK transport retries are not separately visible"
+  }
+}

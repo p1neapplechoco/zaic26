@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "candidate": "V45",
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "source_payload_files_verified": 216,
+  "tests_passed": 3735,
+  "failures": 0,
+  "errors": 0,
+  "slow_deselected": 1,
+  "warnings": 268,
+  "wall_seconds": 1619.45,
+  "log_sha256": "ad8fe2fc5d041736d23fe3df25f34069ac76c16dda99516ffc3cf138f62aa985",
+  "junit_sha256": "85923f150d8a7f70523fa8ed7cc61c7ad99a037ee07c81d04b3541882519d165",
+  "temp_root": "/home/pineapple/.cache/zaic26-tests outside checkout on workspace filesystem",
+  "command": "TMPDIR=/home/pineapple/.cache/zaic26-tests/v45-tmp .venv/bin/python -m pytest -q --basetemp /home/pineapple/.cache/zaic26-tests/v45-full --junitxml=research/goal096/runs/v45/full-tests-final.xml"
+}

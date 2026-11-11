@@ -1,0 +1,607 @@
+{
+  "status": "proposal inventory only; no exported or semantically certified targets",
+  "seed": 20261111,
+  "source_pins": {
+    "src/plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "tests/fixtures/plan_oracle.jsonl": "453415012bccb723508b5bc3522e07ac5a437c30c5e487b32d1dcf868d015d78",
+    "src/plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "src/agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+    "tests/test_sft.py": "a54ef2c18e167dc617ca4d6d69fa5c7332311c77b2337d04c6e02ac422404009",
+    "src/plan/pipeline.py": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+    "scripts/build_plan_examples.py": "15dead623ed98e861feb2f1f3bac69b0f14ab0114d3d8e87d9aa4bf28e514306",
+    "scripts/plan_oracle.py": "ae72a42ea91779623fee13c201c38f8ea2a6a73ddf43c1f410d3083ed6eaa31f"
+  },
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "oracle_n": 238,
+  "schema_valid_oracle_n": 238,
+  "semantic_certified_new_n": 0,
+  "oracle_measure_counts": {
+    "order_count": 31,
+    "revenue": 131,
+    "cancel_rate": 13,
+    "avg_order_value": 14,
+    "qty": 35,
+    "items": 6,
+    "status_count": 4,
+    "unanswerable": 4
+  },
+  "split_rule": "SHA256 rank of purpose/seed/business inside fixed industry quotas; then SHA256 rank of structural plan-family IDs within training businesses. No outcomes used.",
+  "business_validation_quotas": {
+    "grocery": 2,
+    "bakery": 1,
+    "construction": 1,
+    "restaurant": 1
+  },
+  "training_businesses": [
+    "biz_102",
+    "biz_103",
+    "biz_105",
+    "biz_106",
+    "biz_109",
+    "biz_110",
+    "biz_111",
+    "biz_113",
+    "biz_114",
+    "biz_116",
+    "biz_117",
+    "biz_125",
+    "biz_127",
+    "biz_128",
+    "biz_130"
+  ],
+  "business_validation_businesses": [
+    "biz_107",
+    "biz_108",
+    "biz_112",
+    "biz_118",
+    "biz_126"
+  ],
+  "excluded_holdout_businesses": [
+    "biz_101",
+    "biz_104",
+    "biz_115",
+    "biz_119",
+    "biz_120",
+    "biz_121",
+    "biz_122",
+    "biz_123",
+    "biz_124",
+    "biz_129"
+  ],
+  "public_rows_included": 0,
+  "oracle_provisional_partition_counts": {
+    "training": 139,
+    "template_validation": 36,
+    "business_validation": 59
+  },
+  "training_business_structural_families": 50,
+  "template_validation_family_n": 10,
+  "template_validation_family_ids": [
+    "1649b52891708cb7ae1e1f944f14ec737b28f99dbeae9aa6a03d4dd3b7832825",
+    "187e31b311e3e8f63546f8d40320c5715ae7ebe57f09cd06e6155e672c4159ae",
+    "1d3ec43cd7354bad96fefcf68b81eff5151e860eae308f54a20540c5626c8eed",
+    "214266c39f2eabf2f288c478ab706eef92cafc53d5c1a3b98cb6e675b75f2085",
+    "6da76aae57af9f4fba3466db7216065a5dd70143aa08dc745b2e776939ab1d3c",
+    "7cac657e06584da75e1ed90d20091811b57a640e8a1ccbba3d4623cd71bf6b17",
+    "a5141ed1302336b7be1472f40fd63ddbb37a1a7188c9b1af5dc1a5627acc7148",
+    "ba68cee2d5be8664b8885e83350297dcb0bc0661bba9943026a5583afe55f38f",
+    "e2adec4dc3fe9416fd3166799fdcb612a9ef40d3d34827b6cb49fe449859e266",
+    "efff3d956764ff1de684a3093fec0b9c71c1ad999471832bac707c61a391f7d3"
+  ],
+  "structural_families": {
+    "a7e1f91e561feeb7fd5e7c7f595a6139f2fb2f7b5dd82f3cd52d51c7d5dc40ff": {
+      "type": "number",
+      "measure": "order_count",
+      "period_kind": "today"
+    },
+    "1a40e56ca281ec3dc779a33852da9a83dc16403603b8c0b2b463eb5e76e800a0": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "month"
+    },
+    "ae39d9567d884005cfde68429897f3aa5b6fbbb76526936b1eb58770a1c754f3": {
+      "type": "list",
+      "measure": "revenue",
+      "by": "customer",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "6da76aae57af9f4fba3466db7216065a5dd70143aa08dc745b2e776939ab1d3c": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "month",
+      "compare": {
+        "kind": "pct_change"
+      }
+    },
+    "905ac5a76315ab82a497028c400db78de586100c46ebb9e50b6aef3b0f9ac202": {
+      "type": "percent",
+      "measure": "cancel_rate",
+      "period_kind": "month"
+    },
+    "1d3ec43cd7354bad96fefcf68b81eff5151e860eae308f54a20540c5626c8eed": {
+      "type": "number",
+      "measure": "order_count",
+      "period_kind": "yesterday"
+    },
+    "d877cd79b18f68575101246b0aaec2328fd598b11038f6a044e0a81d24c22bc5": {
+      "type": "number",
+      "measure": "avg_order_value",
+      "period_kind": "month"
+    },
+    "d9b75f64d5975769eb6d2b9ee849a8bc7a0922f52ab29ed576e9761a9a3c1124": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "quarter"
+    },
+    "e2adec4dc3fe9416fd3166799fdcb612a9ef40d3d34827b6cb49fe449859e266": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "item",
+          "eq"
+        ]
+      ]
+    },
+    "d2bad993b8c7d19e2b2afaa5693d2f17aab0078a0a7be7e438803a0d313a17ec": {
+      "type": "date",
+      "measure": "revenue",
+      "by": "day",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "78eb4d173a7aa83a424d50d80526a71cf2e5429f907186b995c889fcebb0b47d": {
+      "type": "string",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "last_week",
+      "pick_output": "key"
+    },
+    "a5141ed1302336b7be1472f40fd63ddbb37a1a7188c9b1af5dc1a5627acc7148": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "this_month",
+      "compare": {
+        "kind": "pct_change"
+      }
+    },
+    "1d61cf9691af607df0437b742d8a55b78f650eb85ad3e6f2207430ac160b84f9": {
+      "type": "number",
+      "measure": "order_count",
+      "period_kind": "ytd"
+    },
+    "7391d22652d0d177fc47745cc92a96bf918dcf3241b03c07ddad1bf62c8249b5": {
+      "type": "number",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "last_n_days",
+      "argument_keys": [
+        "sold_before"
+      ],
+      "pick_output": "count",
+      "having_op": "eq"
+    },
+    "5ffdd64a746613a2120674da6f3a08502ae7cf6fb1df9ceb4aaca69f5cccc4df": {
+      "type": "number",
+      "measure": "avg_order_value",
+      "period_kind": "last_week"
+    },
+    "e9ca0f417222c9ba0e586062425df34d1e14e7389079521d8f06bb11d26154f2": {
+      "type": "number",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "range",
+      "argument_keys": [
+        "sold_before"
+      ],
+      "pick_output": "count",
+      "having_op": "eq"
+    },
+    "451155081c657c3c01837f43a54fbadc5c092794d004cfb24daf14d868cbd782": {
+      "type": "list",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "this_week",
+      "pick_output": "key"
+    },
+    "aab05fd3a7c5bb82d5623fe4609f8ac982eb5debe1c8e28e6773da7fc3173742": {
+      "type": "list",
+      "items": [
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month"
+        },
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month"
+        },
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month"
+        }
+      ]
+    },
+    "72698c972c07b34d9fb21771047daf1a40f1bc51fde52bea6630aaeb0adf50a2": {
+      "type": "number",
+      "measure": "revenue",
+      "by": "day",
+      "period_kind": "month",
+      "pick_output": "count",
+      "having_op": "gte"
+    },
+    "af8ca6cd4db185c3535e8d5ed6b0adb666c0c9bef692fe28cf18b131116c2074": {
+      "type": "number",
+      "measure": "qty",
+      "period_kind": "month",
+      "where": [
+        [
+          "size",
+          "eq"
+        ]
+      ]
+    },
+    "b458a6073a998a3c7616919f8d33b526b0d9f2e28f8dd9ee90ba26b670dc1311": {
+      "type": "number",
+      "measure": "order_count",
+      "period_kind": "quarter"
+    },
+    "0a7e57633145a4b5a19a72fc9efec76356eb89d8d6fae2c6c9b8df99234eff27": {
+      "type": "number",
+      "measure": "qty",
+      "period_kind": "month",
+      "where": [
+        [
+          "item",
+          "eq"
+        ]
+      ]
+    },
+    "187e31b311e3e8f63546f8d40320c5715ae7ebe57f09cd06e6155e672c4159ae": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "last_n_days"
+    },
+    "71af3d178c913a2e07bd8990714eae9c0ea809471aef9743b1e591da691c0ccd": {
+      "type": "number",
+      "measure": "status_count",
+      "period_kind": "month",
+      "argument_keys": [
+        "status"
+      ]
+    },
+    "6e74f84feabb3cb60e38386306ee4cce299c354d73350c26b7f966b623c554a5": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "this_week"
+    },
+    "b55191054143b7893aa35134a334592d0fe23145db48d59fb03593bc4a664d3b": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "tet",
+      "compare": {
+        "kind": "pct_change"
+      }
+    },
+    "4c261de7e9604c8b23dc965d6099fcdc87df1b8e67381d5c2271587534eab719": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "payment_method",
+          "eq"
+        ]
+      ],
+      "compare": {
+        "kind": "share"
+      }
+    },
+    "5fab29a26c4c32ccfd3cb2bd90d3c381a2c62c460d03f643c8f0ea10603220d8": {
+      "type": "number",
+      "measure": "order_count",
+      "by": "item",
+      "period_kind": "month",
+      "pick_output": "count",
+      "having_op": "gte"
+    },
+    "e2cd7bd69d2f55562c1432d2d71affee4c781315aa68ecbcf6d0e112175561b2": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "this_month",
+      "where": [
+        [
+          "payment_method",
+          "eq"
+        ]
+      ]
+    },
+    "0b1ad0e00c15ce7b8df2a7ac66e20059f7e661841aa9505843ed57402a3892e5": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "payment_method",
+          "eq"
+        ]
+      ]
+    },
+    "857146d8de2a40350438c5a22c554eaf71783e69cf36d2b2c948db5d6b237ff0": {
+      "type": "string",
+      "measure": "order_count",
+      "by": "customer",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "d8af545a678ad58c2c1628f32a21841b0c905477fae458275b75b1d641fdf180": {
+      "type": "number",
+      "measure": "order_count",
+      "period_kind": "month",
+      "where": [
+        [
+          "order_revenue",
+          "gte"
+        ]
+      ]
+    },
+    "d4d7e5f4fa7ecb544eea76c2a32ce4d7e45df00bc2bf6833206b2cf446e8cfe7": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "staff",
+          "eq"
+        ]
+      ]
+    },
+    "4393e468a62cc5842be071d1a26cc023f1cac7edb50fae23033bd1f673c02535": {
+      "type": "number",
+      "measure": "order_count",
+      "by": "customer",
+      "period_kind": "month",
+      "pick_output": "count",
+      "having_op": "gte"
+    },
+    "2bcf6df4f8cb1c3a16d002c05d457fb25d0218b2fb317f73f0fd84a98fbc74c0": {
+      "type": "list",
+      "items": [
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month",
+          "where": [
+            [
+              "payment_method",
+              "eq"
+            ]
+          ]
+        },
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month",
+          "where": [
+            [
+              "payment_method",
+              "eq"
+            ]
+          ]
+        }
+      ]
+    },
+    "ecebbe25eff510026b1ff0aa6df6ea67298391486d790277f006354f03ff5de6": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "customer_group",
+          "eq"
+        ]
+      ]
+    },
+    "25205ab52c305c26fb433100d6cbc1d3adb4840a0d2d75a36f856971bc6e245a": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "yesterday"
+    },
+    "91d35d9b1c4a1697bfab1d4a5a4adc25f31c85e090134fb3177a8199805372d6": {
+      "type": "number",
+      "measure": "revenue",
+      "period_kind": "today"
+    },
+    "efff3d956764ff1de684a3093fec0b9c71c1ad999471832bac707c61a391f7d3": {
+      "type": "list",
+      "items": [
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month",
+          "where": [
+            [
+              "channel",
+              "eq"
+            ]
+          ]
+        },
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "month",
+          "where": [
+            [
+              "channel",
+              "eq"
+            ]
+          ]
+        }
+      ]
+    },
+    "8cc89843779f125cc037a0673fb7024555e299dce1edfee1102d0abd8889ba5b": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "customer_group",
+          "eq"
+        ]
+      ],
+      "compare": {
+        "kind": "share"
+      }
+    },
+    "f61c23fdd7dad6328626413f0c60ee477f88ec92624efbb89dd3b0273bdc2f9a": {
+      "type": "percent",
+      "measure": "cancel_rate",
+      "period_kind": "this_month"
+    },
+    "e76894d31820245cc50998a001142c16f5c727146611153b7ba63b4c7694cbc1": {
+      "type": "number",
+      "measure": "qty",
+      "period_kind": "this_month",
+      "where": [
+        [
+          "size",
+          "eq"
+        ]
+      ]
+    },
+    "605eee855d143ff50771fd04ed1d840f382fc5d1788f7e3b10cb694040356f39": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "month",
+      "where": [
+        [
+          "item_group",
+          "eq"
+        ]
+      ],
+      "compare": {
+        "kind": "share"
+      }
+    },
+    "949adb6bcf96ff15084dcd94ca197c6cf43cd78b4fdfe850791a1d9f10e3f338": {
+      "type": "number",
+      "measure": "qty",
+      "period_kind": "month",
+      "argument_keys": [
+        "base_unit"
+      ],
+      "where": [
+        [
+          "item",
+          "eq"
+        ]
+      ]
+    },
+    "ba68cee2d5be8664b8885e83350297dcb0bc0661bba9943026a5583afe55f38f": {
+      "type": "list",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "fda194b2e54a9f11d03cef4858b826d12aad29881c2dba50ff11f86e6733c419": {
+      "type": "list",
+      "measure": "revenue",
+      "by": "customer",
+      "period_kind": "last_week",
+      "pick_output": "key"
+    },
+    "214266c39f2eabf2f288c478ab706eef92cafc53d5c1a3b98cb6e675b75f2085": {
+      "type": "string",
+      "measure": "revenue",
+      "by": "customer",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "18a2d3412482d1e62423f36226ccb20d3e13d269f1e6af19f87566f38b4c4325": {
+      "type": "string",
+      "measure": "qty",
+      "by": "item",
+      "period_kind": "month",
+      "pick_output": "key"
+    },
+    "7cac657e06584da75e1ed90d20091811b57a640e8a1ccbba3d4623cd71bf6b17": {
+      "type": "percent",
+      "measure": "revenue",
+      "period_kind": "this_month",
+      "where": [
+        [
+          "payment_method",
+          "eq"
+        ]
+      ],
+      "compare": {
+        "kind": "share"
+      }
+    },
+    "1649b52891708cb7ae1e1f944f14ec737b28f99dbeae9aa6a03d4dd3b7832825": {
+      "type": "list",
+      "items": [
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "this_month",
+          "where": [
+            [
+              "payment_method",
+              "eq"
+            ]
+          ]
+        },
+        {
+          "type": "number",
+          "measure": "revenue",
+          "period_kind": "this_month",
+          "where": [
+            [
+              "payment_method",
+              "eq"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "coverage_limits": [
+    "All six TRAIN pharmacy businesses are in excluded holdout; no real pharmacy DEV teacher contexts.",
+    "TRAIN industry map has no repair-shop, phone-shop or mother/baby domain; no public context may supply those targets.",
+    "Structural family split is reproducible but still needs question-mask/near-duplicate/template review before pair export."
+  ],
+  "legacy_single_attempt_inventory": {
+    "samples": 3512,
+    "prompt_tokens_min": 7394,
+    "prompt_tokens_median": 8766,
+    "prompt_tokens_p95": 10882,
+    "prompt_tokens_max": 11809,
+    "over_8192": 2559,
+    "over_16384": 0,
+    "thinking_true_samples": 3512
+  },
+  "legacy_inventory_scope": "Prior verified V38 DEV-selected-correct, single-attempt/no-error samples equal selected prediction. Token lengths are feasibility only, not target certification.",
+  "oracle_top_level_type_counts": {
+    "number": 163,
+    "list": 13,
+    "percent": 46,
+    "date": 6,
+    "string": 6,
+    "unanswerable": 4
+  },
+  "oracle_eligible_for_current_semantic_certification_n": 234,
+  "quarantined_legacy_abstention_n": 4,
+  "quarantined_context_hashes": [
+    "8580cef5b10e1838e3e0d25d39b2e070935c368e59087466589cdecd87ebc947",
+    "f692f3f616890118406e7dd28adad73f65c0e723e34e564b8b6136a057a8c1be",
+    "49a98d45087f77c8e88431cdde53381509c6f7eaf50bb67a8306b40d209b869b",
+    "6e055bda3621f3c89d2f2448fd72bb96a2750aba73e61036e550ea787fe8896f"
+  ],
+  "quarantine_reason": "Legacy unsupported/unanswerable reason objects lack current independently proved fact targets; excluded from pilot teacher eligibility, pending separate review."
+}

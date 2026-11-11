@@ -1,0 +1,81 @@
+{
+  "scope": "offline CPU structural/synthetic compatibility, not fine-tuning or accuracy",
+  "pretrained_weights_loaded": false,
+  "network_allowed": false,
+  "optimizer_steps": 0,
+  "libraries": {
+    "transformers": "5.22.1",
+    "peft": "0.21.2",
+    "torch": "2.15.0",
+    "accelerate": "1.15.0",
+    "safetensors": "0.8.0",
+    "tokenizers": "0.23.3"
+  },
+  "model_type": "gemma4_unified",
+  "architectures": [
+    "Gemma4UnifiedForConditionalGeneration"
+  ],
+  "local_file_sha256": {
+    "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+    "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+    "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "probe_sha256": "832e9e03dc480dc34c9e8d63f0bb698b1faa99ad2d10314e6d6cc8a0ac846cd7",
+  "legacy_sft_sha256": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+  "pilot_target_modules": "^model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)$",
+  "tokenizer": [
+    {
+      "thinking": false,
+      "prompt_tokens": 32,
+      "target_tokens": 16,
+      "completed_chat_prefix_exact": false,
+      "constructed_sequence_prefix_of_native_completed_chat": false,
+      "constructed_inference_prefix_exact": true,
+      "assistant_only_positions_exact": true,
+      "json_and_end_of_turn_only": true
+    },
+    {
+      "thinking": true,
+      "prompt_tokens": 30,
+      "target_tokens": 16,
+      "completed_chat_prefix_exact": true,
+      "constructed_sequence_prefix_of_native_completed_chat": true,
+      "constructed_inference_prefix_exact": true,
+      "assistant_only_positions_exact": true,
+      "json_and_end_of_turn_only": true
+    }
+  ],
+  "meta": {
+    "device": "meta",
+    "pretrained_weights_loaded": false,
+    "forward_calls": 0,
+    "base_parameters": 11959730176,
+    "pilot_projection_modules": 88,
+    "legacy_projection_modules": 328,
+    "pilot_trainable_parameters": 5193728,
+    "base_frozen": true
+  },
+  "synthetic": {
+    "random_base_parameters": 2099496,
+    "parameter_cap": 5000000,
+    "trainable_parameters": 128,
+    "dtype": "float32",
+    "device": "cpu",
+    "optimizer_steps": 0,
+    "pretrained_weights_loaded": false,
+    "mode_checks": [
+      {
+        "thinking": false,
+        "finite_loss": true,
+        "finite_nonzero_adapter_gradients": true
+      },
+      {
+        "thinking": true,
+        "finite_loss": true,
+        "finite_nonzero_adapter_gradients": true
+      }
+    ],
+    "adapter_save_reload_exact_loss": true
+  }
+}

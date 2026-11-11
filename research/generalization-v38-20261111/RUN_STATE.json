@@ -1,0 +1,61 @@
+{
+  "status": "complete",
+  "source": "V38",
+  "source_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "base_evaluation": "research/v38-goal/evaluations/20261111T0355",
+  "weight_training_started": false,
+  "production_source_changed": false,
+  "cohort": "100 questions,10 per historical holdout business",
+  "matrix_cases": 748,
+  "updated_utc": "2026-11-11T09:49:22.268549+00:00",
+  "study_id": "edc42e236c5d2b665e59928f3c2ed446d17ddc1e3bd858e3c97cec519bde8a04",
+  "study_sha256": "0a8e315ccba90790d0dca70a910edbe848324d691520ca9817022de292daefe2",
+  "latest_local_checkpoint": "research/generalization-v38-20261111/checkpoints/a9f5d0ad563e4146ab827c3f4275cc3f/files",
+  "last_verified_cases": 748,
+  "runner_sha256": "7fadc02cf758470e27da8ea136e77d0e392ad239bd781a8ba5d15e3144454756",
+  "total_cases": 748,
+  "run_launch": {
+    "pid": 51399,
+    "pgid": 51399,
+    "start_ticks": "1829256",
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "-B",
+      "/marimo/zaic26-generalization-v38-20261111-r1/generalization_v38.py",
+      "run",
+      "--out",
+      "/marimo/zaic26-v6/outputs/generalization-v38-20261111-r1/pilot",
+      "--workers",
+      "24"
+    ],
+    "study_id": "edc42e236c5d2b665e59928f3c2ed446d17ddc1e3bd858e3c97cec519bde8a04",
+    "study_sha256": "0a8e315ccba90790d0dca70a910edbe848324d691520ca9817022de292daefe2",
+    "runner_sha256": "7fadc02cf758470e27da8ea136e77d0e392ad239bd781a8ba5d15e3144454756",
+    "verified_runtime_before_sha256": "21014fdfd5f4bebe8b643c4d175001d23318417a7a125938ff5d091e1cb9eefe",
+    "workers": 24,
+    "started_utc": "2026-11-11T08:52:26.905428+00:00"
+  },
+  "verified_runtime_before_sha256": "21014fdfd5f4bebe8b643c4d175001d23318417a7a125938ff5d091e1cb9eefe",
+  "failed_launch": {
+    "pid": 49420,
+    "study_id": "d66669206508365320da8c5c5ec493766022c5f53409429652e40d47668f8db2",
+    "terminal_records_saved": 0,
+    "stopped_utc": "2026-11-11T08:47:32.546657+00:00",
+    "cause": "Date-bearing frozen SQL traces were not JSON-serialized using stock compatibility; excluded from performance comparisons."
+  },
+  "remote_output": "/marimo/zaic26-v6/outputs/generalization-v38-20261111-r1",
+  "watch_state": "WATCH_STATE.json",
+  "automatic_checkpoints": true,
+  "independent_scoring": "passed",
+  "fine_tuning_recommendation": "defer weights until binding/quantity proof fixes and validated planner targets",
+  "huggingface": {
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "revision": "200e6a486e83692a36abee4093511b967a203c43",
+    "prefix": "experiments/generalization-v38/2026-11-11/edc42e236c5d",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/200e6a486e83692a36abee4093511b967a203c43/experiments/generalization-v38/2026-11-11/edc42e236c5d",
+    "private": true,
+    "file_count": 54,
+    "bytes": 17715220,
+    "all_files_redownloaded_and_sha256_verified": true
+  }
+}

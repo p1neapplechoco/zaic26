@@ -1,0 +1,8 @@
+/scratch/
+/pytest-tmp/
+/pytest-cache/
+__pycache__/
+/export-v45/
+/local-probe-current.json
+/local-probe-final.json
+/local-probe.json

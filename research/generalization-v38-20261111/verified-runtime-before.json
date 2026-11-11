@@ -1,0 +1,46 @@
+{
+  "observed_utc": "2026-11-11T08:38:40.248999+00:00",
+  "stable": {
+    "model_process": {
+      "pid": 1698,
+      "start_ticks": "149921",
+      "argv_sha256": "e989bef745814bcaeb855cbf69f97ef045c304276c6e8e448e92edbd07773edd"
+    },
+    "served": [
+      {
+        "id": "gemma-43c9d014b231-43c9d014b231",
+        "root": "google/gemma-4-12B-it",
+        "parent": null,
+        "max_model_len": 32768
+      }
+    ],
+    "model_metadata_sha256": {
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+      "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+      "generation_config.json": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e",
+      "processor_config.json": "6b938e76555b3e9946890770e1abcd442a4718f34041a58e8139dc8ad34545c9",
+      "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+      "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9"
+    },
+    "weight_bytes": 23919549408,
+    "weight_sha256": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d",
+    "weight_stat": {
+      "inode": 74094,
+      "mtime_ns": 1794369979466051239
+    },
+    "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+    "packages": {
+      "vllm": "0.33.0",
+      "torch": "2.14.0",
+      "transformers": "5.20.2",
+      "xgrammar": "0.2.8",
+      "duckdb": "1.5.4",
+      "pandas": "3.1.1",
+      "numpy": "2.4.6",
+      "openai": "3.49.0"
+    },
+    "gpu": "GPU-6683b911-c8d0-0522-2a78-e042b7eea002, NVIDIA RTX PRO 6000 Blackwell Server Edition, 580.178.04, 97887",
+    "workers": 24,
+    "max_num_seqs_declared": 48
+  }
+}

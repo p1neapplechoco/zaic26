@@ -1,0 +1,126 @@
+{
+  "goal": "push for 0.96+",
+  "primary_metric": "public PA against owner-checked reference",
+  "threshold": 0.96,
+  "denominator": 1000,
+  "completion_requires": "fresh full pipeline submission with independent scoring and provenance; no question-answer lookup or grader changes",
+  "baseline": {
+    "source": "V38",
+    "public_PA": 0.911,
+    "train_PA": 0.935,
+    "holdout_PA": 0.908432
+  },
+  "next_evaluation": "V45 selected as measured public best; controlled synthetic-example experiment remains unmeasured",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "status": "V45_full_public_independently_verified_below_goal",
+  "updated_utc": "2026-11-11T12:33:14.746624+00:00",
+  "running_evaluation": null,
+  "latest_verified_evaluation_checkpoint": {
+    "status": "terminal_backup_verified",
+    "study_id": "e370cafce662ecef575d143a4dea5386b03f82ea3e2baaa51a7714b288036cec",
+    "completed_cases": 1000,
+    "total_cases": 1000,
+    "consecutive_failures": 0,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8",
+    "snapshot_id": "ff5faa61dfe94d6a87f8ea59688691b8",
+    "updated_unix": 1794400284.2591066
+  },
+  "hf_checkpoint": {
+    "revision": "0ab993cc1d622ae5de4b0be996c76b1f197cbe4a",
+    "prefix": "experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0ab993cc1d622ae5de4b0be996c76b1f197cbe4a/experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177",
+    "file_count": 56,
+    "bytes": 4593483,
+    "completed_utc": "2026-11-11T12:36:29.586108+00:00"
+  },
+  "automatic_backup": {
+    "status": "terminal_backup_verified",
+    "status_file": "research/goal096/runs/v45/WATCH_STATE.json",
+    "launch_receipt": "research/goal096/runs/v45/watcher-launch.json"
+  },
+  "candidate": {
+    "candidate": "V45",
+    "created_utc": "2026-11-11T11:32:36.642578+00:00",
+    "semantic_version": 36,
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "archive": "research/v45-goal/v45-source-1313961b8c12.tar.gz",
+    "archive_sha256": "0fb6c08be765a5be060af95b05a742a348c399390553687e1b8dcb0fc9f26447",
+    "archive_bytes": 643665,
+    "payload_files": 216,
+    "production_files": 58,
+    "status": "frozen_fresh_prepared_full_tested_and_independently_scored",
+    "final_accuracy_measured": true
+  },
+  "source_preparation_audit": {
+    "report": "research/goal096/SOURCE_PREPARATION_AUDIT.md",
+    "summary": "research/goal096/SOURCE_PREPARATION_AUDIT.json",
+    "public_businesses": 14,
+    "source_only": true,
+    "fresh_PA_measured": false
+  },
+  "prototype": {
+    "status": "isolated_not_promoted",
+    "path": "research/goal096/prototypes/per-day",
+    "tests_passed": 68,
+    "core_inapplicable_skips": 8,
+    "fresh_PA_measured": false
+  },
+  "V43_result": {
+    "run_id": "4618b47c8f6d4575525ae6d7b66e342fd9a782c0ffb45651e13beab128bc2c3f",
+    "all": {
+      "n": 1000,
+      "correct": 930,
+      "wrong": 25,
+      "abstain": 45,
+      "PA": 0.905
+    },
+    "goal_achieved": false,
+    "selected_as_best": false,
+    "submission_sha256": "4be3db7a4f189696517ce7a9f98c8adad850e77a5f0d5675bc54f475618bc17d",
+    "independent_score_sha256": "c7e0acf114867bf1157a4166986415545cac7eb067791bb9e4030e31847fa739"
+  },
+  "validation": {
+    "status": "passed",
+    "candidate": "V45",
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "source_payload_files_verified": 216,
+    "tests_passed": 3735,
+    "failures": 0,
+    "errors": 0,
+    "slow_deselected": 1,
+    "warnings": 268,
+    "wall_seconds": 1619.45,
+    "log_sha256": "ad8fe2fc5d041736d23fe3df25f34069ac76c16dda99516ffc3cf138f62aa985",
+    "junit_sha256": "85923f150d8a7f70523fa8ed7cc61c7ad99a037ee07c81d04b3541882519d165",
+    "temp_root": "/home/pineapple/.cache/zaic26-tests outside checkout on workspace filesystem",
+    "command": "TMPDIR=/home/pineapple/.cache/zaic26-tests/v45-tmp .venv/bin/python -m pytest -q --basetemp /home/pineapple/.cache/zaic26-tests/v45-full --junitxml=research/goal096/runs/v45/full-tests-final.xml"
+  },
+  "V45_result": {
+    "run_id": "e370cafce662ecef575d143a4dea5386b03f82ea3e2baaa51a7714b288036cec",
+    "all": {
+      "n": 1000,
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931
+    },
+    "goal_achieved": false,
+    "selected_as_best": true,
+    "submission_sha256": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
+    "independent_score_sha256": "7a17eb27fafe4a8a71374e162420d7eb0386c6a7c701327434389c456415de59"
+  },
+  "best_measured_public": {
+    "candidate": "V45",
+    "PA": 0.931
+  },
+  "synthetic_planner_export": {
+    "train_targets": 18,
+    "validation_targets": 6,
+    "new_DEV_targets": 0,
+    "optimizer_steps": 0,
+    "exporter_tests_passed": 8,
+    "HF_receipt": "research/goal096/HF_PLANNER_EXPORT_UPLOAD_RECEIPT.json",
+    "hf_revision": "446e4b798168d9a4344b9dc5d96204940e276adf",
+    "status": "research_only_no_model_training"
+  }
+}

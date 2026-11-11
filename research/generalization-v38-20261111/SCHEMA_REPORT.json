@@ -1,0 +1,555 @@
+{
+  "probe_kind": "source-only native-adapter probe without LLM metadata fallback",
+  "frozen_source": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/evaluations/20261111T0355/frozen-source",
+  "scope": "Synthetic CSV file/column renaming with explicit canonical Vietnamese README descriptions, same physical facts and hand-authored plans; no model or production evaluation.",
+  "source_sha256": {
+    "src/plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "src/plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "src/plan/semantic.py": "029b7772f85d831f5db4d39635b1ec99655cd902792cdfb7be715d796d2e1f5c",
+    "src/plan/roles.py": "b03cd3fd01c0cb45b19b0a976853c99d6802ec7191ffb3914038e8d40a1b37a8"
+  },
+  "as_of_date": "2026-06-16",
+  "physical_facts": [
+    {
+      "Mã đơn": "O1",
+      "Ngày bán": "02/06/2026",
+      "Tên hàng": "Táo Sao",
+      "Số lượng": 2,
+      "Đơn vị": "cái",
+      "Đơn giá": 12500,
+      "Thành tiền": 25000,
+      "Trạng thái": "completed"
+    },
+    {
+      "Mã đơn": "O1",
+      "Ngày bán": "02/06/2026",
+      "Tên hàng": "Lê Mây",
+      "Số lượng": 3,
+      "Đơn vị": "cái",
+      "Đơn giá": 7000,
+      "Thành tiền": 21000,
+      "Trạng thái": "completed"
+    },
+    {
+      "Mã đơn": "O2",
+      "Ngày bán": "04/06/2026",
+      "Tên hàng": "Táo Sao",
+      "Số lượng": 4,
+      "Đơn vị": "cái",
+      "Đơn giá": 12500,
+      "Thành tiền": 50000,
+      "Trạng thái": "completed"
+    },
+    {
+      "Mã đơn": "O3",
+      "Ngày bán": "05/06/2026",
+      "Tên hàng": "Lê Mây",
+      "Số lượng": 9,
+      "Đơn vị": "cái",
+      "Đơn giá": 7000,
+      "Thành tiền": 63000,
+      "Trạng thái": "cancelled"
+    },
+    {
+      "Mã đơn": "O4",
+      "Ngày bán": "20/05/2026",
+      "Tên hàng": "Táo Sao",
+      "Số lượng": 6,
+      "Đơn vị": "cái",
+      "Đơn giá": 12500,
+      "Thành tiền": 75000,
+      "Trạng thái": "completed"
+    },
+    {
+      "Mã đơn": "O5",
+      "Ngày bán": "20/06/2026",
+      "Tên hàng": "Lê Mây",
+      "Số lượng": 8,
+      "Đơn vị": "cái",
+      "Đơn giá": 7000,
+      "Thành tiền": 56000,
+      "Trạng thái": "completed"
+    }
+  ],
+  "plans": {
+    "june_revenue": {
+      "type": "number",
+      "measure": "revenue",
+      "period": {
+        "kind": "this_month"
+      }
+    },
+    "june_orders": {
+      "type": "number",
+      "measure": "order_count",
+      "period": {
+        "kind": "this_month"
+      }
+    },
+    "june_quantity": {
+      "type": "number",
+      "measure": "qty",
+      "period": {
+        "kind": "this_month"
+      }
+    },
+    "june_apple_quantity": {
+      "type": "number",
+      "measure": "qty",
+      "period": {
+        "kind": "this_month"
+      },
+      "where": [
+        {
+          "field": "item",
+          "value": "Táo Sao"
+        }
+      ]
+    },
+    "all_revenue": {
+      "type": "number",
+      "measure": "revenue",
+      "period": {
+        "kind": "all"
+      }
+    },
+    "first_day_orders": {
+      "type": "number",
+      "measure": "order_count",
+      "period": {
+        "kind": "day",
+        "date": "2026-06-02"
+      }
+    }
+  },
+  "expected_truth": {
+    "june_revenue": {
+      "type": "number",
+      "answer": 96000
+    },
+    "june_orders": {
+      "type": "number",
+      "answer": 2
+    },
+    "june_quantity": {
+      "type": "number",
+      "answer": 9
+    },
+    "june_apple_quantity": {
+      "type": "number",
+      "answer": 6
+    },
+    "all_revenue": {
+      "type": "number",
+      "answer": 171000
+    },
+    "first_day_orders": {
+      "type": "number",
+      "answer": 1
+    }
+  },
+  "variants": {
+    "vietnamese_numeric": {
+      "prepare_passed": true,
+      "prepare_failures": {},
+      "prepare_log": [],
+      "engine_source": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/engine.py",
+      "answers": {
+        "june_revenue": {
+          "type": "number",
+          "answer": 96000
+        },
+        "june_orders": {
+          "type": "number",
+          "answer": 2
+        },
+        "june_quantity": {
+          "type": "number",
+          "answer": 9
+        },
+        "june_apple_quantity": {
+          "type": "number",
+          "answer": 6
+        },
+        "all_revenue": {
+          "type": "number",
+          "answer": 171000
+        },
+        "first_day_orders": {
+          "type": "number",
+          "answer": 1
+        }
+      },
+      "execution_errors": {},
+      "roles": {
+        "banhang": {
+          "Mã đơn": "order_id",
+          "Ngày bán": "ordered_at",
+          "Tên hàng": "item_name",
+          "Số lượng": "qty",
+          "Đơn vị": "unit",
+          "Đơn giá": "unit_price",
+          "Thành tiền": "amount",
+          "Trạng thái": "status_raw"
+        }
+      },
+      "semantic_checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "5 of 5 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 227000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 6 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ],
+      "checks": {
+        "june_revenue": true,
+        "june_orders": true,
+        "june_quantity": true,
+        "june_apple_quantity": true,
+        "all_revenue": true,
+        "first_day_orders": true
+      },
+      "source_filename": "BanHang.csv",
+      "source_columns": [
+        "Mã đơn",
+        "Ngày bán",
+        "Tên hàng",
+        "Số lượng",
+        "Đơn vị",
+        "Đơn giá",
+        "Thành tiền",
+        "Trạng thái"
+      ],
+      "money_representation": "numeric VND"
+    },
+    "vietnamese_shorthand": {
+      "prepare_passed": true,
+      "prepare_failures": {},
+      "prepare_log": [],
+      "engine_source": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/engine.py",
+      "answers": {
+        "june_revenue": {
+          "type": "number",
+          "answer": 96000
+        },
+        "june_orders": {
+          "type": "number",
+          "answer": 2
+        },
+        "june_quantity": {
+          "type": "number",
+          "answer": 9
+        },
+        "june_apple_quantity": {
+          "type": "number",
+          "answer": 6
+        },
+        "all_revenue": {
+          "type": "number",
+          "answer": 171000
+        },
+        "first_day_orders": {
+          "type": "number",
+          "answer": 1
+        }
+      },
+      "execution_errors": {},
+      "roles": {
+        "banhang": {
+          "Mã đơn": "order_id",
+          "Ngày bán": "ordered_at",
+          "Tên hàng": "item_name",
+          "Số lượng": "qty",
+          "Đơn vị": "unit",
+          "Đơn giá": "unit_price",
+          "Thành tiền": "amount",
+          "Trạng thái": "status_raw"
+        }
+      },
+      "semantic_checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "5 of 5 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 227000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 6 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ],
+      "checks": {
+        "june_revenue": true,
+        "june_orders": true,
+        "june_quantity": true,
+        "june_apple_quantity": true,
+        "all_revenue": true,
+        "first_day_orders": true
+      },
+      "source_filename": "BanHang.csv",
+      "source_columns": [
+        "Mã đơn",
+        "Ngày bán",
+        "Tên hàng",
+        "Số lượng",
+        "Đơn vị",
+        "Đơn giá",
+        "Thành tiền",
+        "Trạng thái"
+      ],
+      "money_representation": "k shorthand, 1k = 1000 VND"
+    },
+    "renamed_numeric": {
+      "prepare_passed": true,
+      "prepare_failures": {},
+      "prepare_log": [],
+      "engine_source": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/engine.py",
+      "answers": {
+        "june_revenue": {
+          "type": "number",
+          "answer": 96000
+        },
+        "june_orders": {
+          "type": "number",
+          "answer": 2
+        },
+        "june_quantity": {
+          "type": "number",
+          "answer": 9
+        },
+        "june_apple_quantity": {
+          "type": "number",
+          "answer": 6
+        },
+        "all_revenue": {
+          "type": "number",
+          "answer": 171000
+        },
+        "first_day_orders": {
+          "type": "number",
+          "answer": 1
+        }
+      },
+      "execution_errors": {},
+      "roles": {
+        "ledger_qx": {
+          "c_alpha": "order_id",
+          "c_beta": "ordered_at",
+          "c_gamma": "item_name",
+          "c_delta": "qty",
+          "c_epsilon": "unit",
+          "c_zeta": "unit_price",
+          "c_eta": "amount",
+          "c_theta": "status_raw"
+        }
+      },
+      "semantic_checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "5 of 5 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 227000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 6 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ],
+      "checks": {
+        "june_revenue": true,
+        "june_orders": true,
+        "june_quantity": true,
+        "june_apple_quantity": true,
+        "all_revenue": true,
+        "first_day_orders": true
+      },
+      "source_filename": "ledger_qx.csv",
+      "source_columns": [
+        "c_alpha",
+        "c_beta",
+        "c_gamma",
+        "c_delta",
+        "c_epsilon",
+        "c_zeta",
+        "c_eta",
+        "c_theta"
+      ],
+      "money_representation": "numeric VND"
+    },
+    "renamed_shorthand": {
+      "prepare_passed": true,
+      "prepare_failures": {},
+      "prepare_log": [],
+      "engine_source": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/engine.py",
+      "answers": {
+        "june_revenue": {
+          "type": "number",
+          "answer": 96000
+        },
+        "june_orders": {
+          "type": "number",
+          "answer": 2
+        },
+        "june_quantity": {
+          "type": "number",
+          "answer": 9
+        },
+        "june_apple_quantity": {
+          "type": "number",
+          "answer": 6
+        },
+        "all_revenue": {
+          "type": "number",
+          "answer": 171000
+        },
+        "first_day_orders": {
+          "type": "number",
+          "answer": 1
+        }
+      },
+      "execution_errors": {},
+      "roles": {
+        "ledger_qx": {
+          "c_alpha": "order_id",
+          "c_beta": "ordered_at",
+          "c_gamma": "item_name",
+          "c_delta": "qty",
+          "c_epsilon": "unit",
+          "c_zeta": "unit_price",
+          "c_eta": "amount",
+          "c_theta": "status_raw"
+        }
+      },
+      "semantic_checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "5 of 5 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 227000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 6 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ],
+      "checks": {
+        "june_revenue": true,
+        "june_orders": true,
+        "june_quantity": true,
+        "june_apple_quantity": true,
+        "all_revenue": true,
+        "first_day_orders": true
+      },
+      "source_filename": "ledger_qx.csv",
+      "source_columns": [
+        "c_alpha",
+        "c_beta",
+        "c_gamma",
+        "c_delta",
+        "c_epsilon",
+        "c_zeta",
+        "c_eta",
+        "c_theta"
+      ],
+      "money_representation": "k shorthand, 1k = 1000 VND"
+    }
+  },
+  "summary": {
+    "variants": 4,
+    "prepare_passed": 4,
+    "execution_checks": 24,
+    "execution_passed": 24,
+    "all_passed": true
+  },
+  "interpretation": "Limited positive evidence for these native CSV adapters and explicit canonical descriptions.",
+  "limitations": [
+    "No question-to-plan or paraphrase inference was measured.",
+    "No unseen business, arbitrary README wording, spreadsheet/SQLite format, or LLM metadata recovery claim follows.",
+    "Synthetic calendar lunar fields are placeholders; no lunar plan is exercised.",
+    "No reference answers, production records, model, pod, or network were used."
+  ]
+}

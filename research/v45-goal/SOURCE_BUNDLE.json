@@ -1,0 +1,13 @@
+{
+  "candidate": "V45",
+  "created_utc": "2026-11-11T11:32:36.642578+00:00",
+  "semantic_version": 36,
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "archive": "research/v45-goal/v45-source-1313961b8c12.tar.gz",
+  "archive_sha256": "0fb6c08be765a5be060af95b05a742a348c399390553687e1b8dcb0fc9f26447",
+  "archive_bytes": 643665,
+  "payload_files": 216,
+  "production_files": 58,
+  "status": "frozen_after_202_targeted_passes_and_cache_checks_awaiting_full_tests_and_fresh_preparation",
+  "final_accuracy_measured": false
+}

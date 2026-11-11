@@ -1,0 +1,9 @@
+{
+  "baseline_head": "54e42999348f60b37e21b7fdd8a407c8843b7096",
+  "source_facts_sha256": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+  "selected_saved_records": 16,
+  "new_absence_certificates": 4,
+  "planner_or_accuracy_measurement": false,
+  "source_only_cache": "research/goal096/source-cache/public",
+  "notes": "Complete raw-inventory replay; creator certificate rerun separately after adding its strict identifier contract. Strict amount validator rechecked against all 147 observed debt note values."
+}

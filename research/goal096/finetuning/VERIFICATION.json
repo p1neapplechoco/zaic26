@@ -1,0 +1,31 @@
+{
+  "status": "synthetic_initial_plan_export_verified_no_training",
+  "checks": {
+    "probe_unit_tests": 1,
+    "exporter_focused_tests": 8,
+    "exporter_focused_wall_seconds": 11.4,
+    "synthetic_certified_train": 18,
+    "synthetic_certified_validation": 6,
+    "new_DEV_certified_targets": 0,
+    "quarantines": 0,
+    "pretrained_weights_loaded": false,
+    "optimizer_steps": 0,
+    "observed_model_trajectories": 0,
+    "independent_source_audit": "Proper split layout/calendar/source-bundle/full-profile/native prompts/schema/R1 and source-plan branch conditions reviewed"
+  },
+  "files": {
+    "PLANNER_LORA_PILOT.md": "906bd9d58a8ef3a96cf55274d416bab9f69824b9e882a46c8c0bb17e54796222",
+    "PILOT_SPEC.json": "704d53535214a59caa490e1cec77cb59be4031339b2bd3709812394ce8280e06",
+    "proposal-inventory.json": "2cea16439de3c67699f2c44901441291dbb002fac5a4c6d1586afb9b5aaeb800",
+    "probe_gemma4.py": "832e9e03dc480dc34c9e8d63f0bb698b1faa99ad2d10314e6d6cc8a0ac846cd7",
+    "test_probe_gemma4.py": "51f49256a86aed005104147157774273d0d415245cb0d021841edbaf2d312e5b",
+    "local-probe-verified.json": "983e20a7f65698627a8bd38193d6ce09b5658faae6101c74108b729d614ddfd5",
+    "export_initial_plans.py": "e40f8b2dc655cb1e0053536b1497f9b0c3536a6e22c0af512906e38b14a60685",
+    "test_export_initial_plans.py": "91b6a1459dbf5c6229c83c719a959eec1833a11e47ad7fdc5a9de568c971f10e",
+    "EXPORT_RESULTS.md": "ab2a7236059725b67732909e230e223d352ea2487894ad6a9642a0d3d96c0f52",
+    "export-v45/manifest.json": "7b22b0dd46eff31f9057c794777852bf112ca7c84e80837fc3d2051c5ba9d552",
+    "export-v45/train.jsonl": "5d0471aff97b97585e7b6d14e92600cb90a7219e3e76c834c053de51f92f5ceb",
+    "export-v45/validation.jsonl": "44580c1107a7e322bad53a4590da4938fad7bd1ce5767d1795aa53fcada119fb",
+    "export-v45/quarantine.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  }
+}

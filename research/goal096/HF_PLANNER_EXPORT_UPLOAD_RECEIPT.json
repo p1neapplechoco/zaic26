@@ -1,0 +1,99 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "446e4b798168d9a4344b9dc5d96204940e276adf",
+  "prefix": "experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177/planner-export-3a5963f1667d",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/446e4b798168d9a4344b9dc5d96204940e276adf/experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177/planner-export-3a5963f1667d",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/446e4b798168d9a4344b9dc5d96204940e276adf",
+  "files": {
+    "README.md": {
+      "bytes": 1413,
+      "sha256": "42e08e762792c33350a9799e5001f0bd384632802769e7ef5cbd4015c8a07169"
+    },
+    "V45_TERMINAL_PARENT_RECEIPT.json": {
+      "bytes": 9899,
+      "sha256": "9fd16b7c45c93b58b0f519f9433e8d10be4616f134999eba57f2664f2a2738a8"
+    },
+    "code/ops/hf_upload_essentials.py": {
+      "bytes": 5024,
+      "sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+    },
+    "finetuning/EXPORT_RESULTS.md": {
+      "bytes": 3901,
+      "sha256": "ab2a7236059725b67732909e230e223d352ea2487894ad6a9642a0d3d96c0f52"
+    },
+    "finetuning/PILOT_SPEC.json": {
+      "bytes": 5633,
+      "sha256": "704d53535214a59caa490e1cec77cb59be4031339b2bd3709812394ce8280e06"
+    },
+    "finetuning/PLANNER_LORA_PILOT.md": {
+      "bytes": 19047,
+      "sha256": "906bd9d58a8ef3a96cf55274d416bab9f69824b9e882a46c8c0bb17e54796222"
+    },
+    "finetuning/VERIFICATION.json": {
+      "bytes": 1880,
+      "sha256": "0b0940529ca46a77d3522dcedd54755aa03f8f87629f95b80de5a0f5ecb469d5"
+    },
+    "finetuning/export-v45/manifest.json": {
+      "bytes": 7044,
+      "sha256": "7b22b0dd46eff31f9057c794777852bf112ca7c84e80837fc3d2051c5ba9d552"
+    },
+    "finetuning/export-v45/quarantine.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "finetuning/export_initial_plans.py": {
+      "bytes": 19058,
+      "sha256": "e40f8b2dc655cb1e0053536b1497f9b0c3536a6e22c0af512906e38b14a60685"
+    },
+    "finetuning/local-probe-verified.json": {
+      "bytes": 2670,
+      "sha256": "983e20a7f65698627a8bd38193d6ce09b5658faae6101c74108b729d614ddfd5"
+    },
+    "finetuning/planner-export.tar.xz": {
+      "bytes": 44716,
+      "sha256": "ef75690c73a9592f32dd96352873b40f6455112e03a424c29820e929c2ca31b3"
+    },
+    "finetuning/probe_gemma4.py": {
+      "bytes": 9946,
+      "sha256": "832e9e03dc480dc34c9e8d63f0bb698b1faa99ad2d10314e6d6cc8a0ac846cd7"
+    },
+    "finetuning/proposal-inventory.json": {
+      "bytes": 17132,
+      "sha256": "2cea16439de3c67699f2c44901441291dbb002fac5a4c6d1586afb9b5aaeb800"
+    },
+    "finetuning/test_export_initial_plans.py": {
+      "bytes": 5053,
+      "sha256": "91b6a1459dbf5c6229c83c719a959eec1833a11e47ad7fdc5a9de568c971f10e"
+    },
+    "finetuning/test_probe_gemma4.py": {
+      "bytes": 899,
+      "sha256": "51f49256a86aed005104147157774273d0d415245cb0d021841edbaf2d312e5b"
+    },
+    "validation/export-tests.log": {
+      "bytes": 99,
+      "sha256": "32907cdf78654301727915a0ed93e034554f4acd053d1e69267a2f0a72648dcb"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2696,
+      "sha256": "3a5963f1667d39ace7d89a7bb513c93fddc460b16f92618cbc34e3a6a7fc5458"
+    }
+  },
+  "file_count": 18,
+  "bytes": 156113,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "synthetic_export_only_V45_score_from_parent",
+  "verified_results": {
+    "V45_parent_public_PA": 0.931,
+    "synthetic_train_targets": 18,
+    "synthetic_validation_targets": 6,
+    "new_DEV_targets": 0,
+    "optimizer_steps": 0,
+    "exporter_tests_passed": 8
+  },
+  "completed_utc": "2026-11-11T12:40:19.309525+00:00"
+}

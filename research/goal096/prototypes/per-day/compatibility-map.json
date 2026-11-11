@@ -1,0 +1,220 @@
+{
+  "baseline_core_per_day": [
+    "avg_import_price",
+    "avg_order_value",
+    "cancel_rate",
+    "customer_count",
+    "debt_added",
+    "debt_age",
+    "debt_collected",
+    "debt_left",
+    "gross_profit",
+    "import_count",
+    "import_qty",
+    "import_total",
+    "order_count",
+    "qty",
+    "revenue",
+    "status_count",
+    "stock",
+    "stock_big",
+    "stock_value"
+  ],
+  "baseline_runtime_per_day": [
+    "active_days",
+    "avg_import_price",
+    "avg_order_value",
+    "cancel_rate",
+    "cash_in",
+    "commission",
+    "customer_count",
+    "customer_pays",
+    "debt_added",
+    "debt_age",
+    "debt_collected",
+    "debt_left",
+    "gross_profit",
+    "import_count",
+    "import_qty",
+    "import_total",
+    "instalments_due",
+    "instalments_left",
+    "instalments_overdue",
+    "order_count",
+    "overdue_customers",
+    "plate_count",
+    "points_total",
+    "qty",
+    "revenue",
+    "ship_total",
+    "status_count",
+    "stock",
+    "stock_big",
+    "stock_value",
+    "tradein_total",
+    "voucher_total"
+  ],
+  "changes": {
+    "core": {
+      "avg_import_price": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "avg_order_value": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "cancel_rate": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "debt_age": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "debt_left": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock_big": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock_value": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      }
+    },
+    "runtime": {
+      "avg_import_price": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "avg_order_value": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "cancel_rate": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "debt_age": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "debt_left": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "instalments_due": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "instalments_left": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "instalments_overdue": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "overdue_customers": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock_big": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      },
+      "stock_value": {
+        "added": [],
+        "removed": [
+          "per_day"
+        ]
+      }
+    }
+  },
+  "prototype_core_per_day": [
+    "customer_count",
+    "debt_added",
+    "debt_collected",
+    "gross_profit",
+    "import_count",
+    "import_qty",
+    "import_total",
+    "order_count",
+    "qty",
+    "revenue",
+    "status_count"
+  ],
+  "prototype_runtime_per_day": [
+    "active_days",
+    "cash_in",
+    "commission",
+    "customer_count",
+    "customer_pays",
+    "debt_added",
+    "debt_collected",
+    "gross_profit",
+    "import_count",
+    "import_qty",
+    "import_total",
+    "order_count",
+    "plate_count",
+    "points_total",
+    "qty",
+    "revenue",
+    "ship_total",
+    "status_count",
+    "tradein_total",
+    "voucher_total"
+  ],
+  "prototype_schema_import": "/home/pineapple/Desktop/projects/zaic26/research/goal096/prototypes/per-day/src/plan/schema.py",
+  "scope": "existing per_day capability only; untouched permissions are inherited, not newly approved"
+}

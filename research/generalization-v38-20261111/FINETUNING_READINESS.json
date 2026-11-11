@@ -1,0 +1,214 @@
+{
+  "scope": "Local read-only evidence inventory and training-readiness proposal. Only these two research reports written; no training/export/install/network/GPU/pod/source mutation or evaluation rescoring.",
+  "recommendation": "defer_weight_training_until_generalization_ablation_and_mapping_quantity_proof_fixes",
+  "authorization": "A question about whether to fine-tune is not authorization to launch weight training. No weight training performed.",
+  "evidence": {
+    "score": {
+      "path": "research/v38-goal/evaluations/20261111T0355/full-train-v38-production/independent-score.json",
+      "sha256": "3b5508198d9082684e885533ddf659ba2f9cabeb8952e28e440d65b0b05742c1"
+    },
+    "records": {
+      "path": "research/v38-goal/evaluations/20261111T0355/full-train-v38-production/records.jsonl",
+      "sha256": "dbec7e29c03c16ee96b5abc89c141784449860d4065c133cae7617451c2ef149"
+    },
+    "residuals": {
+      "path": "research/v38-goal/evaluations/20261111T0355/TRAIN_RESIDUAL_ANALYSIS.json",
+      "sha256": "06e10cf4f1e649d672f9c299c8e6386ecebdca89b45e37f3fd2a3a8e42b1ab88"
+    },
+    "splits": {
+      "path": "src/plan/splits.json",
+      "sha256": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110"
+    },
+    "oracle_examples": {
+      "path": "src/plan/examples.jsonl",
+      "sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3"
+    },
+    "sft_source": {
+      "path": "src/agent/sft.py",
+      "sha256": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d"
+    },
+    "sft_tests": {
+      "path": "tests/test_sft.py",
+      "sha256": "a54ef2c18e167dc617ca4d6d69fa5c7332311c77b2337d04c6e02ac422404009"
+    }
+  },
+  "verified_run_id": "56797c6c65d4f7abb647f15b6bb7edf6144931e4014dc0d42b12c4421f0c573f",
+  "selected_scores": {
+    "all": {
+      "n": 3000,
+      "correct": 2827,
+      "wrong": 22,
+      "abstain": 151,
+      "PA": 0.935
+    },
+    "dev": {
+      "n": 1897,
+      "correct": 1817,
+      "wrong": 14,
+      "abstain": 66,
+      "PA": 0.950448
+    },
+    "holdout": {
+      "n": 1103,
+      "correct": 1010,
+      "wrong": 8,
+      "abstain": 85,
+      "PA": 0.908432
+    }
+  },
+  "data_inventory": {
+    "dev_businesses": 20,
+    "holdout_businesses_excluded": 10,
+    "public_rows_included": 0,
+    "all_records": 3000,
+    "all_samples": 6023,
+    "dev_records": 1897,
+    "dev_samples": 3811,
+    "dev_selected_answer_correct_records": 1817,
+    "dev_selected_answer_correct_records_with_samples": 1809,
+    "dev_correct_source_preflight_only_records_without_model_samples": 8,
+    "dev_answer_correct_sample_lower_bound": 3618,
+    "dev_answer_correct_sample_upper_bound": 3650,
+    "dev_answered_samples": 3678,
+    "dev_samples_equal_verified_wrong_selected_answer": 28,
+    "sample_bound_method": "Exact dict equality to verified correct or wrong selected answer; no gold rescoring. Remaining answered samples unclassified. Correct numeric answers do not certify semantic plans.",
+    "dev_matching_correct_samples_single_attempt_no_error": 3512,
+    "dev_questions_with_matching_correct_sample_single_attempt_no_error": 1781,
+    "dev_distinct_single_attempt_context_plan_pairs": 1960,
+    "semantically_certified_new_training_pairs": 0,
+    "ready_legacy_sft_examples": 0,
+    "dev_correct_unique_exact_question_text": 1716,
+    "dev_correct_unique_business_question_asof_context": 1817,
+    "dev_correct_exact_oracle_context_overlap": 230,
+    "dev_correct_exact_oracle_text_overlap": 268,
+    "oracle_plan_examples": 238,
+    "oracle_plan_examples_dev": 238,
+    "oracle_plan_examples_holdout": 0,
+    "oracle_business_counts": {
+      "biz_102": 12,
+      "biz_103": 11,
+      "biz_105": 15,
+      "biz_106": 12,
+      "biz_107": 11,
+      "biz_108": 12,
+      "biz_109": 11,
+      "biz_110": 12,
+      "biz_111": 11,
+      "biz_112": 12,
+      "biz_113": 12,
+      "biz_114": 9,
+      "biz_116": 12,
+      "biz_117": 14,
+      "biz_118": 13,
+      "biz_125": 11,
+      "biz_126": 12,
+      "biz_127": 13,
+      "biz_128": 9,
+      "biz_130": 14
+    }
+  },
+  "legacy_export_mismatch": {
+    "records_with_gold": 0,
+    "samples_with_n_turns": 0,
+    "assistant_messages": 0,
+    "message_role_sequences": {
+      "system/user": 5565,
+      "system/user/user": 458
+    },
+    "explanation": "sft_examples skips all gold-free records; merely joining gold exposes missing n_turns. Even bypassing this, tokenize_turns has zero assistant labels. plans and attempts permit newly constructed validated planner pairs, not recovery of original assistant/reasoning text."
+  },
+  "residuals": {
+    "wrong_mechanisms": {
+      "output_shape": 8,
+      "gross_profit_quantity_loss": 2,
+      "debtor_count_grain": 2,
+      "repair_scope_loss": 2,
+      "threshold": 1,
+      "unit_selection": 2,
+      "rx_scope_loss": 3,
+      "wrong_measure": 1,
+      "temporal_comparison_unresolved": 1
+    },
+    "overlapping_error_incidence": [
+      {
+        "error_substring": "original-question source absence proof",
+        "questions": 77
+      },
+      {
+        "error_substring": "token limit",
+        "questions": 58
+      },
+      {
+        "error_substring": "intent contradiction",
+        "questions": 11
+      },
+      {
+        "error_substring": "shop data has no debt_left",
+        "questions": 10
+      },
+      {
+        "error_substring": "no payments table",
+        "questions": 9
+      },
+      {
+        "error_substring": "shop does not record customer_group",
+        "questions": 8
+      },
+      {
+        "error_substring": "target conversion is unproven",
+        "questions": 6
+      },
+      {
+        "error_substring": "lots source unreadable",
+        "questions": 4
+      },
+      {
+        "error_substring": "shop does not record ingredient",
+        "questions": 5
+      },
+      {
+        "error_substring": "shop does not record price_history",
+        "questions": 5
+      },
+      {
+        "error_substring": "shop does not record rx",
+        "questions": 5
+      },
+      {
+        "error_substring": "shop does not record expenses",
+        "questions": 3
+      },
+      {
+        "error_substring": "shift must be morning or afternoon",
+        "questions": 4
+      }
+    ],
+    "planner_target_candidates": "Output shape, measure/count grain, threshold literals, prescription/unit/repair scope. Classification is suggestive, not verified attribution or a gain forecast.",
+    "infrastructure_and_source_binding": "Known biz_124 mapping/join-role omissions and gross-profit missing quantity validity; source-absence proof and scoped-intent validator contract issues; cutoffs have overlapping causes. No recorded preparation/infrastructure failure questions in independent scoring does not rule out these semantic infrastructure faults.",
+    "unresolved": "Tet comparison requires raw/calendar verification."
+  },
+  "proposed_pilot": {
+    "type": "One small planner-only LoRA pilot after prerequisites; proposal only",
+    "input": "Original Vietnamese question, as-of date, source-derived shop profile/schema and tool DSL; identical contracted inference context in both arms.",
+    "target": "Independently scope-validated JSON query plan only; no gold numeric answer or generated reasoning targets.",
+    "split": "Freeze DEV-only business train/validation assignment before export; deduplicate exact contexts and near-template families; report business and leave-template-out validation separately where both cannot be jointly disjoint. Exclude all 10 holdout businesses and public data from training, target construction, hyperparameter selection and retrieval examples for this pilot. Keep validation teacher examples out of retrieval for both arms.",
+    "controls": "Frozen base vs same base plus one LoRA, identical contracts, mapping, compiler, proofs, retrieval corpus, prompts, sample count, decoding, seeds and budget. Record prompt/template/model/library/data hashes.",
+    "evaluation": "PA plus correct/wrong/abstain, plan scope/output compliance, parse/execution failure, latency/tokens; holdout/public may only be a separately declared final fixed audit, never training data. Previously observed holdout/public are not untouched.",
+    "entry_gates": [
+      "Complete approved generalization ablation with source-level evidence.",
+      "Fix and verify mapping completeness and gross-profit quantity/cost coverage with fictional fixtures.",
+      "Create separately reviewed DEV-only planner pair construction with question-scope validation and deduplication; no exporter built here.",
+      "Verify actual model architecture, tokenizer thinking mode, target modules, precision, memory, loss/gradients, resume provenance and serving merge on authorized runtime before useful training."
+    ]
+  },
+  "runtime_validation": {
+    "performed": false,
+    "tests_read": "tests/test_sft.py",
+    "limits": [
+      "GPU train/resume/merge test uses tiny Qwen, not deployed Gemma 4 12B.",
+      "Gemma tokenizer test skips uncached models and checks thinking=False; V38 saved requests use thinking=True.",
+      "Training assumes transformers/PEFT architecture support, matching projection names, bfloat16, SDPA, single GPU, gradient checkpointing and full base weight load.",
+      "No current hardware-memory, forward/backward, adapter merge or vLLM serving validation was performed."
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "pid": 59283,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/zaic26-generalization-v38-20261111-r1/generalization_v38.py",
+    "score",
+    "--out",
+    "/marimo/zaic26-v6/outputs/generalization-v38-20261111-r1/pilot"
+  ],
+  "study_id": "edc42e236c5d2b665e59928f3c2ed446d17ddc1e3bd858e3c97cec519bde8a04",
+  "canonical_equals_ordered_journal": true,
+  "files": {
+    "study.json": {
+      "bytes": 853861,
+      "sha256": "0a8e315ccba90790d0dca70a910edbe848324d691520ca9817022de292daefe2"
+    },
+    "journal.jsonl": {
+      "bytes": 64763121,
+      "sha256": "a2d58b1e12f5815e3ed31f46faa0bf1ace79fb7e46674fdf6a74510721cd8d5f"
+    },
+    "predictions.jsonl": {
+      "bytes": 64763121,
+      "sha256": "6320d71e423d8fa6cc5281dc09bb62b9042a3da7a94b08a42ec70680d39b66ab"
+    },
+    "runtime-before.json": {
+      "bytes": 385,
+      "sha256": "820b81df825331cd109978b7bcbf76f5b82decf93f793c4bf1d679df788d389f"
+    },
+    "runtime-after.json": {
+      "bytes": 169,
+      "sha256": "caa9d921ca44281e10a848cbbcc560519545d78983ffc0d8f5aab3571e9e19fa"
+    }
+  }
+}

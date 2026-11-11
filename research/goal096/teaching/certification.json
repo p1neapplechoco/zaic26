@@ -1,0 +1,1557 @@
+[
+  {
+    "case_id": "phone_train__customer_pays",
+    "family": "customer_pays",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__customer_pays",
+    "teacher_pair_sha256": "1d8142a8cfa947e00a7ce99eb60741ee836e52b3f3f5e25ddb4269acb5ed73c5",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "goods_money",
+        "plan_sha256": "617bdecc4ef85c1fc15f64949a939faa47ee5afae28ad3569dbd202ac0da33e5",
+        "execution_sha256": "7399b2a8151a235d47505a81c8b9155e38e95542570291af9e2dda0d7bf8e7c3",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "one_customer",
+        "plan_sha256": "b02074a25c49392a27b190ce51933ef90250ca0ac301dadff2a705e26dd5f4ae",
+        "execution_sha256": "ddbef8a324eb112a5867e1de7f681818aed22e3b62f684c93c1c4bfd75c66ed0",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "dcd9beaa423a2eedec25ad563fdfac386616197e0c2693a3220484d95f6c9547",
+        "execution_sha256": "0807d50b6f5012e760a9313a55af8bbdd2b57d7217e679c85b03c040434063bc",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "128e6234e58dbb2ec672ff0d09e2fd3d42de2ff096577cd3934ae37948723b06",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "128e6234e58dbb2ec672ff0d09e2fd3d42de2ff096577cd3934ae37948723b06",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ1:QZ-X",
+        "Sales.csv:QZ2:QZ-B",
+        "Sales.csv:QZ3:QZ-C",
+        "Sales.csv:QZ4:QZ-X"
+      ],
+      "orders": [
+        "QZ1",
+        "QZ2",
+        "QZ3",
+        "QZ4"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__tradein_total",
+    "family": "tradein_total",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__tradein_total",
+    "teacher_pair_sha256": "a4d64e05ba78468902c6b2621f9202e0fa2b94fbd7821a26ce544cfbc58f8c6c",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "used_goods_sales",
+        "plan_sha256": "de05f0c7f916174fb1418a1a0883eaa6206e5a9f51a83d772047203105034b68",
+        "execution_sha256": "802483991e29b3098fdf2f39a588f2fd09e7956fb5cfa83c9fcccd40534bf228",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "one_customer",
+        "plan_sha256": "e8ce2c6e5c4be03061890a693d2de0a2c68f8abae4176e9df4c0367629069e30",
+        "execution_sha256": "441d1d872e0e96366d8c90160ffed3fb39e31a8564e9ba211385541e97a661ca",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "f8be0a7e91be6c707ce8d31e472417c15e4502ad0f59ac2217ff6ee3e79a01f8",
+        "execution_sha256": "9842b29fef60f9eeb4f51b46d49eda154f2b2f0de07a867fad53623cef8284a1",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "80d52e74917b844a851d2a3c8f0e2032895e5269202f7c424b788f853aa350b0",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "80d52e74917b844a851d2a3c8f0e2032895e5269202f7c424b788f853aa350b0",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ1:QZ-X",
+        "Sales.csv:QZ2:QZ-B",
+        "Sales.csv:QZ3:QZ-C",
+        "Sales.csv:QZ4:QZ-X"
+      ],
+      "tradeins": [
+        "Tradeins.csv:QZ1:963000000000021",
+        "Tradeins.csv:QZ2:963000000000022"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__tradein_order_share",
+    "family": "tradein_order_share",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__tradein_order_share",
+    "teacher_pair_sha256": "edf8db140490dc61cbc382ea2e99b88ee933419bb1c47b71301e464837155e89",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "used_goods_orders",
+        "plan_sha256": "e76839fddcc6811ba083bc232aba3f222c0a0a68c84b20db3600e267d8160b75",
+        "execution_sha256": "af0fcd842dd276ba25df363a6d7b8a80dc99fa1002e2a20b0c98577045dfbf97",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "restricted_denominator",
+        "plan_sha256": "fbbfa8e61368f06b79ddcb940b1e09a4736e01450785ddfa6d8a8e3f28b54813",
+        "execution_sha256": "68600fe48a9d527a4ab75d1e5a6b2ea79290f598409bd7d58b9165fb4d39c60c",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "73e8bddcd90f646c4bcc43d2978c27ab54dc4763a93dc31203e80286c5160683",
+        "execution_sha256": "c2e938eebac0f329dcde64295c1ef55b9a20b1e3accaa5dbc1fe4e7e4c202b33",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "20f092b9c5432d1566b6e036bf22dbf1a33e50e020e35723f9bce9c83f6ead04",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "20f092b9c5432d1566b6e036bf22dbf1a33e50e020e35723f9bce9c83f6ead04",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ1:QZ-X",
+        "Sales.csv:QZ2:QZ-B",
+        "Sales.csv:QZ3:QZ-C",
+        "Sales.csv:QZ4:QZ-X"
+      ],
+      "tradeins": [
+        "Tradeins.csv:QZ1:963000000000021",
+        "Tradeins.csv:QZ2:963000000000022"
+      ],
+      "numerator_orders": [
+        "QZ1",
+        "QZ2"
+      ],
+      "denominator_orders": [
+        "QZ1",
+        "QZ2",
+        "QZ3",
+        "QZ4"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates",
+      "comparison"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__device_brand_share",
+    "family": "device_brand_share",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__device_brand_share",
+    "teacher_pair_sha256": "d4a3642c1b7721c39b68dea79738d49aaacb89a83c512ebbe3118683ddd2c465",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "accessory_denominator",
+        "plan_sha256": "65d4b18350f67e183d1671ebb78ec4e481b678d9e4b3d4e31daebc0b76699081",
+        "execution_sha256": "7d868b77447bdbd45e1ca1f22dc2aa82a230fb20d2419cf49ce51e14f8da3a85",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "order_grain",
+        "plan_sha256": "0d4fda8447bc8e80e942d91510e97033fd17ad1cf703b3d01005d622e2b4ea75",
+        "execution_sha256": "967e34130100d309e63a61da1818f98781230f9d5e17069a0ebd19b09f2e5254",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "72fd63027c90290121b4b99905da9d23161bc4d6da92adc83a30b84b7fd32bc7",
+        "execution_sha256": "20f092b9c5432d1566b6e036bf22dbf1a33e50e020e35723f9bce9c83f6ead04",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "c2e938eebac0f329dcde64295c1ef55b9a20b1e3accaa5dbc1fe4e7e4c202b33",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "c2e938eebac0f329dcde64295c1ef55b9a20b1e3accaa5dbc1fe4e7e4c202b33",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ2:QZ-B",
+        "Sales.csv:QZ3:QZ-C"
+      ],
+      "sold_imeis": [
+        "963000000000001",
+        "963000000000002",
+        "963000000000003",
+        "963000000000004"
+      ],
+      "numerator_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ2:QZ-B"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates",
+      "comparison"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__avg_unit_revenue",
+    "family": "avg_unit_revenue",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__avg_unit_revenue",
+    "teacher_pair_sha256": "4c55f67f67934a3c3008d9a1ca6e4d007904ddb58c9f62cbd64c27506a948d63",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "per_order",
+        "plan_sha256": "64b4253117f75ee8354f204447f2a8e92c976decd1e67a65f75257d9eeaa8d7b",
+        "execution_sha256": "d1c5c88802db69b6d221c4a53e63ba0933640c1138c4f835ee5d8790b1360012",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "one_brand",
+        "plan_sha256": "8c827d71188a581c03541db985ed7a0ebee74bc365d519a7328d8c056f1c1894",
+        "execution_sha256": "ee293f95330225738ccb26c29f31b157aa4be52abf837e925f42d6805ee0e166",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "663cd53baf92776c3b25811307b3f5f0e6cd8d60386f0657de38479c496c017f",
+        "execution_sha256": "d001f293f08d6a58edacc75bc7a6c83c09dd80bfa67136441efd3c0dc4b3ce1f",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "318de2594dc9e0ac240700be7360dc955c7e18013f322449446309b6ccf6e62e",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "318de2594dc9e0ac240700be7360dc955c7e18013f322449446309b6ccf6e62e",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ1:QZ-A",
+        "Sales.csv:QZ2:QZ-B",
+        "Sales.csv:QZ3:QZ-C"
+      ],
+      "sold_imeis": [
+        "963000000000001",
+        "963000000000002",
+        "963000000000003",
+        "963000000000004"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__instalments_left",
+    "family": "instalments_left",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__instalments_left",
+    "teacher_pair_sha256": "76f8b41bbf08516563ca05b4c42837ec255124bc91f7eed4938f99b1714df1ce",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "only_due_money",
+        "plan_sha256": "3e497bdb2132b2ec72f7700880d5793dfc22f6f411fe841bd538438dfb0398fb",
+        "execution_sha256": "9f61abf7ec8d325528f2cba459c8e10c13450fa57a6085af26e682720259d9ad",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "all_customers",
+        "plan_sha256": "1cf74b570233fa812dbe42b8fd8b41f1512b2c189f8c70652a31d811d99e3383",
+        "execution_sha256": "576e5ebb409577f8071e70b063c0c6abf25e100acd3b828a27fe6534927b9f81",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "9c47ef7fcf641a5c6ef34a731330bd38689c0d8b42bc981d95cecf38c3ea9e88",
+        "execution_sha256": "193c2eec4c891e044e7bcfa22f77ffa8961b0bf80a19e603fea2804efec3b158",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "1f453865d5ceda637f00bb38deade537d7262079f1ae6b04b129812319e3e022",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "1f453865d5ceda637f00bb38deade537d7262079f1ae6b04b129812319e3e022",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ5:QZ-A"
+      ],
+      "contracts": [
+        "Contracts.csv:QZ5"
+      ],
+      "receipts": [
+        "QZ-PAY1"
+      ],
+      "due_entries": [
+        "QZ5:1",
+        "QZ5:2"
+      ],
+      "overdue_entries": [
+        "QZ5:1"
+      ]
+    },
+    "native_known_intent_fields": [
+      "entities"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_train__instalment_boundary",
+    "family": "instalment_boundary",
+    "business_id": "fictional_phone_train",
+    "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_train:phone_train__instalment_boundary",
+    "teacher_pair_sha256": "afe90c16cc7a6ae77dab3a3234541e51252f7d7a4fcbec1345e7bc935290393e",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "swapped_requested_order",
+        "plan_sha256": "bc6472473854d7a9f925ce240b07c174923ed223a39ba72eb7efe634521e62b1",
+        "execution_sha256": "114b5ed1e4800e8af180e89f35cf9f9b4f89b76d5a985ce1bfc85b5b8a0dba31",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "due_twice",
+        "plan_sha256": "ed1e5035774b39586bad02df8e3bac4a2ba1db69dcbdcf0e67c7293575db408f",
+        "execution_sha256": "9e408fb3101a2b4a248247cfa5ccecb3cd38041ee4ae73f5bd92ef6259ef4042",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "9c47ef7fcf641a5c6ef34a731330bd38689c0d8b42bc981d95cecf38c3ea9e88",
+        "execution_sha256": "36336417cfd2b3911262d3f9be6f5aa14a193970e7ea6a5d4e98c89db9ac2f0e",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "a669fd4fa96c8607bec6e7dd08c97fa6690cee497b483730e3ef0e22b0dd3569",
+        "execution_sha256": "8472cce652f163b0683ac9d08c1b0fbf9f5c60132203419888235ad2789f5bc9",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "8472cce652f163b0683ac9d08c1b0fbf9f5c60132203419888235ad2789f5bc9",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:QZ5:QZ-A",
+        "Sales.csv:QZ6:QZ-C"
+      ],
+      "contracts": [
+        "Contracts.csv:QZ5",
+        "Contracts.csv:QZ6"
+      ],
+      "receipts": [
+        "QZ-PAY1",
+        "QZ-PAY2"
+      ],
+      "due_entries": [
+        "QZ5:1",
+        "QZ5:2",
+        "QZ6:1",
+        "QZ6:2"
+      ],
+      "overdue_entries": [
+        "QZ5:1",
+        "QZ6:1"
+      ]
+    },
+    "native_known_intent_fields": [],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_validation__tradein_total",
+    "family": "tradein_total",
+    "business_id": "fictional_phone_validation",
+    "source_bundle_sha256": "43f5fbbafec6a13c5354602c7a116039bcff5de7258b1fd3a8626bd089c02691",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_validation:phone_validation__tradein_total",
+    "teacher_pair_sha256": "9476cf8c184e98433163228b9c9533bb214075eb2c27dd097e3ee00a2305c820",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "used_goods_sales",
+        "plan_sha256": "e16632bd654f15cb77a6f0a5045c15e9ed9f296b9715059bc399e5c9a4bb184c",
+        "execution_sha256": "1629fc5fe13be293e0c02695e425a1154116766f6d0682fe84801bda0bf14d37",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "one_customer",
+        "plan_sha256": "95c9809eeb868af81e0fcbe6a07532abcf6fe71c1b1f466c07a43d39434dd07d",
+        "execution_sha256": "441d1d872e0e96366d8c90160ffed3fb39e31a8564e9ba211385541e97a661ca",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "bf92704c9c265e8ab1d0f237af29468b67ffe75384027edef9b6278599c9006c",
+        "execution_sha256": "036e86b5dc2789c3656115f59f57a32a57a5b332b593de6adbeff652725d4dc4",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "e46380443fa837b07b26d21a6972a862e5e6cc12a17382476eb8a92cbbeb738a",
+        "execution_sha256": "dc105c6611277cec221789d8a215de116c37329a01949e76b05470a7dca104b2",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "dc105c6611277cec221789d8a215de116c37329a01949e76b05470a7dca104b2",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:PX1:PX-A",
+        "Sales.csv:PX1:PX-X",
+        "Sales.csv:PX2:PX-B",
+        "Sales.csv:PX3:PX-C",
+        "Sales.csv:PX4:PX-X"
+      ],
+      "tradeins": [
+        "Tradeins.csv:PX1:971000000000021",
+        "Tradeins.csv:PX2:971000000000022"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "grouping",
+      "operation",
+      "output",
+      "predicates"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "phone_validation__instalment_boundary",
+    "family": "instalment_boundary",
+    "business_id": "fictional_phone_validation",
+    "source_bundle_sha256": "43f5fbbafec6a13c5354602c7a116039bcff5de7258b1fd3a8626bd089c02691",
+    "decision": "certified",
+    "teacher_id": "fictional_phone_validation:phone_validation__instalment_boundary",
+    "teacher_pair_sha256": "8f1f1c51f83ef48519e31268bfa8751bce460c81425b395f563ad2af24fcc811",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "swapped_requested_order",
+        "plan_sha256": "dc00365b409367b8d41fce7c0ae217bc47cb3c5d8260fee2a2d4c42946900419",
+        "execution_sha256": "5327e654a38e2ddf4eb775f9430f7c57810da99be9fe428e083bae3b283d6811",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "due_twice",
+        "plan_sha256": "6ce8cb146b86d0cd5e90497ad4803ac6ae0573ef622d09a367e4ae66da5a3fef",
+        "execution_sha256": "f02c03a4ebfbdee4fb12b6ab0beaf62958c97f12af78876e5495d6664ffb53f1",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant_business_change",
+        "source_bundle_sha256": "0de21c35762fdacb47b9a1b6007f2dc4b30677370dd5db6429a450e1320eb907",
+        "execution_sha256": "b96b2dad88ecbc075c459bc782e01bd1c2db251d9b19dc846c7ae418b8b0d3e4",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "future_accessory_money",
+        "source_bundle_sha256": "e46380443fa837b07b26d21a6972a862e5e6cc12a17382476eb8a92cbbeb738a",
+        "execution_sha256": "d3e424f25d0ab0b1cc4ace7cf68d1747b087dd6c0ca514adf6919229fe017973",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "d3e424f25d0ab0b1cc4ace7cf68d1747b087dd6c0ca514adf6919229fe017973",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_lines": [
+        "Sales.csv:PX5:PX-A",
+        "Sales.csv:PX6:PX-C"
+      ],
+      "contracts": [
+        "Contracts.csv:PX5",
+        "Contracts.csv:PX6"
+      ],
+      "receipts": [
+        "PX-PAY1",
+        "PX-PAY2"
+      ],
+      "due_entries": [
+        "PX5:1",
+        "PX5:2",
+        "PX6:1",
+        "PX6:2"
+      ],
+      "overdue_entries": [
+        "PX5:1",
+        "PX6:1"
+      ]
+    },
+    "native_known_intent_fields": [],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_job_money",
+    "family": "repair_ticket_money",
+    "business_id": "synth_repair_train",
+    "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+    "decision": "certified",
+    "teacher_id": "synth_repair_train:repair_job_money",
+    "teacher_pair_sha256": "9ff613ed8dba15cc16d43c871d398ce303219e3221a8333a0be1696458c1f31b",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "drop_jobs",
+        "plan_sha256": "66d6dd4338cacfa91461af3d0b365a8f8ad311ca5a5e6fb79db15c2a1fbe1cf7",
+        "execution_sha256": "ed65a542da581138107d8e13b2c4fe6308c7ccc373a6df3135d8f5e8b14f9f36",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "drop_mechanic",
+        "plan_sha256": "7c37364cad515abf903e25067bc22adaa27830cff7837707146c01e362b74ecf",
+        "execution_sha256": "5ae27fb5ca0417066a6cec77d5d2359fb3b41da514058413b8e769d691091509",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "a810c3bbf16904d921d3564f76ee75d99f0dc9e3a4dcc75b9eab1b8ae757c98f",
+        "execution_sha256": "0ce3131bfa01b1ce2723b1797efa974ea8cfd6d7917eff14594b18c4b7a8a9b1",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "3051e8b44d360953f19610e2c23230863ad575263ebbf0d2a95282f183f54914",
+        "execution_sha256": "30b0ce1586d0672cbbeda57f3b7ae96476ad28e167c726cb121592e1e8add1a1",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "30b0ce1586d0672cbbeda57f3b7ae96476ad28e167c726cb121592e1e8add1a1",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "WKA"
+      ],
+      "paying_tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "entities",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_commission",
+    "family": "repair_commission",
+    "business_id": "synth_repair_train",
+    "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+    "decision": "certified",
+    "teacher_id": "synth_repair_train:repair_commission",
+    "teacher_pair_sha256": "1424fff3352620cdbb2b471881b9309f68eac1dcad1a3de97e0636cc1b9b73e6",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "ticket_money",
+        "plan_sha256": "66d6dd4338cacfa91461af3d0b365a8f8ad311ca5a5e6fb79db15c2a1fbe1cf7",
+        "execution_sha256": "ed65a542da581138107d8e13b2c4fe6308c7ccc373a6df3135d8f5e8b14f9f36",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "all_mechanics",
+        "plan_sha256": "16b908b639f8c3fd67487271e33b34630418cf8c9a4d66e4448fd9102491ab6b",
+        "execution_sha256": "31ac12a5d82ce04d9b0019057c23d1cdd31635f6f7d2918eb75266187c07368e",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "edec2287dfc2322f031107c4c1114139adfb153c3e7bad6ef2b32c41b9fa7cf2",
+        "execution_sha256": "006fc320efbf368a4b20ca08f17e2d567a58e6dafe0ecfc4e236ad3af009f4ad",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "3051e8b44d360953f19610e2c23230863ad575263ebbf0d2a95282f183f54914",
+        "execution_sha256": "e3465281a40c3d100ffa4525a65332976a9bcada43e78b67e19c2043fc611272",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "e3465281a40c3d100ffa4525a65332976a9bcada43e78b67e19c2043fc611272",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "WKA",
+        "WKB"
+      ],
+      "paying_tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "entities",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_workdays",
+    "family": "repair_active_days",
+    "business_id": "synth_repair_train",
+    "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+    "decision": "certified",
+    "teacher_id": "synth_repair_train:repair_workdays",
+    "teacher_pair_sha256": "486e8fb2201bfcff0994ae49058d50147524e3e7179dcce96b8cb2929106dc7a",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "ticket_count",
+        "plan_sha256": "5dc11c4e1efcf228284d86a909d73a5f73feb3bd18db21cac3b54a96d0ad23df",
+        "execution_sha256": "0cc79e7d66a398e3bc6d54a99fa5720e7df50336cce951a80cb499ce73092e60",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "all_staff_days",
+        "plan_sha256": "71d83349b3e5d022a96d67735df0856b68712647d16081982398749a18f197c5",
+        "execution_sha256": "e667acdb49cc4df801b1cc511c191d9d3a5fdb279efb5ad5da97118c9580cb79",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "e73aa999fbf9ebd7b28c533b8698ea4a1240028e248ed9275966eba1d4e5dde0",
+        "execution_sha256": "0cc79e7d66a398e3bc6d54a99fa5720e7df50336cce951a80cb499ce73092e60",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "3051e8b44d360953f19610e2c23230863ad575263ebbf0d2a95282f183f54914",
+        "execution_sha256": "433e973f1b157279c65eaeea30b7c2a302cc10744a6ce1b1b7ace020624a1d79",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "433e973f1b157279c65eaeea30b7c2a302cc10744a6ce1b1b7ace020624a1d79",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "WKA",
+        "WKB",
+        "WKD",
+        "WKE"
+      ],
+      "paying_tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "entities",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_warranty_ratio",
+    "family": "repair_warranty_denominator",
+    "business_id": "synth_repair_train",
+    "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+    "decision": "certified",
+    "teacher_id": "synth_repair_train:repair_warranty_ratio",
+    "teacher_pair_sha256": "2f994a8bb56500a35fae6dc7444ac4288db14fd2e5a2669798df656dd29f0ff3",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "all_ticket_denominator",
+        "plan_sha256": "902b79ff8d39dd3265cf58801f43360d43e3d105b86a377a09232f1290fd70aa",
+        "execution_sha256": "af0fcd842dd276ba25df363a6d7b8a80dc99fa1002e2a20b0c98577045dfbf97",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "paying_numerator",
+        "plan_sha256": "8c894c1c3ca5fa3889f12dc4e75c2ec22766cf367634e9a7f3b7274bc0311494",
+        "execution_sha256": "c2e938eebac0f329dcde64295c1ef55b9a20b1e3accaa5dbc1fe4e7e4c202b33",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "e73aa999fbf9ebd7b28c533b8698ea4a1240028e248ed9275966eba1d4e5dde0",
+        "execution_sha256": "20f092b9c5432d1566b6e036bf22dbf1a33e50e020e35723f9bce9c83f6ead04",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "3051e8b44d360953f19610e2c23230863ad575263ebbf0d2a95282f183f54914",
+        "execution_sha256": "7d868b77447bdbd45e1ca1f22dc2aa82a230fb20d2419cf49ce51e14f8da3a85",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "7d868b77447bdbd45e1ca1f22dc2aa82a230fb20d2419cf49ce51e14f8da3a85",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "WKD",
+        "WKE"
+      ],
+      "paying_tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "output"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_vehicle_pair",
+    "family": "repair_distinct_repeat_order",
+    "business_id": "synth_repair_train",
+    "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+    "decision": "certified",
+    "teacher_id": "synth_repair_train:repair_vehicle_pair",
+    "teacher_pair_sha256": "490d5197fc87edce1e688ceb80a2850b5909cd88b983336df18df8f6119a3261",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "reverse_order",
+        "plan_sha256": "c53cbb837295667d75da8d97cf610fb5f81f920c83f7424e423eb57dfe5bdca6",
+        "execution_sha256": "5a7f5638ee8c3a949c01cc85f13c3cfee7e9e25db5e9d7338ea389f9fa5c8b8f",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "visits_instead_of_vehicles",
+        "plan_sha256": "92c9d7ed76d78646ea5015420849c114d75cd749048bc22464c11ed8c27effd5",
+        "execution_sha256": "574320cd15eff44828ee765c122b92219030214450a13f5659ebcc629a088b6b",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "eb6e8b1823637b50ebd2519c0a89a8a9be296eb0ca10515bc8a01934ff84817e",
+        "execution_sha256": "bd0c300ec66b7b18254014d5c4633d74f48e06a47b3a83531ebc2a234fb678d3",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "3051e8b44d360953f19610e2c23230863ad575263ebbf0d2a95282f183f54914",
+        "execution_sha256": "0ac891ed20a755b2fd9abf1cd5b61da2c8e54ba77de80226a9abb8c1581fd62f",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "0ac891ed20a755b2fd9abf1cd5b61da2c8e54ba77de80226a9abb8c1581fd62f",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKD",
+        "WKE",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ],
+      "paying_tickets": [
+        "WKA",
+        "WKB",
+        "WKC",
+        "WKF",
+        "WKG",
+        "WKJ"
+      ]
+    },
+    "native_known_intent_fields": [],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "pharmacy_rx",
+    "family": "prescription_scope",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:pharmacy_rx",
+    "teacher_pair_sha256": "dde1b0dc784fb225666eb37624a67a7a267a2918a747fa13af9ea8eca553f767",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "walkin_customer",
+        "plan_sha256": "2d15827c843a3f1382be5b3831614f633b4b1076f0392428974506c3255969f3",
+        "execution_sha256": "bf5cb3a093c069b9c85f40369f8fba76347c47304effab4d04efcbf274006798",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "whole_shop",
+        "plan_sha256": "147adad4278cf6ac2108644165fb53bcaa8207b0f509018a3643dd06be39e74d",
+        "execution_sha256": "1930319d6fc04371a6c13ae89e8a5df4c959dd5519252b5182ce60356ec3f035",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "dfb5b9a4b9557cc1eb4d2c0ca2629fc7fd53ea70da9140dd86f49f06bc23506f",
+        "execution_sha256": "dd457ff0d87de875e780a79787ba0abb444479206cbb9661b3341b4061d663eb",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "5144eb79a8896989d294369951e5a53c3e0032e4c104d04c45df4074767742f1",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "5144eb79a8896989d294369951e5a53c3e0032e4c104d04c45df4074767742f1",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRA"
+      ],
+      "catalog_items": [
+        "TR1"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "pharmacy_nonrx",
+    "family": "prescription_complement",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:pharmacy_nonrx",
+    "teacher_pair_sha256": "3c3ed6c08151870785346f452b44408c071b8aea944bb1a8f284868962305c2b",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "walkin_customer",
+        "plan_sha256": "2d15827c843a3f1382be5b3831614f633b4b1076f0392428974506c3255969f3",
+        "execution_sha256": "bf5cb3a093c069b9c85f40369f8fba76347c47304effab4d04efcbf274006798",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "explicit_false_only",
+        "plan_sha256": "81f1fe38cf231260e9bc21e378fd23e91ab63d8904eab977f1f7dd335e799214",
+        "execution_sha256": "46594f4a728372a71c0377a5cf45b927d3ff62b60013c0b6b32e0a7e92ff0cb1",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "ee85a45b58a08a0e70cdc77372b7850f18abc8418b751de4cc214f491e504e41",
+        "execution_sha256": "914dbeae381f86bb4014cab00a570a811d52bc09d2344c3b8f9e9b8f7c2be5bc",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "5bbe9da04ea921542cbd40c301bdb8811d0b61b6debac4a135a31d54ec6f9091",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "5bbe9da04ea921542cbd40c301bdb8811d0b61b6debac4a135a31d54ec6f9091",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRB",
+        "TRC",
+        "TRD",
+        "TRE"
+      ],
+      "catalog_items": [
+        "TR2",
+        "TR3",
+        "TR4",
+        "TR5"
+      ]
+    },
+    "native_known_intent_fields": [
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "pharmacy_share",
+    "family": "prescription_revenue_denominator",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:pharmacy_share",
+    "teacher_pair_sha256": "9ec643bb983b9160421388cef7df93750b8c756748013209ed37e87fcc3dae6e",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "drop_numerator",
+        "plan_sha256": "9b8fbf77d49fb2ed8577d4216e0509b5a5d1ee9590ec6a846a0551ac12aeb1f4",
+        "execution_sha256": "68600fe48a9d527a4ab75d1e5a6b2ea79290f598409bd7d58b9165fb4d39c60c",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "prescription_denominator",
+        "plan_sha256": "817bd6f819f745b2d0d43d318adc112039e5c863cbd39f79e5bdef2074893570",
+        "execution_sha256": "68600fe48a9d527a4ab75d1e5a6b2ea79290f598409bd7d58b9165fb4d39c60c",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "dfb5b9a4b9557cc1eb4d2c0ca2629fc7fd53ea70da9140dd86f49f06bc23506f",
+        "execution_sha256": "7b9dd7bc1027ff610b32deffe65914da0fe1fa43f919957c631a4923f3f0bb10",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "252d62377d55f171383256bf0ee5f3acbf968e9dd954a1fba17479b973c84556",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "252d62377d55f171383256bf0ee5f3acbf968e9dd954a1fba17479b973c84556",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRA"
+      ],
+      "catalog_items": [
+        "TR1"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period",
+      "output"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "pharmacy_ingredient",
+    "family": "ingredient_combination",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:pharmacy_ingredient",
+    "teacher_pair_sha256": "b32f7c0d69ada192eeb5bdfa633e857224e5e649f6ecafe3d94005e1491a80a4",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "single_component",
+        "plan_sha256": "fa5fa5bb93a8bf12bffaf14bf33579471bb81d672d1ee89bc083f79944c2109c",
+        "execution_sha256": "c82b733df793650457641b435a76ef5eb989a248fad11babb88d1dda07f45e11",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "all_nonprescription",
+        "plan_sha256": "38901e6ad65e809e5afc44c56720780644a9b4eb520e2bc9c3e9db06ef446d00",
+        "execution_sha256": "5bbe9da04ea921542cbd40c301bdb8811d0b61b6debac4a135a31d54ec6f9091",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "ee85a45b58a08a0e70cdc77372b7850f18abc8418b751de4cc214f491e504e41",
+        "execution_sha256": "14fee44d3a38db6719958bd23aaa1df4325ce2fd786793ee6b4e4533a0f08015",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "4a0775cf453eb619e819d276fd8f9ee67b5b5d1390d3450905b1d55d8e296a20",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "4a0775cf453eb619e819d276fd8f9ee67b5b5d1390d3450905b1d55d8e296a20",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRB"
+      ],
+      "catalog_items": [
+        "TR2"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "ordered_payments",
+    "family": "ordered_payment_amounts",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:ordered_payments",
+    "teacher_pair_sha256": "c3aa96b3d4d763a9b656fe2c025de2d6e04d06759caff2c98510b3305a59a34f",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "reverse_order",
+        "plan_sha256": "c006ca498b4f4ad61fcc0f2af8a90d24bb5479728014d5b1db319627c358931c",
+        "execution_sha256": "d60ff81402808e258df31d96486c7646eafaeb2d1704552216a2cbddb401ef3b",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "duplicate_whole_shop",
+        "plan_sha256": "ec4b166302512c453712c6b786160e7ab62e58005f562b14e1224539a9a4810c",
+        "execution_sha256": "e536b7205ba6b0f2d1b141a56ba3962a371d81ec0bdbc4d68445a0beba127d5e",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "dfb5b9a4b9557cc1eb4d2c0ca2629fc7fd53ea70da9140dd86f49f06bc23506f",
+        "execution_sha256": "39ddaabf0c2b8d2ac349b9c29513f6c74f944745cdd69cea7cb34095313eebaf",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "faeeeadfa2e8d1ee0f771f052c747fc59fa18042b6520dcb33553b6f48035270",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "faeeeadfa2e8d1ee0f771f052c747fc59fa18042b6520dcb33553b6f48035270",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRA",
+        "TRB",
+        "TRC",
+        "TRD",
+        "TRE"
+      ],
+      "catalog_items": [
+        "TR1",
+        "TR2",
+        "TR3",
+        "TR4",
+        "TR5"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure",
+      "period"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "ordered_months",
+    "family": "ordered_month_amounts",
+    "business_id": "synth_dispensary_train",
+    "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_train:ordered_months",
+    "teacher_pair_sha256": "4b6b307ad5fada8a5285fce84775d6b1d5b598091d1b0bb897268d8f3457c34f",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "chronological_instead",
+        "plan_sha256": "909a2896355b64e94588ea0c3c23d83739ca7b920714a5650920fc92fac05c4b",
+        "execution_sha256": "791b17b39d2e4ab42d216f5c4bbd0ad5c98dcd38be3d059d9ec60b25276c5ab6",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "ranked_month_table",
+        "plan_sha256": "3e4d1b4b760d7f1c0c0a25fc81a39389c54534be17f93c2492b87d66b0d0e42a",
+        "execution_sha256": "f59d6d5ec19da18ff753ed94198dd2abd92f5f0783f217b5a501117afbc30f8c",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "c98c5cbafc57f45b8da59f6d1a80494a5652a124848dc84710d61af1ce94b7e9",
+        "execution_sha256": "5d4abf3b6ae51b0d77ec7fc2e40603ab8562ef4ac49cdf9357ca113007fa2f9f",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "601b3d7af50e12c330f5b64db484e05e3fa01b33f2e1b9d2546223151d5ea77e",
+        "execution_sha256": "7dc8e8253099b725ef6406c65fcb3b401f570f7a5f65341b763b98021ac5bad1",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "7dc8e8253099b725ef6406c65fcb3b401f570f7a5f65341b763b98021ac5bad1",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "TRA",
+        "TRB",
+        "TRC",
+        "TRD",
+        "TRE",
+        "TRP",
+        "TRQ"
+      ],
+      "catalog_items": [
+        "TR1",
+        "TR2",
+        "TR3",
+        "TR4",
+        "TR5"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_job_money",
+    "family": "repair_ticket_money",
+    "business_id": "synth_repair_validation",
+    "source_bundle_sha256": "c8865b6d78b07adbdb9363b706a47d8e8e0e7e5b969c5cc7030af729e66d7af5",
+    "decision": "certified",
+    "teacher_id": "synth_repair_validation:repair_job_money",
+    "teacher_pair_sha256": "5eb59ac192ba9cec2af0c8d611dfad9c20447bef1d3d3bac7e149c72d4c4d71d",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "drop_jobs",
+        "plan_sha256": "2cd34311278b54a13d644754b1cd9dd41ba7f0f8525e2409c7ef405fd275dd10",
+        "execution_sha256": "60ba4d7d398753492b3a3ce573d6beb29b76cc5785e5de70fd2b271df0081be3",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "drop_mechanic",
+        "plan_sha256": "1562cd3f04311a34d4eedaab58ccab36eb4ee17845cd764bcf53622723ab05e3",
+        "execution_sha256": "6ee5cbd8d9a7f2605992f586728ebeafc20b9cfc6a722e6680c205b0e24a32d4",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "b5abbca09a3680e16f03b1cb2944b8e0564df8737627c2a4d0cb8f09c1942d03",
+        "execution_sha256": "04834de31ded73a066c93c05bea4fc347eaf2205b6552e4757f255d38d197b3e",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "7092b26eaf6529d670f1c7cd563d76cd1005d028cd54ff35e868eeace23345a0",
+        "execution_sha256": "14537ddd9a1c64e8476b87e615c17efb5cae42df1e26edecee835d5043fe55af",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "14537ddd9a1c64e8476b87e615c17efb5cae42df1e26edecee835d5043fe55af",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "VXA"
+      ],
+      "paying_tickets": [
+        "VXA",
+        "VXB",
+        "VXC",
+        "VXF",
+        "VXG",
+        "VXJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "entities"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "repair_workdays",
+    "family": "repair_active_days",
+    "business_id": "synth_repair_validation",
+    "source_bundle_sha256": "c8865b6d78b07adbdb9363b706a47d8e8e0e7e5b969c5cc7030af729e66d7af5",
+    "decision": "certified",
+    "teacher_id": "synth_repair_validation:repair_workdays",
+    "teacher_pair_sha256": "543da66ca4356f6022ae8bf38662c6b7ee300fbf531cc16d5e623357b19842a6",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "ticket_count",
+        "plan_sha256": "cad6b1f5c8aa0132e4b7a03466bfab67e8d7d398ed203bf2a8cc4860cc30fb58",
+        "execution_sha256": "0cc79e7d66a398e3bc6d54a99fa5720e7df50336cce951a80cb499ce73092e60",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "all_staff_days",
+        "plan_sha256": "9377e38e4b1d4f438465c1cff0d32250ac2205e30d1c8b7b905ae6e42f8e3b83",
+        "execution_sha256": "e667acdb49cc4df801b1cc511c191d9d3a5fdb279efb5ad5da97118c9580cb79",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "3fc599b24bd1e39ecc19d0ba01ffe058712cfbf011296fe49e27f52b52b9bee8",
+        "execution_sha256": "0cc79e7d66a398e3bc6d54a99fa5720e7df50336cce951a80cb499ce73092e60",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "7092b26eaf6529d670f1c7cd563d76cd1005d028cd54ff35e868eeace23345a0",
+        "execution_sha256": "433e973f1b157279c65eaeea30b7c2a302cc10744a6ce1b1b7ace020624a1d79",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "433e973f1b157279c65eaeea30b7c2a302cc10744a6ce1b1b7ace020624a1d79",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "tickets": [
+        "VXA",
+        "VXB",
+        "VXD",
+        "VXE"
+      ],
+      "paying_tickets": [
+        "VXA",
+        "VXB",
+        "VXC",
+        "VXF",
+        "VXG",
+        "VXJ"
+      ]
+    },
+    "native_known_intent_fields": [
+      "entities"
+    ],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "pharmacy_nonrx",
+    "family": "prescription_complement",
+    "business_id": "synth_dispensary_validation",
+    "source_bundle_sha256": "3f5670cd863568073e3cbd2de399c02b4dcf10159c845bd3ed18db23168f81b7",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_validation:pharmacy_nonrx",
+    "teacher_pair_sha256": "7483967f4cf99fadbf364616c501b4e97f140da3b2eea9af6e6f81a356ebbb7a",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "walkin_customer",
+        "plan_sha256": "74025099a737bd4c0799fb57d0587e177568af9e6cfb05619a745775381189f3",
+        "execution_sha256": "fd487005ef9800bbe7fee4beaeadcc3e1444947e0114b0aa30c6bd2865f95247",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "explicit_false_only",
+        "plan_sha256": "fdcb96e479b96862af6d5ee5867249e123188a3a77aeaeecb20f4be51cc9c177",
+        "execution_sha256": "7323a54b1ddb61b9a7571f94da3a3a632a28668ce66368235f4ed174d076517c",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "505d5b103623570ef1c8cc282e2532264c0c4aa0505555ab35909f41a0da736b",
+        "execution_sha256": "019c9e29915c09240f9338933850567e20a12dd09f06fee8af0f33c2d81c9e72",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "92226b0e5e45e820ebbd17190e8e32fd3d7afb5a2fb65dfd021e5e7eee3af3e7",
+        "execution_sha256": "a720a7f85040816701c1b5dca7d0af7d22397882581b2d415d04d2200812262b",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "a720a7f85040816701c1b5dca7d0af7d22397882581b2d415d04d2200812262b",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "LMB",
+        "LMC",
+        "LMD",
+        "LME"
+      ],
+      "catalog_items": [
+        "LM2",
+        "LM3",
+        "LM4",
+        "LM5"
+      ]
+    },
+    "native_known_intent_fields": [],
+    "authored_request_constraints_checked": true
+  },
+  {
+    "case_id": "ordered_months",
+    "family": "ordered_month_amounts",
+    "business_id": "synth_dispensary_validation",
+    "source_bundle_sha256": "3f5670cd863568073e3cbd2de399c02b4dcf10159c845bd3ed18db23168f81b7",
+    "decision": "certified",
+    "teacher_id": "synth_dispensary_validation:ordered_months",
+    "teacher_pair_sha256": "daa2893477e0a6a88203fabe57898ae93f298e7abaff519018ddaddb18a1bd16",
+    "executable_distinct_mutants": 2,
+    "mutants": [
+      {
+        "id": "chronological_instead",
+        "plan_sha256": "3d5920b4c5650c1a9c0d3102ba1d3d8c79fe72629456eed41e795a2d1feef2b5",
+        "execution_sha256": "890acd44dd987a790f140cf1518290f2300029918d5f5da289f85e49da5f05e5",
+        "executable": true,
+        "differs": true
+      },
+      {
+        "id": "ranked_month_table",
+        "plan_sha256": "abd1915c46101fb6afebbf22ac413519c491e308335176a544d0204d3c682dd5",
+        "execution_sha256": "3d7d5145f1d74a371a9b8cf706032c15dec9d4821d0497592cd1bbd3e5c6de8e",
+        "executable": true,
+        "differs": true
+      }
+    ],
+    "perturbations": [
+      {
+        "id": "relevant",
+        "source_bundle_sha256": "a7e68d2b13c5e8d384d06dbfdfa092b4dfd45a74eb071af3207fc8a029237c32",
+        "execution_sha256": "c08202db27961570ca4202db4244de4cfb5a9c5680b169544ed620b601e0c7a0",
+        "reference_matches": true,
+        "relation": "changed"
+      },
+      {
+        "id": "irrelevant",
+        "source_bundle_sha256": "92226b0e5e45e820ebbd17190e8e32fd3d7afb5a2fb65dfd021e5e7eee3af3e7",
+        "execution_sha256": "2c2372a6a78fd984cafd7a4b70e17dcfcc08d1d9759be80591b06ccbd82977d7",
+        "reference_matches": true,
+        "relation": "unchanged"
+      }
+    ],
+    "target_execution_sha256": "2c2372a6a78fd984cafd7a4b70e17dcfcc08d1d9759be80591b06ccbd82977d7",
+    "raw_reference_matches": true,
+    "raw_identity_witnesses": {
+      "sale_orders": [
+        "LMA",
+        "LMB",
+        "LMC",
+        "LMD",
+        "LME",
+        "LMP",
+        "LMQ"
+      ],
+      "catalog_items": [
+        "LM1",
+        "LM2",
+        "LM3",
+        "LM4",
+        "LM5"
+      ]
+    },
+    "native_known_intent_fields": [
+      "measure"
+    ],
+    "authored_request_constraints_checked": true
+  }
+]

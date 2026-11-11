@@ -1,0 +1,9 @@
+{
+  "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+  "local_only_dependencies_for_native_grammar_tests": {
+    "xgrammar": "0.2.8",
+    "apache-tvm-ffi": "0.1.15.post2"
+  },
+  "requirements_txt_changed": false,
+  "production_model_changed": false
+}

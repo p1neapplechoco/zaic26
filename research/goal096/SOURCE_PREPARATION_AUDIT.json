@@ -1,0 +1,1307 @@
+{
+  "measurement_boundary": "Offline normalization audit using raw source files, READMEs, calendar, verified database caches, and existing source metadata only. No questions, answers, labels, model calls, network access, plan execution, or scoring. The result establishes preparation integrity and source capabilities, not public PA.",
+  "integrity": {
+    "public_raw_pairs_match_frozen": 28,
+    "public_sem35_builds": 14,
+    "normalization_source_unchanged": true,
+    "seed_unchanged": true,
+    "forbidden_modules_imported": [],
+    "model_calls": 0,
+    "network_calls": 0
+  },
+  "normalization_dependencies_before": {
+    "src/__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "src/agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "src/agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "src/agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "src/normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "src/normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "src/plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "src/plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "src/plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "src/plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "src/plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "src/plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "src/plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "src/plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "src/plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "src/plan/semantic.py": "513bdfa8dbedfd4baa2fd670749024b8e865ece8f82da39feb3c2590666c398b",
+    "src/plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "src/plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c"
+  },
+  "normalization_dependencies_after": {
+    "src/__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "src/agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "src/agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "src/agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "src/normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "src/normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "src/plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "src/plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "src/plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "src/plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "src/plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "src/plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "src/plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "src/plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "src/plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "src/plan/semantic.py": "513bdfa8dbedfd4baa2fd670749024b8e865ece8f82da39feb3c2590666c398b",
+    "src/plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "src/plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c"
+  },
+  "full_audit_sha256": "4ce4490cb5de64b6e8826d02bd04b78ec95d0dc159535f24147f9636485000e8",
+  "compact_audit_sha256": "02e53f28dd42ae47862df84de38ea3bdb440fea05f236f592cb4f341b3e5b63a",
+  "role_maps_and_source_receipts": "audit.compact.json: public.<biz>.{before,after}.roles; biz124.business.{before,after}.roles",
+  "public": {
+    "dev_001": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        35564,
+        35564
+      ],
+      "lines": [
+        90297,
+        90297
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 90297,
+          "qty_base": 90297,
+          "cost": 0,
+          "base_cost": 90297
+        },
+        {
+          "qty": 90297,
+          "qty_base": 90297,
+          "cost": 0,
+          "base_cost": 90297
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_002": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        53164,
+        53164
+      ],
+      "lines": [
+        85241,
+        85241
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 85241,
+          "qty_base": 85241,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 85241,
+          "qty_base": 85241,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_003": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        62839,
+        62839
+      ],
+      "lines": [
+        100210,
+        100210
+      ],
+      "role_changes": [
+        {
+          "table": "banhang_tonghop_2025__banhang_hanghoa",
+          "column": "Giá vốn hiện tại",
+          "before": null,
+          "after": "cost"
+        },
+        {
+          "table": "ton_kho",
+          "column": "ma_sp",
+          "before": null,
+          "after": "item_id"
+        }
+      ],
+      "relation_row_changes": {
+        "item_cost": [
+          0,
+          50
+        ]
+      },
+      "line_nonnull_counts": [
+        {
+          "qty": 100210,
+          "qty_base": 100210,
+          "cost": 100210,
+          "base_cost": 0
+        },
+        {
+          "qty": 100210,
+          "qty_base": 100210,
+          "cost": 100210,
+          "base_cost": 100210
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "available",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "available",
+        "expenses": "available",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_004": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        14681,
+        14681
+      ],
+      "lines": [
+        32869,
+        32869
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 32869,
+          "qty_base": 32869,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 32869,
+          "qty_base": 32869,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "available",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent",
+        "delivery_lines": "available"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_005": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        40330,
+        40330
+      ],
+      "lines": [
+        75970,
+        75970
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 75970,
+          "qty_base": 75970,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 75970,
+          "qty_base": 75970,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "available",
+        "lot_sales": "available",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "error",
+        "lot_sales.return_timing": "error"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_006": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        37833,
+        37833
+      ],
+      "lines": [
+        71061,
+        71061
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 71061,
+          "qty_base": 71061,
+          "cost": 71061,
+          "base_cost": 71061
+        },
+        {
+          "qty": 71061,
+          "qty_base": 71061,
+          "cost": 71061,
+          "base_cost": 71061
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "available",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "available",
+        "lot_sales": "available",
+        "price_history": "available",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "available",
+        "lot_sales.return_timing": "error"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_007": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        32022,
+        32022
+      ],
+      "lines": [
+        119070,
+        119070
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 119070,
+          "qty_base": 119070,
+          "cost": 0,
+          "base_cost": 119070
+        },
+        {
+          "qty": 119070,
+          "qty_base": 119070,
+          "cost": 0,
+          "base_cost": 119070
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_008": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        40154,
+        40154
+      ],
+      "lines": [
+        151392,
+        151392
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 151392,
+          "qty_base": 151392,
+          "cost": 0,
+          "base_cost": 151392
+        },
+        {
+          "qty": 151392,
+          "qty_base": 151392,
+          "cost": 0,
+          "base_cost": 151392
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "available",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_009": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        22490,
+        22490
+      ],
+      "lines": [
+        22490,
+        22490
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 0,
+          "qty_base": 0,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 0,
+          "qty_base": 0,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "absent",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_010": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        25191,
+        25191
+      ],
+      "lines": [
+        43935,
+        43935
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 43935,
+          "qty_base": 43935,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 43935,
+          "qty_base": 43935,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "available",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_011": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        3819,
+        3819
+      ],
+      "lines": [
+        6043,
+        6043
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 6043,
+          "qty_base": 6043,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 6043,
+          "qty_base": 6043,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "available",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "available",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_012": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        6060,
+        6060
+      ],
+      "lines": [
+        6060,
+        6060
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 0,
+          "qty_base": 0,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 0,
+          "qty_base": 0,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "absent",
+        "repair_tickets": "available",
+        "repair_jobs": "available",
+        "staff_rates": "available",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "available",
+        "repair_tickets.plate": "available",
+        "repair_tickets.model": "available",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_013": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        11834,
+        11834
+      ],
+      "lines": [
+        20643,
+        20643
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 20643,
+          "qty_base": 20643,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 20643,
+          "qty_base": 20643,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "available",
+        "invoice_extras": "available",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "absent",
+        "warranty_events": "absent",
+        "obligations": "absent",
+        "instalment_schedules": "absent",
+        "instalment_payments": "absent",
+        "tradeins": "absent",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    },
+    "dev_014": {
+      "status": [
+        "ok",
+        "ok"
+      ],
+      "orders": [
+        6334,
+        6334
+      ],
+      "lines": [
+        10107,
+        10107
+      ],
+      "role_changes": [],
+      "relation_row_changes": {},
+      "line_nonnull_counts": [
+        {
+          "qty": 10107,
+          "qty_base": 10107,
+          "cost": 0,
+          "base_cost": 0
+        },
+        {
+          "qty": 10107,
+          "qty_base": 10107,
+          "cost": 0,
+          "base_cost": 0
+        }
+      ],
+      "capability_states": {
+        "member_registrations": "absent",
+        "invoice_extras": "empty",
+        "repair_tickets": "absent",
+        "repair_jobs": "absent",
+        "staff_rates": "absent",
+        "devices": "available",
+        "warranty_events": "available",
+        "obligations": "available",
+        "instalment_schedules": "available",
+        "instalment_payments": "available",
+        "tradeins": "available",
+        "lots": "absent",
+        "lot_sales": "absent",
+        "price_history": "absent",
+        "expenses": "absent",
+        "repair_tickets.warranty": "absent",
+        "repair_tickets.plate": "absent",
+        "repair_tickets.model": "absent",
+        "lots.cost": "absent",
+        "lot_sales.return_timing": "absent"
+      },
+      "capability_changes": {},
+      "source_errors": []
+    }
+  },
+  "biz124": {
+    "status": [
+      "ok",
+      "ok"
+    ],
+    "orders": [
+      51044,
+      51044
+    ],
+    "lines": [
+      95845,
+      95845
+    ],
+    "role_changes": [
+      {
+        "table": "banhang_bantheolo",
+        "column": "SL quy ra lẻ",
+        "before": null,
+        "after": "qty_base"
+      },
+      {
+        "table": "banhang_bantheolo",
+        "column": "SL trả (ĐVT cơ bản)",
+        "before": null,
+        "after": "returned_qty"
+      },
+      {
+        "table": "banhang_chitiethoadon",
+        "column": "Chi tiết hàng",
+        "before": null,
+        "after": "item_name"
+      },
+      {
+        "table": "banhang_chitiethoadon",
+        "column": "Slg",
+        "before": null,
+        "after": "qty"
+      },
+      {
+        "table": "banhang_chitiethoadon",
+        "column": "TT dòng",
+        "before": null,
+        "after": "line_no"
+      },
+      {
+        "table": "banhang_donviquydoi",
+        "column": "Bằng",
+        "before": null,
+        "after": "factor"
+      },
+      {
+        "table": "banhang_donviquydoi",
+        "column": "Mã sp",
+        "before": null,
+        "after": "item_id"
+      },
+      {
+        "table": "banhang_donviquydoi",
+        "column": "Đơn vị",
+        "before": null,
+        "after": "big_unit"
+      },
+      {
+        "table": "banhang_hanghoa",
+        "column": "Giá vốn hiện tại",
+        "before": null,
+        "after": "cost"
+      },
+      {
+        "table": "banhang_hanghoa",
+        "column": "Đơn vị",
+        "before": null,
+        "after": "base_unit"
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "CK",
+        "before": null,
+        "after": "order_discount"
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "Còn nợ",
+        "before": null,
+        "after": "debt_left"
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "Trạng thái",
+        "before": null,
+        "after": "status_raw"
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "Tên KH",
+        "before": null,
+        "after": "customer_name"
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "_status",
+        "before": "status_raw",
+        "after": null
+      },
+      {
+        "table": "banhang_hoadon",
+        "column": "Đã thu",
+        "before": null,
+        "after": "paid"
+      },
+      {
+        "table": "banhang_khachhang",
+        "column": "Hạng",
+        "before": "brand",
+        "after": "customer_group"
+      },
+      {
+        "table": "banhang_lichsugia",
+        "column": "Giá cũ",
+        "before": null,
+        "after": "old_price"
+      },
+      {
+        "table": "banhang_lichsugia",
+        "column": "Giá mới",
+        "before": null,
+        "after": "new_price"
+      },
+      {
+        "table": "banhang_lichsugia",
+        "column": "Mã sản phẩm",
+        "before": null,
+        "after": "item_id"
+      },
+      {
+        "table": "banhang_lichsugia",
+        "column": "Ngày áp dụng",
+        "before": null,
+        "after": "price_from"
+      },
+      {
+        "table": "banhang_lichsugia",
+        "column": "Sản phẩm",
+        "before": null,
+        "after": "item_name"
+      },
+      {
+        "table": "banhang_lohang",
+        "column": "Mã món",
+        "before": null,
+        "after": "item_id"
+      },
+      {
+        "table": "banhang_lohang",
+        "column": "SL nhập (ĐVT cơ bản)",
+        "before": null,
+        "after": "qty_base"
+      },
+      {
+        "table": "banhang_phieuthu",
+        "column": "Mã bill",
+        "before": null,
+        "after": "order_id"
+      },
+      {
+        "table": "banhang_phieuthu",
+        "column": "PTTT",
+        "before": null,
+        "after": "payment_method"
+      },
+      {
+        "table": "banhang_phieuthu",
+        "column": "Phiếu thu",
+        "before": null,
+        "after": "payment_id"
+      },
+      {
+        "table": "banhang_phieuthu",
+        "column": "Thời gian thu",
+        "before": null,
+        "after": "paid_at"
+      },
+      {
+        "table": "banhang_thuoc",
+        "column": "Mã HH",
+        "before": null,
+        "after": "item_id"
+      },
+      {
+        "table": "sotay_chiphi",
+        "column": "Mục",
+        "before": null,
+        "after": "expense_group"
+      },
+      {
+        "table": "sotay_chiphi",
+        "column": "Ngày chi",
+        "before": null,
+        "after": "expense_date"
+      },
+      {
+        "table": "sotay_chiphi",
+        "column": "So tien",
+        "before": null,
+        "after": "expense_amount"
+      },
+      {
+        "table": "ton_kho",
+        "column": "ID SP",
+        "before": null,
+        "after": "item_id"
+      },
+      {
+        "table": "ton_kho",
+        "column": "Đơn vị",
+        "before": null,
+        "after": "base_unit"
+      }
+    ],
+    "relation_row_changes": {
+      "expenses": [
+        0,
+        75
+      ],
+      "item_cost": [
+        0,
+        80
+      ],
+      "payments": [
+        0,
+        51238
+      ],
+      "price_history": [
+        0,
+        114
+      ],
+      "unit_factors": [
+        0,
+        163
+      ]
+    },
+    "line_nonnull_counts": [
+      {
+        "qty": 0,
+        "qty_base": 95845,
+        "cost": 95845,
+        "base_cost": 0
+      },
+      {
+        "qty": 95845,
+        "qty_base": 95845,
+        "cost": 95845,
+        "base_cost": 95845
+      }
+    ],
+    "capability_states": {
+      "member_registrations": "absent",
+      "invoice_extras": "empty",
+      "repair_tickets": "absent",
+      "repair_jobs": "absent",
+      "staff_rates": "absent",
+      "devices": "absent",
+      "warranty_events": "absent",
+      "obligations": "absent",
+      "instalment_schedules": "absent",
+      "instalment_payments": "absent",
+      "tradeins": "absent",
+      "lots": "error",
+      "lot_sales": "error",
+      "price_history": "available",
+      "expenses": "available",
+      "repair_tickets.warranty": "absent",
+      "repair_tickets.plate": "absent",
+      "repair_tickets.model": "absent",
+      "lots.cost": "error",
+      "lot_sales.return_timing": "error"
+    },
+    "capability_changes": {
+      "expenses": [
+        {
+          "status": "absent",
+          "reason": null,
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ]
+        },
+        {
+          "status": "available",
+          "reason": null,
+          "rows": 75,
+          "valid_rows": 75,
+          "null_rows": 0,
+          "date_range": [
+            "2025-01-01",
+            "2026-05-22"
+          ]
+        }
+      ],
+      "invoice_extras": [
+        {
+          "status": "absent",
+          "reason": null,
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ]
+        },
+        {
+          "status": "empty",
+          "reason": null,
+          "rows": 97033,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ]
+        }
+      ],
+      "lot_sales": [
+        {
+          "status": "error",
+          "reason": "missing_roles",
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "banhang_bantheolo: lot_sales needs roles [['qty', 'qty_base']]"
+        },
+        {
+          "status": "error",
+          "reason": "unmatched_foreign_key",
+          "rows": 97880,
+          "valid_rows": 0,
+          "null_rows": 97880,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "lot imports are invalid"
+        }
+      ],
+      "lot_sales.return_timing": [
+        {
+          "status": "error",
+          "reason": "missing_roles",
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "banhang_bantheolo: lot_sales needs roles [['qty', 'qty_base']]"
+        },
+        {
+          "status": "error",
+          "reason": "unmatched_foreign_key",
+          "rows": 97880,
+          "valid_rows": 0,
+          "null_rows": 97880,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "lot imports are invalid"
+        }
+      ],
+      "lots": [
+        {
+          "status": "error",
+          "reason": "missing_roles",
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "banhang_lohang: lots needs roles [['item_id', 'item_name'], ['qty', 'qty_base']]"
+        },
+        {
+          "status": "error",
+          "reason": "partial_values",
+          "rows": 3943,
+          "valid_rows": 0,
+          "null_rows": 3943,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "lot must resolve to one source-scoped import receipt"
+        }
+      ],
+      "lots.cost": [
+        {
+          "status": "error",
+          "reason": "missing_roles",
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "banhang_lohang: lots needs roles [['item_id', 'item_name'], ['qty', 'qty_base']]"
+        },
+        {
+          "status": "error",
+          "reason": "partial_values",
+          "rows": 3943,
+          "valid_rows": 0,
+          "null_rows": 3943,
+          "date_range": [
+            null,
+            null
+          ],
+          "detail": "lot must resolve to one source-scoped import receipt"
+        }
+      ],
+      "price_history": [
+        {
+          "status": "absent",
+          "reason": null,
+          "rows": 0,
+          "valid_rows": 0,
+          "null_rows": 0,
+          "date_range": [
+            null,
+            null
+          ]
+        },
+        {
+          "status": "available",
+          "reason": null,
+          "rows": 114,
+          "valid_rows": 114,
+          "null_rows": 0,
+          "date_range": [
+            "2025-01-01",
+            "2026-04-28"
+          ]
+        }
+      ]
+    },
+    "source_errors": []
+  },
+  "biz124_archive_sha256": "128a9524cac74ceabe364492b1400c8b8aea226c10be127f7aefde28882b0831",
+  "biz124_metadata_card_sha256": "fc6e2748ff5c38838688dba81f08ede9d10ed5b839a6dbc1c89fe4757c11cd95"
+}

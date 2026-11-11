@@ -1,0 +1,24 @@
+{
+  "prototype": "isolated_not_promoted",
+  "source_root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/prototypes/per-day/src",
+  "command": [
+    "-m",
+    "pytest",
+    "-c",
+    "pytest.ini",
+    "-q",
+    "test_per_day_compatibility.py",
+    "--tb=no"
+  ],
+  "red_returncode": 1,
+  "red_summary": "60 failed, 8 passed, 8 skipped in 15.83s",
+  "green_returncode": 0,
+  "green_summary": "68 passed, 8 skipped in 11.96s",
+  "main_production_files_checked": 58,
+  "main_production_changed": [],
+  "modified_copy_files": [
+    "src/plan/schema.py",
+    "src/plan/json_schema.py"
+  ],
+  "patch_sha256": "a1c522379f6a65d736e75d71dee4c857f5fa5c477d1b05322fa7c2a436cc8ea6"
+}

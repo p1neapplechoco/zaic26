@@ -1,0 +1,11 @@
+/checkpoints/
+/pilot/
+/transport/
+*.log
+/HF_UPLOAD_PLAN.json
+/WATCH_STATE.json
+/latest-download.json
+/run-launch.json
+/runtime-after.json
+/runtime-before-recheck.json
+/runtime-before.json

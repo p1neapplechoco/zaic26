@@ -1,0 +1,10 @@
+/runs/
+/checkpoints/
+/staging/
+/frozen-*/
+*.log
+/source-cache/
+/prototypes/per-day/src/
+/checkpoint_v43.py
+/checkpoint_v45.py
+/score_v43.py

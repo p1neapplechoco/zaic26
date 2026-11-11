@@ -1,0 +1,282 @@
+{
+  "fact": "customer_rating",
+  "question_evidence": [
+    {
+      "source": "question",
+      "start": 0,
+      "end": 21,
+      "text": "Khách thân thiện nhất"
+    }
+  ],
+  "source_evidence": [
+    {
+      "source": "raw_inventory",
+      "table": "chi_tiet_don",
+      "rows": 45251,
+      "columns": [
+        "Mã bill",
+        "Cộng",
+        "CK",
+        "SoLuong",
+        "Mã H.hóa",
+        "SL quy đổi",
+        "No.",
+        "Đơn giá (đ)",
+        "dvt"
+      ],
+      "nonblank": {
+        "Mã bill": 45251,
+        "Cộng": 45251,
+        "CK": 45251,
+        "SoLuong": 45251,
+        "Mã H.hóa": 45251,
+        "SL quy đổi": 45251,
+        "No.": 45251,
+        "Đơn giá (đ)": 45251,
+        "dvt": 45251
+      },
+      "identities": [
+        {
+          "extracted": "chi_tiet_don.csv",
+          "declared": "chi_tiet_don.csv",
+          "identity": "chi_tiet_don.csv",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "don_hang",
+      "rows": 25702,
+      "columns": [
+        "Kênh đặt",
+        "Thành tiền",
+        "Số CT",
+        "Con no",
+        "Date",
+        "Phương thức TT",
+        "Tiền giảm",
+        "Phí vận chuyển",
+        "Khách trả",
+        "Mã thẻ",
+        "Xử lý"
+      ],
+      "nonblank": {
+        "Kênh đặt": 25191,
+        "Thành tiền": 25702,
+        "Số CT": 25702,
+        "Con no": 25702,
+        "Date": 25191,
+        "Phương thức TT": 25191,
+        "Tiền giảm": 25702,
+        "Phí vận chuyển": 25702,
+        "Khách trả": 25702,
+        "Mã thẻ": 14981,
+        "Xử lý": 25191
+      },
+      "identities": [
+        {
+          "extracted": "don_hang.csv",
+          "declared": "don_hang.csv",
+          "identity": "don_hang.csv",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "khach_hang",
+      "rows": 260,
+      "columns": [
+        "Người tạo",
+        "Ghi chú KH",
+        "Khách lẻ/sỉ",
+        "Loại khách",
+        "Mã số thuế",
+        "Loại hình khách",
+        "Mã khách",
+        "Email",
+        "Tổng điểm",
+        "Trạng thái",
+        "Số CMND/CCCD",
+        "Phone",
+        "Công ty"
+      ],
+      "nonblank": {
+        "Người tạo": 260,
+        "Ghi chú KH": 0,
+        "Khách lẻ/sỉ": 260,
+        "Loại khách": 260,
+        "Mã số thuế": 0,
+        "Loại hình khách": 260,
+        "Mã khách": 260,
+        "Email": 0,
+        "Tổng điểm": 260,
+        "Trạng thái": 260,
+        "Số CMND/CCCD": 0,
+        "Phone": 260,
+        "Công ty": 0
+      },
+      "identities": [
+        {
+          "extracted": "khach_hang.csv",
+          "declared": "khach_hang.csv",
+          "identity": "khach_hang.csv",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "san_pham",
+      "rows": 60,
+      "columns": [
+        "Mô tả chi tiết",
+        "Mẫu ghi chú",
+        "Loại hàng hóa",
+        "Thương hiệu",
+        "Đơn vị tính",
+        "Ghi chú",
+        "Bảo hành",
+        "Nhóm hàng",
+        "Mã vạch EAN",
+        "Hình ảnh (url1,url2...)",
+        "ten_hang",
+        "Thuộc tính",
+        "Trọng lượng",
+        "Giá bán",
+        "Mã vạch",
+        "Được bán trực tiếp",
+        "Mã HH Liên quan"
+      ],
+      "nonblank": {
+        "Mô tả chi tiết": 0,
+        "Mẫu ghi chú": 0,
+        "Loại hàng hóa": 60,
+        "Thương hiệu": 0,
+        "Đơn vị tính": 60,
+        "Ghi chú": 0,
+        "Bảo hành": 0,
+        "Nhóm hàng": 60,
+        "Mã vạch EAN": 43,
+        "Hình ảnh (url1,url2...)": 0,
+        "ten_hang": 60,
+        "Thuộc tính": 0,
+        "Trọng lượng": 0,
+        "Giá bán": 60,
+        "Mã vạch": 60,
+        "Được bán trực tiếp": 60,
+        "Mã HH Liên quan": 0
+      },
+      "identities": [
+        {
+          "extracted": "san_pham.csv",
+          "declared": "san_pham.csv",
+          "identity": "san_pham.csv",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "thanh_toan",
+      "rows": 26246,
+      "columns": [
+        "Loại TT",
+        "Ngay thu",
+        "So tien",
+        "Mã đơn",
+        "Mã TT"
+      ],
+      "nonblank": {
+        "Loại TT": 26246,
+        "Ngay thu": 26246,
+        "So tien": 26246,
+        "Mã đơn": 26246,
+        "Mã TT": 26246
+      },
+      "identities": [
+        {
+          "extracted": "thanh_toan.csv",
+          "declared": "thanh_toan.csv",
+          "identity": "thanh_toan.csv",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "khach_hang",
+      "column": "Người tạo",
+      "role": "creator",
+      "contract": "identifier",
+      "validated_nonblank": 260
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "khach_hang",
+      "column": "Loại hình khách",
+      "role": null,
+      "contract": "individual_or_company",
+      "validated_nonblank": 260
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "khach_hang",
+      "column": "Tổng điểm",
+      "role": null,
+      "contract": "nonnegative_integer",
+      "validated_nonblank": 260
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "khach_hang",
+      "column": "Trạng thái",
+      "role": "status_raw",
+      "contract": "status_raw",
+      "validated_nonblank": 260
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "san_pham",
+      "column": "Loại hàng hóa",
+      "role": null,
+      "contract": "goods_or_service",
+      "validated_nonblank": 60
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "san_pham",
+      "column": "Mã vạch EAN",
+      "role": null,
+      "contract": "barcode",
+      "validated_nonblank": 43
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "san_pham",
+      "column": "Được bán trực tiếp",
+      "role": null,
+      "contract": "boolean",
+      "validated_nonblank": 60
+    }
+  ],
+  "decision": "absent",
+  "reason": "required_fact_absent_from_complete_closed_inventory",
+  "question_matches": true,
+  "request_evidence": [
+    {
+      "source": "question",
+      "start": 0,
+      "end": 21,
+      "text": "Khách thân thiện nhất"
+    },
+    {
+      "source": "question",
+      "start": 36,
+      "end": 41,
+      "text": "là ai"
+    }
+  ],
+  "source_state": "absent_from_closed_schema"
+}

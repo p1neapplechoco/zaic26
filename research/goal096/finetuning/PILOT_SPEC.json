@@ -1,0 +1,153 @@
+{
+  "status": "synthetic_initial_plan_export_ready_no_training",
+  "model": {
+    "id": "google/gemma-4-12B-it",
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "architecture": "Gemma4UnifiedForConditionalGeneration",
+    "meta_base_parameters": 11959730176,
+    "parameter_limit": 15000000000
+  },
+  "teacher_data": {
+    "seed_source": "research/goal096/teaching/teachers.jsonl",
+    "oracle_rows": 238,
+    "syntax_valid_rows": 238,
+    "provisional_core_counts": {
+      "training": 139,
+      "template_validation": 36,
+      "business_validation": 59
+    },
+    "public_rows": 0,
+    "excluded_holdout_businesses": [
+      "biz_101",
+      "biz_104",
+      "biz_115",
+      "biz_119",
+      "biz_120",
+      "biz_121",
+      "biz_122",
+      "biz_123",
+      "biz_124",
+      "biz_129"
+    ],
+    "answer_fields_exported": false,
+    "reasoning_targets": false,
+    "exporter_implemented": true,
+    "source_stack": "V45 SEM36 frozen1313961b8c12;3735 main tests passed;exact source58 matches teaching manifest",
+    "legacy_abstentions_quarantined": 4,
+    "initial_semantic_certification_candidates": 234,
+    "origin_kinds": {
+      "dev_oracle": "explicit DEV business/context allowlist; legacy UA objects quarantined",
+      "synthetic": "separate pinned newly created fictional source manifests and reserved fictional business IDs; no real/public/holdout transformations"
+    },
+    "DEV_seed_source": "src/plan/examples.jsonl",
+    "new_DEV_semantically_certified_rows": 0,
+    "synthetic_certified_train": 18,
+    "synthetic_certified_validation": 6,
+    "exported_synthetic_train": 18,
+    "exported_synthetic_validation": 6,
+    "export_quarantined": 0
+  },
+  "controls": {
+    "thinking": true,
+    "n_samples": 3,
+    "early_stop": true,
+    "max_repairs": 2,
+    "max_completion_tokens": 4096,
+    "n_examples": 2,
+    "temperature": 0.6,
+    "same_source_executor_proofs_tokenizer_schema_seeds_and_caps": true,
+    "identical_initial_prompt_bytes": "required only within frozen_base+R1 versus LoRA+R1; adaptive repairs may differ as an outcome under the same policy"
+  },
+  "experiments": [
+    {
+      "id": "retrieval_curriculum_first",
+      "arms": [
+        "frozen_base+certified_R0",
+        "same_frozen_base+certified_R1"
+      ],
+      "changed_factor": "certified teacher corpus only",
+      "synthetic_teachers_proposed": 18,
+      "synthetic_teachers_created": 18,
+      "prompt_control": "same builder, retrieval algorithm/k and budgets; retrieved content intentionally differs, prompt hashes/tokens logged",
+      "synthetic_scope": "Final certified teaching artifact;initialSFT export18train+6val complete;no measured corpus/adapter result",
+      "synthetic_validation_created": 6
+    },
+    {
+      "id": "lora_only_after_corpus_gate",
+      "arms": [
+        "frozen_base+R1",
+        "same_base+one_lora+R1"
+      ],
+      "changed_factor": "adapter only",
+      "same_certified_corpus": true,
+      "training_started": false,
+      "prompt_control": "identical initial prompt bytes and R1 pool; identical repair policy and caps, adaptive repair messages may differ"
+    }
+  ],
+  "adapter": {
+    "target_modules": "^model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)$",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0.05,
+    "meta_trainable_parameters": 5193728,
+    "optimizer": "AdamW",
+    "lr": 0.0001,
+    "epochs": 1,
+    "microbatch": 1,
+    "gradient_accumulation": 1,
+    "seed": 20261111,
+    "dtype": "bfloat16 only after real GPU probe",
+    "gradient_checkpointing": "non_reentrant",
+    "max_sequence_tokens": 16384,
+    "overlength_policy": "fail setup; no truncation",
+    "resume_policy": "fresh run only until exact model/data/code/template identity gate exists"
+  },
+  "runtime_evidence": {
+    "local_cpu_probe": "local-probe-verified.json",
+    "local_probe_sha256": "983e20a7f65698627a8bd38193d6ce09b5658faae6101c74108b729d614ddfd5",
+    "pretrained_weights_loaded": false,
+    "optimizer_steps": 0,
+    "actual_gpu_probe_performed": false,
+    "real_weight_forward_backward_performed": false,
+    "serving_merge_verified": false,
+    "local_library_versions": {
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "torch": "2.15.0",
+      "accelerate": "1.15.0",
+      "safetensors": "0.8.0",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "measurement_boundary": {
+    "V38_public_PA": 0.911,
+    "V43_public_PA": 0.905,
+    "fresh_candidate_score": null,
+    "lora_accuracy_score": null,
+    "expected_gain": null
+  },
+  "provenance": {
+    "inventory_sha256": "2cea16439de3c67699f2c44901441291dbb002fac5a4c6d1586afb9b5aaeb800",
+    "proposal_sha256": "906bd9d58a8ef3a96cf55274d416bab9f69824b9e882a46c8c0bb17e54796222",
+    "current_probe_sha256": "832e9e03dc480dc34c9e8d63f0bb698b1faa99ad2d10314e6d6cc8a0ac846cd7",
+    "post_probe_change": "none; current receipt probe-file SHA matches current script; scratch and TMPDIR stay under the research folder"
+  },
+  "initial_plan_export": {
+    "path": "export-v45",
+    "manifest_sha256": "7b22b0dd46eff31f9057c794777852bf112ca7c84e80837fc3d2051c5ba9d552",
+    "teacher_manifest_sha256": "8b68b85a41d2a58877605ee6788fe490380c4dbdca8331f9c475884339b3fc8c",
+    "R1_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+    "max_sequence_tokens": {
+      "train": 14589,
+      "validation": 12380
+    },
+    "direct_source_branch_replay_counts": {
+      "train": 5,
+      "validation": 1
+    },
+    "origin": "reconstructed initial contexts;zero observed model trajectories",
+    "model_calls": 0,
+    "optimizer_steps": 0,
+    "training_started": false
+  }
+}
