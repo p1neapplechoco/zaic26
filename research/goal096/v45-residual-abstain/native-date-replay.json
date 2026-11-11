@@ -1,0 +1,376 @@
+{
+  "fact": "order_time",
+  "question_evidence": [
+    {
+      "source": "question",
+      "start": 37,
+      "end": 44,
+      "text": "mấy giờ"
+    }
+  ],
+  "source_evidence": [
+    {
+      "source": "raw_inventory",
+      "table": "banhang",
+      "rows": 75970,
+      "columns": [
+        "Mã đơn hàng",
+        "Ngày đặt hàng",
+        "Trạng thái đơn hàng",
+        "Tên khách hàng",
+        "Tên sản phẩm",
+        "Số lượng sản phẩm",
+        "Giá sản phẩm",
+        "Tổng tiền",
+        "Đơn vị tính"
+      ],
+      "nonblank": {
+        "Mã đơn hàng": 75970,
+        "Ngày đặt hàng": 75970,
+        "Trạng thái đơn hàng": 75970,
+        "Tên khách hàng": 75970,
+        "Tên sản phẩm": 75970,
+        "Số lượng sản phẩm": 75970,
+        "Giá sản phẩm": 75970,
+        "Tổng tiền": 75970,
+        "Đơn vị tính": 75970
+      },
+      "identities": [
+        {
+          "extracted": "BanHang_Thang01_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang01_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang01_2026.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang01_2026.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang02_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang02_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang02_2026.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang02_2026.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang03_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang03_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang03_2026.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang03_2026.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang04_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang04_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang04_2026.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang04_2026.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang05_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang05_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang05_2026.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang05_2026.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang06_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang06_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang07_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang07_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang08_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang08_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang09_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang09_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang10_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang10_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang11_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang11_2025.xlsx",
+          "transform": "exact"
+        },
+        {
+          "extracted": "BanHang_Thang12_2025.xlsx",
+          "declared": "BanHang_Thang<tháng>_<năm>.xlsx",
+          "identity": "BanHang_Thang12_2025.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "danhsachquydoi",
+      "rows": 83,
+      "columns": [
+        "Tên sản phẩm",
+        "Đơn vị quy đổi",
+        "Tỉ lệ quy đổi",
+        "Đơn vị cơ bản"
+      ],
+      "nonblank": {
+        "Tên sản phẩm": 83,
+        "Đơn vị quy đổi": 83,
+        "Tỉ lệ quy đổi": 83,
+        "Đơn vị cơ bản": 83
+      },
+      "identities": [
+        {
+          "extracted": "DanhSachQuyDoi.xlsx",
+          "declared": "DanhSachQuyDoi.xlsx",
+          "identity": "DanhSachQuyDoi.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "danhsachsanpham",
+      "rows": 80,
+      "columns": [
+        "Định mức tồn tối thiểu",
+        "Mã SKU",
+        "Được bán trực tiếp",
+        "Ghi chú",
+        "Mẫu ghi chú",
+        "Bảo hành",
+        "Tên sản phẩm",
+        "Mã HH Liên quan",
+        "Mô tả chi tiết",
+        "Thương hiệu",
+        "Tồn lớn nhất",
+        "Đơn vị",
+        "Thuộc tính",
+        "Mã vạch EAN",
+        "Loại sản phẩm",
+        "Trọng lượng",
+        "Vị trí",
+        "Loại hàng hóa"
+      ],
+      "nonblank": {
+        "Định mức tồn tối thiểu": 80,
+        "Mã SKU": 80,
+        "Được bán trực tiếp": 80,
+        "Ghi chú": 0,
+        "Mẫu ghi chú": 0,
+        "Bảo hành": 0,
+        "Tên sản phẩm": 80,
+        "Mã HH Liên quan": 0,
+        "Mô tả chi tiết": 0,
+        "Thương hiệu": 0,
+        "Tồn lớn nhất": 80,
+        "Đơn vị": 80,
+        "Thuộc tính": 0,
+        "Mã vạch EAN": 58,
+        "Loại sản phẩm": 80,
+        "Trọng lượng": 0,
+        "Vị trí": 0,
+        "Loại hàng hóa": 80
+      },
+      "identities": [
+        {
+          "extracted": "DanhSachSanPham.xlsx",
+          "declared": "DanhSachSanPham.xlsx",
+          "identity": "DanhSachSanPham.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "danhsachthuoc",
+      "rows": 80,
+      "columns": [
+        "Mã SKU",
+        "Hoạt chất",
+        "Thuốc kê đơn"
+      ],
+      "nonblank": {
+        "Mã SKU": 80,
+        "Hoạt chất": 63,
+        "Thuốc kê đơn": 80
+      },
+      "identities": [
+        {
+          "extracted": "DanhSachThuoc.xlsx",
+          "declared": "DanhSachThuoc.xlsx",
+          "identity": "DanhSachThuoc.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "donhang_lo",
+      "rows": 77653,
+      "columns": [
+        "Mã đơn hàng",
+        "Mã lô",
+        "Số lượng",
+        "Số lượng trả"
+      ],
+      "nonblank": {
+        "Mã đơn hàng": 77653,
+        "Mã lô": 77653,
+        "Số lượng": 77653,
+        "Số lượng trả": 77653
+      },
+      "identities": [
+        {
+          "extracted": "DonHang_Lo.xlsx",
+          "declared": "DonHang_Lo.xlsx",
+          "identity": "DonHang_Lo.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "donnhaphang",
+      "rows": 492,
+      "columns": [
+        "Mã đơn nhập",
+        "Ngày nhập",
+        "Mã nhà cung cấp"
+      ],
+      "nonblank": {
+        "Mã đơn nhập": 492,
+        "Ngày nhập": 492,
+        "Mã nhà cung cấp": 492
+      },
+      "identities": [
+        {
+          "extracted": "DonNhapHang.xlsx",
+          "declared": "DonNhapHang.xlsx",
+          "identity": "DonNhapHang.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "raw_inventory",
+      "table": "donnhaphang_chitiet",
+      "rows": 3312,
+      "columns": [
+        "Mã đơn nhập",
+        "Mã SKU",
+        "Mã lô",
+        "Hạn sử dụng",
+        "Số lượng nhập"
+      ],
+      "nonblank": {
+        "Mã đơn nhập": 3312,
+        "Mã SKU": 3312,
+        "Mã lô": 3312,
+        "Hạn sử dụng": 3312,
+        "Số lượng nhập": 3312
+      },
+      "identities": [
+        {
+          "extracted": "DonNhapHang_ChiTiet.xlsx",
+          "declared": "DonNhapHang_ChiTiet.xlsx",
+          "identity": "DonNhapHang_ChiTiet.xlsx",
+          "transform": "exact"
+        }
+      ]
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "danhsachsanpham",
+      "column": "Định mức tồn tối thiểu",
+      "role": null,
+      "contract": "nonnegative_integer",
+      "validated_nonblank": 80
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "danhsachsanpham",
+      "column": "Được bán trực tiếp",
+      "role": null,
+      "contract": "boolean",
+      "validated_nonblank": 80
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "danhsachsanpham",
+      "column": "Tồn lớn nhất",
+      "role": null,
+      "contract": "nonnegative_integer",
+      "validated_nonblank": 80
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "danhsachsanpham",
+      "column": "Mã vạch EAN",
+      "role": null,
+      "contract": "barcode",
+      "validated_nonblank": 58
+    },
+    {
+      "source": "closed_column_contract",
+      "table": "danhsachsanpham",
+      "column": "Loại hàng hóa",
+      "role": null,
+      "contract": "goods_or_service",
+      "validated_nonblank": 80
+    },
+    {
+      "source": "raw_order_date",
+      "table": "banhang",
+      "column": "Ngày đặt hàng",
+      "role": "ordered_at",
+      "nonblank": 75970
+    },
+    {
+      "source": "native_date_granularity",
+      "proven": false,
+      "reason": "native_clock_text",
+      "file": "BanHang_Thang01_2025.xlsx",
+      "cell": "E5"
+    }
+  ],
+  "decision": "unknown",
+  "reason": "raw_order_date_may_include_clock_values"
+}

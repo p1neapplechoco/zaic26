@@ -1,0 +1,154 @@
+--- a/src/plan/intent.py
++++ b/src/plan/intent.py
+@@ -83,8 +83,9 @@
+     shift_proof = _shift_comparison_evidence(question, names, profile or {}, deterministic, shift_policy)
+     ranking_proof = _ranking_criterion_evidence(question, names, profile or {}, ranking_criteria)
+     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
++    weekday_proof = _weekday_mean_evidence(question, names, profile or {}, deterministic, calendar)
+     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
+-               **(shift_proof or {}), **(ranking_proof or {})}
++               **(shift_proof or {}), **(ranking_proof or {}), **(weekday_proof or {})}
+     if ordered_proof:
+         result["ordered_clauses"], ordered_fields = ordered_proof
+         trusted.update(ordered_fields)
+@@ -322,9 +323,11 @@
+     return matches
+ 
+ 
+-def _relative_month_spans(question, text, profile, names):
+-    """Prove only an explicit temporal use of the short relative month phrase."""
+-    matches = list(re.finditer(r"\bth[ \t]+nay\b", text))
++def _relative_month_spans(question, text, profile, names, *, compact=False):
++    """Prove an explicit temporal use of a short relative or numbered month."""
++    pattern = (r"\b(?:thang\s+|th\s*|t\s*)(?P<month>0?[1-9]|1[0-2])(?![\w/\-])"
++               if compact else r"\bth[ \t]+nay\b")
++    matches = list(re.finditer(pattern, text))
+     if len(matches) != 1:
+         return None
+     row = matches[0]
+@@ -639,6 +642,10 @@
+         relative_month = _relative_month_spans(question, text, profile or {}, names)
+         if relative_month:
+             set_field("period", {"kind": "this_month"}, relative_month)
++        else:
++            compact_month = _relative_month_spans(question, text, profile or {}, names, compact=True)
++            if compact_month:
++                set_field("period", {"kind": "month", "month": int(compact_month[0]['month'])}, compact_month)
+     unit = re.search(r"\bquy doi sang don vi (kg|g|lit|ml|ly|cai|hop|thung|vien|chai)\b", text)
+     if unit:
+         set_field("unit", unit[1], [unit])
+@@ -665,6 +672,85 @@
+                     set_field("grouping", role, proof)
+                     result["fields"]["grouping"]["evidence"].extend(source_proof)
+     return result
++
++
++def _weekday_mean_evidence(question, names, profile, base, calendar):
++    """One explicit weekday mean over a month; unfamiliar scope stays unknown."""
++    text = strip_accents(question).lower()
++    period = base['fields']['period']
++    if (len(text) != len(question) or period['state'] != 'known'
++            or period['value'].get('kind') not in {'month', 'this_month', 'last_month'}
++            or names is None or not isinstance(getattr(names, 'pairs', None), dict)
++            or 'weekday' not in profile.get('fields', []) or profile.get('source_errors')
++            or profile.get('unmatched_declared_sources') or calendar is None):
++        return None
++    from src.plan.names import RAW
++    if not (set(RAW) | {'item', 'customer', 'job', 'payment_method'}) <= names.pairs.keys():
++        return None
++    sources = []
++    for i, binding in enumerate(profile.get('source_bindings') or []):
++        roles = set(binding.get('roles', {}).values())
++        if ('ordered_at' in roles and binding.get('source_identities') and ('order_id' in roles
++                or profile.get('ticket_ledger') and {'job', 'order_total'} <= roles)):
++            sources.append((i, binding))
++    if not sources:
++        return None
++    try:
++        rows = [(periods._date(day), weekday) for day, weekday in zip(calendar['date'], calendar['weekday'])]
++        if (not rows or len({day for day, _ in rows}) != len(rows)
++                or {weekday for _, weekday in rows} != set(range(1, 8))
++                or any(type(weekday) is bool or weekday != day.isoweekday() for day, weekday in rows)):
++            return None
++    except (KeyError, TypeError, ValueError, AttributeError):
++        return None
++    if re.search(r'''["“”‘’'`«»]|\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|so voi|tuan|dau tien|cuoi cung|top|liet ke|theo|tung|phan tram|ty le|huy|tra lai|bao hanh|tra no|ghi chu)\b|%|[;\n]|[?.](?=\s*\S)''', text):
++        return None
++    weekdays = list(re.finditer(r'\b(?:thu\s+(?P<ordinal>[2-7]|hai|ba|tu|nam|sau|bay)|(?P<sunday>chu\s+nhat|cn))\b', text))
++    means = list(re.finditer(r'\b(?:trung binh|binh quan)\b', text))
++    days = list(re.finditer(r'\b(?:moi|mot|1)\s+ngay\b', text))
++    asks = list(re.finditer(r'\b(?:bao nhieu|bnhiu|may)\b', text))
++    if any(len(matches) != 1 for matches in (weekdays, means, days, asks)):
++        return None
++    metric_matches = list(re.finditer(r'\b(?:doanh thu|dthu|don hang|hoa don|don|luot xe|phieu)\b', text))
++    if len(metric_matches) != 1:
++        return None
++    metric = metric_matches[0]
++    if metric[0] in {'doanh thu', 'dthu'}:
++        measure = 'revenue'
++    elif metric[0] in {'luot xe', 'phieu'} and not profile.get('ticket_ledger'):
++        return None
++    else:
++        measure = 'order_count'
++    if measure not in profile.get('measures', []):
++        return None
++    residual = list(text)
++    for start, end in ([match.span() for match in [*weekdays, *means, *days, *asks, metric]]
++                       + [(e['start'], e['end']) for e in period['evidence'] if e.get('source') == 'question']):
++        residual[start:end] = ' ' * (end - start)
++    residual = re.sub(r'\b(?:trong|cua|hang|tiem|shop|quan|co|la|duoc|cac|ngay|nhi|ha|vay|a|nhe)\b', '', ''.join(residual))
++    if re.search(r'[^\s,?.!:]', residual):
++        return None
++    from src.plan.semantic import _cn
++    labels = {_cn(label) if role == 'customer' else label for role, pairs in names.pairs.items()
++              for label, _ in pairs if isinstance(label, str) and label}
++    labels.update(label for values in (getattr(names, 'ckeys', ()), getattr(names, 'pmc', ()), getattr(names, 'staff_aliases', {}))
++                  for label in values if isinstance(label, str) and label)
++    for label in labels:
++        literal = r'\s+'.join(map(re.escape, fold(label).split()))
++        if literal and re.search(r'(?<!\w)' + literal + r'(?!\w)', text):
++            return None
++    weekday = weekdays[0]
++    ordinal = weekday['ordinal']
++    iso = 7 if weekday['sunday'] else int(ordinal) - 1 if ordinal.isdigit() else {
++        'hai': 1, 'ba': 2, 'tu': 3, 'nam': 4, 'sau': 5, 'bay': 6}[ordinal]
++    evidence = [{'source': 'question', 'start': 0, 'end': len(question), 'text': question}]
++    evidence.extend({'source': 'semantic', 'pointer': f'/source_bindings/{i}', 'source_id': identity}
++                    for i, binding in sources for identity in binding['source_identities'])
++    entry = lambda value: {'state': 'known', 'value': value, 'evidence': deepcopy(evidence)}
++    return {'measure': {**entry(measure), 'required_args': {'per_day': True}},
++            'predicates': {**entry([{'field': 'weekday', 'value': iso}]), 'exact': True},
++            'grouping': entry(None), 'operation': entry('aggregate'),
++            'output': entry({'type': 'number', 'output': 'scalar'})}
+ 
+ 
+ def _quantity_unit_evidence(question, names, profile, base):
+@@ -1571,6 +1657,8 @@
+         measure, period, grouping, output = (fields[key]["value"] for key in keys)
+         plan = {"type": output["type"], "measure": measure, "period": period,
+                 "where": predicates["value"]}
++        if fields['measure'].get('required_args'):
++            plan['args'] = deepcopy(fields['measure']['required_args'])
+         if predicates.get("debt_snapshot_cutoff"):
+             return {**plan, "by": grouping, "pick": {"output": "count"}}
+         if predicates.get("sold_device_scope") or measure in {"tradein_total", "customer_pays", "order_count"}:
+@@ -1595,6 +1683,10 @@
+ 
+ def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None):
+     result = _question_semantics(question, profile, names=names)
++    weekday = _weekday_mean_evidence(question, names, profile, result, calendar)
++    if weekday:
++        result['fields'].update(weekday)
++        return result
+     ordered = _ordered_month_evidence(question, names, profile, as_of)
+     if ordered:
+         result["ordered_clauses"], result["fields"] = ordered
+@@ -1903,7 +1995,7 @@
+                     equivalent = device_scope.get("equivalent_where") if device_scope else None
+                     same = expected_filters == actual_filters or equivalent is not None and filter_keys(equivalent) == actual_filters
+                     ranking = entry.get("ranking_scope")
+-                    expected_args = ranking["args"] if ranking else {}
++                    expected_args = ranking["args"] if ranking else contract['fields'].get('measure', {}).get('required_args', {})
+                     matches = (same and (leaf.get("args") or {}) == expected_args
+                                and not set(leaf.get("compare") or {}) - {"kind", "denom_where"})
+                     scope = {"expected_args": expected_args, "actual_args": leaf.get("args") or {}, "exact": True}

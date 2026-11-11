@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "summary_sha256": "da129683283090b5159f2513e32f5bae65dc4cb1e7b3cbd1d91c9c5c0174dd6c",
+  "source58_pins": 58,
+  "DEV_physical_source_contexts": 20,
+  "execution_receipts": 238,
+  "native_execution_hashes_verified": 238,
+  "reference_pins_verified": 238,
+  "validation_in_supervised_train_or_retrieval": 0,
+  "checks": [
+    "artifact tamper pins",
+    "frozen source58 pins",
+    "DEV physical sources/policy/calendar pins",
+    "supplied-reference and target pins",
+    "native execution/trace hashes",
+    "split isolation and supervision fields"
+  ]
+}

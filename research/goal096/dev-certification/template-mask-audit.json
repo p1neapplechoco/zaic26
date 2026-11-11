@@ -1,0 +1,56 @@
+{
+  "method": "Frozen V45 accent folding, entity mask, digit mask; exact masked question overlap",
+  "cross_split_matches": [
+    {
+      "validation_id": "q_3f43a03d2d37",
+      "training_ids": [
+        "q_6257a245a516"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_a28c02a0caa6",
+      "training_ids": [
+        "q_7134a3112fb4"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_a4b8a0ab2b34",
+      "training_ids": [
+        "q_7134a3112fb4"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_d85c9cc71d87",
+      "training_ids": [
+        "q_969efac2de59"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_b9a27b8f42d1",
+      "training_ids": [
+        "q_7fdf3b666412"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_316eb9123dfc",
+      "training_ids": [
+        "q_c994dc6126df",
+        "q_6fe9f968ba88"
+      ],
+      "validation_partition": "business_validation"
+    },
+    {
+      "validation_id": "q_5950425c2059",
+      "training_ids": [
+        "q_076499936842"
+      ],
+      "validation_partition": "business_validation"
+    }
+  ],
+  "limits": "No exhaustive paraphrase/near-duplicate review has been performed. Structural families remain frozen; this check catches exact mask collisions only."
+}

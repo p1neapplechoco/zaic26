@@ -1,0 +1,67 @@
+[
+  {
+    "id": "q_32733a8ce625",
+    "plan": {
+      "type": "string",
+      "measure": "revenue",
+      "period": {
+        "kind": "month",
+        "month": "2025-10"
+      },
+      "by": "model",
+      "pick": {
+        "order": "desc",
+        "k": 1,
+        "output": "key"
+      }
+    },
+    "result": {
+      "type": "string",
+      "answer": "LEAD"
+    },
+    "diagnostic_matches_reference": false
+  },
+  {
+    "id": "q_4e280a1755de",
+    "plan": {
+      "type": "number",
+      "measure": "order_count",
+      "where": [
+        {
+          "field": "job",
+          "value": "electrical_repair"
+        }
+      ],
+      "period": {
+        "kind": "month",
+        "month": "2025-08"
+      }
+    },
+    "result": {
+      "type": "number",
+      "answer": 6
+    },
+    "diagnostic_matches_reference": false
+  },
+  {
+    "id": "q_c38425d8aec8",
+    "plan": {
+      "type": "number",
+      "measure": "order_count",
+      "where": [
+        {
+          "field": "job",
+          "value": "tube_patch"
+        }
+      ],
+      "period": {
+        "kind": "this_month"
+      }
+    },
+    "result": {
+      "type": "number",
+      "answer": 29
+    },
+    "diagnostic_matches_reference": false
+  }
+]

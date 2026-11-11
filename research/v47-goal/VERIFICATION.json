@@ -1,0 +1,229 @@
+{
+  "candidate": "V47_R1_plus_combined_request_and_tool_compatibility",
+  "verified_utc": "2026-11-11T14:21:17.323334+00:00",
+  "source_freeze_sha256": "7d606d3cb2e398e3259d17a26690b078cc48bf37da1da82f0dbacb10e20a7345",
+  "archive_sha256": "c6124e1539f13337bc1d737ac338c32bb5cca8e83ee0e3bcdb9259accbdf7048",
+  "payloads_verified": 218,
+  "production_files_verified": 58,
+  "regular_safe_unique_archive_members": 219,
+  "freeze_self_excluded": true,
+  "exact_tree_archive_payload_shape": true,
+  "production_changes_vs_V46": [
+    "src/plan/intent.py",
+    "src/plan/json_schema.py",
+    "src/plan/schema.py",
+    "src/plan/scope.py"
+  ],
+  "corpus_unchanged_R1_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+  "corpus_rows": 256,
+  "original_R0_prefix_rows": 238,
+  "synthetic_train_rows": 18,
+  "synthetic_validation_rows_excluded": 6,
+  "actual_extended_R1_checks": [
+    {
+      "row_index": 238,
+      "teacher_id": "fictional_phone_train:phone_train__customer_pays",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 239,
+      "teacher_id": "fictional_phone_train:phone_train__tradein_total",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 240,
+      "teacher_id": "fictional_phone_train:phone_train__tradein_order_share",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 241,
+      "teacher_id": "fictional_phone_train:phone_train__device_brand_share",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 242,
+      "teacher_id": "fictional_phone_train:phone_train__avg_unit_revenue",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 243,
+      "teacher_id": "fictional_phone_train:phone_train__instalments_left",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 244,
+      "teacher_id": "fictional_phone_train:phone_train__instalment_boundary",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 245,
+      "teacher_id": "synth_repair_train:repair_job_money",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 246,
+      "teacher_id": "synth_repair_train:repair_commission",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 247,
+      "teacher_id": "synth_repair_train:repair_workdays",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 248,
+      "teacher_id": "synth_repair_train:repair_warranty_ratio",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 249,
+      "teacher_id": "synth_repair_train:repair_vehicle_pair",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 250,
+      "teacher_id": "synth_dispensary_train:pharmacy_rx",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 251,
+      "teacher_id": "synth_dispensary_train:pharmacy_nonrx",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 252,
+      "teacher_id": "synth_dispensary_train:pharmacy_share",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 253,
+      "teacher_id": "synth_dispensary_train:pharmacy_ingredient",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 254,
+      "teacher_id": "synth_dispensary_train:ordered_payments",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    },
+    {
+      "row_index": 255,
+      "teacher_id": "synth_dispensary_train:ordered_months",
+      "extended_schema_and_surface_pass": true,
+      "own_declared_source_requirements_pass": true,
+      "self_wording_top_two_selected": true
+    }
+  ],
+  "all125_main_test_source_hashes_match_archive": true,
+  "archive_vs_tested_main_production_difference": [
+    "src/plan/examples.jsonl"
+  ],
+  "main_R0_test_receipt_sha256": "6d61a27a1e490ece0ec18477418490d3ec2c2354d5d6490a0bf05a1e47e79d87",
+  "main_R0_full_suite": {
+    "passed": 3833,
+    "failed": 0,
+    "skipped": 8,
+    "deselected": 1,
+    "examples_rows": 238
+  },
+  "whole_R1_archive_full_suite_green": false,
+  "helper_changes_exactly_mechanical": true,
+  "four_helpers_compile": true,
+  "helper_hashes": {
+    "full_public.py": "1b6c0126b99c4cae90d47205816c775b4c900448899d10e411af2d4a53fcadf0",
+    "runner_readiness.py": "e8ec3d99f46f79ea7a4ccc38fb9431a5d22739355a10aa47c451d9f1f0b87cdc",
+    "prepare_candidate.py": "8c2a01a4d900ac25a4c6428539378b1a5264295352325b5ab180aac79d7962df",
+    "independent_public_score.py": "993bf335fda18d8412b9b1f3a7df1168e3958743d6469661a9a1fbae368889db",
+    "candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "DERIVATION.json": "ddb0ff20ce24074a5037b1aa08d783b597bd42178e02d550d13e118b0167ec9d"
+  },
+  "retriever_module_unchanged_from_V46": true,
+  "receiving_capability_filter_limitation_unchanged": true,
+  "receiving_public_profiles_or_model_inference_checked": false,
+  "model_calls": 0,
+  "remote_calls": 0,
+  "GPU_calls": 0,
+  "inference_queued": false,
+  "completed_utc": "2026-11-11T14:23:22.631451+00:00",
+  "source_verification_receipt_sha256": "789f9d967582efa59051084f2ae54d5d1101b85db6ce52d321d1c119ddfc4b69",
+  "R1_MVP_fixture_receipt_sha256": "98d4674fcef4e541ce898dc6c9c1b2e140dc8832b82b6baf8cd28a6f6c7ea55f",
+  "R1_MVP_fixture": {
+    "candidate": "V47_R1_plus_combined_request_and_tool_compatibility",
+    "checked_utc": "2026-11-11T14:21:13.213174+00:00",
+    "argv": [
+      "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+      "-B",
+      "-m",
+      "pytest",
+      "tests/test_plan_prompt.py::test_examples_file_is_mvp_only",
+      "-q",
+      "--tb=short",
+      "-p",
+      "no:cacheprovider",
+      "--basetemp",
+      "/home/pineapple/.cache/zaic26-tests/v47-R1-mvp-check",
+      "--junitxml",
+      "/home/pineapple/Desktop/projects/zaic26/research/v47-goal/R1-MVP-FIXTURE.xml"
+    ],
+    "cwd": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v47",
+    "exit_code": 1,
+    "tests": 1,
+    "failed": 1,
+    "passed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "expected_historical_R1_MVP_fixture_failure": true,
+    "reason": "The unchanged historical fixture validates every corpus plan against the MVP-only ENABLED_MEASURES set. R1 row238 intentionally demonstrates extended customer_pays; actual candidate extended_tools=true. This fixture was not rewritten or waived.",
+    "whole_R1_archive_full_suite_green": false,
+    "main_R0_full_passed": 3833,
+    "main_R0_examples": 238,
+    "archive_R1_examples": 256,
+    "log_sha256": "d0fb86c0cbae5e13ec900cfc69921e2791abbcb461f5abc982d570c70de88d3f",
+    "junit_sha256": "32d3aa7c25c68f1d6a548adedb8f9fcec835d3c5b58c93a33f65d87599c54132",
+    "frozen_source_or_test_files_modified": false,
+    "model_calls": 0,
+    "remote_calls": 0
+  },
+  "limits": [
+    "The3833passed main full suite used R0 with238 rows. The archive keeps R1 with256 rows, so the whole R1 archive is not full-suite green.",
+    "The unchanged historical MVP-only test was run against frozen V47 and failed as expected on extended customer_pays; test/schema/config were not weakened.",
+    "The code-only archive omits external train/public datasets and has not been prepared or model-evaluated.",
+    "Root alone decides whether to launch after the V46 full score; no inference is queued."
+  ],
+  "status": "source_freeze_verified_with_main_R0_full_receipt_and_documented_R1_MVP_fixture_failure_pending_root_decision",
+  "V46_base_unchanged": true,
+  "main_source_and_tests_unchanged_after_final_suite": true
+}

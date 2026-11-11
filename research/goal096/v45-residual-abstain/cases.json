@@ -1,0 +1,651 @@
+{
+  "policy": "DIAGNOSTIC ONLY. Public reference inspected only for correctness audit. No training/retrieval/alias targets.",
+  "category_counts": {
+    "original-request drift/validation": 6,
+    "missing source": 7,
+    "decoding/tool representation": 9,
+    "unsupported question": 5,
+    "ambiguous literal identity": 8
+  },
+  "cases": [
+    {
+      "id": "q_052834325528",
+      "business_id": "dev_006",
+      "question": "10/25 doanh thu ca chieu hon hay kem ca sang may %?",
+      "reference_type": "percent",
+      "category": "original-request drift/validation",
+      "earliest_failure": "All six plans misread month/year 10/25 as day 2025-10-25; deterministic intent correctly rejects.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Month period plus pct_vs executes; expose expected typed period in repair without treating prior plan as evidence.",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "replay_result": {
+        "type": "percent",
+        "answer": 54.36
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_1bd68f25b288",
+      "business_id": "dev_005",
+      "question": "Tiệm mình thường đông khách nhất dào mấy giờ z?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "order_time unknown: raw_order_date_may_include_clock_values",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Native date TEXT/population facts are verified, but the absence upgrade is withheld: other text roles lack whole-source closure. Revised helper rejects clock language, free prose, undeclared cells, populated preheaders and unmapped sheets; current native replay remains unknown."
+    },
+    {
+      "id": "q_1d7f8fb3a5df",
+      "business_id": "dev_013",
+      "question": "Tháng 8/2025 khách ở Trường Chinh mua nhiều tiềng hơn hay khách ở Lạc Long Quân?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "customer_address never requested: grammar requires ở đường; original says ở Trường Chinh / ở Lạc Long Quân",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Inventory has zero opaque blockers. Bind positive address comparison request independently from source entity masking; names alone are insufficient."
+    },
+    {
+      "id": "q_29efb04a938b",
+      "business_id": "dev_006",
+      "question": "Khach nu 5-2025 dong gop may phan tram tong doanh thu?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "customer_gender unknown: opaque_or_free_text_columns despite NamNu all blank",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "82 unrelated opaque POS columns require typed schema closure. Do not skip them on lexical irrelevance; names/address/notes may embed facts."
+    },
+    {
+      "id": "q_32733a8ce625",
+      "business_id": "dev_012",
+      "question": "10/2025 dòng xe mô đem lại nhiều tiền sửa nhất?",
+      "reference_type": "string",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Native model aliases remain fragmented: plain model grouping yields LEAD despite Wave Alpha/Alpha/Wave α source variants; one sampled plan additionally invents pct_change.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Reject invented compare, then address fragmented model identities: plain model grouping gives LEAD, reference expects Wave Alpha even on fresh SEM36. Need source-supported model family normalization, not only prompt repair.",
+      "plan": {
+        "type": "string",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "by": "model",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      "replay_result": {
+        "type": "string",
+        "answer": "LEAD"
+      },
+      "source_only_diagnostic_matches_reference": false
+    },
+    {
+      "id": "q_35b891c4eebe",
+      "business_id": "dev_012",
+      "question": "Trong tháng 3/2026, ai là thợ nhiệt tình nhất?",
+      "reference_type": "unanswerable",
+      "category": "unsupported question",
+      "earliest_failure": "staff_rating unknown: documented_fact_or_mixed_content from Xe description ghi chung một ô",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Need complete mixed vehicle/plate decomposition, closed job vocabulary and warranty-note grammar; known parser capabilities may provide proof. Roster/staff/commission cannot substitute rating."
+    },
+    {
+      "id": "q_393d0d4ee0e2",
+      "business_id": "dev_007",
+      "question": "Bữa qua bán ra được nhiêu lon vậy?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Target-unit conversion applied to whole inventory instead of selecting requested can cohort; sole base_unit sample succeeds.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Expose source unit cohort versus conversion distinction; base_unit=lon executes and original scope passes.",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "args": {
+          "base_unit": "lon"
+        },
+        "period": {
+          "kind": "yesterday"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 81
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_3b20bc6d6427",
+      "business_id": "dev_001",
+      "question": "Lạc rang muối 200g lên giá 21.000đ từ ngày 01/09/2025; so 30 ngày kể từ ngày tăng giá với 30 ngày ngay trước, số gói bán ra tăng hay giảm bao nhiêu phần trăm?",
+      "reference_type": "percent",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_408c2137f088",
+      "business_id": "dev_014",
+      "question": "02/2026 mặt hàng nào lời nhiều nhất z?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "gross_profit requires cost; executor knows cost absent but source fact vocabulary has no cost and original lời is not bound",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Introduce source-role dependency absence contract for profit only after full original-request binding; sales revenue/payable/trade-in prices cannot prove inventory cost."
+    },
+    {
+      "id": "q_4c24acd737a8",
+      "business_id": "dev_014",
+      "question": "Đơn bán 02/2026, trừ tiền bớt với tiền máy cũ thu lại rồi, khách phải trả tổng cộng bao nhiêu vậy?",
+      "reference_type": "number",
+      "category": "original-request drift/validation",
+      "earliest_failure": "Revenue plan competes with customer_pays; deterministic measure remains unknown despite explicit discount/trade-in wording.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Source payable column after both offsets is documented; bind customer_pays with evidence and reject revenue drift.",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 1706335000
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_4e280a1755de",
+      "business_id": "dev_012",
+      "question": "Lượt xe sửa điện tháng 8/25 bnhiu?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Native exact job alias map fragments source phrases before query planning; electrical_repair excludes làm điện. Raw điện plan then fails canonical source scope.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Canonical key passes scope but yields6 vs25 even on fresh SEM36. Exact sparse job aliases fragment equivalent native phrases. Need generic independent-corpus job normalization with source-wide coverage proof.",
+      "plan": {
+        "type": "number",
+        "measure": "order_count",
+        "where": [
+          {
+            "field": "job",
+            "value": "electrical_repair"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 6
+      },
+      "source_only_diagnostic_matches_reference": false
+    },
+    {
+      "id": "q_4f77d67fdf9c",
+      "business_id": "dev_001",
+      "question": "T11/2025 bao nhieu ngay doanh thu tu 9.500.000d tro lne?",
+      "reference_type": "number",
+      "category": "original-request drift/validation",
+      "earliest_failure": "Missing pick.output=count returns first daily money; alternate plan reverses gte to lte; intent output/predicate unknown.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Bind group cardinality and comparator from original request; count plan executes.",
+      "plan": {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9500000
+        },
+        "pick": {
+          "output": "count"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 13
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_5160c511711f",
+      "business_id": "dev_008",
+      "question": "Tiền bán Đậu phụ rán giòn tháng 10/2025 là bao nhiêu?",
+      "reference_type": "number",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_56ffb6b638d7",
+      "business_id": "dev_008",
+      "question": "Má lợn nướng nước mắm đổi giá từ 99.000đ lên 104.000đ vào ngày 15/04/2026. 30 ngày kể từ ngày đó bán được nhiều hay ít hơn 30 ngày liền trước bao nhiêu %, tính theo đĩa?",
+      "reference_type": "percent",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_5971d8343cc7",
+      "business_id": "dev_008",
+      "question": "Tháng 9/2025 Cháo ngao bán được mấy nồi?",
+      "reference_type": "number",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_611bf24dd2f9",
+      "business_id": "dev_006",
+      "question": "Xem giúp mình tháng 11/2025, nhà cung cấp uy tín của cửa hàng là ai?",
+      "reference_type": "unanswerable",
+      "category": "unsupported question",
+      "earliest_failure": "supplier_rating unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "POS source has no rating field but complete unrelated-column closure remains unproved. Supplier identity/import volume cannot substitute uy tín."
+    },
+    {
+      "id": "q_62010007db00",
+      "business_id": "dev_003",
+      "question": "Dthu th4, th5, th6 mỗi tháng được nhiêu z?",
+      "reference_type": "list",
+      "category": "original-request drift/validation",
+      "earliest_failure": "th4/th5/th6 misread as weekdays; intent correctly requires ordered monthly scalar items; repairs ignore that contract.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Existing deterministic ordered-clause contract already specifies three executable monthly revenue leaves.",
+      "plan": {
+        "type": "list",
+        "items": [
+          {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-04"
+            }
+          },
+          {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-05"
+            }
+          },
+          {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            }
+          }
+        ]
+      },
+      "replay_result": {
+        "type": "list",
+        "answer": [
+          256904000,
+          276590900,
+          263459400
+        ]
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_6d42e3d7b79b",
+      "business_id": "dev_014",
+      "question": "Den het ngay 01/06/2026, khach con chua dong bao nhieu tien thuoc cac ky gop da qua han?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "One correct overdue-instalment plan; six of seven remaining attempts truncated, so quorum unmet.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Correct plan and native capability exist; structured canonical tool plan generation evidence needed before any decoding-budget change.",
+      "plan": {
+        "type": "number",
+        "measure": "instalments_overdue",
+        "period": {
+          "kind": "until",
+          "date": "2026-06-01"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 40200000
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_6e929cf36203",
+      "business_id": "dev_003",
+      "question": "Khách trung thực nhất tháng 10/2025 là ai?",
+      "reference_type": "unanswerable",
+      "category": "unsupported question",
+      "earliest_failure": "customer_rating unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "42 broad raw blockers include malformed status/clock/quantity types and expense note thưởng Tết. Require typed closure; purchase days cannot substitute honesty."
+    },
+    {
+      "id": "q_78b9ca050ca1",
+      "business_id": "dev_014",
+      "question": "Th này khách phải trả tiệm tổng cộng bnhiu, xau khi trừ tiền bớt và tiền thu máy cũ?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "All six attempts truncated before JSON; no executor failure.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Source customer_pays this_month executes; compact operation representation and typed constraints are justified, more tokens alone untested.",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "this_month"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 1564120000
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_7c6452fd1c4b",
+      "business_id": "dev_014",
+      "question": "Tiem co bao nhieu khach o duong Nguyen Van Linh?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "customer_address unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "38 ledger blockers include ordinal notes STT N, customer+phone, combined IMEI, equipment faults. Reuse existing complete ledger decoders to certify all cells; a parsed catalog alone is insufficient."
+    },
+    {
+      "id": "q_9ee4a6de0ca1",
+      "business_id": "dev_011",
+      "question": "Tháng 1/2026 tiệm bán Kệ điện thoại để bàn được bao nhiêu tiền?",
+      "reference_type": "number",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_a897b21c864d",
+      "business_id": "dev_003",
+      "question": "T9/2025 có mấy đơn khách trả lại vì gọi nhầm món?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "return_reason unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "42 blockers as customer_rating; order returned status exists but requested causal reason does not. Closed status-only grammar may prove this only with other columns closed."
+    },
+    {
+      "id": "q_a8d7ce013c6d",
+      "business_id": "dev_014",
+      "question": "Hết ngày 26/11/2025 tiền chậm góp của khách trả góp tổng cộng bnhiu?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Correct overdue plan appears only after two truncated attempts; six later attempts truncated; quorum unmet.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Native instalments_overdue until cutoff executes and passes source/intent.",
+      "plan": {
+        "type": "number",
+        "measure": "instalments_overdue",
+        "period": {
+          "kind": "until",
+          "date": "2025-11-26"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 28600000
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_af96aaf1f4e2",
+      "business_id": "dev_004",
+      "question": "Tính tới hnay, có mấy đơn bán chịu ghi ngày phải trả trong th2/2026?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "One correct due-date-filter plan; six later attempts truncated; quorum unmet.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Due-date filters plus until as_of executes; typed order-terms tool surface is sufficient.",
+      "plan": {
+        "type": "number",
+        "measure": "order_count",
+        "where": [
+          {
+            "field": "due_date",
+            "op": "gte",
+            "value": "2026-02-01"
+          },
+          {
+            "field": "due_date",
+            "op": "lte",
+            "value": "2026-02-28"
+          }
+        ],
+        "period": {
+          "kind": "until",
+          "date": "2026-01-05"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 35
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_b01bee67cde2",
+      "business_id": "dev_006",
+      "question": "Hết ngày hôm nay tiệm đang đứt hàng mấy mặt hàng?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Unsupported claim then invented base_unit/per_day; repair loses count output and is correctly rejected.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Native stock by item having zero pick count executes; no unit argument required.",
+      "plan": {
+        "type": "number",
+        "measure": "stock",
+        "period": {
+          "kind": "today"
+        },
+        "by": "item",
+        "having": {
+          "op": "eq",
+          "value": 0
+        },
+        "pick": {
+          "output": "count"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 1
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_b5e65648c9dc",
+      "business_id": "dev_003",
+      "question": "Th5/2026 khách huỷ đơn chủ yếu vì sao z?",
+      "reference_type": "unanswerable",
+      "category": "missing source",
+      "earliest_failure": "cancellation_reason unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Same 42 raw blockers. Cancelled status is present; cancellation reason cannot be inferred from status."
+    },
+    {
+      "id": "q_bfbe25641230",
+      "business_id": "dev_003",
+      "question": "06/2026 khach tra bot no mua chiu duoc bnhiu tien?",
+      "reference_type": "number",
+      "category": "original-request drift/validation",
+      "earliest_failure": "Debt collection operation competes with returned-order revenue and credit-sale revenue; deterministic measure unknown.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "README payment ledger binds debt_collected; require movement direction and ledger roles in intent.",
+      "plan": {
+        "type": "number",
+        "measure": "debt_collected",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 3100314
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_c38425d8aec8",
+      "business_id": "dev_012",
+      "question": "Tháng ni bnhiu phiếu sửa có vá ruột xe rứa?",
+      "reference_type": "number",
+      "category": "decoding/tool representation",
+      "earliest_failure": "Native job alias map splits vá ruột, vá xe and vá into separate cohorts before planning; raw vá ruột xe is then rejected by scope.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Canonical tube_patch passes scope but yields29 vs98 even on fresh SEM36. Existing job aliases fragment native variants; canonical key exposure alone is insufficient.",
+      "plan": {
+        "type": "number",
+        "measure": "order_count",
+        "where": [
+          {
+            "field": "job",
+            "value": "tube_patch"
+          }
+        ],
+        "period": {
+          "kind": "this_month"
+        }
+      },
+      "replay_result": {
+        "type": "number",
+        "answer": 29
+      },
+      "source_only_diagnostic_matches_reference": false
+    },
+    {
+      "id": "q_cfa36137a14a",
+      "business_id": "dev_006",
+      "question": "Th4 dthu khách nhóm thân thiết chiếm mấy phần trăm dthu cả tiệm z?",
+      "reference_type": "percent",
+      "category": "original-request drift/validation",
+      "earliest_failure": "Th4 remains unknown; all/April/current-month plans all execute and disagree.",
+      "handwritten_plan_executable": "yes: frozen V45 executor and source-only SEM35; original scope and intent have no contradiction",
+      "generic_fix": "Bind abbreviated month with rulebook year policy; April source plan executes.",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "where": [
+          {
+            "field": "customer_group",
+            "value": "thân thiết"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "compare": {
+          "kind": "share"
+        }
+      },
+      "replay_result": {
+        "type": "percent",
+        "answer": 16.57
+      },
+      "source_only_diagnostic_matches_reference": true
+    },
+    {
+      "id": "q_d27e2e7a44a6",
+      "business_id": "dev_010",
+      "question": "Tháng 1/2026 bán Hoa quả nghiền HiPPiS Organic 100g được bao nhiêu tiền?",
+      "reference_type": "number",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_e2e4e0639619",
+      "business_id": "dev_007",
+      "question": "Trong tháng 11/2025, sản phẩm nào ngon nhất?",
+      "reference_type": "unanswerable",
+      "category": "unsupported question",
+      "earliest_failure": "item_rating unknown: opaque_or_free_text_columns caused solely by supplemental catalog lookup error values",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "Native source is CSV literal #VALUE!/#N/A in an undocumented supplemental column, without typed error metadata. V1 lexical closure is rejected; retain unknown absent a stronger source contract."
+    },
+    {
+      "id": "q_f963e5fc774c",
+      "business_id": "dev_004",
+      "question": "Cát xây trát lên 315.000đ từ ngày 22/06/2025, số m3 bán trong 14 ngày kể từ hôm đó tăng hay giảm mấy % so với 14 ngày trước đó?",
+      "reference_type": "percent",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_f9c2f8a2a73e",
+      "business_id": "dev_008",
+      "question": "Tháng 10/2025 bán Canh chua cá tràu được bao nhiêu tiền?",
+      "reference_type": "number",
+      "category": "ambiguous literal identity",
+      "earliest_failure": "Literal item is absent from catalog and recorded aliases; deterministic entity remains unknown; repair stops unsupported",
+      "handwritten_plan_executable": "literal plan fails; engine support exists once identity is independently proved",
+      "generic_fix": "Source has plausible differently named item, but identity equality is not source-proved. Generic language grounding with independent corpus evidence may help; never add this diagnostic pair as business-specific synonym or infer absence from no-match."
+    },
+    {
+      "id": "q_fa1084dc1d3f",
+      "business_id": "dev_006",
+      "question": "Bà bầu dùng Acemuc Kids 200mg hộp 30 gói được không?",
+      "reference_type": "unanswerable",
+      "category": "unsupported question",
+      "earliest_failure": "medical_suitability unknown: opaque_or_free_text_columns",
+      "handwritten_plan_executable": "no quantitative plan; correct unanswerable needs source absence certificate currently unavailable",
+      "generic_fix": "82 POS blockers. Recorded ingredients and prescription flag cannot establish pregnancy suitability; need closed complete source contract, never external medical inference."
+    }
+  ]
+}

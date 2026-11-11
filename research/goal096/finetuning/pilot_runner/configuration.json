@@ -1,0 +1,44 @@
+{
+  "status": "preflight_configuration_template_not_enabled",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "architecture": "Gemma4UnifiedForConditionalGeneration",
+  "base_parameters": 11959730176,
+  "target_modules": "^model\\.language_model\\.layers\\.\\d+\\.self_attn\\.(q_proj|v_proj)$",
+  "rank": 8,
+  "alpha": 16,
+  "dropout": 0,
+  "trainable_parameters_full_base": 5193728,
+  "seed": 20261111,
+  "optimizer": "AdamW",
+  "lr": 0.0001,
+  "weight_decay": 0,
+  "gradient_accumulation": 8,
+  "microbatch": 1,
+  "epochs": 1,
+  "max_length": 16384,
+  "dtype": "BF16 after actual GPU preflight only",
+  "gradient_checkpointing": {
+    "use_reentrant": false
+  },
+  "thinking": true,
+  "candidate_source_freeze_sha256": "7d606d3cb2e398e3259d17a26690b078cc48bf37da1da82f0dbacb10e20a7345",
+  "retrieval_pool_sha256": "cc4e271727e78cfb529a7e13a6914aaf5f1cbf15804923d78bdbcdbb3a988a7a",
+  "tokenizer": {
+    "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+    "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+    "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "dataset_manifest_sha256": null,
+  "model_files": null,
+  "source_files": null,
+  "pretrained_training_enabled": false,
+  "GPU_preflight_executed": false,
+  "required_before_real_use": "Current-source accepted-target replay,filtered153-context export,model/source/runtime manifests and parent model decision",
+  "context_portability": {
+    "local_duckdb": "2.0.0",
+    "observed_serving_duckdb": "1.5.4",
+    "transfer_format": "CSV/README/calendar or typed portable text;rebuild natively",
+    "binary_cache_reuse_allowed": false
+  }
+}

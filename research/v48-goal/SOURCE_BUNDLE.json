@@ -1,0 +1,53 @@
+{
+  "GPU_calls": 0,
+  "R0_MVP_fixture_passed": true,
+  "R0_focused_receipt_sha256": "08a1154c7c7ea6d856dea5f6ab8752df373078f2a6ae1581177a267a12bb1053",
+  "all58_source_payloads_match_main": true,
+  "archive": "research/v48-goal/v48-source-5f18c66a3738.tar.gz",
+  "archive_bytes": 669330,
+  "archive_independent_full_suite_rerun": false,
+  "archive_regular_files": 219,
+  "archive_sha256": "bc0ba93f746983d36570d420a872b8d81ec9125750d45ef810ac849c82733021",
+  "cache_version": 8,
+  "candidate": "V48_R0_combined_fixes",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "corpus_variant": "R0",
+  "created_utc": "2026-11-11T14:59:26.118793+00:00",
+  "data_version": "8:36",
+  "final_accuracy_measured": false,
+  "git_commit": "f3ce94815d3da5d65be6c4857e1fe0ed782186e5",
+  "inference_queued": false,
+  "main_R0_test_summary": {
+    "deselected": 1,
+    "errors": 0,
+    "failed": 0,
+    "passed": 3833,
+    "skipped": 8
+  },
+  "main_source_test_receipt_sha256": "e074e32d19cb3eedb7b5fff741ff36e164df63dc1dca68a1d4a283869a3c2e4e",
+  "model_calls": 0,
+  "network_calls": 0,
+  "payload_files": 218,
+  "production_changes_vs_V45": [
+    "src/plan/intent.py",
+    "src/plan/json_schema.py",
+    "src/plan/schema.py",
+    "src/plan/scope.py"
+  ],
+  "production_changes_vs_V46_R1": [
+    "src/plan/examples.jsonl",
+    "src/plan/intent.py",
+    "src/plan/json_schema.py",
+    "src/plan/schema.py",
+    "src/plan/scope.py"
+  ],
+  "production_files": 58,
+  "remote_calls": 0,
+  "runtime_preparation_executed": false,
+  "semantic_version": 36,
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "status": "source_freeze_and_archived_R0_focused_checks_verified_unmeasured",
+  "verification_sha256": "b8e7fffd55b120ed0b85023469ba44233c6c36ef15d7b6e12a7fbce417d92de7"
+}

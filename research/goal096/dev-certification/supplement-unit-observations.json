@@ -1,0 +1,110 @@
+[
+  {
+    "example_index": 29,
+    "source_file": "SoBanHang_2026.xlsx",
+    "sheet": "Thang 03 2026",
+    "selected_rows": 5370,
+    "selected_items": [
+      "Bạc xỉu (M)",
+      "Cappuccino (M)",
+      "Cold brew (M)",
+      "Cà phê muối (M)",
+      "Cà phê sữa (M)",
+      "Cà phê đen (M)",
+      "Hồng trà sữa (M)",
+      "Latte (M)",
+      "Matcha latte (M)",
+      "Nước ép cam (M)",
+      "Nước ép dưa hấu (M)",
+      "Sinh tố bơ (M)",
+      "Sinh tố xoài (M)",
+      "Soda chanh dây (M)",
+      "Sữa tươi trân châu đường đen (M)",
+      "Trà chanh (M)",
+      "Trà sữa trân châu (M)",
+      "Trà sữa ô long (M)",
+      "Trà vải (M)",
+      "Trà đào cam sả (M)",
+      "Đá xay cookie (M)"
+    ],
+    "source_unit_counts": {
+      "ly": 5370
+    }
+  },
+  {
+    "example_index": 30,
+    "source_file": "SoBanHang_1.xlsx",
+    "sheet": "Thang 05 2025",
+    "selected_rows": 4622,
+    "selected_items": [
+      "Bạc xỉu (M)",
+      "Cappuccino (M)",
+      "Cold brew (M)",
+      "Cà phê muối (M)",
+      "Cà phê sữa (M)",
+      "Cà phê đen (M)",
+      "Hồng trà sữa (M)",
+      "Latte (M)",
+      "Matcha latte (M)",
+      "Nước ép cam (M)",
+      "Nước ép dưa hấu (M)",
+      "Sinh tố bơ (M)",
+      "Sinh tố xoài (M)",
+      "Soda chanh dây (M)",
+      "Sữa tươi trân châu đường đen (M)",
+      "Trà chanh (M)",
+      "Trà sữa trân châu (M)",
+      "Trà sữa ô long (M)",
+      "Trà vải (M)",
+      "Trà đào cam sả (M)",
+      "Đá xay cookie (M)"
+    ],
+    "source_unit_counts": {
+      "ly": 4622
+    }
+  },
+  {
+    "example_index": 33,
+    "source_file": "SoBanHang_1.xlsx",
+    "sheet": "Thang 08 2025",
+    "selected_rows": 4987,
+    "selected_items": [
+      "Bạc xỉu (M)",
+      "Cappuccino (M)",
+      "Cold brew (M)",
+      "Cà phê muối (M)",
+      "Cà phê sữa (M)",
+      "Cà phê đen (M)",
+      "Hồng trà sữa (M)",
+      "Latte (M)",
+      "Matcha latte (M)",
+      "Nước ép cam (M)",
+      "Nước ép dưa hấu (M)",
+      "Sinh tố bơ (M)",
+      "Sinh tố xoài (M)",
+      "Soda chanh dây (M)",
+      "Sữa tươi trân châu đường đen (M)",
+      "Trà chanh (M)",
+      "Trà sữa trân châu (M)",
+      "Trà sữa ô long (M)",
+      "Trà vải (M)",
+      "Trà đào cam sả (M)",
+      "Đá xay cookie (M)"
+    ],
+    "source_unit_counts": {
+      "ly": 4987
+    }
+  },
+  {
+    "example_index": 34,
+    "source_file": "SoBanHang_2026.xlsx",
+    "sheet": "Thang 05 2026",
+    "selected_rows": 193,
+    "selected_items": [
+      "Trà sữa trân châu (L)"
+    ],
+    "source_unit_counts": {
+      "ly": 193
+    }
+  }
+]

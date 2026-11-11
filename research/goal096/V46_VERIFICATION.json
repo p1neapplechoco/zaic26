@@ -1,0 +1,386 @@
+{
+  "status": "full_public_independently_verified",
+  "candidate": "V46",
+  "run_id": "1655c23bf1290c9c98081154541b1ec031de1ee802fe736cb5513f7984f96186",
+  "all": {
+    "n": 1000,
+    "correct": 944,
+    "wrong": 23,
+    "abstain": 33,
+    "PA": 0.921
+  },
+  "goal_threshold": 0.96,
+  "goal_achieved": false,
+  "selected_as_best": false,
+  "best_measured": {
+    "candidate": "V45",
+    "public_PA": 0.931
+  },
+  "public_PA_delta_vs_best": -0.01,
+  "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+  "independent_score_sha256": "3ba58de46e102a1957190f930c03189d66a38f727663ade71f310b62469d9767",
+  "submission_sha256": "3761a439132660d9713a57a508ee634463eccd918916f126e06a4a193b98e0c6",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "terminal_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v46/checkpoints/466e7cfd81b34c3da876eec91b49d4d9",
+  "verification": {
+    "passed": true,
+    "run_id": "1655c23bf1290c9c98081154541b1ec031de1ee802fe736cb5513f7984f96186",
+    "manifest_sha256": "8e49e3298ecc87d0a98b1eeebe7f93c9ac420b1959c87a372c9379335719cde6",
+    "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "preflight_sha256": "e276dd7a0f682dcc945b78084588e3079e13a2a3d0e977bf994240d7e90e1fe4",
+    "terminal_file_pins": {
+      "attempt-records.jsonl": "9cb615895aef772cd82799a4aef206ad95c3d32ff655845528e5d5021337d944",
+      "evaluation-oracle-freeze.json": "39402ced4787b0359811b54ab074368dd9e441a82d1491b5185b3aef7df0ffec",
+      "evaluation.json": "a8aee18426b277e0489f0a933576a8d07dff6bdab61ff2c89fb377d0da03bc23",
+      "frozen-artifacts.after.json": "4bf481fc355ec933a8fd2260dcbead44ce28288cd6241cc29e4a586bef7bae91",
+      "frozen-artifacts.before.json": "1dfa47fb62426589616bc582864e959bbb8fd634712066e55d76b17a5e22af71",
+      "metrics.json": "ea800daec024e7502474d4c2b7c25a2a4fc6d94a51df4cacf54074f21ae4e33c",
+      "records.jsonl": "12e268664422179732e7b54b37668a536f5aa6f81384452cb12710558df84d9d",
+      "records.run.json": "8e49e3298ecc87d0a98b1eeebe7f93c9ac420b1959c87a372c9379335719cde6",
+      "submission.jsonl": "3761a439132660d9713a57a508ee634463eccd918916f126e06a4a193b98e0c6"
+    },
+    "reviewed_pins_sha256": "e44f8479d92ddce7dbc9b7a7a4f0811db9a7bc1684ff44c15d0594816a1fb69a",
+    "model": "gemma-43c9d014b231-43c9d014b231",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "source_payload_files_verified": 216,
+    "baseline_score_sha256": "8a147e9e4c4f3275f5e81a86dcb684b740fdaa404d988f274f4e64e90b2bc141",
+    "canonical_predictions_match_submission": true,
+    "frozen_inputs_unchanged": true,
+    "no_infra": true,
+    "baseline_V26": {
+      "n": 1000,
+      "correct": 911,
+      "wrong": 36,
+      "abstain": 53,
+      "PA": 0.875
+    },
+    "PA_delta_vs_V26": 0.046,
+    "changed_scores": [
+      {
+        "id": "q_014cdcc1da6e",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_0b854610073b",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_1019063a351e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_15711c61bb0d",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_16e72d67a5f4",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_1f7113a48e4b",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_35b891c4eebe",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_393267cfdee1",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_39abf982c56e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3a9665052018",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3ac94b30991c",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_3e30ac2f9cc9",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3fb7bbc8ec8a",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_4162fa76a222",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_4b3bc2d8b207",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_4e280a1755de",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_4e3c77d294d3",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_4f77d67fdf9c",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_59b28582f30e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_59f27903845e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_5bfa542cd172",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_5df03c21af61",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_603c21ebef86",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_605c59254c52",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_611bf24dd2f9",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_650a53225054",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6b3e51830db0",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6bf3c6b59786",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6d42e3d7b79b",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6e929cf36203",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_701bf339bd9e",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_735ea0888aab",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_763243ad81fd",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_76bdadbeb802",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_76edb5c73d98",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_7826ef06d11c",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_78b9ca050ca1",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_792e1070baaf",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_7d236c308111",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_86a32a09633a",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_8a85aa9be5ef",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_8ce765944937",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_8db0ee0aa5d1",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_94f634ace6b1",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_95aa9007198f",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_9eddae22a244",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_a18fefbb07ad",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_b33016c0dd71",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_ba2c318fc2be",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_baa735ba5e5f",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_bfbe25641230",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_c38425d8aec8",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_cf2c969d8471",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_d08785ea5577",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_d3ed369d528c",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_d99e832f3190",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_db00aee1a23d",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_e2e4e0639619",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_e36c0b269181",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_e4fc0d18d409",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_edce3c50d4f7",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_f3a93a869037",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_fbe115817066",
+        "old_score": -1,
+        "score": 1
+      }
+    ]
+  },
+  "train_performance": "V46 full train unmeasured; V38 .935 is a separate baseline.",
+  "interpretation": "R1 synthetic-pilot improvement did not transfer; retain V45/R0 baseline.",
+  "comparability_limits": [
+    "New pod GPU driver and unconstrained batching differ from V45.",
+    "Prepared byte differences are being audited separately.",
+    "Owner-checked reference lacks official accepted-alias sets."
+  ],
+  "submission_attempts": 0
+}

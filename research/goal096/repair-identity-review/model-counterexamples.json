@@ -1,0 +1,299 @@
+{
+  "purpose": "Source-independent identity-policy counterexamples; not question/answer teaching rows.",
+  "checked_cases": 11,
+  "receipts": [
+    {
+      "case": "permitted_initialism",
+      "synthetic_observations": [
+        [
+          "SL",
+          "59A-111.11"
+        ],
+        [
+          "SL",
+          "59B-222.22"
+        ],
+        [
+          "Sky Lark",
+          "59A-111.11"
+        ],
+        [
+          "Sky Lark",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "SL": "Sky Lark",
+        "Sky Lark": "Sky Lark"
+      },
+      "witnessed_alias_count": 1
+    },
+    {
+      "case": "displacements",
+      "synthetic_observations": [
+        [
+          "Nova 125",
+          "59A-111.11"
+        ],
+        [
+          "Nova 125",
+          "59B-222.22"
+        ],
+        [
+          "Nova 150",
+          "59A-111.11"
+        ],
+        [
+          "Nova 150",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Nova 125": "Nova 125",
+        "Nova 150": "Nova 150"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "missing_displacement",
+      "synthetic_observations": [
+        [
+          "Nova",
+          "59A-111.11"
+        ],
+        [
+          "Nova",
+          "59B-222.22"
+        ],
+        [
+          "Nova 125",
+          "59A-111.11"
+        ],
+        [
+          "Nova 125",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Nova": "Nova",
+        "Nova 125": "Nova 125"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "letter_suffix",
+      "synthetic_observations": [
+        [
+          "Nova",
+          "59A-111.11"
+        ],
+        [
+          "Nova",
+          "59B-222.22"
+        ],
+        [
+          "Nova X",
+          "59A-111.11"
+        ],
+        [
+          "Nova X",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Nova": "Nova",
+        "Nova X": "Nova X"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "word_suffix",
+      "synthetic_observations": [
+        [
+          "Nova",
+          "59A-111.11"
+        ],
+        [
+          "Nova",
+          "59B-222.22"
+        ],
+        [
+          "Nova Sport",
+          "59A-111.11"
+        ],
+        [
+          "Nova Sport",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Nova": "Nova",
+        "Nova Sport": "Nova Sport"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "symbol_spelling",
+      "synthetic_observations": [
+        [
+          "Nova α",
+          "59A-111.11"
+        ],
+        [
+          "Nova α",
+          "59B-222.22"
+        ],
+        [
+          "Nova Alpha",
+          "59A-111.11"
+        ],
+        [
+          "Nova Alpha",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Nova α": "Nova α",
+        "Nova Alpha": "Nova Alpha"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "ambiguous_short_token",
+      "synthetic_observations": [
+        [
+          "SL",
+          "59A-111.11"
+        ],
+        [
+          "SL",
+          "59B-222.22"
+        ],
+        [
+          "Sky Lark",
+          "59A-111.11"
+        ],
+        [
+          "Sky Lark",
+          "59B-222.22"
+        ],
+        [
+          "Silver Line",
+          "59A-111.11"
+        ],
+        [
+          "Silver Line",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "SL": "SL",
+        "Sky Lark": "Sky Lark",
+        "Silver Line": "Silver Line"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "reused_plates_unrelated",
+      "synthetic_observations": [
+        [
+          "Cedar",
+          "59A-111.11"
+        ],
+        [
+          "Cedar",
+          "59B-222.22"
+        ],
+        [
+          "Orchid",
+          "59A-111.11"
+        ],
+        [
+          "Orchid",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Cedar": "Cedar",
+        "Orchid": "Orchid"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "third_model_counterevidence",
+      "synthetic_observations": [
+        [
+          "SL",
+          "59A-111.11"
+        ],
+        [
+          "SL",
+          "59B-222.22"
+        ],
+        [
+          "Sky Lark",
+          "59A-111.11"
+        ],
+        [
+          "Sky Lark",
+          "59B-222.22"
+        ],
+        [
+          "Orchid",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "SL": "SL",
+        "Sky Lark": "Sky Lark",
+        "Orchid": "Orchid"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "single_plate_not_repetition",
+      "synthetic_observations": [
+        [
+          "SL",
+          "59A-111.11"
+        ],
+        [
+          "Sky Lark",
+          "59A-111.11"
+        ]
+      ],
+      "aliases": {
+        "SL": "SL",
+        "Sky Lark": "Sky Lark"
+      },
+      "witnessed_alias_count": 0
+    },
+    {
+      "case": "transitive_reused_plate_bridge",
+      "synthetic_observations": [
+        [
+          "Cedar",
+          "59A-111.11"
+        ],
+        [
+          "Nova",
+          "59A-111.11"
+        ],
+        [
+          "Nova",
+          "59B-222.22"
+        ],
+        [
+          "Orchid",
+          "59B-222.22"
+        ]
+      ],
+      "aliases": {
+        "Cedar": "Cedar",
+        "Nova": "Nova",
+        "Orchid": "Orchid"
+      },
+      "witnessed_alias_count": 0
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "source": "data/public_test/rulebook.md:116",
+  "rulebook_sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+  "row_sha256": "53a8adbe0967bc3f630678b63c6d49fbe5acc38af033f1fd7af1906d3f8fab86",
+  "row": "| Việc ghi trong ô Làm gì | lượt xe có làm một việc = phiếu có việc đó, tính một lượt. `Nhớt` ghi trơn là nhớt máy, không phải nhớt láp; `ruột` ghi trơn là thay ruột mới, không phải vá. **Sửa điện** không gồm thay bóng đèn, thay ắc quy. **Phiếu bảo hành** **không** tính là lượt làm việc đó |",
+  "authorized_bare_actions": {
+    "nhot": "engine_oil",
+    "ruot": "tube_replace"
+  }
+}

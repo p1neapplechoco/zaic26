@@ -1,0 +1,200 @@
+[
+  {
+    "id": "q_e2e4e0639619",
+    "certificate": {
+      "fact": "item_rating",
+      "question_evidence": [
+        {
+          "source": "question",
+          "start": 21,
+          "end": 43,
+          "text": "sản phẩm nào ngon nhất"
+        }
+      ],
+      "source_evidence": [
+        {
+          "source": "raw_inventory",
+          "table": "chi_tiet_hoa_don",
+          "rows": 121067,
+          "columns": [
+            "Bàn",
+            "Thành tiền",
+            "Nhóm khách hàng",
+            "Mặt hàng",
+            "Khu vực",
+            "Nguồn",
+            "Nội dung",
+            "Giờ bán",
+            "Giới tính",
+            "No.",
+            "Ngày giao dịch",
+            "Tiến độ",
+            "Trạng thái HĐĐT",
+            "Mã vạch",
+            "Khách trả",
+            "Họ tên khách",
+            "Mã khách mua",
+            "Còn nợ",
+            "Tiền giảm",
+            "Mã bill",
+            "Số khách",
+            "Sluong",
+            "Nhân viên bán",
+            "Phone",
+            "Tổng tiền hàng",
+            "Giảm giá HĐ",
+            "Addr",
+            "Phân loại",
+            "Số lượng lẻ",
+            "Đơn giá (đ)"
+          ],
+          "nonblank": {
+            "Bàn": 108841,
+            "Thành tiền": 121067,
+            "Nhóm khách hàng": 71217,
+            "Mặt hàng": 120451,
+            "Khu vực": 108841,
+            "Nguồn": 120451,
+            "Nội dung": 0,
+            "Giờ bán": 120451,
+            "Giới tính": 0,
+            "No.": 120451,
+            "Ngày giao dịch": 120451,
+            "Tiến độ": 120451,
+            "Trạng thái HĐĐT": 0,
+            "Mã vạch": 120451,
+            "Khách trả": 120451,
+            "Họ tên khách": 121067,
+            "Mã khách mua": 71217,
+            "Còn nợ": 120451,
+            "Tiền giảm": 120451,
+            "Mã bill": 120451,
+            "Số khách": 108841,
+            "Sluong": 120451,
+            "Nhân viên bán": 120451,
+            "Phone": 71217,
+            "Tổng tiền hàng": 120451,
+            "Giảm giá HĐ": 120451,
+            "Addr": 71217,
+            "Phân loại": 120451,
+            "Số lượng lẻ": 120451,
+            "Đơn giá (đ)": 120451
+          },
+          "identities": [
+            {
+              "extracted": "chi_tiet_hoa_don.csv",
+              "declared": "chi_tiet_hoa_don.csv",
+              "identity": "chi_tiet_hoa_don.csv",
+              "transform": "exact"
+            }
+          ]
+        },
+        {
+          "source": "raw_inventory",
+          "table": "chi_tiet_nhap_hang",
+          "rows": 1731,
+          "columns": [
+            "Mã NCC",
+            "Tổng tiền phiếu",
+            "SL nhập",
+            "Hàng hóa",
+            "STT",
+            "ĐVT nhập",
+            "Mã hàng bán",
+            "Giá nhập",
+            "Note",
+            "Ngày nhập",
+            "Thành tiền",
+            "Mã phiếu nhập",
+            "Trạng thái phiếu"
+          ],
+          "nonblank": {
+            "Mã NCC": 1731,
+            "Tổng tiền phiếu": 1731,
+            "SL nhập": 1731,
+            "Hàng hóa": 1731,
+            "STT": 1731,
+            "ĐVT nhập": 1731,
+            "Mã hàng bán": 1731,
+            "Giá nhập": 1731,
+            "Note": 60,
+            "Ngày nhập": 1731,
+            "Thành tiền": 1731,
+            "Mã phiếu nhập": 1731,
+            "Trạng thái phiếu": 1731
+          },
+          "identities": [
+            {
+              "extracted": "chi_tiet_nhap_hang.csv",
+              "declared": "chi_tiet_nhap_hang.csv",
+              "identity": "chi_tiet_nhap_hang.csv",
+              "transform": "exact"
+            }
+          ]
+        },
+        {
+          "source": "raw_inventory",
+          "table": "danh_muc_hang",
+          "rows": 61,
+          "columns": [
+            "Tra cứu thông tin bổ sung",
+            "Đang kinh doanh",
+            "ĐVT",
+            "Giá vốn",
+            "Hàng bán",
+            "Nhóm",
+            "Giá",
+            "Tồn cuối",
+            "Mã SKU"
+          ],
+          "nonblank": {
+            "Tra cứu thông tin bổ sung": 7,
+            "Đang kinh doanh": 61,
+            "ĐVT": 61,
+            "Giá vốn": 61,
+            "Hàng bán": 61,
+            "Nhóm": 61,
+            "Giá": 61,
+            "Tồn cuối": 60,
+            "Mã SKU": 61
+          },
+          "identities": [
+            {
+              "extracted": "danh_muc_hang.csv",
+              "declared": "danh_muc_hang.csv",
+              "identity": "danh_muc_hang.csv",
+              "transform": "exact"
+            }
+          ]
+        },
+        {
+          "source": "closed_note_domain",
+          "table": "chi_tiet_nhap_hang",
+          "column": "Note",
+          "distinct": 1,
+          "sha256": "9f968772c9ddfb4130662cec7641aee569351826a8626537fe53a59907a05a40",
+          "contract": "declared import ledger; opening-inventory annotation only",
+          "README_columns": [
+            {
+              "file": "chi_tiet_nhap_hang.csv",
+              "sheet": null,
+              "column": "Note",
+              "description": "ghi chú"
+            }
+          ]
+        }
+      ],
+      "decision": "unknown",
+      "reason": "opaque_or_free_text_columns",
+      "question_matches": true,
+      "request_evidence": [
+        {
+          "source": "question",
+          "start": 21,
+          "end": 43,
+          "text": "sản phẩm nào ngon nhất"
+        }
+      ]
+    }
+  }
+]

@@ -10,33 +10,73 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "V45 selected as measured public best; controlled synthetic-example experiment remains unmeasured",
+  "next_evaluation": "Fresh V48 all1000 R0 plus4testedfixes running; fullscorepending",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V45_full_public_independently_verified_below_goal",
-  "updated_utc": "2026-11-11T12:33:14.746624+00:00",
-  "running_evaluation": null,
+  "status": "V48_full_public_running_with_automatic_checkpoints",
+  "updated_utc": "2026-11-11T15:08:40.120409+00:00",
+  "running_evaluation": {
+    "pid": 23286,
+    "pgid": 23286,
+    "start_ticks": 741890,
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "/marimo/zaic26-v48/research/v48-goal/full_public.py",
+      "--root",
+      "/marimo/zaic26-v48",
+      "--parent",
+      "/marimo/zaic26-v48",
+      "--work",
+      "/marimo/zaic26-v48/local/v48-goal/public",
+      "--out",
+      "/marimo/zaic26-v6/outputs/v48-goal/full-public-v48",
+      "--workers",
+      "32",
+      "--server-max-num-seqs",
+      "48",
+      "--infra-retries",
+      "2"
+    ],
+    "started_utc": "2026-11-11T15:07:14.988806+00:00",
+    "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+    "preflight_sha256": "3ea2c9732476e94acc00413293873e87caded80b3511ffd5d39b8c14f6842c9d",
+    "workers": 32,
+    "expected_questions": 1000,
+    "candidate_status": "experimental_not_selected",
+    "treatment": "R0plus4generic_request_and_schema_fixes",
+    "source_contexts": "warm byte-identical copy of all56 V46 native contexts; exact97rawpins, llm0",
+    "control_config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "comparability_limit": "New pod driver595.71.05 vs580.178.04; pinned model,source,config and key packages match; batching not controlled",
+    "prior_best_public_PA": 0.931,
+    "run_id": "6c51e40867372646f3ab9dc918e530b18cc1365c326bec5587f5f0820dd4c0eb",
+    "manifest_sha256": "39aa711338c20a8de5de24127339275b364329be105af7ae6a13afe753e00255",
+    "manifest_bytes": 157854,
+    "live_same_process": true,
+    "data_version": "8:36"
+  },
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
-    "study_id": "e370cafce662ecef575d143a4dea5386b03f82ea3e2baaa51a7714b288036cec",
+    "study_id": "1655c23bf1290c9c98081154541b1ec031de1ee802fe736cb5513f7984f96186",
     "completed_cases": 1000,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8",
-    "snapshot_id": "ff5faa61dfe94d6a87f8ea59688691b8",
-    "updated_unix": 1794400284.2591066
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v46/checkpoints/466e7cfd81b34c3da876eec91b49d4d9",
+    "snapshot_id": "466e7cfd81b34c3da876eec91b49d4d9",
+    "updated_unix": 1794408536.0231555
   },
   "hf_checkpoint": {
-    "revision": "0ab993cc1d622ae5de4b0be996c76b1f197cbe4a",
-    "prefix": "experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0ab993cc1d622ae5de4b0be996c76b1f197cbe4a/experiments/goal096/2026-11-11/verified-v45-terminal-b8215e8ba177",
-    "file_count": 56,
-    "bytes": 4593483,
-    "completed_utc": "2026-11-11T12:36:29.586108+00:00"
+    "revision": "b1072ab87109ce80756a52d117cd4d1d10d10a6e",
+    "prefix": "experiments/goal096/2026-11-11/verified-v46-and-v48-3aad632495e5",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/b1072ab87109ce80756a52d117cd4d1d10d10a6e/experiments/goal096/2026-11-11/verified-v46-and-v48-3aad632495e5",
+    "file_count": 199,
+    "bytes": 9383196,
+    "completed_utc": "2026-11-11T15:14:13.404679+00:00"
   },
   "automatic_backup": {
-    "status": "terminal_backup_verified",
-    "status_file": "research/goal096/runs/v45/WATCH_STATE.json",
-    "launch_receipt": "research/goal096/runs/v45/watcher-launch.json"
+    "status": "starting",
+    "interval_seconds": 90,
+    "launch_receipt": "research/goal096/runs/v48/watcher-launch.json",
+    "status_file": "research/goal096/runs/v48/WATCH_STATE.json"
   },
   "candidate": {
     "candidate": "V45",
@@ -122,5 +162,127 @@
     "HF_receipt": "research/goal096/HF_PLANNER_EXPORT_UPLOAD_RECEIPT.json",
     "hf_revision": "446e4b798168d9a4344b9dc5d96204940e276adf",
     "status": "research_only_no_model_training"
+  },
+  "next_candidate": {
+    "GPU_calls": 0,
+    "R0_MVP_fixture_passed": true,
+    "R0_focused_receipt_sha256": "08a1154c7c7ea6d856dea5f6ab8752df373078f2a6ae1581177a267a12bb1053",
+    "all58_source_payloads_match_main": true,
+    "archive": "research/v48-goal/v48-source-5f18c66a3738.tar.gz",
+    "archive_bytes": 669330,
+    "archive_independent_full_suite_rerun": false,
+    "archive_regular_files": 219,
+    "archive_sha256": "bc0ba93f746983d36570d420a872b8d81ec9125750d45ef810ac849c82733021",
+    "cache_version": 8,
+    "candidate": "V48_R0_combined_fixes",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "corpus_rows": 238,
+    "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "corpus_variant": "R0",
+    "created_utc": "2026-11-11T14:59:26.118793+00:00",
+    "data_version": "8:36",
+    "final_accuracy_measured": false,
+    "git_commit": "f3ce94815d3da5d65be6c4857e1fe0ed782186e5",
+    "inference_queued": false,
+    "main_R0_test_summary": {
+      "deselected": 1,
+      "errors": 0,
+      "failed": 0,
+      "passed": 3833,
+      "skipped": 8
+    },
+    "main_source_test_receipt_sha256": "e074e32d19cb3eedb7b5fff741ff36e164df63dc1dca68a1d4a283869a3c2e4e",
+    "model_calls": 0,
+    "network_calls": 0,
+    "payload_files": 218,
+    "production_changes_vs_V45": [
+      "src/plan/intent.py",
+      "src/plan/json_schema.py",
+      "src/plan/schema.py",
+      "src/plan/scope.py"
+    ],
+    "production_changes_vs_V46_R1": [
+      "src/plan/examples.jsonl",
+      "src/plan/intent.py",
+      "src/plan/json_schema.py",
+      "src/plan/schema.py",
+      "src/plan/scope.py"
+    ],
+    "production_files": 58,
+    "remote_calls": 0,
+    "runtime_preparation_executed": false,
+    "semantic_version": 36,
+    "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+    "status": "source_freeze_and_archived_R0_focused_checks_verified_unmeasured",
+    "verification_sha256": "b8e7fffd55b120ed0b85023469ba44233c6c36ef15d7b6e12a7fbce417d92de7"
+  },
+  "next_candidate_HF": {
+    "revision": "fe796d70b785ba330238599833dcf8e5f56a7902",
+    "prefix": "experiments/goal096/2026-11-11/frozen-v46-e3e45cb89a3d",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/fe796d70b785ba330238599833dcf8e5f56a7902/experiments/goal096/2026-11-11/frozen-v46-e3e45cb89a3d",
+    "file_count": 24,
+    "bytes": 831309
+  },
+  "runtime_recovery": {
+    "notebook_url": "https://sb-90f55887c47330b4.sb.molab.run/",
+    "auth_location": "session memory only",
+    "remote_root": "/marimo/goal096-v46-recovery",
+    "runtime_pid": 7190,
+    "model_pid": 7191,
+    "data_pid": 7192,
+    "phase": "model_source_weights_and_runtime_verified_native_structured_smoke_passed",
+    "old_endpoint_status": 410,
+    "service_pid": 7628
+  },
+  "latest_code_validation": {
+    "candidate": "V47_combined_request_and_tool_compatibility_R0",
+    "tests_passed": 3833,
+    "skipped": 8,
+    "slow_deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "code_commit": "f3ce948",
+    "source_vs_V45_changed_files": [
+      "src/plan/intent.py",
+      "src/plan/scope.py",
+      "src/plan/schema.py",
+      "src/plan/json_schema.py"
+    ],
+    "log_sha256": "c52663a8e284cac1258917d453d69226627f141b10d7f2457eafaafa5ea43762",
+    "junit_sha256": "26eaee2e9f5d1e992a3373f388ade0ac17d40b0454f440f1e16efb58ee0078fe",
+    "new_public_accuracy_measured": false
+  },
+  "synthetic_RAG_pilot": {
+    "R0": {
+      "n": 6,
+      "correct": 3,
+      "wrong": 2,
+      "abstain": 1,
+      "PA": 0.16666666666666666
+    },
+    "R1": {
+      "n": 6,
+      "correct": 5,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.6666666666666666
+    },
+    "data": "six fictional validation questions only",
+    "archive_sha256": "1a342c5d2212e1449d06e03ac11b6f77f44df54f7f156a34a08e7c47ba59df9b",
+    "new_public_accuracy_measured": false
+  },
+  "V46_result": {
+    "run_id": "1655c23bf1290c9c98081154541b1ec031de1ee802fe736cb5513f7984f96186",
+    "all": {
+      "n": 1000,
+      "correct": 944,
+      "wrong": 23,
+      "abstain": 33,
+      "PA": 0.921
+    },
+    "goal_achieved": false,
+    "selected_as_best": false,
+    "submission_sha256": "3761a439132660d9713a57a508ee634463eccd918916f126e06a4a193b98e0c6",
+    "independent_score_sha256": "3ba58de46e102a1957190f930c03189d66a38f727663ade71f310b62469d9767"
   }
 }

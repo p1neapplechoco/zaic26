@@ -1,0 +1,238 @@
+{"as_of_date": "2025-10-08", "business_id": "biz_102", "example_index": 0, "question": "Cho mình hỏi hôm nay cửa hàng có bao nhiêu đơn?", "question_ids": ["q_9b52148d7940"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 1, "question": "Doanh thu tháng 6/2025 bao nhiêu?", "question_ids": ["q_c994dc6126df"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 2, "question": "Liệt kê 3 khách chi tiêu nhiều nhất trong tháng 6 năm 2025.", "question_ids": ["q_13db1a0a7ea9"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 3, "question": "So với tháng liền trước, doanh thu tháng 8 năm 2025 thay đổi bao nhiêu %?", "question_ids": ["q_fcfafaa99bb4"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 4, "question": "Tháng 10/2025 cửa hàng có bao nhiêu % đơn bị huỷ?", "question_ids": ["q_6af819abfb1d"]}
+{"as_of_date": "2025-10-22", "business_id": "biz_102", "example_index": 5, "question": "Tính riêng ngày hôm nay, cửa hàng bán được bao nhiêu đơn hàng?", "question_ids": ["q_486e80882b47"]}
+{"as_of_date": "2026-02-14", "business_id": "biz_102", "example_index": 6, "question": "bua qua cua hang ban duoc may don", "question_ids": ["q_6106a9cda0ce"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 7, "question": "check gium dthu trung binh tren mot don thang 9/2025 la bao nhieu", "question_ids": ["q_286954dbbcb9"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 8, "question": "coi gium thang 8/2025 dthu binh quan moi order la bao nhieu ha", "question_ids": ["q_b4f6cbc04f48"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 9, "question": "coi giùm trong quý 1 năm 2025, dthu của cửa hàng được bao nhiêu tiền", "question_ids": ["q_71e73ebae4c8"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 10, "question": "thang 9/2025 ban dau goi clear 630g dc bao nhieu tien ta", "question_ids": ["q_9c009ff08e32"]}
+{"as_of_date": "2026-06-16", "business_id": "biz_102", "example_index": 11, "question": "trong thang 3/2026, ti le don huy la bao nhiu phan tram", "question_ids": ["q_def63a60c035"]}
+{"as_of_date": "2026-07-09", "business_id": "biz_103", "example_index": 12, "question": "Doanh thu ngày nào cao nhất trong tháng 9 năm 2025?", "question_ids": ["q_700aa46c2c6d"]}
+{"as_of_date": "2026-01-10", "business_id": "biz_103", "example_index": 13, "question": "Hàng nào bán chạy nhất tuần rồi?", "question_ids": ["q_845f5b9b9c82"]}
+{"as_of_date": "2026-06-18", "business_id": "biz_103", "example_index": 14, "question": "So với cùng kỳ tháng trước, doanh thu từ đầu tháng này đến hết hôm nay tăng hay giảm bao nhiêu % ạ?", "question_ids": ["q_c6a0bb80b9f9"]}
+{"as_of_date": "2025-09-27", "business_id": "biz_103", "example_index": 15, "question": "So với cùng kỳ tháng trước, dthu từ đầu tháng này đến hết hnay tăng hay giảm bao nhiêu %", "question_ids": ["q_2b36065a8adc"]}
+{"as_of_date": "2025-12-17", "business_id": "biz_103", "example_index": 16, "question": "Số đơn hàng hqua là bao nhiêu", "question_ids": ["q_c4f1e9a60a10"]}
+{"as_of_date": "2026-06-28", "business_id": "biz_103", "example_index": 17, "question": "Số đơn từ đầu năm tới hết hôm nay là bao nhiêu?", "question_ids": ["q_5560e3426394"]}
+{"as_of_date": "2026-04-22", "business_id": "biz_103", "example_index": 18, "question": "Từ đầu tháng này đến hết hôm nay, doanh thu hơn hay kém cùng kỳ tháng trước mấy %?", "question_ids": ["q_d9dffcc652db"]}
+{"as_of_date": "2025-09-11", "business_id": "biz_103", "example_index": 19, "question": "check gium trong 7 ngay gan nhat co bao nhieu mat hang ko ban duoc cai nao ta", "question_ids": ["q_848330889af7"]}
+{"as_of_date": "2026-07-09", "business_id": "biz_103", "example_index": 20, "question": "coi gium so vs thang lien trc, doanh thu thang 4 nam 2025 thay doi bao nhieu % do", "question_ids": ["q_b27e7f53b569"]}
+{"as_of_date": "2025-08-12", "business_id": "biz_103", "example_index": 21, "question": "e tuan roi dthu binh quan moi don hang la bnhiu ha", "question_ids": ["q_524271ac2881"]}
+{"as_of_date": "2026-07-09", "business_id": "biz_103", "example_index": 22, "question": "giai đoạn từ 21/07/2025 đến heets 27/07/2025 có mấy món ế, k bán dc cái nào", "question_ids": ["q_c00dc4e2a578"]}
+{"as_of_date": "2026-02-05", "business_id": "biz_105", "example_index": 23, "question": "Cho mình 3 mặt hàng bán chạy nhất tuần này.", "question_ids": ["q_6e4042769558"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 24, "question": "Cho mình biết doanh thu tháng 1/2026.", "question_ids": ["q_2b96cf7eb6b3"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 25, "question": "Cho tôi doanh thu của tháng 8/2025, tháng 9/2025 và tháng 10/2025, ghi lần lượt theo thứ tự đó.", "question_ids": ["q_486e3139b1e7"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 26, "question": "Có mấy ngày trong tháng 2/2025 cửa hàng bán đc từ 10.000.000 đồng trở lên", "question_ids": ["q_bab2bec0be28"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 27, "question": "Doanh thu tháng 9/2025 bao nhiêu vậy?", "question_ids": ["q_da1e65bdc743"]}
+{"as_of_date": "2026-03-27", "business_id": "biz_105", "example_index": 28, "question": "Top 5 sp bán nhiều nhất tuần này là những gì?", "question_ids": ["q_b00ae87945f5"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 29, "question": "Trong tháng 3/2026, số ly size M bán đc là bao nhiêu, tính mọi loại đồ uống?", "question_ids": ["q_921850fde380"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 30, "question": "Trong tháng 5/2025, số ly size M bán đc là bao nhiêu, tính mọi loại đồ uống?", "question_ids": ["q_aa246e13cdb9"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 31, "question": "số đơn quý 1/2026 là bao nhiu", "question_ids": ["q_5b5c9f36b825"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 32, "question": "tháng 11/2025 bán topping trân châu đen được bnhiu tiền", "question_ids": ["q_8f9439750230"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 33, "question": "tháng 8/2025 quán bán đc bn ly size m", "question_ids": ["q_02ed16421456"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 34, "question": "trong thang 5 nam 2026 cua hang ban duoc may ly Tra sua tran chau (L)", "question_ids": ["q_7095290807ca"]}
+{"as_of_date": "2026-06-10", "business_id": "biz_105", "example_index": 35, "question": "tu dau thang nay den het bua nay, dthu thay doi bnhiu % so voi cung ky th truoc", "question_ids": ["q_b3b16e699a67"]}
+{"as_of_date": "2026-06-05", "business_id": "biz_105", "example_index": 36, "question": "tổng dthu 30 ngày gần nhất là bao nhiêu", "question_ids": ["q_eba1987c1f68"]}
+{"as_of_date": "2026-06-24", "business_id": "biz_105", "example_index": 37, "question": "xem giup so don bi huy trong thang 6 nam 2025 la bao nhieu", "question_ids": ["q_f7ddc2a17849"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 38, "question": "3 mặt hangf chạy nhất tháng 1/2025 là những mặt hàng nào", "question_ids": ["q_f6b6cc0cbd2b"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 39, "question": "Ai là người lành nghề nhất trong số nhân viên?", "question_ids": ["q_1af6e691fc94"]}
+{"as_of_date": "2025-12-06", "business_id": "biz_106", "example_index": 40, "question": "Cho mình biết doanh thu tuần này.", "question_ids": ["q_cadff21c3eac"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 41, "question": "Dịp Tết âm lịch 2026 có doanh thu hơn hay kém 17 ngày trước Tết bao nhiêu %?", "question_ids": ["q_0fbd522a4f2f"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 42, "question": "Tháng 2/2025, doanh thu các đơn trả bằng ví điện tử chiếm bao nhiêu phần trăm tổng doanh thu?", "question_ids": ["q_a0b2d8694b3d"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 43, "question": "Tháng 3/2026 cửa hàng bán đc tổng cộng bao nhiêu cái Bánh tiramisu?", "question_ids": ["q_f76e9f531b6c"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 44, "question": "check gium thang 3/2026 co bao nhieu mat hang xuat hien trong it nhat 123 don", "question_ids": ["q_4192ef63e140"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 45, "question": "cho hoi dthu cac don tra bang chuyen khoan thang nay la bao nhieu", "question_ids": ["q_f30ba7c5b587"]}
+{"as_of_date": "2026-02-10", "business_id": "biz_106", "example_index": 46, "question": "dthu trung binh tren mot don tuan roi la bao nhieu", "question_ids": ["q_969efac2de59"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 47, "question": "thangs 5/2025 dthu các đơn trả bawngf cod đươc bao nhiêu", "question_ids": ["q_894f7a3e6389"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 48, "question": "tháng 11/2025 ai là khách mua nhìu lần nhất, tính theo số đơn đó", "question_ids": ["q_e61ebdabf51c"]}
+{"as_of_date": "2026-09-14", "business_id": "biz_106", "example_index": 49, "question": "Đếm số đơn hàng tháng 4/2025 có tiền hàng từ 55.000 đồng trở lên.", "question_ids": ["q_e95de19f41e5"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 50, "question": "Cho tôi biết dthu tháng 1/2026.", "question_ids": ["q_339769265565"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 51, "question": "Doanh thu của Nước rửa chén Sunlight 750g trong tháng 7 năm 2025 là bao nhiêu?", "question_ids": ["q_9e21b57bd33c"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 52, "question": "Tháng 4/2026 bán ra bao nhiêu kg Nếp cái hoa vàng?", "question_ids": ["q_d03764eaaa2f"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 53, "question": "Trong quý 3 năm 2025, doanh thu của cửa hàng được bao nhiêu tiền ạ?", "question_ids": ["q_13ff20df10e5"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 54, "question": "Tổng doanh thu quý 1/2026 là bao nhiêu?", "question_ids": ["q_3f43a03d2d37"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 55, "question": "Tổng doanh thu tháng 6 năm 2026 là bao nhiêu?", "question_ids": ["q_a28c02a0caa6"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 56, "question": "check giùm cho tôi biết doanh thu tháng 10/2025", "question_ids": ["q_a5048eb3d182"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 57, "question": "cho hoi thang 3/2025 ban ra bao nhieu kg nep cai hoa vang", "question_ids": ["q_c999f3c68769"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 58, "question": "doanh thu cua Nuoc suoi Aquafina 500ml trong thang 4 nam 2025 la bnhiu z", "question_ids": ["q_dd2ac0bf2d64"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 59, "question": "tong doanh thu quy 4/2025 la bao nhieu", "question_ids": ["q_3550133aec06"]}
+{"as_of_date": "2026-07-22", "business_id": "biz_107", "example_index": 60, "question": "xem giup thang 11/2025 ban sua tam lifebuoy 850g dc bnhiu tien", "question_ids": ["q_2e6869364adf"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 61, "question": "Cho hỏi doanh thu nhóm hàng mì gói chiếm bao nhiêu phần trăm tổng doanh thu tháng 1 năm 2025?", "question_ids": ["q_23f99ee972ab"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 62, "question": "Doanh thu tháng 3 năm 2026 tăng trưởng bao nhiêu % so với tháng 3 năm 2025?", "question_ids": ["q_fe07ca19cfd8"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 63, "question": "Doanh thu tháng 5/2025 tăng hay giảm bao nhiêu phần trăm so với tháng trước?", "question_ids": ["q_64e2ac42f1d6"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 64, "question": "Doanh thu trung bình trên một đơn tháng 2/2025 là bao nhiêu?", "question_ids": ["q_8e6a1794a928"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 65, "question": "Nhân viên bán giỏi nhất tháng 12/2025 là ai?", "question_ids": ["q_230963509814"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 66, "question": "Nhân viên mã NV002 tháng 9/2025 bán được tổng cộng bao nhiêu tiền nhỉ?", "question_ids": ["q_433b302bf6a8"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 67, "question": "Tháng 12/2025 ngày nào cửa hàng bán đc nhiều tiền nhất?", "question_ids": ["q_69bba357a993"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 68, "question": "Trong tổng dthu tháng 3/2025, phần của khách nhóm thân thiết là mấy phần trăm", "question_ids": ["q_aea078d285c2"]}
+{"as_of_date": "2025-09-28", "business_id": "biz_108", "example_index": 69, "question": "Tổng tiền bán hàng của ca sáng tuần trước là bao nhiêu?", "question_ids": ["q_7091ad8af1ba"]}
+{"as_of_date": "2025-06-23", "business_id": "biz_108", "example_index": 70, "question": "dthu hôm nay là bao nhiêu?", "question_ids": ["q_24c116dc02b2"]}
+{"as_of_date": "2026-05-29", "business_id": "biz_108", "example_index": 71, "question": "trong tổng dthu tháng 4/2026, phần của khachs nhoms thân thiết là mấy %", "question_ids": ["q_8537fb573ddc"]}
+{"as_of_date": "2025-10-21", "business_id": "biz_108", "example_index": 72, "question": "xem giup hom qua cua hang co bao nhieu don hang", "question_ids": ["q_617d80222bec"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 73, "question": "Giúp mình đếm số đơn hàng tháng 9/2025 có tiền hàng từ 180.000 đồng trở lên.", "question_ids": ["q_d4fed702bcdd"]}
+{"as_of_date": "2026-03-03", "business_id": "biz_109", "example_index": 74, "question": "Hôm qua cửa hàng bán được mấy đơn ạ?", "question_ids": ["q_d22396dcf9f2"]}
+{"as_of_date": "2025-08-17", "business_id": "biz_109", "example_index": 75, "question": "So với cùng kỳ tháng trước, doanh thu từ đầu tháng này đến hết hôm nay tăng hay giảm bao nhiêu %?", "question_ids": ["q_657bc80121e8"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 76, "question": "Tháng 1/2026 nhân viên mã NV003 bán được bao nhiêu tiền?", "question_ids": ["q_c042a9c68717"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 77, "question": "Tháng 4/2026 có bao nhiêu khách mua từ 3 đơn trở lên nhỉ?", "question_ids": ["q_9f6345476069"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 78, "question": "Tháng 5/2025 nhân viên mã NV002 bán được bao nhiêu tiền?", "question_ids": ["q_e3c385351d76"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 79, "question": "Tháng 7/2026, doanh thu các đơn trả bằng tiền mặt là bao nhiêu, doanh thu các đơn trả bằng COD là bao nhiêu?", "question_ids": ["q_8f4a89a3b3fe"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 80, "question": "check giumf dthu tết năm nay so vs tết năm trc thay đổi mấy phần trăm", "question_ids": ["q_f519b57113e1"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 81, "question": "cho toi biet dthu cac don cua khach nhom si thang 7/2026", "question_ids": ["q_873ed1cebdd9"]}
+{"as_of_date": "2026-08-05", "business_id": "biz_109", "example_index": 82, "question": "cho tôi biết dthu tháng 11/2025", "question_ids": ["q_ae62e96933e5"]}
+{"as_of_date": "2025-06-21", "business_id": "biz_109", "example_index": 83, "question": "tinh tu dau nam den het hom nay, cua hang da co total bao nhieu order", "question_ids": ["q_61c8691e0eae"]}
+{"as_of_date": "2026-07-03", "business_id": "biz_110", "example_index": 84, "question": "Doanh thu tháng 6/2026 bao nhiêu?", "question_ids": ["q_6fe9f968ba88"]}
+{"as_of_date": "2026-01-23", "business_id": "biz_110", "example_index": 85, "question": "Hôm qua cửa hàng bán đc bao nhiêu tiền?", "question_ids": ["q_a8efcf429886"]}
+{"as_of_date": "2026-07-03", "business_id": "biz_110", "example_index": 86, "question": "Ngày nào trong tháng 12/2025 doanh thu cao nhất?", "question_ids": ["q_70bb43f64fb5"]}
+{"as_of_date": "2026-07-03", "business_id": "biz_110", "example_index": 87, "question": "Tháng 9/2025 cửa hàng bán đc tổng cộng bao nhiêu tiền?", "question_ids": ["q_076499936842"]}
+{"as_of_date": "2026-07-03", "business_id": "biz_110", "example_index": 88, "question": "Trong quý 1 năm 2026, doanh thu của cửa hàng được bao nhiêu tiền vậy?", "question_ids": ["q_fb2984e65ce3"]}
+{"as_of_date": "2026-03-03", "business_id": "biz_110", "example_index": 89, "question": "Tổng doanh thu hôm qua là bao nhiêu?", "question_ids": ["q_d96f45ce61be"]}
+{"as_of_date": "2025-06-13", "business_id": "biz_110", "example_index": 90, "question": "Tổng dthu trong ngày hôm nay là bao nhiêu?", "question_ids": ["q_72c84fa63b2a"]}
+{"as_of_date": "2026-01-10", "business_id": "biz_110", "example_index": 91, "question": "bua qua dthu duoc bao nhieu", "question_ids": ["q_078fecc248e5"]}
+{"as_of_date": "2025-11-20", "business_id": "biz_110", "example_index": 92, "question": "doanh thu hôm qua của cửa hangf laf bn ta", "question_ids": ["q_b3a4f8dd6cb4"]}
+{"as_of_date": "2025-10-03", "business_id": "biz_110", "example_index": 93, "question": "e bua qua cua hang ban duoc may don", "question_ids": ["q_0504f61cae69"]}
+{"as_of_date": "2026-05-03", "business_id": "biz_110", "example_index": 94, "question": "hnay cửa hangf có nhiêu ddown", "question_ids": ["q_2673cb45d798"]}
+{"as_of_date": "2026-07-03", "business_id": "biz_110", "example_index": 95, "question": "quý 4/2025 cuwar hàng có bn order ddos", "question_ids": ["q_f19c4e273491"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 96, "question": "Doanh thu các đơn bán qua Zalo OA và doanh thu các đơn bán tại quầy tháng 2/2026 lần lượt là bao nhiêu?", "question_ids": ["q_6b90b5fe0a20"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 97, "question": "Khách nhóm thân thiết đóng góp bao nhiêu % tổng doanh thu tháng 6/2026 nhỉ?", "question_ids": ["q_e4af6840f35a"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 98, "question": "Quán bán được bao nhiêu ly size M trong tháng 6/2025, cộng mọi món?", "question_ids": ["q_d41265f537b7"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 99, "question": "Trong tháng này, tỉ lệ đơn huỷ là bao nhiêu phần trăm?", "question_ids": ["q_65695d2cb626"]}
+{"as_of_date": "2026-04-08", "business_id": "biz_111", "example_index": 100, "question": "check giùm tổng dthu hqua là nhiêu", "question_ids": ["q_b99a2910839c"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 101, "question": "doanh thu thang 2/2025 hon hay kem th truoc bao nhiu phan tram vay", "question_ids": ["q_e2c5b02df95c"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 102, "question": "e cho toi biet dthu thang 6/2025", "question_ids": ["q_ebf569095b9f"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 103, "question": "thang 1/2025 cua hang co bnhiu % don bi huy", "question_ids": ["q_adef8c6a2761"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 104, "question": "trong thang nay, so ly size m ban dc la bao nhieu, tinh moi loai do uong", "question_ids": ["q_1a79715010d5"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 105, "question": "trong tong doanh thu thang 10/2025, phan cua khach nhom than thiet la may phan tram", "question_ids": ["q_ca4df5a1d579"]}
+{"as_of_date": "2026-08-19", "business_id": "biz_111", "example_index": 106, "question": "ê doanh thu nhoms hàng sinh tố chiếm bao nhiêu % tổng doanh thu thangs 9 năm 2025", "question_ids": ["q_1c41ad190bbd"]}
+{"as_of_date": "2025-06-08", "business_id": "biz_112", "example_index": 107, "question": "Doanh thu từ đầu tháng này đến hết hôm nay tăng hay giảm bao nhiêu phần trăm so với cùng kỳ tháng trước?", "question_ids": ["q_9266ece83b4a"]}
+{"as_of_date": "2026-05-27", "business_id": "biz_112", "example_index": 108, "question": "Giúp mình liệt kê 3 mặt hàng bán chạy nhất tuần rồi.", "question_ids": ["q_ecf78c376c4d"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 109, "question": "Tháng 1/2026 bán Espresso (double) đc bao nhiêu tiền?", "question_ids": ["q_6c2af3b5e004"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 110, "question": "Tổng doanh thu tháng 6 năm 2025 là bao nhiêu?", "question_ids": ["q_a4b8a0ab2b34"]}
+{"as_of_date": "2025-07-29", "business_id": "biz_112", "example_index": 111, "question": "cho tôi biết doanh thu hqua", "question_ids": ["q_ac6c7d8fe088"]}
+{"as_of_date": "2026-06-18", "business_id": "biz_112", "example_index": 112, "question": "dthu 30 ngay gan nhat cua cua hang la bao nhieu", "question_ids": ["q_6f877dfe79e8"]}
+{"as_of_date": "2026-01-20", "business_id": "biz_112", "example_index": 113, "question": "dthu trung binh tren mot don tuan roi la bao nhieu", "question_ids": ["q_d85c9cc71d87"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 114, "question": "giá trị trung bình một đơn tháng 4/2026 là nhiêu", "question_ids": ["q_6d25579304d1"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 115, "question": "nhân viên nào có tay nghề cao nhất tiệm", "question_ids": ["q_f7cbf061f59d"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 116, "question": "quan ban duoc bn ly size l trong thang 4/2025, cong moi mon nhi", "question_ids": ["q_4336aa159e7c"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 117, "question": "thang 6/2026 cua hang ban duoc tong cong bao nhieu tien", "question_ids": ["q_9d97b6713f45"]}
+{"as_of_date": "2026-07-31", "business_id": "biz_112", "example_index": 118, "question": "tháng 6/2026 có nhiêu ngày đạt dthu từ 12.000.000 đồng trở leen", "question_ids": ["q_8df2a7aa2646"]}
+{"as_of_date": "2026-08-08", "business_id": "biz_113", "example_index": 119, "question": "Doanh thu hôm qua của cửa hàng là bao nhiêu?", "question_ids": ["q_e24f4eb5442a"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 120, "question": "Tháng 1/2026 bán ra bao nhiêu kg Thép cuộn phi 8 Hòa Phát ạ?", "question_ids": ["q_db2e7a620398"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 121, "question": "Trong quý 2 năm 2026, dthu của cửa hàng được bao nhiêu tiền", "question_ids": ["q_adcc2d9582ae"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 122, "question": "Trong tháng 1/2026, xét theo doanh thu, ngày nào bán đắt nhất?", "question_ids": ["q_9984c1acf035"]}
+{"as_of_date": "2025-10-15", "business_id": "biz_113", "example_index": 123, "question": "check giùm bữa qua cửa hàng bán được bao nhiêu tiền", "question_ids": ["q_7f3deaf5a67d"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 124, "question": "cho toi biet revenue thang 3/2025", "question_ids": ["q_314dc2209db0"]}
+{"as_of_date": "2026-03-05", "business_id": "biz_113", "example_index": 125, "question": "doanh thu hom qua cua cua hang la bao nhiu", "question_ids": ["q_5c0df60d8781"]}
+{"as_of_date": "2025-09-24", "business_id": "biz_113", "example_index": 126, "question": "dthu hqua của cửa hàng là nhiêu", "question_ids": ["q_7bc4d0438365"]}
+{"as_of_date": "2026-06-02", "business_id": "biz_113", "example_index": 127, "question": "hnay cửa hàng bán đc bao nhiêu tiền?", "question_ids": ["q_20c6e10447cf"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 128, "question": "tiền bán công tắc 1 chiều panasonic wide kèm mặt tháng 2/2026 là nhiêu ta", "question_ids": ["q_756cb06c26cc"]}
+{"as_of_date": "2025-09-02", "business_id": "biz_113", "example_index": 129, "question": "ê bữa nay cửa hàng bán được bao nhiu tiền", "question_ids": ["q_ebdf2a0cd67e"]}
+{"as_of_date": "2026-08-09", "business_id": "biz_113", "example_index": 130, "question": "ê số kg Thép cuộn phi 8 Hòa Phát bán đươc trong tháng 5/2025 là bao nhiêu", "question_ids": ["q_f490b558605d"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 131, "question": "Cho mình hỏi số kg Đinh 5 phân bán được trong tháng 9/2025 là bao nhiêu?", "question_ids": ["q_f708372b97df"]}
+{"as_of_date": "2025-07-25", "business_id": "biz_114", "example_index": 132, "question": "Hôm nay bán được mấy đơn hàng?", "question_ids": ["q_81d119a55e5c"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 133, "question": "Trong quý 4 năm 2025 có tổng cộng bao nhiêu đơn ạ?", "question_ids": ["q_93e78b3a3a98"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 134, "question": "Tổng doanh thu tháng 4 năm 2026 là bao nhiêu?", "question_ids": ["q_7134a3112fb4"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 135, "question": "cho hỏi dthu tháng 7/2025 bao nhiêu đó", "question_ids": ["q_f7b5101e0899"]}
+{"as_of_date": "2025-04-27", "business_id": "biz_114", "example_index": 136, "question": "dthu bua qua cua cua hang la bao nhieu", "question_ids": ["q_f9d7b9c41145"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 137, "question": "dthu quý 1/2025 của cửa hàng là bao nhiêu", "question_ids": ["q_083211e2c80c"]}
+{"as_of_date": "2025-11-25", "business_id": "biz_114", "example_index": 138, "question": "hqua cos tổng cộng nhiêu ddown", "question_ids": ["q_4f3e9153b2b0"]}
+{"as_of_date": "2026-06-21", "business_id": "biz_114", "example_index": 139, "question": "tong doanh thu thang 2 nam 2026 la bnhiu z", "question_ids": ["q_3848d4161b32"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 140, "question": "5 mặt hàng bán chạy nhất tháng 6/2025 là những mặt hàng nào vậy?", "question_ids": ["q_bd7f91b76149"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 141, "question": "Quý 4/2025 cửa hàng có bao nhiêu đơn hàng nhỉ?", "question_ids": ["q_16a738e45720"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 142, "question": "Tháng 8/2026 dthu thay đổi bao nhiêu % so với tháng liền trước", "question_ids": ["q_ee9961b2c073"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 143, "question": "Tiền bán Kẽm buộc 1mm tháng 6/2026 là bao nhiêu vậy?", "question_ids": ["q_970eee3ef32f"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 144, "question": "cho hỏi dthu tháng 2/2026 hơn hay kém tháng trc bnhiu phần trăm hả", "question_ids": ["q_7c2331330d42"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 145, "question": "dthu trung bình trên một đơn tháng 6/2025 là bao nhiêu", "question_ids": ["q_42acce5c4753"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 146, "question": "ee doanh thu tháng 4/2026 bnhiu", "question_ids": ["q_1ab03eb1b95b"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 147, "question": "tháng 2/2026 bán thép hộp 40x80 dày 1.4mm cây 6m dc bao nhiêu tiền", "question_ids": ["q_8e67014c87fb"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 148, "question": "tháng 7/2025 bán ra bn gói keo chà ron weber 1kg", "question_ids": ["q_a1cef213d069"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 149, "question": "tháng 8/2026 cửa hàng bán được tổng cộng bn tiền z", "question_ids": ["q_48e1142db79b"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 150, "question": "xem giup doanh thu cua Thep Pomina D10 cay 11.7m trong thang 12 nam 2025 la bao nhieu", "question_ids": ["q_6b2ff40d8d4d"]}
+{"as_of_date": "2026-09-03", "business_id": "biz_116", "example_index": 151, "question": "đếm số đơn đã huỷ trong tháng 2/2026", "question_ids": ["q_1f08e59ff2d0"]}
+{"as_of_date": "2025-08-10", "business_id": "biz_117", "example_index": 152, "question": "3 khách hàng có tổng tiền mua cao nhất tuần rồi là ai nhỉ?", "question_ids": ["q_2225d390b8bb"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 153, "question": "Cho hỏi ai là khách hàng chi tiêu nhiều nhất trong tháng 8 năm 2025?", "question_ids": ["q_62bcb2923258"]}
+{"as_of_date": "2026-02-15", "business_id": "biz_117", "example_index": 154, "question": "Có bao nhiêu mặt hàng vẫn đang bán mà trong 7 ngày gần nhất không bán ra được cái nào?", "question_ids": ["q_a50a68e0fcf0"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 155, "question": "Tháng 2/2026 cửa hàng có bao nhiêu % đơn bị huỷ ạ?", "question_ids": ["q_a05aeaae5493"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 156, "question": "Tháng 8/2025 bán ra bao nhiêu m Tôn lạnh Hoa Sen 0.4mm?", "question_ids": ["q_4665bcdcd758"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 157, "question": "Trong tháng 1 năm 2026, số khách mua ít nhất 3 đơn là bao nhiêu?", "question_ids": ["q_e35d8fac5233"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 158, "question": "Trong tháng 10 năm 2025, số khách mua ít nhất 4 đơn là bao nhiêu?", "question_ids": ["q_4b77ed39a2ff"]}
+{"as_of_date": "2026-05-20", "business_id": "biz_117", "example_index": 159, "question": "Trong tháng 2 năm 2026 cửa hàng bán được mấy cây Thép Pomina D14 cây 11.7m?", "question_ids": ["q_a8c6117d3679"]}
+{"as_of_date": "2026-05-07", "business_id": "biz_117", "example_index": 160, "question": "Từ đầu tháng này đến hết hnay, doanh thu hơn hay kém cùng kỳ tháng trước mấy %?", "question_ids": ["q_33c1739f7daf"]}
+{"as_of_date": "2025-06-03", "business_id": "biz_117", "example_index": 161, "question": "Từ đầu tháng này đến hết hôm nay, doanh thu thay đổi bao nhiêu % so với cùng kỳ tháng trước?", "question_ids": ["q_f063b216adce"]}
+{"as_of_date": "2025-04-25", "business_id": "biz_117", "example_index": 162, "question": "doanh thu 30 ngày gần nhất của cửa hàng là bao nhiêu", "question_ids": ["q_fca74e8bad45"]}
+{"as_of_date": "2026-03-20", "business_id": "biz_117", "example_index": 163, "question": "doanh thu từ đầu tháng này đến hết bữa nay hơn hay kém cùng kỳ tháng rồi bnhiu %", "question_ids": ["q_4726d037f8a8"]}
+{"as_of_date": "2025-07-20", "business_id": "biz_117", "example_index": 164, "question": "dthu tu dau thang nay den het hom nay tang hay giam bn % so voi cung ky thang trc", "question_ids": ["q_f4c328691e9b"]}
+{"as_of_date": "2026-03-10", "business_id": "biz_117", "example_index": 165, "question": "xem giup trung binh moi don tuan roi mang ve bn dthu nhi", "question_ids": ["q_8faae2f5f17e"]}
+{"as_of_date": "2026-08-30", "business_id": "biz_118", "example_index": 166, "question": "7 ngày gần nhất có tổng cộng mấy mặt hàng ế, bán không được cái nào?", "question_ids": ["q_69c1fb01fb60"]}
+{"as_of_date": "2026-01-16", "business_id": "biz_118", "example_index": 167, "question": "Cho tôi biết doanh thu 30 ngày gần nhất.", "question_ids": ["q_b1e5fa402e61"]}
+{"as_of_date": "2026-03-13", "business_id": "biz_118", "example_index": 168, "question": "Doanh thu từ đầu tháng này đến hết hôm nay tăng hay giảm bao nhiêu phần trăm so với cùng kỳ tháng trước?", "question_ids": ["q_bcb09dce000f"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 169, "question": "Tháng 2/2025 có mấy mặt hàng được mua ở 35 đơn khác nhau trở lên?", "question_ids": ["q_c9df658464b7"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 170, "question": "Tỉ lệ huỷ đơn tháng 3/2025 là bao nhiêu % vậy?", "question_ids": ["q_93bc8d704a7e"]}
+{"as_of_date": "2026-03-15", "business_id": "biz_118", "example_index": 171, "question": "Tổng doanh thu trong ngày hôm nay là bao nhiêu?", "question_ids": ["q_ea71163260ae"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 172, "question": "cho hoi liet ke 5 khach chi tieu nhiu nhat trong thang 8 nam 2025", "question_ids": ["q_6a561b61690c"]}
+{"as_of_date": "2025-04-05", "business_id": "biz_118", "example_index": 173, "question": "doanh thu 30 ngày gần nhất của cửa hangf laf bao nhiêu z", "question_ids": ["q_b04b25980e8c"]}
+{"as_of_date": "2025-10-08", "business_id": "biz_118", "example_index": 174, "question": "e dthu tu dau thang nay den het hnay hon hay kem cung ky thang trc bn phan tram", "question_ids": ["q_19bb6774e6b7"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 175, "question": "tháng này cửa hangf có bao nhiêu % đơn bị huỷ", "question_ids": ["q_930302e5889f"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 176, "question": "tỉ lệ huỷ đơn tháng 4/2026 là bn %", "question_ids": ["q_b9a27b8f42d1"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 177, "question": "Đếm số mặt hàng có mặt ở ≥ 42 đơn hàng khác nhau trong tháng 7/2025.", "question_ids": ["q_bbd22de66e7e"]}
+{"as_of_date": "2026-09-10", "business_id": "biz_118", "example_index": 178, "question": "đếm số khách đã mua ≥ 4 đơn trong tháng 4/2025", "question_ids": ["q_8b26c18bfb11"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 179, "question": "Cho hỏi mặt hàng bán chạy nhất tháng 1 năm 2026 là mặt hàng nào?", "question_ids": ["q_3919f65b83aa"]}
+{"as_of_date": "2026-04-15", "business_id": "biz_125", "example_index": 180, "question": "Tổng dthu trong ngày hôm nay là bao nhiêu", "question_ids": ["q_93df63dc4a7b"]}
+{"as_of_date": "2025-05-05", "business_id": "biz_125", "example_index": 181, "question": "bua qua cua hang co bn don", "question_ids": ["q_bd5285a7fb12"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 182, "question": "cho hỏi tháng 10/2025 cửa hàng bán được tổng cộng bnhiu tieenf", "question_ids": ["q_8de2cbc8727d"]}
+{"as_of_date": "2025-06-02", "business_id": "biz_125", "example_index": 183, "question": "cho tôi biết dthu hôm qua", "question_ids": ["q_8f42ec85b989"]}
+{"as_of_date": "2026-01-18", "business_id": "biz_125", "example_index": 184, "question": "hom qua cua hang ban dc bnhiu tien", "question_ids": ["q_afbb2701fb2e"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 185, "question": "quý 2 năm 2025 cửa hàng bán dc tổng cộng bnhiu tiền", "question_ids": ["q_81cf7ce7dabc"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 186, "question": "so dia ma heo nuong nuoc mam ban duoc trong thang 11/2025 la bao nhieu", "question_ids": ["q_0983ff49fa23"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 187, "question": "tháng 1/2025 cửa hangf bán đc total bn tieenf", "question_ids": ["q_aadffbaec4f0"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 188, "question": "trong quy 3 nam 2025 co tong cong bao nhiu don", "question_ids": ["q_a9305e207d35"]}
+{"as_of_date": "2026-05-11", "business_id": "biz_125", "example_index": 189, "question": "trong thang 11 nam 2025 cua hang ban duoc may dia Sun ga rang muoi", "question_ids": ["q_c282d9a0161c"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 190, "question": "Doanh thu tháng 4/2026 bao nhiêu?", "question_ids": ["q_316eb9123dfc"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 191, "question": "Tháng 11/2025 cửa hàng bán đc tổng cộng bao nhiêu tiền?", "question_ids": ["q_5950425c2059"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 192, "question": "Tháng 3/2025 ngày nào cửa hàng bán được nhiều tiền nhất?", "question_ids": ["q_eff13b7a16ef"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 193, "question": "Trong tháng 2 năm 2025 cửa hàng bán được mấy đĩa Bò lá lốt nướng?", "question_ids": ["q_b2c4cf5e2a8f"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 194, "question": "Tổng doanh thu tháng 2 năm 2025 là bao nhiêu vậy?", "question_ids": ["q_222e5130802b"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 195, "question": "Tổng doanh thu tháng 3 năm 2025 là bao nhiêu vậy?", "question_ids": ["q_faf8a2678559"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 196, "question": "Xem giúp tiền bán Nghêu hấp sả tháng 12/2025 là bao nhiêu?", "question_ids": ["q_9b1420ec01b5"]}
+{"as_of_date": "2026-01-26", "business_id": "biz_126", "example_index": 197, "question": "cho tooi biết dthu bữa qua", "question_ids": ["q_402e8b63355b"]}
+{"as_of_date": "2026-01-12", "business_id": "biz_126", "example_index": 198, "question": "coi gium cho toi biet dthu hom qua", "question_ids": ["q_f3b96d3fa415"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 199, "question": "doanh thu tháng 5/2026 bao nhiêu", "question_ids": ["q_b47b19c7ecb4"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 200, "question": "số đĩa gỏi bò bóp thấu bán đươc trong tháng 12/2025 là bn", "question_ids": ["q_e2d8f7ac70bb"]}
+{"as_of_date": "2026-06-06", "business_id": "biz_126", "example_index": 201, "question": "thang 4/2025 hang nao ban chay nhat nhi", "question_ids": ["q_233670084b6f"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 202, "question": "Cho mình hỏi tháng 4/2026 ngày nào cửa hàng bán được nhiều tiền nhất?", "question_ids": ["q_1dbb93afc51e"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 203, "question": "Doanh thu các đơn trả bằng COD và doanh thu các đơn trả bằng ví điện tử tháng 10/2025 lần lượt là bao nhiêu?", "question_ids": ["q_8f42e0c8d88a"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 204, "question": "Doanh thu các đơn trả bằng tiền mặt tháng này bằng bao nhiêu % tổng doanh thu tháng này?", "question_ids": ["q_0fadd3291fbe"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 205, "question": "Quý 2 năm 2025 cửa hàng bán được tổng cộng bao nhiêu tiền nhỉ?", "question_ids": ["q_d69e9bae8064"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 206, "question": "Tháng 11/2025 bị huỷ mấy đơn?", "question_ids": ["q_e574c1cf01bd"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 207, "question": "Tính dthu các đơn trả bằng tiền mặt tháng 10/2025.", "question_ids": ["q_e04060a8515a"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 208, "question": "doanh thu nhom hang com mi chao chiem bao nhiu phan tram tong doanh thu thang 1 nam 2026", "question_ids": ["q_e4bb495a8c6b"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 209, "question": "thang 11/2025 mon com trang ban dc total bnhiu phan", "question_ids": ["q_209594b21664"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 210, "question": "thang 3/2025, dthu cac don tra bang vi dien tu va cac don tra bang chuyen khoan moi loai bnhiu", "question_ids": ["q_a7563e07926b"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 211, "question": "thang 8/2025 ti le don bi huy la bn phan tram", "question_ids": ["q_1119bd3e8ffb"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 212, "question": "tháng này, dthu các ddown trả bằng cod và các đơn trả bằng tm mỗi loại bao nhiêu", "question_ids": ["q_051bb0f610e4"]}
+{"as_of_date": "2026-07-28", "business_id": "biz_127", "example_index": 213, "question": "trong tháng 8/2025, cửa hàng có mấy đơn ở trạng thái huỷ", "question_ids": ["q_1c09918a7b72"]}
+{"as_of_date": "2025-07-22", "business_id": "biz_127", "example_index": 214, "question": "xem giúp tổng dthu trong ngày hôm nay là bn", "question_ids": ["q_fa7a082fc6b6"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 215, "question": "Cho hỏi giá trị trung bình một đơn tháng 4/2025 là bao nhiêu?", "question_ids": ["q_706fd1892b0b"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 216, "question": "Tháng 2/2026 tỉ lệ đơn bị huỷ là bao nhiêu phần trăm?", "question_ids": ["q_90ab41628eb0"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 217, "question": "Tỉ trọng doanh thu của khách nhóm thân thiết trong tổng doanh thu tháng 12/2025 là bao nhiêu phần trăm ạ?", "question_ids": ["q_beb4b5d17be0"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 218, "question": "Tổng doanh thu quý 3/2025 là bao nhiêu?", "question_ids": ["q_6257a245a516"]}
+{"as_of_date": "2025-06-22", "business_id": "biz_128", "example_index": 219, "question": "dthu bữa nay là bn", "question_ids": ["q_2b95dbd2615b"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 220, "question": "số đĩa Lòng mề gà xào sa tế bán dc trong tháng 6/2025 là bao nhiu", "question_ids": ["q_f600b251dc02"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 221, "question": "thang 11/2025 mat hang goi khoai mon hai san ban duoc tong cong bao nhieu dia", "question_ids": ["q_b0687f344c46"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 222, "question": "thang 7/2025, doanh thu tu khach nhom than thiet chiem bao nhieu phan tram tong doanh thu cua cua hang nhi", "question_ids": ["q_bd2d824bb0a9"]}
+{"as_of_date": "2026-09-07", "business_id": "biz_128", "example_index": 223, "question": "ti le huy don thang 9/2025 la bn %", "question_ids": ["q_7fdf3b666412"]}
+{"as_of_date": "2025-06-08", "business_id": "biz_130", "example_index": 224, "question": "Doanh thu 30 ngày gần nhất của cửa hàng là bao nhiêu?", "question_ids": ["q_e39203487afa"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 225, "question": "Số đĩa Gỏi khoai môn hải sản bán đc trong tháng 7/2025 là bao nhiêu?", "question_ids": ["q_2b7ef521bb48"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 226, "question": "Trong tháng 10/2025, tỉ lệ đơn huỷ là bao nhiêu phần trăm nhỉ?", "question_ids": ["q_a91735cf4993"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 227, "question": "Trong tháng 8 năm 2025, số sản phẩm xuất hiện ở từ 187 đơn khác nhau trở lên là bao nhiêu", "question_ids": ["q_5d2832a3d41e"]}
+{"as_of_date": "2026-07-10", "business_id": "biz_130", "example_index": 228, "question": "Từ đầu năm đến hết hôm nay cửa hàng có bao nhiêu đơn", "question_ids": ["q_e88a5c5df7f1"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 229, "question": "cho hoi trung binh moi don thang 3/2026 mang ve bao nhieu dthu", "question_ids": ["q_3788e66295f3"]}
+{"as_of_date": "2025-11-26", "business_id": "biz_130", "example_index": 230, "question": "coi giùm từ đầu tháng này đến hết bữa nay, doanh thu hơn hay kém cùng kỳ tháng rồi mấy %", "question_ids": ["q_c7e48902ab25"]}
+{"as_of_date": "2025-10-29", "business_id": "biz_130", "example_index": 231, "question": "doanh thu 30 ngày gần nhất của cửa hàng là bao nhiêu", "question_ids": ["q_47371ae2b04e"]}
+{"as_of_date": "2026-03-17", "business_id": "biz_130", "example_index": 232, "question": "giá trị trung bình một đơn tuần rồi là bao nhiêu", "question_ids": ["q_5404545838f9"]}
+{"as_of_date": "2025-12-23", "business_id": "biz_130", "example_index": 233, "question": "giá trị trung bình một đơn tuần rồi là nhiêu", "question_ids": ["q_d0e5ff5e3a43"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 234, "question": "nhung sp nao dang con hang co han dung tu 29/08/2026 den het 27/12/2026", "question_ids": ["q_a9513a9b89b6"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 235, "question": "tháng 9/2025 có mấy đơn có doanh thu từ 430.000 đồng trở lên", "question_ids": ["q_f1d3c9b81e5f"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 236, "question": "trong tháng 8/2025, tir leej đơn huỷ là bn %", "question_ids": ["q_552e6967dbc6"]}
+{"as_of_date": "2026-08-29", "business_id": "biz_130", "example_index": 237, "question": "trung binh moi don thang 6/2026 mang ve bao nhieu dthu", "question_ids": ["q_a7b6ac2570af"]}

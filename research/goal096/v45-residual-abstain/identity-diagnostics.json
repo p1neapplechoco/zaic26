@@ -1,0 +1,202 @@
+[
+  {
+    "id": "q_3b20bc6d6427",
+    "query": "Lạc rang muối 200g",
+    "literal_plan_result": {
+      "error": "price selector needs date or target_price, not both"
+    },
+    "candidates": [
+      [
+        "Đậu phộng rang muối 200g",
+        "dau phong rang muoi 200g"
+      ],
+      [
+        "Hạt hướng dương 200g",
+        "hat huong duong 200g"
+      ],
+      [
+        "Muối I-ốt 500g",
+        "muoi i ot 500g"
+      ],
+      [
+        "Nước tương Maggi 700ml",
+        "nuoc tuong maggi 700ml"
+      ]
+    ]
+  },
+  {
+    "id": "q_5160c511711f",
+    "query": "Đậu phụ rán giòn",
+    "literal_plan_result": {
+      "error": "item not found: 'Đậu phụ rán giòn'"
+    },
+    "candidates": [
+      [
+        "Đậu hũ chiên giòn",
+        "SP0009"
+      ],
+      [
+        "ĐẬU HŨ CHIÊN GIÒN",
+        "SP0009"
+      ],
+      [
+        "Đậu  hũ chiên giòn",
+        "SP0009"
+      ],
+      [
+        "Giò heo muối chiên giòn",
+        "SP0059"
+      ]
+    ]
+  },
+  {
+    "id": "q_56ffb6b638d7",
+    "query": "Má lợn nướng nước mắm",
+    "literal_plan_result": {
+      "error": "item not found: 'Má lợn nướng nước mắm'"
+    },
+    "candidates": [
+      [
+        "Má heo nướng nước mắm",
+        "SP0052"
+      ],
+      [
+        "Má  heo nướng nước mắm",
+        "SP0052"
+      ],
+      [
+        "Mực chiên nước mắm",
+        "SP0024"
+      ],
+      [
+        "Ếch chiên nước mắm",
+        "SP0028"
+      ]
+    ]
+  },
+  {
+    "id": "q_5971d8343cc7",
+    "query": "Cháo ngao",
+    "literal_plan_result": {
+      "error": "item not found: 'Cháo ngao'"
+    },
+    "candidates": [
+      [
+        "Cháo nghêu",
+        "SP0060"
+      ],
+      [
+        "Cháo  nghêu",
+        "SP0060"
+      ],
+      [
+        "Chao ngheu",
+        "SP0060"
+      ],
+      [
+        "Chả cá chiên",
+        "SP0056"
+      ]
+    ]
+  },
+  {
+    "id": "q_9ee4a6de0ca1",
+    "query": "Kệ điện thoại để bàn",
+    "literal_plan_result": {
+      "error": "item not found: 'Kệ điện thoại để bàn'"
+    },
+    "candidates": [
+      [
+        "Giá đỡ điện thoại để bàn",
+        "gia do dien thoai de ban"
+      ],
+      [
+        "Dây đeo điện thoại",
+        "day deo dien thoai"
+      ],
+      [
+        "iPhone 16 128GB Hồng",
+        "iphone 16 128gb hong"
+      ],
+      [
+        "Ốp lưng silicon iPhone",
+        "op lung silicon iphone"
+      ]
+    ]
+  },
+  {
+    "id": "q_d27e2e7a44a6",
+    "query": "Hoa quả nghiền HiPPiS Organic 100g",
+    "literal_plan_result": {
+      "error": "item not found: 'Hoa quả nghiền HiPPiS Organic 100g'"
+    },
+    "candidates": [
+      [
+        "Trái cây nghiền HiPPiS Organic 100g",
+        "SP0058"
+      ],
+      [
+        "Sữa Nan Optipro Plus 1 800g",
+        "SP0004"
+      ],
+      [
+        "Bột ăn dặm HiPP ngũ cốc 250g",
+        "SP0024"
+      ],
+      [
+        "Sữa bầu Similac Mom 900g",
+        "SP0030"
+      ]
+    ]
+  },
+  {
+    "id": "q_f963e5fc774c",
+    "query": "Cát xây trát",
+    "literal_plan_result": {
+      "error": "price selector needs date or target_price, not both"
+    },
+    "candidates": [
+      [
+        "Cát xây tô",
+        "cat xay to"
+      ],
+      [
+        "Cát bê tông",
+        "cat be tong"
+      ],
+      [
+        "Cát san lấp",
+        "cat san lap"
+      ],
+      [
+        "Đá 1x2",
+        "da 1x2"
+      ]
+    ]
+  },
+  {
+    "id": "q_f9c2f8a2a73e",
+    "query": "Canh chua cá tràu",
+    "literal_plan_result": {
+      "error": "item not found: 'Canh chua cá tràu'"
+    },
+    "candidates": [
+      [
+        "Canh chua cá lóc",
+        "SP0016"
+      ],
+      [
+        "Chanh  đá",
+        "SP0038"
+      ],
+      [
+        "Chanh Đá",
+        "SP0038"
+      ],
+      [
+        "Chanh đá",
+        "SP0038"
+      ]
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+--- a/src/plan/semantic_relations.py
++++ b/src/plan/semantic_relations.py
+@@ -124,6 +124,20 @@
+     'sua dien': 'electrical_repair', 'thay bong den': 'bulb_replace',
+     'thay binh': 'battery_replace', 'thay ac quy': 'battery_replace', 'thay binh ac quy': 'battery_replace',
+ }
++
++
++def _authorized_bare_jobs(readme):
++    """The caller must explicitly supply the approved rulebook and exact row."""
++    policy = readme.get('repair_job_policy')
++    if not isinstance(policy, dict) or not isinstance(policy.get('row'), str):
++        return {}
++    if (policy.get('rulebook_sha256'), policy.get('row_sha256')) != (
++            '959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10',
++            '53a8adbe0967bc3f630678b63c6d49fbe5acc38af033f1fd7af1906d3f8fab86'):
++        return {}
++    if hashlib.sha256(policy['row'].encode('utf-8')).hexdigest() != policy['row_sha256']:
++        return {}
++    return {'nhot': 'engine_oil', 'ruot': 'tube_replace'}
+ 
+ 
+ def _free_warranty_contract(readme):
+@@ -578,6 +592,7 @@
+ 
+     def jobs(self, table, rows):
+         facts = []
++        aliases = _JOB_ALIASES | _authorized_bare_jobs(self.readme)
+         for row in rows:
+             oid = self.order(row, table, synthetic=True)
+             text = _text(row.get('job'))
+@@ -588,7 +603,7 @@
+                 normalized = _fold(job)
+                 if not normalized:
+                     continue
+-                key = _JOB_ALIASES.get(normalized, normalized)
++                key = aliases.get(normalized, normalized)
+                 if key not in seen:
+                     facts.append(dict(order_id=oid, job_key=key, job=job.strip()))
+                     seen.add(key)

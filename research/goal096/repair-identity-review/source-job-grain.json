@@ -1,0 +1,44 @@
+{
+  "scope": "source-only canonical action grain; not inference, selected-answer replay, or PA gain",
+  "source_semantic_version": 36,
+  "business": "dev_012",
+  "authorized_policy": {
+    "source": "data/public_test/rulebook.md:116",
+    "rulebook_sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+    "row_sha256": "53a8adbe0967bc3f630678b63c6d49fbe5acc38af033f1fd7af1906d3f8fab86"
+  },
+  "fact_rows_before": 11243,
+  "fact_rows_after": 11243,
+  "canonical_keys_before": 92,
+  "canonical_keys_after": 90,
+  "changed_keys": {
+    "engine_oil": {
+      "all_before": 210,
+      "all_after": 422,
+      "paid_before": 210,
+      "paid_after": 422
+    },
+    "nhot": {
+      "all_before": 212,
+      "all_after": 0,
+      "paid_before": 212,
+      "paid_after": 0
+    },
+    "ruot": {
+      "all_before": 148,
+      "all_after": 0,
+      "paid_before": 148,
+      "paid_after": 0
+    },
+    "tube_replace": {
+      "all_before": 153,
+      "all_after": 301,
+      "paid_before": 153,
+      "paid_after": 301
+    }
+  },
+  "unchanged_key_count": 88,
+  "no_default_policy_aliases": {},
+  "source_query": "SELECT j.order_id,j.job_key,j.job,t.warranty FROM repair_jobs j JOIN repair_tickets t USING(order_id)",
+  "transformation": "Apply existing exact job aliases plus _authorized_bare_jobs with the pinned policy to fold(job); deduplicate (order_id,new_job_key); count all and NOT warranty distinct order IDs by key."
+}

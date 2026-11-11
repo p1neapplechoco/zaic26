@@ -1,0 +1,196 @@
+{
+  "status": "local_independent_source_rescore_matched",
+  "results": {
+    "R0": {
+      "n": 6,
+      "correct": 3,
+      "wrong": 2,
+      "abstain": 1,
+      "PA": 0.16666666666666666,
+      "details": [
+        {
+          "id": "synthetic-validation-fictional_phone_validation:phone_validation__tradein_total",
+          "score": 1,
+          "prediction": {
+            "type": "number",
+            "answer": 390
+          },
+          "expected": {
+            "type": "number",
+            "answer": 390
+          }
+        },
+        {
+          "id": "synthetic-validation-fictional_phone_validation:phone_validation__instalment_boundary",
+          "score": 1,
+          "prediction": {
+            "type": "list",
+            "answer": [
+              1410,
+              600
+            ]
+          },
+          "expected": {
+            "type": "list",
+            "answer": [
+              1410,
+              600
+            ]
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_repair_validation:repair_job_money",
+          "score": 0,
+          "prediction": null,
+          "expected": {
+            "type": "number",
+            "answer": 540000
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_repair_validation:repair_workdays",
+          "score": -1,
+          "prediction": {
+            "type": "number",
+            "answer": 0.1
+          },
+          "expected": {
+            "type": "number",
+            "answer": 3
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_dispensary_validation:pharmacy_nonrx",
+          "score": -1,
+          "prediction": {
+            "type": "unanswerable"
+          },
+          "expected": {
+            "type": "number",
+            "answer": 920000
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_dispensary_validation:ordered_months",
+          "score": 1,
+          "prediction": {
+            "type": "list",
+            "answer": [
+              108000,
+              72000,
+              1200000
+            ]
+          },
+          "expected": {
+            "type": "list",
+            "answer": [
+              108000,
+              72000,
+              1200000
+            ]
+          }
+        }
+      ]
+    },
+    "R1": {
+      "n": 6,
+      "correct": 5,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.6666666666666666,
+      "details": [
+        {
+          "id": "synthetic-validation-fictional_phone_validation:phone_validation__tradein_total",
+          "score": 1,
+          "prediction": {
+            "type": "number",
+            "answer": 390
+          },
+          "expected": {
+            "type": "number",
+            "answer": 390
+          }
+        },
+        {
+          "id": "synthetic-validation-fictional_phone_validation:phone_validation__instalment_boundary",
+          "score": 1,
+          "prediction": {
+            "type": "list",
+            "answer": [
+              1410,
+              600
+            ]
+          },
+          "expected": {
+            "type": "list",
+            "answer": [
+              1410,
+              600
+            ]
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_repair_validation:repair_job_money",
+          "score": 1,
+          "prediction": {
+            "type": "number",
+            "answer": 540000
+          },
+          "expected": {
+            "type": "number",
+            "answer": 540000
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_repair_validation:repair_workdays",
+          "score": 1,
+          "prediction": {
+            "type": "number",
+            "answer": 3
+          },
+          "expected": {
+            "type": "number",
+            "answer": 3
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_dispensary_validation:pharmacy_nonrx",
+          "score": -1,
+          "prediction": {
+            "type": "unanswerable"
+          },
+          "expected": {
+            "type": "number",
+            "answer": 920000
+          }
+        },
+        {
+          "id": "synthetic-validation-synth_dispensary_validation:ordered_months",
+          "score": 1,
+          "prediction": {
+            "type": "list",
+            "answer": [
+              108000,
+              72000,
+              1200000
+            ]
+          },
+          "expected": {
+            "type": "list",
+            "answer": [
+              108000,
+              72000,
+              1200000
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+  "source_payload_files_verified": 216,
+  "archive_sha256": "1a342c5d2212e1449d06e03ac11b6f77f44df54f7f156a34a08e7c47ba59df9b",
+  "records_per_arm": 6,
+  "public_accuracy_measured": false,
+  "limits": "Six fictional validation requests. Both arms share one false item_group absence certificate on an Rx-derived cohort; this is separately under review."
+}

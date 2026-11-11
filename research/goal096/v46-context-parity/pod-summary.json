@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "cases": 1877,
+  "unique_executions": 1060,
+  "categories": {
+    "exact": 1877
+  },
+  "strict_all_equal": true,
+  "replay_errors": 0,
+  "all_rendered_profiles_equal": true,
+  "frozen_source_prepared_and_raw_inputs_unchanged": true,
+  "elapsed_s": 47.08,
+  "baseline_records_sha256": "68157301fd4aeec9eeb808a3830040339fbfd0396dc79acdfbef647d8b7db912",
+  "payload_manifest_sha256": "a0ca5ea285cd0e9bca9afbc581d4a5b7d6ccd6848e4634ae7ecf2eaa770ee36f",
+  "helper_sha256": "860f2a03b3583682781fd6ca299b0b282895a300a12c4783047adedf9347261d",
+  "output_sha256": {
+    "contexts.json": "985aa7a9c811830a2001e65bdeacbfb53ea3c739522954257959f8097cf229ad",
+    "results.jsonl": "40f4defb363eca2ae139b860bca10c93b568be21f5d4daeb49b8b40c67af5652"
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "reference_answers_read": false,
+  "scope_limit": "Covers every saved answered V45 plan sample and direct plan, not every possible query or source fact."
+}

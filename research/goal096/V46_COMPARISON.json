@@ -1,0 +1,68 @@
+{
+  "before_candidate": "V45",
+  "after_candidate": "V46",
+  "before": {
+    "n": 1000,
+    "correct": 948,
+    "wrong": 17,
+    "abstain": 35,
+    "PA": 0.931
+  },
+  "after": {
+    "n": 1000,
+    "correct": 944,
+    "wrong": 23,
+    "abstain": 33,
+    "PA": 0.921
+  },
+  "signed_points_gain": -10,
+  "transitions": [
+    {
+      "old_score": -1,
+      "new_score": -1,
+      "n": 14
+    },
+    {
+      "old_score": -1,
+      "new_score": 1,
+      "n": 3
+    },
+    {
+      "old_score": 0,
+      "new_score": -1,
+      "n": 5
+    },
+    {
+      "old_score": 0,
+      "new_score": 0,
+      "n": 25
+    },
+    {
+      "old_score": 0,
+      "new_score": 1,
+      "n": 5
+    },
+    {
+      "old_score": 1,
+      "new_score": -1,
+      "n": 4
+    },
+    {
+      "old_score": 1,
+      "new_score": 0,
+      "n": 8
+    },
+    {
+      "old_score": 1,
+      "new_score": 1,
+      "n": 936
+    }
+  ],
+  "source_score_sha256": "7a17eb27fafe4a8a71374e162420d7eb0386c6a7c701327434389c456415de59",
+  "target_score_sha256": "3ba58de46e102a1957190f930c03189d66a38f727663ade71f310b62469d9767",
+  "limits": [
+    "New pod GPU driver and unconstrained batching differ from V45.",
+    "Prepared byte differences are being audited separately.",
+    "Owner-checked reference lacks official accepted-alias sets."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "status": "request_component_tested_part_of_combined_candidate",
+  "red": {
+    "failed": 11,
+    "passed": 19
+  },
+  "green": {
+    "passed": 220
+  },
+  "new_meaningful_controls": 30,
+  "original_prototype_cases": 112,
+  "independent_repository_regressions": 361,
+  "portable_patch_sha256": "7fd1c63fea97061272ce07904a41e7fe94b82de8655a549ce60ca6c5c6739426",
+  "files": {
+    "src/plan/intent.py": "623a5a91e9040ae46fc9cfba714dd5d780310251e5c1aeb483d5713e4a85289f",
+    "src/plan/scope.py": "66a5c1225f6d0d4f695a382a7ad4adedf26d9206e9984eac02fb0a88096d4d1f",
+    "tests/test_plan_request_entity_evidence.py": "9b0c82bd304d19f1945a98d642d4d2e128e210c261d8f8a60bbbb1102dcdb082"
+  },
+  "red_log_sha256": "34bfd0c4134e44f6c656dc8dee3f4d6ba0d43abca02d3564a795617573ae25aa",
+  "green_log_sha256": "f4f7e64e34b531b784ac68345f95800514e844ac6ed73dc064989dfa14a73274",
+  "fresh_PA_gain_measured": false
+}

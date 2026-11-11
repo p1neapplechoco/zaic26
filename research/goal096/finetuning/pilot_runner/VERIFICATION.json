@@ -1,0 +1,34 @@
+{
+  "status": "research_primitives_and_filtered_pool_ready_current_token_export_pending",
+  "focused_tests": 11,
+  "focused_wall_seconds": 20.24,
+  "CPU_smoke_optimizer_steps": 1,
+  "CPU_smoke_random_base_parameters": 2099496,
+  "pretrained_weights_loaded": false,
+  "GPU_used": false,
+  "actual_12B_BF16_memory_proven": false,
+  "adapter_serving_verified": false,
+  "vllm_declared_support_evidence": {
+    "path": "research/goal096/runs/v46/inspect-lora-support.out",
+    "sha256": "ab83a76c534af344ac93921a935ae8ed2c6cca54c1132a2c7d90562750e4ee3d"
+  },
+  "prospective_targets": {
+    "train": 153,
+    "validation": 94
+  },
+  "new_current_source_pretokenized_targets": 0,
+  "files": {
+    "test_runner.py": "4b9f832359f8bc9d436ded99f6c8c83cb2b6f50ef567eb82512958c84f1d3e6f",
+    "runner.py": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+    "data_gate.py": "8c601e51cf132642550643834b853acc18089f90744df1fc06de453429d3945c",
+    "test_data_gate.py": "5c8e6cda50f9e0bf74221ca8f9de6c529135e8d30767b83ad4ed765535d2924f",
+    "inspect_vllm.py": "d41b4fcde66c65ff1ea51c85943aba8245bde042abf1887e876a01e03358f7dc",
+    "local-serving-inspection.json": "afc60cf7330b7b703f865cb3c0b842ff42f92a1b7f795cbb767c826ae39a5ba1",
+    "cpu-smoke.json": "588615721e68a52bd1b2a1fdf04d2b1b9d8aeb089572ae4a0b446fea83c2765e",
+    "README.md": "c5a95471d5a62f733ffcfccf0e932ee712119923240d5b172f8b5b953e875c6a",
+    ".gitignore": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+    "configuration.json": "6c7ef7718eb1a1af6a3f23e226943d8b04c46e9c77e757b659a35acd0a0a4520",
+    "data-readiness/retrieval.train.jsonl": "cc4e271727e78cfb529a7e13a6914aaf5f1cbf15804923d78bdbcdbb3a988a7a",
+    "data-readiness/readiness.json": "e884fa9685b47b92c63cc64aee702fe16d7ddf439cc2282694e4e836b49074ab"
+  }
+}

@@ -1,0 +1,712 @@
+{
+  "usage": "Offline operator capability diagnostic only; not inference, examples, overrides, training, or a gain measurement.",
+  "checks": [
+    {
+      "operator_check": "count_ytd",
+      "business": "dev_001",
+      "as_of": "2025-09-12",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "ytd"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 14783
+      },
+      "sql": [
+        {
+          "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+          "params": [
+            "2025-09-12",
+            "2025-01-01"
+          ],
+          "rows": [
+            [
+              14783
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "shift_month",
+      "business": "dev_007",
+      "as_of": "2026-08-31",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "revenue",
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-08"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 459334000
+      },
+      "sql": [
+        {
+          "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+          "params": [
+            "2026-08-31",
+            "2026-08-01",
+            14,
+            21
+          ],
+          "rows": [
+            [
+              459334000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "debt_added",
+      "business": "dev_006",
+      "as_of": "2026-08-08",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "debt_added",
+        "where": [
+          {
+            "field": "customer",
+            "value": "Lê Sơn Trung"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-07"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 8000
+      },
+      "sql": [
+        {
+          "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+          "params": [],
+          "rows": [
+            [
+              37833,
+              37833,
+              37833,
+              37833,
+              37939
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM obligations",
+          "params": [],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT coalesce(sum(added), 0) FROM (SELECT *, coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d = o.d), 0)) AS added FROM orders o) WHERE (debt AND status <> 'cancelled') AND (d <= ?) AND (d >= ?) AND (ckey IN (?))",
+          "params": [
+            "2026-07-31",
+            "2026-07-01",
+            "KH0045"
+          ],
+          "rows": [
+            [
+              8000.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "expiry_capital",
+      "business": "dev_006",
+      "as_of": "2026-08-08",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "expiring_value",
+        "args": {
+          "n": 120
+        },
+        "period": {
+          "kind": "until",
+          "date": "2026-08-08"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 7891700
+      },
+      "sql": [
+        {
+          "sql": "SELECT min(received_date), max(received_date) FROM lots",
+          "params": [],
+          "rows": [
+            [
+              "2025-04-01",
+              "2026-08-08"
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT coalesce(sum(remaining*unit_cost_base),0) FROM (SELECT l.*, l.qty_base - coalesce((SELECT sum(a.qty_base - CASE WHEN a.returned_at <= ? OR (a.returned_at IS NULL AND ?) THEN a.returned_qty_base ELSE 0 END) FROM lot_sales a JOIN orders o USING(order_id)\n              WHERE a.lot_key=l.lot_key AND o.status <> 'cancelled' AND o.d <= ?),0) AS remaining\n              FROM lots l WHERE l.received_date <= ?) WHERE (remaining > 0) AND (expiry >= ?) AND (expiry <= ?)",
+          "params": [
+            "2026-08-08",
+            true,
+            "2026-08-08",
+            "2026-08-08",
+            "2026-08-08",
+            "2026-12-06"
+          ],
+          "rows": [
+            [
+              7891700.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "ordered_age_amounts",
+      "business": "dev_003",
+      "as_of": "2025-07-06",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "list",
+        "items": [
+          {
+            "type": "number",
+            "measure": "debt_left",
+            "where": [
+              {
+                "field": "debt_age",
+                "op": "gte",
+                "value": 0
+              },
+              {
+                "field": "debt_age",
+                "op": "lte",
+                "value": 7
+              }
+            ],
+            "period": {
+              "kind": "until",
+              "date": "2025-07-06"
+            }
+          },
+          {
+            "type": "number",
+            "measure": "debt_left",
+            "where": [
+              {
+                "field": "debt_age",
+                "op": "gte",
+                "value": 8
+              },
+              {
+                "field": "debt_age",
+                "op": "lte",
+                "value": 15
+              }
+            ],
+            "period": {
+              "kind": "until",
+              "date": "2025-07-06"
+            }
+          },
+          {
+            "type": "number",
+            "measure": "debt_left",
+            "where": [
+              {
+                "field": "debt_age",
+                "op": "gt",
+                "value": 15
+              }
+            ],
+            "period": {
+              "kind": "until",
+              "date": "2025-07-06"
+            }
+          }
+        ]
+      },
+      "result": {
+        "type": "list",
+        "answer": [
+          382834,
+          387167,
+          357338
+        ]
+      },
+      "sql": [
+        {
+          "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+          "params": [],
+          "rows": [
+            [
+              62839,
+              62839,
+              62839,
+              62839,
+              62580
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM obligations",
+          "params": [],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT coalesce(sum(owed), 0) FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND (age >= ?) AND (age <= ?)",
+          "params": [
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            0.0,
+            7.0
+          ],
+          "rows": [
+            [
+              382834.0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+          "params": [],
+          "rows": [
+            [
+              62839,
+              62839,
+              62839,
+              62839,
+              62580
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM obligations",
+          "params": [],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT coalesce(sum(owed), 0) FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND (age >= ?) AND (age <= ?)",
+          "params": [
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            8.0,
+            15.0
+          ],
+          "rows": [
+            [
+              387167.0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+          "params": [],
+          "rows": [
+            [
+              62839,
+              62839,
+              62839,
+              62839,
+              62580
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM obligations",
+          "params": [],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+          "params": [
+            "2025-07-06"
+          ],
+          "rows": [
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT coalesce(sum(owed), 0) FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND (age > ?)",
+          "params": [
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            "2025-07-06",
+            15.0
+          ],
+          "rows": [
+            [
+              357338.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "tuesday_mean",
+      "business": "dev_012",
+      "as_of": "2026-08-31",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "order_count",
+        "args": {
+          "per_day": true
+        },
+        "where": [
+          {
+            "field": "weekday",
+            "value": 2
+          }
+        ],
+        "period": {
+          "kind": "this_month"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 14
+      },
+      "sql": [
+        {
+          "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (isodow(d) IN (?))",
+          "params": [
+            "2026-08-31",
+            "2026-08-01",
+            2
+          ],
+          "rows": [
+            [
+              56
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "category_size",
+      "business": "dev_013",
+      "as_of": "2026-08-31",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "qty",
+        "where": [
+          {
+            "field": "item_group",
+            "value": "bỉm tã"
+          },
+          {
+            "field": "size",
+            "value": "Size M"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-05"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 153
+      },
+      "sql": [
+        {
+          "sql": "SELECT CASE WHEN bool_or(qty_base IS NULL OR NOT isfinite(qty_base)) OR NOT isfinite(sum(qty_base)) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_group IN (?)) AND (ik IN (SELECT ik FROM item_attributes WHERE size IN (?)))",
+          "params": [
+            "2026-05-31",
+            "2026-05-01",
+            "bỉm tã",
+            "Size M"
+          ],
+          "rows": [
+            [
+              153.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "import_minus_sale",
+      "business": "dev_003",
+      "as_of": "2026-08-31",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "import_qty",
+        "args": {
+          "unit": "cái"
+        },
+        "where": [
+          {
+            "field": "item",
+            "value": "Bánh croissant"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "compare": {
+          "kind": "diff",
+          "other": {
+            "type": "number",
+            "measure": "qty",
+            "args": {
+              "unit": "cái"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Bánh croissant"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-03"
+            }
+          }
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 23
+      },
+      "sql": [
+        {
+          "sql": "SELECT min(d), max(d) FROM imports",
+          "params": [],
+          "rows": [
+            [
+              "2025-03-01",
+              "2026-08-21"
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT count(ik) FROM imports",
+          "params": [],
+          "rows": [
+            [
+              1484
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND (qty_base IS NULL OR factor IS NULL)) THEN NULL ELSE coalesce(sum(qty_base / factor), 0) END FROM (SELECT i.*, f.factor FROM imports i LEFT JOIN unit_factors f ON f.ik = i.ik AND f.unit = ?) WHERE (NOT cancelled) AND (d <= ?) AND (d >= ?) AND (ik IN (?))",
+          "params": [
+            "cai",
+            "2026-03-31",
+            "2026-03-01",
+            "SP0049"
+          ],
+          "rows": [
+            [
+              144.0
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT CASE WHEN bool_or(qty_base IS NULL OR NOT isfinite(qty_base) OR factor IS NULL OR NOT isfinite(factor) OR factor <= 0 OR NOT isfinite(qty_base/factor)) OR NOT isfinite(sum(qty_base/factor)) THEN NULL ELSE coalesce(sum(qty_base/factor),0) END FROM (SELECT l.*, f.factor FROM lines l LEFT JOIN unit_factors f ON l.ik=f.ik AND f.unit=?) WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (ik IN (?))",
+          "params": [
+            "cai",
+            "2026-03-31",
+            "2026-03-01",
+            "SP0049"
+          ],
+          "rows": [
+            [
+              121.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "native_unit_cohort",
+      "business": "dev_003",
+      "as_of": "2025-12-27",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "qty",
+        "args": {
+          "base_unit": "ly"
+        },
+        "period": {
+          "kind": "last_n_days",
+          "n": 30
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 5868
+      },
+      "sql": [
+        {
+          "sql": "SELECT DISTINCT i_base_unit FROM lines WHERE i_base_unit IS NOT NULL",
+          "params": [],
+          "rows": [
+            [
+              "ly"
+            ],
+            [
+              "cai"
+            ],
+            [
+              "phan"
+            ]
+          ]
+        },
+        {
+          "sql": "SELECT CASE WHEN bool_or(qty_base IS NULL OR NOT isfinite(qty_base)) OR NOT isfinite(sum(qty_base)) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_base_unit IN (?))",
+          "params": [
+            "2025-12-27",
+            "2025-11-28",
+            "ly"
+          ],
+          "rows": [
+            [
+              5868.0
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "operator_check": "ticket_money",
+      "business": "dev_012",
+      "as_of": "2026-08-31",
+      "semantic_version": 36,
+      "diagnostic_plan": {
+        "type": "number",
+        "measure": "revenue",
+        "where": [
+          {
+            "field": "staff",
+            "value": "Hà Loan Đạt"
+          }
+        ],
+        "period": {
+          "kind": "month",
+          "month": "2026-07"
+        }
+      },
+      "result": {
+        "type": "number",
+        "answer": 23590500
+      },
+      "sql": [
+        {
+          "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (staff IN (?))",
+          "params": [
+            "2026-07-31",
+            "2026-07-01",
+            "Hà Loan Đạt"
+          ],
+          "rows": [
+            [
+              23590500.0
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

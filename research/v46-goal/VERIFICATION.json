@@ -1,0 +1,61 @@
+{
+  "candidate": "V46",
+  "verified_utc": "2026-11-11T12:50:54.399467+00:00",
+  "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+  "archive_sha256": "5e8452a8e34142c7d56bf7265c5c87728cb9d9e10e24015eb232f550308ca0e5",
+  "source_payload_files_verified": 216,
+  "production_files_verified": 58,
+  "archive_regular_files_verified": 217,
+  "archive_paths_safe_and_unique": true,
+  "archive_and_frozen_tree_exact": true,
+  "freeze_self_excluded": true,
+  "changed_production_files": [
+    "src/plan/examples.jsonl"
+  ],
+  "main_production_matches_V45_unchanged": true,
+  "helper_changes_exactly_mechanical_version_and_pin_updates": true,
+  "four_helpers_compile": true,
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "DATA_VERSION": "8:36",
+  "SEM_VERSION": 36,
+  "all_18_added_plans_pass_actual_extended_schema_surface_and_own_source_requirements": true,
+  "all_18_added_plans_retrievable_under_actual_extended_configuration": true,
+  "self_wording_top_two_selected_count": 18,
+  "teaching_export_test": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest research/goal096/teaching/test_exports.py -q --basetemp=local/goal096-v46-export-check",
+    "exit_code": 0,
+    "passed": 1
+  },
+  "frozen_prompt_tests": {
+    "cwd": "research/goal096/frozen-v46",
+    "command": "PYTHONDONTWRITEBYTECODE=1 /home/pineapple/Desktop/projects/zaic26/.venv/bin/python -m pytest tests/test_plan_prompt.py -q --basetemp=/home/pineapple/Desktop/projects/zaic26/local/goal096-v46-prompt-check",
+    "exit_code": 1,
+    "passed": 25,
+    "failed": 2,
+    "failures": [
+      {
+        "test": "test_examples_file_is_mvp_only",
+        "reason": "Historical test hardcodes ENABLED_MEASURES=MVP; R1 intentionally includes customer_pays and other extended plans. Candidate uses extended_tools=true. Test and production source were not edited."
+      },
+      {
+        "test": "test_blind_extractor_uses_same_compact_capability_metadata",
+        "reason": "Code-only frozen tree intentionally excludes data/train/rulebook.md required by this fixture. No frozen data or archive mutation was made."
+      }
+    ]
+  },
+  "retrieval_audit_sha256": "403118b9c2fad251823247a84ac99a4c423736d39dabe06c6c651ef49dcb64d1",
+  "frozen_helper_hashes": {
+    "DERIVATION.json": "be699030af17ff5fbb5373d4b1a7806876dd57851701e4dbf101acfdeaeb473e",
+    "candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "full_public.py": "dfc9b0c08dfcd65ca8524b584ba4fe4ab9c7e2e0e2630a6f0097015161fab65e",
+    "runner_readiness.py": "02ef380dbc22de8389395a7ce40cd750633a423367f3b832a5d870cb832711e3",
+    "prepare_candidate.py": "f2f02b2bc2aff49a7908de00655051670309410f401f8f15a21d11937b9aaf34",
+    "independent_public_score.py": "8ae270307b6ed497d77eede8b3a8bef8046e488434540eb979413d4d3582baae"
+  },
+  "metric_scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "runtime_model_or_network_calls": 0,
+  "public_prepared_preflight_run": false,
+  "full_public_run": false,
+  "full_suite_run": false
+}

@@ -1,0 +1,24 @@
+{
+  "baseline": "frozen-v45",
+  "changed_source": [
+    "src/plan/semantic_relations.py"
+  ],
+  "baseline_sha256": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+  "prototype_sha256": "63d573c11237bee3e7b961b895bf86a74ac17f8048d2a40bac731b3e0795c423",
+  "main_current_sha256": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+  "main_target_matches_frozen": true,
+  "patch_sha256": "5f1b3aec0060f892f4662c4a0122f5ef2accab0ffc8cc444d3db0f2d0d173dbc",
+  "policy_row_sha256": "53a8adbe0967bc3f630678b63c6d49fbe5acc38af033f1fd7af1906d3f8fab86",
+  "policy_rulebook_sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+  "default_policy_changes": false,
+  "baseline_result": "9 failed, 8 passed in 6.70s",
+  "prototype_result": "17 passed in 6.37s",
+  "model_merge_prototype": false,
+  "model_counterexamples": 11,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "network_calls": 0,
+  "public_reference_answers_read": false,
+  "public_residual_recovery_credited": false,
+  "integration_status": "Isolated authorization context only; production policy plumbing/cache identity are not changed."
+}

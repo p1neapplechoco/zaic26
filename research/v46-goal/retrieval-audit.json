@@ -1,0 +1,794 @@
+{
+  "candidate": "V46",
+  "corpus_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+  "rows": 256,
+  "unchanged_base_rows": 238,
+  "added_train_rows": 18,
+  "validation_rows_excluded": 6,
+  "source_module": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v46/src/plan/examples.py",
+  "source_module_sha256": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+  "pipeline_module_sha256": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+  "inference_fields_exact": [
+    "business_id",
+    "question",
+    "as_of_date",
+    "plan"
+  ],
+  "answer_fields_absent": true,
+  "policy_sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+  "teacher_manifest_sha256": "8b68b85a41d2a58877605ee6788fe490380c4dbdca8331f9c475884339b3fc8c",
+  "source_manifest_matches_all_58_V45_production_files": true,
+  "source_profiles_and_physical_files_verified": true,
+  "n_examples": 2,
+  "retrieval": "lexical",
+  "allowed_example_businesses": null,
+  "actual_retrieval_contract": [
+    "Mask accents, digit runs and supported entity names; lexical Jaccard token-set score.",
+    "Exclude receiving business, and any business not in allowed_businesses if configured.",
+    "Exclude unsupported/unanswerable leaves; require example measures within enabled measure set.",
+    "Validate schema against rulebook-enabled measures/comparisons/fields and validate_surface against extended_tools/profile.",
+    "Sort by descending score, question string, then row index; take exactly up to k=2.",
+    "Lexical policy ignores intent-tag bonuses. Source/date values are examples, not question-specific labels."
+  ],
+  "source_capability_limitation": "ExamplePool does not read rich teacher requirements or generally intersect required capabilities/recorded measures/fields with the receiving profile. Existing surface checks are not a complete source-compatibility filter; this behavior is unchanged from V45.",
+  "source_profile_checks": [
+    {
+      "row_index": 238,
+      "teacher_id": "fictional_phone_train:phone_train__customer_pays",
+      "family_id": "customer_pays",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "customer_pays"
+      ],
+      "required_fields": [],
+      "required_capabilities": {
+        "devices": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        238,
+        239
+      ]
+    },
+    {
+      "row_index": 239,
+      "teacher_id": "fictional_phone_train:phone_train__tradein_total",
+      "family_id": "tradein_total",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "tradein_total"
+      ],
+      "required_fields": [
+        "tradein"
+      ],
+      "required_capabilities": {
+        "devices": "available",
+        "tradeins": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        239,
+        105
+      ]
+    },
+    {
+      "row_index": 240,
+      "teacher_id": "fictional_phone_train:phone_train__tradein_order_share",
+      "family_id": "tradein_order_share",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "order_count",
+        "tradein_total"
+      ],
+      "required_fields": [
+        "tradein"
+      ],
+      "required_capabilities": {
+        "devices": "available",
+        "tradeins": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        240,
+        222
+      ]
+    },
+    {
+      "row_index": 241,
+      "teacher_id": "fictional_phone_train:phone_train__device_brand_share",
+      "family_id": "device_brand_share",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "qty"
+      ],
+      "required_fields": [
+        "item_group",
+        "brand"
+      ],
+      "required_capabilities": {
+        "devices": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        241,
+        240
+      ]
+    },
+    {
+      "row_index": 242,
+      "teacher_id": "fictional_phone_train:phone_train__avg_unit_revenue",
+      "family_id": "avg_unit_revenue",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "avg_unit_revenue"
+      ],
+      "required_fields": [
+        "item_group"
+      ],
+      "required_capabilities": {
+        "devices": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        242,
+        241
+      ]
+    },
+    {
+      "row_index": 243,
+      "teacher_id": "fictional_phone_train:phone_train__instalments_left",
+      "family_id": "instalments_left",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "instalments_left"
+      ],
+      "required_fields": [
+        "customer"
+      ],
+      "required_capabilities": {
+        "obligations": "available",
+        "instalment_schedules": "available",
+        "instalment_payments": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        243,
+        147
+      ]
+    },
+    {
+      "row_index": 244,
+      "teacher_id": "fictional_phone_train:phone_train__instalment_boundary",
+      "family_id": "instalment_boundary",
+      "source_profile_sha256": "b4de07f24c7e995f4cf5cef103b20e3a034e5302194c47c009577bb2385ab126",
+      "source_bundle_sha256": "7b72be567a8cf8ef78664861f8e79c624c3f8375cbce20c7f85c504b4dc4fa7d",
+      "physical_source_files_verified": 6,
+      "required_measures": [
+        "instalments_due",
+        "instalments_overdue"
+      ],
+      "required_fields": [],
+      "required_capabilities": {
+        "obligations": "available",
+        "instalment_schedules": "available",
+        "instalment_payments": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        244,
+        243
+      ]
+    },
+    {
+      "row_index": 245,
+      "teacher_id": "synth_repair_train:repair_job_money",
+      "family_id": "repair_ticket_money",
+      "source_profile_sha256": "e81d1bf0869f872ee6a716234b7cb5b29dab3833780cea5409b2fff9c4911efc",
+      "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "staff",
+        "job"
+      ],
+      "required_capabilities": {
+        "repair_tickets": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        245,
+        239
+      ]
+    },
+    {
+      "row_index": 246,
+      "teacher_id": "synth_repair_train:repair_commission",
+      "family_id": "repair_commission",
+      "source_profile_sha256": "e81d1bf0869f872ee6a716234b7cb5b29dab3833780cea5409b2fff9c4911efc",
+      "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "commission"
+      ],
+      "required_fields": [
+        "staff"
+      ],
+      "required_capabilities": {
+        "repair_tickets": "available",
+        "staff_rates": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        246,
+        196
+      ]
+    },
+    {
+      "row_index": 247,
+      "teacher_id": "synth_repair_train:repair_workdays",
+      "family_id": "repair_active_days",
+      "source_profile_sha256": "e81d1bf0869f872ee6a716234b7cb5b29dab3833780cea5409b2fff9c4911efc",
+      "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "active_days"
+      ],
+      "required_fields": [
+        "staff"
+      ],
+      "required_capabilities": {
+        "repair_tickets": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        247,
+        186
+      ]
+    },
+    {
+      "row_index": 248,
+      "teacher_id": "synth_repair_train:repair_warranty_ratio",
+      "family_id": "repair_warranty_denominator",
+      "source_profile_sha256": "e81d1bf0869f872ee6a716234b7cb5b29dab3833780cea5409b2fff9c4911efc",
+      "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "warranty_rate"
+      ],
+      "required_fields": [
+        "warranty"
+      ],
+      "required_capabilities": {
+        "repair_tickets": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        248,
+        216
+      ]
+    },
+    {
+      "row_index": 249,
+      "teacher_id": "synth_repair_train:repair_vehicle_pair",
+      "family_id": "repair_distinct_repeat_order",
+      "source_profile_sha256": "e81d1bf0869f872ee6a716234b7cb5b29dab3833780cea5409b2fff9c4911efc",
+      "source_bundle_sha256": "9a6463a130660deb31e488198dbeb0a9f671d230826d54e76ac0c714a7b9bb0e",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "plate_count",
+        "repeat_plates"
+      ],
+      "required_fields": [
+        "plate",
+        "warranty"
+      ],
+      "required_capabilities": {
+        "repair_tickets": "available"
+      },
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        249,
+        25
+      ]
+    },
+    {
+      "row_index": 250,
+      "teacher_id": "synth_dispensary_train:pharmacy_rx",
+      "family_id": "prescription_scope",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "rx"
+      ],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        250,
+        237
+      ]
+    },
+    {
+      "row_index": 251,
+      "teacher_id": "synth_dispensary_train:pharmacy_nonrx",
+      "family_id": "prescription_complement",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "rx"
+      ],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        251,
+        64
+      ]
+    },
+    {
+      "row_index": 252,
+      "teacher_id": "synth_dispensary_train:pharmacy_share",
+      "family_id": "prescription_revenue_denominator",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "rx"
+      ],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        252,
+        222
+      ]
+    },
+    {
+      "row_index": 253,
+      "teacher_id": "synth_dispensary_train:pharmacy_ingredient",
+      "family_id": "ingredient_combination",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "ingredient"
+      ],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        253,
+        79
+      ]
+    },
+    {
+      "row_index": 254,
+      "teacher_id": "synth_dispensary_train:ordered_payments",
+      "family_id": "ordered_payment_amounts",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [
+        "payment_method"
+      ],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        254,
+        210
+      ]
+    },
+    {
+      "row_index": 255,
+      "teacher_id": "synth_dispensary_train:ordered_months",
+      "family_id": "ordered_month_amounts",
+      "source_profile_sha256": "699845b3d116ce8206f075460f84f224377ab976d3aea1c446885c826c9ca34d",
+      "source_bundle_sha256": "773fc3c35958cdd67f9a37f3dffa6a388122524e5a558d7098619c6bda81fa56",
+      "physical_source_files_verified": 3,
+      "required_measures": [
+        "revenue"
+      ],
+      "required_fields": [],
+      "required_capabilities": {},
+      "runtime_schema_and_surface_valid": true,
+      "runtime_retrievable": true,
+      "same_business_excluded": true,
+      "self_wording_top_two_selected": true,
+      "top_two_row_indices": [
+        255,
+        25
+      ]
+    }
+  ],
+  "fictional_receiving_profile_matrix": [
+    {
+      "receiving_fictional_profile": "fictional_phone_train",
+      "synthetic_rows_runtime_eligible": 18,
+      "eligible_rows_missing_authored_source_requirements": [
+        {
+          "teacher_id": "synth_repair_train:repair_job_money",
+          "missing": [
+            "fields:job",
+            "fields:staff",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_commission",
+          "missing": [
+            "measures:commission",
+            "fields:staff",
+            "capability:repair_tickets",
+            "capability:staff_rates"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_workdays",
+          "missing": [
+            "measures:active_days",
+            "fields:staff",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_warranty_ratio",
+          "missing": [
+            "measures:warranty_rate",
+            "fields:warranty",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_vehicle_pair",
+          "missing": [
+            "measures:plate_count",
+            "measures:repeat_plates",
+            "fields:plate",
+            "fields:warranty",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_rx",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_nonrx",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_share",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_ingredient",
+          "missing": [
+            "fields:ingredient"
+          ]
+        }
+      ]
+    },
+    {
+      "receiving_fictional_profile": "synth_repair_train",
+      "synthetic_rows_runtime_eligible": 18,
+      "eligible_rows_missing_authored_source_requirements": [
+        {
+          "teacher_id": "fictional_phone_train:phone_train__customer_pays",
+          "missing": [
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__tradein_total",
+          "missing": [
+            "measures:tradein_total",
+            "fields:tradein",
+            "capability:devices",
+            "capability:tradeins"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__tradein_order_share",
+          "missing": [
+            "measures:tradein_total",
+            "fields:tradein",
+            "capability:devices",
+            "capability:tradeins"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__device_brand_share",
+          "missing": [
+            "measures:qty",
+            "fields:brand",
+            "fields:item_group",
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__avg_unit_revenue",
+          "missing": [
+            "measures:avg_unit_revenue",
+            "fields:item_group",
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__instalments_left",
+          "missing": [
+            "measures:instalments_left",
+            "fields:customer",
+            "capability:obligations",
+            "capability:instalment_schedules",
+            "capability:instalment_payments"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__instalment_boundary",
+          "missing": [
+            "measures:instalments_due",
+            "measures:instalments_overdue",
+            "capability:obligations",
+            "capability:instalment_schedules",
+            "capability:instalment_payments"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_rx",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_nonrx",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_share",
+          "missing": [
+            "fields:rx",
+            "profile_flag:rx_complement"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:pharmacy_ingredient",
+          "missing": [
+            "fields:ingredient"
+          ]
+        },
+        {
+          "teacher_id": "synth_dispensary_train:ordered_payments",
+          "missing": [
+            "fields:payment_method"
+          ]
+        }
+      ]
+    },
+    {
+      "receiving_fictional_profile": "synth_dispensary_train",
+      "synthetic_rows_runtime_eligible": 18,
+      "eligible_rows_missing_authored_source_requirements": [
+        {
+          "teacher_id": "fictional_phone_train:phone_train__customer_pays",
+          "missing": [
+            "measures:customer_pays",
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__tradein_total",
+          "missing": [
+            "measures:tradein_total",
+            "fields:tradein",
+            "capability:devices",
+            "capability:tradeins"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__tradein_order_share",
+          "missing": [
+            "measures:tradein_total",
+            "fields:tradein",
+            "capability:devices",
+            "capability:tradeins"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__device_brand_share",
+          "missing": [
+            "fields:brand",
+            "fields:item_group",
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__avg_unit_revenue",
+          "missing": [
+            "fields:item_group",
+            "capability:devices"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__instalments_left",
+          "missing": [
+            "measures:instalments_left",
+            "capability:obligations",
+            "capability:instalment_schedules",
+            "capability:instalment_payments"
+          ]
+        },
+        {
+          "teacher_id": "fictional_phone_train:phone_train__instalment_boundary",
+          "missing": [
+            "measures:instalments_due",
+            "measures:instalments_overdue",
+            "capability:obligations",
+            "capability:instalment_schedules",
+            "capability:instalment_payments"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_job_money",
+          "missing": [
+            "fields:job",
+            "fields:staff",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_commission",
+          "missing": [
+            "measures:commission",
+            "fields:staff",
+            "capability:repair_tickets",
+            "capability:staff_rates"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_workdays",
+          "missing": [
+            "measures:active_days",
+            "fields:staff",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_warranty_ratio",
+          "missing": [
+            "measures:warranty_rate",
+            "fields:warranty",
+            "capability:repair_tickets"
+          ]
+        },
+        {
+          "teacher_id": "synth_repair_train:repair_vehicle_pair",
+          "missing": [
+            "measures:plate_count",
+            "measures:repeat_plates",
+            "fields:plate",
+            "fields:warranty",
+            "capability:repair_tickets"
+          ]
+        }
+      ]
+    }
+  ],
+  "exclusions": {
+    "synthetic_validation_businesses": [
+      "fictional_phone_validation",
+      "synth_dispensary_validation",
+      "synth_repair_validation"
+    ],
+    "legacy_nonanswer_rows_preserved_but_runtime_excluded_zero_based": [
+      38,
+      39,
+      115,
+      234
+    ],
+    "public_target_businesses_disjoint": true,
+    "holdout_businesses_disjoint": true,
+    "base_businesses_exactly_original_DEV20": true,
+    "synthetic_question_text_overlap_public": 0,
+    "corpus_question_identity_overlap_public": 0,
+    "corpus_question_identity_overlap_synthetic_validation": 0,
+    "public_questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "question_text_comparison_scope": "Public input question text parsed only for exclusion checks; no answer/reference file was parsed by this audit.",
+    "target_answer_labels_imported_into_corpus_or_inference": false
+  },
+  "public_SEM36_receiving_profiles_checked": false,
+  "public_profile_limit": "Current receiving public SEM36 preparation/preflight and model evaluation are owned by root; stale local public semantic caches were not used.",
+  "model_calls": 0,
+  "network_calls": 0,
+  "native_executions_rerun": 0
+}

@@ -1,0 +1,18 @@
+{
+  "scope": "tiny_random_CPU_only",
+  "pretrained_weights_loaded": false,
+  "GPU_used": false,
+  "actual_12B_memory_proven": false,
+  "random_base_parameters": 2099496,
+  "dtype": "torch.float32",
+  "trainable_parameters": 512,
+  "adapted_modules": 3,
+  "base_frozen": true,
+  "optimizer_steps": 1,
+  "group_sizes": [
+    1
+  ],
+  "example_mean_loss": 12.489693641662598,
+  "objective": "equal_example_mean_per_actual_group",
+  "seed": 20261111
+}

@@ -1,0 +1,530 @@
+{
+  "source": "research/goal096/source-cache/public/dev_012.duckdb:sosuaxe.Xe",
+  "raw_rows": 6078,
+  "parsed_rows": 6060,
+  "raw_model_spellings": 38,
+  "formatting_classes": 23,
+  "plates": 3054,
+  "models": {
+    "AB": {
+      "rows": 285,
+      "plates": 201,
+      "neighbors": [
+        "Air Blade"
+      ]
+    },
+    "Air Blade": {
+      "rows": 509,
+      "plates": 298,
+      "neighbors": [
+        "AB"
+      ]
+    },
+    "Alpha": {
+      "rows": 232,
+      "plates": 167,
+      "neighbors": [
+        "Wave Alpha",
+        "Wave α"
+      ]
+    },
+    "Ex": {
+      "rows": 134,
+      "plates": 95,
+      "neighbors": [
+        "Exciter"
+      ]
+    },
+    "Exciter": {
+      "rows": 263,
+      "plates": 164,
+      "neighbors": [
+        "Ex"
+      ]
+    },
+    "Future": {
+      "rows": 236,
+      "plates": 128,
+      "neighbors": [
+        "Future 125"
+      ]
+    },
+    "Future 125": {
+      "rows": 150,
+      "plates": 95,
+      "neighbors": [
+        "Future"
+      ]
+    },
+    "Grande": {
+      "rows": 173,
+      "plates": 83,
+      "neighbors": []
+    },
+    "Janus": {
+      "rows": 199,
+      "plates": 113,
+      "neighbors": []
+    },
+    "LEAD": {
+      "rows": 586,
+      "plates": 278,
+      "neighbors": []
+    },
+    "RSX": {
+      "rows": 139,
+      "plates": 92,
+      "neighbors": [
+        "Wave RSX"
+      ]
+    },
+    "SH Mode": {
+      "rows": 334,
+      "plates": 171,
+      "neighbors": []
+    },
+    "Sirius": {
+      "rows": 364,
+      "plates": 196,
+      "neighbors": [
+        "Sirius FI"
+      ]
+    },
+    "Sirius FI": {
+      "rows": 153,
+      "plates": 114,
+      "neighbors": [
+        "Sirius"
+      ]
+    },
+    "Vario": {
+      "rows": 215,
+      "plates": 117,
+      "neighbors": [
+        "Vario 125"
+      ]
+    },
+    "Vario 125": {
+      "rows": 107,
+      "plates": 80,
+      "neighbors": [
+        "Vario"
+      ]
+    },
+    "Vision": {
+      "rows": 589,
+      "plates": 324,
+      "neighbors": [
+        "Vision 110"
+      ]
+    },
+    "Vision 110": {
+      "rows": 335,
+      "plates": 229,
+      "neighbors": [
+        "Vision"
+      ]
+    },
+    "Wave Alpha": {
+      "rows": 465,
+      "plates": 261,
+      "neighbors": [
+        "Alpha",
+        "Wave α"
+      ]
+    },
+    "Wave RSX": {
+      "rows": 215,
+      "plates": 137,
+      "neighbors": [
+        "RSX"
+      ]
+    },
+    "Wave α": {
+      "rows": 222,
+      "plates": 157,
+      "neighbors": [
+        "Alpha",
+        "Wave Alpha"
+      ]
+    },
+    "Winner": {
+      "rows": 110,
+      "plates": 65,
+      "neighbors": [
+        "Winner X"
+      ]
+    },
+    "Winner X": {
+      "rows": 45,
+      "plates": 32,
+      "neighbors": [
+        "Winner"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "a": "AB",
+      "b": "Air Blade",
+      "shared_plates": 79,
+      "a_plates": 201,
+      "b_plates": 298,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Alpha",
+      "b": "Wave Alpha",
+      "shared_plates": 81,
+      "a_plates": 167,
+      "b_plates": 261,
+      "third_models_on_a_plates": [
+        "Wave α"
+      ],
+      "third_models_on_b_plates": [
+        "Wave α"
+      ]
+    },
+    {
+      "a": "Alpha",
+      "b": "Wave α",
+      "shared_plates": 65,
+      "a_plates": 167,
+      "b_plates": 157,
+      "third_models_on_a_plates": [
+        "Wave Alpha"
+      ],
+      "third_models_on_b_plates": [
+        "Wave Alpha"
+      ]
+    },
+    {
+      "a": "Ex",
+      "b": "Exciter",
+      "shared_plates": 39,
+      "a_plates": 95,
+      "b_plates": 164,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Future",
+      "b": "Future 125",
+      "shared_plates": 39,
+      "a_plates": 128,
+      "b_plates": 95,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "RSX",
+      "b": "Wave RSX",
+      "shared_plates": 40,
+      "a_plates": 92,
+      "b_plates": 137,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Sirius",
+      "b": "Sirius FI",
+      "shared_plates": 42,
+      "a_plates": 196,
+      "b_plates": 114,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Vario",
+      "b": "Vario 125",
+      "shared_plates": 30,
+      "a_plates": 117,
+      "b_plates": 80,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Vision",
+      "b": "Vision 110",
+      "shared_plates": 97,
+      "a_plates": 324,
+      "b_plates": 229,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    },
+    {
+      "a": "Wave Alpha",
+      "b": "Wave α",
+      "shared_plates": 74,
+      "a_plates": 261,
+      "b_plates": 157,
+      "third_models_on_a_plates": [
+        "Alpha"
+      ],
+      "third_models_on_b_plates": [
+        "Alpha"
+      ]
+    },
+    {
+      "a": "Winner",
+      "b": "Winner X",
+      "shared_plates": 14,
+      "a_plates": 65,
+      "b_plates": 32,
+      "third_models_on_a_plates": [],
+      "third_models_on_b_plates": []
+    }
+  ],
+  "components": [
+    {
+      "models": [
+        "AB",
+        "Air Blade"
+      ],
+      "plates": 420,
+      "rows": 794,
+      "plate_degree_counts": {
+        "1": 341,
+        "2": 79
+      }
+    },
+    {
+      "models": [
+        "Alpha",
+        "Wave Alpha",
+        "Wave α"
+      ],
+      "plates": 422,
+      "rows": 919,
+      "plate_degree_counts": {
+        "1": 316,
+        "2": 49,
+        "3": 57
+      }
+    },
+    {
+      "models": [
+        "Ex",
+        "Exciter"
+      ],
+      "plates": 220,
+      "rows": 397,
+      "plate_degree_counts": {
+        "1": 181,
+        "2": 39
+      }
+    },
+    {
+      "models": [
+        "Future",
+        "Future 125"
+      ],
+      "plates": 184,
+      "rows": 386,
+      "plate_degree_counts": {
+        "1": 145,
+        "2": 39
+      }
+    },
+    {
+      "models": [
+        "Grande"
+      ],
+      "plates": 83,
+      "rows": 173,
+      "plate_degree_counts": {
+        "1": 83
+      }
+    },
+    {
+      "models": [
+        "Janus"
+      ],
+      "plates": 113,
+      "rows": 199,
+      "plate_degree_counts": {
+        "1": 113
+      }
+    },
+    {
+      "models": [
+        "LEAD"
+      ],
+      "plates": 278,
+      "rows": 586,
+      "plate_degree_counts": {
+        "1": 278
+      }
+    },
+    {
+      "models": [
+        "RSX",
+        "Wave RSX"
+      ],
+      "plates": 189,
+      "rows": 354,
+      "plate_degree_counts": {
+        "1": 149,
+        "2": 40
+      }
+    },
+    {
+      "models": [
+        "SH Mode"
+      ],
+      "plates": 171,
+      "rows": 334,
+      "plate_degree_counts": {
+        "1": 171
+      }
+    },
+    {
+      "models": [
+        "Sirius",
+        "Sirius FI"
+      ],
+      "plates": 268,
+      "rows": 517,
+      "plate_degree_counts": {
+        "1": 226,
+        "2": 42
+      }
+    },
+    {
+      "models": [
+        "Vario",
+        "Vario 125"
+      ],
+      "plates": 167,
+      "rows": 322,
+      "plate_degree_counts": {
+        "1": 137,
+        "2": 30
+      }
+    },
+    {
+      "models": [
+        "Vision",
+        "Vision 110"
+      ],
+      "plates": 456,
+      "rows": 924,
+      "plate_degree_counts": {
+        "1": 359,
+        "2": 97
+      }
+    },
+    {
+      "models": [
+        "Winner",
+        "Winner X"
+      ],
+      "plates": 83,
+      "rows": 155,
+      "plate_degree_counts": {
+        "1": 69,
+        "2": 14
+      }
+    }
+  ],
+  "existing_nonformat_aliases": [
+    {
+      "alias": "AB",
+      "canonical": "Air Blade",
+      "shared_plates": [
+        "50B451818",
+        "50C591397",
+        "50E435766",
+        "50F425772",
+        "50F522738",
+        "50F854265",
+        "50G882492",
+        "50M697780",
+        "50M858803",
+        "50T644084",
+        "50X644941",
+        "51B241028",
+        "51B843738",
+        "51G383726",
+        "51L164657",
+        "51L852578",
+        "51L960810",
+        "51S462544",
+        "51S694050",
+        "51T454405",
+        "51U257402",
+        "51U889994",
+        "54B541304",
+        "54B567249",
+        "54D479481",
+        "54E334370",
+        "54K526422",
+        "54L598593",
+        "54L768110",
+        "54M828501",
+        "54P521317",
+        "54V690934",
+        "54X640074",
+        "59C893852",
+        "59D831895",
+        "59F441813",
+        "59G661825",
+        "59H774963",
+        "59K166771",
+        "59L361335",
+        "59L977353",
+        "59M274734",
+        "59N444059",
+        "59P620088",
+        "59P740539",
+        "59P867680",
+        "59S484468",
+        "59S511673",
+        "59U284139",
+        "59U949461",
+        "60B726899",
+        "60D195198",
+        "60G131887",
+        "60L876814",
+        "60U784867",
+        "60X845414",
+        "61E770603",
+        "61H817522",
+        "61M130047",
+        "61N216364",
+        "61S910833",
+        "61U338480",
+        "61V110207",
+        "61V234879",
+        "61V483429",
+        "72B326075",
+        "72B788906",
+        "72D291232",
+        "72E995150",
+        "72F387267",
+        "72F888670",
+        "72H329383",
+        "72L113479",
+        "72N491642",
+        "72P280428",
+        "72V157806",
+        "72V283813",
+        "72V770841",
+        "72X991120"
+      ],
+      "basis": "compatible_observed_abbreviation_and_repeated_plate_identity"
+    }
+  ],
+  "excluded_note_rows": 18,
+  "unparseable_ticket_rows": 0,
+  "integrity": {
+    "source_raw_sha256": "32a22a60491cbc9716800075b81d2c8d66070bc2075b085d05843b9d18849ff6",
+    "frozen_model_identity_sha256": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443"
+  },
+  "source_query": "SELECT \"Xe\", \"Ngày__date\", \"_row_kind\" FROM sosuaxe",
+  "vehicle_parser": "frozen-v45/src/plan/semantic_relations.py:_Builder.tickets full vehicle/model/plate regular expression",
+  "plate_identity": "re.sub(r\"[\\W_]+\", \"\", plate.upper())",
+  "graph_rule": "Models share an edge iff at least one normalized plate occurs with both formatting-canonical labels; components are graph connected components.",
+  "existing_sem36_model_class_count": 22
+}

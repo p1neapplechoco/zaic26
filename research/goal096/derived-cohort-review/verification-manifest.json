@@ -1,0 +1,24 @@
+{
+  "control_source": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v46/src",
+  "isolated_candidate": "/home/pineapple/Desktop/projects/zaic26/research/goal096/derived-cohort-review/candidate/src",
+  "changed_source_files": [
+    "plan/source_facts.py"
+  ],
+  "patch_sha256": "6814e9bc8fb74eeb1d50c8027f1cd5243a1bb6ec86cb4146b30d32c9819a4894",
+  "source_file_pins": {
+    "Formulations.csv": "191d18e8ce0b50af1fad59e432b2e079b5f5b90ba577c7b606d9e1a037dc04e5",
+    "README.md": "416b37cef13bb196504e9db711d9280506d54ddde78ba0c650edd9657afa91be",
+    "Transactions.csv": "54f53a4035dc1968b834a647b475d38d74941b721b1b1b731f3c2ecab7239f7e"
+  },
+  "native_csv_oracle": {
+    "README_rule": "rx true marks prescription; every remaining product is non-prescription",
+    "selected_order_ids": [
+      "LMB",
+      "LMC",
+      "LMD",
+      "LME"
+    ],
+    "revenue": 920000
+  },
+  "policy": "Synthetic diagnostic only; no model/GPU/network, no production edits, no PA claim; raw and semantic caches rebuilt separately for each DuckDB version."
+}

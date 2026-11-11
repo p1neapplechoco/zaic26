@@ -1,0 +1,23 @@
+{
+  "baseline": "frozen-v45",
+  "target": "src/plan/intent.py",
+  "baseline_sha256": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+  "prototype_sha256": "16f35de0a32aceb2b73d376965fa110c7df7a4ae8f87e34f6cb8d7500565c24f",
+  "main_current_sha256": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+  "main_current_matches_frozen": true,
+  "copied_source_differences": [
+    "src/plan/intent.py"
+  ],
+  "patch_sha256": "bce35db94d96ea1bef7807f343fed4d596c9e726b198fe9f583b650e9bc4f855",
+  "earlier_count_date_patch_sha256": "7fd1c63fea97061272ce07904a41e7fe94b82de8655a549ce60ca6c5c6739426",
+  "earlier_count_date_patch_preserved": true,
+  "final_baseline_result": "33 failed, 161 passed in 2.42s",
+  "final_prototype_result": "194 passed in 2.08s",
+  "new_controls": 63,
+  "existing_controls": 131,
+  "model_calls": 0,
+  "gpu_calls": 0,
+  "network_calls": 0,
+  "public_recovery_measured": false,
+  "raw_slang_diagnostic_proven": false
+}

@@ -1,0 +1,5 @@
+{
+  "installed": false,
+  "adapter_serving_verified": false,
+  "remaining": "Run this zero-load inspector on the root-owned actual serving environment."
+}

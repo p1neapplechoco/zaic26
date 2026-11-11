@@ -1,0 +1,12 @@
+{
+  "archive": "research/goal096/v46-context-parity/replay-bundle.tar.gz",
+  "archive_sha256": "0d68c858236a93f2b92db602b1df60aa50fc187be177d30d35a28fca500bad1d",
+  "archive_bytes": 321389,
+  "helper_sha256": "860f2a03b3583682781fd6ca299b0b282895a300a12c4783047adedf9347261d",
+  "payload_manifest_sha256": "a0ca5ea285cd0e9bca9afbc581d4a5b7d6ccd6848e4634ae7ecf2eaa770ee36f",
+  "self_test": "11 passed",
+  "pod_execution_performed_by_author": false,
+  "network_calls": 0,
+  "model_calls": 0,
+  "reference_answers_read": false
+}

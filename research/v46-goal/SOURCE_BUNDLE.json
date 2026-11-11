@@ -1,0 +1,23 @@
+{
+  "candidate": "V46",
+  "created_utc": "2026-11-11T12:47:13.406132+00:00",
+  "semantic_version": 36,
+  "cache_version": 8,
+  "data_version": "8:36",
+  "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+  "archive": "research/v46-goal/v46-source-aeb372a1a05e.tar.gz",
+  "archive_sha256": "5e8452a8e34142c7d56bf7265c5c87728cb9d9e10e24015eb232f550308ca0e5",
+  "archive_bytes": 650773,
+  "payload_files": 216,
+  "production_files": 58,
+  "archive_regular_files": 217,
+  "only_production_file_changed": "src/plan/examples.jsonl",
+  "corpus_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+  "corpus_rows": 256,
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "base_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "status": "frozen_corpus_only_candidate_pending_root_prepared_context_preflight_and_fresh_full_public",
+  "final_accuracy_measured": false,
+  "model_calls_during_freeze": 0,
+  "network_calls_during_freeze": 0
+}
