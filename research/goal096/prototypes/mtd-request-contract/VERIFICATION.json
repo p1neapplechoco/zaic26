@@ -1,0 +1,124 @@
+{
+  "status": "isolated_contract_verified_parent_promoted_fresh_full_suite_pending",
+  "baseline_commit": "d0fc6ea",
+  "baseline_intent_sha256": "2a370f0b3ddf5a5fab63c1928893cced25359e562164bf9bfaad412cd530822a",
+  "results": {
+    "red-complete": {
+      "tests": 42,
+      "failures": 21,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 21,
+      "seconds": 2.314,
+      "junit_sha256": "e7780f288d6c1ccaae1744e7b86429f9f2bdf2462b92fb804ebca01123b5c03f",
+      "log_sha256": "02fdae8cda8d591b2490362a849e26fae5f0603c5cd513dc3ac309810fb7587c"
+    },
+    "green-first": {
+      "tests": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 42,
+      "seconds": 2.229,
+      "junit_sha256": "3d2bb5d221c6c6639fbf22ded2a7202e1ff48c471c5e1fd4f157c6d2f0d65912",
+      "log_sha256": "f159fbbc987bda804c4ddc583164eb8c18261bc424913fd9467951607ea7a696"
+    },
+    "direction-red": {
+      "tests": 47,
+      "failures": 5,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 42,
+      "seconds": 2.354,
+      "junit_sha256": "34c3de7165fc8a5685bb7e7e299012028c439290699f79125a1183b68591a611",
+      "log_sha256": "57b00619c709d68ae458de6631ccfc6ab9726288318a334c4e553dd99435364b"
+    },
+    "green-direction": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 48,
+      "seconds": 2.244,
+      "junit_sha256": "9c4f3c20e1159a4cfa3d6684f7cda097ea71ef275183ffb690a90a9bf09f2ead",
+      "log_sha256": "15ca0ae41b9be9c6f5cf3350d3154dfa2272d4b3f4e711f30dd545d2a942e305"
+    },
+    "neighbors": {
+      "tests": 405,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 405,
+      "seconds": 22.296,
+      "junit_sha256": "004869f64fb9ad2e4c9c7da36f7f46626387f37c29537801556f33da2f2ecb95",
+      "log_sha256": "8488603c644bbd2d3e8ca37d005c9b206b46c598fadf716977f930adcbfa6a06"
+    },
+    "harness-red": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0,
+      "seconds": 1.624,
+      "junit_sha256": "073acf174dc9316e9bb65968210e339d21d029e7f682679326e4fa1c7a995f30",
+      "log_sha256": "746ea459cbdac0aadda141ceb7c709fec486a8c83ea2488a7a8a5928774f20bd"
+    },
+    "harness-green": {
+      "tests": 48,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 48,
+      "seconds": 3.223,
+      "junit_sha256": "dc1a825909805d02039bd6ca4fe7477f19ef4f65b0e77e0612bec7f8f6699b45",
+      "log_sha256": "6b71612fcaac4ce6ec8f8e5dd1ea96917d234fffc47ce430b75772901d7b1053"
+    }
+  },
+  "files": {
+    "research/goal096/prototypes/mtd-request-contract/intent.patch": "f63723895f99f7270d441e669d3e69bfe8f19cdaac202224050962a02a698a91",
+    "research/goal096/prototypes/mtd-request-contract/test_contract.py": "c28fef10d82e45672a0bc4189b503376354a4c938bda36c6cbd6bcbb9a0ec9a4",
+    "research/goal096/prototypes/mtd-request-contract/promotable_test.py": "f3230c690e0190afc6bca91ed1d0e24e5e97bfc021930e3d33c48493d87d64cf",
+    "research/goal096/prototypes/mtd-request-contract/PLAN.md": "475f1c5dd6794f0983b820fa16f5ca5c8535e0e59162910d52fab67b8f96cbe9",
+    "research/goal096/prototypes/mtd-request-contract/REVIEW.md": "0d205fe34a7371f8be0cdbd5eed485911f498d1a7ddc198b694b024a1e5a64cc",
+    "research/goal096/runs/mtd-request-contract/intent.py": "f4dbf74f7e2aba9f6d4e8c76258b09a44302d5ca45a2182cc4acc582ca9263bf"
+  },
+  "period_matcher_changed": false,
+  "engine_changed": false,
+  "automatic_answers_added": false,
+  "production_edits_by_author": false,
+  "main_test_edits_by_author": false,
+  "new_training": false,
+  "model_calls": 0,
+  "GPU_calls": 0,
+  "network_calls": 0,
+  "public_labels_used": false,
+  "reserved94_labels_used_for_prototype_cases": false,
+  "independent_review": {
+    "author_tests_passed": 48,
+    "additional_fictional_controls_passed": 52,
+    "verdict": "no_remaining_blocker_in_reviewed_scope",
+    "proof_sha256": "e3e3eaa72dfa10596502ee050aa6eef643b34a3839339b5cbde9bb11a7b86a74"
+  },
+  "limits": [
+    "request semantics only, not raw projection completeness",
+    "no new model performance measured",
+    "parent owns promotion and fresh full suite"
+  ],
+  "parent_integration": {
+    "main_red": {
+      "failed": 25,
+      "passed": 23
+    },
+    "main_green": {
+      "passed": 48
+    },
+    "main_intent_sha256": "f4dbf74f7e2aba9f6d4e8c76258b09a44302d5ca45a2182cc4acc582ca9263bf",
+    "main_test_sha256": "f3230c690e0190afc6bca91ed1d0e24e5e97bfc021930e3d33c48493d87d64cf",
+    "full_suite_pid": 2441390,
+    "full_suite_launch_sha256": "e0760006c6cbff57c8ea549bb12e1e6680f52b4b68c6c14ae8f40f416fa36c80",
+    "full_suite_result": "pending",
+    "main_source_and_tests_locked_until_terminal": true
+  },
+  "historical_harness_sha256": "4cc74e6539399244ae434be85b3d8347c97e6d5305b893a91c22d26171c05c8d",
+  "historical_gap_uses_separate_pinned_baseline_fixture": true
+}
