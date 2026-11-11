@@ -164,9 +164,7 @@ def _question_span(question, fact, *, masked_question=None):
     standalone = bool(re.fullmatch(request, text))
     if not standalone and fact in {"customer_group", "item_group"}:
         noun = CUSTOMER_GROUP_NOUN if fact == "customer_group" else r"nhom(?: (?:hang|san pham|mat hang))?"
-        relative = r"(?:co|da|chua|mua|ban|chi tieu)\b|(?:tu|tren|duoi|it nhat|toi thieu|toi da)\s+\d"
-        if re.search(r"\b" + noun + r"\s+(?:" + relative + r")", text):
-            return []
+        relative = r"(?:co|da|chua|duoc|mua|ban|chi tieu)\b|(?:tu|tren|duoi|it nhat|toi thieu|toi da)\s+\d"
     if not standalone and fact == "order_time":
         if (re.search(r"\b(?:mat|keo dai|bao lau|giao|van chuyen|nhap|tra hang|tra lai)\b", text) or
                 not re.search(r"\b(?:ban|mua|dong khach|dat|don|hoa don)\b", text)):
@@ -193,6 +191,9 @@ def _question_span(question, fact, *, masked_question=None):
     if not pattern:
         return []
     matches = list(re.finditer(r"\b(?:" + pattern + r")", text))
+    if not standalone and fact in {"customer_group", "item_group"}:
+        # A derived cohort cannot erase a separate literal group requirement.
+        matches = [m for m in matches if not re.match(noun + r"\s+(?:" + relative + r")", text[m.start():])]
     if not standalone and fact in EXTRA_PREDICATES:
         scoped = _new_request_text(text, question)
         matches += list(re.finditer(r"\b(?:" + EXTRA_PREDICATES[fact] + r")", scoped))

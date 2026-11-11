@@ -3,6 +3,7 @@
 Exact source-backed names establish roles. A bounded set of explicit question
 phrases establishes semantic contracts; model contracts remain hypotheses.
 """
+import datetime as dt
 import json
 import re
 from copy import deepcopy
@@ -75,7 +76,7 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
                       shift_policy=False, ranking_criteria=None):
     """Discard unsupported assertions and invalid code-point spans, never guess a repair."""
     result = unknown_contract(origin or (contract.get("origin", "model") if isinstance(contract, dict) else "model"))
-    deterministic = _question_semantics(question, profile or {}, names=names) if isinstance(question, str) else unknown_contract()
+    deterministic = _question_semantics(question, profile or {}, names=names, as_of=as_of) if isinstance(question, str) else unknown_contract()
     quantity_proof = _quantity_unit_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     phone_proof = _phone_financial_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     device_proof = _sold_device_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
@@ -83,8 +84,9 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     shift_proof = _shift_comparison_evidence(question, names, profile or {}, deterministic, shift_policy)
     ranking_proof = _ranking_criterion_evidence(question, names, profile or {}, ranking_criteria)
     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
+    weekday_proof = _weekday_mean_evidence(question, names, profile or {}, deterministic, calendar, as_of)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
-               **(shift_proof or {}), **(ranking_proof or {})}
+               **(shift_proof or {}), **(ranking_proof or {}), **(weekday_proof or {})}
     if ordered_proof:
         result["ordered_clauses"], ordered_fields = ordered_proof
         trusted.update(ordered_fields)
@@ -147,6 +149,7 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         result["fields"][field].pop("debt_snapshot_cutoff", None)
         result["fields"][field].pop("shift_scope", None)
         result["fields"][field].pop("ranking_scope", None)
+        result["fields"][field].pop("weekday_mean", None)
         if field == "unit":
             result["fields"][field].pop("argument", None)
             result["fields"][field].pop("exclusive_argument", None)
@@ -324,9 +327,11 @@ def _colloquial_order_count_spans(question, text, profile, names):
     return matches
 
 
-def _relative_month_spans(question, text, profile, names):
-    """Prove only an explicit temporal use of the short relative month phrase."""
-    matches = list(re.finditer(r"\bth[ \t]+nay\b", text))
+def _relative_month_spans(question, text, profile, names, *, compact=False):
+    """Prove an explicit temporal use of a short relative or numbered month."""
+    pattern = (r"\b(?:thang\s+|th\s*|t\s*)(?P<month>0?[1-9]|1[0-2])(?![\w/\-])"
+               if compact else r"\bth[ \t]+nay\b")
+    matches = list(re.finditer(pattern, text))
     if len(matches) != 1:
         return None
     row = matches[0]
@@ -487,7 +492,7 @@ def _counted_group_output(question, text, profile, names, period_entry):
 
 
 
-def _question_semantics(question, profile=None, *, names=None):
+def _question_semantics(question, profile=None, *, names=None, as_of=None):
     """Small explicit language contracts; ambiguity leaves each field unknown.
 
     These are independent question facts, never model-produced interpretations.
@@ -641,6 +646,16 @@ def _question_semantics(question, profile=None, *, names=None):
         relative_month = _relative_month_spans(question, text, profile or {}, names)
         if relative_month:
             set_field("period", {"kind": "this_month"}, relative_month)
+        elif as_of is not None:
+            compact_month = _relative_month_spans(question, text, profile or {}, names, compact=True)
+            if compact_month:
+                try:
+                    month = {"kind": "month", "month": int(compact_month[0]['month'])}
+                    periods.resolve(month, as_of)
+                except (schema.PlanError, TypeError, ValueError, OverflowError):
+                    pass
+                else:
+                    set_field("period", month, compact_month)
     unit = re.search(r"\bquy doi sang don vi (kg|g|lit|ml|ly|cai|hop|thung|vien|chai)\b", text)
     if unit:
         set_field("unit", unit[1], [unit])
@@ -667,6 +682,117 @@ def _question_semantics(question, profile=None, *, names=None):
                     set_field("grouping", role, proof)
                     result["fields"]["grouping"]["evidence"].extend(source_proof)
     return result
+
+
+def _weekday_mean_evidence(question, names, profile, base, calendar, as_of):
+    """One explicit weekday mean over a month; unfamiliar scope stays unknown."""
+    text = strip_accents(question).lower()
+    period = base['fields']['period']
+    if (len(text) != len(question) or period['state'] != 'known'
+            or period['value'].get('kind') not in {'month', 'this_month', 'last_month'}
+            or names is None or not isinstance(getattr(names, 'pairs', None), dict)
+            or 'weekday' not in (profile.get('fields') or ()) or profile.get('source_errors')
+            or profile.get('unmatched_declared_sources') or calendar is None or as_of is None):
+        return None
+    if re.search(r'''["“”‘’'`«»]|\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|so voi|tuan|dau tien|cuoi cung|top|liet ke|theo|tung|phan tram|ty le|huy|tra lai|bao hanh|tra no|ghi chu)\b|%|[;\n]|[?.](?=\s*\S)''', text):
+        return None
+    weekdays = list(re.finditer(r'\b(?:thu\s+(?P<ordinal>[2-7]|hai|ba|tu|nam|sau|bay)|(?P<sunday>chu\s+nhat|cn))\b', text))
+    means = list(re.finditer(r'\b(?:trung binh|binh quan)\b', text))
+    days = list(re.finditer(r'\b(?:moi|mot|1)\s+ngay\b', text))
+    asks = list(re.finditer(r'\b(?:bao nhieu|bnhiu|may)\b', text))
+    if any(len(matches) != 1 for matches in (weekdays, means, days, asks)):
+        return None
+    metric_matches = list(re.finditer(r'\b(?:doanh thu|dthu|don hang|hoa don|don|luot xe|phieu)\b', text))
+    if len(metric_matches) != 1:
+        return None
+    metric = metric_matches[0]
+    if metric[0] in {'doanh thu', 'dthu'}:
+        measure = 'revenue'
+    elif metric[0] in {'luot xe', 'phieu'} and not profile.get('ticket_ledger'):
+        return None
+    else:
+        measure = 'order_count'
+    if measure not in profile.get('measures', []):
+        return None
+    coverage = profile.get('counted_date_coverage')
+    if (not isinstance(coverage, dict) or set(coverage) != {'counted_rows', 'dated_counted_rows'}
+            or any(type(value) is not int for value in coverage.values())
+            or not 0 < coverage['counted_rows'] == coverage['dated_counted_rows']):
+        return None
+    weekday = weekdays[0]
+    ordinal = weekday['ordinal']
+    iso = 7 if weekday['sunday'] else int(ordinal) - 1 if ordinal.isdigit() else {
+        'hai': 1, 'ba': 2, 'tu': 3, 'nam': 4, 'sau': 5, 'bay': 6}[ordinal]
+    from src.plan.names import RAW
+    if (not (set(RAW) | {'item', 'customer', 'job', 'payment_method'}) <= names.pairs.keys()
+            or not isinstance(getattr(names, 'staff_aliases', None), dict)
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ('ckeys', 'pmc'))):
+        return None
+    sources = []
+    for i, binding in enumerate(profile.get('source_bindings') or []):
+        if not isinstance(binding, dict) or not isinstance(binding.get('roles'), dict) or not binding.get('source_identities'):
+            return None
+        roles = set(binding.get('roles', {}).values())
+        if ('ordered_at' in roles and binding.get('source_identities') and ('order_id' in roles
+                or profile.get('ticket_ledger') and {'job', 'order_total'} <= roles)):
+            sources.append((i, binding))
+    if not sources:
+        return None
+    try:
+        if len(calendar['date']) != len(calendar['weekday']):
+            return None
+        rows = [(periods._date(day), weekday) for day, weekday in zip(calendar['date'], calendar['weekday'])]
+        if (not rows or len({day for day, _ in rows}) != len(rows)
+                or {weekday for _, weekday in rows} != set(range(1, 8))
+                or any(type(weekday) is bool or weekday != day.isoweekday() for day, weekday in rows)):
+            return None
+        start, end = periods.resolve(period['value'], as_of, calendar)
+        end = min(end, periods._date(as_of))
+        dates = {day for day, _ in rows}
+        if start > end or any(start + dt.timedelta(days=i) not in dates for i in range((end - start).days + 1)):
+            return None
+        source_range = profile.get('date_range')
+        if (not isinstance(source_range, list) or len(source_range) != 2
+                or any(type(value) is not str for value in source_range)):
+            return None
+        first, last = map(periods._date, source_range)
+        matching = [day for day in dates if start <= day <= end and day.isoweekday() == iso]
+        if (first > last or not matching or any(not first <= day <= last for day in matching)):
+            return None
+    except (schema.PlanError, KeyError, TypeError, ValueError, AttributeError, OverflowError):
+        return None
+    residual = list(text)
+    for start, end in ([match.span() for match in [*weekdays, *means, *days, *asks, metric]]
+                       + [(e['start'], e['end']) for e in period['evidence'] if e.get('source') == 'question']):
+        residual[start:end] = ' ' * (end - start)
+    residual = re.sub(r'\b(?:trong|cua|hang|tiem|shop|quan|co|la|duoc|cac|ngay|nhi|ha|vay|a|nhe)\b', '', ''.join(residual))
+    if re.search(r'[^\s,?.!:]', residual):
+        return None
+    from src.plan.semantic import _cn
+    labels = {_cn(label) if role == 'customer' else label for role, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (getattr(names, 'ckeys', ()), getattr(names, 'pmc', ()), getattr(names, 'staff_aliases', {}))
+                  for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    identity_text = ''.join(c if c.isalnum() or c.isspace() else ' ' for c in text)
+    for label in labels:
+        literal = r'\s+'.join(map(re.escape, fold(label).split()))
+        if literal and re.search(r'(?<!\w)' + literal + r'(?!\w)', identity_text):
+            return None
+    from src.plan.model_identity import model_key
+    for label, _ in names.pairs['model']:
+        key = model_key(label)
+        literal = r'[\W_]*'.join(map(re.escape, key))
+        if key and re.search(r'(?<!\w)' + literal + r'(?!\w)', text):
+            return None
+    evidence = [{'source': 'question', 'start': 0, 'end': len(question), 'text': question}]
+    evidence.extend({'source': 'semantic', 'pointer': f'/source_bindings/{i}', 'source_id': identity}
+                    for i, binding in sources for identity in binding['source_identities'])
+    entry = lambda value: {'state': 'known', 'value': value, 'evidence': deepcopy(evidence)}
+    return {'measure': {**entry(measure), 'required_args': {'per_day': True}},
+            'predicates': {**entry([{'field': 'weekday', 'value': iso}]), 'exact': True, 'weekday_mean': True},
+            'grouping': entry(None), 'operation': entry('aggregate'),
+            'output': entry({'type': 'number', 'output': 'scalar'})}
 
 
 def _quantity_unit_evidence(question, names, profile, base):
@@ -1540,10 +1666,16 @@ def source_plan(question, names, contract):
     """Build a plan from a closed, deterministic question and source binding."""
     if not contract or contract["origin"] != "deterministic":
         return None
-    if payment_plan := contract.get("ordered_payment_plan"):
-        return payment_plan
     fields = contract["fields"]
     predicates = fields["predicates"]
+    period = fields["period"]
+    if (predicates.get("weekday_mean") or
+            period["state"] == "known" and isinstance(period["value"], dict)
+            and period["value"].get("kind") == "month" and type(period["value"].get("month")) is int):
+        # Request meaning alone does not certify complete source projection.
+        return None
+    if payment_plan := contract.get("ordered_payment_plan"):
+        return payment_plan
     comparison = fields["comparison"]
     unit = fields["unit"]
     ranking = predicates.get("ranking_scope")
@@ -1573,6 +1705,8 @@ def source_plan(question, names, contract):
         measure, period, grouping, output = (fields[key]["value"] for key in keys)
         plan = {"type": output["type"], "measure": measure, "period": period,
                 "where": predicates["value"]}
+        if fields['measure'].get('required_args'):
+            plan['args'] = deepcopy(fields['measure']['required_args'])
         if predicates.get("debt_snapshot_cutoff"):
             return {**plan, "by": grouping, "pick": {"output": "count"}}
         if predicates.get("sold_device_scope") or measure in {"tradein_total", "customer_pays", "order_count"}:
@@ -1610,7 +1744,11 @@ def _without_period_spans(question, contract):
 
 
 def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None):
-    result = _question_semantics(question, profile, names=names)
+    result = _question_semantics(question, profile, names=names, as_of=as_of)
+    weekday = _weekday_mean_evidence(question, names, profile, result, calendar, as_of)
+    if weekday:
+        result['fields'].update(weekday)
+        return result
     ordered = _ordered_month_evidence(question, names, profile, as_of)
     if ordered:
         result["ordered_clauses"], result["fields"] = ordered
@@ -1921,7 +2059,7 @@ def check_intent(plan, contract, *, as_of=None, calendar=None):
                     equivalent = device_scope.get("equivalent_where") if device_scope else None
                     same = expected_filters == actual_filters or equivalent is not None and filter_keys(equivalent) == actual_filters
                     ranking = entry.get("ranking_scope")
-                    expected_args = ranking["args"] if ranking else {}
+                    expected_args = ranking["args"] if ranking else contract['fields'].get('measure', {}).get('required_args', {})
                     matches = (same and (leaf.get("args") or {}) == expected_args
                                and not set(leaf.get("compare") or {}) - {"kind", "denom_where"})
                     scope = {"expected_args": expected_args, "actual_args": leaf.get("args") or {}, "exact": True}
