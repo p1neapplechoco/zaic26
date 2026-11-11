@@ -127,8 +127,10 @@ class PlanPipeline:
         sem, names = self._sem_names(q["business_id"])
         if not (cfg.intent_checks or cfg.retrieval == "intent") or not enabled_measures(self.rulebook, sem.profile):
             return None, None
+        enabled = surface_measures(enabled_measures(self.rulebook, sem.profile), sem.profile, cfg.extended_tools)
+        rankings = {label: plan for label, plan in approved_ranking_criteria(self.rulebook).items() if plan["measure"] in enabled}
         deterministic = question_evidence(q["question"], names, sem.profile, as_of=q["as_of_date"], calendar=self.cal,
-                                          shift_policy="pct_vs" in self.comparisons)
+                                          shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
         if cfg.intent_source == "deterministic" or sem.status != "ok":
             return deterministic, None
         fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
@@ -149,7 +151,7 @@ class PlanPipeline:
             raw = extract_plan(reply["content"], structured_output=True)
             contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names,
                                          as_of=q["as_of_date"], calendar=self.cal,
-                                         shift_policy="pct_vs" in self.comparisons)
+                                         shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
             # Entity roles can only come from the independently bound source slice.
             contract["fields"]["entities"] = deterministic["fields"]["entities"]
             return contract, telemetry
@@ -176,7 +178,9 @@ class PlanPipeline:
         if intent is None and (cfg.intent_checks or cfg.retrieval == "intent"):
             intent, rec["intent_extraction"] = self._intent(q, cfg)
         deterministic_intent = question_evidence(q["question"], names, sem.profile,
-            as_of=q["as_of_date"], calendar=self.cal, shift_policy="pct_vs" in self.comparisons) if cfg.intent_checks else None
+            as_of=q["as_of_date"], calendar=self.cal, shift_policy="pct_vs" in self.comparisons,
+            ranking_criteria={label: plan for label, plan in approved_ranking_criteria(self.rulebook).items()
+                              if plan["measure"] in enabled}) if cfg.intent_checks else None
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,

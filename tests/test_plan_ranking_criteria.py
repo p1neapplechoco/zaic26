@@ -23,6 +23,7 @@ POLICY = """## 3. Xếp hạng
 | Khách sộp nhất | khách có **giá trị trung bình một đơn** cao nhất trong kỳ, chỉ xét khách có **từ 3 đơn trở lên** trong kỳ |
 | Mặt hàng được ưa chuộng nhất | mặt hàng có mặt trong **nhiều đơn nhất** trong kỳ |
 | Ngày đắt khách nhất | ngày có **nhiều đơn nhất** trong kỳ |
+| Xác định khách | Shop có mã khách: mỗi **mã khách** là một khách, hai mã trùng tên là hai khách; đơn không ghi mã (**khách lẻ**) không phải khách, không đếm và không xếp hạng. Shop không có mã khách: xác định khách theo **tên ghi trên đơn**: hai tên **chỉ khác cách viết** là cùng một khách, hai tên **khác chữ hoặc khác số** là hai khách; đơn **khách lẻ** không tính. Khách mua **nhiều tiền** nhất xếp theo doanh thu (§1). |
 ## 5. Kho, nhập hàng, giá vốn
 | Nhà cung cấp chính | nhà cung cấp có **nhiều phiếu nhập nhất** trong kỳ, bỏ phiếu huỷ. Khác nhà cung cấp nhập nhiều tiền nhất |
 """
@@ -157,7 +158,7 @@ def test_pipeline_binds_criteria_to_its_current_rulebook(tiny_sem, FakeLLM, sour
     sample = pipe.run_sample(Q, 0, PlanConfig(n_examples=0, max_repairs=0, extended_tools=True, tool_docs="compact"))
     assert sample["answer"] == {"type": "number", "answer": 50000}
     actual = advertised(sample["messages"][0]["content"])
-    expected = set(EXPECTED) - {"Nhà cung cấp chính"}
+    expected = (set(EXPECTED) - {"Nhà cung cấp chính"}) | {"Khách trung thành nhất", "Khách hay đổi ý nhất"}
     if source in {"changed_cutoff", "missing"}: expected.remove("Khách sộp nhất")
     if source == "train": expected = set()
     assert set(actual) == expected

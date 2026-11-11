@@ -21,9 +21,9 @@ from src.evaluator import normalize_string
 from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
 from src.plan.compound_items import expand_compound_lines
-from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sheets, table_sources, uses_sales_ordinal_notes
+from src.plan.roles import ORDER_LEVEL, column_roles, complete_source_roles, norm, table_sheets, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 34
+SEM_VERSION = 36
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -51,11 +51,18 @@ SIDE_FIELDS = ["customer_id", "customer_name", "customer_group", "channel", "pay
                "order_total", "paid", "debt_left"]
 CARD_ROLES = {
     ("orders", "order_key"): "order_id", ("orders", "header_key"): "order_id", ("time", "order_date"): "ordered_at",
+    ("orders", "item"): "item_name",
     ("measures", "line_revenue"): "amount", ("measures", "quantity"): "qty", ("measures", "base_quantity"): "qty_base",
     ("measures", "unit"): "unit", ("measures", "order_payable"): "order_total", ("dimensions", "product_name"): "item_name",
     ("dimensions", "product_code"): "item_id", ("dimensions", "product_group"): "item_group",
     ("dimensions", "customer_code"): "customer_id", ("dimensions", "customer_name"): "customer_name",
     ("dimensions", "staff"): "staff", ("dimensions", "channel"): "channel", ("dimensions", "payment_method"): "payment_method",
+    ("time", "order_time"): "order_time", ("measures", "order_discount"): "order_discount",
+    ("measures", "shipping_fee"): "ship_fee", ("measures", "cost_on_line"): "cost", ("measures", "catalog_cost"): "cost",
+    ("measures", "payment_amount"): "pay_amount", ("measures", "payment_date"): "paid_at",
+    ("measures", "payment_order_key"): "order_id", ("measures", "import_amount"): "import_amount",
+    ("dimensions", "brand"): "brand", ("dimensions", "size"): "size",
+    ("dimensions", "active_ingredient"): "ingredient", ("dimensions", "prescription_flag"): "rx",
     ("status", "column"): "status_raw",
 }
 LINE_MATH_MIN, LINE_MATH_SHARE, ORDER_SUM_SHARE = 20, 0.97, 0.99
@@ -1465,20 +1472,73 @@ def load_semantic(out_dir: Path, biz: str) -> Semantic:
                     profile=rec["profile"])
 
 
-def card_roles(roles: dict, card: dict, columns: dict) -> dict:
-    """README roles overlaid with the metadata card's `table.column` references."""
+def card_roles(roles: dict, card: dict, columns: dict, conflicts: list | None = None, *, weak_roles: dict | None = None, repair_columns: dict | None = None) -> dict:
+    """Complete native roles with non-conflicting card references and typed identity joins."""
     new = {t: dict(r) for t, r in roles.items()}
-    for (sec, key), role in CARD_ROLES.items():
-        ref = (card.get(sec) or {}).get(key)
+    proposals = {}
+    weak_roles = weak_roles or {}
+    name_roles = {"item_name", "customer_name", "supplier_name"}
+
+    def reference(ref):
         if not isinstance(ref, str) or "." not in ref:
-            continue
+            return None
         t, c = ref.split(".", 1)
         raw = c.split("__")[0]
         if raw in columns.get(t, []):
             c = raw
-        if t in new and c in columns.get(t, []):
-            new[t] = {k: v for k, v in new[t].items() if v != role and k != c}
-            new[t][c] = role
+        return (t, c) if t in new and c in columns.get(t, []) else None
+
+    def propose(ref, role):
+        if key := reference(ref):
+            proposals.setdefault(key, set()).add(role)
+
+    for (sec, key), role in CARD_ROLES.items():
+        propose((card.get(sec) or {}).get(key), role)
+    conversion = (card.get("lookups") or {}).get("unit_conversion") or {}
+    for key, role in {"unit": "big_unit", "factor": "factor", "base_unit": "base_unit", "text": "factor"}.items():
+        propose(conversion.get(key), role)
+    # Propagate only typed identity roles; gather every path before accepting a join.
+    joins = []
+    for join in (card.get("lookups") or {}).get("joins") or []:
+        left, right = reference(join.get("from")), reference(join.get("to"))
+        allowed = {"item_id", "customer_id", "order_id", "supplier_id"} if join.get("by") == "code" else (
+            {"item_name", "customer_name", "supplier_name"} if join.get("by") == "name" else set())
+        if left and right and allowed:
+            joins.append((left, right, allowed))
+    for _ in range(len(joins)):
+        changed = False
+        for left, right, allowed in joins:
+            inferred = set()
+            for table, column in (left, right):
+                inferred.update(proposals.get((table, column), set()) & allowed)
+                if new[table].get(column) in allowed and column not in weak_roles.get(table, ()):
+                    inferred.add(new[table][column])
+            for endpoint in (left, right):
+                before = set(proposals.get(endpoint, set()))
+                proposals.setdefault(endpoint, set()).update(inferred)
+                changed |= before != proposals[endpoint]
+        if not changed:
+            break
+    for (table, column), candidates in proposals.items():
+        native = roles[table].get(column)
+        weak_names = set(weak_roles.get(table, ())) if candidates <= name_roles else set()
+        replaceable = weak_names | {c for c in (repair_columns or {}).get(table, ())
+                                    if roles[table].get(c) in candidates}
+        same_role_columns = {c for c, role in roles[table].items() if role in candidates and c not in replaceable}
+        card_role_columns = {c for (t, c), values in proposals.items() if t == table and values & candidates}
+        if len(candidates) != 1 or native is not None and column not in replaceable and candidates != {native} or (
+            same_role_columns - {column}) or len(card_role_columns) > 1:
+            if conflicts is not None:
+                conflicts.append({"table": table, "column": column, "native": native, "card_roles": sorted(candidates)})
+            continue
+        role = next(iter(candidates))
+        for other in replaceable:
+            if new[table].get(other) == role:
+                del new[table][other]
+        new[table][column] = role
+    for table in new:
+        raw = {c: new[table].get(c) for c in columns[table] if not c.startswith("_") and "__" not in c}
+        new[table].update({c: r for c, r in complete_source_roles(raw, [], protected=roles[table]).items() if r})
     return new
 
 
@@ -1575,13 +1635,23 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     readme = parse_readme(readme_text)
     meta = load_meta(db_path)
     src = _Source(db_path, meta)
+    metadata_conflicts = []
     try:
-        roles = column_roles(readme, src.raw, table_sources(meta), sheets=table_sheets(meta))
+        weak_roles = {}
+        roles = column_roles(readme, src.raw, table_sources(meta), sheets=table_sheets(meta), weak_roles=weak_roles)
         res = _try_build(src, readme, roles)
         if not _ok(res) and (valid_card or llm is not None):
+            # All-zero revenue cannot pass the native mapping health check.
+            repair_columns = {}
+            for table, tr in roles.items():
+                amounts = [c for c, role in tr.items() if role == "amount"]
+                if len(amounts) == 1:
+                    values = _series(src.data(table), amounts[0], "amount")
+                    if len(values) and values.fillna(0).eq(0).all():
+                        repair_columns[table] = {amounts[0]}
             rec = card if valid_card and llm is None else build_metadata(biz, db_path, readme_text, llm, card_path)
             for attempt in range(3):
-                cand = card_roles(roles, rec.get("metadata") or {}, src.columns)
+                cand = card_roles(roles, rec.get("metadata") or {}, src.columns, metadata_conflicts, weak_roles=weak_roles, repair_columns=repair_columns)
                 trial = _try_build(src, readme, cand)
                 if _ok(trial):
                     res, roles = trial, cand
@@ -1623,6 +1693,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
         con.close()
     profile["relation_checks"] = res.get("relation_checks", [])
     profile["source_errors"] = source_errors
+    profile["metadata_conflicts"] = metadata_conflicts
     for error in source_errors:
         cap = profile.get("capabilities", {}).get(error["family"])
         if cap is not None:

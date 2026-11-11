@@ -340,6 +340,65 @@ def _ledger_roles(table: str, plain: dict, raw: dict, conventions: list[dict]) -
     return roles
 
 
+def complete_source_roles(raw: dict, conventions: list[dict], protected=()) -> dict:
+    """Resolve compact export headers from a coherent schema, never a source filename."""
+    raw = dict(raw)
+    keys = {_plain(c) for c in raw}
+
+    def fill(names):
+        candidates = {}
+        for column, role in raw.items():
+            target = names.get(_plain(column))
+            if target and role in {None, target}:
+                candidates.setdefault(target, []).append(column)
+        for role, columns in candidates.items():
+            existing = [c for c, r in raw.items() if r == role]
+            if len(columns) == 1 and not set(existing) - set(columns):
+                raw[columns[0]] = role
+
+    fill({"order id": "order_id", "customer id": "customer_id", "ngay ban": "ordered_at",
+          "ten kh": "customer_name", "con no": "debt_left"})
+    values = set(raw.values())
+    conversion = ("factor" in values or {"bang", "don vi"} <= keys) and any(
+        "he so quy doi" in strip_accents(norm(c["text"])) for c in conventions)
+    item_codes = {"ma sp", "ma san pham", "ma hh", "ma mon", "id sp"}
+    item = bool(ITEM_ROLES & values) or bool(keys & item_codes) and (
+        bool(values & {"rx", "ingredient", "stock", "lot_id", "import_id"})
+        or bool(keys & {"mon", "san pham", "phan loai", "gia von hien tai"}) or conversion)
+    if item:
+        fill({**dict.fromkeys(item_codes, "item_id"), "mon": "item_name", "san pham": "item_name",
+              "chi tiet hang": "item_name"})
+    values = set(raw.values())
+    sales = item and "amount" in values and not values & {"import_id", "lot_id"}
+    if sales:
+        fill({"ma giao dich": "order_id", "slg": "qty", "sl co ban": "qty_base", "d vi": "unit", "tt dong": "line_no"})
+    header = "order_id" in values or "order_total" in values and bool(values & {"customer_id", "customer_name"})
+    if header and not item:
+        fill({"da thu": "paid", "nguon don": "channel", "ck": "order_discount"})
+    if "customer_id" in values and not item and not values & {"order_id", "order_total", "ordered_at"}:
+        # Accent-insensitive names make Hạng collide with Hãng; the customer key disambiguates it.
+        for column in raw:
+            if column not in protected and _plain(column) == "hang" and norm(column) == "hạng":
+                raw[column] = "customer_group"
+    if item and not sales and not values & {"order_id", "import_id", "lot_id"}:
+        fill({"phan loai": "item_group", "gia von hien tai": "cost"})
+        if conversion:
+            fill({"bang": "factor", "don vi": "big_unit"})
+        elif not values & {"factor", "big_unit"}:
+            fill({"don vi": "base_unit"})
+    if "pay_amount" in values and not item and keys & {"thoi gian thu", "phieu thu"}:
+        fill({"ma bill": "order_id", "phieu thu": "payment_id", "thoi gian thu": "paid_at", "pttt": "payment_method"})
+    if "lot_id" in values and (item or "order_id" in values):
+        fill({"sl nhap dvt co ban": "qty_base", "sl quy ra le": "qty_base", "sl tra dvt co ban": "returned_qty"})
+    if not item and not values & {"order_id", "import_id"} and {"ngay chi", "so tien"} <= keys and any(
+        "chi phi" in strip_accents(norm((c.get("title") or "") + " " + c["text"])) for c in conventions):
+        for column in raw:
+            if column not in protected and _plain(column) == "so tien":
+                raw[column] = "expense_amount"
+        fill({"ngay chi": "expense_date", "muc": "expense_group"})
+    return raw
+
+
 def uses_sales_ordinal_notes(readme: dict, roles: dict) -> bool:
     if "initial_debt" not in roles.values() or not any(
         _plain(column) == "ghi chu" and role == "order_id" for column, role in roles.items()
@@ -365,7 +424,7 @@ def _descs(readme: dict, file: str | None, sheet: str | None = None) -> dict[str
 
 
 def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, str],
-                 sheets: dict[str, str] | None = None) -> dict[str, dict[str, str]]:
+                 sheets: dict[str, str] | None = None, *, weak_roles: dict | None = None) -> dict[str, dict[str, str]]:
     conv = conv_pairs(readme["conventions"])
     order_heads = {norm(m[1]) for c in readme["conventions"]
                    for m in re.finditer(r"các dòng cùng \*\*([^*]+)\*\* là một đơn", c["text"].lower())}
@@ -385,6 +444,8 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
             if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
                 cv = None
             raw[c] = by_desc[c] or cv or by_import.get(c) or by_name[c]
+        protected = {c for c in cols if by_desc[c] or conv.get(norm(f"{table}.{c}"), conv.get(norm(c)))}
+        raw = complete_source_roles(raw, readme["conventions"], protected)
         plain = {_plain(c): c for c in cols}
         for key, role in _ledger_roles(table, plain, raw, readme["conventions"]).items():
             if key in plain:
@@ -429,11 +490,18 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
         kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
         generic = {**GENERIC[kind], **IMPORT_GENERIC} if has_imp else GENERIC[kind]
         roles = {}
+        weak_names = set()
+        name_context = set(raw.values()) & (ITEM_ROLES | {"customer_id"})
         for c, r in raw.items():
+            # A generic name alone does not establish a customer identity.
+            if r == "name" and c not in protected and not name_context:
+                weak_names.add(c)
             r = generic.get(r, r)
             if r and r != "empty":
                 roles[c] = r
         result[table] = roles
+        if weak_roles is not None:
+            weak_roles[table] = weak_names
     return result
 
 

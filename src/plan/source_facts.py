@@ -8,6 +8,7 @@ RATING_FACTS = frozenset({"staff_rating", "customer_rating", "supplier_rating", 
 import hashlib
 import math
 import re
+import unicodedata
 from functools import lru_cache
 from pathlib import Path
 
@@ -70,6 +71,8 @@ CUSTOMER_GROUP_NOUN = r"(?:nhom khach(?: hang)?|khach(?: hang)? (?:thuoc )?nhom)
 STAFF_SKILL = r"(?:lanh nghe|gioi nghe|thanh thao|tay nghe(?: cao)?) nhat"
 STAFF_ROLE = r"(?:nhan vien|tho)"
 STAFF_COHORT = r" trong (?:so |doi |nhom |cac )?" + STAFF_ROLE + r"\b"
+CUSTOMER_COHORT = r"trong (?:so |cac )?khach(?: hang)?\b"
+CUSTOMER_RATING = r"(?:than thien|trung thuc|kho tinh) nhat"
 
 PREDICATES = {
     "member_registration": r"(?:bao nhieu|so luong|tong so) (?:khach(?: hang)? )?(?:dang ky )?thanh vien moi\b",
@@ -85,7 +88,7 @@ PREDICATES = {
     "cancellation_reason": r"huy(?: don)? (?:chu yeu )?vi|ly do huy|nguyen nhan huy",
     "return_reason": r"tra(?: lai)?(?: hang| mon)? (?P<because>vi)\b|ly do tra|nguyen nhan tra",
     "staff_rating": r"(?:nhan vien|tho)\b[^?;.]{0,60}\b(?:than thien|nhiet tinh) nhat",
-    "customer_rating": r"khach(?: hang)?\b[^?;.]{0,40}\b(?:than thien|trung thuc|kho tinh) nhat",
+    "customer_rating": r"khach(?: hang)?\b[^?;.]{0,40}\b" + CUSTOMER_RATING,
     "supplier_rating": r"nha cung cap (?:uy tin|dang tin cay)",
     "item_rating": r"(?:mat hang|san pham)\b[^?;.]{0,30}\b(?:chat luong tot|ngon) nhat",
     "medical_suitability": (
@@ -98,6 +101,7 @@ PREDICATES = {
 
 EXTRA_PREDICATES = {
     "payment_method": r"(?:tra|thanh toan) bang (?:cod|vi dien tu|tien mat|chuyen khoan|cash|transfer|ewallet)\b",
+    "customer_rating": r"(?:ai|nguoi nao)\s+" + CUSTOMER_RATING + r"\s+" + CUSTOMER_COHORT,
     "staff_rating": r"(?:" + STAFF_ROLE + r" nao|(?:tim|chon|cho biet) " + STAFF_ROLE + r")\b[^?;.]{0,40}\b" + STAFF_SKILL
                     + r"|" + STAFF_ROLE + r" " + STAFF_SKILL + r"\b[^?;.]{0,60}\bla ai\b"
                     + r"|(?:ai|nguoi nao)\b[^?;.]{0,40}\b" + STAFF_SKILL + STAFF_COHORT
@@ -233,6 +237,13 @@ def _mask_source_identities(question, identities, fact):
             if tuple(tokens[i:i + len(identity)]) != identity:
                 continue
             start, end = words[i].start(), words[i + len(identity) - 1].end()
+            literal = re.findall(r"\w+", unicodedata.normalize("NFC", value).casefold())
+            actual = [unicodedata.normalize("NFC", question[m.start():m.end()]).casefold()
+                      for m in words[i:i + len(identity)]]
+            # ASCII wording stays ambiguous; two explicit, conflicting accents
+            # cannot prove that a predicate is the same literal source name.
+            if any(a != b and _text(a) != a and _text(b) != b for a, b in zip(actual, literal)):
+                continue
             masked[start:end] = " " * (end - start)
             evidence.append({"source": "raw_entity_identity", "table": table, "column": column, "role": role,
                              "value": value, "start": start, "end": end})
@@ -267,7 +278,7 @@ def _rating_request(question, fact, masked_question, profile):
     roles = {"staff_rating": r"(?:nhan vien|tho)", "customer_rating": r"khach(?: hang)?",
              "supplier_rating": r"nha cung cap", "item_rating": r"(?:mat hang|san pham)"}
     properties = {"staff_rating": r"(?:than thien|nhiet tinh|lanh nghe|gioi nghe|thanh thao|tay nghe(?: cao)?) nhat",
-                  "customer_rating": r"(?:than thien|trung thuc|kho tinh) nhat",
+                  "customer_rating": CUSTOMER_RATING,
                   "supplier_rating": r"(?:uy tin|dang tin cay)(?: nhat)?",
                   "item_rating": r"(?:chat luong tot|ngon) nhat"}
     bridge = r"(?:(?:co|phuc vu(?: khach(?: hang)?)?|lam viec)\s+)?" if fact == "staff_rating" else ""
@@ -277,6 +288,9 @@ def _rating_request(question, fact, masked_question, profile):
     matches = list(re.finditer(r"\b" + roles[fact] + r"\s+(?:(?P<which>nao)\s+)?" + bridge + properties[fact] + r"\b", text))
     if fact == "staff_rating":
         matches += list(re.finditer(r"\b(?:nguoi\s+)?" + STAFF_SKILL + STAFF_COHORT, text))
+    if fact == "customer_rating":
+        matches += list(re.finditer(r"\b" + CUSTOMER_COHORT + r"\s*,?\s*(?P<which>ai|nguoi nao)\s+" + properties[fact], text))
+        matches += list(re.finditer(r"\b(?P<which>ai|nguoi nao)\s+" + properties[fact] + r"\s+" + CUSTOMER_COHORT, text))
     if len(matches) != 1:
         return []
     row = matches[0]
@@ -327,7 +341,7 @@ def _column_contract(column, roles, *, documented_catalog=False):
         return "date"
     if role == "order_time":
         return "clock"
-    if role in {"order_id", "item_id", "customer_id", "supplier_id", "staff_id", "payment_id", "import_id", "plate"}:
+    if role in {"order_id", "item_id", "customer_id", "supplier_id", "staff_id", "payment_id", "import_id", "plate", "creator"}:
         return "identifier"
     if role == "phone":
         return "phone"
@@ -467,7 +481,7 @@ def _raw_inventory(db_path, readme_text, signature):
 
 
 def _closed_note_domain(values, descriptions, roles):
-    """Only whole status/import annotations under an independently bound contract."""
+    """Only whole status/import/payment annotations under a bound source contract."""
     if not values or len(values) > 4096:
         return None
     normalized = {_text(v).strip() for v in values}
@@ -480,6 +494,18 @@ def _closed_note_domain(values, descriptions, roles):
             return "README-declared status annotations only"
     if normalized == {"nhap dau ky"} and {"import_id", "imported_at"} <= set(roles.values()):
         return "declared import ledger; opening-inventory annotation only"
+    debt_contract = "order_id" in roles.values() and any(
+        re.search(r"\b(?:no|cong no|con thieu)\b", _text(d["description"])) for d in descriptions)
+    if debt_contract:
+        money = r"\d+(?:[.,]\d+)*(?:\s*(?:tr\d{0,3}|nghin|ngan|k|dong|d))?"
+        amount = r"(?:khach )?(?:dua truoc|tra(?: truoc)?|ck|chuyen khoan|con thieu|thieu lai|ghi so|ghi no|no) " + money
+        settled = r"(?:khach )?(?:da )?(?:tra (?:du|het)(?: roi)?|(?:ck|chuyen khoan) du(?: roi)?)"
+        owing = r"(?:(?:ghi )?no(?: ca don)?|ghi so|con lai ghi (?:so|no)|chua tra)"
+        clause = r"(?:" + amount + r"|" + settled + r"|" + owing + r")"
+        if (all(re.fullmatch(clause + r"(?:\s*[,;]\s*" + clause + r")*", value) for value in normalized)
+                and all(_valid_column_value("number", re.sub(r"\b(?:nghin|ngan)\b", "k", match[0]))
+                        for value in normalized for match in re.finditer(money, value))):
+            return "README-declared debt/payment annotations only"
     return None
 
 

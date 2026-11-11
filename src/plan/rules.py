@@ -79,6 +79,8 @@ def _r(section, row):
 
 # Ranking policy approval is separate from availability of its base measure.
 _RANKING_CRITERIA = {
+    "Khách trung thành nhất": (S3, "3a20f17729c6010ed2becac50212e9460014ed9778ac8a2cc03b11fb9169a6cd", "string", "customer_purchase_days", "customer", {}),
+    "Khách hay đổi ý nhất": (S3, "2c87b7d0db4d7dae5eadead4b016405a1bc0dfcfad9a3ffd41b12422c9ab4c70", "string", "status_count", "customer", {"status": "cancelled"}),
     "Nhà cung cấp chính": (S5, "100023d8865a17fca531128eb771633842432c901a2e56a4ad91db2b2cb803cf", "string", "import_count", "supplier", {}),
     "Mặt hàng được ưa chuộng nhất": (S3, "cb78937e2b5a0afa8dfe61a01df9c9d2cba4b447aabb54f92ce1360d54aa4214", "string", "order_count", "item", {}),
     "Ngày đắt khách nhất": (S3, "7ab23fda0e9f87d0533ec5141fb20eb54e7ee60647fb1aa9ebc60ea8589a865a", "date", "order_count", "day", {}),
@@ -88,8 +90,14 @@ _RANKING_CRITERIA = {
 
 def approved_ranking_criteria(rulebook_text: str) -> dict:
     parsed = parse_rulebook(unicodedata.normalize("NFC", rulebook_text))
+    identity_ref = _r(S3, "Xác định khách")
+    identity_approved = hashes(parsed).get(identity_ref) in _accepted().get(identity_ref, ())
     approved = {}
     for label, (section, expected, kind, measure, grouping, args) in _RANKING_CRITERIA.items():
+        if grouping == "customer" and not identity_approved:
+            continue
+        if sum(label in source["rows"] for source in parsed.values()) != 1:
+            continue
         row = parsed.get(section, {}).get("rows", {}).get(label)
         if row is None:
             continue
@@ -98,6 +106,11 @@ def approved_ranking_criteria(rulebook_text: str) -> dict:
             approved[label] = {"type": kind, "measure": measure, **({"args": dict(args)} if args else {}),
                                "by": grouping, "pick": {"order": "desc", "k": 1, "output": "key"}}
     return approved
+
+
+def ranking_criterion_source(label: str) -> dict:
+    section, sha256, *_ = _RANKING_CRITERIA[label]
+    return {"source": "rulebook", "section": section, "row": label, "sha256": sha256}
 
 
 # every period kind of src/plan/periods.py reads one of these rows

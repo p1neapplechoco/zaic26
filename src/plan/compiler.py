@@ -8,7 +8,6 @@ from datetime import date, timedelta
 
 import duckdb
 
-from src.evaluator import normalize_string
 from src.plan.names import NameIndex
 from src.plan.schema import ENABLED_MEASURES
 from src.plan.semantic import Semantic, fold
@@ -294,20 +293,32 @@ def _cond(w: dict, names: NameIndex) -> tuple:
 
 def _base_units(sem: Semantic, unit, trace) -> list:
     units = [u for (u,) in run(sem, Query("SELECT DISTINCT i_base_unit FROM lines WHERE i_base_unit IS NOT NULL", []), trace=trace)]
-    for norm in (normalize_string, fold):
-        hit = sorted(u for u in units if norm(u) == norm(unit))
-        if hit:
-            return hit
+    # Catalogue units are folded; native-only items can retain their original spelling.
+    hit = sorted(u for u in units if fold(u) == fold(unit))
+    if hit:
+        return hit
     raise ExecError(f"no item has base unit {unit!r}")
 
 
 def _profit(sem: Semantic, cond_sql: str, params: list, trace) -> str:
     """Gross profit uses only the cost written on each sale line (rulebook §5 Giá vốn)."""
-    n, on_line = run(sem, Query(f"SELECT count(*), count(cost) FROM lines WHERE {cond_sql}", params), trace=trace)[0]
+    n, on_line, quantities, amounts, invalid = run(sem, Query(f"""
+        SELECT count(*), count(cost), count(qty), count(amount),
+               count(*) FILTER (WHERE NOT isfinite(qty) OR NOT isfinite(cost)
+                               OR NOT isfinite(amount) OR NOT isfinite(amount - qty * cost)) > 0
+               OR NOT isfinite(sum(amount - qty * cost))
+        FROM lines WHERE {cond_sql}
+    """, params), trace=trace)[0]
     if on_line == 0 and n:
         raise Unanswerable("shop does not record cost")
     if on_line < n:
         raise ExecError("some sale lines have no cost")
+    if quantities < n:
+        raise ExecError("some sale lines have no sale quantity")
+    if amounts < n:
+        raise ExecError("some sale lines have no amount")
+    if invalid:
+        raise ExecError("some sale lines have non-finite profit operands")
     return "coalesce(sum(amount - qty * cost), 0)"
 
 
@@ -625,8 +636,9 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
         val = "count(DISTINCT ckey)"
         conds.append(("counted AND ckey IS NOT NULL", []))
     elif measure == "qty":
-        # NULL marks a sold quantity with no conversion to the base unit
-        val = "CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END"
+        # Every selected physical row needs a usable base quantity, including rows with no native quantity.
+        val = ("CASE WHEN bool_or(qty_base IS NULL OR NOT isfinite(qty_base)) "
+               "OR NOT isfinite(sum(qty_base)) THEN NULL ELSE coalesce(sum(qty_base), 0) END")
         conds.append(("counted AND NOT service", []))
         if args.get("base_unit"):
             units = _base_units(sem, args["base_unit"], trace)
@@ -645,7 +657,9 @@ def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: s
     src = "lines" if lines_src else "orders"
     if measure == "qty" and args.get("unit"):
         src = "(SELECT l.*, f.factor FROM lines l LEFT JOIN unit_factors f ON l.ik=f.ik AND f.unit=?)"
-        val = "CASE WHEN bool_or(qty IS NOT NULL AND (qty_base IS NULL OR factor IS NULL)) THEN NULL ELSE coalesce(sum(qty_base/factor),0) END"
+        val = ("CASE WHEN bool_or(qty_base IS NULL OR NOT isfinite(qty_base) "
+               "OR factor IS NULL OR NOT isfinite(factor) OR factor <= 0 OR NOT isfinite(qty_base/factor)) "
+               "OR NOT isfinite(sum(qty_base/factor)) THEN NULL ELSE coalesce(sum(qty_base/factor),0) END")
     if by in {"model", "plate"}:
         src = f"(SELECT b.*, r.model, r.plate FROM {src} b JOIN repair_tickets r USING(order_id))"
     elif by == "job":
