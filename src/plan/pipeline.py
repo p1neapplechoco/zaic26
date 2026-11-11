@@ -4,7 +4,7 @@ import json
 import threading
 import time
 import zlib
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
 from duckdb import Error as DuckDBError
@@ -16,9 +16,10 @@ from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
-from src.plan.intent import check_intent, extraction_messages, question_evidence, source_plan, unknown_contract, validate_evidence, walk_plans
+from src.plan.intent import check_intent, extraction_messages, question_evidence, source_plan, walk_plans
 from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
 from src.plan.names import NameIndex
+from src.plan.model_intent import EXTRACTION_GUIDANCE, advisory_message, model_interpretation
 from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message, repair_context_message, repair_diagnostic
 from src.plan.rules import approved_ranking_criteria, enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
@@ -136,6 +137,7 @@ class PlanPipeline:
         fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
         visible = profile_for_surface(sem.profile, fields=fields, extended_tools=cfg.extended_tools)
         messages = extraction_messages(q["question"], q["as_of_date"], visible)
+        messages[0]["content"] += EXTRACTION_GUIDANCE
         if not cfg.extended_tools:
             payload = json.loads(messages[1]["content"])
             payload["measures"] = sorted(surface_measures(payload["measures"], sem.profile))
@@ -149,15 +151,13 @@ class PlanPipeline:
             if reply.get("finish_reason") == "length":
                 raise ValueError("intent extraction cut off")
             raw = extract_plan(reply["content"], structured_output=True)
-            contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names,
+            contract = model_interpretation(q["question"], raw, deterministic, profile=sem.profile, names=names,
                                          as_of=q["as_of_date"], calendar=self.cal,
                                          shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
-            # Entity roles can only come from the independently bound source slice.
-            contract["fields"]["entities"] = deterministic["fields"]["entities"]
             return contract, telemetry
         except Exception as e:
             telemetry["call_error"] = f"{type(e).__name__}: {e}"
-            return unknown_contract("model"), telemetry
+            return deterministic, telemetry
 
     def run_sample(self, q: dict, i: int, cfg: PlanConfig, candidates: list[dict] | None = None,
                    *, intent=None) -> dict:
@@ -192,6 +192,8 @@ class PlanPipeline:
                                        extended_tools=cfg.extended_tools, tool_docs=cfg.tool_docs,
                                        source_fact_checks=cfg.source_fact_checks, intent=deterministic_intent,
                                        ranking_criteria=approved_ranking_criteria(self.rulebook) if cfg.tool_docs == "compact" else None)
+        if cfg.intent_source == "model":
+            base_messages[1]["content"] += advisory_message(intent, deterministic_intent)
         messages = base_messages
         response_format = None
         if cfg.structured_output:
@@ -454,8 +456,11 @@ class PlanPipeline:
             pred, reason = {"type": "unanswerable"}, "source_verified"
         else:
             intent, extraction = self._intent(q, cfg)
-            if cfg.source_fact_checks and cfg.intent_checks and cfg.intent_source == "deterministic":
-                direct = self._execute_source_plan(q, cfg, intent, certificates)
+            if cfg.source_fact_checks and cfg.intent_checks:
+                source_intent = intent
+                if cfg.intent_source == "model":
+                    source_intent, _ = self._intent(q, replace(cfg, intent_source="deterministic"))
+                direct = self._execute_source_plan(q, cfg, source_intent, certificates)
             if direct and "answer" in direct:
                 pred, reason = direct["answer"], "source_plan"
             else:

@@ -226,8 +226,9 @@ def test_model_intent_extraction_is_blind_once_before_candidates(tiny_sem):
     assert llm.calls[0][1]["thinking"] is False
     assert "candidate-secret" not in str(llm.calls[0][0]) and "Examples" not in str(llm.calls[0][0])
     assert rec["intent"]["origin"] == "model" and rec["intent_extraction"]["completion_tokens"] == 17
-    # Same-model hypotheses are recorded, never treated as proof against a valid plan.
-    assert rec["samples"][0]["intent_findings"][0]["state"] == "contradiction"
+    # Known deterministic evidence wins over a conflicting same-model hypothesis.
+    assert rec["intent"]["fields"]["measure"]["value"] == "revenue"
+    assert all(f["state"] != "contradiction" for f in rec["samples"][0]["intent_findings"])
 
 
 def test_legitimate_corrective_measure_repair_is_retained(pipe_tiny):
@@ -263,7 +264,8 @@ def test_unknown_model_contract_never_rejects_valid_plan(tiny_sem):
     llm=ScriptedPlanner([(json.dumps(bad),"stop"),(GOOD_REPLY,"stop"),(GOOD_REPLY,"stop")])
     rec=_pipe(tiny_sem,llm).solve(Q,PlanConfig(intent_checks=True,intent_source="model"),{},3,.6)
     assert rec["prediction"]=={"type":"number","answer":50000}
-    assert rec["intent"]["fields"]["measure"]["state"]=="unknown"
+    assert rec["intent"]["fields"]["measure"]["state"]=="known"
+    assert rec["intent"]["fields"]["measure"]["value"]=="revenue"
 
 
 def test_second_cutoff_does_not_get_second_fresh_retry(pipe_tiny):
