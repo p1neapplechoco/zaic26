@@ -1,0 +1,45 @@
+{
+  "version": "v52-public-ledger-v1",
+  "status": "PASS_local_CPU_only",
+  "tests": {
+    "public_ledger": 35,
+    "sealed_existing_train_guard": 29,
+    "total": 64,
+    "failures": 0,
+    "errors": 0,
+    "duration_s": 3.37,
+    "report": "tests.xml",
+    "log": "tests.log"
+  },
+  "red_before_runner_edit": {
+    "tests": 33,
+    "failed": 32,
+    "passed": 1,
+    "exit_code": 1,
+    "report": "red.xml",
+    "log": "red.log",
+    "note": "First green iteration caught and corrected a test helper parameter collision for the question-field corruption control."
+  },
+  "sealed_byte_comparisons": {
+    "readiness": "PASS_d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+    "guard": "PASS_37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67"
+  },
+  "archive_control": {
+    "regular_execution_files": 3,
+    "member_bytes_equal_local": true,
+    "all_members_compile": true,
+    "extracted_cli_help_exit_code": 0,
+    "cli_help": "archive-help.log"
+  },
+  "peer_review": {
+    "status": "no_material_findings",
+    "scope": "read_only_guard_wiring_scope_retry_budget_and_canonical_before_reference"
+  },
+  "official_source_reference_or_dataset_rows_opened": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "deployments": 0,
+  "production_config_metric_or_grader_edits": 0,
+  "full_project_suite": "Parent-owned PID596831 was already running; no duplicate full suite, modification or restart by this agent.",
+  "native_preflight": "Not executed by this agent; root must freshly validate14 contexts/56 prepared/97 raw source files and serving identity."
+}

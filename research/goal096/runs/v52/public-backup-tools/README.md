@@ -1,0 +1,13 @@
+# V52 public backup observer
+
+Pinned live PUBLIC1000 PID/PGID46925, start3745098, run76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535. `pinned-launch-v2/identity.json` is derived from the actual immutable launch, manifest and preflight. No invented TRAIN fields or cohort guards are used.
+
+The helper imports only the exact SHA-pinned generic ledger functions. It reads complete committed journal lines, rejects foreign identities, contamination and terminal replacement, and derives partial canonical records in official question order. Original reference and adjacent leaderboard files are never opened, copied or decoded. The supplied public questions, source freeze, config, before metadata, launch and preflight are pinned by bytes. Actual remote runner and generic guard bytes are checked without importing the runner. Model identity uses immutable id/root/parent and revisions, excluding ephemeral creation/permission values.
+
+Final metrics, evaluation, per-question evaluation, submission, oracle receipt and frozen-after enter a snapshot only after the exact process exits, all1000 records are present without infrastructure failures, and every final file exists. If the process exits during the first copy, the helper resnapshots the committed journal. Per-question evaluation contains reference answers, so its final bytes remain opaque: hash/size/newline checks only. This observer computes no score and does not promote V52 or claim the public goal is reached.
+
+Bounds:512MiB/file,1GiB total unpacked,64MiB compressed archive. XZ preset1 uses a single compression thread. Remote snapshot deadline120seconds, bounded authenticated download deadline300seconds. Local retention preserves every compressed archive/receipt/pin/verification and only the newest2 verified extraction trees; unsafe or inconsistent pruning candidates reject before deletion.
+
+Root supplies inherited MARIMO_URL/MARIMO_TOKEN and optional --session; no secret belongs in a file or argv. `watch-argv.json` contains the exact local argv for the final observer, excluding session. Append `--session SESSION --once` for the first mirror. For the persistent watcher append `--session SESSION`; interval90seconds is already included. Root records its actual PID/start/argv. The watcher stops on verified terminal completion, exited-incomplete inference, or three consecutive errors.
+
+No remote/model/authentication call was made while authoring or testing these scripts. The unmodified V45 transport, downloader and URL policy remain SHA-pinned. All work is under ignored run artifacts; no production/run/source/metrics files were changed. v1 generated files remain for provenance; use v2.

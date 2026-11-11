@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "pins_verified": 22,
+  "archive_members_exact": 3,
+  "pins": [
+    {
+      "group": "package",
+      "path": "full_public.py",
+      "sha256": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f",
+      "bytes": 14283
+    },
+    {
+      "group": "package",
+      "path": "runner_readiness.py",
+      "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+      "bytes": 4850
+    },
+    {
+      "group": "package",
+      "path": "train_guard.py",
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+      "bytes": 30144
+    },
+    {
+      "group": "package",
+      "path": "test_public_ledger.py",
+      "sha256": "abd6227bea34f21f19c76fcd61a74f068ddd4b4f0cacd4ee6119534177163359",
+      "bytes": 7570
+    },
+    {
+      "group": "package",
+      "path": "public-tools-v1.tar.gz",
+      "sha256": "f5f172756caf8bf8082bfe49b0f4861b9ffa5856f0332f0f0ef4a2f0ee02707b",
+      "bytes": 14513
+    },
+    {
+      "group": "package",
+      "path": "runner.delta.patch",
+      "sha256": "6877bacc3ad6b667b027148fbe591826b6e65fcef709990d864f5ac3d86fd743",
+      "bytes": 8942
+    },
+    {
+      "group": "package",
+      "path": "COMMANDS.json",
+      "sha256": "90a63a35846ebca320d11504ddddf271d9448c4d3431b9eb72852992b414dc61",
+      "bytes": 2875
+    },
+    {
+      "group": "package",
+      "path": "SOURCE_PINS.json",
+      "sha256": "13aee9a2ab3d97d6a8fa9e219cab03121d8c6a9218a1cd3b8e3c4ff1ec00ca77",
+      "bytes": 1600
+    },
+    {
+      "group": "package",
+      "path": "VERIFICATION.json",
+      "sha256": "153aa2a7c28075d95744d575ff8e5a85b10dc42cc22342a0d2472fe50d2a11df",
+      "bytes": 1588
+    },
+    {
+      "group": "package",
+      "path": "REPORT.json",
+      "sha256": "e2bdc1c4eac480ba767c15304eb2e2a1fa741ca3020fabef92cc58b605530820",
+      "bytes": 4220
+    },
+    {
+      "group": "package",
+      "path": "tests.xml",
+      "sha256": "430b88391e4d409693c4799b32072c2d81e5e7f87a130f934aa3de198bddb240",
+      "bytes": 10739
+    },
+    {
+      "group": "package",
+      "path": "tests.log",
+      "sha256": "4e781bd5ad972be6f73db6d3f856e01e24e5fd8200671dbba73b73694163de3a",
+      "bytes": 99
+    },
+    {
+      "group": "package",
+      "path": "red.xml",
+      "sha256": "96a905d6f4b37dd2910322984d09dc7cc698cdad548dd45483bf19285cd403b1",
+      "bytes": 75607
+    },
+    {
+      "group": "package",
+      "path": "red.log",
+      "sha256": "20afcc555fce96132850f7039ab81fc6f37303fd4826f5539212c4605a751ba6",
+      "bytes": 70953
+    },
+    {
+      "group": "package",
+      "path": "archive-help.log",
+      "sha256": "ef265d25a9257d03022cc52abd00214fe52454002848faebba8211fd50acdd63",
+      "bytes": 959
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/research/v45-goal/full_public.py",
+      "sha256": "9c05350096cfef215061ca3117801d8da0a1148c81f9486a0eb99b6be441af1e",
+      "bytes": 14262
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/research/v45-goal/runner_readiness.py",
+      "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+      "bytes": 4850
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/runs/v45/train-evaluation-tools/full_train.py",
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+      "bytes": 30144
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/research/v52-goal/source-freeze.json",
+      "sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+      "bytes": 23107
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/research/v52-goal/candidate-config.json",
+      "sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+      "bytes": 456
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/scripts/score_public.py",
+      "sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+      "bytes": 8082
+    },
+    {
+      "group": "source",
+      "path": "research/goal096/candidate-v52-test-fixed/src/evaluator.py",
+      "sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+      "bytes": 11206
+    }
+  ]
+}

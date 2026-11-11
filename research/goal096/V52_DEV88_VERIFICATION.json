@@ -1,0 +1,164 @@
+{
+  "auth_tokens_read_by_builder": false,
+  "canonical_and_attempt_records_identical_by_question": true,
+  "canonical_rows": 88,
+  "changed_test_fixed_payloads": [
+    "research/v52-goal/DERIVATION.json",
+    "tests/conftest.py",
+    "tests/test_plan_fact_pipeline.py",
+    "tests/test_plan_prompt.py"
+  ],
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "evaluation_sha256": "8937a8c8f46beb000d364ff7c7c5bda4eae272e8b7b39ff6adb96c82d6f23952",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "historical_baseline_contexts_matching": 18,
+  "historical_baseline_frozen_metadata_sha256": "fa4ebdc9ff3b70aae5e334f257df739c26263ffc9dbd5a92d343015e61e8796f",
+  "historical_baseline_prepared_and_source_input_pins_identical": true,
+  "inference_reference_blind": true,
+  "network_upload_or_model_calls_by_builder": 0,
+  "original_R0_rows": 238,
+  "previous_native_stage_manifest_sha256": "702a76dc4c7dc291d5525867655f059f124fd3ebbe86f60e691d01860b3765ce",
+  "production_files_byte_identical": 59,
+  "prototype_source_freeze_sha256": "e37599c37e65ce5492bd553487dac66304cae69fc9c029c64836a55964052f5f",
+  "question_identity_and_text_matching_rows": 88,
+  "references_or_baseline_answer_rows_read_by_builder": false,
+  "run_id": "235db7f093a1b8772803fb60fb6a26bc7436e34f1b339b51a2df322cf36fead7",
+  "scores_read_from_pinned_EVALUATION_not_recomputed_by_builder": true,
+  "scoring_labels_opened_only_after_terminal88_as_reported": true,
+  "source_payload_files_verified_each": 223,
+  "status": "terminal_and_source_provenance_verified_reported_scores_unchanged",
+  "strict_attempt_journal_rows": 88,
+  "terminal_archive_members_verified": 14,
+  "terminal_checkpoint_bytes": 258048,
+  "terminal_checkpoint_sha256": "7448dd8e8ab28786a4ca348e01592e51185d9b6cc24941149d85ea93844e5f4a",
+  "test_fixed_source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+  "verified_results": {
+    "DEV88_baseline": {
+      "PA": 0.9772727272727273,
+      "abstain": 0,
+      "correct": 87,
+      "n": 88,
+      "wrong": 1
+    },
+    "DEV88_candidate": {
+      "PA": 0.9772727272727273,
+      "abstain": 0,
+      "correct": 87,
+      "n": 88,
+      "wrong": 1
+    },
+    "V52_promoted": false,
+    "actual_extraction": {
+      "advice_questions": 55,
+      "calls": 88,
+      "completion_tokens": 9156,
+      "cutoff_calls": 0,
+      "errors": {}
+    },
+    "author_affected_CPU_passed": 364,
+    "default_requests_byte_identical": 28,
+    "final_test_fixed_full_suite": {
+      "all_skips": [
+        {
+          "case": "test_invoice_only_shop",
+          "module": "tests.test_plan_engine",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_parse_readme_biz102",
+          "module": "tests.test_plan_roles",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_roles_biz102",
+          "module": "tests.test_plan_roles",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_biz102_builds_ok",
+          "module": "tests.test_plan_semantic",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_invoice_only_shop",
+          "module": "tests.test_plan_semantic",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_stub_writes_abstain_for_every_question",
+          "module": "tests.test_plan_submit",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "case": "test_end_to_end_with_fake_llm",
+          "module": "tests.test_plan_submit",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "case": "test_resume_skips_done",
+          "module": "tests.test_plan_submit",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "case": "test_business_prepare_failure_abstains",
+          "module": "tests.test_plan_submit",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "case": "test_run_split_scores_one_business",
+          "module": "tests.test_plan_submit",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_run_split_counts_failed_business_as_abstain",
+          "module": "tests.test_plan_submit",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_run_split_counts_crashed_solve_as_abstain",
+          "module": "tests.test_plan_submit",
+          "reason": "data/train is missing"
+        },
+        {
+          "case": "test_plan_survives_truncated_records_tail",
+          "module": "tests.test_plan_submit",
+          "reason": "data/public_test is missing"
+        }
+      ],
+      "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+      "deselected": 1,
+      "errors": 0,
+      "failures": 0,
+      "junit_sha256": "a7038dd3a47f87fa439600d50f78d95aa6795f2f6ee4b13c4dd8d58cfd05b63b",
+      "log_sha256": "04da2a23ff4d7541c4a716518843e95524b89ef793e0717c762a95d5a18cbc61",
+      "optional_skips": "13existingfixturecases requireexcludedTRAIN/publicdata; no new skips or assertionswaived",
+      "passed": 3818,
+      "process_status": "absent_after_complete_JUnit_and_log",
+      "production_files_unchanged_from_actual_DEV88_pilot": 59,
+      "recorded_pid": 596831,
+      "skipped": 13,
+      "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+      "source_or_metric_changes_for_fixture_repair": 0,
+      "source_payloads_verified_after_tests": 223,
+      "status": "root_verified_full_suite_PASS",
+      "verified_utc": "2026-11-11T23:18:50.398607+00:00",
+      "wall_s": 831.79
+    },
+    "independent_protocol_controls_passed": 32,
+    "native_probe_semantic_correctness_evaluated": false,
+    "native_provider_protocol_cases_passed": 2,
+    "new_causal_quality_gain_established": false,
+    "optimizer_updates": 0,
+    "original_full_suite": {
+      "deselected": 1,
+      "failed": 2,
+      "passed": 3816,
+      "skipped": 13
+    },
+    "public_goal_PA": 0.96,
+    "public_goal_achieved": false,
+    "selected_public_PA": 0.931,
+    "signed_point_delta": 0,
+    "test_only_neighbor_controls_passed": 215
+  }
+}

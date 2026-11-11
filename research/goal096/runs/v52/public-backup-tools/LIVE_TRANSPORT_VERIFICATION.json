@@ -1,0 +1,73 @@
+{
+  "status": "live_transport_verified",
+  "inspected_utc": "2026-11-11T23:42:49.105494+00:00",
+  "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+  "root_manual_once": {
+    "snapshot_id": "659a9550425347d09c338b5c0df8ed48",
+    "status": "checkpoint_verified",
+    "completed_cases": 251,
+    "total_cases": 1000,
+    "process": {
+      "exited": false,
+      "pgid": 46925,
+      "pid": 46925,
+      "start_ticks": 3745098,
+      "state": "S"
+    },
+    "terminal_complete": false,
+    "archive_bytes": 1128244,
+    "archive_sha256": "6c9000942287d0ebc485504905340493a20d64da19d507f035af76e1dda2fe7a",
+    "captured_utc": "2026-11-11T23:41:13.509318+00:00",
+    "verified_utc": "2026-11-11T23:41:16.517696+00:00"
+  },
+  "watch_state_at_inspection": {
+    "status": "checkpoint_verified",
+    "completed_cases": 261,
+    "total_cases": 1000,
+    "consecutive_failures": 0,
+    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "sha256": "9e6311991d2a3a1a6248381ff40589260b548bf45fa499d12fb6172777089829"
+  },
+  "latest_verified_checkpoint": {
+    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "status": "checkpoint_verified",
+    "completed_cases": 261,
+    "total_cases": 1000,
+    "process": {
+      "exited": false,
+      "pgid": 46925,
+      "pid": 46925,
+      "start_ticks": 3745098,
+      "state": "S"
+    },
+    "terminal_complete": false,
+    "archive_bytes": 1177444,
+    "archive_sha256": "ec7262bb1ea1288316d03c40a0be5444279dd0036f682a0de00bc149b956c520",
+    "captured_utc": "2026-11-11T23:41:36.163084+00:00",
+    "verified_utc": "2026-11-11T23:41:39.088558+00:00"
+  },
+  "helper_pins": {
+    "identity_sha256": "136557cc1e66172ef79e6354a0500ef714d1c1926d355e6f155393a024f53468",
+    "snapshot_sha256": "a3a8016e7e0c3ad572dc517103bc5c9116e7d69464ef5bded5078780fbb7acd2",
+    "core_sha256": "26fb38c408392031b542ae30b797e6628abc51c9da02181cb9b5d54b28a51968",
+    "watch_sha256": "78a814006e26cdc46f0e4b1afc7a20ea456e37a18111a63789c8020f5bd1c3a1",
+    "retention_sha256": "0075b952a5c4a70543bf2b251ba57efdc6317ebceab3c0bcc07f5edf4b4be55e",
+    "guard_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "runner_sha256": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f"
+  },
+  "immutable_payload_sha256": {
+    "launch.json": "ac7cd22262ba613509b2bdbe0519f3eb33ff32c5d675bd9a59a9fe657662e27b",
+    "preflight.json": "e2e806838ca5008ea70ed6d466207534abcd203a23be4f12c139eb78427c1e21",
+    "records.run.json": "0a2a02dc02471d382e7203aa213aadaed1a41d024e8588de7ef5ba00d898fb10",
+    "source-freeze.json": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+    "candidate-config.json": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+    "frozen-artifacts.before.json": "4058b1237ae0828db9edd66f050442a8c140361cdd3f2d194c93517d5bf37f2f"
+  },
+  "evidence_basis": "Actual root authenticated same-origin snapshot/download/extract verification; independently rechecked local receipts, process metadata, immutable pins and compressed archive digests. Distinct from 34 offline controls.",
+  "offline_controls_passed": 34,
+  "terminal_public_result_available": false,
+  "reviewer_remote_calls": 0,
+  "reviewer_authentication_used": false,
+  "question_answer_journal_bodies_read": false,
+  "helpers_modified": false
+}

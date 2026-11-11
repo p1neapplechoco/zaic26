@@ -1,0 +1,41 @@
+{
+  "status": "PASS_no_material_findings",
+  "what_this_change_does": "Replaces permissive public journal/retry handling with exact borrowed sealed TRAIN controls. Keeps frozen production, readiness and public metric/evaluator bytes unchanged.",
+  "reviewed_runner_sha256": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f",
+  "must_fix": [],
+  "should_fix": [],
+  "verification": {
+    "author_cpu_controls": {
+      "command": ".venv/bin/python -B -m pytest -q -o addopts= research/goal096/runs/v52/public-tools/test_public_ledger.py research/goal096/runs/v45/train-evaluation-tools/test_full_train.py -p no:cacheprovider",
+      "exit_code": 0,
+      "passed": 64,
+      "duration_s": 3.14
+    },
+    "independent_fictional_main_witnesses": {
+      "command": ".venv/bin/python -B research/goal096/runs/v52/public-tools-review/fictional_orchestration.py",
+      "exit_code": 0,
+      "passed": 7,
+      "report": "fictional-orchestration.json"
+    },
+    "package_and_source_pins": {
+      "all_matched": true,
+      "files": 22,
+      "archive_members_exact": 3,
+      "report": "pins.json"
+    }
+  },
+  "checked": [
+    "Exact pinned original/new runner diff consists of strict journal, transport retry and retry-bound controls plus guard provenance/metrics.",
+    "Adjacent 37771 guard bytes are checked before import, actual module path is checked, and actual runner+guard hashes enter fixed inputs and run identity.",
+    "Attempt history survives resume; at most infra_retries+1 records per question; terminal answers, semantic abstentions and preparation failures are never replaced.",
+    "An answer remains terminal when another sample has a recognized transport failure.",
+    "1000 unique questions, 14 businesses, CACHE8/SEM36, model/revision and requested config checks remain unchanged; explicit V52 root/config/freeze/output paths are present in command templates.",
+    "Entire history is revalidated after the unchanged frozen-artifact comparison; unresolved infrastructure or missing rows block scoring; canonical IDs/order/content must exactly match the terminal journal.",
+    "Negative orchestration witnesses prove scripts.score_public is not imported or called for missing IDs, unknown infrastructure failure, changed frozen inputs, canonical corruption or exhausted resume budget.",
+    "The official scorer dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3 and evaluator 957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77 match the supplied pins."
+  ],
+  "boundary_precision": "The delayed boundary is scripts.score_public import and reference JSON decoding. Frozen inference modules already import src.evaluator helpers for label-free voting/normalization; this remains unchanged.",
+  "assumption": "One orchestration process owns a fresh output directory; internal inference workers append through the existing single orchestration writer.",
+  "not_checked": "No remote/native preflight, service identity, real dataset/reference rows or full-suite rerun. Parent owns actual frozen capsule/config/R0 pin verification, prepared/raw inventory, reference+receipt availability and deployment.",
+  "verdict": "Ship the reviewed tooling; retain the documented parent launch/preflight checks."
+}

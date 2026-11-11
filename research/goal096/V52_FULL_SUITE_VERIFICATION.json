@@ -1,0 +1,87 @@
+{
+  "status": "root_verified_full_suite_PASS",
+  "verified_utc": "2026-11-11T23:18:50.398607+00:00",
+  "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "passed": 3818,
+  "skipped": 13,
+  "deselected": 1,
+  "failures": 0,
+  "errors": 0,
+  "wall_s": 831.79,
+  "log_sha256": "04da2a23ff4d7541c4a716518843e95524b89ef793e0717c762a95d5a18cbc61",
+  "junit_sha256": "a7038dd3a47f87fa439600d50f78d95aa6795f2f6ee4b13c4dd8d58cfd05b63b",
+  "source_payloads_verified_after_tests": 223,
+  "production_files_unchanged_from_actual_DEV88_pilot": 59,
+  "source_or_metric_changes_for_fixture_repair": 0,
+  "optional_skips": "13existingfixturecases requireexcludedTRAIN/publicdata; no new skips or assertionswaived",
+  "recorded_pid": 596831,
+  "process_status": "absent_after_complete_JUnit_and_log",
+  "all_skips": [
+    {
+      "module": "tests.test_plan_engine",
+      "case": "test_invoice_only_shop",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_roles",
+      "case": "test_parse_readme_biz102",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_roles",
+      "case": "test_roles_biz102",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_semantic",
+      "case": "test_biz102_builds_ok",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_semantic",
+      "case": "test_invoice_only_shop",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_stub_writes_abstain_for_every_question",
+      "reason": "data/public_test is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_end_to_end_with_fake_llm",
+      "reason": "data/public_test is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_resume_skips_done",
+      "reason": "data/public_test is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_business_prepare_failure_abstains",
+      "reason": "data/public_test is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_run_split_scores_one_business",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_run_split_counts_failed_business_as_abstain",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_run_split_counts_crashed_solve_as_abstain",
+      "reason": "data/train is missing"
+    },
+    {
+      "module": "tests.test_plan_submit",
+      "case": "test_plan_survives_truncated_records_tail",
+      "reason": "data/public_test is missing"
+    }
+  ]
+}

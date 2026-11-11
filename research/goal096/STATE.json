@@ -10,47 +10,49 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Capture and validate V52 constrained intent protocol on native service before a new frozen DEV88 pilot. No V51 full-public promotion; best public remainsV45 .931, goal.96 unmet.",
+  "next_evaluation": "Finish frozen V52 full public1000; verify source and complete attempt ledger before independent unchanged official scoring; retain V45 selection until complete result.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V45_TRAIN0.954_verified_V51_protocol_pilot_rejected_V52_protocol_repair_in_progress",
-  "updated_utc": "2026-11-11T22:29:28.668408+00:00",
+  "status": "V52_full_public1000_running_V45_selected0.931",
+  "updated_utc": "2026-11-11T23:43:02.358731+00:00",
   "latest_verified_evaluation_checkpoint": {
-    "status": "terminal_backup_verified",
-    "study_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
-    "completed_cases": 1000,
+    "status": "checkpoint_verified",
+    "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "completed_cases": 261,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "latest_checkpoint": "research/goal096/runs/v50/checkpoints-v2/checkpoints/fce144442be9442593795457f7cb6572",
-    "snapshot_id": "fce144442be9442593795457f7cb6572",
-    "process_exited": true,
-    "terminal_complete": true,
-    "updated_unix": 1794425637.6002707
+    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "terminal_complete": false,
+    "process_exited": false,
+    "archive_sha256": "ec7262bb1ea1288316d03c40a0be5444279dd0036f682a0de00bc149b956c520",
+    "archive_bytes": 1177444,
+    "verified_unix": 1794440499.0885577,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/b8c4daa4b24c4e96823506583b2f6de2",
+    "pruned_extract_ids": [],
+    "updated_unix": 1794440499.0918047
   },
   "hf_checkpoint": {
-    "revision": "a91f4fad706d24aa0e9159b84d5326266a64f9ce",
-    "prefix": "experiments/goal096/2026-11-11/failed-v51-intent-protocol-f5a058b562db",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/a91f4fad706d24aa0e9159b84d5326266a64f9ce/experiments/goal096/2026-11-11/failed-v51-intent-protocol-f5a058b562db",
-    "file_count": 25,
-    "bytes": 1005716,
-    "completed_utc": "2026-11-11T22:27:29.483017+00:00"
+    "revision": "20107d7c5f37d4b8fd5dbad6b0f1887573aff4de",
+    "prefix": "experiments/goal096/2026-11-11/v52-dev88-terminal-36ad6ac80fe9",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/20107d7c5f37d4b8fd5dbad6b0f1887573aff4de/experiments/goal096/2026-11-11/v52-dev88-terminal-36ad6ac80fe9",
+    "file_count": 43,
+    "bytes": 1738768,
+    "completed_utc": "2026-11-11T23:35:53.522328+00:00"
   },
   "automatic_backup": {
-    "status": "terminal_backup_verified",
-    "study_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
-    "completed_cases": 3000,
-    "total_cases": 3000,
+    "status": "checkpoint_verified",
+    "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "completed_cases": 261,
+    "total_cases": 1000,
     "consecutive_failures": 0,
-    "snapshot_id": "f9986a848b94440593d317a6bc38ce6d",
-    "terminal_complete": true,
-    "process_exited": true,
-    "archive_sha256": "7d6c3da8a49436c3897ffcfe52c56aa8c1bcfc2af1d3ff7cd7fae01ff5df1608",
-    "archive_bytes": 6327556,
-    "verified_unix": 1794434307.892438,
-    "latest_checkpoint": "research/goal096/runs/v45/train-checkpoints-v1/checkpoints/f9986a848b94440593d317a6bc38ce6d",
-    "pruned_extract_ids": [
-      "efdb2a0a0c14460baa1e2a0b5afe3c9e"
-    ],
-    "updated_unix": 1794434308.0760472
+    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "terminal_complete": false,
+    "process_exited": false,
+    "archive_sha256": "ec7262bb1ea1288316d03c40a0be5444279dd0036f682a0de00bc149b956c520",
+    "archive_bytes": 1177444,
+    "verified_unix": 1794440499.0885577,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/b8c4daa4b24c4e96823506583b2f6de2",
+    "pruned_extract_ids": [],
+    "updated_unix": 1794440499.0918047
   },
   "candidate": {
     "candidate": "V45",
@@ -989,7 +991,7 @@
     "archive_sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737",
     "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
     "intent_commit": "1a5f3658a8e7b56042dfea892c1e872298130dc4",
-    "model_calls": 0,
+    "model_calls": 88,
     "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
     "payload_files": 222,
     "production_changes": [
@@ -1000,7 +1002,7 @@
     "public_accuracy_measured": false,
     "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v51-advisory",
     "source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
-    "status": "frozen_unpromoted_candidate_no_model_calls",
+    "status": "rejected_protocol_failure_after_DEV88",
     "full_tests": {
       "passed": 3787,
       "skipped": 13,
@@ -1024,5 +1026,131 @@
     },
     "lookup_or_date_domain_production_changes": false,
     "next_protocol_worktree": "outputs/worktrees/v52-intent-protocol"
+  },
+  "V52_candidate": {
+    "status": "full_public_inference_running_unpromoted",
+    "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+    "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+    "archive_sha256": "2b01c58e3330dd8d8db70d9cfee2b71f056f649f99bb52473f4bd0cef902e916",
+    "payload_files": 223,
+    "production_files": 59,
+    "R0_rows": 238,
+    "R0_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "new_QA_rows": 0,
+    "optimizer_updates": 0,
+    "protocol_commit": "e8a31281d6a6d6cc7861d9ca286ec7d03279b5e2",
+    "test_only_commit": "89a836d",
+    "DEV88": {
+      "run_id": "235db7f093a1b8772803fb60fb6a26bc7436e34f1b339b51a2df322cf36fead7",
+      "n": 88,
+      "correct": 87,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.9772727272727273,
+      "signed_point_delta": 0,
+      "valid_intent_responses": 88,
+      "actual_advice_questions": 55,
+      "quality_gain_established": false
+    },
+    "full_tests": {
+      "status": "root_verified_full_suite_PASS",
+      "verified_utc": "2026-11-11T23:18:50.398607+00:00",
+      "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+      "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+      "passed": 3818,
+      "skipped": 13,
+      "deselected": 1,
+      "failures": 0,
+      "errors": 0,
+      "wall_s": 831.79,
+      "log_sha256": "04da2a23ff4d7541c4a716518843e95524b89ef793e0717c762a95d5a18cbc61",
+      "junit_sha256": "a7038dd3a47f87fa439600d50f78d95aa6795f2f6ee4b13c4dd8d58cfd05b63b",
+      "source_payloads_verified_after_tests": 223,
+      "production_files_unchanged_from_actual_DEV88_pilot": 59,
+      "source_or_metric_changes_for_fixture_repair": 0,
+      "optional_skips": "13existingfixturecases requireexcludedTRAIN/publicdata; no new skips or assertionswaived",
+      "recorded_pid": 596831,
+      "process_status": "absent_after_complete_JUnit_and_log",
+      "all_skips": [
+        {
+          "module": "tests.test_plan_engine",
+          "case": "test_invoice_only_shop",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_roles",
+          "case": "test_parse_readme_biz102",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_roles",
+          "case": "test_roles_biz102",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_semantic",
+          "case": "test_biz102_builds_ok",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_semantic",
+          "case": "test_invoice_only_shop",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_stub_writes_abstain_for_every_question",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_end_to_end_with_fake_llm",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_resume_skips_done",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_business_prepare_failure_abstains",
+          "reason": "data/public_test is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_run_split_scores_one_business",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_run_split_counts_failed_business_as_abstain",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_run_split_counts_crashed_solve_as_abstain",
+          "reason": "data/train is missing"
+        },
+        {
+          "module": "tests.test_plan_submit",
+          "case": "test_plan_survives_truncated_records_tail",
+          "reason": "data/public_test is missing"
+        }
+      ]
+    },
+    "public": {
+      "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+      "manifest_sha256": "0a2a02dc02471d382e7203aa213aadaed1a41d024e8588de7ef5ba00d898fb10",
+      "launch_sha256": "ac7cd22262ba613509b2bdbe0519f3eb33ff32c5d675bd9a59a9fe657662e27b",
+      "pid": 46925,
+      "start_ticks": 3745098,
+      "started_utc": "2026-11-11T23:27:47.064002+00:00",
+      "expected_questions": 1000,
+      "PA": null,
+      "independent_score_pending": true,
+      "prepared_reuse_proof_sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580"
+    },
+    "HF_receipt": "research/goal096/HF_V52_DEV88_UPLOAD_RECEIPT.json"
   }
 }

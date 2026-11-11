@@ -1,0 +1,19 @@
+{
+  "archive": "research/goal096/candidate-v52-protocol.tar.xz",
+  "archive_bytes": 551464,
+  "archive_sha256": "3e3a75b6e17fb44138708fd00bf62b1374e07e8c2fa2e08105a450349a114d38",
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "intent_commit": "e8a31281d6a6d6cc7861d9ca286ec7d03279b5e2",
+  "model_calls": 0,
+  "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "payload_files": 223,
+  "production_changes": [
+    "src/plan/model_intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/schema.py"
+  ],
+  "public_accuracy_measured": false,
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v52-protocol",
+  "source_freeze_sha256": "e37599c37e65ce5492bd553487dac66304cae69fc9c029c64836a55964052f5f",
+  "status": "frozen_unpromoted_candidate_no_model_calls"
+}

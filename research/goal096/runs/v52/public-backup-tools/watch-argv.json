@@ -1,0 +1,21 @@
+[
+  "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+  "-u",
+  "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backup-tools/watch.py",
+  "--pins",
+  "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backup-tools/pinned-launch-v2/identity.json",
+  "--pins-sha256",
+  "136557cc1e66172ef79e6354a0500ef714d1c1926d355e6f155393a024f53468",
+  "--snapshot",
+  "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backup-tools/pinned-launch-v2/snapshot_public.py",
+  "--snapshot-sha256",
+  "a3a8016e7e0c3ad572dc517103bc5c9116e7d69464ef5bded5078780fbb7acd2",
+  "--core-sha256",
+  "26fb38c408392031b542ae30b797e6628abc51c9da02181cb9b5d54b28a51968",
+  "--retention-sha256",
+  "0075b952a5c4a70543bf2b251ba57efdc6317ebceab3c0bcc07f5edf4b4be55e",
+  "--evidence-root",
+  "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1",
+  "--interval",
+  "90"
+]

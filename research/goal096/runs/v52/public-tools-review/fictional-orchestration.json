@@ -1,0 +1,69 @@
+[
+  {
+    "mode": "missing",
+    "status": "PASS",
+    "plan_passes": 3,
+    "scorer_imports": 0,
+    "score_calls": 0,
+    "errors": [
+      "inference incomplete or infrastructure failures remain; rerun unchanged command to resume; no scoring performed"
+    ]
+  },
+  {
+    "mode": "unknown_infra",
+    "status": "PASS",
+    "plan_passes": 1,
+    "scorer_imports": 0,
+    "score_calls": 0,
+    "errors": [
+      "inference incomplete or infrastructure failures remain; rerun unchanged command to resume; no scoring performed"
+    ]
+  },
+  {
+    "mode": "changed_frozen",
+    "status": "PASS",
+    "plan_passes": 1,
+    "scorer_imports": 0,
+    "score_calls": 0,
+    "errors": [
+      "frozen artifacts changed during inference; refusing evaluation"
+    ]
+  },
+  {
+    "mode": "corrupt_canonical",
+    "status": "PASS",
+    "plan_passes": 1,
+    "scorer_imports": 0,
+    "score_calls": 0,
+    "errors": [
+      "canonical must equal unique ordered terminal journal"
+    ]
+  },
+  {
+    "mode": "exhausted_resume",
+    "status": "PASS",
+    "plan_passes": 3,
+    "scorer_imports": 0,
+    "score_calls": 0,
+    "errors": [
+      "inference incomplete or infrastructure failures remain; rerun unchanged command to resume; no scoring performed",
+      "inference incomplete or infrastructure failures remain; rerun unchanged command to resume; no scoring performed"
+    ]
+  },
+  {
+    "mode": "success",
+    "status": "PASS",
+    "plan_passes": 1,
+    "scorer_imports": 1,
+    "score_calls": 1,
+    "errors": []
+  },
+  {
+    "mode": "answer_failed_sample",
+    "status": "PASS",
+    "plan_passes": 1,
+    "scorer_imports": 1,
+    "score_calls": 1,
+    "errors": []
+  }
+]

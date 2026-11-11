@@ -1,0 +1,33 @@
+{
+  "status": "local_ready_peer_review_passed",
+  "bundle": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backup-tools/public-backup-tools-v2.tar.gz",
+  "bundle_bytes": 24953,
+  "bundle_sha256": "81c18f3bdcb2e39b558f0ed7dc71800e100303c1fd4545f5aec0a76f0a642b2a",
+  "tests_passed": 34,
+  "pins": {
+    "core_sha256": "26fb38c408392031b542ae30b797e6628abc51c9da02181cb9b5d54b28a51968",
+    "generator_sha256": "714b52c39b32af1018dd58d7c6d81279658e311c928165e41083782d48afbfbb",
+    "guard_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "identity_sha256": "136557cc1e66172ef79e6354a0500ef714d1c1926d355e6f155393a024f53468",
+    "interval_seconds": 90,
+    "model_calls": 0,
+    "preflight_sha256": "e2e806838ca5008ea70ed6d466207534abcd203a23be4f12c139eb78427c1e21",
+    "reference_contents_opened": false,
+    "remote_calls": 0,
+    "retention_sha256": "0075b952a5c4a70543bf2b251ba57efdc6317ebceab3c0bcc07f5edf4b4be55e",
+    "runner_sha256": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f",
+    "snapshot_sha256": "a3a8016e7e0c3ad572dc517103bc5c9116e7d69464ef5bded5078780fbb7acd2",
+    "watch_sha256": "78a814006e26cdc46f0e4b1afc7a20ea456e37a18111a63789c8020f5bd1c3a1"
+  },
+  "watch_argv_file": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backup-tools/watch-argv.json",
+  "append_for_first_mirror": [
+    "--session",
+    "SESSION",
+    "--once"
+  ],
+  "append_for_persistent_watcher": [
+    "--session",
+    "SESSION"
+  ],
+  "no_remote_calls_by_author": true
+}

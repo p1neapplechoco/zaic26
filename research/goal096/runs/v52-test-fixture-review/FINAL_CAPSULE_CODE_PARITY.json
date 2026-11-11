@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "prototype_source_freeze_sha256": "e37599c37e65ce5492bd553487dac66304cae69fc9c029c64836a55964052f5f",
+  "test_fixed_source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+  "identical_production_files": 59,
+  "identical_config": true,
+  "identical_original_R0_corpus": true,
+  "changed_payloads": [
+    "research/v52-goal/DERIVATION.json",
+    "tests/conftest.py",
+    "tests/test_plan_fact_pipeline.py",
+    "tests/test_plan_prompt.py"
+  ],
+  "supplemental_test_assets_verified": 59,
+  "QA_copied": false
+}

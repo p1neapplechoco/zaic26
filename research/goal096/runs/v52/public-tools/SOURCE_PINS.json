@@ -1,0 +1,35 @@
+{
+  "version": "v52-public-ledger-v1",
+  "inputs": {
+    "research/goal096/candidate-v52-test-fixed/research/v45-goal/full_public.py": {
+      "sha256": "9c05350096cfef215061ca3117801d8da0a1148c81f9486a0eb99b6be441af1e",
+      "bytes": 14262
+    },
+    "research/goal096/candidate-v52-test-fixed/research/v45-goal/runner_readiness.py": {
+      "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+      "bytes": 4850
+    },
+    "research/goal096/runs/v45/train-evaluation-tools/full_train.py": {
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+      "bytes": 30144
+    },
+    "research/goal096/candidate-v52-test-fixed/research/v52-goal/source-freeze.json": {
+      "sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+      "bytes": 23107
+    },
+    "research/goal096/candidate-v52-test-fixed/research/v52-goal/candidate-config.json": {
+      "sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+      "bytes": 456
+    },
+    "research/goal096/candidate-v52-test-fixed/scripts/score_public.py": {
+      "sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+      "bytes": 8082
+    },
+    "research/goal096/candidate-v52-test-fixed/src/evaluator.py": {
+      "sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+      "bytes": 11206
+    }
+  },
+  "owner_reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "official_questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832"
+}

@@ -26,6 +26,7 @@ def main():
     parser.add_argument('--intent-commit', required=True)
     parser.add_argument('--intent-worktree', type=Path, default=ROOT/'outputs/worktrees/v51-intent-model')
     parser.add_argument('--release', choices=('v51', 'v52'), default='v51')
+    parser.add_argument('--test-fixture-fix', action='store_true')
     parser.add_argument('--output', required=True, type=Path)
     args = parser.parse_args()
     destination = args.output.resolve()
@@ -53,6 +54,9 @@ def main():
                 'tests/test_plan_pipeline.py', 'tests/test_plan_model_intent.py']
     if args.release == 'v52':
         overlays.append('tests/test_plan_intent_protocol.py')
+    if args.test_fixture_fix:
+        assert args.release == 'v52'
+        overlays.extend(['tests/conftest.py', 'tests/test_plan_fact_pipeline.py', 'tests/test_plan_prompt.py'])
     overlay_pins = {}
     for name in overlays:
         data = subprocess.check_output(['git', '-C', str(worktree), 'show', commit+':'+name])

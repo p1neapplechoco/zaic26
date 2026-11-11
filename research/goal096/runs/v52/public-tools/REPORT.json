@@ -1,0 +1,49 @@
+{
+  "version": "v52-public-ledger-v1",
+  "purpose": "Versioned research runner derived from exact frozen V45; only execution ledger controls changed.",
+  "base_runner_sha256": "9c05350096cfef215061ca3117801d8da0a1148c81f9486a0eb99b6be441af1e",
+  "runner_sha256": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f",
+  "archive": {
+    "name": "public-tools-v1.tar.gz",
+    "bytes": 14513,
+    "sha256": "f5f172756caf8bf8082bfe49b0f4861b9ffa5856f0332f0f0ef4a2f0ee02707b",
+    "members": [
+      "full_public.py",
+      "runner_readiness.py",
+      "train_guard.py"
+    ]
+  },
+  "exact_delta": [
+    "Hash exact adjacent TRAIN guard before importing only check_canonical, infrastructure_failure, is_transient, needs_attempt, strict_records; reject a foreign cached guard module path.",
+    "Replace legacy broad retryable classifier with alias to sealed is_transient.",
+    "Replace permissive latest-record overwrite logic with sealed strict_records, returning all historical per-question attempt counts and enforcing the actual invocation infra_retries.",
+    "Reject infra_retries outside0..2 before source import, matching sealed guard; keep every existing CLI flag/default.",
+    "Bind actual adjacent guard bytes in fixed_paths and explicit full_public.strict_guard_sha256; retain existing actual runner_sha256 and run identity builder.",
+    "Use needs_attempt with historical counts in the existing whole-question retry loop; terminal answers, semantic abstentions and preparation failures cannot be replaced.",
+    "Revalidate full journal after inference, use sealed infrastructure_failure for the no-unresolved-infra gate, and report maximum_records_per_question.",
+    "Replace canonical length-only check with sealed exact unique/order/content equality before submission and any reference-content decoding; final metrics reports strict_terminal_journal_verified."
+  ],
+  "unchanged": [
+    "Frozen V45 readiness bytes and all readiness/artifact snapshot/manifest algorithms.",
+    "Input projection1000 questions/14 businesses, SEM36 and requested configuration checks, inference planning call and seed rule.",
+    "Owner reference hash requirement, delayed score_files call, oracle before/after hashes, scoring and official evaluator.",
+    "Production sources, source freeze, selected V52 configuration, R0-238 corpus, base model/revision, model sampling and repair settings.",
+    "Existing public malformed-tail recovery behavior and frozen append_records behavior."
+  ],
+  "control_scope": [
+    "Fictional1000 question rows/14 businesses; no real question/reference/data rows.",
+    "Foreign id/business/question/date/run/hash/version; all five label-contamination keys; prediction id override.",
+    "Identical terminal duplicate; answered prediction plus transport-failed sample; semantic and preparation terminal statuses.",
+    "Known transport errors only retry; unknown infrastructure errors remain blocked from scoring; actual resume budget and max history.",
+    "Canonical duplicate/order/missing/content corruption; complete/interior malformed journal rejection and preserved malformed partial tail.",
+    "Modified guard rejected before execution; CLI retry bounds rejected before source import; existing29 sealed TRAIN controls."
+  ],
+  "root_next_steps": [
+    "Verify package pins and choose actual V52_ROOT/fresh V52_OUT; explicit newV52 config/freeze flags are required.",
+    "Inspect parent /marimo/zaic26-v48 reference and adjacent receipt availability. No alternate reference authorized by these templates.",
+    "Fresh native check of full59 production source,14 SEM36 contexts,56 prepared files,97 raw/source files and runtime serving identity before launch.",
+    "Use COMMANDS.json offline preflight, then same launch argv with check-inputs removed: workers32,server slots48,infra retries2.",
+    "After immutable terminal extraction and separate strict/provenance PASS, run unchanged generic scripts/score_public.py CLI. Fixed V45 independent grader is not remapped or reused."
+  ],
+  "not_performed": "No native preflight, remote deployment, model/network call, official row/reference-content read, metric/grader/production/config edit or full-suite restart."
+}
