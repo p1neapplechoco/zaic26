@@ -1,0 +1,233 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "a06b7880c62422a7fcd71ca37a3df5c4c0a13e92",
+  "prefix": "experiments/goal096/2026-11-11/v51-source-and-dev88-f8c2eab0b94c",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/a06b7880c62422a7fcd71ca37a3df5c4c0a13e92/experiments/goal096/2026-11-11/v51-source-and-dev88-f8c2eab0b94c",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/a06b7880c62422a7fcd71ca37a3df5c4c0a13e92",
+  "files": {
+    "CHECKPOINT_SUMMARY.json": {
+      "bytes": 1260,
+      "sha256": "abe7f199b0d42048829dc2290d201323b3c50f632fe3ef0d7b82adc2d66b4038"
+    },
+    "TRAIN_STATUS_AT_FREEZE.json": {
+      "bytes": 688,
+      "sha256": "28c55ec27c6c3c754368e6032fa45b329038c6d91f120e7e284056d45a2ddc61"
+    },
+    "branch-patches/date-domain.patch": {
+      "bytes": 11825,
+      "sha256": "ecee5362e1d8684dbd7264d1114abe17beb4a7f8838854ba30a3a593d8f3d01c"
+    },
+    "branch-patches/hour-key.patch": {
+      "bytes": 6146,
+      "sha256": "1733400c8975caea9a2624cd174f3ad73eb519a549c5ec3a142639263250ce76"
+    },
+    "branch-patches/lookup.patch": {
+      "bytes": 25079,
+      "sha256": "539959fce7894fd66017ea34e6c91a3d39a51b278f8d5e6089824815e126aec3"
+    },
+    "branch-patches/model-intent.patch": {
+      "bytes": 27248,
+      "sha256": "05b9e3efecd0064460a5794e097cca04caed07255e2248980055eccca58c7c89"
+    },
+    "candidate-v51-advisory.BUILD.json": {
+      "bytes": 874,
+      "sha256": "e4240f3a042c543e65f7d5ac78367be2dc492bbd9581a8e86787ada0e4098602"
+    },
+    "candidate-v51-advisory.tar.xz": {
+      "bytes": 549100,
+      "sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737"
+    },
+    "runs/model-intent-integration/HANDOFF.json": {
+      "bytes": 1164,
+      "sha256": "2498d3d77ce33b6045a2f2eacee33fa1e5e8ffed2e965c2dcff2f92670d7df4e"
+    },
+    "runs/model-intent-integration/REPORT.md": {
+      "bytes": 5746,
+      "sha256": "b68a2544a6c8203daf2b82c96c086eedccf8423edcc906308b66b3bbe9e40b65"
+    },
+    "runs/model-intent-integration/VERIFICATION.json": {
+      "bytes": 3661,
+      "sha256": "06a46b6765a3475f3c266e63ce050319f737fca0869abe7b9b826e7a557b2ce1"
+    },
+    "runs/model-intent-integration-v1.tar.xz": {
+      "bytes": 41500,
+      "sha256": "c8a95141b9aca9cbadedbdd2b2acbd4ea896e05a775b49304232615516df1e55"
+    },
+    "runs/source-fact-domain-integration/INTEGRATION_REVIEW_VERIFICATION.json": {
+      "bytes": 677,
+      "sha256": "5420d7c259af1dea4600840fe082ed1439a1214c3933b960d33b2b859c93060e"
+    },
+    "runs/source-fact-domain-integration/VERIFICATION.json": {
+      "bytes": 2658,
+      "sha256": "ad167c4c924f360c4d35287d3f4d41414addd5094be520ce00207757507fd847"
+    },
+    "runs/source-fact-domain-prototype-v1.tar.xz": {
+      "bytes": 36636,
+      "sha256": "ac55b7cf2e702f6db132a5d77804d86ec1cf9c55bebf7ca78aa547fdc2328fde"
+    },
+    "runs/v51/DEPLOYMENT.json": {
+      "bytes": 451,
+      "sha256": "e526bd71749a910fd410cf5be2239f84a9641f500df31ec25cefa6795c4820a7"
+    },
+    "runs/v51/LOOKUP_INTEGRATION.md": {
+      "bytes": 7230,
+      "sha256": "2377f66d2855ead2a3deb2ff23d209d7774c92cbb2fbed094843e291558c5bc3"
+    },
+    "runs/v51/OUTPUT_TYPES_PINS.json": {
+      "bytes": 1481,
+      "sha256": "66c5f0ff71e3321624a5125e20d6f69db2aa0c072fa77b089d653b3fea858127"
+    },
+    "runs/v51/OUTPUT_TYPES_REPORT.md": {
+      "bytes": 4447,
+      "sha256": "50b6625bc9671979af769cf605670a9f5f58ad3b9e84c7e55df6c065c48cd494"
+    },
+    "runs/v51/OUTPUT_TYPES_SURFACE_CHECK.json": {
+      "bytes": 1477,
+      "sha256": "75c620acd784ffb28b2a1a5f448e66855a764b32aa48de84495feb066328f08a"
+    },
+    "runs/v51/OUTPUT_TYPES_V45_PATCH_CHECK.json": {
+      "bytes": 920,
+      "sha256": "2a65ab98b8a3cd6a9b8b6f18b498013c11d86946acd6ea9cfee9f21c8a070ee3"
+    },
+    "runs/v51/build_candidate.py": {
+      "bytes": 5889,
+      "sha256": "c50170df48586442de4a6900442c2dfb729d0483ebfedf2ff8f84679b2dcf4c4"
+    },
+    "runs/v51/dev88-pilot/QUESTION_FREEZE.json": {
+      "bytes": 3343,
+      "sha256": "21c63120e8b0f3d5e8d22ca7810eeb521cdde7296287231d49194504ea4e84b8"
+    },
+    "runs/v51/dev88-pilot/questions.jsonl": {
+      "bytes": 14463,
+      "sha256": "a0b47a8427c4b67cc833c54e30e0837ff33d607904b61ba92853208be0af7964"
+    },
+    "runs/v51/hour-key-contract-697bb06-author.tar.xz": {
+      "bytes": 14448,
+      "sha256": "bb25090626ed2abddd7a8c757daaf66392a6351871c9ce3f255d3f80e4649b99"
+    },
+    "runs/v51/lookup-capability-f04b073-reviewed.tar.xz": {
+      "bytes": 38644,
+      "sha256": "e90def4d3e5103cd5548379a5286a5dde91e69d137ae486be7c8429b3014f935"
+    },
+    "runs/v51/lookup-residual-scope/CLASSIFICATION.json": {
+      "bytes": 18863,
+      "sha256": "afda03092e2f3da0722708310f8dd301b98313fe75acec318c7e818212f1a98f"
+    },
+    "runs/v51/lookup-residual-scope/SOURCE_RELATIONS.json": {
+      "bytes": 19922,
+      "sha256": "e9a5467091d9450f552bc2960abc78f1b96bf9c737dc19471955f5fa1bff0a2f"
+    },
+    "runs/v51/lookup-residual-scope/classify.py": {
+      "bytes": 5420,
+      "sha256": "1b733067e53dd7ba149b0eef4b7f279d09cf475e233bd111d585411d0011f7e2"
+    },
+    "runs/v51/lookup-residual-scope/source_relations.py": {
+      "bytes": 6956,
+      "sha256": "b76b5927374d51eaa7b8a19a6d75924a8fb5cef8469dbad728813a4305fa1257"
+    },
+    "runs/v51/native-public-catalogs-v50-v2.json": {
+      "bytes": 641379,
+      "sha256": "77ef7ef2a3c21bcf852880d26bdbb26fff5268bc438538b7754defe0360783d0"
+    },
+    "runs/v51-lookup-review/REPORT.md": {
+      "bytes": 4067,
+      "sha256": "397092ec561d4a64f98d60e941d4400baeb225619c2024cfd30471aabe3f7320"
+    },
+    "runs/v51-lookup-review/VERIFICATION.json": {
+      "bytes": 3687,
+      "sha256": "b12372e5bfa20e0d85f491433bddb03759b40db34c3034a5ea2abbc1ba3728c9"
+    },
+    "runs/v51-lookup-review/source-relations/REPORT.md": {
+      "bytes": 2288,
+      "sha256": "8ef3104dfa5d7e34d8e4a956ca8527d170400e013d40df1d6459627bdb87b078"
+    },
+    "runs/v51-lookup-review/source-relations/VERIFICATION.json": {
+      "bytes": 1504,
+      "sha256": "b99c4dea116ae5699aec4848061e21d9e360e837112e8c8ef469aa3ab1cdb51e"
+    },
+    "runs/v51-measure-grain-review/FICTIONAL_PROOFS.json": {
+      "bytes": 13079,
+      "sha256": "04d36da71b99fb2695e3c726654af878beb9e9ba8ed64ae7e04629bb6e44efee"
+    },
+    "runs/v51-measure-grain-review/MECHANISM_CLASSIFICATION.json": {
+      "bytes": 6888,
+      "sha256": "ee80a9afd24fe5aae977804e5960c29f21137973ab9bb5fd3d100167735ec356"
+    },
+    "runs/v51-measure-grain-review/REPORT.md": {
+      "bytes": 8694,
+      "sha256": "81e0c43f8ef007b0822e99251dc38d79f66636a4566eeb083d58b9c0fe4ec18a"
+    },
+    "runs/v51-measure-grain-review/VERIFICATION.json": {
+      "bytes": 1243,
+      "sha256": "9ba0e5483e8cbb782548a3bc3a8925030a20e8f9d497f5c72496c927d9c09aae"
+    },
+    "runs/v51-measure-grain-review/fictional_repro.py": {
+      "bytes": 11815,
+      "sha256": "54d448d036513581163d4143c1f66ba0f4b914cbe8798fbd69a24a720ad79ba6"
+    },
+    "runs/v51-model-intent-review/VERIFICATION.json": {
+      "bytes": 2084,
+      "sha256": "610abd57b2266ccd80f30d3cb5a909dd5f64d545365f8073daf42e7093053ad3"
+    },
+    "runs/v51-output-types-review/VERIFICATION.json": {
+      "bytes": 1486,
+      "sha256": "59df43c1f3587ba8c93c363321184f7d127b134d5a57f51313f9f64fde10b73b"
+    },
+    "runs/v51-output-types-review/review.py": {
+      "bytes": 2576,
+      "sha256": "992186e818d6e6be603779287c41ed20a3570284ce39240d95fa4be0cab53a13"
+    },
+    "runs/v51-source-closure-review/CASE_GLOBAL_GATES.json": {
+      "bytes": 4661,
+      "sha256": "e9c436fa4a44983a37635162b1041a02f330a6fd6f28be5517e0bedb27e4ee91"
+    },
+    "runs/v51-source-closure-review/CLOSURE_SUMMARY.json": {
+      "bytes": 2485,
+      "sha256": "66d66dc0e4c501ec1124b1e8908ddd220867ac122f3aa67978a3f728e453fc65"
+    },
+    "runs/v51-source-closure-review/EXACT_VETO_COLUMNS.csv": {
+      "bytes": 14739,
+      "sha256": "d7028a0e8b2b66eabd15863126e2fae18b3b0dca168e429b985edc9456c5a993"
+    },
+    "runs/v51-source-closure-review/RAW_VETO_DOMAINS.json": {
+      "bytes": 137096,
+      "sha256": "bc076e15286c0f25867f5ad2da1365eb39a4b5ea8a5ed808f1275dbb43f2f0e4"
+    },
+    "runs/v51-source-closure-review/REPORT.md": {
+      "bytes": 5748,
+      "sha256": "0201830421ae6c8dfe125c11d8ad396bba4e76563d6e82a5c9bb2802cff88a52"
+    },
+    "runs/v51-source-closure-review/VERIFICATION.json": {
+      "bytes": 1139,
+      "sha256": "1404693627db5167db8eeb11a4076b85d3ab17832047a38dd2572263f8cb1dc7"
+    },
+    "runs/v51-source-closure-review/audit_domains.py": {
+      "bytes": 13340,
+      "sha256": "bbaddc2020de7c9cb59d766e60bd8230aabaf6751247a06384642e874e687864"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 8309,
+      "sha256": "f8c2eab0b94cbcb8379cbdcb0b769cf19a8dbc4daa37094bb03836b39abfda2b"
+    }
+  },
+  "file_count": 51,
+  "bytes": 1746523,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V51_unpromoted_no_model_calls_full_tests_fixture_repair_TRAIN_PA_pending",
+  "verified_results": {
+    "V45_selected_public_PA": 0.931,
+    "V50_unselected_public_PA": 0.922,
+    "TRAIN_PA": null,
+    "candidate_PA": null,
+    "candidate_model_calls": 0,
+    "MODEL_focused_tests": 327,
+    "DEV_pilot_questions": 88,
+    "source_closures_proved_of12": 0
+  },
+  "completed_utc": "2026-11-11T21:55:23.565432+00:00"
+}

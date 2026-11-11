@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "generalized_factory_rebuild_is_byte_identical_to_sealed_V51": true,
+  "source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
+  "archive_sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737",
+  "GNU_patch_backup_artifact_absent": true,
+  "builder_sha256": "1c705670dcd9857d18627aa080f65a293974ff26427c41ba899e679ae97d83e2"
+}

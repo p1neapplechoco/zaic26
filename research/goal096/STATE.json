@@ -10,56 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish frozen V45 TRAIN3000 with independent terminal scoring; source-only money/name diagnostics remain unpromoted. Public0.96 goal is unmet.",
+  "next_evaluation": "Capture and validate V52 constrained intent protocol on native service before a new frozen DEV88 pilot. No V51 full-public promotion; best public remainsV45 .931, goal.96 unmet.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "selected_V45_full_TRAIN3000_running_with_verified_periodic_backups",
-  "updated_utc": "2026-11-11T20:21:16.630805+00:00",
-  "running_evaluation": {
-    "kind": "full_official_TRAIN",
-    "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
-    "pid": 6446,
-    "pgid": 6446,
-    "start_ticks": 2565626,
-    "argv": [
-      "/marimo/zaic26-evaluation-venv/bin/python",
-      "-B",
-      "/marimo/goal096-train-evaluation-tools-v45/full_train.py",
-      "--root",
-      "/marimo/zaic26-v45",
-      "--split",
-      "/marimo/goal096-train30-raw/data/train",
-      "--work",
-      "/marimo/goal096-train30-prep/semantic-v45-goal-v1",
-      "--out",
-      "/marimo/goal096-train-evaluation-v45/run-v1",
-      "--reference",
-      "/marimo/goal096-train30-reference/answers.jsonl",
-      "--raw-manifest",
-      "/marimo/goal096-train30-prep/raw30-manifest.json",
-      "--service-receipt",
-      "/marimo/goal096-paired94-v1/service-launch.json",
-      "--service-receipt-sha256",
-      "d8184d37c1d1eb8c2f1b8e2819b631db6f81afd00d2d6aa0af67842138231cc1",
-      "--workers",
-      "32",
-      "--server-max-num-seqs",
-      "48",
-      "--infra-retries",
-      "2"
-    ],
-    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
-    "preflight_sha256": "590f87325560733a69a8776a6789cecb865e678e3928d61d5934743a9bf60511",
-    "manifest_sha256": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
-    "runner_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
-    "scorer_sha256": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2",
-    "expected_questions": 3000,
-    "model": "gemma-43c9d014b231-43c9d014b231",
-    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
-    "base_parent": null,
-    "optimizer_updates": 0,
-    "reference_contents_decoded": false,
-    "TRAIN_PA_measured": false
-  },
+  "status": "V45_TRAIN0.954_verified_V51_protocol_pilot_rejected_V52_protocol_repair_in_progress",
+  "updated_utc": "2026-11-11T22:29:28.668408+00:00",
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
     "study_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
@@ -73,30 +27,30 @@
     "updated_unix": 1794425637.6002707
   },
   "hf_checkpoint": {
-    "revision": "5e1b44c0996c5d1df83aac60a9c794028de1fe32",
-    "prefix": "experiments/goal096/2026-11-11/v45-train-live-84c976fa3cde",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5e1b44c0996c5d1df83aac60a9c794028de1fe32/experiments/goal096/2026-11-11/v45-train-live-84c976fa3cde",
+    "revision": "a91f4fad706d24aa0e9159b84d5326266a64f9ce",
+    "prefix": "experiments/goal096/2026-11-11/failed-v51-intent-protocol-f5a058b562db",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/a91f4fad706d24aa0e9159b84d5326266a64f9ce/experiments/goal096/2026-11-11/failed-v51-intent-protocol-f5a058b562db",
     "file_count": 25,
-    "bytes": 1103736,
-    "completed_utc": "2026-11-11T20:17:19.462437+00:00"
+    "bytes": 1005716,
+    "completed_utc": "2026-11-11T22:27:29.483017+00:00"
   },
   "automatic_backup": {
-    "status": "checkpoint_verified",
+    "status": "terminal_backup_verified",
     "study_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
-    "completed_cases": 303,
+    "completed_cases": 3000,
     "total_cases": 3000,
     "consecutive_failures": 0,
-    "snapshot_id": "064fe255eebc4a43b25a98ba15df2165",
-    "terminal_complete": false,
-    "process_exited": false,
-    "archive_sha256": "c8f7a3567ea584cd003b82c8cfe8e4e39ed232a77f6f719b309670716984f654",
-    "archive_bytes": 761076,
-    "verified_unix": 1794428449.510549,
-    "latest_checkpoint": "research/goal096/runs/v45/train-checkpoints-v1/checkpoints/064fe255eebc4a43b25a98ba15df2165",
+    "snapshot_id": "f9986a848b94440593d317a6bc38ce6d",
+    "terminal_complete": true,
+    "process_exited": true,
+    "archive_sha256": "7d6c3da8a49436c3897ffcfe52c56aa8c1bcfc2af1d3ff7cd7fae01ff5df1608",
+    "archive_bytes": 6327556,
+    "verified_unix": 1794434307.892438,
+    "latest_checkpoint": "research/goal096/runs/v45/train-checkpoints-v1/checkpoints/f9986a848b94440593d317a6bc38ce6d",
     "pruned_extract_ids": [
-      "6d66883fbec04f1e986103c1965b1c52"
+      "efdb2a0a0c14460baa1e2a0b5afe3c9e"
     ],
-    "updated_unix": 1794428449.5251982
+    "updated_unix": 1794434308.0760472
   },
   "candidate": {
     "candidate": "V45",
@@ -701,7 +655,7 @@
     "candidate": "V45",
     "semantic_preparation_started": true,
     "TRAIN_inference_started": true,
-    "TRAIN_PA_measured": false,
+    "TRAIN_PA_measured": true,
     "raw_source_files_restored": 160,
     "raw_source_bytes": 193542163,
     "QA_payloads_opened_during_raw_restore": 0,
@@ -718,5 +672,357 @@
     "preflight_sha256": "590f87325560733a69a8776a6789cecb865e678e3928d61d5934743a9bf60511",
     "checkpoint_observer_in_review": false,
     "first_native_checkpoint_verified": true
+  },
+  "last_completed_train_evaluation": {
+    "kind": "full_official_TRAIN",
+    "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+    "pid": 6446,
+    "pgid": 6446,
+    "start_ticks": 2565626,
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "-B",
+      "/marimo/goal096-train-evaluation-tools-v45/full_train.py",
+      "--root",
+      "/marimo/zaic26-v45",
+      "--split",
+      "/marimo/goal096-train30-raw/data/train",
+      "--work",
+      "/marimo/goal096-train30-prep/semantic-v45-goal-v1",
+      "--out",
+      "/marimo/goal096-train-evaluation-v45/run-v1",
+      "--reference",
+      "/marimo/goal096-train30-reference/answers.jsonl",
+      "--raw-manifest",
+      "/marimo/goal096-train30-prep/raw30-manifest.json",
+      "--service-receipt",
+      "/marimo/goal096-paired94-v1/service-launch.json",
+      "--service-receipt-sha256",
+      "d8184d37c1d1eb8c2f1b8e2819b631db6f81afd00d2d6aa0af67842138231cc1",
+      "--workers",
+      "32",
+      "--server-max-num-seqs",
+      "48",
+      "--infra-retries",
+      "2"
+    ],
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "preflight_sha256": "590f87325560733a69a8776a6789cecb865e678e3928d61d5934743a9bf60511",
+    "manifest_sha256": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
+    "runner_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "scorer_sha256": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2",
+    "expected_questions": 3000,
+    "model": "gemma-43c9d014b231-43c9d014b231",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "base_parent": null,
+    "optimizer_updates": 0,
+    "reference_contents_decoded": true,
+    "TRAIN_PA_measured": true,
+    "status": "independently_verified_complete",
+    "all": {
+      "n": 3000,
+      "correct": 2882,
+      "wrong": 20,
+      "abstain": 98,
+      "PA": 0.954,
+      "coverage": 0.967333
+    },
+    "partitions": {
+      "dev": {
+        "n": 1897,
+        "correct": 1822,
+        "wrong": 12,
+        "abstain": 63,
+        "PA": 0.954138,
+        "coverage": 0.96679
+      },
+      "holdout": {
+        "n": 1103,
+        "correct": 1060,
+        "wrong": 8,
+        "abstain": 35,
+        "PA": 0.953762,
+        "coverage": 0.968268
+      }
+    },
+    "independent_score_sha256": "45a3c2df539fdcc8e76075b657fa93cbaa4585690951e4603d5c3bbc38a57088"
+  },
+  "V45_TRAIN_result": {
+    "status": "independently_verified_full_official_TRAIN",
+    "completed_utc": "2026-11-11T22:00:40.958469+00:00",
+    "candidate": "V45",
+    "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "all": {
+      "n": 3000,
+      "correct": 2882,
+      "wrong": 20,
+      "abstain": 98,
+      "PA": 0.954,
+      "coverage": 0.967333
+    },
+    "partitions": {
+      "dev": {
+        "n": 1897,
+        "correct": 1822,
+        "wrong": 12,
+        "abstain": 63,
+        "PA": 0.954138,
+        "coverage": 0.96679
+      },
+      "holdout": {
+        "n": 1103,
+        "correct": 1060,
+        "wrong": 8,
+        "abstain": 35,
+        "PA": 0.953762,
+        "coverage": 0.968268
+      }
+    },
+    "by_type": {
+      "boolean": {
+        "n": 23,
+        "correct": 23,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0,
+        "coverage": 1.0
+      },
+      "date": {
+        "n": 145,
+        "correct": 142,
+        "wrong": 0,
+        "abstain": 3,
+        "PA": 0.97931,
+        "coverage": 0.97931
+      },
+      "list": {
+        "n": 193,
+        "correct": 177,
+        "wrong": 3,
+        "abstain": 13,
+        "PA": 0.901554,
+        "coverage": 0.932642
+      },
+      "number": {
+        "n": 1884,
+        "correct": 1853,
+        "wrong": 14,
+        "abstain": 17,
+        "PA": 0.976115,
+        "coverage": 0.990977
+      },
+      "percent": {
+        "n": 578,
+        "correct": 568,
+        "wrong": 2,
+        "abstain": 8,
+        "PA": 0.979239,
+        "coverage": 0.986159
+      },
+      "string": {
+        "n": 88,
+        "correct": 87,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.977273,
+        "coverage": 1.0
+      },
+      "table": {
+        "n": 19,
+        "correct": 19,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0,
+        "coverage": 1.0
+      },
+      "unanswerable": {
+        "n": 70,
+        "correct": 13,
+        "wrong": 0,
+        "abstain": 57,
+        "PA": 0.185714,
+        "coverage": 0.185714
+      }
+    },
+    "actual_retrieval": {
+      "selected_demo_occurrences": 12000,
+      "questions_with_selected_demos": 2973,
+      "questions_with_selected_exact_text": 59
+    },
+    "overlap": {
+      "exact_example_context": {
+        "n": 238,
+        "correct": 231,
+        "wrong": 2,
+        "abstain": 5,
+        "PA": 0.962185,
+        "coverage": 0.978992
+      },
+      "not_exact_example_context": {
+        "n": 2762,
+        "correct": 2651,
+        "wrong": 18,
+        "abstain": 93,
+        "PA": 0.953295,
+        "coverage": 0.966329
+      },
+      "exact_example_text": {
+        "n": 294,
+        "correct": 287,
+        "wrong": 2,
+        "abstain": 5,
+        "PA": 0.969388,
+        "coverage": 0.982993
+      },
+      "not_exact_example_text": {
+        "n": 2706,
+        "correct": 2595,
+        "wrong": 18,
+        "abstain": 93,
+        "PA": 0.952328,
+        "coverage": 0.965632
+      },
+      "selected_exact_text": {
+        "n": 59,
+        "correct": 59,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0,
+        "coverage": 1.0
+      },
+      "not_selected_exact_text": {
+        "n": 2941,
+        "correct": 2823,
+        "wrong": 20,
+        "abstain": 98,
+        "PA": 0.953077,
+        "coverage": 0.966678
+      }
+    },
+    "unanswerable": {
+      "official": {
+        "n": 70,
+        "correct": 13,
+        "wrong": 0,
+        "abstain": 57,
+        "PA": 0.185714,
+        "coverage": 0.185714
+      },
+      "predicted_count": 13,
+      "type_detection_recall": 0.18571428571428572
+    },
+    "model": "gemma-43c9d014b231-43c9d014b231",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "optimizer_updates": 0,
+    "source_preparation_model_calls": 0,
+    "preparation_failures": 0,
+    "infrastructure_failures": 0,
+    "telemetry": {
+      "record_attempts": 3000,
+      "maximum_records_per_question": 1,
+      "historical_infrastructure_records": 0,
+      "statuses": {
+        "source_plan": 14,
+        "agree": 2875,
+        "all_failed": 87,
+        "no_agreement": 11,
+        "source_verified": 13
+      },
+      "calls": 6418,
+      "cutoffs": 108,
+      "prompt_tokens": 60618854,
+      "completion_tokens": 3883115,
+      "wall_s_this_invocation": 6072.915
+    },
+    "terminal_pins_sha256": "67e225c37f31c1bb2577d88700b7c906d6a15377f89f6e17449af09cf411032a",
+    "terminal_file_pins": {
+      "attempt-records.jsonl": "6716b5cc2a009e5d231896f9e5f151f72dbff29a5b6c762bd5114f6e799178d9",
+      "evaluation-oracle-freeze.json": "38a072b1ee7a8392f41d91942daf270f58c1eda63134025935861a6b15e0c541",
+      "frozen-artifacts.after.json": "83cc70b875a29aeca7e95aca3d5258475ef33cf486b3ae31cf812abe57a511ed",
+      "frozen-artifacts.before.json": "fa4ebdc9ff3b70aae5e334f257df739c26263ffc9dbd5a92d343015e61e8796f",
+      "metrics.json": "a706e3d0d6ebbbaa4fed345536953b2461655c35b5e937ce54cc4b872814d4ed",
+      "records.jsonl": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+      "records.run.json": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
+      "runtime-after.json": "ca16feef6b06593836c7efea6853994554076d0a7de881989958a8188f19f5e8",
+      "runtime-before.json": "169f51e61838e43071cb51621661155a19ea647e609e526339f374ca7a789711",
+      "scored.jsonl": "8f55ec32ae30428c2e3815e92cdeb63277893739e80d43921dffed1e02644846",
+      "submission.jsonl": "3358543ecb295c55a1f3d50ce31cfa9a92940cfb18b5b04e98bf737d88a86351"
+    },
+    "independent_score_sha256": "45a3c2df539fdcc8e76075b657fa93cbaa4585690951e4603d5c3bbc38a57088",
+    "latest_verified_backup": {
+      "status": "terminal_backup_verified",
+      "study_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+      "completed_cases": 3000,
+      "total_cases": 3000,
+      "consecutive_failures": 0,
+      "snapshot_id": "f9986a848b94440593d317a6bc38ce6d",
+      "terminal_complete": true,
+      "process_exited": true,
+      "archive_sha256": "7d6c3da8a49436c3897ffcfe52c56aa8c1bcfc2af1d3ff7cd7fae01ff5df1608",
+      "archive_bytes": 6327556,
+      "verified_unix": 1794434307.892438,
+      "latest_checkpoint": "research/goal096/runs/v45/train-checkpoints-v1/checkpoints/f9986a848b94440593d317a6bc38ce6d",
+      "pruned_extract_ids": [
+        "efdb2a0a0c14460baa1e2a0b5afe3c9e"
+      ],
+      "updated_unix": 1794434308.0760472
+    },
+    "submission": {
+      "path": "submissions/evaluations/v45-train-5575ab8e/submission.jsonl",
+      "sha256": "3358543ecb295c55a1f3d50ce31cfa9a92940cfb18b5b04e98bf737d88a86351"
+    },
+    "official_answers_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "labels_first_decoded_after_terminal3000": true,
+    "frozen_inputs_unchanged": true,
+    "comparison_limits": "DEV/HOLDOUT are business partitions, not untouched historical development or unknown vendor pretraining.59cases selected an exact-text demonstration from a different business.",
+    "selected_best_public": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "public_goal_achieved": false
+  },
+  "V51_candidate": {
+    "archive": "research/goal096/candidate-v51-advisory.tar.xz",
+    "archive_bytes": 549100,
+    "archive_sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737",
+    "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+    "intent_commit": "1a5f3658a8e7b56042dfea892c1e872298130dc4",
+    "model_calls": 0,
+    "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "payload_files": 222,
+    "production_changes": [
+      "src/plan/model_intent.py",
+      "src/plan/pipeline.py",
+      "src/plan/schema.py"
+    ],
+    "public_accuracy_measured": false,
+    "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v51-advisory",
+    "source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
+    "status": "frozen_unpromoted_candidate_no_model_calls",
+    "full_tests": {
+      "passed": 3787,
+      "skipped": 13,
+      "deselected": 1,
+      "wall_s": 837.37
+    },
+    "DEV88": {
+      "status": "terminal_scored_protocol_failed",
+      "run_id": "4b3b1607b5548f7c2755114b844a31218cf67e52d1704d62c3423fd6fdf8e5d2",
+      "n": 88,
+      "baseline_PA": 0.9772727272727273,
+      "candidate_PA": 0.9772727272727273,
+      "correct": 87,
+      "wrong": 1,
+      "abstain": 0,
+      "extraction_calls": 88,
+      "extraction_parse_errors": 88,
+      "actual_advice_questions": 0,
+      "selected": false,
+      "decision": "no full-public promotion; repair response protocol"
+    },
+    "lookup_or_date_domain_production_changes": false,
+    "next_protocol_worktree": "outputs/worktrees/v52-intent-protocol"
   }
 }

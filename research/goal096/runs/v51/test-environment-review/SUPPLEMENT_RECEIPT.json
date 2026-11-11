@@ -1,0 +1,257 @@
+{
+  "status": "external_test_fixtures_restored_original_frozen_bytes_unchanged",
+  "candidate": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v51-advisory",
+  "candidate_source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
+  "candidate_frozen_files_verified_before_after": 222,
+  "added_nonmanifest_files": 59,
+  "notebook_git_ref": "345a8a558b1b4c1d5b9d526e578668df72f876f9",
+  "historical_archive": "research/v38-goal/v38-source-e83c2f9c67ce.tar.gz",
+  "historical_archive_sha256": "0d39edc81d674a396c9a257426a3ab05585ff1d3f7624c82a36b1fe012cf3399",
+  "historical_manifest_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "historical_archive_all169_payload_pins_verified": true,
+  "files": {
+    "notebooks/molab_plan.py": {
+      "bytes": 14511,
+      "sha256": "32a69363aab4d130ad5f61192d8fa6dd1b18a86161021f3b7356b16645423163"
+    },
+    "notebooks/molab_setup.py": {
+      "bytes": 17098,
+      "sha256": "9c5709d92dd72e9422625e9d2ce8d1215b4f9b70530992482352a91d90ea439d"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/__init__.py": {
+      "bytes": 22,
+      "sha256": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/__init__.py": {
+      "bytes": 88,
+      "sha256": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/answers.py": {
+      "bytes": 4725,
+      "sha256": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/canonical.py": {
+      "bytes": 22947,
+      "sha256": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/data_layer.py": {
+      "bytes": 17438,
+      "sha256": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/grounding.py": {
+      "bytes": 4593,
+      "sha256": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/llm.py": {
+      "bytes": 4844,
+      "sha256": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/loop.py": {
+      "bytes": 12126,
+      "sha256": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/metadata.py": {
+      "bytes": 33354,
+      "sha256": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/question_encoder.py": {
+      "bytes": 2836,
+      "sha256": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/runner.py": {
+      "bytes": 20390,
+      "sha256": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/sandbox.py": {
+      "bytes": 5492,
+      "sha256": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/sft.py": {
+      "bytes": 9116,
+      "sha256": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/agent/source_names.py": {
+      "bytes": 2501,
+      "sha256": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/evaluator.py": {
+      "bytes": 11206,
+      "sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/legacy/__init__.py": {
+      "bytes": 108,
+      "sha256": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/legacy/baseline.py": {
+      "bytes": 4086,
+      "sha256": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/legacy/data_loader.py": {
+      "bytes": 4710,
+      "sha256": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/normalizer/__init__.py": {
+      "bytes": 117,
+      "sha256": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/normalizer/encoder_normalizer.py": {
+      "bytes": 14771,
+      "sha256": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/normalizer/fuzzy_normalizer.py": {
+      "bytes": 26595,
+      "sha256": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/normalizer/vn_text.py": {
+      "bytes": 23500,
+      "sha256": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/compiler.py": {
+      "bytes": 39219,
+      "sha256": "20196f8f5c1bb5f07a0cd9f73f6774b93b4cdf660e695ce873a11ca81b9c3dba"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/compiler_relations.py": {
+      "bytes": 19252,
+      "sha256": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/compound_items.py": {
+      "bytes": 3549,
+      "sha256": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/delivery_quantity.py": {
+      "bytes": 16095,
+      "sha256": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/dsl.md": {
+      "bytes": 29079,
+      "sha256": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/engine.py": {
+      "bytes": 21135,
+      "sha256": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/eval.py": {
+      "bytes": 5041,
+      "sha256": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/examples.py": {
+      "bytes": 5577,
+      "sha256": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/experiments.py": {
+      "bytes": 9130,
+      "sha256": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/intent.py": {
+      "bytes": 92724,
+      "sha256": "9edf7115409e9df39340e383b30c10e3d903f69a8004f5b8d04e5aa3dd1d0527"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/json_schema.py": {
+      "bytes": 22218,
+      "sha256": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/launch.py": {
+      "bytes": 3967,
+      "sha256": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/model_identity.py": {
+      "bytes": 3698,
+      "sha256": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/names.py": {
+      "bytes": 15122,
+      "sha256": "1bd063d7cebc6b040c5d908bdfaa2dd4fa0ef05b97691b36b8c7d4545ed7e949"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/order_terms.py": {
+      "bytes": 3841,
+      "sha256": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/periods.py": {
+      "bytes": 4572,
+      "sha256": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/pipeline.py": {
+      "bytes": 26996,
+      "sha256": "e3ae3a1ee3aab6491a05eb64614ed9b2a326528156b7ed9f1be9f02d993dc898"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/prompt.py": {
+      "bytes": 33086,
+      "sha256": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/readme.py": {
+      "bytes": 3516,
+      "sha256": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/roles.py": {
+      "bytes": 32085,
+      "sha256": "b03cd3fd01c0cb45b19b0a976853c99d6802ec7191ffb3914038e8d40a1b37a8"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/rule_hashes.json": {
+      "bytes": 11384,
+      "sha256": "bb452c9dc3a22d2b76649a43e88217045db6bf19716c381715df2bfcb95f0d25"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/rules.py": {
+      "bytes": 16182,
+      "sha256": "d17a89123c04921ba72d843b6274b1f68c664cbeff7ebc7510bcd85ff02961c2"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/run_identity.py": {
+      "bytes": 7081,
+      "sha256": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/schema.py": {
+      "bytes": 22056,
+      "sha256": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/scope.py": {
+      "bytes": 11299,
+      "sha256": "62561162e36919b88235e7366f49f81b1300b2bc16ebb37ea68eca9d6ad70275"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/semantic.py": {
+      "bytes": 97647,
+      "sha256": "029b7772f85d831f5db4d39635b1ec99655cd902792cdfb7be715d796d2e1f5c"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/semantic_relations.py": {
+      "bytes": 67738,
+      "sha256": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/source_facts.py": {
+      "bytes": 36947,
+      "sha256": "3d98fe24451ee3ea09612c0071501e923c42bf3bb25405123f87cfd50a2b2789"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/splits.json": {
+      "bytes": 1020,
+      "sha256": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/staff_identity.py": {
+      "bytes": 3547,
+      "sha256": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/submit.py": {
+      "bytes": 11858,
+      "sha256": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/tool_contracts.py": {
+      "bytes": 28507,
+      "sha256": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/unit_graph.py": {
+      "bytes": 4968,
+      "sha256": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c"
+    },
+    "research/v38-goal/evaluations/20261111T0355/frozen-source/src/plan/vote.py": {
+      "bytes": 869,
+      "sha256": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+    }
+  },
+  "excluded_historical_examples_jsonl": true,
+  "raw_data_answers_model_weights_included": false,
+  "production_test_freeze_changes": false,
+  "symlinks_added": false,
+  "new_skips": false,
+  "model_network_GPU_calls": 0,
+  "helper_sha256": "08e057e8264baeb286ede501a5d45b0dd28b15dcfc46004a5ca109bf8d0d8c69"
+}

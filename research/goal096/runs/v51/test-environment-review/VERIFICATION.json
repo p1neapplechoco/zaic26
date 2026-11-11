@@ -1,0 +1,39 @@
+{
+  "status": "test_environment_repaired_focused_GREEN_frozen_candidate_unchanged",
+  "candidate_source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
+  "candidate_frozen_files_verified_before_after_and_posttests": 222,
+  "supplement_files_verified_posttests": 59,
+  "original_failure_error_cases": 54,
+  "all_original_failure_error_cases_in_green_rerun": true,
+  "original_failure_error_modules": {
+    "tests.test_analyze_generalization_v38": 13,
+    "tests.test_generalization_schema_probe": 2,
+    "tests.test_generalization_v38": 1,
+    "tests.test_molab_notebook": 27,
+    "tests.test_molab_setup": 11
+  },
+  "controlled_modules": 5,
+  "focused_passed": 65,
+  "focused_failures": 0,
+  "focused_errors": 0,
+  "focused_skipped": 0,
+  "seconds": 20.992,
+  "no_failures_waived": true,
+  "production_freeze_testfile_or_importguard_edits": false,
+  "Pythonpath_or_sitecustomize_workaround_added": false,
+  "historical_examples_jsonl_QA_excluded": true,
+  "full_suite_rerun_by_this_agent": false,
+  "model_network_GPU_calls": 0,
+  "proof_sha256": {
+    "research/goal096/runs/v51/test-environment-review/build_supplement.py": "08e057e8264baeb286ede501a5d45b0dd28b15dcfc46004a5ca109bf8d0d8c69",
+    "research/goal096/runs/v51/test-environment-review/SUPPLEMENT_RECEIPT.json": "6b394e1fe081b539eec721064934e07c612064dec2085006c6a679754f5c10e4",
+    "research/goal096/runs/v51/test-environment-review/IMPORT_CAUSAL_PROOF.json": "51fe906fe6d590ef7d3aeebff9da1babef734e47833eff81025a5386d8a3bcf4",
+    "research/goal096/runs/v51/test-environment-review/focused.log": "64506b4d75cae048a06892265d205f0617ecd775db85296589104e49e7a065d0",
+    "research/goal096/runs/v51/test-environment-review/focused.xml": "026c835b6db076282794dc8a4b868d070dcebe577068d32cc57e06a8f1f7b74c",
+    "research/goal096/runs/v51/full-tests.log": "69582bb6560594f3f3e2d35a6edbb997440b9bd308149b946cc97b73d5cf1aef",
+    "research/goal096/runs/v51/full-tests.xml": "d54c5b66c3bbc576dc036e771089f562d77daa3ca364b65c70adaeb01f01d3c9",
+    "research/goal096/runs/v51/FULL_TEST_LAUNCH.json": "d8ea96f7af712e290cf1a68f1efde1c85403c7be790f09bb54430a328716b5dc"
+  },
+  "independent_asset_inventory_sha256": "7e6c0d77e200182ef087240757d9d40fde9d312cd3e85d60190bf45480f050c5",
+  "report_sha256": "4c9f7f76784d36b7490ad8963a19a16bf7d8fcbabfd925ff52c960daa5fa1d88"
+}

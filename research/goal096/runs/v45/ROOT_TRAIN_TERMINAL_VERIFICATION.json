@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "scope": "fresh_root_terminal_reextraction_before_independent_scoring",
+  "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "checkpoint": "research/goal096/runs/v45/train-checkpoints-v1/checkpoints/915a475ef4ce4d5488efcbe1b194bb5e",
+  "fresh_extraction": "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46",
+  "archive_sha256": "e77445f03d848e515777e2385a4ab11c529778dbcaeb7a20e8fc92e4ffae3f6a",
+  "archive_bytes": 6270128,
+  "snapshot_id": "915a475ef4ce4d5488efcbe1b194bb5e",
+  "terminal_files": {
+    "attempt-records.jsonl": "6716b5cc2a009e5d231896f9e5f151f72dbff29a5b6c762bd5114f6e799178d9",
+    "evaluation-oracle-freeze.json": "38a072b1ee7a8392f41d91942daf270f58c1eda63134025935861a6b15e0c541",
+    "frozen-artifacts.after.json": "83cc70b875a29aeca7e95aca3d5258475ef33cf486b3ae31cf812abe57a511ed",
+    "frozen-artifacts.before.json": "fa4ebdc9ff3b70aae5e334f257df739c26263ffc9dbd5a92d343015e61e8796f",
+    "metrics.json": "a706e3d0d6ebbbaa4fed345536953b2461655c35b5e937ce54cc4b872814d4ed",
+    "records.jsonl": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+    "records.run.json": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
+    "runtime-after.json": "ca16feef6b06593836c7efea6853994554076d0a7de881989958a8188f19f5e8",
+    "runtime-before.json": "169f51e61838e43071cb51621661155a19ea647e609e526339f374ca7a789711",
+    "scored.jsonl": "8f55ec32ae30428c2e3815e92cdeb63277893739e80d43921dffed1e02644846",
+    "submission.jsonl": "3358543ecb295c55a1f3d50ce31cfa9a92940cfb18b5b04e98bf737d88a86351"
+  },
+  "reviewed_terminal_pins_sha256": "67e225c37f31c1bb2577d88700b7c906d6a15377f89f6e17449af09cf411032a",
+  "source_config_model_runtime_preparation_journal_and_identity_verified": true,
+  "official_questions": 3000,
+  "process_exited": true,
+  "reference_contents_read_by_root_verifier": false,
+  "independent_score_pending": true,
+  "verifier_core_sha256": "427f0f09d86161a41a677bfbda923b05a6be58bc79c1ce580eaa37d7d172ed0f"
+}

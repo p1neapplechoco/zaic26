@@ -1,0 +1,19 @@
+{
+  "archive": "research/goal096/candidate-v51-advisory.tar.xz",
+  "archive_bytes": 549100,
+  "archive_sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737",
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "intent_commit": "1a5f3658a8e7b56042dfea892c1e872298130dc4",
+  "model_calls": 0,
+  "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "payload_files": 222,
+  "production_changes": [
+    "src/plan/model_intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/schema.py"
+  ],
+  "public_accuracy_measured": false,
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v51-advisory",
+  "source_freeze_sha256": "0c085b5bce12bfb4c3faa3f49d52677188750a8184adaaa67c6afaa36e795e5e",
+  "status": "frozen_unpromoted_candidate_no_model_calls"
+}
