@@ -1,0 +1,32 @@
+{
+  "verification_scope": "focused_revision",
+  "source_freeze_sha256": "9754449ff3d76bed9338431bb387d721124ea2675897353d0615302db450e40a",
+  "cwd": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v43-source-and-shift",
+  "returncode": 0,
+  "summary": "177 passed in 9.56s",
+  "payload_before_verified": 171,
+  "payload_after_verified": 171,
+  "supports_before_verified": 24,
+  "supports_after_verified": 24,
+  "known_prior_full_suite_failure": "test_plan_top_n_output_intent.py::test_unknown_or_unreadable_source_context_prevents_output[profile2]",
+  "prior_full_suite_receipt_sha256": "9e13d6c3cc76b73508a6075a19219493b3bc6af9a908f2fff65bb930fc631f70",
+  "revision_delta": [
+    "src/plan/intent.py",
+    "src/plan/source_facts.py",
+    "tests/test_plan_ordered_payment_pair.py",
+    "tests/test_plan_source_fact_requirements.py"
+  ],
+  "argv": [
+    "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_plan_top_n_output_intent.py",
+    "tests/test_plan_ordered_payment_pair.py",
+    "tests/test_plan_source_fact_requirements.py"
+  ],
+  "log_sha256": "403b29481540c51d5b9778ab0ced87161a53e0235b6c3f396cf7176edb871091",
+  "verified_utc": "2026-11-11T01:26:25.863723+00:00"
+}

@@ -83,7 +83,7 @@ PREDICATES = {
     "channel": r"ban tai quay|ban qua dien thoai|ban tai tiem|kenh ban",
     "order_time": r"(?:may|bao nhieu) gio|gio nao",
     "cancellation_reason": r"huy(?: don)? (?:chu yeu )?vi|ly do huy|nguyen nhan huy",
-    "return_reason": r"tra(?: lai)?(?: hang| mon)? vi|ly do tra|nguyen nhan tra",
+    "return_reason": r"tra(?: lai)?(?: hang| mon)? (?P<because>vi)\b|ly do tra|nguyen nhan tra",
     "staff_rating": r"(?:nhan vien|tho)\b[^?;.]{0,60}\b(?:than thien|nhiet tinh) nhat",
     "customer_rating": r"khach(?: hang)?\b[^?;.]{0,40}\b(?:than thien|trung thuc|kho tinh) nhat",
     "supplier_rating": r"nha cung cap (?:uy tin|dang tin cay)",
@@ -202,10 +202,15 @@ def _question_span(question, fact, *, masked_question=None):
         derived = (r"\s+(?:tuoi no\b|(?:no|tuoi)\s+(?:tu|tren|duoi|it nhat|toi da|toi thieu|hon|kem|\d+)\b|"
                    r"theo\s+(?:so|tong|tuoi|no|muc|chi tieu|doanh thu)\b)")
         matches = [m for m in matches if not (m.group().startswith("khach") and re.match(derived, text[m.end():]))]
-    if not matches:
-        return []
-    m = matches[0]
-    return [{"source": "question", "start": m.start(), "end": m.end(), "text": question[m.start():m.end()]}]
+    for match in matches:
+        if fact == "return_reason" and not standalone and match.group("because"):
+            # Accent folding conflates causal vì with wallet ví.
+            token = question[match.start("because"):match.end("because")].lower()
+            if token != "vì" and (token != "vi" or re.match(r"\s+dien\s+tu\b", text[match.end():])):
+                continue
+        start, end = match.span()
+        return [{"source": "question", "start": start, "end": end, "text": question[start:end]}]
+    return []
 
 
 def requested_source_facts(question):

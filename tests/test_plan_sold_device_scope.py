@@ -6,10 +6,11 @@ from pathlib import Path
 
 import pandas as pd
 import pytest
-from duckdb import CatalogException
+from duckdb import CatalogException, IOException
 
 from src.agent.data_layer import build_business_db
-from src.plan import names as name_module
+from src.plan import names as name_module, pipeline
+from src.plan.compiler import ExecError
 from src.plan.engine import evaluate
 from src.plan.intent import check_intent, question_evidence, validate_evidence
 from src.plan.names import NameIndex
@@ -173,6 +174,52 @@ def test_pipeline_can_repair_brand_share_to_its_proved_device_populations(shop, 
     result = pipe.run_sample(question, 0, PlanConfig(intent_checks=True, extended_tools=True, max_repairs=1))
     assert len(result["errors"]) == 1 and "intent contradiction" in result["errors"][0]
     assert result["answer"] == {"type": "percent", "answer": 75}
+
+
+@pytest.mark.parametrize(("question", "expected"), [
+    ("Tháng 2/2038 bán được bao nhiêu điện thoại, không kể phụ kiện?", {"type": "number", "answer": 4}),
+    ("Trong tháng 2/2038 bán được bao nhiêu chiếc Orion Nova?", {"type": "number", "answer": 3}),
+    ("Máy Orion chiếm bao nhiêu phần trăm tổng số máy bán ra tháng 2/2038?", {"type": "percent", "answer": 75}),
+    ("Top 2 dòng máy bán nhiều máy nhất tháng 2/2038, xếp từ cao xuống thấp?",
+     {"type": "list", "answer": ["Orion Nova", "Lyra Star"]}),
+    ("Tháng 2/2038, không tính phụ kiện, trung bình mỗi máy bán được bao nhiêu tiền?",
+     {"type": "number", "answer": 400}),
+])
+def test_solve_executes_closed_device_request_without_sampling(shop, tmp_path, FakeLLM, question, expected):
+    sem, names = shop()
+    llm = FakeLLM(raise_exc=AssertionError("should not sample"))
+    pipe = PlanPipeline(Path("data/public_test"), {}, tmp_path, llm, ExamplePool([]))
+    pipe._sems[sem.biz] = sem, names
+    query = {"id": "fictional_device", "business_id": sem.biz, "question": question, "as_of_date": AS_OF}
+    result = pipe.solve(query, PlanConfig(intent_checks=True, source_fact_checks=True, extended_tools=True), {}, 3, .6)
+    assert result["prediction"] == expected
+    assert result["status"] == "source_plan"
+    assert result["source_plan"]["sql"]
+    assert result["samples"] == [] and llm.calls == 0
+
+
+@pytest.mark.parametrize("failure", [ExecError, IOException])
+def test_solve_falls_back_when_the_source_plan_cannot_execute(shop, tmp_path, FakeLLM, monkeypatch, failure):
+    sem, names = shop()
+    plan = count(where=[DEVICE_GROUPS])
+    llm = FakeLLM(["```json\n" + json.dumps(plan, ensure_ascii=False) + "\n```"] * 2)
+    pipe = PlanPipeline(Path("data/public_test"), {}, tmp_path, llm, ExamplePool([]))
+    pipe._sems[sem.biz] = sem, names
+    query = {"id": "fictional_device", "business_id": sem.biz, "as_of_date": AS_OF,
+             "question": "Tháng 2/2038 bán được bao nhiêu điện thoại, không kể phụ kiện?"}
+    attempts = []
+
+    def evaluate_after_one_failure(*args, **kwargs):
+        attempts.append(args[0])
+        if len(attempts) == 1:
+            raise failure("fictional read failure")
+        return evaluate(*args, **kwargs)
+
+    monkeypatch.setattr(pipeline, "evaluate", evaluate_after_one_failure)
+    result = pipe.solve(query, PlanConfig(intent_checks=True, source_fact_checks=True, extended_tools=True), {}, 3, .6)
+    assert result["prediction"] == {"type": "number", "answer": 4}
+    assert result["status"] == "agree" and llm.calls == 2
+    assert len(attempts) == 3 and result["source_plan"]["error"].endswith("fictional read failure")
 
 
 def test_rank_preserves_proven_unfiltered_model_grouping(shop):

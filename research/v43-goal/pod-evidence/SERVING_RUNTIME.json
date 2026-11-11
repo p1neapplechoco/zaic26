@@ -1,0 +1,56 @@
+{
+  "checked_utc": "2026-11-11T01:06:45.696998+00:00",
+  "served": {
+    "id": "gemma-43c9d014b231-43c9d014b231",
+    "root": "google/gemma-4-12B-it",
+    "parent": null,
+    "max_model_len": 32768
+  },
+  "service": {
+    "pid": 2518,
+    "start_ticks": 249968,
+    "model_arguments_verified": true
+  },
+  "arguments": {
+    "--served-model-name": "gemma-43c9d014b231-43c9d014b231",
+    "--revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "--tokenizer-revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "--port": "8000",
+    "--max-model-len": "32768",
+    "--gpu-memory-utilization": "0.85",
+    "--max-num-seqs": "48",
+    "--reasoning-parser": "gemma4"
+  },
+  "prefix_caching": true,
+  "runtime": {
+    "python": "3.13.11",
+    "packages": {
+      "vllm": {
+        "version": "0.33.0",
+        "record_sha256": "21b8292f50df1713509ce8e2b0f95e62db130187063b37a8d46eacf5152eaa38"
+      },
+      "torch": {
+        "version": "2.14.0",
+        "record_sha256": "46db931d4242e477eaf5a0cf5adb77bc9a3b787787b52be9f26819970e6c7b42"
+      },
+      "transformers": {
+        "version": "5.20.2",
+        "record_sha256": "4268c89a00d29d8ab8db3dee5fd005bd744079e4c9df59fba121e5d3d1c1f596"
+      },
+      "xgrammar": {
+        "version": "0.2.8",
+        "record_sha256": "11aa748b8a80090b50faa478bad97b48f43ccbc506983c73bfdbaa2e4b3fd99c"
+      },
+      "duckdb": {
+        "version": "1.5.4",
+        "record_sha256": "c90c8c7abe470b5efa63611bdab8f602c892f2c826d1b793f3885ea3a6b0b6e2"
+      }
+    }
+  },
+  "python_executable_sha256": "73efccb6aa17a74869ef6f11e0a0118b0f27693ea85f36c7a3758c307fd8914f",
+  "gpu": [
+    "NVIDIA RTX PRO 6000 Blackwell Server Edition, 595.71.05, 97887 MiB, 12.0"
+  ],
+  "model_probe_calls": 0,
+  "complete_runtime_image_captured": false
+}

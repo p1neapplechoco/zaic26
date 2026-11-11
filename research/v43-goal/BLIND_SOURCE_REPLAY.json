@@ -1,0 +1,4607 @@
+{
+  "questions_screened": 1000,
+  "raw_files_unchanged": 97,
+  "prepared_members_unchanged": 56,
+  "prepared_archive_sha256": "80a4aae7f611f38fd793f93576d4d07fe900cf594a51fff42b2597977508f983",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "read_only_connections": 109,
+  "model_calls": 0,
+  "reference_values_opened": false,
+  "source_files": {
+    "src/__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "src/agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "src/agent/answers.py": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017",
+    "src/agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "src/agent/loop.py": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98",
+    "src/agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "src/agent/question_encoder.py": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e",
+    "src/agent/runner.py": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822",
+    "src/agent/sandbox.py": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643",
+    "src/agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+    "src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "src/legacy/__init__.py": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f",
+    "src/legacy/baseline.py": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc",
+    "src/legacy/data_loader.py": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548",
+    "src/normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "src/normalizer/encoder_normalizer.py": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034",
+    "src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "src/normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "src/plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/plan/compiler.py": "20196f8f5c1bb5f07a0cd9f73f6774b93b4cdf660e695ce873a11ca81b9c3dba",
+    "src/plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "src/plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "src/plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "src/plan/dsl.md": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28",
+    "src/plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "src/plan/eval.py": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602",
+    "src/plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "src/plan/examples.py": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+    "src/plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+    "src/plan/intent.py": "0f77cfa9f06985b567a09d39bf37e9b2eac6707186f21fe7ac685c2ee29328cf",
+    "src/plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+    "src/plan/launch.py": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a",
+    "src/plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "src/plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "src/plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "src/plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+    "src/plan/pipeline.py": "6a10f95045ff6d8e9c4a7e8bdc4701b5a615bff5969cc97f2536a103528c1825",
+    "src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "src/plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "src/plan/roles.py": "b03cd3fd01c0cb45b19b0a976853c99d6802ec7191ffb3914038e8d40a1b37a8",
+    "src/plan/rule_hashes.json": "bb452c9dc3a22d2b76649a43e88217045db6bf19716c381715df2bfcb95f0d25",
+    "src/plan/rules.py": "d17a89123c04921ba72d843b6274b1f68c664cbeff7ebc7510bcd85ff02961c2",
+    "src/plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+    "src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "src/plan/scope.py": "20ecdbe364b1d6a91cd0c00a50bd16a00c41159d142e228513fc86fd1e355703",
+    "src/plan/semantic.py": "029b7772f85d831f5db4d39635b1ec99655cd902792cdfb7be715d796d2e1f5c",
+    "src/plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "src/plan/source_facts.py": "46231bb06325862fa1860662dc85630b5a89e5b24d3a45937eea42a63aad6376",
+    "src/plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "src/plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "src/plan/tool_contracts.py": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e",
+    "src/plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c",
+    "src/plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+  },
+  "route_statuses": {
+    "source_plan": 43
+  },
+  "routes": [
+    {
+      "id": "q_0b854610073b",
+      "business_id": "dev_014",
+      "question": "9/2025 cộng các khoản tiền thu máy cũ trừ vào đơn, hết nhiêu tiền z?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 36300000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "month",
+            "month": "2025-09"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-09-30",
+              "2025-09-01"
+            ],
+            "rows": [
+              [
+                36300000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 36300000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_1019063a351e",
+      "business_id": "dev_014",
+      "question": "Tổng tiền thu máy cũ của khách 02/2026?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 54100000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "month",
+            "month": "2026-02"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-02-28",
+              "2026-02-01"
+            ],
+            "rows": [
+              [
+                54100000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 54100000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_1040545087b6",
+      "business_id": "dev_011",
+      "question": "Thang nay tien thu may cu tru vao don cong lai la bao nhieu?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "this_month"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 55500000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "this_month"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-07-31",
+              "2026-07-01"
+            ],
+            "rows": [
+              [
+                55500000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 55500000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_3a9665052018",
+      "business_id": "dev_014",
+      "question": "Đơn có thu lại máy cũ 4-2026 chiếm mấy % tổng đơn?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "where": [
+          {
+            "field": "tradein",
+            "value": true
+          }
+        ],
+        "compare": {
+          "kind": "share",
+          "denom_where": []
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 4.6
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "month",
+            "month": "2026-04"
+          },
+          "where": [
+            {
+              "field": "tradein",
+              "value": true
+            }
+          ],
+          "compare": {
+            "kind": "share",
+            "denom_where": []
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_id IN (SELECT order_id FROM tradeins WHERE amount > 0))",
+            "params": [
+              "2026-04-30",
+              "2026-04-01"
+            ],
+            "rows": [
+              [
+                18
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-04-30",
+              "2026-04-01"
+            ],
+            "rows": [
+              [
+                391
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 4.6
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_3e30ac2f9cc9",
+      "business_id": "dev_003",
+      "question": "Đến hết ngày 15/05/2026, cửa hàng còn bao nhiêu khách hàng chưa trả hết nợ?",
+      "as_of_date": "2026-05-15",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2026-05-15"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 38
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2026-05-15"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                62839,
+                62839,
+                62839,
+                62839,
+                62580
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+            "params": [
+              "2026-05-15"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2026-05-15"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2026-05-15",
+              "2026-05-15",
+              "2026-05-15",
+              "2026-05-15"
+            ],
+            "rows": [
+              [
+                "KH0048",
+                28668.0
+              ],
+              [
+                "KH0115",
+                2400.0
+              ],
+              [
+                "KH0099",
+                28000.0
+              ],
+              [
+                "KH0016",
+                22000.0
+              ],
+              [
+                "KH0010",
+                96000.0
+              ],
+              [
+                "KH0208",
+                95000.0
+              ],
+              [
+                "KH0180",
+                11334.0
+              ],
+              [
+                "KH0188",
+                59334.0
+              ],
+              [
+                "KH0073",
+                70000.0
+              ],
+              [
+                "KH0142",
+                6334.0
+              ],
+              [
+                "KH0019",
+                22000.0
+              ],
+              [
+                "KH0069",
+                41000.0
+              ],
+              [
+                "KH0130",
+                104000.0
+              ],
+              [
+                "KH0052",
+                25000.0
+              ],
+              [
+                "KH0011",
+                48000.0
+              ],
+              [
+                "KH0024",
+                84000.0
+              ],
+              [
+                "KH0140",
+                6668.0
+              ],
+              [
+                "KH0193",
+                80500.0
+              ],
+              [
+                "KH0042",
+                135000.0
+              ],
+              [
+                "KH0059",
+                119000.0
+              ],
+              [
+                "KH0171",
+                20500.0
+              ],
+              [
+                "KH0074",
+                80668.0
+              ],
+              [
+                "KH0151",
+                21000.0
+              ],
+              [
+                "KH0055",
+                49000.0
+              ],
+              [
+                "KH0170",
+                25668.0
+              ],
+              [
+                "KH0214",
+                31000.0
+              ],
+              [
+                "KH0127",
+                44000.0
+              ],
+              [
+                "KH0210",
+                33000.0
+              ],
+              [
+                "KH0149",
+                138000.0
+              ],
+              [
+                "KH0110",
+                42500.0
+              ],
+              [
+                "KH0029",
+                26000.0
+              ],
+              [
+                "KH0168",
+                73500.0
+              ],
+              [
+                "KH0135",
+                25000.0
+              ],
+              [
+                "KH0132",
+                18667.0
+              ],
+              [
+                "KH0113",
+                157000.0
+              ],
+              [
+                "KH0040",
+                31000.0
+              ],
+              [
+                "KH0107",
+                19000.0
+              ],
+              [
+                "KH0177",
+                145000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 38
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_3fb7bbc8ec8a",
+      "business_id": "dev_014",
+      "question": "Th8/2025 bán được bao nhiêu máy không tính phụ kiện?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 167
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2025-08"
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_group IN (?, ?))",
+            "params": [
+              "2025-08-31",
+              "2025-08-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                167.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 167
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_41922e7c51ec",
+      "business_id": "dev_004",
+      "question": "Tháng 1 năm 2026 dthu ca chiều so với ca sáng chênh bao nhiêu %?",
+      "as_of_date": "2026-06-10",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": -51.33
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                349159800.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                717368300.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": -51.33
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_42f82d1abde5",
+      "business_id": "dev_003",
+      "question": "Th1/2026 so don ca chieu cao hay thap hon ca sang bao nhieu %?",
+      "as_of_date": "2026-08-21",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": -19.87
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                1621
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                2023
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": -19.87
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_473593cb045c",
+      "business_id": "dev_014",
+      "question": "Quy 1/2026, 3 dong may nao ban duoc nhieu may nhat, xep tu nhieu den it?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "list",
+        "measure": "qty",
+        "period": {
+          "kind": "quarter",
+          "q": 1,
+          "year": 2026
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          }
+        ],
+        "by": "model_line",
+        "pick": {
+          "output": "key",
+          "order": "desc",
+          "k": 3
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "list",
+        "answer": [
+          "Xiaomi Redmi Note 14",
+          "iPhone 16",
+          "iPhone 16 Pro Max"
+        ]
+      },
+      "source_plan": {
+        "plan": {
+          "type": "list",
+          "measure": "qty",
+          "period": {
+            "kind": "quarter",
+            "q": 1,
+            "year": 2026
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ],
+          "by": "model_line",
+          "pick": {
+            "output": "key",
+            "order": "desc",
+            "k": 3
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT model_line AS k, CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END AS v FROM (SELECT l.*, a.* EXCLUDE (ik) FROM lines l LEFT JOIN item_attributes a USING (ik)) WHERE (d <= ?) AND (d >= ?) AND (NOT service) AND (counted AND NOT service) AND (i_group IN (?, ?)) AND model_line IS NOT NULL GROUP BY 1",
+            "params": [
+              "2026-03-31",
+              "2026-01-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                "Xiaomi 14T",
+                6.0
+              ],
+              [
+                "iPhone 14 Pro Max",
+                13.0
+              ],
+              [
+                "Xiaomi Redmi 14C",
+                14.0
+              ],
+              [
+                "iPhone 11",
+                17.0
+              ],
+              [
+                "OPPO A18",
+                17.0
+              ],
+              [
+                "iPhone XS Max",
+                7.0
+              ],
+              [
+                "Samsung Galaxy A56 5G",
+                26.0
+              ],
+              [
+                "iPhone 14 Pro",
+                11.0
+              ],
+              [
+                "iPhone 12",
+                16.0
+              ],
+              [
+                "Xiaomi Redmi Note 12",
+                11.0
+              ],
+              [
+                "iPhone 16 Pro",
+                11.0
+              ],
+              [
+                "Samsung Galaxy A36 5G",
+                15.0
+              ],
+              [
+                "Xiaomi Redmi Note 14",
+                34.0
+              ],
+              [
+                "Samsung Galaxy A54 5G",
+                11.0
+              ],
+              [
+                "Samsung Galaxy A16",
+                10.0
+              ],
+              [
+                "OPPO Reno13 F",
+                18.0
+              ],
+              [
+                "iPhone 16 Pro Max",
+                29.0
+              ],
+              [
+                "Samsung Galaxy S22",
+                6.0
+              ],
+              [
+                "iPhone 16",
+                30.0
+              ],
+              [
+                "OPPO A3",
+                15.0
+              ],
+              [
+                "iPhone 15",
+                24.0
+              ],
+              [
+                "iPhone 13",
+                20.0
+              ],
+              [
+                "realme C75",
+                7.0
+              ],
+              [
+                "Nokia 105 4G",
+                12.0
+              ],
+              [
+                "Nokia 110 4G",
+                8.0
+              ],
+              [
+                "iPhone 13 Pro Max",
+                10.0
+              ],
+              [
+                "Samsung Galaxy S24 FE",
+                6.0
+              ],
+              [
+                "Samsung Galaxy A06",
+                19.0
+              ],
+              [
+                "OPPO Reno8 T",
+                8.0
+              ],
+              [
+                "Samsung Galaxy Z Flip6",
+                2.0
+              ],
+              [
+                "vivo Y19s",
+                11.0
+              ],
+              [
+                "iPhone 12 Pro",
+                9.0
+              ],
+              [
+                "Samsung Galaxy S23 Ultra",
+                5.0
+              ],
+              [
+                "Samsung Galaxy S25 Ultra",
+                8.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "list",
+          "answer": [
+            "Xiaomi Redmi Note 14",
+            "iPhone 16",
+            "iPhone 16 Pro Max"
+          ]
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_4b3bc2d8b207",
+      "business_id": "dev_006",
+      "question": "Den het ngay 13/12/2025 tiem con bao nhieu khach no chua tra xong?",
+      "as_of_date": "2025-12-13",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2025-12-13"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 20
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2025-12-13"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                37833,
+                37833,
+                37833,
+                37833,
+                37939
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+            "params": [
+              "2025-12-13"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2025-12-13"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2025-12-13",
+              "2025-12-13",
+              "2025-12-13",
+              "2025-12-13"
+            ],
+            "rows": [
+              [
+                "KH0038",
+                112000.0
+              ],
+              [
+                "KH0144",
+                139300.0
+              ],
+              [
+                "KH0047",
+                9000.0
+              ],
+              [
+                "KH0116",
+                800.0
+              ],
+              [
+                "KH0136",
+                1107900.0
+              ],
+              [
+                "KH0084",
+                11900.0
+              ],
+              [
+                "KH0283",
+                54000.0
+              ],
+              [
+                "KH0155",
+                41468.0
+              ],
+              [
+                "KH0021",
+                24000.0
+              ],
+              [
+                "KH0072",
+                53800.0
+              ],
+              [
+                "KH0186",
+                116950.0
+              ],
+              [
+                "KH0107",
+                16000.0
+              ],
+              [
+                "KH0024",
+                583800.0
+              ],
+              [
+                "KH0196",
+                260000.0
+              ],
+              [
+                "KH0045",
+                137500.0
+              ],
+              [
+                "KH0263",
+                2300.0
+              ],
+              [
+                "KH0121",
+                6500.0
+              ],
+              [
+                "KH0248",
+                20000.0
+              ],
+              [
+                "KH0307",
+                1696000.0
+              ],
+              [
+                "KH0169",
+                20000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 20
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_4cb8711073bd",
+      "business_id": "dev_004",
+      "question": "Tuan truoc so don ca chieu hon hay kem ca sang bnhiu %?",
+      "as_of_date": "2025-02-11",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": -86.79
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "last_week"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-02-09",
+              "2025-02-03",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                14
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-02-09",
+              "2025-02-03",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                106
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": -86.79
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_4e3c77d294d3",
+      "business_id": "dev_006",
+      "question": "hoi nhanh, th5/2026 dthu don ban tai quay chiem bn % tong dthu kua shop mik luon",
+      "as_of_date": "2026-08-08",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-05"
+        },
+        "where": [
+          {
+            "field": "channel",
+            "value": "store"
+          }
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 89.26
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2026-05"
+          },
+          "where": [
+            {
+              "field": "channel",
+              "value": "store"
+            }
+          ],
+          "compare": {
+            "kind": "share"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (channel IN (?))",
+            "params": [
+              "2026-05-31",
+              "2026-05-01",
+              "store"
+            ],
+            "rows": [
+              [
+                248931600.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-05-31",
+              "2026-05-01"
+            ],
+            "rows": [
+              [
+                278868200.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 89.26
+        }
+      },
+      "source_fact_decisions": [
+        [
+          "channel",
+          "present"
+        ]
+      ]
+    },
+    {
+      "id": "q_5a5a452f87d4",
+      "business_id": "dev_008",
+      "question": "5/2025 dthu ca chieu chenh ca sang may %?",
+      "as_of_date": "2026-07-22",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-05"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 48.09
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2025-05"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-05-31",
+              "2025-05-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                644000000.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-05-31",
+              "2025-05-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                434858000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 48.09
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_5bfa542cd172",
+      "business_id": "dev_011",
+      "question": "6-2025 tổng tiền khách phải trả là bnhiu nhỉ?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 871448000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "customer_pays",
+          "period": {
+            "kind": "month",
+            "month": "2025-06"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(*) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_total IS NULL)",
+            "params": [
+              "2025-06-30",
+              "2025-06-01"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(order_total),0) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-06-30",
+              "2025-06-01"
+            ],
+            "rows": [
+              [
+                871448000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 871448000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_5d05956fc827",
+      "business_id": "dev_003",
+      "question": "Dthu ca chiều 3-2026 cao hay thấp hơn ca sáng bnhiu %?",
+      "as_of_date": "2026-08-21",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": -22.31
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2026-03"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-03-31",
+              "2026-03-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                119865000.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-03-31",
+              "2026-03-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                154289400.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": -22.31
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_5df03c21af61",
+      "business_id": "dev_008",
+      "question": "Số đh ca chiều th4/2025 nhiều hay ít hơn ca sáng mấy %?",
+      "as_of_date": "2026-07-22",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 46.28
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "month",
+            "month": "2025-04"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-04-30",
+              "2025-04-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                1160
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-04-30",
+              "2025-04-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                793
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 46.28
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_603c21ebef86",
+      "business_id": "dev_014",
+      "question": "Th này bnhiu % đh có thu máy cũ của khách z?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_month"
+        },
+        "where": [
+          {
+            "field": "tradein",
+            "value": true
+          }
+        ],
+        "compare": {
+          "kind": "share",
+          "denom_where": []
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 3.81
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "this_month"
+          },
+          "where": [
+            {
+              "field": "tradein",
+              "value": true
+            }
+          ],
+          "compare": {
+            "kind": "share",
+            "denom_where": []
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_id IN (SELECT order_id FROM tradeins WHERE amount > 0))",
+            "params": [
+              "2026-09-30",
+              "2026-09-01"
+            ],
+            "rows": [
+              [
+                16
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-09-30",
+              "2026-09-01"
+            ],
+            "rows": [
+              [
+                420
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 3.81
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_605c59254c52",
+      "business_id": "dev_010",
+      "question": "cho mik hoi xiu, thang nay don tra tien mat voi don tra vi dien tu, tung ben dthu bnhiu",
+      "as_of_date": "2026-09-06",
+      "plan": {
+        "type": "list",
+        "items": [
+          {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "where": [
+              {
+                "field": "payment_method",
+                "value": "cash"
+              }
+            ]
+          },
+          {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "where": [
+              {
+                "field": "payment_method",
+                "value": "ewallet"
+              }
+            ]
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "list",
+        "answer": [
+          62390000,
+          7123000
+        ]
+      },
+      "source_plan": {
+        "plan": {
+          "type": "list",
+          "items": [
+            {
+              "type": "number",
+              "measure": "revenue",
+              "period": {
+                "kind": "this_month"
+              },
+              "where": [
+                {
+                  "field": "payment_method",
+                  "value": "cash"
+                }
+              ]
+            },
+            {
+              "type": "number",
+              "measure": "revenue",
+              "period": {
+                "kind": "this_month"
+              },
+              "where": [
+                {
+                  "field": "payment_method",
+                  "value": "ewallet"
+                }
+              ]
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (pmc IN (?))",
+            "params": [
+              "2026-09-06",
+              "2026-09-01",
+              "cash"
+            ],
+            "rows": [
+              [
+                62390000.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (pmc IN (?))",
+            "params": [
+              "2026-09-06",
+              "2026-09-01",
+              "ewallet"
+            ],
+            "rows": [
+              [
+                7123000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "list",
+          "answer": [
+            62390000,
+            7123000
+          ]
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_650a53225054",
+      "business_id": "dev_011",
+      "question": "Tổng tiền thu mua máy cũ của khách 6-2025 là bao nhiêu?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 31100000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "month",
+            "month": "2025-06"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-06-30",
+              "2025-06-01"
+            ],
+            "rows": [
+              [
+                31100000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 31100000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_6b3e51830db0",
+      "business_id": "dev_010",
+      "question": "Đến hết ngày 06/09/2026 đếm khách còn thiếu tiền tiệm được nhiêu người z?",
+      "as_of_date": "2026-09-06",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2026-09-06"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 52
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2026-09-06"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                25191,
+                25191,
+                25191,
+                25191,
+                26246
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2026-09-06"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2026-09-06",
+              "2026-09-06",
+              "2026-09-06",
+              "2026-09-06"
+            ],
+            "rows": [
+              [
+                "KH0035",
+                194000.0
+              ],
+              [
+                "KH0068",
+                90000.0
+              ],
+              [
+                "KH0217",
+                547500.0
+              ],
+              [
+                "KH0026",
+                328334.0
+              ],
+              [
+                "KH0148",
+                339500.0
+              ],
+              [
+                "KH0069",
+                14000.0
+              ],
+              [
+                "KH0112",
+                690000.0
+              ],
+              [
+                "KH0116",
+                321000.0
+              ],
+              [
+                "KH0161",
+                1284500.0
+              ],
+              [
+                "KH0048",
+                225000.0
+              ],
+              [
+                "KH0099",
+                1601000.0
+              ],
+              [
+                "KH0098",
+                365000.0
+              ],
+              [
+                "KH0038",
+                21000.0
+              ],
+              [
+                "KH0175",
+                30000.0
+              ],
+              [
+                "KH0004",
+                451000.0
+              ],
+              [
+                "KH0097",
+                657000.0
+              ],
+              [
+                "KH0108",
+                197000.0
+              ],
+              [
+                "KH0126",
+                648000.0
+              ],
+              [
+                "KH0153",
+                159000.0
+              ],
+              [
+                "KH0066",
+                530500.0
+              ],
+              [
+                "KH0021",
+                470000.0
+              ],
+              [
+                "KH0152",
+                541000.0
+              ],
+              [
+                "KH0226",
+                389000.0
+              ],
+              [
+                "KH0001",
+                124000.0
+              ],
+              [
+                "KH0132",
+                286000.0
+              ],
+              [
+                "KH0227",
+                480000.0
+              ],
+              [
+                "KH0082",
+                377334.0
+              ],
+              [
+                "KH0078",
+                713334.0
+              ],
+              [
+                "KH0015",
+                356834.0
+              ],
+              [
+                "KH0151",
+                8668.0
+              ],
+              [
+                "KH0092",
+                78750.0
+              ],
+              [
+                "KH0253",
+                545000.0
+              ],
+              [
+                "KH0017",
+                40000.0
+              ],
+              [
+                "KH0235",
+                136250.0
+              ],
+              [
+                "KH0178",
+                227250.0
+              ],
+              [
+                "KH0177",
+                530000.0
+              ],
+              [
+                "KH0170",
+                539500.0
+              ],
+              [
+                "KH0191",
+                111334.0
+              ],
+              [
+                "KH0014",
+                1605000.0
+              ],
+              [
+                "KH0121",
+                110000.0
+              ],
+              [
+                "KH0181",
+                169000.0
+              ],
+              [
+                "KH0254",
+                1234667.0
+              ],
+              [
+                "KH0256",
+                79000.0
+              ],
+              [
+                "KH0027",
+                150000.0
+              ],
+              [
+                "KH0110",
+                488000.0
+              ],
+              [
+                "KH0162",
+                204668.0
+              ],
+              [
+                "KH0036",
+                32000.0
+              ],
+              [
+                "KH0143",
+                376750.0
+              ],
+              [
+                "KH0149",
+                36000.0
+              ],
+              [
+                "KH0233",
+                240000.0
+              ],
+              [
+                "KH0154",
+                1153000.0
+              ],
+              [
+                "KH0197",
+                190000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 52
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_6bf3c6b59786",
+      "business_id": "dev_008",
+      "question": "Thang 1 nam 2026 don ban tai quay chiem may % tong dthu?",
+      "as_of_date": "2026-07-22",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "where": [
+          {
+            "field": "channel",
+            "value": "store"
+          }
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 89.94
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          },
+          "where": [
+            {
+              "field": "channel",
+              "value": "store"
+            }
+          ],
+          "compare": {
+            "kind": "share"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (channel IN (?))",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              "store"
+            ],
+            "rows": [
+              [
+                1068970000.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-01-31",
+              "2026-01-01"
+            ],
+            "rows": [
+              [
+                1188573200.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 89.94
+        }
+      },
+      "source_fact_decisions": [
+        [
+          "channel",
+          "present"
+        ]
+      ]
+    },
+    {
+      "id": "q_701bf339bd9e",
+      "business_id": "dev_011",
+      "question": "Tháng 11 năm 2025 tiền thu máy cũ đã trừ vào các đơn cộng lại được bnhiu?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 49300000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "month",
+            "month": "2025-11"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-11-30",
+              "2025-11-01"
+            ],
+            "rows": [
+              [
+                49300000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 49300000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_763243ad81fd",
+      "business_id": "dev_014",
+      "question": "thang 12/25 cac don ban ra tru tien bot va tien may cu thu lai thi khach phai tra tong cong bao nhieu",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 1546763000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "customer_pays",
+          "period": {
+            "kind": "month",
+            "month": "2025-12"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(*) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_total IS NULL)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(order_total),0) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01"
+            ],
+            "rows": [
+              [
+                1546763000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 1546763000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_7826ef06d11c",
+      "business_id": "dev_014",
+      "question": "Top 3 dòng máy bán nhiều máy nhất th1/2026, xếp từ cao xuống thấp giúp mình?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "list",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          }
+        ],
+        "by": "model_line",
+        "pick": {
+          "output": "key",
+          "order": "desc",
+          "k": 3
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "list",
+        "answer": [
+          "iPhone 16 Pro Max",
+          "iPhone 15",
+          "Xiaomi Redmi Note 14"
+        ]
+      },
+      "source_plan": {
+        "plan": {
+          "type": "list",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ],
+          "by": "model_line",
+          "pick": {
+            "output": "key",
+            "order": "desc",
+            "k": 3
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT model_line AS k, CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END AS v FROM (SELECT l.*, a.* EXCLUDE (ik) FROM lines l LEFT JOIN item_attributes a USING (ik)) WHERE (d <= ?) AND (d >= ?) AND (NOT service) AND (counted AND NOT service) AND (i_group IN (?, ?)) AND model_line IS NOT NULL GROUP BY 1",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                "Samsung Galaxy A36 5G",
+                4.0
+              ],
+              [
+                "Xiaomi Redmi Note 14",
+                11.0
+              ],
+              [
+                "Samsung Galaxy A54 5G",
+                6.0
+              ],
+              [
+                "Samsung Galaxy A16",
+                3.0
+              ],
+              [
+                "OPPO Reno13 F",
+                3.0
+              ],
+              [
+                "iPhone 16 Pro Max",
+                13.0
+              ],
+              [
+                "Samsung Galaxy S22",
+                1.0
+              ],
+              [
+                "iPhone 16",
+                8.0
+              ],
+              [
+                "OPPO A3",
+                3.0
+              ],
+              [
+                "iPhone 15",
+                12.0
+              ],
+              [
+                "iPhone 13",
+                5.0
+              ],
+              [
+                "realme C75",
+                5.0
+              ],
+              [
+                "Nokia 105 4G",
+                6.0
+              ],
+              [
+                "Nokia 110 4G",
+                2.0
+              ],
+              [
+                "iPhone 13 Pro Max",
+                3.0
+              ],
+              [
+                "Samsung Galaxy S24 FE",
+                2.0
+              ],
+              [
+                "Samsung Galaxy A06",
+                4.0
+              ],
+              [
+                "OPPO Reno8 T",
+                1.0
+              ],
+              [
+                "Samsung Galaxy Z Flip6",
+                2.0
+              ],
+              [
+                "vivo Y19s",
+                4.0
+              ],
+              [
+                "Samsung Galaxy S25 Ultra",
+                2.0
+              ],
+              [
+                "iPhone 12 Pro",
+                3.0
+              ],
+              [
+                "Xiaomi 14T",
+                3.0
+              ],
+              [
+                "iPhone 14 Pro Max",
+                8.0
+              ],
+              [
+                "Xiaomi Redmi 14C",
+                8.0
+              ],
+              [
+                "iPhone 11",
+                5.0
+              ],
+              [
+                "OPPO A18",
+                6.0
+              ],
+              [
+                "iPhone XS Max",
+                2.0
+              ],
+              [
+                "Samsung Galaxy A56 5G",
+                4.0
+              ],
+              [
+                "iPhone 14 Pro",
+                3.0
+              ],
+              [
+                "iPhone 12",
+                5.0
+              ],
+              [
+                "Xiaomi Redmi Note 12",
+                2.0
+              ],
+              [
+                "iPhone 16 Pro",
+                3.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "list",
+          "answer": [
+            "iPhone 16 Pro Max",
+            "iPhone 15",
+            "Xiaomi Redmi Note 14"
+          ]
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_792e1070baaf",
+      "business_id": "dev_014",
+      "question": "T10/2025 máy Samsung chiếm bnhiu % tổng số máy bán ra?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "percent",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          },
+          {
+            "field": "brand",
+            "value": "Samsung"
+          }
+        ],
+        "compare": {
+          "kind": "share",
+          "denom_where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 27.82
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2025-10"
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            },
+            {
+              "field": "brand",
+              "value": "Samsung"
+            }
+          ],
+          "compare": {
+            "kind": "share",
+            "denom_where": [
+              {
+                "field": "item_group",
+                "op": "in",
+                "value": [
+                  "máy cũ",
+                  "máy mới"
+                ]
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_group IN (?, ?)) AND (ik IN (SELECT ik FROM item_attributes WHERE brand IN (?)))",
+            "params": [
+              "2025-10-31",
+              "2025-10-01",
+              "máy cũ",
+              "máy mới",
+              "Samsung"
+            ],
+            "rows": [
+              [
+                37.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_group IN (?, ?))",
+            "params": [
+              "2025-10-31",
+              "2025-10-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                133.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 27.82
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_86a32a09633a",
+      "business_id": "dev_014",
+      "question": "8-2025 cộng tiền thu máy cũ của khách được bnhiu?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "tradein_total",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 117000000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "tradein_total",
+          "period": {
+            "kind": "month",
+            "month": "2025-08"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount),0) FROM (SELECT o.*, t.amount FROM tradeins t JOIN orders o USING(order_id)) WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-08-31",
+              "2025-08-01"
+            ],
+            "rows": [
+              [
+                117000000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 117000000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_86dd535ae674",
+      "business_id": "dev_008",
+      "question": "T10/2025 số đơn ca chiều chênh so với ca sáng mấy phần trăm vậy?",
+      "as_of_date": "2026-07-22",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 57.7
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "month",
+            "month": "2025-10"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-10-31",
+              "2025-10-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                1331
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-10-31",
+              "2025-10-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                844
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 57.7
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_8865baf2a84d",
+      "business_id": "dev_006",
+      "question": "Th6/2026 dthu ca chiều so ca sáng chênh bnhiu %?",
+      "as_of_date": "2026-08-08",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 36.68
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2026-06"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-06-30",
+              "2026-06-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                152789300.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-06-30",
+              "2026-06-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                111784800.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 36.68
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_8a1878ffe6e6",
+      "business_id": "dev_011",
+      "question": "06/2026 ban dc bnhiu may Samsung Galaxy A56 5G?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "where": [
+          {
+            "field": "model_line",
+            "value": "Samsung Galaxy A56 5G"
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 6
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2026-06"
+          },
+          "where": [
+            {
+              "field": "model_line",
+              "value": "Samsung Galaxy A56 5G"
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (ik IN (SELECT ik FROM item_attributes WHERE model_line IN (?)))",
+            "params": [
+              "2026-06-30",
+              "2026-06-01",
+              "Samsung Galaxy A56 5G"
+            ],
+            "rows": [
+              [
+                6.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 6
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_8db0ee0aa5d1",
+      "business_id": "dev_011",
+      "question": "Tháng ni khách phãi trả tổng bao nhiêu?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "this_month"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 926729000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "customer_pays",
+          "period": {
+            "kind": "this_month"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(*) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_total IS NULL)",
+            "params": [
+              "2026-07-31",
+              "2026-07-01"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(order_total),0) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2026-07-31",
+              "2026-07-01"
+            ],
+            "rows": [
+              [
+                926729000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 926729000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_935d887c9cd9",
+      "business_id": "dev_003",
+      "question": "Tính đến hết ngày 16/07/2025, có bao nhiêu khách còn nợ cửa hàng?",
+      "as_of_date": "2025-07-16",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2025-07-16"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 19
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2025-07-16"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                62839,
+                62839,
+                62839,
+                62839,
+                62580
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+            "params": [
+              "2025-07-16"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2025-07-16"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2025-07-16",
+              "2025-07-16",
+              "2025-07-16",
+              "2025-07-16"
+            ],
+            "rows": [
+              [
+                "KH0199",
+                13334.0
+              ],
+              [
+                "KH0202",
+                52000.0
+              ],
+              [
+                "KH0103",
+                117000.0
+              ],
+              [
+                "KH0182",
+                147667.0
+              ],
+              [
+                "KH0200",
+                29000.0
+              ],
+              [
+                "KH0186",
+                16834.0
+              ],
+              [
+                "KH0115",
+                116000.0
+              ],
+              [
+                "KH0069",
+                45000.0
+              ],
+              [
+                "KH0155",
+                20000.0
+              ],
+              [
+                "KH0148",
+                25000.0
+              ],
+              [
+                "KH0113",
+                10000.0
+              ],
+              [
+                "KH0050",
+                10000.0
+              ],
+              [
+                "KH0040",
+                57334.0
+              ],
+              [
+                "KH0028",
+                34000.0
+              ],
+              [
+                "KH0045",
+                53334.0
+              ],
+              [
+                "KH0025",
+                9500.0
+              ],
+              [
+                "KH0104",
+                26000.0
+              ],
+              [
+                "KH0109",
+                102000.0
+              ],
+              [
+                "KH0137",
+                115000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 19
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_b7bc96270d9f",
+      "business_id": "dev_003",
+      "question": "Đến hết ngày 02/07/2025, số khách còn công nợ với cửa hàng là bao nhiêu?",
+      "as_of_date": "2025-07-02",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2025-07-02"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 31
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2025-07-02"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                62839,
+                62839,
+                62839,
+                62839,
+                62580
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+            "params": [
+              "2025-07-02"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2025-07-02"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2025-07-02",
+              "2025-07-02",
+              "2025-07-02",
+              "2025-07-02"
+            ],
+            "rows": [
+              [
+                "KH0063",
+                9668.0
+              ],
+              [
+                "KH0025",
+                49000.0
+              ],
+              [
+                "KH0162",
+                82000.0
+              ],
+              [
+                "KH0197",
+                54668.0
+              ],
+              [
+                "KH0192",
+                22500.0
+              ],
+              [
+                "KH0183",
+                10500.0
+              ],
+              [
+                "KH0113",
+                30000.0
+              ],
+              [
+                "KH0050",
+                30000.0
+              ],
+              [
+                "KH0040",
+                86000.0
+              ],
+              [
+                "KH0201",
+                39000.0
+              ],
+              [
+                "KH0132",
+                53500.0
+              ],
+              [
+                "KH0210",
+                7000.0
+              ],
+              [
+                "KH0024",
+                41000.0
+              ],
+              [
+                "KH0028",
+                51000.0
+              ],
+              [
+                "KH0045",
+                80000.0
+              ],
+              [
+                "KH0219",
+                55000.0
+              ],
+              [
+                "KH0121",
+                86000.0
+              ],
+              [
+                "KH0010",
+                76667.0
+              ],
+              [
+                "KH0080",
+                20500.0
+              ],
+              [
+                "KH0218",
+                29000.0
+              ],
+              [
+                "KH0116",
+                48000.0
+              ],
+              [
+                "KH0002",
+                53000.0
+              ],
+              [
+                "KH0199",
+                21000.0
+              ],
+              [
+                "KH0033",
+                12500.0
+              ],
+              [
+                "KH0072",
+                23000.0
+              ],
+              [
+                "KH0202",
+                52000.0
+              ],
+              [
+                "KH0103",
+                234000.0
+              ],
+              [
+                "KH0182",
+                60667.0
+              ],
+              [
+                "KH0062",
+                25000.0
+              ],
+              [
+                "KH0200",
+                29000.0
+              ],
+              [
+                "KH0186",
+                50500.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 31
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_ba2c318fc2be",
+      "business_id": "dev_013",
+      "question": "11/2025 tien cac don ban tai quay chiem may % tong doanh thu ca thang vay?",
+      "as_of_date": "2026-06-30",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "where": [
+          {
+            "field": "channel",
+            "value": "Tại tiệm"
+          }
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 58.72
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "month",
+            "month": "2025-11"
+          },
+          "where": [
+            {
+              "field": "channel",
+              "value": "Tại tiệm"
+            }
+          ],
+          "compare": {
+            "kind": "share"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (channel IN (?))",
+            "params": [
+              "2025-11-30",
+              "2025-11-01",
+              "Tại tiệm"
+            ],
+            "rows": [
+              [
+                268069000.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-11-30",
+              "2025-11-01"
+            ],
+            "rows": [
+              [
+                456510000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 58.72
+        }
+      },
+      "source_fact_decisions": [
+        [
+          "channel",
+          "present"
+        ]
+      ]
+    },
+    {
+      "id": "q_be3f968523bf",
+      "business_id": "dev_007",
+      "question": "T6/2026 số đơn ca chiều chênh ca sáng bnhiu %?",
+      "as_of_date": "2026-09-19",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 48.92
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "month",
+            "month": "2026-06"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-06-30",
+              "2026-06-01",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                895
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2026-06-30",
+              "2026-06-01",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                601
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 48.92
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_cdd8eec83c7a",
+      "business_id": "dev_008",
+      "question": "Tuan truoc dthu ca chieu hon ca sang bnhiu % nhi?",
+      "as_of_date": "2025-09-29",
+      "plan": {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "last_week"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": 61.07
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "period": {
+            "kind": "last_week"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-09-28",
+              "2025-09-22",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                159525300.0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(amount), 0) FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-09-28",
+              "2025-09-22",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                99039500.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": 61.07
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_d08785ea5577",
+      "business_id": "dev_014",
+      "question": "12-2025 tiem ban dien thoai, tinh ca may moi lan may cu, trung binh moi may gia bao nhieu vay?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "avg_unit_revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 11025908
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "avg_unit_revenue",
+          "period": {
+            "kind": "month",
+            "month": "2025-12"
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(*), count(*) FILTER (WHERE amount IS NULL OR NOT isfinite(amount)), count(*) FILTER (WHERE qty_base IS NULL OR NOT isfinite(qty_base) OR qty_base <= 0), count(DISTINCT lower(trim(i_base_unit))), count(DISTINCT ik), count(*) FILTER (WHERE i_base_unit IS NULL) FROM lines WHERE (counted) AND (d <= ?) AND (d >= ?) AND (i_group IN (?, ?)) AND (NOT service)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                128,
+                0,
+                0,
+                0,
+                39,
+                128
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM (SELECT order_id, ik, sum(qty_base) AS q FROM lines WHERE (counted) AND (d <= ?) AND (d >= ?) AND (i_group IN (?, ?)) AND (NOT service) GROUP BY order_id, ik) s WHERE q <> (SELECT count(*) FROM devices d WHERE d.order_id=s.order_id AND d.ik=s.ik)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT sum(amount) / nullif(sum(qty_base), 0) FROM lines WHERE (counted) AND (d <= ?) AND (d >= ?) AND (i_group IN (?, ?)) AND (NOT service)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                11025908.088235294
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 11025908
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_d622b78573c8",
+      "business_id": "dev_011",
+      "question": "Tháng này bán được bao nhiêu chiếc iPhone 16 Pro Max?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "this_month"
+        },
+        "where": [
+          {
+            "field": "model_line",
+            "value": "iPhone 16 Pro Max"
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 7
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "period": {
+            "kind": "this_month"
+          },
+          "where": [
+            {
+              "field": "model_line",
+              "value": "iPhone 16 Pro Max"
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (ik IN (SELECT ik FROM item_attributes WHERE model_line IN (?)))",
+            "params": [
+              "2026-07-31",
+              "2026-07-01",
+              "iPhone 16 Pro Max"
+            ],
+            "rows": [
+              [
+                7.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 7
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_d99e832f3190",
+      "business_id": "dev_011",
+      "question": "Th7/2025 ban ra tat ca bao nhieu chiec dien thoai, ca may moi lan may cu?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "where": [
+          {
+            "field": "item_group",
+            "op": "in",
+            "value": [
+              "máy cũ",
+              "máy mới"
+            ]
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 82
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2025-07"
+          },
+          "where": [
+            {
+              "field": "item_group",
+              "op": "in",
+              "value": [
+                "máy cũ",
+                "máy mới"
+              ]
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (i_group IN (?, ?))",
+            "params": [
+              "2025-07-31",
+              "2025-07-01",
+              "máy cũ",
+              "máy mới"
+            ],
+            "rows": [
+              [
+                82.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 82
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_db00aee1a23d",
+      "business_id": "dev_008",
+      "question": "Đến hết ngày 22/07/2026, số khách còn công nợ với cửa hàng là bao nhiêu?",
+      "as_of_date": "2026-07-22",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2026-07-22"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 15
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2026-07-22"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                40154,
+                0,
+                245,
+                40154,
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, coalesce(debt_left, 0) AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2026-07-22",
+              "2026-07-22",
+              "2026-07-22"
+            ],
+            "rows": [
+              [
+                "KH0044",
+                130000.0
+              ],
+              [
+                "KH0186",
+                449500.0
+              ],
+              [
+                "KH0208",
+                416000.0
+              ],
+              [
+                "KH0125",
+                39668.0
+              ],
+              [
+                "KH0189",
+                853000.0
+              ],
+              [
+                "KH0048",
+                10667.0
+              ],
+              [
+                "KH0080",
+                162000.0
+              ],
+              [
+                "KH0161",
+                99334.0
+              ],
+              [
+                "KH0185",
+                50000.0
+              ],
+              [
+                "KH0065",
+                73000.0
+              ],
+              [
+                "KH0203",
+                456500.0
+              ],
+              [
+                "KH0042",
+                304000.0
+              ],
+              [
+                "KH0054",
+                337500.0
+              ],
+              [
+                "KH0135",
+                725000.0
+              ],
+              [
+                "KH0003",
+                443000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 15
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_e4fc0d18d409",
+      "business_id": "dev_014",
+      "question": "1-2026 bán được bao nhiêu chiếc Xiaomi Redmi Note 14?",
+      "as_of_date": "2026-09-30",
+      "plan": {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "where": [
+          {
+            "field": "model_line",
+            "value": "Xiaomi Redmi Note 14"
+          }
+        ]
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 11
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          },
+          "where": [
+            {
+              "field": "model_line",
+              "value": "Xiaomi Redmi Note 14"
+            }
+          ]
+        },
+        "sql": [
+          {
+            "sql": "SELECT CASE WHEN bool_or(qty IS NOT NULL AND qty_base IS NULL) THEN NULL ELSE coalesce(sum(qty_base), 0) END FROM lines WHERE (d <= ?) AND (d >= ?) AND (counted AND NOT service) AND (ik IN (SELECT ik FROM item_attributes WHERE model_line IN (?)))",
+            "params": [
+              "2026-01-31",
+              "2026-01-01",
+              "Xiaomi Redmi Note 14"
+            ],
+            "rows": [
+              [
+                11.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 11
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_ec61b4f5b9ab",
+      "business_id": "dev_004",
+      "question": "tuần trước số đơn ca chiều cao hay thấp hơn ca sáng bao nhiêu phần trăm?",
+      "as_of_date": "2025-05-18",
+      "plan": {
+        "type": "percent",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "where": [
+          {
+            "field": "shift",
+            "value": "afternoon"
+          }
+        ],
+        "compare": {
+          "kind": "pct_vs",
+          "where": [
+            {
+              "field": "shift",
+              "value": "morning"
+            }
+          ]
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "percent",
+        "answer": -53.1
+      },
+      "source_plan": {
+        "plan": {
+          "type": "percent",
+          "measure": "order_count",
+          "period": {
+            "kind": "last_week"
+          },
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-05-11",
+              "2025-05-05",
+              14,
+              21
+            ],
+            "rows": [
+              [
+                68
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(DISTINCT order_id) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (hour BETWEEN ? AND ?)",
+            "params": [
+              "2025-05-11",
+              "2025-05-05",
+              6,
+              13
+            ],
+            "rows": [
+              [
+                145
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "percent",
+          "answer": -53.1
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_edce3c50d4f7",
+      "business_id": "dev_011",
+      "question": "Khách phải trả hết bao nhiêu tiền trong 12-2025 vậy?",
+      "as_of_date": "2026-07-31",
+      "plan": {
+        "type": "number",
+        "measure": "customer_pays",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "where": []
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 1260328000
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "customer_pays",
+          "period": {
+            "kind": "month",
+            "month": "2025-12"
+          },
+          "where": []
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(*) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted) AND (order_total IS NULL)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT coalesce(sum(order_total),0) FROM orders WHERE (d <= ?) AND (d >= ?) AND (counted)",
+            "params": [
+              "2025-12-31",
+              "2025-12-01"
+            ],
+            "rows": [
+              [
+                1260328000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 1260328000
+        }
+      },
+      "source_fact_decisions": []
+    },
+    {
+      "id": "q_fbe115817066",
+      "business_id": "dev_006",
+      "question": "Tính tới ngày 16/06/2025, còn bnhiu khách thiếu tiền tiệm z?",
+      "as_of_date": "2025-06-16",
+      "plan": {
+        "type": "number",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2025-06-16"
+        },
+        "where": [],
+        "by": "customer",
+        "pick": {
+          "output": "count"
+        }
+      },
+      "status": "source_plan",
+      "prediction": {
+        "type": "number",
+        "answer": 19
+      },
+      "source_plan": {
+        "plan": {
+          "type": "number",
+          "measure": "debt_left",
+          "period": {
+            "kind": "until",
+            "date": "2025-06-16"
+          },
+          "where": [],
+          "by": "customer",
+          "pick": {
+            "output": "count"
+          }
+        },
+        "sql": [
+          {
+            "sql": "SELECT count(order_total), count(paid), count(debt_left), count(debt), (SELECT count(*) FROM payments) FROM orders",
+            "params": [],
+            "rows": [
+              [
+                37833,
+                37833,
+                37833,
+                37833,
+                37939
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM obligations",
+            "params": [],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (NOT EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) AND (debt_left IS NOT NULL OR paid IS NOT NULL))",
+            "params": [
+              "2025-06-16"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT count(*) FROM orders o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id))",
+            "params": [
+              "2025-06-16"
+            ],
+            "rows": [
+              [
+                0
+              ]
+            ]
+          },
+          {
+            "sql": "SELECT ckey AS k, coalesce(sum(owed), 0) AS v FROM (SELECT o.*, CASE WHEN EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR (debt_left IS NULL AND paid IS NULL) THEN coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0) ELSE coalesce(debt_left, order_total-paid, 0) END AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o WHERE (status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)) AND (d <= ?) AND (coalesce(debt, false) OR EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id) OR EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR coalesce(debt_left, 0) > 0 OR (paid IS NOT NULL AND paid < order_total)) AND (owed > 0) AND ckey IS NOT NULL GROUP BY 1",
+            "params": [
+              "2025-06-16",
+              "2025-06-16",
+              "2025-06-16",
+              "2025-06-16"
+            ],
+            "rows": [
+              [
+                "KH0080",
+                76000.0
+              ],
+              [
+                "KH0223",
+                1068.0
+              ],
+              [
+                "KH0258",
+                89400.0
+              ],
+              [
+                "KH0145",
+                700.0
+              ],
+              [
+                "KH0229",
+                4500.0
+              ],
+              [
+                "KH0186",
+                65000.0
+              ],
+              [
+                "KH0070",
+                165400.0
+              ],
+              [
+                "KH0052",
+                100100.0
+              ],
+              [
+                "KH0304",
+                2668.0
+              ],
+              [
+                "KH0183",
+                80400.0
+              ],
+              [
+                "KH0134",
+                5100.0
+              ],
+              [
+                "KH0179",
+                17400.0
+              ],
+              [
+                "KH0065",
+                44000.0
+              ],
+              [
+                "KH0042",
+                2400.0
+              ],
+              [
+                "KH0287",
+                4600.0
+              ],
+              [
+                "KH0137",
+                9000.0
+              ],
+              [
+                "KH0105",
+                114134.0
+              ],
+              [
+                "KH0162",
+                34000.0
+              ],
+              [
+                "KH0233",
+                34000.0
+              ]
+            ]
+          }
+        ],
+        "answer": {
+          "type": "number",
+          "answer": 19
+        }
+      },
+      "source_fact_decisions": []
+    }
+  ]
+}

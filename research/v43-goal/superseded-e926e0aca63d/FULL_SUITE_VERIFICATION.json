@@ -1,0 +1,32 @@
+{
+  "source_freeze_sha256": "e926e0aca63d3ae6db99acff6534b847a14665b99c352998ebbe19e0342a5f35",
+  "cwd": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v43-source-and-shift",
+  "wrapper": {
+    "pid": 3824576,
+    "start_ticks": 19887330,
+    "argv": [
+      ".venv/bin/python",
+      "/tmp/zaic26-v43-full-suite.py"
+    ]
+  },
+  "pytest": {
+    "pid": 3824715,
+    "start_ticks": 19887343,
+    "argv": [
+      "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  },
+  "started_utc": "2026-11-11T00:51:58.314040+00:00",
+  "payload_before_verified": 171,
+  "supports_before_verified": 24,
+  "log": "/home/pineapple/Desktop/projects/zaic26/research/v43-goal/FULL_SUITE.log",
+  "pythonpath": "/home/pineapple/Desktop/projects/zaic26/outputs/v10-goal/local-native-site",
+  "returncode": 1,
+  "summary": "1 failed, 3444 passed, 1 deselected, 268 warnings in 1506.07s (0:25:06)",
+  "wall_seconds": 1512.24,
+  "payload_after_verified": 171,
+  "supports_after_verified": 24
+}

@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import pytest
 
@@ -5,14 +7,15 @@ from src.agent.data_layer import build_business_db
 from src.plan.engine import evaluate
 from src.plan.intent import question_evidence
 from src.plan.names import NameIndex
+from src.plan.pipeline import ExamplePool, PlanConfig, PlanPipeline
 from src.plan.schema import PlanError
 from src.plan.scope import check_scope
 from src.plan.semantic import build_semantic
 
 
 def sales_context(tmp_path, direct_labels, table=None, item="Hạt Vườn"):
-    directory = tmp_path / "fictional_sales"
-    directory.mkdir()
+    directory = tmp_path / "data" / "fictional_sales"
+    directory.mkdir(parents=True)
     rows = [
         {"Mã đơn": f"D{i}", "Ngày bán": "2042-04-03", "Tên hàng": item,
          "Số lượng": 1, "Thành tiền": 120 if i == 0 else 80, "Kênh bán": channel}
@@ -79,6 +82,31 @@ def test_counter_scope_withholds_ambiguous_or_unproved_aliases(tmp_path, case):
     with pytest.raises(PlanError, match="channel not found"):
         names.resolve("channel", "quay")
     assert names.resolve("channel", direct[0]) == [direct[0]]
+
+
+@pytest.mark.parametrize(("labels", "negative", "expect_direct"), [
+    (["store"], False, True),
+    (["store", "web"], False, False),
+    (["store"], True, False),
+])
+def test_solve_executes_only_bound_positive_counter_share(tmp_path, FakeLLM, labels, negative, expect_direct):
+    sem = sales_context(tmp_path, labels)
+    llm = FakeLLM(['```json\n{"type":"unsupported"}\n```'] * 3)
+    (tmp_path / "rulebook.md").write_bytes(Path("data/public_test/rulebook.md").read_bytes())
+    databases = {sem.biz: tmp_path / "raw-cache" / f"{sem.biz}.duckdb"}
+    pipe = PlanPipeline(tmp_path, databases, tmp_path, llm, ExamplePool([]))
+    pipe._sems[sem.biz] = sem, NameIndex.from_semantic(sem)
+    wording = "Tháng 4/2042 doanh thu đơn bán tại quầy chiếm bao nhiêu % tổng doanh thu?"
+    if negative:
+        wording = wording.replace("đơn bán", "đơn không bán")
+    query = {"id": "fictional_counter", "business_id": sem.biz, "question": wording, "as_of_date": "2042-04-30"}
+    result = pipe.solve(query, PlanConfig(intent_checks=True, source_fact_checks=True, extended_tools=True), {}, 3, .6)
+    if expect_direct:
+        assert result["prediction"] == {"type": "percent", "answer": 60}
+        assert result["status"] == "source_plan" and llm.calls == 0
+        assert result["source_fact_certificates"][0]["decision"] == "present"
+    else:
+        assert result["prediction"] is None and llm.calls == 2
 
 
 def test_counter_alias_cannot_change_polarity_output_or_operand(tmp_path):

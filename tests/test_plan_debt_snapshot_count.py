@@ -1,11 +1,13 @@
 """Fictional positive-balance customer-count intent and scope controls."""
 from copy import deepcopy
+from pathlib import Path
 import unicodedata
 
 import pytest
 
 from src.plan import intent, schema
 from src.plan.names import NameIndex, RAW
+from src.plan.pipeline import ExamplePool, PlanConfig, PlanPipeline
 
 
 AS_OF = "2038-07-16"
@@ -77,6 +79,19 @@ def test_whole_current_cutoff_request_binds_debtor_count(source, question):
 def test_equivalent_snapshot_count_plans_stay_valid(source, period, having):
     value = plan(**{k: v for k, v in {"period": period, "having": having}.items() if v is not None})
     assert not contradictions(value, contract(source))
+
+
+def test_solve_counts_distinct_debtors_at_proven_cutoff(source, debt_sem, tmp_path, FakeLLM):
+    sem = debt_sem("payments")
+    sem.profile["source_bindings"] = source[1]["source_bindings"]
+    llm = FakeLLM(raise_exc=AssertionError("should not sample"))
+    pipe = PlanPipeline(Path("data/train"), {}, tmp_path, llm, ExamplePool([]))
+    pipe._sems[sem.biz] = sem, NameIndex.from_semantic(sem)
+    query = {"id": "fictional_debt", "business_id": sem.biz, "as_of_date": "2026-06-15",
+             "question": "Đến hết ngày 15/06/2026, có bao nhiêu khách còn nợ cửa hàng?"}
+    result = pipe.solve(query, PlanConfig(intent_checks=True, source_fact_checks=True, extended_tools=True), {}, 3, .6)
+    assert result["prediction"] == {"type": "number", "answer": 2}
+    assert result["status"] == "source_plan" and llm.calls == 0
 
 
 @pytest.mark.parametrize("value", [

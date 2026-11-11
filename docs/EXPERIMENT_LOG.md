@@ -572,3 +572,17 @@ The selected [submission](../submissions/pipeline_v38_d3b143c5/submission.jsonl)
 [public report](../research/v38-goal/PUBLIC_EVALUATION.md), and
 [TRAIN log](../research/v38-goal/TRAIN_EVALUATION.md) preserve the result. This is a repository
 evaluation against the successful reference. No new leaderboard upload was made.
+
+## V43 — tested source execution experiment (2026-11-11)
+
+V43 executes complete source-backed requests directly through the normal validator and
+query engine, with model planning as the fallback. It adds signed morning/afternoon
+comparisons, preserves ordered payment methods, handles nullable source metadata, and
+distinguishes wallet payment from a return cause.
+
+The complete source passed **3,460 tests**, with one slow test deselected. A source replay
+screened all 1,000 public questions and generated **43** deterministic answers. All 43
+matched the reference after execution, preserving the preceding revision's 42 answers.
+This corresponds to 17 additional net points on those cases compared with V34. V43 has
+no fresh TRAIN or full-public inference score. V38's measured 0.900 submission remains
+the selected benchmark result. [Source replay](../research/v43-goal/SOURCE_REPLAY.md)

@@ -1,0 +1,186 @@
+{
+  "archive_members": 172,
+  "archive_sha256": "9000faf8b6d71e61a3b3f05d1ffc7bb1a5386d02ba86fbfbf09da71fd1b8fb5f",
+  "base_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "dev": {
+    "answer": {
+      "answer": [
+        52063500,
+        432338000
+      ],
+      "type": "list"
+    },
+    "as_of_date": "2026-07-28",
+    "business_id": "biz_127",
+    "cache_version": 8,
+    "certificate": {
+      "decision": "present",
+      "fact": "payment_method",
+      "reason": "recorded_field_overrides_absence_claim"
+    },
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "frozen_fingerprints": {
+      "raw": [
+        8,
+        [
+          "README.md",
+          2548,
+          "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+        ],
+        [
+          "chi_tiet_don.csv",
+          5805224,
+          "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+        ],
+        [
+          "don_hang.csv",
+          2221071,
+          "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+        ],
+        [
+          "khach_hang.csv",
+          17234,
+          "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+        ],
+        [
+          "san_pham.csv",
+          5533,
+          "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+        ],
+        [
+          "thanh_toan.csv",
+          1804055,
+          "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+        ],
+        [
+          "calendar.csv",
+          44048,
+          "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+        ]
+      ],
+      "semantic": [
+        8,
+        [
+          "README.md",
+          2548,
+          "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+        ],
+        [
+          "chi_tiet_don.csv",
+          5805224,
+          "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+        ],
+        [
+          "don_hang.csv",
+          2221071,
+          "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+        ],
+        [
+          "khach_hang.csv",
+          17234,
+          "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+        ],
+        [
+          "san_pham.csv",
+          5533,
+          "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+        ],
+        [
+          "thanh_toan.csv",
+          1804055,
+          "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+        ],
+        [
+          "calendar.csv",
+          44048,
+          "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+        ]
+      ]
+    },
+    "id": "q_051bb0f610e4",
+    "plan": {
+      "items": [
+        {
+          "measure": "revenue",
+          "period": {
+            "kind": "this_month"
+          },
+          "type": "number",
+          "where": [
+            {
+              "field": "payment_method",
+              "value": "cod"
+            }
+          ]
+        },
+        {
+          "measure": "revenue",
+          "period": {
+            "kind": "this_month"
+          },
+          "type": "number",
+          "where": [
+            {
+              "field": "payment_method",
+              "value": "cash"
+            }
+          ]
+        }
+      ],
+      "type": "list"
+    },
+    "prior_source_trace_pin": "4b667570e81bed52239274d882b1e80166b23b48ddeb0c2c1e2b44587537068f",
+    "raw_source_files": 8,
+    "raw_source_pins": {
+      "calendar.csv": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3",
+      "data/biz_127/README.md": "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b",
+      "data/biz_127/chi_tiet_don.csv": "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930",
+      "data/biz_127/don_hang.csv": "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85",
+      "data/biz_127/khach_hang.csv": "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103",
+      "data/biz_127/san_pham.csv": "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23",
+      "data/biz_127/thanh_toan.csv": "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6",
+      "rulebook.md": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113"
+    },
+    "samples": 0,
+    "scratch_byte_match_vs_v38": {
+      "db/biz_127.duckdb": false,
+      "db/biz_127.meta.json": true,
+      "sem/biz_127.sem.duckdb": false,
+      "sem/biz_127.semantic.json": true
+    },
+    "scratch_prepared_sha256": {
+      "db/biz_127.duckdb": "1ef3a0fbddca06d6e24e77532866f62cfcd84a1e377033d65393c18b8f01b82b",
+      "db/biz_127.meta.json": "fd1a5f4d82e8b343b92d1b01e7d9451fffaa15b50531e1591aaa9365f85eb4e7",
+      "sem/biz_127.sem.duckdb": "b3d0096c15b1575b6b219eb8b0c4050ee1eff901d38e8773c5bc0ed6013492bc",
+      "sem/biz_127.semantic.json": "efcc00d4c1b4df547ab1ea7f7c255eaf2eed6245929ee2ed0a58e6aec44c7079"
+    },
+    "semantic_version": 34,
+    "source_witness_sha256": "6598328263717845d61375bad04135382bf5cc4f915cd49355164271d43e6274",
+    "status": "source_plan"
+  },
+  "fictional_gate_checks": {
+    "cases": 11,
+    "connected_raw_fixture_tests_passed": 1,
+    "coverage": [
+      "certificate binding and precedence",
+      "ordered list shape",
+      "DuckDB failure",
+      "ordinary fallback"
+    ],
+    "harness_sha256": "fd9b477ad9d0ddcc03b3defadd5b91a8c35214790a124a46a600238bbf5e9a4e"
+  },
+  "model_calls": 0,
+  "official_labels_opened": false,
+  "payload_files": 171,
+  "pod_calls": 0,
+  "production_delta": {
+    "src/plan/intent.py": "541d050f285599f4091c5b38355610c917b1265cd6f3a9a58dbab9799c6b9518",
+    "src/plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "src/plan/pipeline.py": "6a10f95045ff6d8e9c4a7e8bdc4701b5a615bff5969cc97f2536a103528c1825",
+    "src/plan/scope.py": "20ecdbe364b1d6a91cd0c00a50bd16a00c41159d142e228513fc86fd1e355703"
+  },
+  "reviewed_merge": "V40 shift helpers and checks, V42 ordered payment proof and scope, V41 counter and device guards, debt snapshot and phone scope retained",
+  "source_freeze_sha256": "e926e0aca63d3ae6db99acff6534b847a14665b99c352998ebbe19e0342a5f35",
+  "status": "independent_review_pass",
+  "watched_source_archive_and_inputs_unchanged": true
+}

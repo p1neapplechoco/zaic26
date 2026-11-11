@@ -16,6 +16,12 @@ answers and 50 abstentions. The exact source passed 3,358 tests. The
 [verified evaluation](research/v38-goal/PUBLIC_EVALUATION.md) and
 [research index](research/README.md) are versioned together.
 
+The current checkout includes the V43 experimental implementation, which passed **3,460
+tests** and has no fresh inference score. It adds direct execution of complete source
+contracts, ordered payment comparisons and signed shift comparisons. The evaluated V38
+implementation is preserved in commit `a00e4d3` and its frozen source archive.
+[V43 source replay and verification](research/v43-goal/SOURCE_REPLAY.md)
+
 **Latest public reference (2026-11-10):** the owner reported that the fully audited,
 double-checked submission achieved the maximum public score (PA **1.00000**).
 Its 1,000 answers are saved as a
@@ -100,7 +106,7 @@ PLAN_STUB=1 DATA_DIR=data/public_test RESULT_DIR=outputs/stub bash predict.sh
 
 V38's planner overrides are recorded in
 [`candidate-config.json`](research/v38-goal/candidate-config.json). With the pinned Gemma
-service running, use the normal CLI entry point with those overrides:
+service running and the V38 source checked out, use the normal CLI entry point with those overrides:
 
 ```bash
 .venv/bin/python -m src.plan.submit \

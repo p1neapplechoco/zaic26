@@ -133,3 +133,34 @@ def test_staff_friendliness_request_does_not_require_customer_ratings():
 
 def test_debt_age_groups_do_not_require_a_product_group_field():
     assert source_facts.requested_source_facts('Chia nợ theo nhóm tuổi nợ 0–7 ngày, mỗi nhóm bao nhiêu tiền?') == []
+
+
+@pytest.mark.parametrize('question', [
+    'Doanh thu đơn trả ví điện tử tháng trước bao nhiêu?',
+    'Doanh thu don tra vi dien tu thang truoc bao nhieu?',
+    'Đơn trả vi điện tử bán được bao nhiêu?',
+    'Các đơn trả VÍ có doanh thu bao nhiêu?',
+    'Tổng doanh thu đơn trả VietQR?',
+])
+def test_wallet_tender_does_not_require_return_cause(question):
+    assert 'return_reason' not in source_facts.requested_source_facts(question)
+
+
+@pytest.mark.parametrize('question', [
+    'Có mấy món trả vì giao sai?',
+    'Co may don tra lai vi mua nham?',
+    'Có mấy thiết bị trả vì điện tử bị lỗi?',
+    'Cho biết lý do trả hàng.',
+    'Tháng trước, nguyên nhân trả hàng phổ biến nhất là gì?',
+])
+def test_explicit_return_cause_still_requires_source_fact(question):
+    assert 'return_reason' in source_facts.requested_source_facts(question)
+
+
+def test_real_return_cause_after_wallet_tender_keeps_its_own_evidence(tiny_source):
+    db = tiny_source('wallet_and_return', 'sales.csv', ROWS, BASE)
+    question = 'Trong các đơn trả ví điện tử, có bao nhiêu đơn trả hàng vì giao sai?'
+    cert = source_facts.verify_source_fact(question, 'return_reason', db_path=db, readme_text=BASE, profile={})
+    assert cert['decision'] == 'absent'
+    evidence, = cert['question_evidence']
+    assert evidence['text'] == question[evidence['start']:evidence['end']] == 'trả hàng vì'

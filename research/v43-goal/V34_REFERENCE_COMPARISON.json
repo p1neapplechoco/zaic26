@@ -1,0 +1,784 @@
+{
+  "scope": "deterministic outputs after completed blind scan of all 1000 public questions",
+  "source_freeze_sha256": "9754449ff3d76bed9338431bb387d721124ea2675897353d0615302db450e40a",
+  "v34_independent_score_sha256": "fecd8f5a9c286cc43e0195dda073f4ea924366f590e7c890b530814fa190ff24",
+  "blind_replay_sha256": "7b4413410df62d91b232dd196a9c8eb86e63a5924f225e23306bdc3cd2ed7eff",
+  "preceding_replay_sha256": "81245077faa18e73f139a9926d39614e884b1430b9b78ab4917d0fdfbf95922e",
+  "preceding_42_answers_unchanged": true,
+  "fresh_model_inference_performed": false,
+  "direct_by_measure": {
+    "avg_unit_revenue/1": 1,
+    "customer_pays/1": 4,
+    "debt_left/1": 7,
+    "order_count/1": 2,
+    "ordered_payment_revenue/1": 1,
+    "qty/1": 8,
+    "revenue/1": 3,
+    "shift/order_count/1": 6,
+    "shift/revenue/1": 5,
+    "tradein_total/1": 6
+  },
+  "v34_to_direct_transitions": {
+    "-1->1": 4,
+    "0->1": 9,
+    "1->1": 30
+  },
+  "delta_on_these_cases": 17,
+  "deterministic_answers_checked": 43,
+  "ordinary_sampling_remaining": 957,
+  "rows": [
+    {
+      "id": "q_0b854610073b",
+      "business_id": "dev_014",
+      "measure": "tradein_total",
+      "question": "9/2025 cộng các khoản tiền thu máy cũ trừ vào đơn, hết nhiêu tiền z?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 36300000
+      },
+      "reference": {
+        "id": "q_0b854610073b",
+        "type": "number",
+        "answer": 36300000
+      }
+    },
+    {
+      "id": "q_1019063a351e",
+      "business_id": "dev_014",
+      "measure": "tradein_total",
+      "question": "Tổng tiền thu máy cũ của khách 02/2026?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 54100000
+      },
+      "reference": {
+        "id": "q_1019063a351e",
+        "type": "number",
+        "answer": 54100000
+      }
+    },
+    {
+      "id": "q_1040545087b6",
+      "business_id": "dev_011",
+      "measure": "tradein_total",
+      "question": "Thang nay tien thu may cu tru vao don cong lai la bao nhieu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 55500000
+      },
+      "reference": {
+        "id": "q_1040545087b6",
+        "type": "number",
+        "answer": 55500000
+      }
+    },
+    {
+      "id": "q_3a9665052018",
+      "business_id": "dev_014",
+      "measure": "order_count",
+      "question": "Đơn có thu lại máy cũ 4-2026 chiếm mấy % tổng đơn?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 4.6
+      },
+      "reference": {
+        "id": "q_3a9665052018",
+        "type": "percent",
+        "answer": 4.6
+      }
+    },
+    {
+      "id": "q_3e30ac2f9cc9",
+      "business_id": "dev_003",
+      "measure": "debt_left",
+      "question": "Đến hết ngày 15/05/2026, cửa hàng còn bao nhiêu khách hàng chưa trả hết nợ?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 38
+      },
+      "reference": {
+        "id": "q_3e30ac2f9cc9",
+        "type": "number",
+        "answer": 38
+      }
+    },
+    {
+      "id": "q_3fb7bbc8ec8a",
+      "business_id": "dev_014",
+      "measure": "qty",
+      "question": "Th8/2025 bán được bao nhiêu máy không tính phụ kiện?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 167
+      },
+      "reference": {
+        "id": "q_3fb7bbc8ec8a",
+        "type": "number",
+        "answer": 167
+      }
+    },
+    {
+      "id": "q_41922e7c51ec",
+      "business_id": "dev_004",
+      "measure": "shift/revenue",
+      "question": "Tháng 1 năm 2026 dthu ca chiều so với ca sáng chênh bao nhiêu %?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "percent",
+        "answer": -51.33
+      },
+      "reference": {
+        "answer": -51.33,
+        "id": "q_41922e7c51ec",
+        "type": "percent"
+      }
+    },
+    {
+      "id": "q_42f82d1abde5",
+      "business_id": "dev_003",
+      "measure": "shift/order_count",
+      "question": "Th1/2026 so don ca chieu cao hay thap hon ca sang bao nhieu %?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": -19.87
+      },
+      "reference": {
+        "id": "q_42f82d1abde5",
+        "type": "percent",
+        "answer": -19.87
+      }
+    },
+    {
+      "id": "q_473593cb045c",
+      "business_id": "dev_014",
+      "measure": "qty",
+      "question": "Quy 1/2026, 3 dong may nao ban duoc nhieu may nhat, xep tu nhieu den it?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "list",
+        "answer": [
+          "Xiaomi Redmi Note 14",
+          "iPhone 16",
+          "iPhone 16 Pro Max"
+        ]
+      },
+      "reference": {
+        "id": "q_473593cb045c",
+        "type": "list",
+        "answer": [
+          "Xiaomi Redmi Note 14",
+          "iPhone 16",
+          "iPhone 16 Pro Max"
+        ]
+      }
+    },
+    {
+      "id": "q_4b3bc2d8b207",
+      "business_id": "dev_006",
+      "measure": "debt_left",
+      "question": "Den het ngay 13/12/2025 tiem con bao nhieu khach no chua tra xong?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "number",
+        "answer": 20
+      },
+      "reference": {
+        "id": "q_4b3bc2d8b207",
+        "type": "number",
+        "answer": 20
+      }
+    },
+    {
+      "id": "q_4cb8711073bd",
+      "business_id": "dev_004",
+      "measure": "shift/order_count",
+      "question": "Tuan truoc so don ca chieu hon hay kem ca sang bnhiu %?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": -86.79
+      },
+      "reference": {
+        "answer": -86.79,
+        "id": "q_4cb8711073bd",
+        "type": "percent"
+      }
+    },
+    {
+      "id": "q_4e3c77d294d3",
+      "business_id": "dev_006",
+      "measure": "revenue",
+      "question": "hoi nhanh, th5/2026 dthu don ban tai quay chiem bn % tong dthu kua shop mik luon",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 89.26
+      },
+      "reference": {
+        "id": "q_4e3c77d294d3",
+        "type": "percent",
+        "answer": 89.26
+      }
+    },
+    {
+      "id": "q_5a5a452f87d4",
+      "business_id": "dev_008",
+      "measure": "shift/revenue",
+      "question": "5/2025 dthu ca chieu chenh ca sang may %?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 48.09
+      },
+      "reference": {
+        "id": "q_5a5a452f87d4",
+        "type": "percent",
+        "answer": 48.09
+      }
+    },
+    {
+      "id": "q_5bfa542cd172",
+      "business_id": "dev_011",
+      "measure": "customer_pays",
+      "question": "6-2025 tổng tiền khách phải trả là bnhiu nhỉ?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 871448000
+      },
+      "reference": {
+        "id": "q_5bfa542cd172",
+        "type": "number",
+        "answer": 871448000
+      }
+    },
+    {
+      "id": "q_5d05956fc827",
+      "business_id": "dev_003",
+      "measure": "shift/revenue",
+      "question": "Dthu ca chiều 3-2026 cao hay thấp hơn ca sáng bnhiu %?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "percent",
+        "answer": -22.31
+      },
+      "reference": {
+        "id": "q_5d05956fc827",
+        "type": "percent",
+        "answer": -22.31
+      }
+    },
+    {
+      "id": "q_5df03c21af61",
+      "business_id": "dev_008",
+      "measure": "shift/order_count",
+      "question": "Số đh ca chiều th4/2025 nhiều hay ít hơn ca sáng mấy %?",
+      "direct_score": 1,
+      "v34_score": -1,
+      "prediction": {
+        "type": "percent",
+        "answer": 46.28
+      },
+      "reference": {
+        "id": "q_5df03c21af61",
+        "type": "percent",
+        "answer": 46.28
+      }
+    },
+    {
+      "id": "q_603c21ebef86",
+      "business_id": "dev_014",
+      "measure": "order_count",
+      "question": "Th này bnhiu % đh có thu máy cũ của khách z?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 3.81
+      },
+      "reference": {
+        "id": "q_603c21ebef86",
+        "type": "percent",
+        "answer": 3.81
+      }
+    },
+    {
+      "id": "q_605c59254c52",
+      "business_id": "dev_010",
+      "measure": "ordered_payment_revenue",
+      "question": "cho mik hoi xiu, thang nay don tra tien mat voi don tra vi dien tu, tung ben dthu bnhiu",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "list",
+        "answer": [
+          62390000,
+          7123000
+        ]
+      },
+      "reference": {
+        "id": "q_605c59254c52",
+        "type": "list",
+        "answer": [
+          62390000,
+          7123000
+        ]
+      }
+    },
+    {
+      "id": "q_650a53225054",
+      "business_id": "dev_011",
+      "measure": "tradein_total",
+      "question": "Tổng tiền thu mua máy cũ của khách 6-2025 là bao nhiêu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 31100000
+      },
+      "reference": {
+        "id": "q_650a53225054",
+        "type": "number",
+        "answer": 31100000
+      }
+    },
+    {
+      "id": "q_6b3e51830db0",
+      "business_id": "dev_010",
+      "measure": "debt_left",
+      "question": "Đến hết ngày 06/09/2026 đếm khách còn thiếu tiền tiệm được nhiêu người z?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "number",
+        "answer": 52
+      },
+      "reference": {
+        "id": "q_6b3e51830db0",
+        "type": "number",
+        "answer": 52
+      }
+    },
+    {
+      "id": "q_6bf3c6b59786",
+      "business_id": "dev_008",
+      "measure": "revenue",
+      "question": "Thang 1 nam 2026 don ban tai quay chiem may % tong dthu?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "percent",
+        "answer": 89.94
+      },
+      "reference": {
+        "id": "q_6bf3c6b59786",
+        "type": "percent",
+        "answer": 89.94
+      }
+    },
+    {
+      "id": "q_701bf339bd9e",
+      "business_id": "dev_011",
+      "measure": "tradein_total",
+      "question": "Tháng 11 năm 2025 tiền thu máy cũ đã trừ vào các đơn cộng lại được bnhiu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 49300000
+      },
+      "reference": {
+        "id": "q_701bf339bd9e",
+        "type": "number",
+        "answer": 49300000
+      }
+    },
+    {
+      "id": "q_763243ad81fd",
+      "business_id": "dev_014",
+      "measure": "customer_pays",
+      "question": "thang 12/25 cac don ban ra tru tien bot va tien may cu thu lai thi khach phai tra tong cong bao nhieu",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 1546763000
+      },
+      "reference": {
+        "id": "q_763243ad81fd",
+        "type": "number",
+        "answer": 1546763000
+      }
+    },
+    {
+      "id": "q_7826ef06d11c",
+      "business_id": "dev_014",
+      "measure": "qty",
+      "question": "Top 3 dòng máy bán nhiều máy nhất th1/2026, xếp từ cao xuống thấp giúp mình?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "list",
+        "answer": [
+          "iPhone 16 Pro Max",
+          "iPhone 15",
+          "Xiaomi Redmi Note 14"
+        ]
+      },
+      "reference": {
+        "id": "q_7826ef06d11c",
+        "type": "list",
+        "answer": [
+          "iPhone 16 Pro Max",
+          "iPhone 15",
+          "Xiaomi Redmi Note 14"
+        ]
+      }
+    },
+    {
+      "id": "q_792e1070baaf",
+      "business_id": "dev_014",
+      "measure": "qty",
+      "question": "T10/2025 máy Samsung chiếm bnhiu % tổng số máy bán ra?",
+      "direct_score": 1,
+      "v34_score": -1,
+      "prediction": {
+        "type": "percent",
+        "answer": 27.82
+      },
+      "reference": {
+        "id": "q_792e1070baaf",
+        "type": "percent",
+        "answer": 27.82
+      }
+    },
+    {
+      "id": "q_86a32a09633a",
+      "business_id": "dev_014",
+      "measure": "tradein_total",
+      "question": "8-2025 cộng tiền thu máy cũ của khách được bnhiu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 117000000
+      },
+      "reference": {
+        "id": "q_86a32a09633a",
+        "type": "number",
+        "answer": 117000000
+      }
+    },
+    {
+      "id": "q_86dd535ae674",
+      "business_id": "dev_008",
+      "measure": "shift/order_count",
+      "question": "T10/2025 số đơn ca chiều chênh so với ca sáng mấy phần trăm vậy?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 57.7
+      },
+      "reference": {
+        "id": "q_86dd535ae674",
+        "type": "percent",
+        "answer": 57.7
+      }
+    },
+    {
+      "id": "q_8865baf2a84d",
+      "business_id": "dev_006",
+      "measure": "shift/revenue",
+      "question": "Th6/2026 dthu ca chiều so ca sáng chênh bnhiu %?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 36.68
+      },
+      "reference": {
+        "id": "q_8865baf2a84d",
+        "type": "percent",
+        "answer": 36.68
+      }
+    },
+    {
+      "id": "q_8a1878ffe6e6",
+      "business_id": "dev_011",
+      "measure": "qty",
+      "question": "06/2026 ban dc bnhiu may Samsung Galaxy A56 5G?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 6
+      },
+      "reference": {
+        "id": "q_8a1878ffe6e6",
+        "type": "number",
+        "answer": 6
+      }
+    },
+    {
+      "id": "q_8db0ee0aa5d1",
+      "business_id": "dev_011",
+      "measure": "customer_pays",
+      "question": "Tháng ni khách phãi trả tổng bao nhiêu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 926729000
+      },
+      "reference": {
+        "id": "q_8db0ee0aa5d1",
+        "type": "number",
+        "answer": 926729000
+      }
+    },
+    {
+      "id": "q_935d887c9cd9",
+      "business_id": "dev_003",
+      "measure": "debt_left",
+      "question": "Tính đến hết ngày 16/07/2025, có bao nhiêu khách còn nợ cửa hàng?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 19
+      },
+      "reference": {
+        "id": "q_935d887c9cd9",
+        "type": "number",
+        "answer": 19
+      }
+    },
+    {
+      "id": "q_b7bc96270d9f",
+      "business_id": "dev_003",
+      "measure": "debt_left",
+      "question": "Đến hết ngày 02/07/2025, số khách còn công nợ với cửa hàng là bao nhiêu?",
+      "direct_score": 1,
+      "v34_score": -1,
+      "prediction": {
+        "type": "number",
+        "answer": 31
+      },
+      "reference": {
+        "id": "q_b7bc96270d9f",
+        "type": "number",
+        "answer": 31
+      }
+    },
+    {
+      "id": "q_ba2c318fc2be",
+      "business_id": "dev_013",
+      "measure": "revenue",
+      "question": "11/2025 tien cac don ban tai quay chiem may % tong doanh thu ca thang vay?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 58.72
+      },
+      "reference": {
+        "id": "q_ba2c318fc2be",
+        "type": "percent",
+        "answer": 58.72
+      }
+    },
+    {
+      "id": "q_be3f968523bf",
+      "business_id": "dev_007",
+      "measure": "shift/order_count",
+      "question": "T6/2026 số đơn ca chiều chênh ca sáng bnhiu %?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 48.92
+      },
+      "reference": {
+        "id": "q_be3f968523bf",
+        "type": "percent",
+        "answer": 48.92
+      }
+    },
+    {
+      "id": "q_cdd8eec83c7a",
+      "business_id": "dev_008",
+      "measure": "shift/revenue",
+      "question": "Tuan truoc dthu ca chieu hon ca sang bnhiu % nhi?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": 61.07
+      },
+      "reference": {
+        "id": "q_cdd8eec83c7a",
+        "type": "percent",
+        "answer": 61.07
+      }
+    },
+    {
+      "id": "q_d08785ea5577",
+      "business_id": "dev_014",
+      "measure": "avg_unit_revenue",
+      "question": "12-2025 tiem ban dien thoai, tinh ca may moi lan may cu, trung binh moi may gia bao nhieu vay?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "number",
+        "answer": 11025908
+      },
+      "reference": {
+        "id": "q_d08785ea5577",
+        "type": "number",
+        "answer": 11025908
+      }
+    },
+    {
+      "id": "q_d622b78573c8",
+      "business_id": "dev_011",
+      "measure": "qty",
+      "question": "Tháng này bán được bao nhiêu chiếc iPhone 16 Pro Max?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 7
+      },
+      "reference": {
+        "id": "q_d622b78573c8",
+        "type": "number",
+        "answer": 7
+      }
+    },
+    {
+      "id": "q_d99e832f3190",
+      "business_id": "dev_011",
+      "measure": "qty",
+      "question": "Th7/2025 ban ra tat ca bao nhieu chiec dien thoai, ca may moi lan may cu?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 82
+      },
+      "reference": {
+        "id": "q_d99e832f3190",
+        "type": "number",
+        "answer": 82
+      }
+    },
+    {
+      "id": "q_db00aee1a23d",
+      "business_id": "dev_008",
+      "measure": "debt_left",
+      "question": "Đến hết ngày 22/07/2026, số khách còn công nợ với cửa hàng là bao nhiêu?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "number",
+        "answer": 15
+      },
+      "reference": {
+        "id": "q_db00aee1a23d",
+        "type": "number",
+        "answer": 15
+      }
+    },
+    {
+      "id": "q_e4fc0d18d409",
+      "business_id": "dev_014",
+      "measure": "qty",
+      "question": "1-2026 bán được bao nhiêu chiếc Xiaomi Redmi Note 14?",
+      "direct_score": 1,
+      "v34_score": 0,
+      "prediction": {
+        "type": "number",
+        "answer": 11
+      },
+      "reference": {
+        "id": "q_e4fc0d18d409",
+        "type": "number",
+        "answer": 11
+      }
+    },
+    {
+      "id": "q_ec61b4f5b9ab",
+      "business_id": "dev_004",
+      "measure": "shift/order_count",
+      "question": "tuần trước số đơn ca chiều cao hay thấp hơn ca sáng bao nhiêu phần trăm?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "percent",
+        "answer": -53.1
+      },
+      "reference": {
+        "answer": -53.1,
+        "id": "q_ec61b4f5b9ab",
+        "type": "percent"
+      }
+    },
+    {
+      "id": "q_edce3c50d4f7",
+      "business_id": "dev_011",
+      "measure": "customer_pays",
+      "question": "Khách phải trả hết bao nhiêu tiền trong 12-2025 vậy?",
+      "direct_score": 1,
+      "v34_score": 1,
+      "prediction": {
+        "type": "number",
+        "answer": 1260328000
+      },
+      "reference": {
+        "id": "q_edce3c50d4f7",
+        "type": "number",
+        "answer": 1260328000
+      }
+    },
+    {
+      "id": "q_fbe115817066",
+      "business_id": "dev_006",
+      "measure": "debt_left",
+      "question": "Tính tới ngày 16/06/2025, còn bnhiu khách thiếu tiền tiệm z?",
+      "direct_score": 1,
+      "v34_score": -1,
+      "prediction": {
+        "type": "number",
+        "answer": 19
+      },
+      "reference": {
+        "id": "q_fbe115817066",
+        "type": "number",
+        "answer": 19
+      }
+    }
+  ]
+}

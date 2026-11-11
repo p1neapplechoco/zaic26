@@ -175,6 +175,16 @@ class NameIndex:
                 sold_device_scope = _sold_device_scope(con, sem.profile) if sem.status == "ok" else None
             except (DuckDBError, AttributeError, KeyError, TypeError, ValueError):
                 sold_device_scope = None  # An unavailable optional proof leaves names usable.
+            order_hours_complete = False
+            if sem.status == "ok" and "shift" in sem.profile.get("fields", ()):
+                try:
+                    # Hour zero cannot distinguish midnight from a date-only source value.
+                    order_hours_complete = q("""
+                        SELECT count(*) > 0 AND count(*) FILTER (WHERE d IS NOT NULL AND hour BETWEEN 1 AND 23) = count(*)
+                        FROM orders WHERE counted
+                    """)[0][0]
+                except DuckDBError:
+                    pass
             counter_channel = None
             if sem.status == "ok":
                 other_labels = chain(ckeys, pmc, sem.profile.get("staff_aliases", {}))
@@ -190,6 +200,7 @@ class NameIndex:
         index.rx_complement = sem.profile.get("rx_complement", False)
         index.quantity_unit_roles = unit_roles
         index.sold_device_scope = sold_device_scope
+        index.order_hours_complete = order_hours_complete
         index.counter_channel = counter_channel
         if index.counter_channel is not None:
             channel = pairs["channel"]

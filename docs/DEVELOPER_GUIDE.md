@@ -10,10 +10,16 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
 
 ## 1. Status at a glance (2026-11-11)
 
+- Current source is **V43**, an experimental implementation with **3,460 passing tests** and
+  no fresh inference score. It executes complete source contracts directly, binds ordered
+  payment comparisons, and preserves signed shift operands. Its source replay produced 43
+  answers that matched the reference after execution.
+  [V43 verification](../research/v43-goal/SOURCE_REPLAY.md)
 - V38 reached **0.900 PA** on all 1,000 public questions against the saved owner reference.
   It produced 925 correct answers, 25 wrong answers and 50 abstentions, with zero infrastructure
   failures. The exact source passed **3,358 tests**. See the
-  [evaluation and source release](../research/v38-goal/PUBLIC_EVALUATION.md).
+  [evaluation and source release](../research/v38-goal/PUBLIC_EVALUATION.md). Its exact source
+  is preserved in commit `a00e4d3` and the frozen archive.
 - The matching TRAIN diagnostic scored **0.78125 PA** on the fixed 32-question development
   slice. Full TRAIN and the reserved business holdout have no fresh score for V38.
   [TRAIN evaluation](../research/v38-goal/TRAIN_EVALUATION.md)

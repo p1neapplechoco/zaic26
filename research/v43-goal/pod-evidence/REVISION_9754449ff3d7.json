@@ -1,0 +1,21 @@
+{
+  "all_old_and_new_members_verified": true,
+  "archive_sha256": "70404de783b03fb75880cc09918d836ca2e179528ba065a6da49843447b18ade",
+  "changed_member_names": [
+    "research/v34-goal/source-freeze.json",
+    "src/plan/intent.py",
+    "src/plan/source_facts.py",
+    "tests/test_plan_ordered_payment_pair.py",
+    "tests/test_plan_source_fact_requirements.py"
+  ],
+  "new_install_sha256": "2eabda2fd20fa0ccad63264fc33ffa73d18c778694d6d24804439bd89e22b305",
+  "old_archive_sha256": "9000faf8b6d71e61a3b3f05d1ffc7bb1a5386d02ba86fbfbf09da71fd1b8fb5f",
+  "old_install_sha256": "0355917db0fa11d3cd995827c42f47307ef32bde5fdee3992362dc0c51363eb2",
+  "old_source_freeze_sha256": "e926e0aca63d3ae6db99acff6534b847a14665b99c352998ebbe19e0342a5f35",
+  "previous_bytes": "/marimo/zaic26-v43/.revision-e926e0aca63d",
+  "previous_preflight": "/marimo/zaic26-v6/outputs/v43-goal/preflight-e926e0aca63d",
+  "source_freeze_sha256": "9754449ff3d76bed9338431bb387d721124ea2675897353d0615302db450e40a",
+  "staged_input_receipt_sha256": "a9fac4b950dd8ad105cc60c39833b11045da75a19f6524eee49425637bf7ca53",
+  "v43_inference_started": false,
+  "verified_members": 172
+}

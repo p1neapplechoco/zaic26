@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "freeze": "9754449ff3d76bed9338431bb387d721124ea2675897353d0615302db450e40a",
+  "archive": "70404de783b03fb75880cc09918d836ca2e179528ba065a6da49843447b18ade",
+  "preflights": {
+    "public": {
+      "path": "research/v43-goal/pod-evidence/public-preflight.json",
+      "sha256": "e1e57422d95a71ac641a2f298a9d0a74482b7bc14155e37b7b1e8a61014f26fc",
+      "questions": 1000,
+      "businesses": 14,
+      "prepared_files_exact_to_V38": 56,
+      "raw_entries_exact_to_V38": 96,
+      "fixed_entries_exact_after_root_and_freeze_substitution": 11,
+      "source_payload_matches_revised_freeze": true
+    },
+    "dev": {
+      "path": "research/v43-goal/pod-evidence/dev-preflight.json",
+      "sha256": "3ddda9dd70e5b74c3517f5bf6e20ce30da84c604e9c39033f2aaaa08f1e6e0b2",
+      "questions": 32,
+      "businesses": 16,
+      "prepared_files_exact_to_V38": 80,
+      "raw_entries_exact_to_V38": 76,
+      "fixed_entries_exact_after_root_and_freeze_substitution": 8,
+      "source_payload_matches_revised_freeze": true
+    }
+  },
+  "source_install_sha256": "2eabda2fd20fa0ccad63264fc33ffa73d18c778694d6d24804439bd89e22b305",
+  "v43_inference_started": false
+}

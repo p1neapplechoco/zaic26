@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 from src.evaluator import normalize_string
-from src.plan.intent import _period_identity, counter_revenue_share_month, plan_operation, walk_plans
+from src.plan.intent import PAYMENT_PAIR_METHODS, _period_identity, counter_revenue_share_month, plan_operation, walk_plans
 from src.plan.schema import PlanError
 from src.plan.semantic import fold
 
@@ -104,6 +104,26 @@ def _counter_share_matches(plan, month, names):
             and _identities("channel", value, names) == {names.counter_channel})
 
 
+def _ordered_payment_matches(plan, expected, names):
+    items = plan.get("items") or []
+    if set(plan) != {"type", "items"} or plan["type"] != "list" or len(items) != 2:
+        return False
+    for leaf, proved in zip(items, expected["items"], strict=True):
+        where = leaf.get("where") or []
+        if (leaf.get("type") != "number" or leaf.get("measure") != "revenue" or len(where) != 1
+                or any(leaf.get(key) for key in ("by", "args", "pick", "having", "compare", "items"))):
+            return False
+        predicate, = where
+        op, value = predicate.get("op", "eq"), predicate.get("value")
+        if op == "in" and isinstance(value, list) and len(value) == 1:
+            op, value = "eq", value[0]
+        if (predicate.get("field") != "payment_method" or op != "eq" or not isinstance(value, str)
+                or fold(value) not in PAYMENT_PAIR_METHODS
+                or _identities("payment_method", value, names) != {proved["where"][0]["value"]}):
+            return False
+    return True
+
+
 def _device_group_keys(filters, names):
     groups = [p for p in filters or [] if p["field"] == "item_group"]
     if len(groups) != 1 or groups[0].get("op", "eq") not in {"eq", "in"}:
@@ -163,12 +183,22 @@ def check_scope(plan, question, names, *, previous=None, deterministic_intent=No
     counter_month = counter_revenue_share_month(question) if counter_aliases else None
     if counter_month and not _counter_share_matches(plan, counter_month, names):
         finding("channel", None, "$", "counter-sales share needs the recorded channel numerator and whole-shop monthly revenue denominator")
+    payment_matches = False
+    if deterministic_intent and deterministic_intent.get("origin") == "deterministic":
+        payment_plan = deterministic_intent.get("ordered_payment_plan")
+        if payment_plan:
+            payment_matches = _ordered_payment_matches(plan, payment_plan, names)
+            if not payment_matches:
+                finding("payment_method", None, "$", "use the two proved payment methods in question order: "
+                        + str([item["where"][0]["value"] for item in payment_plan["items"]]))
     old_ids={(field,key) for field,value,_ in old for key in _identities(field,value,names)}
     new_ids={(field,key) for field,value,_ in current for key in _identities(field,value,names)}
     for field,value,path in current:
         ids=_identities(field,value,names)
         grounded=bool(ids & allowed[field])
         if field == "item_group" and ids and ids <= device_groups.get(path.rsplit("[", 1)[0], set()):
+            grounded = True
+        if field == "payment_method" and payment_matches:
             grounded = True
         counter_alias = field == "channel" and bool(counter_aliases) and fold(value) in counter_aliases
         if counter_alias and counter_month is None:

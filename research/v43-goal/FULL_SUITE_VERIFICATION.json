@@ -1,0 +1,214 @@
+{
+  "source_freeze_sha256": "9754449ff3d76bed9338431bb387d721124ea2675897353d0615302db450e40a",
+  "cwd": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v43-source-and-shift",
+  "wrapper": {
+    "pid": 344296,
+    "start_ticks": 20074084,
+    "argv": [
+      ".venv/bin/python",
+      "/tmp/zaic26-v43-sharded-suite.py"
+    ]
+  },
+  "started_utc": "2026-11-11T01:23:10.043441+00:00",
+  "shards": [
+    {
+      "index": 1,
+      "process": {
+        "pid": 346422,
+        "start_ticks": 20074515,
+        "argv": []
+      },
+      "log": "/home/pineapple/Desktop/projects/zaic26/research/v43-goal/FULL_SUITE_SHARD_1.log",
+      "expected_tests": 628,
+      "files": [
+        "tests/test_evaluator.py",
+        "tests/test_fuzzy_normalizer.py",
+        "tests/test_molab_notebook.py",
+        "tests/test_molab_setup.py",
+        "tests/test_plan_alias_ledgers.py",
+        "tests/test_plan_auxiliary_adapters.py",
+        "tests/test_plan_by_type.py",
+        "tests/test_plan_catalog_attribute_bridge.py",
+        "tests/test_plan_catalog_identities.py",
+        "tests/test_plan_debt_money_precision.py",
+        "tests/test_plan_executor_ua_proof.py",
+        "tests/test_plan_identity.py",
+        "tests/test_plan_intent.py",
+        "tests/test_plan_max_stock_proof.py",
+        "tests/test_plan_member_registration_proof.py",
+        "tests/test_plan_new_members.py",
+        "tests/test_plan_pipeline.py",
+        "tests/test_plan_quantity_unit_roles.py",
+        "tests/test_plan_repair_context.py",
+        "tests/test_plan_roles.py",
+        "tests/test_plan_schema.py",
+        "tests/test_plan_source_identity.py",
+        "tests/test_plan_submit.py",
+        "tests/test_plan_v5_executor.py"
+      ]
+    },
+    {
+      "index": 2,
+      "process": {
+        "pid": 346423,
+        "start_ticks": 20074515,
+        "argv": []
+      },
+      "log": "/home/pineapple/Desktop/projects/zaic26/research/v43-goal/FULL_SUITE_SHARD_2.log",
+      "expected_tests": 778,
+      "files": [
+        "tests/test_molab_study.py",
+        "tests/test_plan_capabilities.py",
+        "tests/test_plan_compound_items.py",
+        "tests/test_plan_counter_channel.py",
+        "tests/test_plan_decoder_prompt_order.py",
+        "tests/test_plan_delivered_qty.py",
+        "tests/test_plan_eval.py",
+        "tests/test_plan_extra_duplicates.py",
+        "tests/test_plan_fact_pipeline.py",
+        "tests/test_plan_fact_preflight.py",
+        "tests/test_plan_group_share_docs.py",
+        "tests/test_plan_item_rating_identity.py",
+        "tests/test_plan_launch.py",
+        "tests/test_plan_observed_model_aliases.py",
+        "tests/test_plan_ordered_payment_pair.py",
+        "tests/test_plan_prompt.py",
+        "tests/test_plan_question_contracts.py",
+        "tests/test_plan_rating_scope.py",
+        "tests/test_plan_raw_units_imports.py",
+        "tests/test_plan_receipt_debt_sources.py",
+        "tests/test_plan_relation_load.py",
+        "tests/test_plan_shift_comparison_intent.py",
+        "tests/test_plan_source_fact_bindings.py",
+        "tests/test_plan_unit_graph.py",
+        "tests/test_reference_eval.py",
+        "tests/test_vn_text.py"
+      ]
+    },
+    {
+      "index": 3,
+      "process": {
+        "pid": 346424,
+        "start_ticks": 20074515,
+        "argv": []
+      },
+      "log": "/home/pineapple/Desktop/projects/zaic26/research/v43-goal/FULL_SUITE_SHARD_3.log",
+      "expected_tests": 877,
+      "files": [
+        "tests/test_agent.py",
+        "tests/test_plan_amount_column_intent.py",
+        "tests/test_plan_attributes_debt.py",
+        "tests/test_plan_colloquial_quantity.py",
+        "tests/test_plan_compiler.py",
+        "tests/test_plan_counted_group_output.py",
+        "tests/test_plan_customer_group_requirements.py",
+        "tests/test_plan_debt_snapshot_count.py",
+        "tests/test_plan_decoder_schema.py",
+        "tests/test_plan_delivery_order_intent.py",
+        "tests/test_plan_grain_docs.py",
+        "tests/test_plan_grouped_list_docs.py",
+        "tests/test_plan_llm_format.py",
+        "tests/test_plan_names.py",
+        "tests/test_plan_periods.py",
+        "tests/test_plan_phone_financial_intent.py",
+        "tests/test_plan_phone_native_fields.py",
+        "tests/test_plan_planning.py",
+        "tests/test_plan_replay.py",
+        "tests/test_plan_rules.py",
+        "tests/test_plan_scalar_decoder.py",
+        "tests/test_plan_semantic.py",
+        "tests/test_plan_sold_device_scope.py",
+        "tests/test_plan_staff_identity.py",
+        "tests/test_plan_tool_contracts.py",
+        "tests/test_plan_unit_annotations.py",
+        "tests/test_sft.py"
+      ]
+    },
+    {
+      "index": 4,
+      "process": {
+        "pid": 346425,
+        "start_ticks": 20074516,
+        "argv": []
+      },
+      "log": "/home/pineapple/Desktop/projects/zaic26/research/v43-goal/FULL_SUITE_SHARD_4.log",
+      "expected_tests": 1177,
+      "files": [
+        "tests/test_canonical.py",
+        "tests/test_metadata.py",
+        "tests/test_molab_runtime.py",
+        "tests/test_plan_auxiliary.py",
+        "tests/test_plan_colloquial_order_count.py",
+        "tests/test_plan_compact_syntax.py",
+        "tests/test_plan_electronics_mechanisms.py",
+        "tests/test_plan_engine.py",
+        "tests/test_plan_experiments.py",
+        "tests/test_plan_json_schema.py",
+        "tests/test_plan_lot_cost_provenance.py",
+        "tests/test_plan_model_identity.py",
+        "tests/test_plan_name_hints.py",
+        "tests/test_plan_order_terms.py",
+        "tests/test_plan_phone_followon.py",
+        "tests/test_plan_ranking_criteria.py",
+        "tests/test_plan_relation_builders.py",
+        "tests/test_plan_relative_month_alias.py",
+        "tests/test_plan_repair_context_v2.py",
+        "tests/test_plan_repair_scope.py",
+        "tests/test_plan_sale_averages.py",
+        "tests/test_plan_semantic_dimensions.py",
+        "tests/test_plan_sheet_roles.py",
+        "tests/test_plan_source_fact_requirements.py",
+        "tests/test_plan_source_facts.py",
+        "tests/test_plan_source_request_closure.py",
+        "tests/test_plan_top_n_output_intent.py",
+        "tests/test_plan_unit_diagnostic.py",
+        "tests/test_plan_vote.py",
+        "tests/test_score_public.py"
+      ]
+    }
+  ],
+  "normal_collection": 3460,
+  "deselected": 1,
+  "collection_sha256": "ee077078eac9e7b8a5520a7cf5301e284e2453914137c3bc1bb8b1528e740e7a",
+  "payload_before_verified": 171,
+  "supports_before_verified": 24,
+  "returncode": 0,
+  "shard_results": [
+    {
+      "index": 1,
+      "status": 0,
+      "summary": "628 passed, 33 warnings in 800.14s (0:13:20)",
+      "expected": 628,
+      "actual_passed": 628,
+      "log_sha256": "f62484502f864603e1445bda7e8098694d65efffb7597991c0fd79ad42eb7ade"
+    },
+    {
+      "index": 2,
+      "status": 0,
+      "summary": "778 passed, 156 warnings in 338.27s (0:05:38)",
+      "expected": 778,
+      "actual_passed": 778,
+      "log_sha256": "4465f7e9d36949e7195d743788b191533074f64b80f586a652dc65fa6cf0b619"
+    },
+    {
+      "index": 3,
+      "status": 0,
+      "summary": "877 passed, 58 warnings in 345.76s (0:05:45)",
+      "expected": 877,
+      "actual_passed": 877,
+      "log_sha256": "8e10a20c8b022bfc07cd7c064dbfe18e47473c926bf3d4c5ca399af2fc543e8e"
+    },
+    {
+      "index": 4,
+      "status": 0,
+      "summary": "1177 passed, 23 warnings in 284.21s (0:04:44)",
+      "expected": 1177,
+      "actual_passed": 1177,
+      "log_sha256": "ca2122c85605ab85a07e063f1b739da20c1cdbe25048f86b1a7c0481581c5ca5"
+    }
+  ],
+  "summary": "3460 passed, 1 deselected in the complete sharded suite",
+  "wall_seconds": 809.38,
+  "payload_after_verified": 171,
+  "supports_after_verified": 24
+}

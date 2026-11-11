@@ -71,7 +71,8 @@ def _valid_value(field, value):
     return False
 
 
-def validate_evidence(question, contract, *, origin=None, profile=None, names=None, as_of=None, calendar=None):
+def validate_evidence(question, contract, *, origin=None, profile=None, names=None, as_of=None, calendar=None,
+                      shift_policy=False):
     """Discard unsupported assertions and invalid code-point spans, never guess a repair."""
     result = unknown_contract(origin or (contract.get("origin", "model") if isinstance(contract, dict) else "model"))
     deterministic = _question_semantics(question, profile or {}, names=names) if isinstance(question, str) else unknown_contract()
@@ -79,7 +80,14 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     phone_proof = _phone_financial_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     device_proof = _sold_device_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     debt_proof = _debt_snapshot_count_evidence(question, names, profile or {}, as_of) if isinstance(question, str) else None
-    trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {})}
+    shift_proof = _shift_comparison_evidence(question, names, profile or {}, deterministic, shift_policy)
+    trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
+               **(shift_proof or {})}
+    if isinstance(question, str):
+        payment_pair = _ordered_payment_revenue(question, names, profile or {}, deterministic)
+        if payment_pair:
+            result["ordered_payment_plan"], payment_fields = payment_pair
+            trusted.update(payment_fields)
     result["fields"].update(trusted)
     if not isinstance(contract, dict) or not isinstance(contract.get("fields"), dict):
         return result
@@ -122,7 +130,8 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         if not valid or not spans:
             continue
         if field == "entities" and result["origin"] == "model":
-            safe = question_evidence(question, names, profile or {}, as_of=as_of, calendar=calendar)["fields"]["entities"] if names else {}
+            safe = question_evidence(question, names, profile or {}, as_of=as_of, calendar=calendar,
+                                     shift_policy=shift_policy)["fields"]["entities"] if names else {}
             if safe.get("state") != "known" or any(v not in safe["value"] for v in entry["value"]):
                 continue
         result["fields"][field] = deepcopy(entry)
@@ -131,6 +140,7 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         result["fields"][field].pop("exact", None)
         result["fields"][field].pop("sold_device_scope", None)
         result["fields"][field].pop("debt_snapshot_cutoff", None)
+        result["fields"][field].pop("shift_scope", None)
         if field == "unit":
             result["fields"][field].pop("argument", None)
             result["fields"][field].pop("exclusive_argument", None)
@@ -533,7 +543,7 @@ def _question_semantics(question, profile=None, *, names=None):
         match.start() < units[0].end() and units[0].start() < match.end()
         for pairs in names.pairs.values() for label, _ in pairs if isinstance(label, str) and label
         for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", question, re.IGNORECASE)))
-    quantity_source = ("qty" in (profile or {}).get("measures", []) and not
+    quantity_source = ("qty" in ((profile or {}).get("measures") or ()) and not
                        ((profile or {}).get("source_errors") or (profile or {}).get("unmatched_declared_sources")))
     if len(units) == 1 and not unit_list and not unit_identity_overlap and quantity_source and not negated and re.search(r"\bban(?: ra)?(?: duoc| dc)?\b", text) \
             and not re.search(r"\b(?:nhap|va|so voi|moi|tung|tru)\b", text):
@@ -665,7 +675,7 @@ def _quantity_unit_evidence(question, names, profile, base):
             or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys()
             or not isinstance(getattr(names, "staff_aliases", None), dict)
             or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))
-            or "qty" not in profile.get("measures", []) or profile.get("source_errors")
+            or "qty" not in (profile.get("measures") or ()) or profile.get("source_errors")
             or profile.get("unmatched_declared_sources") or not isinstance(domain, dict)
             or domain.get("complete") is not True
             or any(not isinstance(domain.get(key), dict) for key in ("base", "native", "declared"))):
@@ -802,7 +812,7 @@ def _delivery_order_evidence(question, names, profile, as_of):
             or not _valid_value("period", {"kind": "day", "date": as_of}):
         return unknown
     if profile.get("delivery_recorded") is not True or profile.get("deliveries_unreadable") is not False \
-            or "delivery_batches" not in profile.get("measures", []) \
+            or "delivery_batches" not in (profile.get("measures") or ()) \
             or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
         return unknown
     bindings = [(i, b) for i, b in enumerate(profile.get("source_bindings") or [])
@@ -997,7 +1007,7 @@ def _sold_device_evidence(question, names, profile, base):
         return None
     measure = "avg_unit_revenue" if shape == "average" else "qty"
     bindings = profile.get("source_bindings") or []
-    if (measure not in profile.get("measures", [])
+    if (measure not in (profile.get("measures") or ())
             or any(i >= len(bindings) or bindings[i] != binding for i, binding in scope["bindings"].items())):
         return None
     target_role = {"model": "model_line", "share": "brand"}.get(shape)
@@ -1137,6 +1147,193 @@ def _debt_snapshot_count_evidence(question, names, profile, as_of):
 
 
 
+def _shift_comparison_evidence(question, names, profile, base, approved):
+    """Prove one signed comparison of afternoon sales against morning sales."""
+    if (approved is not True or not isinstance(question, str)
+            or getattr(names, "order_hours_complete", False) is not True
+            or "shift" not in (profile.get("fields") or []) or profile.get("ticket_ledger")
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources")):
+        return None
+    text = strip_accents(question).lower()
+    if len(text) != len(question) or "\n" in text or "\r" in text or "ca chieu" not in text or "ca sang" not in text:
+        return None
+    periods_found = list(re.finditer(
+        r"(?<![\w./-])(?:(?P<label>thang\s+|th\s*|t\s*)?(?P<month>0?[1-9]|1[0-2])"
+        r"(?P<separator>\s*[/\-]\s*|\s+nam\s+)(?P<year>20[0-9]{2})|tuan\s+(?:truoc|roi))"
+        r"(?![\w./-])", text))
+    if len(periods_found) != 1:
+        return None
+    span = periods_found[0]
+    if span["month"] and span["separator"].strip() == "nam" and not span["label"]:
+        return None
+    period = ({"kind": "month", "month": f"{span['year']}-{int(span['month']):02}"}
+              if span["month"] else {"kind": "last_week"})
+    known = base["fields"]["period"]
+    if known["state"] == "known" and _period_identity(known["value"]) != period:
+        return None
+    intro = r"(?:(?:tinh|cho biet) )?"
+    measure_words = r"doanh thu|dthu|so(?: luong)? don(?: hang)?|so dh"
+    before = " ".join(text[:span.start()].split())
+    if before and not re.fullmatch(r"(?:tinh|cho biet)|" + intro + f"(?:{measure_words})(?: ca chieu)?", before):
+        return None
+    remaining = " ".join((text[:span.start()] + " " + text[span.end():]).split())
+    if not before:
+        remaining = remaining.removeprefix(",").lstrip()
+    request = re.fullmatch(
+        intro + f"(?P<measure>{measure_words})"
+        r" ca chieu (?:(?:cao hay thap|nhieu hay it) hon ca sang|hon(?: hay kem)? ca sang"
+        r"|so voi ca sang chenh|so ca sang chenh|chenh(?: so voi)? ca sang)"
+        r" (?:bao nhieu|bnhiu|may) *(?:%|phan tram)(?: (?:vay|nhi|ha|z|nhe))?\s*\??", remaining)
+    if request is None:
+        return None
+    measure = "revenue" if request["measure"] in {"doanh thu", "dthu"} else "order_count"
+    if measure not in (profile.get("measures") or []):
+        return None
+
+    from src.plan.model_identity import model_key
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+
+    bindings = profile.get("source_bindings") or []
+    if not bindings or any(not b.get("source_identities") for b in bindings):
+        return None
+    order_sources = [(i, b) for i, b in enumerate(bindings)
+                     if {"order_id", "ordered_at"} <= set((b.get("roles") or {}).values())]
+    if len(order_sources) != 1:
+        return None
+    index, source = order_sources[0]
+    # The fallback software-creation timestamp does not establish an order clock.
+    if ("created_at" in source["roles"].values() or not all(
+            isinstance(identity, dict) and all(isinstance(identity.get(k), str) and identity[k]
+                                             for k in ("identity", "declared", "extracted", "transform"))
+            for identity in source["source_identities"])):
+        return None
+    pairs = getattr(names, "pairs", {})
+    if (not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= pairs.keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)):
+        return None
+    labels = {_cn(label) if role == "customer" else label for role, entries in pairs.items()
+              for label, _ in entries if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases) for label in values if isinstance(label, str))
+    words = f" {fold(question)} "
+    if any(key and f" {key} " in words for key in map(fold, labels)):
+        return None
+    for label, _ in pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(map(re.escape, key))
+        if key and re.search(r"(?<!\w)" + literal + r"(?!\w)", question.casefold()):
+            return None
+    evidence = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    evidence.extend({"source": "semantic", "pointer": f"/source_bindings/{index}", "source_id": identity}
+                    for identity in source["source_identities"])
+
+    def entry(value):
+        return {"state": "known", "value": value, "evidence": evidence}
+
+    return {
+        "period": {**entry(period), "evidence": [{"source": "question", "start": span.start(), "end": span.end(),
+                                                 "text": question[span.start():span.end()]}]},
+        "measure": entry(measure), "grouping": entry(None), "operation": entry("pct_vs"),
+        "output": entry({"type": "percent", "output": "scalar"}),
+        "predicates": {**entry([{"field": "shift", "value": "afternoon"}]), "shift_scope": True},
+        "comparison": {**entry({"kind": "pct_vs", "where": [{"field": "shift", "value": "morning"}]}),
+                       "shift_scope": True},
+    }
+
+
+PAYMENT_PAIR_METHODS = ("tien mat", "chuyen khoan", "vi dien tu", "ghi no", "cash", "transfer",
+                        "ewallet", "cod", "debt", "ck")
+
+
+def _ordered_payment_revenue(question, names, profile, base):
+    """Prove two order-method revenue amounts and their requested output order."""
+    if (names is None or "payment_method" not in (profile.get("fields") or ())
+            or "revenue" not in (profile.get("measures") or ()) or profile.get("source_errors")
+            or profile.get("unmatched_declared_sources") or any(c in question for c in "\r\n")):
+        return None
+    text = strip_accents(question).lower()
+    if len(text) != len(question):
+        return None
+    period = base["fields"]["period"]
+    if period["state"] == "unknown" and (cue := re.search(r"\blan luot\b", text)):
+        # The general parser withholds on ordered requests. Only the whole pair below
+        # can authorize the period obtained by masking this cue.
+        masked = question[:cue.start()] + " " * len(cue[0]) + question[cue.end():]
+        period = _question_semantics(masked, profile, names=names)["fields"]["period"]
+    if period["state"] != "known" or "period" in period["value"] or len(period["evidence"]) != 1:
+        return None
+    span, = period["evidence"]
+    if span.get("source") != "question":
+        return None
+    request = " ".join((text[:span["start"]] + " " + text[span["end"]:]).split()).strip(" ,")
+    method = "(?:" + "|".join((*PAYMENT_PAIR_METHODS, "tm")) + ")"
+    sale = r"(?:cac |nhung )?{noun}(?: hang)? (?:tra|thanh toan)(?: bang)? {method}"
+    first = sale.format(noun=r"(?P<first_order>[a-z]+)", method=rf"(?P<first>{method})")
+    second = sale.format(noun=r"(?P<second_order>[a-z]+)", method=rf"(?P<second>{method})")
+    match = re.fullmatch(
+        rf"(?:(?:cho )?(?:minh|mik) hoi(?: xiu)?,? )?(?:(?P<lead>doanh thu|dthu) )?{first} "
+        rf"(?:va|voi) (?:(?:doanh thu|dthu) )?{second},? (?:moi loai|lan luot|tung ben) "
+        r"(?:(?P<tail>doanh thu|dthu) )?(?:la )?(?:bao nhieu|bnhiu|bn)(?: tien| dong)?(?: vay| nhi| nha)?[?.]?",
+        request,
+    )
+    if not match or not (match["lead"] or match["tail"]):
+        return None
+
+    from src.normalizer.vn_text import LEXICON, telex_decode
+    from src.plan.names import NameIndex, RAW
+    from src.plan.scope import _matches
+    from src.plan.semantic import _cn, _pm
+
+    if any(word != "don" and telex_decode(word) != "đơn" for word in (match["first_order"], match["second_order"])):
+        return None
+    declared = profile.get("source_bindings") or ()
+    if any(not isinstance(b.get("roles"), dict) for b in declared):
+        return None
+    bindings = [(i, b) for i, b in enumerate(declared)
+                if {"order_id", "ordered_at", "payment_method"} <= set(b["roles"].values())
+                and set(b["roles"].values()) & {"amount", "order_total", "order_gross"}]
+    if len(bindings) != 1 or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys():
+        return None
+    index, binding = bindings[0]
+    identities = binding.get("source_identities") or []
+    if not identities or not all(isinstance(identity, dict) and all(
+            isinstance(identity.get(key), str) and identity[key]
+            for key in ("declared", "extracted", "identity", "transform")) for identity in identities):
+        return None
+    recorded = names.pairs["payment_method"]
+    keys = []
+    for value in (match["first"], match["second"]):
+        key = _pm(LEXICON[value][0] if value == "tm" else value)
+        literal_keys = {mapped for label, mapped in recorded if fold(label) == value}
+        recorded_labels = {fold(label) for label, mapped in recorded if mapped == key}
+        simple_labels = {label for label in PAYMENT_PAIR_METHODS if _pm(label) == key}
+        if key not in names.pmc or not recorded_labels or recorded_labels - simple_labels or literal_keys - {key}:
+            return None
+        keys.append(key)
+    if keys[0] == keys[1]:
+        return None
+
+    literals = [(_cn(label) if role == "customer" else label, key)
+                for role, pairs in names.pairs.items() if role != "payment_method"
+                for label, key in pairs if isinstance(label, str) and label]
+    literals.extend((_cn(key), key) for key in names.ckeys)
+    literals.extend((label, label) for label in getattr(names, "staff_aliases", {}))
+    if _matches(question, "literal", NameIndex({"literal": literals}, set(), set())):
+        return None
+
+    evidence = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    evidence.extend({"source": "semantic", "pointer": f"/source_bindings/{index}", "source_id": identity}
+                    for identity in identities)
+    plan = {"type": "list", "items": [
+        {"type": "number", "measure": "revenue", "period": deepcopy(period["value"]),
+         "where": [{"field": "payment_method", "value": key}]} for key in keys]}
+    fields = {field: {"state": "known", "value": value, "evidence": evidence} for field, value in {
+        "measure": "revenue", "grouping": None, "operation": "ordered_items",
+        "output": {"type": "list", "output": "items"},
+    }.items()}
+    return plan, {**fields, "period": period}
+
+
 def counter_revenue_share_month(question):
     """One positive monthly counter-sales share of the shop's revenue."""
     if any(char in question for char in "\r\n"):
@@ -1156,7 +1353,49 @@ def counter_revenue_share_month(question):
     return None
 
 
-def question_evidence(question, names, profile, *, as_of=None, calendar=None):
+def source_plan(question, names, contract):
+    """Build a plan from a closed, deterministic question and source binding."""
+    if not contract or contract["origin"] != "deterministic":
+        return None
+    if payment_plan := contract.get("ordered_payment_plan"):
+        return payment_plan
+    fields = contract["fields"]
+    predicates = fields["predicates"]
+    comparison = fields["comparison"]
+    if predicates.get("shift_scope") is True and comparison.get("shift_scope") is True:
+        return {"type": "percent", "measure": fields["measure"]["value"],
+                "period": fields["period"]["value"], "where": predicates["value"],
+                "compare": comparison["value"]}
+    if predicates.get("exact") is True:
+        keys = ("measure", "period", "grouping", "output")
+        if not all(fields[key]["state"] == "known" for key in keys):
+            return None
+        measure, period, grouping, output = (fields[key]["value"] for key in keys)
+        plan = {"type": output["type"], "measure": measure, "period": period,
+                "where": predicates["value"]}
+        if predicates.get("debt_snapshot_cutoff"):
+            return {**plan, "by": grouping, "pick": {"output": "count"}}
+        if predicates.get("sold_device_scope") or measure in {"tradein_total", "customer_pays", "order_count"}:
+            operation = fields["operation"]["value"]
+            if operation == "aggregate":
+                return plan
+            if operation == "share" and comparison["state"] == "known":
+                return {**plan, "compare": comparison["value"]}
+            if operation == "ranking" and predicates.get("sold_device_scope"):
+                return {**plan, "by": grouping,
+                        "pick": {"output": "key", "order": "desc", "k": output["k"]}}
+    channel = getattr(names, "counter_channel", None)
+    if channel is not None and getattr(names, "counter_channel_aliases", ()):
+        month = counter_revenue_share_month(question)
+        if month:
+            return {"type": "percent", "measure": "revenue",
+                    "period": {"kind": "month", "month": month},
+                    "where": [{"field": "channel", "value": channel}],
+                    "compare": {"kind": "share"}}
+    return None
+
+
+def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False):
     result = _question_semantics(question, profile, names=names)
     quantity_unit = _quantity_unit_evidence(question, names, profile, result)
     if quantity_unit:
@@ -1176,11 +1415,20 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None):
     if debt_snapshot:
         result["fields"].update(debt_snapshot)
         return result
+    shift_comparison = _shift_comparison_evidence(question, names, profile, result, shift_policy)
+    if shift_comparison:
+        result["fields"].update(shift_comparison)
+        return result
+    payment_pair = _ordered_payment_revenue(question, names, profile, result)
+    if payment_pair:
+        result["ordered_payment_plan"], payment_fields = payment_pair
+        result["fields"].update(payment_fields)
+        return result
     # Missing sources can hide a same-name identity in another role: absence is not evidence.
     if names is None or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
         return result
     bindings = profile.get("source_bindings") or []
-    if not bindings or any(not b.get("source_identities") for b in bindings):
+    if not bindings or any(not b.get("source_identities") or not isinstance(b.get("roles"), dict) for b in bindings):
         return result
     counter_aliases = getattr(names, "counter_channel_aliases", ())
     counter_month = counter_revenue_share_month(question) if counter_aliases else None
@@ -1374,6 +1622,14 @@ def _device_filter_identities(filters):
     return result
 
 
+def _shift_operand(filters, value):
+    if len(filters or ()) != 1:
+        return False
+    predicate = filters[0]
+    return predicate.get("field") == "shift" and (predicate.get("op", "eq"), predicate.get("value")) in (
+        ("eq", value), ("in", [value]))
+
+
 def check_intent(plan, contract, *, as_of=None, calendar=None):
     findings = []
     device_scope = contract.get("fields", {}).get("predicates", {}).get("sold_device_scope")
@@ -1409,7 +1665,11 @@ def check_intent(plan, contract, *, as_of=None, calendar=None):
                 expected_filters, actual_filters = filter_keys(expected), filter_keys(actual)
                 matches = expected_filters <= actual_filters
                 scope = {}
-                if entry.get("exact") is True:
+                if entry.get("shift_scope") is True:
+                    matches = (_shift_operand(actual, "afternoon")
+                               and not any(leaf.get(key) for key in ("args", "having", "pick")))
+                    scope = {"exact": True}
+                elif entry.get("exact") is True:
                     equivalent = device_scope.get("equivalent_where") if device_scope else None
                     same = expected_filters == actual_filters or equivalent is not None and filter_keys(equivalent) == actual_filters
                     matches = (same and not leaf.get("args")
@@ -1458,8 +1718,12 @@ def check_intent(plan, contract, *, as_of=None, calendar=None):
                 # An omitted denominator denotes the complete population in the executor.
                 actual = {**actual, **{k: actual.get(k) or [] for k in ("where", "denom_where") if k in expected}}
             if field == "comparison":
-                matches = all(filter_keys(actual.get(k)) == filter_keys(v) if k in {"where", "denom_where"}
-                              else actual.get(k) == v for k, v in expected.items())
+                if entry.get("shift_scope") is True:
+                    matches = (set(actual) == {"kind", "where"} and actual["kind"] == "pct_vs"
+                               and _shift_operand(actual["where"], "morning"))
+                else:
+                    matches = all(filter_keys(actual.get(k)) == filter_keys(v) if k in {"where", "denom_where"}
+                                  else actual.get(k) == v for k, v in expected.items())
             elif field == "period":
                 matches = _period_matches(expected, actual, leaf, as_of, calendar)
             elif field == "measure":

@@ -7,6 +7,8 @@ import zlib
 from dataclasses import dataclass
 from pathlib import Path
 
+from duckdb import Error as DuckDBError
+
 from src.agent.answers import coerce_answer
 from src.agent.grounding import Grounder
 from src.agent.runner import question_category
@@ -14,7 +16,7 @@ from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
 from src.plan.examples import ExamplePool
-from src.plan.intent import check_intent, extraction_messages, question_evidence, unknown_contract, validate_evidence, walk_plans
+from src.plan.intent import check_intent, extraction_messages, question_evidence, source_plan, unknown_contract, validate_evidence, walk_plans
 from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
 from src.plan.names import NameIndex
 from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message, repair_context_message, repair_diagnostic
@@ -125,7 +127,8 @@ class PlanPipeline:
         sem, names = self._sem_names(q["business_id"])
         if not (cfg.intent_checks or cfg.retrieval == "intent") or not enabled_measures(self.rulebook, sem.profile):
             return None, None
-        deterministic = question_evidence(q["question"], names, sem.profile, as_of=q["as_of_date"], calendar=self.cal)
+        deterministic = question_evidence(q["question"], names, sem.profile, as_of=q["as_of_date"], calendar=self.cal,
+                                          shift_policy="pct_vs" in self.comparisons)
         if cfg.intent_source == "deterministic" or sem.status != "ok":
             return deterministic, None
         fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
@@ -145,7 +148,8 @@ class PlanPipeline:
                 raise ValueError("intent extraction cut off")
             raw = extract_plan(reply["content"], structured_output=True)
             contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names,
-                                         as_of=q["as_of_date"], calendar=self.cal)
+                                         as_of=q["as_of_date"], calendar=self.cal,
+                                         shift_policy="pct_vs" in self.comparisons)
             # Entity roles can only come from the independently bound source slice.
             contract["fields"]["entities"] = deterministic["fields"]["entities"]
             return contract, telemetry
@@ -172,7 +176,7 @@ class PlanPipeline:
         if intent is None and (cfg.intent_checks or cfg.retrieval == "intent"):
             intent, rec["intent_extraction"] = self._intent(q, cfg)
         deterministic_intent = question_evidence(q["question"], names, sem.profile,
-            as_of=q["as_of_date"], calendar=self.cal) if cfg.intent_checks else None
+            as_of=q["as_of_date"], calendar=self.cal, shift_policy="pct_vs" in self.comparisons) if cfg.intent_checks else None
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
@@ -404,23 +408,62 @@ class PlanPipeline:
                                  "error": f"{type(error).__name__}: {error}"})
         return certificates
 
+    def _execute_source_plan(self, q, cfg, intent, certificates):
+        sem, names = self._sem_names(q["business_id"])
+        if sem.status != "ok":
+            return None
+        plan = source_plan(q["question"], names, intent)
+        if plan is None:
+            return None
+        facts = {predicate["field"] for _, leaf in walk_plans(plan) for predicate in leaf.get("where", ())}
+        verified_facts = facts & {"channel", "payment_method"}
+        if any(c.get("decision") != "present" or c.get("fact") not in verified_facts for c in certificates):
+            return None
+        result = {"plan": plan, "sql": []}
+        try:
+            enabled = surface_measures(enabled_measures(self.rulebook, sem.profile), sem.profile, cfg.extended_tools)
+            fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
+            validate(plan, enabled, self.comparisons, fields=fields)
+            validate_surface(plan, cfg.extended_tools, profile=sem.profile)
+            findings = check_intent(plan, intent, as_of=q["as_of_date"], calendar=self.cal)
+            if any(f["state"] == "contradiction" for f in findings):
+                raise ExecError("source plan contradicts the question contract")
+            if check_scope(plan, q["question"], names, deterministic_intent=intent):
+                raise ExecError("source plan contradicts the original scope")
+            answer = evaluate(plan, sem, names, q["as_of_date"], self.cal, result["sql"])
+            if answer["type"] != plan["type"]:
+                raise ExecError("source plan returned a different answer type")
+            if answer["type"] == "list":
+                expected_length = len(plan["items"]) if "items" in plan else plan["pick"]["k"]
+                if len(answer["answer"]) != expected_length:
+                    raise ExecError("source plan returned a different number of list entries")
+            result["answer"] = answer
+        except (*REPAIRABLE, DuckDBError) as error:
+            result["error"] = _err(error)
+        return result
+
     def solve(self, q: dict, cfg: PlanConfig, enc: dict, n_samples: int, temperature2: float) -> dict:
         t0 = time.time()
         certificates = self._source_preflight(q) if cfg.source_fact_checks else []
-        intent, extraction, cands, samples = None, None, [], []
+        intent, extraction, cands, samples, direct = None, None, [], [], None
         if any(c.get("decision") == "absent" for c in certificates):
             pred, reason = {"type": "unanswerable"}, "source_verified"
         else:
             intent, extraction = self._intent(q, cfg)
-            cands = self.candidates(q)
-            for i in range(n_samples):
-                samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
-                if cfg.early_stop and n_samples == 3 and len(samples) == 2:
-                    # With no answer yet, one remaining sample cannot meet the two-answer quorum.
-                    if not any(s.get("answer") is not None for s in samples) or \
-                            decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
-                        break
-            pred, reason = decide(samples, self.semantic(q["business_id"]).status)
+            if cfg.source_fact_checks and cfg.intent_checks and cfg.intent_source == "deterministic":
+                direct = self._execute_source_plan(q, cfg, intent, certificates)
+            if direct and "answer" in direct:
+                pred, reason = direct["answer"], "source_plan"
+            else:
+                cands = self.candidates(q)
+                for i in range(n_samples):
+                    samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
+                    if cfg.early_stop and n_samples == 3 and len(samples) == 2:
+                        # With no answer yet, one remaining sample cannot meet the two-answer quorum.
+                        if not any(s.get("answer") is not None for s in samples) or \
+                                decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
+                            break
+                pred, reason = decide(samples, self.semantic(q["business_id"]).status)
         features = {
             "exec_failure": pred is None and reason in ("all_failed", "norm_fail"),
             "invalid": False,
@@ -446,5 +489,6 @@ class PlanPipeline:
             "intent": intent,
             "intent_extraction": extraction,
             "source_fact_certificates": certificates,
+            **({"source_plan": direct} if direct is not None else {}),
             "latency_s": round(time.time() - t0, 2),
         }

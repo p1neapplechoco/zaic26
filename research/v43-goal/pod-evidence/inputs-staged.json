@@ -1,0 +1,33 @@
+{
+  "root": "/marimo/zaic26-v43",
+  "byte_source": "/marimo/zaic26-v34",
+  "raw_freeze_sha256": "2953d652aa38403cad5f7aa5eaea78bf54f8bdba6e2af490f28993b898279bff",
+  "raw_files": {
+    "public_test": 97,
+    "train": 162
+  },
+  "prepared_files": {
+    "public": 56,
+    "dev": 80
+  },
+  "prepared_preflight_source_sha256": {
+    "public": "6eeb6f1857f32c40e021c6baf8a592bb79576a1aff3ccce6ba199296ea28d0df",
+    "dev": "8c274b095b8b38ea461b27e1cc61dc53711e26564110a233012d380822115972"
+  },
+  "runner_helpers": {
+    "candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "candidate_dev.py": "84c0f20b9fda3c231e7f8f11928a03e6d8b10abee3c1e01287e3117676917a82",
+    "full_public.py": "b81c4e63c94d69e9e40d2a1b316a7e9c0beb840888e9776942c0909c0d90aa0d",
+    "runner_readiness.py": "78b53a9623654933e8e342c1853e6f84c03777abd202d306b797198fab9a72aa",
+    "prepare_candidate.py": "aca5db6b29a3229078eec4499b8fdee82a6768d23d0af11e6c90c61522544cba",
+    "raw-input-freeze.json": "2953d652aa38403cad5f7aa5eaea78bf54f8bdba6e2af490f28993b898279bff",
+    "config-pilot/selection.json": "f1712828ff4768ca243eb303fa8b36dcb98f738fd91943526240e5f58881114e"
+  },
+  "total_bytes_verified": 688607397,
+  "copies_independent": true,
+  "public_answers_in_runtime": false,
+  "label_contents_decoded": 0,
+  "source_installed": false,
+  "model_inference_started": false,
+  "wall_seconds": 1.84
+}

@@ -1,0 +1,11 @@
+# V43 source replay
+
+The revised V43 executes closed device, debt, finance, counter-sales, shift, and ordered-payment requests through the existing query engine. It falls back to model planning when the source or the question leaves a required argument unresolved. The revised intent code also handles nullable source metadata and distinguishes wallet payment from a return cause.
+
+The blind replay screened all **1,000** public questions using 97 verified raw files and 56 verified prepared files. It produced **43** answers with zero model calls, preserving all 42 answers from the previous revision. All 43 matched the user’s reference after the replay. On those questions, V34 had 30 correct answers, four wrong answers, and nine abstentions. The change adds **17 net points** on the same cases. Fresh inference is required for the other 957 questions. [Blind replay](BLIND_SOURCE_REPLAY.json) · [Reference comparison](V34_REFERENCE_COMPARISON.json)
+
+The previous revision’s full suite found an exception when a source profile supplied a null field list. The revised source passed 177 focused tests, including the failing case and nullable payment metadata controls. A broader run passed 340 tests across the affected intent and executor paths. [Previous full suite](superseded-e926e0aca63d/FULL_SUITE_VERIFICATION.json) · [Focused revision check](FOCUSED_REVISION_VERIFICATION.json)
+
+The preceding revision independently reproduced the sole wrong TRAIN answer from V38. Its integrated pipeline returned **52,063,500 VND for COD** and **432,338,000 VND for cash** in the requested order, using a scratch rebuild with matching source fingerprints and metadata. A fresh 32-question run is needed for a new TRAIN score. [TRAIN source check](superseded-e926e0aca63d/PEER_SOURCE_PLAN_REVIEW.json)
+
+The complete revised suite passed **3,460 tests**, with one slow test deselected. Four shards covered the normal test collection exactly once and verified all 171 payload and 24 supporting file hashes before and after. The revised source and both input preflights are verified on Molab. V43 has no fresh inference score. V38 achieved the requested 0.900 target. [Full-suite receipt](FULL_SUITE_VERIFICATION.json) · [Molab input verification](pod-evidence/OFFLINE_PREFLIGHT_VERIFICATION.json)
