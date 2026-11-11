@@ -1,0 +1,39 @@
+{
+  "status": "PASS_preparation_only_actual_terminal_audit_pending",
+  "version": "v2",
+  "v1_checker_and_all_v1_proofs_preserved": true,
+  "tests": {
+    "passed": 40,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "report": "tests.xml",
+    "command": ".venv/bin/python -B -m pytest -q -o addopts= -p no:cacheprovider research/goal096/runs/v52/public-terminal-review/v2/test_verify_terminal.py --junitxml=research/goal096/runs/v52/public-terminal-review/v2/tests.xml"
+  },
+  "metadata_witness": {
+    "before_sha256": "4058b1237ae0828db9edd66f050442a8c140361cdd3f2d194c93517d5bf37f2f",
+    "preflight_sha256": "e2e806838ca5008ea70ed6d466207534abcd203a23be4f12c139eb78427c1e21",
+    "native_reuse_sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580",
+    "source_inputs": 96,
+    "separately_fixed_questions": 1,
+    "total_raw_inventory": 97,
+    "source_input_hash_sets_equal": true,
+    "source": 59,
+    "prepared": 56,
+    "contexts": 14
+  },
+  "targeted_fictional_controls": [
+    "96plus_separate_question_PASS",
+    "95plus_question_FAIL",
+    "97including_question_duplicate_FAIL",
+    "96including_question_FAIL",
+    "changed_question_pin_FAIL",
+    "native_source_hash_drift_FAIL"
+  ],
+  "dependency_pins_verified": 8,
+  "actual_terminal_audit_executed": false,
+  "score_computed": false,
+  "official_question_record_reference_bodies_read": false,
+  "network_model_remote_calls": 0,
+  "existing_green_suites_restarted": false
+}

@@ -13,46 +13,50 @@
   "next_evaluation": "Finish frozen V52 full public1000; verify source and complete attempt ledger before independent unchanged official scoring; retain V45 selection until complete result.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V52_full_public1000_running_V45_selected0.931",
-  "updated_utc": "2026-11-11T23:43:02.358731+00:00",
+  "updated_utc": "2026-11-11T23:56:23.935314+00:00",
   "latest_verified_evaluation_checkpoint": {
     "status": "checkpoint_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
-    "completed_cases": 261,
+    "completed_cases": 537,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "snapshot_id": "cb53b290c0f14504b4523a3f7eff018e",
     "terminal_complete": false,
     "process_exited": false,
-    "archive_sha256": "ec7262bb1ea1288316d03c40a0be5444279dd0036f682a0de00bc149b956c520",
-    "archive_bytes": 1177444,
-    "verified_unix": 1794440499.0885577,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/b8c4daa4b24c4e96823506583b2f6de2",
-    "pruned_extract_ids": [],
-    "updated_unix": 1794440499.0918047
+    "archive_sha256": "0fc3f8b850c0c8da544d33f0c2d7e1594169080138a084b34032552d25470eb2",
+    "archive_bytes": 2281464,
+    "verified_unix": 1794441367.2953126,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/cb53b290c0f14504b4523a3f7eff018e",
+    "pruned_extract_ids": [
+      "89b21e56ea9b454ea5ccc2e963144799"
+    ],
+    "updated_unix": 1794441367.3150032
   },
   "hf_checkpoint": {
-    "revision": "20107d7c5f37d4b8fd5dbad6b0f1887573aff4de",
-    "prefix": "experiments/goal096/2026-11-11/v52-dev88-terminal-36ad6ac80fe9",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/20107d7c5f37d4b8fd5dbad6b0f1887573aff4de/experiments/goal096/2026-11-11/v52-dev88-terminal-36ad6ac80fe9",
-    "file_count": 43,
-    "bytes": 1738768,
-    "completed_utc": "2026-11-11T23:35:53.522328+00:00"
+    "revision": "0fc131c598685f4979833a4c02cd5c533f9b921b",
+    "prefix": "experiments/goal096/2026-11-11/v52-public-live-b969d77468c8",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0fc131c598685f4979833a4c02cd5c533f9b921b/experiments/goal096/2026-11-11/v52-public-live-b969d77468c8",
+    "file_count": 42,
+    "bytes": 1834675,
+    "completed_utc": "2026-11-11T23:55:20.775136+00:00"
   },
   "automatic_backup": {
     "status": "checkpoint_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
-    "completed_cases": 261,
+    "completed_cases": 537,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "snapshot_id": "b8c4daa4b24c4e96823506583b2f6de2",
+    "snapshot_id": "cb53b290c0f14504b4523a3f7eff018e",
     "terminal_complete": false,
     "process_exited": false,
-    "archive_sha256": "ec7262bb1ea1288316d03c40a0be5444279dd0036f682a0de00bc149b956c520",
-    "archive_bytes": 1177444,
-    "verified_unix": 1794440499.0885577,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/b8c4daa4b24c4e96823506583b2f6de2",
-    "pruned_extract_ids": [],
-    "updated_unix": 1794440499.0918047
+    "archive_sha256": "0fc3f8b850c0c8da544d33f0c2d7e1594169080138a084b34032552d25470eb2",
+    "archive_bytes": 2281464,
+    "verified_unix": 1794441367.2953126,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/cb53b290c0f14504b4523a3f7eff018e",
+    "pruned_extract_ids": [
+      "89b21e56ea9b454ea5ccc2e963144799"
+    ],
+    "updated_unix": 1794441367.3150032
   },
   "candidate": {
     "candidate": "V45",
@@ -991,7 +995,6 @@
     "archive_sha256": "f172b105b3e5ebd8a3e65053c0fbe3c87ac7e9c71457e246aa5337d0c5a6a737",
     "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
     "intent_commit": "1a5f3658a8e7b56042dfea892c1e872298130dc4",
-    "model_calls": 88,
     "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
     "payload_files": 222,
     "production_changes": [
@@ -1025,7 +1028,9 @@
       "decision": "no full-public promotion; repair response protocol"
     },
     "lookup_or_date_domain_production_changes": false,
-    "next_protocol_worktree": "outputs/worktrees/v52-intent-protocol"
+    "next_protocol_worktree": "outputs/worktrees/v52-intent-protocol",
+    "intent_extraction_calls": 88,
+    "total_generation_call_count": "see pinned terminal checkpoint telemetry"
   },
   "V52_candidate": {
     "status": "full_public_inference_running_unpromoted",
@@ -1149,7 +1154,10 @@
       "expected_questions": 1000,
       "PA": null,
       "independent_score_pending": true,
-      "prepared_reuse_proof_sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580"
+      "prepared_reuse_proof_sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580",
+      "HF_live_receipt": "research/goal096/HF_V52_PUBLIC_LIVE_UPLOAD_RECEIPT.json",
+      "terminal_verifier_sha256": "54c94294463df4c220b9510c8e4927f6832679828f651382151490f4784141e2",
+      "terminal_verifier_controls": 40
     },
     "HF_receipt": "research/goal096/HF_V52_DEV88_UPLOAD_RECEIPT.json"
   }

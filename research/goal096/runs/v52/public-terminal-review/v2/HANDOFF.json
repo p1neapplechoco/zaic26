@@ -1,0 +1,91 @@
+{
+  "status": "prepared_not_executed_on_running_experiment",
+  "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+  "exact_pins": {
+    "RUN_ID": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "CORE": "26fb38c408392031b542ae30b797e6628abc51c9da02181cb9b5d54b28a51968",
+    "IDENTITY": "136557cc1e66172ef79e6354a0500ef714d1c1926d355e6f155393a024f53468",
+    "HELPERS": "edb853518df83f325896f1eadfac230d815d114618860c95559274261ed8528a",
+    "SNAPSHOT": "a3a8016e7e0c3ad572dc517103bc5c9116e7d69464ef5bded5078780fbb7acd2",
+    "RUNNER": "797915e6e467334ddce93229644851c50f3bd156c6e363debb567640ac55a41f",
+    "GUARD": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "READINESS": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+    "FREEZE": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+    "CONFIG": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+    "CORPUS": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "SCORER": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+    "EVALUATOR": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "manifest_sha256": "0a2a02dc02471d382e7203aa213aadaed1a41d024e8588de7ef5ba00d898fb10",
+    "launch_sha256": "ac7cd22262ba613509b2bdbe0519f3eb33ff32c5d675bd9a59a9fe657662e27b",
+    "preflight_sha256": "e2e806838ca5008ea70ed6d466207534abcd203a23be4f12c139eb78427c1e21",
+    "before_sha256": "4058b1237ae0828db9edd66f050442a8c140361cdd3f2d194c93517d5bf37f2f",
+    "questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "protected_reference_pins": {
+      "/marimo/zaic26-v48/submissions/public_test_answers_double_checked/leaderboard-result.json": "a1da4ba3a83aa474da5cff7dbb6da819761f426743e31e22d82da24af6535c45",
+      "/marimo/zaic26-v48/submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3"
+    },
+    "NATIVE_REUSE_SHA": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580"
+  },
+  "postterminal_verifier_argv_template": [
+    "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "-B",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/verify_terminal.py",
+    "--checkpoint",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/TERMINAL_SNAPSHOT_ID",
+    "--frozen-root",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v52-test-fixed",
+    "--extracted",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files",
+    "--output",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/terminal-provenance.json"
+  ],
+  "unchanged_official_score_argv_only_after_terminal_provenance_PASS_and_local_reference_pin_check": [
+    "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "-B",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v52-test-fixed/scripts/score_public.py",
+    "--pred",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/submission.jsonl",
+    "--reference",
+    "/home/pineapple/Desktop/projects/zaic26/submissions/public_test_answers_double_checked/submission.jsonl",
+    "--questions",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/questions.jsonl",
+    "--scope",
+    "all",
+    "--out",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-terminal-review/v2/independent-official-score.json"
+  ],
+  "checks": [
+    "Receipt terminal_complete/process_exited strictly true, completed/total exactly 1000; reject before archive body reads otherwise.",
+    "Archive hash/size, exact16 regular members, immutable v2 identity/core/helper/snapshot and exact TRAIN guard bytes.",
+    "Manifest also terminal/exited1000, original PID46925/PGID46925/start3745098, zero trimmed journal bytes.",
+    "Pinned questions1000 unique/14 businesses/order; strict full history identities/contamination/terminal replacement/retry budget/preparation provenance; no remaining infrastructure failures.",
+    "Canonical order/content exactly match terminal journal; submission exactly derives from those records.",
+    "Launch/manifest/preflight/before byte pins; base model/revision, config, workers32/server48; entire frozen before/after equality and oracle+receipt pins.",
+    "Full local frozen payload hashes and exact59 source inventory; 56 prepared/14 context/96 source-input metadata entries, plus separately fixed questions for total97.",
+    "R0 corpus5062c5f... bound through manifest/freeze/fixed; launch238 R0 rows, zero new QA or optimizer updates.",
+    "Unchanged generic scorer dd1baae... and evaluator957c99...; no scoring import or call by this verifier.",
+    "Metrics actual attempt maximum<=3, config/cap/workers/counters/hashes; evaluation scope all/reference_n=evaluated_n=n=1000, zero missing/ignored questions.",
+    "Required native reuse metadata SHA2d7aeefa...: identical96 source-input hash map, source/prepared/context fingerprints/root; separate fixed questions hashb33 reconstructs exact97 total inventory."
+  ],
+  "before_running_generic_score": [
+    "Use only a completed observer checkpoint and fresh extracted/output paths. The current partial experiment has not been audited.",
+    "Require terminal-provenance.json status PASS_terminal_provenance; retain its checker/archive/receipt/terminal file hashes.",
+    "Ensure local authorized reference SHA39928db3... and adjacent receipt SHAa1da4ba3... match exact protected_reference_pins above before the unchanged CLI runs.",
+    "Use the durable verified submission/questions copies. Do not remap the frozen V45 independent grader."
+  ],
+  "limitations": [
+    "No OS exit-code field exists in observer artifacts; process exit/absence plus complete consistent final artifacts is checked.",
+    "No fresh remote/prepared/raw observation; relies on exact immutable launch/preflight and frozen before/after provenance, plus local capsule byte verification.",
+    "The independent verifier reads terminal evaluation metadata but computes no score. Per-question evaluation reference-bearing bytes stay opaque; original reference files are never opened.",
+    "Provenance hashes do not authenticate against a malicious writer or prove actual model computation."
+  ],
+  "authorization_preserved": "No production/metric/evaluator/config/observer edits, remote/model/network/authentication calls, running record/question/reference body reads, scoring or full-suite restart during preparation.",
+  "version": "v2",
+  "supersedes_v1_checker_sha256": "625c22707e1095afc687318e7d089938512c7d502780743e8631d4b7e118a7d5",
+  "correction": "Runner source_inputs has96 raw/rulebook/calendar entries. questions.jsonl is separately fixed at b33; combined native inventory97. v1 checker/proofs preserved unchanged.",
+  "required_native_metadata": {
+    "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-native/PUBLIC_PREPARATION_REUSE_VERIFICATION.json",
+    "sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580",
+    "bytes": 61695
+  }
+}
