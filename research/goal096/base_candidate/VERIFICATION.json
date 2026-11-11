@@ -1,0 +1,32 @@
+{
+  "status": "research_builder_and_source_replay_CPU_controls_verified_final_V50_archive_handed_off",
+  "tests": {
+    "passed": 17,
+    "failed": 0,
+    "errors": 0,
+    "wall_seconds": 0.899,
+    "junit_sha256": "78ac40064d90edb9a557eee29f304ac0e4ab2d468a80979514f6fba0c5958b32"
+  },
+  "preparation_capsule_unchanged": true,
+  "final_source_freeze_sha256": "064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0",
+  "final_archive_sha256": "a410f02140e5ce5f4c6b459abfec1a8bff1ac900be422348ff5c204d4ea52bff",
+  "final_archive_bytes": 551424,
+  "final_archive_members": 229,
+  "source_files": 58,
+  "test_files": 128,
+  "fixtures": 1,
+  "matched_full_source_tests": 4022,
+  "actual_native_context_builds_by_author": 0,
+  "source94_input_inventory_check_by_author": true,
+  "actual_model_or_network_or_remote_or_GPU_calls_by_author": 0,
+  "root_owned_native94_typed_matches": 94,
+  "root_owned_native14_preparation_source_match": true,
+  "public_PA_measured_by_author": false,
+  "files": {
+    "test_builder.py": "1ba0c74ab6fca0022604c0401fa88b7588e176d8382c66a131b7e4652e34bee7",
+    "candidate_guard.py": "2ba8b61717f68126c02e72a8e4ef2736ac9690cbf4d3db94a7075602a01d5710",
+    "build_release.py": "369c9229a312450d8d77c96975ac877c11f49070cadc83a7d5f02ae5f1a78e2c",
+    "test_reference_replay.py": "5dd2561c7dfdbd1466edcb9dcbc1291d0f870d9aa9446bf602ba973a8b862c40",
+    "reference_replay.py": "1e322d7d8e3c9cfdbac428aa3cfda1a109582304978e90e29cb3e213e5d547b3"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "status": "external_strict_terminal_checker_CPU_verified_actual_terminal_pending",
+  "results": {
+    "strict-red": {
+      "tests": 18,
+      "failures": 18,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 0,
+      "seconds": 1.219,
+      "log_sha256": "07fec680d735a0ca644a4469e8b979bb222719f2a7829d3ab5a2270043082f95",
+      "junit_sha256": "017373d32a08e7de27018e9704505c4e47931434cb764f6e162529d46c892af5"
+    },
+    "strict-green": {
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 18,
+      "seconds": 1.368,
+      "log_sha256": "a69c4ed88d752c3f62cb0015f7b0bf25b0d86da60c2db67376cb2fb41b6a9555",
+      "junit_sha256": "9bd1e167e4bbf53c3a208ee58cad640626b27c19452b3dda7388a7b53c73dbbb"
+    }
+  },
+  "independent_reviewer_tests_passed": 18,
+  "files": {
+    "research/goal096/base_candidate/strict_terminal.py": "5eb32b734a1ee8064c00fb8a171ce5a181a735bf21138072df697918a95de4c7",
+    "research/goal096/base_candidate/test_strict_terminal.py": "efc049ca9e5d70d0dcf8b3ed202088898624ebb08c5accef4d683640aa489174",
+    "research/goal096/base_candidate/STRICT_TERMINAL.md": "b38578554b88287043e20fd21f3fb642650ec67cd50eaef2de7d710887c122d4",
+    "research/goal096/runs/v50-release-review/STRICT_CHECKER_REVIEW.md": "cb456ceccca185ac65dfcd98d8cb6db32f531559d0ee326e0838bb67428b4c09"
+  },
+  "frozen_source_freeze_sha256": "064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0",
+  "actual_run_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
+  "actual_live_records_inspected": false,
+  "owner_reference_contents_parsed": false,
+  "PA_computed": false,
+  "frozen_release_edited": false,
+  "model_calls": 0,
+  "network_calls": 0,
+  "GPU_calls": 0,
+  "acceptance_requires": [
+    "strict_terminal_backup",
+    "this_checker_same_reviewed_terminal_pins",
+    "existing_frozen_independent_grader"
+  ]
+}

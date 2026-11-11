@@ -77,3 +77,20 @@ The latest essential checkpoint is revision `7fc5f0bd31a3db493005113e01baf1ff6fd
 trace archive, negative result, coverage diagnosis and3974-pass test proof.
 The trained weights remain in revision `63c42a572b6f1cf5a8d2b180fc771e565dbca339`;
 they are preserved for audit and are not selected for deployment or public scoring.
+
+V50 is running the full1,000-question public evaluation with the base model,
+R0-238 demonstrations and unchanged configuration29f198. Frozen source
+`064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0`
+contains the4022-pass source and test proof. Native preparation covers14 public
+businesses; source-only replay preserves all94 certified outputs. No V50 PA
+is measured yet. Source fix commit `e814e8d` is pushed.
+
+`HF_V50_SOURCE_LAUNCH_UPLOAD_RECEIPT.json` pins55 files (2,017,812 bytes),
+all independently downloaded and SHA256-verified at revision
+`0cef713b22b8a3e425a0e309184005933bb5f815`. It preserves the release, launch,
+native/test evidence and isolated projection audit. The reused journal loader
+is permissive about replacement rows, so accepting V50 additionally requires
+the external strict terminal checker, strict verified backup and independent
+grader to pass against the same terminal pins. ObserverV2 corrects a legacy
+receipt-field check and mirrors progress every90seconds; inference was not
+restarted. V45 remains selected at0.931 until a complete verified result wins.

@@ -10,11 +10,54 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Diagnose rejected94-pair regression and improve supervision/general pipeline mechanisms before another frozen experiment",
+  "next_evaluation": "Finish fresh1000 V50; require strict terminal journal/canonical verification, verified terminal backup and frozen independent scoring before accepting PA",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "real_LoRA20_rejected_paired94_regression_generic_fixes_full_suite_green",
-  "updated_utc": "2026-11-11T17:42:43.406110+00:00",
-  "running_evaluation": null,
+  "status": "V50_full_public_running_with_verified_periodic_backups",
+  "updated_utc": "2026-11-11T18:53:08.084372+00:00",
+  "running_evaluation": {
+    "pid": 56590,
+    "pgid": 56590,
+    "start_ticks": 2019595,
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "-B",
+      "/marimo/zaic26-v50/research/v50-goal/full_public.py",
+      "--root",
+      "/marimo/zaic26-v50",
+      "--parent",
+      "/marimo/zaic26-v48",
+      "--work",
+      "/marimo/zaic26-v50/local/v50-goal/public",
+      "--out",
+      "/marimo/zaic26-v50/outputs/v50-goal/full-public-v50",
+      "--workers",
+      "32",
+      "--server-max-num-seqs",
+      "48",
+      "--infra-retries",
+      "2"
+    ],
+    "started_utc": "2026-11-11T18:40:12.033360+00:00",
+    "source_freeze_sha256": "064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0",
+    "archive_sha256": "a410f02140e5ce5f4c6b459abfec1a8bff1ac900be422348ff5c204d4ea52bff",
+    "preflight_sha256": "f75dbeec0d22de79bb641d150916547f06523d0d55102158515481a92616fb8c",
+    "model_alias": "gemma-43c9d014b231-43c9d014b231",
+    "model_root": "google/gemma-4-12B-it",
+    "base_parent": null,
+    "base_alias_only": true,
+    "rejected_adapter_used": false,
+    "full_source_tests_passed": 4022,
+    "native_source94_typed_matches": 94,
+    "GPU_inference_service_used": true,
+    "optimizer_steps": 0,
+    "fresh_public_accuracy_measured": false,
+    "strict_terminal_journal_and_independent_score_required": true,
+    "candidate": "V50_base_R0_238",
+    "run_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
+    "manifest_sha256": "7104b67e235ffab759071f1ef30358d4026187bfb4e2174285ed9ea1ab600744",
+    "output": "/marimo/zaic26-v50/outputs/v50-goal/full-public-v50",
+    "public_PA_measured": false
+  },
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
     "study_id": "6c51e40867372646f3ab9dc918e530b18cc1365c326bec5587f5f0820dd4c0eb",
@@ -26,18 +69,28 @@
     "updated_unix": 1794412859.7289364
   },
   "hf_checkpoint": {
-    "revision": "7fc5f0bd31a3db493005113e01baf1ff6fde943f",
-    "prefix": "experiments/goal096/2026-11-12/rejected-pair-greenfixes-5c1812eb7e16",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7fc5f0bd31a3db493005113e01baf1ff6fde943f/experiments/goal096/2026-11-12/rejected-pair-greenfixes-5c1812eb7e16",
-    "file_count": 67,
-    "bytes": 1973398,
-    "completed_utc": "2026-11-11T17:41:26.858868+00:00"
+    "revision": "0cef713b22b8a3e425a0e309184005933bb5f815",
+    "prefix": "experiments/goal096/2026-11-12/v50-base-source-and-launch-656062b8858b",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0cef713b22b8a3e425a0e309184005933bb5f815/experiments/goal096/2026-11-12/v50-base-source-and-launch-656062b8858b",
+    "file_count": 55,
+    "bytes": 2017812,
+    "completed_utc": "2026-11-11T18:50:55.093717+00:00"
   },
   "automatic_backup": {
-    "status": "terminal_backup_verified",
+    "status": "checkpoint_verified",
+    "study_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
+    "completed_cases": 306,
+    "total_cases": 1000,
+    "consecutive_failures": 0,
+    "latest_checkpoint": "research/goal096/runs/v50/checkpoints-v2/checkpoints/efad463465b74186bab7f49d9c7f16ef",
+    "snapshot_id": "efad463465b74186bab7f49d9c7f16ef",
+    "process_exited": false,
+    "terminal_complete": false,
+    "updated_unix": 1794423142.958913,
     "interval_seconds": 90,
-    "launch_receipt": "research/goal096/runs/v48/watcher-launch.json",
-    "status_file": "research/goal096/runs/v48/WATCH_STATE.json"
+    "observer_version": 2,
+    "watcher_status_file": "research/goal096/runs/v50/checkpoints-v2/WATCH_STATE.json",
+    "original_observer_failure": "Legacy launch predicate; preserved and replaced without restarting inference"
   },
   "candidate": {
     "candidate": "V45",
@@ -196,18 +249,18 @@
     "service_pid": 7628
   },
   "latest_code_validation": {
-    "candidate": "SEM37_cohort_and_request_contracts_no_new_automatic_weekday_month",
+    "candidate": "V50_SEM37_MTD_request_contract",
     "source_files_verified": 58,
-    "test_files_verified": 127,
-    "passed": 3974,
+    "test_files_verified": 128,
+    "fixture_files_verified": 1,
+    "passed": 4022,
     "skipped": 8,
     "deselected": 1,
     "failures": 0,
     "errors": 0,
-    "wall_seconds": 2357.85,
-    "log_sha256": "a1b18017b97d92ede50775a69e4f9ac4b99d24f936881bfcad5fbebd4458dbb6",
-    "junit_sha256": "b022fcbd290fd5025bad2d54ea3ead6b8e163c78ff88fd67055ab6e8e9a01dc5",
-    "code_commit": "d0fc6ea"
+    "wall_seconds": 1368.07,
+    "code_commit": "e814e8d",
+    "verification": "research/goal096/V50_SOURCE_VERIFICATION.json"
   },
   "synthetic_RAG_pilot": {
     "R0": {
@@ -501,5 +554,48 @@
       "adapter": 114.936
     },
     "paired94_HF_receipt": "research/goal096/HF_REJECTED_PAIR_GREENFIXES_UPLOAD_RECEIPT.json"
+  },
+  "pending_source_candidate": {
+    "candidate": "V50",
+    "model": "google/gemma-4-12B-it base, no rejected adapter",
+    "SEM_VERSION": 37,
+    "intent_sha256": "f4dbf74f7e2aba9f6d4e8c76258b09a44302d5ca45a2182cc4acc582ca9263bf",
+    "full_test_launch_sha256": "e0760006c6cbff57c8ea549bb12e1e6680f52b4b68c6c14ae8f40f416fa36c80",
+    "full_test_pid": 2441390,
+    "source_files_pinned": 58,
+    "test_files_pinned": 128,
+    "fixtures_pinned": 1,
+    "focused_tests": 48,
+    "neighboring_isolated_tests": 405,
+    "independent_fictional_controls": 52,
+    "main_RED": {
+      "failed": 25,
+      "passed": 23
+    },
+    "main_GREEN": {
+      "passed": 48
+    },
+    "full_suite_complete": true,
+    "native_public_preparation": {
+      "businesses": 14,
+      "cache_version": 8,
+      "SEM_VERSION": 37,
+      "source58_matches_test_launch": true,
+      "seed_unchanged": true,
+      "model_calls": 0,
+      "question_or_answer_values_parsed": 0,
+      "receipt_sha256": "ca8a212c8d94bb800d6101e888c6a7f0291a9409b62c07e7c3a2fbe459ed2c1a",
+      "source_freeze_sha256": "5edc9956535f6a5c580d11d5109596290926754ad48cef2e6906fef76f09964a"
+    },
+    "source94_replay_pid": 52588,
+    "public_inference_launched": true,
+    "public_PA_measured": false,
+    "full_suite_passed": 4022,
+    "source94_typed_matches": 94,
+    "source94_schema_valid": 94,
+    "source94_request_conflicts": 0,
+    "source94_scope_rejections": 0,
+    "final_source_freeze_sha256": "064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0",
+    "final_archive_sha256": "a410f02140e5ce5f4c6b459abfec1a8bff1ac900be422348ff5c204d4ea52bff"
   }
 }
