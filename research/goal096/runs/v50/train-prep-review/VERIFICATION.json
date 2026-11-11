@@ -1,0 +1,39 @@
+{
+  "status": "TRAIN_raw_roles_helpers_CPU_verified_root_raw_restore_complete_semantic_and_model_pending_selection",
+  "tests": {
+    "passed": 5,
+    "failed": 0,
+    "wall_seconds": 0.148,
+    "junit_sha256": "9a4c0509dfe81069dcc2ad99f58fc4f30d04cfd084f28375166e4c8a693c90b6"
+  },
+  "root_raw_restore_receipt_sha256": "af758b91b2482de3d784c0f6ed803324281953a18b3624dcb1fc4d1616d13af9",
+  "raw_files": 160,
+  "raw_bytes": 193542163,
+  "runtime_QA_payloads_opened": 0,
+  "optimizer_updates": 0,
+  "semantic30_prepared": false,
+  "TRAIN_model_inference_launched": false,
+  "source_or_frozen_or_main_tests_edited": false,
+  "model_network_remote_GPU_calls_by_author": 0,
+  "artifacts": {
+    "raw30-manifest.json": {
+      "bytes": 26087,
+      "sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7"
+    },
+    "EXPOSURE.json": {
+      "bytes": 746,
+      "sha256": "d2f53019b08c871b65897c067563695ef7b7e74956dad19f42a13152283c4d74"
+    },
+    "restore_train_sources.py": {
+      "bytes": 9644,
+      "sha256": "912a9810fccdc61f132b2946725d90de51ab0565aad2f3c6d764f27f2498d738"
+    },
+    "HELPER_PINS.json": {
+      "bytes": 721,
+      "sha256": "98ad4ec14093e30441728860ab08a25e20ce4b974f54787729b6f685dc12aacd"
+    }
+  },
+  "prepare_helper_sha256": "132d005b00e80e80a6048646773d52b505573fae391e6ab0346f2664423937f5",
+  "commands_sha256": "8927fbd5e822afa75c68d53efb7254e249fd78e6f8b1a6a3be1310cf7c772056",
+  "plan_sha256": "d9c3cfbc2c988e3e34f76cbe28d1565b312186bdac8d081c927247ef5d643591"
+}

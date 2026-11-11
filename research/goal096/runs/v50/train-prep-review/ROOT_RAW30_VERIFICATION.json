@@ -1,0 +1,21 @@
+{
+  "status": "root_verified_native_raw30_restore",
+  "source_archive_sha256": "c1adbc654a301c30e4cf20b55d301381025f49db1162d88322b552d7472fea01",
+  "official_raw_inventory_sha256": "2953d652aa38403cad5f7aa5eaea78bf54f8bdba6e2af490f28993b898279bff",
+  "manifest_sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+  "helper_sha256": "912a9810fccdc61f132b2946725d90de51ab0565aad2f3c6d764f27f2498d738",
+  "native_receipt_sha256": "af758b91b2482de3d784c0f6ed803324281953a18b3624dcb1fc4d1616d13af9",
+  "source_files": 160,
+  "source_bytes": 193542163,
+  "businesses": 30,
+  "DEV_businesses": 20,
+  "HOLDOUT_businesses": 10,
+  "exact_160_raw_SHA_pins_match_frozen_official_inventory": true,
+  "questions_payload_opened": false,
+  "answer_payload_opened": false,
+  "model_calls": 0,
+  "cache_files_loaded": 0,
+  "semantic_preparation_started": false,
+  "TRAIN_PA_measured": false,
+  "candidate_independent": true
+}

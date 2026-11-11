@@ -1,0 +1,24 @@
+{
+  "status": "raw_only_helpers_generated_no_restore_or_preparation_launched",
+  "source_files": 160,
+  "raw_source_bytes": 193542163,
+  "DEV_businesses": 20,
+  "HOLDOUT_businesses": 10,
+  "answer_payloads_opened": 0,
+  "question_payloads_decoded_for_overlap": 1,
+  "model_calls": 0,
+  "files": {
+    "raw30-manifest.json": {
+      "bytes": 26087,
+      "sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7"
+    },
+    "EXPOSURE.json": {
+      "bytes": 746,
+      "sha256": "d2f53019b08c871b65897c067563695ef7b7e74956dad19f42a13152283c4d74"
+    },
+    "restore_train_sources.py": {
+      "bytes": 9644,
+      "sha256": "912a9810fccdc61f132b2946725d90de51ab0565aad2f3c6d764f27f2498d738"
+    }
+  }
+}

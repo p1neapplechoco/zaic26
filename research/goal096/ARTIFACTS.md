@@ -94,3 +94,30 @@ the external strict terminal checker, strict verified backup and independent
 grader to pass against the same terminal pins. ObserverV2 corrects a legacy
 receipt-field check and mirrors progress every90seconds; inference was not
 restarted. V45 remains selected at0.931 until a complete verified result wins.
+
+
+V50 completed all1,000 public questions and passed fresh terminal-backup,
+strict journal/canonical reconciliation and frozen independent grading. Public
+PA is **0.922** (942 correct,20 wrong,38 abstentions), so V45 remains selected
+at0.931 and the0.96 target remains unmet. V50 used the base model with zero
+optimizer steps; the rejected adapter was excluded. All1,000 questions have one
+terminal journal record, with zero infrastructure records. Full source tests:
+4,022 passed,8 skipped. This comparison does not isolate source effects from
+stochastic generation or runtime differences.
+
+`V50_VERIFICATION.json` binds the final submission, all nine terminal files and
+all three acceptance proofs. `HF_V50_TERMINAL_UPLOAD_RECEIPT.json` records
+private HF revision `4fc88ac39316a46e047fef20995e5e880a1df768`, prefix
+`experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987`:
+53 files,2,779,051 bytes, all freshly downloaded and SHA256 verified. The
+2,164,604-byte terminal archive retains complete inference traces; repeated
+progress snapshots and raw source/model payloads are excluded. Evaluation
+artifacts must not become training examples.
+
+Selected V45 fullTRAIN accuracy is still unmeasured. All160 rawTRAIN source
+files (193,542,163 bytes,30 businesses) are restored and pinned, with no QA
+payloads opened during raw restoration. Source-only V45/SEM36 semantic
+preparation has started; no TRAIN inference or parameter updates have started.
+The TRAIN plan reports the existing R0 bank's DEV exposure and requires actual
+chosen-demo audits plus separate DEV1,897/HOLDOUT1,103 results after the full
+3,000-question inference is terminal.

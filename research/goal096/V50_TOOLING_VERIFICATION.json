@@ -1,0 +1,18 @@
+{
+  "scope": "final_external_evaluation_tooling",
+  "passed": 83,
+  "failures": 0,
+  "errors": 0,
+  "wall_seconds": 8.9,
+  "log_sha256": "64ff51e96e5a1b2ea8f9386ab0ca6472ad8d131db01b0739c0c54315c27958c0",
+  "junit_sha256": "41ab224359bdd246edaa4362703e46948f003c5a8ded0176d460751a155b6298",
+  "production_source_changed": false,
+  "production_full_suite_previously_passed": 4022,
+  "tests": [
+    "backup-v2/test_v50_backup.py",
+    "hf-terminal-stage/test_stage.py",
+    "train-prep-review/test_prepare_train.py",
+    "research/goal096/base_candidate/test_strict_terminal.py"
+  ],
+  "note": "Existing shared-transport tests are not counted in this focused83-case run."
+}

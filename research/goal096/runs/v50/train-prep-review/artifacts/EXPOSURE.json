@@ -1,0 +1,27 @@
+{
+  "all": {
+    "questions": 3000,
+    "exact_context": 238,
+    "exact_text": 294,
+    "other_business_exact_text_available": 59
+  },
+  "dev": {
+    "questions": 1897,
+    "exact_context": 238,
+    "exact_text": 276,
+    "other_business_exact_text_available": 41
+  },
+  "holdout": {
+    "questions": 1103,
+    "exact_context": 0,
+    "exact_text": 18,
+    "other_business_exact_text_available": 18
+  },
+  "bank_rows": 238,
+  "bank_unique_contexts": 238,
+  "bank_unique_texts": 235,
+  "bank_businesses": 20,
+  "optimizer_updates": 0,
+  "actual_selected_demonstrations_measured": false,
+  "meaning": "Fixed demonstration-bank membership is not optimizer training. Own-business examples are excluded; selected exposure requires runtime audits."
+}

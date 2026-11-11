@@ -1,0 +1,68 @@
+{
+  "status": "offline_stage_builder_synthetic_verified_actual_terminal_stage_not_built",
+  "actual_stage_built": false,
+  "actual_score_or_reference_contents_parsed": false,
+  "uploads": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "GPU_calls": 0,
+  "results": {
+    "red": {
+      "tests": 9,
+      "failures": 0,
+      "errors": 9,
+      "skipped": 0,
+      "passed": 0,
+      "seconds": 0.177,
+      "junit_sha256": "4f9631fdf6beb7f32f7add7abaea8c38765afa1c049c7c2abb56ee5b283c0dda",
+      "log_sha256": "dc00f639abb4588df530982960dbb8b3859c8f00cf5fa6d1f5dc03628f49b1ec"
+    },
+    "generated-red": {
+      "tests": 16,
+      "failures": 2,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 14,
+      "seconds": 0.282,
+      "junit_sha256": "0b3c38507024c5d256ab1842ad372e5ef0a74dfb1ae74987cd994068ee891dd4",
+      "log_sha256": "44021ead62ec5bd740b947fac09f6e809eebfe133c21bb4a639ab09a3f8e9bea"
+    },
+    "final-generated-green": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 16,
+      "seconds": 0.432,
+      "junit_sha256": "7dbfb58a9428b6ce84e1bb5cb01bd955c61d83b7944ea4d90528704e1826504a",
+      "log_sha256": "d563f834aa40c37c4f624cb84c7f5deeb547853c9c943e98ed14af83b9c04cec"
+    },
+    "handoff": {
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 16,
+      "seconds": 0.298,
+      "junit_sha256": "ade68baa9d6aad728424d315e983a35c3f08669b9e80c398521b8506c34af548",
+      "log_sha256": "74d422abff089f247c3b6c332325df27ca6c964db6f58fb8835b8d90c6f6693f"
+    }
+  },
+  "independent_tests_passed": 16,
+  "generated_credential_scan_regression_independently_verified": true,
+  "source_freeze": "064edd8f2f7d76ad92713e89a6c6d1bfe8d78da902f13223286dc566696567b0",
+  "run_id": "4b0a71db252e7306117b97339bd5e76017d63f12642561251abafdebf4edfeb9",
+  "files": {
+    "research/goal096/runs/v50/hf-terminal-stage/build_stage.py": "ecc90dad889ec790494f4ae70912bda6520a28702344dabb096a08fc5561d2d5",
+    "research/goal096/runs/v50/hf-terminal-stage/test_stage.py": "83d2902f481c6e756df126d991630692e62dee77d5205704c763947cb7dfc1c5",
+    "research/goal096/runs/v50/hf-terminal-stage/PLAN.md": "66211cf2cb749299fbcb8639d1924a332734973fed56efa3ab42704e632800d9",
+    "research/goal096/runs/v50/hf-terminal-stage/README.md": "e67e2f3670355e6f714ae103135e56dfd96d8aea8a3c484855c5e4f395bd32fb"
+  },
+  "requires_before_build": [
+    "root_actual_three_gate_PASS",
+    "root_fresh_terminal_checkpoint",
+    "final_V50_VERIFICATION"
+  ],
+  "upload_config_outside_payload": true,
+  "private_upload_left_to_root": true
+}

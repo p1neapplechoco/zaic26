@@ -1,0 +1,34 @@
+{
+  "status": "v2_cpu_verified_after_actual_startup_regression",
+  "counts": {
+    "tests": 66,
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0
+  },
+  "actual_producer_prefix_executed_on_exact_downloaded_launch_PF_manifest": true,
+  "actual_missing_legacy_launch_fields_confirmed": true,
+  "actual_prefix_red": "actual-prefix-red.log:1failed39deselected, legacy argv or preflight error",
+  "actual_prefix_green": "actual-prefix-green.log:1passed39deselected",
+  "additional_actual_prefix_controls": [
+    "changed raw launch bytes",
+    "self-consistent wrong CLI workers",
+    "self-consistent wrong PF workers",
+    "self-consistent wrong PF count"
+  ],
+  "actual_snapshot_or_network_executed_by_this_agent": false,
+  "source_launch_evaluation_unchanged": true,
+  "old_v1_runtime_preserved": true,
+  "runtime_files": {
+    "watch_v50.py": "ab6535f35d7b151e846fa2389ab3a04e11771e82aadf6efe985ee8dc177ef348",
+    "build_checkpoint.py": "0dcbab051836205a67c0b04e05c5887bc0e790f69138b7142b15bace6567bf6b",
+    "pinned-launch/checkpoint_v50.py": "4381f47c9971f120bf4e640621660fa3be03621fe326fa155dadb2247350a259",
+    "pinned-launch/identity.json": "96ff7d4da92b322fb6bfd7aceac47ad7893f496fa5e1e6732fa03f8f03a7841b",
+    "pinned-launch/HELPER_PINS.json": "6b89211965a65596f8120465b8477be5eb15c9e5aaaf4e5704deeec23bcdcb6a"
+  },
+  "tests": {
+    "test_v50_backup.py": "0888200b2a0a83154bb957846b839fc31dc184c689ca3652e68d0554599e54de",
+    "tests.log": "c68340e81ace1667d723f5143b3b3383623253222256db1b0aa4d1297f845be8",
+    "tests.xml": "809df5c6f2cf7edfe42a9205b9800817237011c8d79c9c1338ed55c2cfbfcd70"
+  }
+}
