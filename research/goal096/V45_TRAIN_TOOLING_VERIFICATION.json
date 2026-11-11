@@ -1,0 +1,13 @@
+{
+  "scope": "V45_TRAIN3000_runner_independent_scorer_snapshot_observer_retention_generation",
+  "passed": 80,
+  "errors": 0,
+  "failures": 0,
+  "wall_seconds": 15.77,
+  "log_sha256": "85a33bc4acd39db73fcfabd158d3953e16374209c71f2cd46e82cbbf569fac43",
+  "junit_sha256": "fb35b00a547c8e10519002eb49396d15dd2b342ccc9709e90fa6485b1d3b8ef1",
+  "production_source_changed": false,
+  "actual_native_preflight_passed": true,
+  "actual_initial_checkpoint_independently_revalidated": 103,
+  "TRAIN_PA_measured": false
+}

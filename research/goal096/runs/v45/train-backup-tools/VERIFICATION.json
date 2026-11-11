@@ -1,0 +1,37 @@
+{
+  "status": "TRAIN_backup_template51_CPU_verified_no_native_snapshot_yet",
+  "counts": {
+    "tests": 51,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "bound_bytes": {
+    "per_file": 536870912,
+    "total": 1073741824,
+    "archive": 67108864
+  },
+  "verified_extracts_retained": 2,
+  "compressed_archives_and_proofs_preserved": true,
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "runner_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+  "scorer_sha256": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2",
+  "actual_preflight_schema_verified": "590f87325560733a69a8776a6789cecb865e678e3928d61d5934743a9bf60511",
+  "actual_launch_metadata_pending": true,
+  "model_GPU_network_remote_calls": 0,
+  "production_V50_source_unchanged": true,
+  "files": {
+    "core.py": "427f0f09d86161a41a677bfbda923b05a6be58bc79c1ce580eaa37d7d172ed0f",
+    "watch.py": "0f7575044864bdf6af02315714c7d8dc69e8cad1803b16cca4cca2ab92be713d",
+    "build_snapshot.py": "4f70997d553331795f673e6bce6c507d4186ff3e347b7fd331842605bf542a62",
+    "retention.py": "76155fdf829ae8787d728b811d9ce5cd78a8dd8a56b312ac4f84b8ff6b0c8b26",
+    "test_core.py": "a8c68f2950f2ffd2d8c3e24b74fb3cb46dff7b0296e7658598b322e90caed163",
+    "test_retention.py": "11985f7c47c317e1b64df746ae86476be6a14f448a3722a9bc34ef2a3d0c8f35",
+    "test_build_snapshot.py": "cbce6efdf5a912c47508917308dcd3778b2057c844a4b48059807d2de93e3e92",
+    "README.md": "7c4c59b73efb6b5642ef4366a59e5c3fcc8d82f4ea8af88c9614ba4ae1bd82f6",
+    "tests.log": "3498abcb993cfcc15651dc210edc386179eb50029630d7fe0100cdd54d33dff4",
+    "tests.xml": "a5906a03779fa7b718cd96a03484dbf51e24df97499d8bf76f9e610148a78eca",
+    "RETENTION_VERIFICATION.json": "331a12bf4f5756cc2483a4100d466d01e8e651502ee2cb3ca2427406e1730270",
+    "BUILD_VERIFICATION.json": "0fdb1c8fe30f9b11621c74ff9f619e0174a713ed7ce0a5e6f0b4b66f8785eabe"
+  }
+}

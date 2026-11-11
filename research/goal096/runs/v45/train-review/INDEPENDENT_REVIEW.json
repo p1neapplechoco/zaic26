@@ -1,0 +1,32 @@
+{
+  "status": "sealed_TRAIN_port_CPU_review_passed_no_additional_blocker",
+  "sealed_artifacts_sha256": {
+    "full_train.py": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "score_train.py": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2",
+    "test_full_train.py": "3d872c6704befa40bfa9d6669ba2a6801b3a46414bc1d16a46aae2f2d3558e3c"
+  },
+  "tests": 29,
+  "failures": 0,
+  "errors": 0,
+  "model_calls": 0,
+  "remote_calls": 0,
+  "real_reference_files_decoded": false,
+  "source_or_frozen_edits": false,
+  "corpus_rows": 238,
+  "corpus_dev_businesses": 20,
+  "corpus_holdout_businesses": 0,
+  "bounded_retry_policy": "Unanswered recognized transport failure, including actual all_failed wrapper/mixed case; at most3 records. Semantic-only/no_agreement/answers terminal.",
+  "remaining_gates": [
+    "native preflight",
+    "actual stable serving/process observation",
+    "live periodic backup contract",
+    "completed inference3000",
+    "independent terminal scorer and pin verification"
+  ],
+  "proofs_sha256": {
+    "INDEPENDENT_REVIEW.md": "ab03422c5f63eea814d4c7480afcdbf137f27b38de6f9c27e5e36be14add4a5c",
+    "independent-controls.log": "a0006bb0517298254dd41b340ae52e9b8e5555255fdbcda0b6b3cd0139d82e0b",
+    "independent-controls.xml": "263aea6f8e05fc0a344c98365d838bb9a865314654bd654dec956ab0e3fbd015",
+    "submit-plan-shape.json": "f68156263a82783d48e1d29e4c16d6cd0ac12d8103a02e41a27ff6cd07b72062"
+  }
+}

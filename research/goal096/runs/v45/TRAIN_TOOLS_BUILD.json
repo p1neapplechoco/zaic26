@@ -1,0 +1,38 @@
+{
+  "status": "isolated_V45_TRAIN_tools_CPU_verified_packaged_NOT_LAUNCHED",
+  "archive_path": "research/goal096/runs/v45/train-evaluation-tools-v45-v1.tar.xz",
+  "archive_bytes": 19096,
+  "archive_sha256": "dba59afb622450240eacdb92a08120e2320551f9c0061ab793fe3f86d960f04a",
+  "member_count": 9,
+  "members": [
+    "COMMANDS.json",
+    "PINS.json",
+    "README.md",
+    "VERIFICATION.json",
+    "full_train.py",
+    "score_train.py",
+    "test_full_train.py",
+    "tests.log",
+    "tests.xml"
+  ],
+  "runner_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+  "scorer_sha256": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2",
+  "pins_sha256": "073957701783e4b9d3bddced5e3fbf732ea14e0f8a3b49deffb20c82271bc7d0",
+  "tests": {
+    "passed": 29,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 2.399,
+    "argv": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "research/goal096/runs/v45/train-evaluation-tools/test_full_train.py",
+      "--junitxml=research/goal096/runs/v45/train-evaluation-tools/tests.xml"
+    ]
+  },
+  "remote_deploy_destination": "/marimo/goal096-train-evaluation-tools-v45",
+  "source_tree_modified": false,
+  "model_network_GPU_remote_calls_by_author": 0
+}

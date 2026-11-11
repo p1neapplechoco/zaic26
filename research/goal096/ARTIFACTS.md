@@ -121,3 +121,23 @@ preparation has started; no TRAIN inference or parameter updates have started.
 The TRAIN plan reports the existing R0 bank's DEV exposure and requires actual
 chosen-demo audits plus separate DEV1,897/HOLDOUT1,103 results after the full
 3,000-question inference is terminal.
+
+
+Selected V45 fullTRAIN inference is now running: run5575ab8e, started
+2026-11-11T20:11:12Z. Source1313/CACHE8/SEM36 and R0-238 are unchanged;
+30 native contexts/120 prepared artifacts and all3,000-question preflight passed.
+TRAIN PA remains unmeasured and official references remain closed until the full
+terminal gate. Combined guard verification:80 tests passed. Periodic90-second
+backups are verified; all archives/proofs remain, newest2 uncompressed extracts
+are retained. See V45_TRAIN_EVALUATION.md and V45_TRAIN_LAUNCH_VERIFICATION.json.
+
+HF_V45_TRAIN_LIVE_UPLOAD_RECEIPT.json pins private revision
+5e1b44c0996c5d1df83aac60a9c794028de1fe32, prefix
+experiments/goal096/2026-11-11/v45-train-live-84c976fa3cde:
+25 files,1,103,736 bytes, all freshly downloaded and SHA256 verified.
+HF_TRAIN_READY_DIAGNOSTICS_UPLOAD_RECEIPT.json pins prior revision25183358…:
+44 files,627,341 bytes. The latter preserves V50's exhaustive58-miss audit and
+sealed fictional40-case money/lineage prototype. The live bundle includes the
+unpromoted23-test name-advice probe; no automatic fuzzy identity binding or PA
+improvement is claimed. Public evaluation artifacts do not enter retrieval or
+training. V45 public0.931 remains best; target0.96 remains unmet.

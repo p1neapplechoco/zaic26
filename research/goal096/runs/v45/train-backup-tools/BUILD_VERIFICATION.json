@@ -1,0 +1,22 @@
+{
+  "status": "scratch_generator14_CPU_controls_passed",
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "actual_preflight_sha256": "590f87325560733a69a8776a6789cecb865e678e3928d61d5934743a9bf60511",
+  "future_launch_binding": "Raw launch SHA +PID/PGID/start_ticks/exact reviewed argv; run manifest SHA/runID; official3000 question hash order; metadata path allowlist. No fabricated persistent launch is produced.",
+  "actual_PF_schema_tested_without_workers_semantic_version": true,
+  "generated_top_level_async_compilation": true,
+  "full_CLI_test_with_official_question_bytes": true,
+  "model_remote_calls": 0,
+  "reference_file_contents_opened": false,
+  "actual_future_launch_or_snapshot_claimed": false,
+  "payload_sha256": {
+    "build_snapshot.py": "4f70997d553331795f673e6bce6c507d4186ff3e347b7fd331842605bf542a62",
+    "test_build_snapshot.py": "cbce6efdf5a912c47508917308dcd3778b2057c844a4b48059807d2de93e3e92",
+    "build-red.log": "dc6da79900e09e930ef46c48ee3875c8664220bacd02b354182e23eabeda69c7",
+    "build-tests.xml": "f8785713fe2502c68e82209f37e8cc10b79315d51672895165846e57b126732f",
+    "build-tests.log": "3bc77bd119f497cbba110f0a4ba5029317084e2f74baf8cca7b8fe7fc669ec58",
+    "core.py": "427f0f09d86161a41a677bfbda923b05a6be58bc79c1ce580eaa37d7d172ed0f"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "status": "retention20_CPU_filesystem_checks_passed",
+  "tests": 20,
+  "failures": 0,
+  "errors": 0,
+  "policy": "Keep>=2 verified extraction trees by verification mtime_ns/name. Delete only files/ in UUID32 direct children. Preserve all archives/receipt/pins/verification. Refuse symlinks and inconsistent verified archive metadata; hash target archives before any deletion. Ignore pending/unverified and nonUUID.",
+  "network_model_calls": 0,
+  "actual_evidence_pruned": false,
+  "payload_sha256": {
+    "retention.py": "76155fdf829ae8787d728b811d9ce5cd78a8dd8a56b312ac4f84b8ff6b0c8b26",
+    "test_retention.py": "11985f7c47c317e1b64df746ae86476be6a14f448a3722a9bc34ef2a3d0c8f35",
+    "retention-red.log": "dc8c60293b16e75512e2d227f31746b4a03939866c2fe1fb1456ef19f63efb77",
+    "retention-tests.log": "14ce6f3e0f0c8063bf4ee47a818cd266ef1bcafbd086e0e43d61df88e4609a66",
+    "retention-tests.xml": "9026809d24c84891e185cbb549bc3e4808946b6436dd99c0eb2f61dbe5f38745"
+  }
+}

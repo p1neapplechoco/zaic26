@@ -1,0 +1,90 @@
+{
+  "status": "CPU_verified_V45_TRAIN3000_port_authored_native_preflight_and_inference_not_run",
+  "tests": {
+    "passed": 29,
+    "failures": 0,
+    "errors": 0,
+    "seconds": 2.399,
+    "argv": [
+      ".venv/bin/python",
+      "-m",
+      "pytest",
+      "-q",
+      "research/goal096/runs/v45/train-evaluation-tools/test_full_train.py",
+      "--junitxml=research/goal096/runs/v45/train-evaluation-tools/tests.xml"
+    ]
+  },
+  "source_template": {
+    "path": "research/v38-goal/evaluations/20261111T0355/full_train.py",
+    "sha256": "1ee2e9657be8f987824b1b8236a5440a14494580efda1f94b8c08f5052feccf2"
+  },
+  "frozen_source_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "retrieval_pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "retrieval_rows": 238,
+  "raw_manifest_sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+  "source_main_frozen_or_tests_edited": false,
+  "real_references_decoded_by_author": false,
+  "model_calls_by_author": 0,
+  "remote_network_GPU_calls_by_author": 0,
+  "optimizer_updates": 0,
+  "reference_boundary": "exact3000 terminal context/run/version identities, strict journal/canonical/preparation provenance, source/raw/prepared/runtime unchanged, then reference JSON callback",
+  "failure_policy": "preparation once + exhausted infrastructure retained as abstentions in all3000; no dropping denominator",
+  "maximum_journal_rows_per_question": 3,
+  "tests_cover": [
+    "full3000 exactcohort",
+    "four-field question projection",
+    "no reference callback on incomplete/retriable/foreign journal",
+    "terminal replacement rejection",
+    "infrastructure-only bounded successors",
+    "mixed-sample failure does not rerun a terminal answer",
+    "mixed unanswered transport/all-semantic/no_agreement retry boundaries and actual pinned V45 submit.plan stamping",
+    "prep-failure provenance and denominator",
+    "canonical order/duplicates",
+    "external gold isolation",
+    "actual demonstration indices/digests/self exclusion",
+    "base alias/root/parent",
+    "explicit goldNone",
+    "unterminated committed-boundary recovery",
+    "independent terminal journal and score loop"
+  ],
+  "remaining_root_gates": [
+    "finish selected V45 native30 source-only preparation",
+    "restore question-only pinned runtime input and external references after prep160raw aftercheck",
+    "offline preflight allnative58source/contexts + exact question/raw inventory",
+    "actual base service process/card checks before inference",
+    "full3000 reference-blind inference",
+    "pin terminal artifacts and independent scorer PASS before accepting TRAIN metrics"
+  ],
+  "artifacts": {
+    "full_train.py": {
+      "bytes": 30144,
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67"
+    },
+    "score_train.py": {
+      "bytes": 14666,
+      "sha256": "e0859b820c10dee2af4e55ea6142f3b0b6df37c8c1015db9105ea7b88730b7e2"
+    },
+    "test_full_train.py": {
+      "bytes": 14626,
+      "sha256": "3d872c6704befa40bfa9d6669ba2a6801b3a46414bc1d16a46aae2f2d3558e3c"
+    },
+    "README.md": {
+      "bytes": 5189,
+      "sha256": "84e5d906491090aaa715817e5bd0185f7ce28c8d98308fa5212c8a398827d305"
+    },
+    "COMMANDS.json": {
+      "bytes": 2871,
+      "sha256": "ae6d22a445ded8e1e9ad9807d15129ec14af687cef288b0ecf1056d599528e8e"
+    },
+    "tests.xml": {
+      "bytes": 5085,
+      "sha256": "d64fcf56dac34e46fb320ac88aafd8c17a7b1c845095fed966727fcfe2fbe241"
+    },
+    "tests.log": {
+      "bytes": 99,
+      "sha256": "acbe24428c17a863f16395d7025a7f33b66508940aa50b66bb21be65c64409ff"
+    }
+  },
+  "initial_interpreter_note": "Initial default Conda integration probe lacked DuckDB; final complete29 controls ran in project .venv with serving dependencies. No production failure is being suppressed."
+}

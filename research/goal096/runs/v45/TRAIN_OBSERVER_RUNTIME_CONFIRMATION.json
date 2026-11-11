@@ -1,0 +1,24 @@
+{
+  "status": "root_reported_first_native_TRAIN_snapshot_verified",
+  "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+  "evaluation_process": {
+    "pid": 6446,
+    "pgid": 6446,
+    "start_ticks": 2565626,
+    "started_utc": "2026-11-11T20:11:12Z"
+  },
+  "watcher_executor_session_id": 67170,
+  "first_snapshot": {
+    "snapshot_id": "6d7cf5e211a24f5499e7a76e14120f0c",
+    "completed_cases": 45,
+    "total_cases": 3000,
+    "consecutive_failures": 0,
+    "archive_bytes": 229600,
+    "archive_sha256": "2409b25b34f2a8994f27e0656abb6d9dc249f28ac9accd1848a3f7a0067ebf6e"
+  },
+  "actual_generated_identity_sha256": "d6f0c0ccd36e04416fcaa4e66e544c2897d319666c6093ba9f5777c11b2463fa",
+  "actual_generated_snapshot_sha256": "d73c490f754e3859dfcad5311c486db81513be23a98d4a35a140863bfa481a30",
+  "frozen_runtime_files_unchanged": true,
+  "runtime_source": "Root-owned native receipt; this agent made no remote/model/GPU calls",
+  "complete_TRAIN_score_measured": false
+}
