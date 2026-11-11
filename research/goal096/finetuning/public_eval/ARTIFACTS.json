@@ -1,0 +1,23 @@
+{
+  "status": "archived_unlaunched_current_paired_gate_rejected",
+  "archive": "local/goal096-native-parity/public-adapter-controller-0b6dfb0ea29d.tar.xz",
+  "archive_bytes": 16748,
+  "archive_sha256": "4eea102fc4f64e289f65ee357376ffc6b2f3241ef72333cce13a93c59c45cb14",
+  "archive_regular_members": 9,
+  "package_manifest_sha256": "0b6dfb0ea29dad54cdfda2aa03c2b823429d910de5e5178fdf755df749fab343",
+  "external_deploy_commands": "local/goal096-native-parity/public-adapter-controller-0b6dfb0ea29d-DEPLOY_COMMANDS.json",
+  "external_deploy_commands_sha256": "a2d35674cc98a8c4f93b216d5419e94abe42fd6fa44fc474c854c276c5d9f2d5",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "tests": {
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "wall_seconds": 1.687,
+    "command": ".venv/bin/python -m pytest -q research/goal096/finetuning/public_eval/test_public_eval.py",
+    "junit_sha256": "983d3e20aa5c48ed452fb275e41b5eefe4dc05a81eb719d38b7d565ab25dd144"
+  },
+  "actual_model_calls": 0,
+  "GPU_used": false,
+  "public_or_TRAIN_evaluation_launched": false,
+  "independent_code_review_completed": false
+}

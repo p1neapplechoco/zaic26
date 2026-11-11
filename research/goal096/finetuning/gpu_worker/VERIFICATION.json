@@ -1,0 +1,44 @@
+{
+  "status": "worker_implemented_CPU_gates_verified_real_runtime_unexecuted",
+  "default_mode": "zero_optimizer_step_GPU_preflight",
+  "tests": {
+    "passed": 10,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 23.24
+  },
+  "red": {
+    "missing_worker_failed": 4,
+    "missing_worker_setup_errors": 2,
+    "missing_final_storage_guard_failed": 1
+  },
+  "pretrained_weights_loaded_by_author": false,
+  "GPU_used_by_author": false,
+  "network_calls_by_author": 0,
+  "remote_calls_by_author": 0,
+  "real_pretrained_optimizer_steps_by_author": 0,
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "native_contract_sha256": "302dd6c554ababa792106ea9559d0a60b8ae12345fb7afab43ce8fcb755b4539",
+  "real_CPU_compatibility_receipt_pending": true,
+  "real_GPU_preflight_pending": true,
+  "adapter_serving_pending": true,
+  "full_pipeline_validation_unmeasured": true,
+  "files": {
+    "test_worker.py": "53fa1531c3e18369a475b00ab291aa07c84b181d4837250a1f312117aa7cb45c",
+    "tests-red.log": "b49621436dde97da3cc3159e71b68242e143e10037553daf47e059ebce773e8f",
+    "worker.py": "cb041dee9687be74e3edc4cdf0acad804c5e5ed4123fc001b22413c10e483d2e",
+    "tests-green.log": "da257b4aad777628863a42ed9366c259aea426d8fae00fdf07758d14bfe58755",
+    "tests-green.xml": "994c6fa0e1c18a335a1f3a33fee5c5687328d8e4d6eb0310310e72ea9cf3364b",
+    "build_controls.py": "5e9c7b9409c0677f352bae54e1a3b46e58f438797b6d61acfa63da56947119e9",
+    "tests-v2.log": "cfe81b2ba7c1c28cfb3614793200de532dae8ab1d23a423072db93b6505b5eee",
+    "tests-v2.xml": "f0eb98487b63e723e1f97713763ebfa2825b18a310a8d6c775a5a513a2759b24",
+    "tests-final.log": "7822ae1d0da92e68f7cb574fcad7eb0617b969bb0c1f5ae0ed0f13423bdeb055",
+    "tests-final.xml": "2ca3491931bac813a18cf55363104fabd1d4c6d2020ef0e4e71c445b18bfb772",
+    "tests-final2.log": "554484ab5d217dca8109b8a479cd2d250fad859edbab7ea9b97b20a5c75321f2",
+    "tests-final2.xml": "ddccca814e316da5beed9455f2fd110b6150807242b110e02f0508936f479f81",
+    "tests-storage-red.log": "3d9c376e7e4fc55f1fcb09d758f30a98290b77d05e71cbe4cbe2c5d7ec351768",
+    "tests-final3.log": "2163ab6244a11d7ee2cb4160948b0e52bc291c969e7a437c614559aa1d4a83f3",
+    "tests-final3.xml": "59cbca401aee135f84db7b04d725ce58e79e738f0522104260b487e7f17c6e91",
+    "README.md": "1fe6104737af3c9216c5d59bb90dcd90205657d3d4ec8cfcfcdddd70557860c0"
+  }
+}

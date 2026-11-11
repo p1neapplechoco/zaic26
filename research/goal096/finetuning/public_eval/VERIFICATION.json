@@ -1,0 +1,46 @@
+{
+  "status": "CPU_controls_verified_current_final20_gate_rejected_no_launch",
+  "tests": {
+    "passed": 28,
+    "failed": 0,
+    "errors": 0,
+    "wall_seconds": 1.687,
+    "command": ".venv/bin/python -m pytest -q research/goal096/finetuning/public_eval/test_public_eval.py",
+    "junit_sha256": "983d3e20aa5c48ed452fb275e41b5eefe4dc05a81eb719d38b7d565ab25dd144"
+  },
+  "meaningful_controls": [
+    "base alias/root substitution rejected",
+    "adapter alias/parent/root substitution rejected",
+    "all153 pool bytes and row count bound",
+    "foreign native/source/model/dataset provenance rejected",
+    "actual saved adapter guard rejects foreign identity",
+    "all1000 required before first owner-reference loader call",
+    "foreign/gold/infra/duplicate/identity-overriding records rejected",
+    "historical changed-question journal resealing rejected",
+    "canonical terminal pins reject changed bytes and preserve prior pin file",
+    "official original V48 context family changes rejected",
+    "frozen production plan journaling with1000 fictional questions and scripted client",
+    "current actual negative94 report rejected"
+  ],
+  "red_receipts": [
+    "Initial new controls absent:21 setup assertion failures, before implementation.",
+    "Original-context guard absent:1 failing test, then implemented.",
+    "Changed historical retry question was incorrectly accepted:1 DID NOT RAISE failure, then guarded.",
+    "Package trust boundary absent:1 failing test, then implemented."
+  ],
+  "all_frozen_source_files_unchanged": true,
+  "frozen_source_entries": 218,
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "CLI_help_and_compilation_passed": true,
+  "actual_model_calls": 0,
+  "network_calls": 0,
+  "remote_calls": 0,
+  "GPU_used": false,
+  "parameter_updates": 0,
+  "fullpublic_launched": false,
+  "fullTRAIN_launched": false,
+  "independent_code_review_completed": false,
+  "native_runtime_controller_execution_verified": false,
+  "current_paired_gate": "REJECTED:base83C9W2A_vs_adapter79C15W0A_signed_gain_minus10",
+  "authoring_scope": "New controller/scorer/tests/docs only; no production/frozen/evaluator changes."
+}

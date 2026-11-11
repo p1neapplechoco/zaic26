@@ -1,0 +1,382 @@
+{
+  "candidate": "V48",
+  "status": "full_public_independently_verified",
+  "run_id": "6c51e40867372646f3ab9dc918e530b18cc1365c326bec5587f5f0820dd4c0eb",
+  "all": {
+    "n": 1000,
+    "correct": 944,
+    "wrong": 19,
+    "abstain": 37,
+    "PA": 0.925
+  },
+  "goal_threshold": 0.96,
+  "goal_achieved": false,
+  "selected_as_best": false,
+  "best_measured": {
+    "candidate": "V45",
+    "public_PA": 0.931
+  },
+  "public_PA_delta_vs_best": -0.006,
+  "submission_sha256": "7279fadeae2d16c2d24fdd7c0010066d6bfd32a498a291b0dd4b5d17fde0c458",
+  "independent_score_sha256": "df85e147ac31fe652d27f4f22ce57a2905bf1e75c44ee08714fc8e499bd30f60",
+  "verification": {
+    "passed": true,
+    "run_id": "6c51e40867372646f3ab9dc918e530b18cc1365c326bec5587f5f0820dd4c0eb",
+    "manifest_sha256": "39aa711338c20a8de5de24127339275b364329be105af7ae6a13afe753e00255",
+    "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "preflight_sha256": "3ea2c9732476e94acc00413293873e87caded80b3511ffd5d39b8c14f6842c9d",
+    "terminal_file_pins": {
+      "attempt-records.jsonl": "f4087dd760bc7b6448a2cda2638af3b18909d3be26a4634be60bde51db82fce9",
+      "evaluation-oracle-freeze.json": "74068c1f2b3631483a407e4eb8fb3518031780c73082732d2f34fd5f5067ad94",
+      "evaluation.json": "846fb6e91defdc9338c4d3dfe4c0c75098e52c8eade6651298c8856ce4a8bfff",
+      "frozen-artifacts.after.json": "e10eb010361178addc2e39e6a5b162027a62f0ebe5278d8e3492ea43bf67212a",
+      "frozen-artifacts.before.json": "aa10649b6af43c0c442c86595e71b9f7fe8a6fbe6098df16707f0f7ba6bcadcc",
+      "metrics.json": "4397dcffd2a1a78ed814c0e39481123965b9cbd32cf1103ffeb41fa00a71835e",
+      "records.jsonl": "55fab38d0cceb93f923207f584e0eb3d33da385630b7990ebd139578bdc818bc",
+      "records.run.json": "39aa711338c20a8de5de24127339275b364329be105af7ae6a13afe753e00255",
+      "submission.jsonl": "7279fadeae2d16c2d24fdd7c0010066d6bfd32a498a291b0dd4b5d17fde0c458"
+    },
+    "reviewed_pins_sha256": "c77c038a2dc4fc6eaf47f03479f40303c70066803fc5164ef0e9a9c3061781ce",
+    "model": "gemma-43c9d014b231-43c9d014b231",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "source_payload_files_verified": 218,
+    "baseline_score_sha256": "8a147e9e4c4f3275f5e81a86dcb684b740fdaa404d988f274f4e64e90b2bc141",
+    "canonical_predictions_match_submission": true,
+    "frozen_inputs_unchanged": true,
+    "no_infra": true,
+    "baseline_V26": {
+      "n": 1000,
+      "correct": 911,
+      "wrong": 36,
+      "abstain": 53,
+      "PA": 0.875
+    },
+    "PA_delta_vs_V26": 0.05,
+    "changed_scores": [
+      {
+        "id": "q_08f075b54698",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_0b854610073b",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_1019063a351e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_15711c61bb0d",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_1f7113a48e4b",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_35b891c4eebe",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_39abf982c56e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3a9665052018",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3c935a94dc79",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_3e30ac2f9cc9",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_3fb7bbc8ec8a",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_4b3bc2d8b207",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_4c24acd737a8",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_4e3c77d294d3",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_4f77d67fdf9c",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_51b767a7dd05",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_59b28582f30e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_59f27903845e",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_5bfa542cd172",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_5df03c21af61",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_603c21ebef86",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_605c59254c52",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_611bf24dd2f9",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_650a53225054",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6b3e51830db0",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6bf3c6b59786",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6d42e3d7b79b",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_6e929cf36203",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_701bf339bd9e",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_735ea0888aab",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_763243ad81fd",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_76bdadbeb802",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_76edb5c73d98",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_7826ef06d11c",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_792e1070baaf",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_7e5199bfe720",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_86a32a09633a",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_8db0ee0aa5d1",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_91368b04415b",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_95aa9007198f",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_9eddae22a244",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_a18fefbb07ad",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_aa47ce3a127a",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_ab0d1507c71c",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_af96aaf1f4e2",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_ba2c318fc2be",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_baa735ba5e5f",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_bfbe25641230",
+        "old_score": 0,
+        "score": -1
+      },
+      {
+        "id": "q_c803650fe803",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_cf2c969d8471",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_d08785ea5577",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_d76d6563e547",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_d770b2c75598",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_d778fbbd804e",
+        "old_score": 1,
+        "score": -1
+      },
+      {
+        "id": "q_d99e832f3190",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_db00aee1a23d",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_e2e4e0639619",
+        "old_score": -1,
+        "score": 0
+      },
+      {
+        "id": "q_e36c0b269181",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_e4fc0d18d409",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_edce3c50d4f7",
+        "old_score": -1,
+        "score": 1
+      },
+      {
+        "id": "q_f963e5fc774c",
+        "old_score": 0,
+        "score": 1
+      },
+      {
+        "id": "q_f971c5fb2353",
+        "old_score": 1,
+        "score": 0
+      },
+      {
+        "id": "q_fbe115817066",
+        "old_score": -1,
+        "score": 1
+      }
+    ]
+  },
+  "submission_attempts": 0,
+  "train_performance": "Full V48 train unmeasured; historical V38 train .935 is a separate baseline.",
+  "limits": [
+    "New pod driver/batching differ from V45; generated plans varied despite identical seeds/prompts in the prior audit.",
+    "Local owner-checked reference lacks official alias sets.",
+    "Four tested source fixes plus R0 are a fresh candidate, not a demonstrated best-baseline gain."
+  ]
+}

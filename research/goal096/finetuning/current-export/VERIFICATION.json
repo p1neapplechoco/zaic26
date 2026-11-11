@@ -1,0 +1,62 @@
+{
+  "status": "current_source_validation_clean_token_export_independently_verified",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "dataset_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+  "exported_targets": {
+    "train": 153,
+    "validation": 93
+  },
+  "quarantined": 1,
+  "pipeline_validation_denominator": 94,
+  "teacher_loss_validation_rows": 93,
+  "pipeline_validation_denominator_reduced": false,
+  "focused_integrated_tests": 18,
+  "focused_integrated_wall_seconds": 30.7,
+  "main_full_suite_rerun": false,
+  "longest_training_sequence": 14449,
+  "archive": "local/goal096-current-export/current-v48-initial-plans-0fd11fec6576.tar.xz",
+  "archive_sha256": "d1d85270afe0b2f190618b17cbdf588d55a8debe0174ac69cdd0ed1d8f726f4d",
+  "archive_bytes": 269208,
+  "all_26_source_contexts_fresh_rebuilt": true,
+  "exact_final_source_inventories_verified": {
+    "DEV_businesses": 20,
+    "fictional_case_sources": 24
+  },
+  "native_Molab_context_parity_verified": false,
+  "actual_12B_BF16_gradient_memory_probe_executed": false,
+  "actual_adapter_serving_proven": false,
+  "pretrained_weights_loaded": false,
+  "pretrained_optimizer_steps": 0,
+  "export_model_calls": 0,
+  "export_optimizer_steps": 0,
+  "tiny_random_CPU_optimization_in_runner_tests": true,
+  "remaining": [
+    "Native receiving-runtime tokenizer/source-profile/prompt/target-execution parity.",
+    "Exact model-file/runtime pin manifest and actual12BBF16 longest-row gradient/memory preflight with0optimizersteps.",
+    "Actual adapter-serving smoke and matched base control before any quality claim.",
+    "Retain all94endtoend validation cases, including the single teacher-loss quarantine."
+  ],
+  "external_reconstruction_helpers_sha256": {
+    "research/goal096/finetuning/export_initial_plans.py": "e40f8b2dc655cb1e0053536b1497f9b0c3536a6e22c0af512906e38b14a60685",
+    "research/goal096/finetuning/pilot_runner/runner.py": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+    "research/goal096/finetuning/pilot_runner/data_gate.py": "8c601e51cf132642550643834b853acc18089f90744df1fc06de453429d3945c"
+  },
+  "files": {
+    ".gitignore": "04e1e90aeba21b6b0a9496731378b27064aba39ff365277904939220df4698c9",
+    "ARTIFACTS.json": "0d1abc35a855c9a04d3b55179e3424a4b9d9f73182c0ec4c98035ef627738266",
+    "CONTROLS.json": "eb096c06e3f386df71025ba34a621c4ee04e88baff241cda47e2c31cdcafa7b1",
+    "DATASET_MANIFEST.json": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+    "DATASET_VERIFICATION.json": "9a3d3075107cbe3b27019541c5bd55bf601b01ab61ea7baf3aa61448b8ac150a",
+    "QUARANTINE.json": "b0d7b9ddbf1e59c78fc81eb328f29822774134279c47cbce8b6dac1777e131c0",
+    "README.md": "893fb2bef61c206b1ec41d2990c26a5252d16758e8c49eb2c21a946fe5bc1448",
+    "TEST_VERIFICATION.json": "b6e18ff63076198f7e396b2aa2e1584336c759a22c5fc12fba3ada4d14aa4c45",
+    "export.py": "d976fe63057951eb788fde649d4334af8c43c4c66dbb03f4541f4865fff36fbc",
+    "template-isolation.json": "6aee073702703868379f407789f07b0659df1d0d8f6bda8fd69252f4de097569",
+    "test_export.py": "e0a284fde7592a51381dc779f413381a806312b72c6da6d4fec8ed732a8595db",
+    "tests-green.txt": "518f1cd8d00f2310c93bb9bf9609258c59f53928f2fa1b33a6ffd408160f55b7",
+    "tests-import-guard-red.txt": "29a27b2ea84c3bada7ea68d7e1c04b43d157cafa42f263d482fd1a5878a9fcb8",
+    "tests-integrated.txt": "f0c83c657b239a12f0e8095b93c7f2d5ad55973d34c911a8f45f6f52fd60fedf",
+    "tests-red-missing-exporter.txt": "e60aa9abebbce47afcc142bb3d33a6bf29589acadbd054d9b8f2bbdcb5d5f59f",
+    "verify.py": "cd5ef98d000545d24fb2d56a620154bb6a85e599981ab0c743efc8d1f0df0c86"
+  }
+}

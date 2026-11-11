@@ -1,0 +1,409 @@
+{
+  "format": 1,
+  "kind": "DEV20_raw_sources_only_for_native_context_rebuild",
+  "split": "train",
+  "businesses": [
+    "biz_102",
+    "biz_103",
+    "biz_105",
+    "biz_106",
+    "biz_107",
+    "biz_108",
+    "biz_109",
+    "biz_110",
+    "biz_111",
+    "biz_112",
+    "biz_113",
+    "biz_114",
+    "biz_116",
+    "biz_117",
+    "biz_118",
+    "biz_125",
+    "biz_126",
+    "biz_127",
+    "biz_128",
+    "biz_130"
+  ],
+  "source_provenance_sha256": "5796ba23ba21ab9ccedf0dba137e8942c16533e3304ea8f6e57afbb0cf850846",
+  "candidate_source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "business_source_files": 91,
+  "policy_and_calendar_files": 2,
+  "total_bytes": 110352078,
+  "QA_files_read_or_included": 0,
+  "HOLDOUT_business_sources_included": 0,
+  "cache_files_included": 0,
+  "files": {
+    "data/biz_102/DanhSachQuyDoi.xlsx": {
+      "bytes": 7331,
+      "sha256": "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+    },
+    "data/biz_102/DonHang_ChiTiet.xlsx": {
+      "bytes": 4164123,
+      "sha256": "81040a59e3cd95f9f1d02c942d7a636be4f476676e5917c15ff8529ee4bbd1f7"
+    },
+    "data/biz_102/README.md": {
+      "bytes": 1562,
+      "sha256": "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551"
+    },
+    "data/biz_103/DanhSachQuyDoi.xlsx": {
+      "bytes": 7331,
+      "sha256": "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+    },
+    "data/biz_103/DonHang_ChiTiet.xlsx": {
+      "bytes": 1732323,
+      "sha256": "eba63ea1f9a684e0064a18d1728d2848761db398520464177daf5fe4c11aa7e1"
+    },
+    "data/biz_103/README.md": {
+      "bytes": 1239,
+      "sha256": "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622"
+    },
+    "data/biz_105/BangGia.xlsx": {
+      "bytes": 6795,
+      "sha256": "24c3658d579cc0c5046b8e04e10c32266316a7ddce40b72a665a30d8ebe8eae7"
+    },
+    "data/biz_105/DanhMuc.xlsx": {
+      "bytes": 4958,
+      "sha256": "3cc9a8e184706fe4af564600aa7c5695d90e7a2b0185d7adf1446867eb5f8586"
+    },
+    "data/biz_105/README.md": {
+      "bytes": 3083,
+      "sha256": "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326"
+    },
+    "data/biz_105/SoBanHang_1.xlsx": {
+      "bytes": 5250351,
+      "sha256": "387e4151cd4dfc3dad8c7fb2c3cba91dba9403ea9c1bb15ee70e4605ecc8d335"
+    },
+    "data/biz_105/SoBanHang_2026.xlsx": {
+      "bytes": 2198939,
+      "sha256": "fb1fd5da18bd4128429a6f8c8c07de13ada8f75cb79b795344daf72e86f08273"
+    },
+    "data/biz_105/SoNhapHang.xlsx": {
+      "bytes": 60958,
+      "sha256": "f462d1bb26ef9c33b647c8b2382670dd11265bc96270baf5b75907a5959680b6"
+    },
+    "data/biz_105/TonKho.xlsx": {
+      "bytes": 6067,
+      "sha256": "093fa583177476dccf4cc23ff1376cc3aa493fd365049632e2b5404269055ef9"
+    },
+    "data/biz_106/BaoCaoTonKho.xlsx": {
+      "bytes": 6422,
+      "sha256": "df3bd6d0acfaab22c1a69dba3ac6643d971a06776b3ca417e4bb8f3653da967d"
+    },
+    "data/biz_106/DanhSachChiTietNhapHang.xlsx": {
+      "bytes": 50490,
+      "sha256": "4bfa60cf0851d3102820f1dd0724cb7a3e89f6f25fdbbcdc8693bbb4c3509e12"
+    },
+    "data/biz_106/DanhSachDonViTinh.xlsx": {
+      "bytes": 4941,
+      "sha256": "d885d01ac84278ad12caeac6fff3a1fa68a045f1de5be84dc446371600b230ba"
+    },
+    "data/biz_106/DanhSachHoaDon.xlsx": {
+      "bytes": 4490407,
+      "sha256": "bdb2cd6da60abb0355072478f29f906378fccb7e4a40bb0bb436d2a8c7644cc1"
+    },
+    "data/biz_106/DanhSachHoaDonChiTiet_1.xlsx": {
+      "bytes": 4855395,
+      "sha256": "89f31dd5d91536fa133008ca8e0032ce0253bb61f580bb3f98f7a1d1cd277804"
+    },
+    "data/biz_106/DanhSachHoaDonChiTiet_2.xlsx": {
+      "bytes": 1431527,
+      "sha256": "9737a62da1e22537927005dbd8280f1a1e9f9fd0a63cf42b4da1092fdfd6dc7d"
+    },
+    "data/biz_106/DanhSachKhachHang.xlsx": {
+      "bytes": 17679,
+      "sha256": "e430bf5a46802d2167660d0b645d36a0afc2a7f45697958cdef0a1e9b738efc9"
+    },
+    "data/biz_106/DanhSachNhapHang.xlsx": {
+      "bytes": 19054,
+      "sha256": "53a6371723c69eb1cf3cb24fd188e7168532a6368f97fefa490c9fcbf35ade32"
+    },
+    "data/biz_106/DanhSachSanPham.xlsx": {
+      "bytes": 9031,
+      "sha256": "8118bb300d091607fa1f6f4c862aa45757a00cbbf4a9a238c2a487dd844c3025"
+    },
+    "data/biz_106/README.md": {
+      "bytes": 1135,
+      "sha256": "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515"
+    },
+    "data/biz_106/SoQuy.xlsx": {
+      "bytes": 2621767,
+      "sha256": "3b60c2a2fe0ec33ed756af91f7686cf591487be426047e0163f378a24c34a523"
+    },
+    "data/biz_107/README.md": {
+      "bytes": 4259,
+      "sha256": "8f1bb9e115bffdad77e112e42642ec86ab806af7f13bcfdb24dfcfa5e8c964df"
+    },
+    "data/biz_107/SoBanHang.xlsx": {
+      "bytes": 1697393,
+      "sha256": "3c3b863d1c88656ca4efe2048240c24decfa0b6ac40655f0e57df5a4f2c7f188"
+    },
+    "data/biz_108/BaoCaoTonKho.xlsx": {
+      "bytes": 7156,
+      "sha256": "d409c65e108b55167bfaed3738eab9581589519c07589f68e3e5928a4e7625d9"
+    },
+    "data/biz_108/DanhSachChiTietNhapHang.xlsx": {
+      "bytes": 70954,
+      "sha256": "498f816fd4f3e16716d4ee61c4d69999499031e9ac4d055b276605b353b8fbe3"
+    },
+    "data/biz_108/DanhSachHoaDon.xlsx": {
+      "bytes": 2054137,
+      "sha256": "3c5b6b6b2cdbb4378654454373a800d15d5a50a1dd80063126cf894b98f9a26b"
+    },
+    "data/biz_108/DanhSachHoaDonChiTiet.xlsx": {
+      "bytes": 3945077,
+      "sha256": "33492fdea8d49a72e5da58f9f0bfa13cc2bbb352003937cf85956d094e6dd425"
+    },
+    "data/biz_108/DanhSachKhachHang.xlsx": {
+      "bytes": 26957,
+      "sha256": "ee65181e469011c92e0d67d6fddff4459474be7388f7682e3a341a4f66ae4973"
+    },
+    "data/biz_108/DanhSachNhapHang.xlsx": {
+      "bytes": 18728,
+      "sha256": "0082cdcd48c648f642c69e838dd6b3f91d588ef5c99fb208a697d32d45a8f591"
+    },
+    "data/biz_108/DanhSachSanPham.xlsx": {
+      "bytes": 8709,
+      "sha256": "41aa5f6d4cb612aca857294d4263f4bd071f80715d14134e14038fd54f6bbf21"
+    },
+    "data/biz_108/README.md": {
+      "bytes": 7086,
+      "sha256": "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9"
+    },
+    "data/biz_109/DanhSachHoaDonChiTiet.xlsx": {
+      "bytes": 4680160,
+      "sha256": "5e12fc47c74736c4ffeedaebac162816686e9c190117dc1e05109b76024468b9"
+    },
+    "data/biz_109/DuLieuBanHang.xlsx": {
+      "bytes": 3611239,
+      "sha256": "36e462b86a18cfdd30c49dfe52367d5f49d08f92966039442d2b08f81001f600"
+    },
+    "data/biz_109/README.md": {
+      "bytes": 1100,
+      "sha256": "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3"
+    },
+    "data/biz_110/README.md": {
+      "bytes": 911,
+      "sha256": "85a5aecce97f14d3841cb259d375962131b0b04d1e6b009c343c39c3dcde265f"
+    },
+    "data/biz_110/danh_sach_hoa_don.csv": {
+      "bytes": 2263247,
+      "sha256": "5a9187792bbbd94b19b8526fd277a25f2a8e1f0b64cfe6b86e3853eeabd7494e"
+    },
+    "data/biz_111/README.md": {
+      "bytes": 2033,
+      "sha256": "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8"
+    },
+    "data/biz_111/chi_tiet_don.csv": {
+      "bytes": 4262790,
+      "sha256": "977218d1b3d0b1a3eb9188d305275ab973fc4f3a9ae294e1b81c6de37d82ac1b"
+    },
+    "data/biz_111/don_hang.csv": {
+      "bytes": 4148992,
+      "sha256": "18bca47e5ea21f43664ed7d69e3b6f1dc3c1e25b7b54f9052098777c22214a1e"
+    },
+    "data/biz_111/khach_hang.csv": {
+      "bytes": 23670,
+      "sha256": "d1b27ea42ee453059e9560f382bc2147b37a9146c88e864b0bc50a58c56c12d7"
+    },
+    "data/biz_111/san_pham.csv": {
+      "bytes": 4027,
+      "sha256": "bc64ea41056fe880858a34d09a46693237428b5c19b37e04a148c79226fccea9"
+    },
+    "data/biz_111/thanh_toan.csv": {
+      "bytes": 3519305,
+      "sha256": "5eb1967401e520dadb633af4ae82c26629d3fde54e74729a7c09bfc3c1b0af51"
+    },
+    "data/biz_112/Danh sách hàng hóa.xlsx": {
+      "bytes": 7759,
+      "sha256": "6f68e3121a8f3d8fc1de521527c9ca2f01fde91c4d6f7af8c2f0b9e0a9648de9"
+    },
+    "data/biz_112/README.md": {
+      "bytes": 1726,
+      "sha256": "358a56a6030c5ec3ae1507c1f771d66d61c08c3521fcbbe32df58f343d9d5878"
+    },
+    "data/biz_112/So_chi_tiet_ban_hang_1.xlsx": {
+      "bytes": 3723763,
+      "sha256": "0aaba15ef31bb48c48cb34280d80844819d631692c26e4e20af2430421523c06"
+    },
+    "data/biz_112/So_chi_tiet_ban_hang_2026.xlsx": {
+      "bytes": 567451,
+      "sha256": "547c093995c1709e72c7afbf010a817720a00b4168a4df1992f246cf6466bdd1"
+    },
+    "data/biz_113/README.md": {
+      "bytes": 1330,
+      "sha256": "b4049fceb2bc428c311fceb768e68fd448739cb58136f682f591b6f7ca1e894c"
+    },
+    "data/biz_113/SoBanHang.xlsx": {
+      "bytes": 1261484,
+      "sha256": "187ca4ebbe8a453b0f679303d25713d10aed087db742c271462a011a6307257d"
+    },
+    "data/biz_114/README.md": {
+      "bytes": 1286,
+      "sha256": "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03"
+    },
+    "data/biz_114/ban_hang.csv": {
+      "bytes": 2672061,
+      "sha256": "1f99dfcf691eb2ee1b250871f3a7b4fb0e0374e81b557099b338f928fff06db3"
+    },
+    "data/biz_116/Bao_cao_ban_hang.xlsx": {
+      "bytes": 3467387,
+      "sha256": "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227"
+    },
+    "data/biz_116/README.md": {
+      "bytes": 3348,
+      "sha256": "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c"
+    },
+    "data/biz_117/BangGia.xlsx": {
+      "bytes": 7933,
+      "sha256": "b2b124b20abde7a53dabc177973958b72cd171bd1678400fcddd048c057c0fb5"
+    },
+    "data/biz_117/DanhMuc.xlsx": {
+      "bytes": 5419,
+      "sha256": "83ccf3e364c3680f706c33c3d87b6fc099ff5766cb08fd2b88cc95d96a828c2d"
+    },
+    "data/biz_117/README.md": {
+      "bytes": 3721,
+      "sha256": "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26"
+    },
+    "data/biz_117/SoBanHang.xlsx": {
+      "bytes": 2057708,
+      "sha256": "56212e51338d57c82dbca1685fdefc5a2cecfbdf2f3ae1750adfa7f2c2b2f2d9"
+    },
+    "data/biz_117/SoGiaoHang.xlsx": {
+      "bytes": 1105555,
+      "sha256": "be376b68d6bc845f46cd7f9dd9740b1021f7f03ba32181127b98e783072bdddd"
+    },
+    "data/biz_117/SoHanNo.xlsx": {
+      "bytes": 50319,
+      "sha256": "f6738ec0b1b3ae512a73b3e7323c9d68d7c1e4853c69d3c96c987139cb240fa5"
+    },
+    "data/biz_117/SoNhapHang.xlsx": {
+      "bytes": 62646,
+      "sha256": "3075b73996e748da0ae7f258211715c2eaa0f61e3ba6005bdcb9fa7b6691e50e"
+    },
+    "data/biz_117/TonKho.xlsx": {
+      "bytes": 6986,
+      "sha256": "4240a49832a6ae6a53c01d03f1e667361d4f1f493f785a1500561fad707d3ada"
+    },
+    "data/biz_118/Bảng kê phiếu giao hàng.xlsx": {
+      "bytes": 1543852,
+      "sha256": "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef"
+    },
+    "data/biz_118/Chi tiết công nợ theo hạn.xlsx": {
+      "bytes": 79885,
+      "sha256": "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992"
+    },
+    "data/biz_118/Danh sách hàng hóa.xlsx": {
+      "bytes": 8303,
+      "sha256": "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20"
+    },
+    "data/biz_118/README.md": {
+      "bytes": 3065,
+      "sha256": "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371"
+    },
+    "data/biz_118/So_chi_tiet_ban_hang.xlsx": {
+      "bytes": 2405611,
+      "sha256": "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861"
+    },
+    "data/biz_125/README.md": {
+      "bytes": 1257,
+      "sha256": "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad"
+    },
+    "data/biz_125/ban_hang.csv": {
+      "bytes": 8018553,
+      "sha256": "02636b47a1dbac21678808fd6d1e7f65a7a353ffef377c55655cf2539524ba19"
+    },
+    "data/biz_126/README.md": {
+      "bytes": 1249,
+      "sha256": "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441"
+    },
+    "data/biz_126/SoBanHang.xlsx": {
+      "bytes": 2497068,
+      "sha256": "16fb6d1b796f12a8333f73823f08fe130649e41e7567c0c048553e7c5dbf269d"
+    },
+    "data/biz_127/README.md": {
+      "bytes": 2548,
+      "sha256": "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+    },
+    "data/biz_127/chi_tiet_don.csv": {
+      "bytes": 5805224,
+      "sha256": "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+    },
+    "data/biz_127/don_hang.csv": {
+      "bytes": 2221071,
+      "sha256": "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+    },
+    "data/biz_127/khach_hang.csv": {
+      "bytes": 17234,
+      "sha256": "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+    },
+    "data/biz_127/san_pham.csv": {
+      "bytes": 5533,
+      "sha256": "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+    },
+    "data/biz_127/thanh_toan.csv": {
+      "bytes": 1804055,
+      "sha256": "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+    },
+    "data/biz_128/BaoCaoTonKho.xlsx": {
+      "bytes": 6839,
+      "sha256": "36ea29a59aa71b117dd14b77f386edcdb10c95b05b4e70f9f6fb2d9317ea3021"
+    },
+    "data/biz_128/DanhSachChiTietNhapHang.xlsx": {
+      "bytes": 48676,
+      "sha256": "66deaf39963473d40f92d756af89adfe9d33255edf1554eba404463f66fd447c"
+    },
+    "data/biz_128/DanhSachHoaDon.xlsx": {
+      "bytes": 1576827,
+      "sha256": "5d103fcc80d822e4443a922b773fff41919c4cd49f7af6aa558c5c03ed90838f"
+    },
+    "data/biz_128/DanhSachHoaDonChiTiet.xlsx": {
+      "bytes": 4230261,
+      "sha256": "40be6ea2e5a8efbc8561999916e12f5d10c882c1783a8e24c00eddadc8b1a5b7"
+    },
+    "data/biz_128/DanhSachHoaDonPhongBan.xlsx": {
+      "bytes": 472422,
+      "sha256": "9d4fe223d8ef20351c3ed4f2e1e7f479bf293b2c5961eda532109408ebf496dd"
+    },
+    "data/biz_128/DanhSachKhachHang.xlsx": {
+      "bytes": 16616,
+      "sha256": "219bce436771d2d029f35ff58f0d82738b63d14b2e6d972a7b6f4855715dbe83"
+    },
+    "data/biz_128/DanhSachNhapHang.xlsx": {
+      "bytes": 18179,
+      "sha256": "8417752e780360338c684fc004829246bc224f7d6706c95a2ed2100ef3b4afd5"
+    },
+    "data/biz_128/DanhSachSanPham.xlsx": {
+      "bytes": 8698,
+      "sha256": "8e017e0c00754a72879b47b486e4a54d54bf288c08067f534e6c9b53b121831f"
+    },
+    "data/biz_128/README.md": {
+      "bytes": 4445,
+      "sha256": "4a3bf5e4ad896fda5a8a3949c0ffb0cdc77c235579beb41dc4475a3372c97066"
+    },
+    "data/biz_130/Danh sách hàng hóa.xlsx": {
+      "bytes": 8474,
+      "sha256": "046acbf4854ad6798e614a8273ec5fa299cfc201a04f653c95ab440c5563de19"
+    },
+    "data/biz_130/README.md": {
+      "bytes": 2018,
+      "sha256": "0793980b1f0ed2d6b7810ed340071d0b511b65c63610f23d7f8c3b1d0cb7cb42"
+    },
+    "data/biz_130/So_chi_tiet_ban_hang_1.xlsx": {
+      "bytes": 4147195,
+      "sha256": "8bbdcfb8aa0fdccf72c37e099e0e2209beb3388eeb7156d5aeff80a3e6471f51"
+    },
+    "data/biz_130/So_chi_tiet_ban_hang_2.xlsx": {
+      "bytes": 3015637,
+      "sha256": "2d9543a29fa6f74ea73f14ee688eead68a398f12de1ae4f34ab7bdc73b16a536"
+    },
+    "rulebook.md": {
+      "bytes": 18515,
+      "sha256": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113"
+    },
+    "calendar.csv": {
+      "bytes": 44048,
+      "sha256": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+    }
+  }
+}

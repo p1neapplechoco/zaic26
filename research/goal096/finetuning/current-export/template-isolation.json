@@ -1,0 +1,21 @@
+{
+  "train_pool_rows": 153,
+  "native_mask": "src.plan.examples.mask(question,_entities(plan))",
+  "checks": {
+    "DEV_template_reserved": {
+      "targets": 36,
+      "exact_native_mask_collisions": 0
+    },
+    "synthetic_validation": {
+      "targets": 6,
+      "exact_native_mask_collisions": 0
+    }
+  },
+  "limits": "No exact native-mask collision; semantic paraphrase disjointness is not proved. Business validation is a different held-business test.",
+  "input_sha256": {
+    "research/goal096/dev-certification/accepted-train.jsonl": "98411a22a1cfc6ca08d2580a09db25edfbb26cbd82d28e79b982625ecad4a526",
+    "research/goal096/teaching/teachers.jsonl": "bd91be967617a738e9b7c2c20428d6feb66db9e165c5f96d793d65bf57575351",
+    "research/goal096/dev-certification/partitioned-candidates.jsonl": "e4ba42925397b158ff304b70246995ac1b952c867eb4f74c77ebb82ecb7dc5b1",
+    "research/goal096/teaching/validation.jsonl": "3cdf944c51bb8dc48f3ba6bdb54dfe5d673c575bf14c88466868e3679a91dcd4"
+  }
+}

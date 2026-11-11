@@ -1,0 +1,27 @@
+{
+  "status": "checkpoint_backup_tooling_CPU_verified_not_remotely_run",
+  "snapshot_helper_sha256": "0787f2ee96f291dce2895c2bd601961be85c8b0f08525119934464ad7493c8a5",
+  "pins_file_sha256": "180a991ac9fcc4121ec51a01a67ddcf41a6d0e516003e78cefffed09f54a371a",
+  "focused_tests": 8,
+  "wall_seconds": 7.11,
+  "snapshot_helper_no_torch_or_GPU_load": true,
+  "local_state_verifier": "CPUweights_onlyoptimizer/RNGdictionaryonly,noNNmodelorpretrainedweights",
+  "actual_network_or_remote_calls": 0,
+  "GPU_used": false,
+  "model_parameters_updated": false,
+  "vetted_policy_sha256": "5cb416c8d7e3cc84e6dd9361bef68e2d3ca2a5029985fae17fca6d8d9c906939",
+  "vetted_downloader_sha256": "5dfbb2a3aadec896a9a2b203cf7d0be9828c6647b7331b1da2833b2fdb09498f",
+  "files": {
+    ".gitignore": "32dae3052f331ee34d628ef535709b301259a45df7c7522c4d35dcf49873f00b",
+    "PINS.json": "180a991ac9fcc4121ec51a01a67ddcf41a6d0e516003e78cefffed09f54a371a",
+    "README.md": "6017e47d1ccea3c38591c287c5ecad73c80ac0aca6e8f66a93b074fc575c573e",
+    "core.py": "0bee8befc0864f3e984415b59fda4b72296925526b5575e2f7ae2f8bcf5cdf52",
+    "snapshot-training.py": "0787f2ee96f291dce2895c2bd601961be85c8b0f08525119934464ad7493c8a5",
+    "test_backup.py": "b2a99018bab0cb2966bb2b8c67754714c595ad90f7dae7cfc0edc8e515b95750",
+    "tests-first.txt": "f4c61c0ac8f55c6c9a2d6c593731bf5f8c4a6c5bebbe514284fd4f899818f9e0",
+    "tests-full.txt": "440f9d682d6e539b1fad64026834a9b46f24b69c71c52bfc2e8cc97c434511fb",
+    "tests-red.txt": "148944d5ec3d0247d5c666727ee221d23624ab8228c06133c3c6831af14b5254",
+    "verify.py": "8a6502ea28a9059ea0e2a9691ca7810c12cd0abbf321a1f9542df6845a93e75f",
+    "watch.py": "2f628883cd2eb4d584e6bb3ea527e181e26ed6c792b2fa37664d8c556ef27000"
+  }
+}

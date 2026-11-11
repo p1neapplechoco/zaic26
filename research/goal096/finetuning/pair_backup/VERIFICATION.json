@@ -1,0 +1,32 @@
+{
+  "status": "CPU_pair_backup_controls_verified_remote_execution_root_owned",
+  "tests": 17,
+  "producer_top_level_await_compiles": true,
+  "embedded_core_exact": true,
+  "per_file_limit_bytes": 67108864,
+  "total_limit_bytes": 134217728,
+  "archive_limit_bytes": 33554432,
+  "reference_gate": "both94 terminal stamps and matched evaluator request controls, before any scored-file read",
+  "independent_prompt_or_source_rescoring": false,
+  "auth_environment_only": true,
+  "model_calls": 0,
+  "GPU_calls": 0,
+  "remote_or_network_calls_by_author": 0,
+  "evaluator_worker_production_modified": false,
+  "files": {
+    "PLAN.md": "047510b72b751e149873f703a9716235c7be6dce6070c91933f4363d571d7fd5",
+    "test_backup.py": "cd03c1d7874c73ee6375e59bd80138de20df99a10725475cd1c86cde35d6f6eb",
+    "tests-red.log": "e0698a7a6e7e8eebbad9544a5603f70ead86ce1c96cb3f98c57d2257f876db95",
+    "core.py": "ceaec75b52e9a66af86c8a7da2072ab607c418f3512e062ea4901120900ea992",
+    "tests-green.log": "ac8294512ff267307ebf085b2358c62527cc89ccc5feaa210f3989e49e0d220f",
+    "PINS.json": "accec90e5ab7bbeaed35687cd207795ba0e1746517f9b8b9c7b7001faaab5bac",
+    "tests-terminal-red.log": "1c155fb59697c99f503376a979ee00044c18801d683ff4277e7260c4ec3322f3",
+    "watch.py": "9c83f34f89105ff428a65aba2f66c7f7673dd89c537581320f6dd1125dd9d83f",
+    "verify.py": "21999abdeabb0ee15478be29aa38287ddfd75cc2c957739aaa22165d1573b6ce",
+    "tests-final.log": "996b81a5eea43d6070178528105db1762d00d232945e6d42a034eafb3c94fca7",
+    "snapshot-pair.py": "6361427fa47b93307fd1aa1f92672943674e443c481e71f4a0324f029c6636f0",
+    "tests-final.xml": "9b03a5a097f391f3bc3ff26544dda0306825710564626d2aa63f263f3d84e396",
+    "README.md": "ac3f2bf14af3a36747d426da79ef8fcf273242cc89af0612a5e6a26367428c1d"
+  },
+  "review": "Independent read-only core review found no must-fix race/path issue; evaluator control receipt is trusted for recovery only."
+}

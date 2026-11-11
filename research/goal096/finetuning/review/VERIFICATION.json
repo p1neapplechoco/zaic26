@@ -1,0 +1,34 @@
+{
+  "status": "independent_CPU_code_dataset_and_parser_review_complete",
+  "must_fix_findings": 0,
+  "review_tests": {
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 19.4
+  },
+  "dataset_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+  "train_targets": 153,
+  "tokenized_validation_targets": 93,
+  "prospective_validation_questions": 94,
+  "quarantined_validation": 1,
+  "native_restore_tests_passed": 8,
+  "pretrained_weights_loaded": false,
+  "GPU_used": false,
+  "native_receiving_parity_proved": false,
+  "adapter_serving_proved": false,
+  "files": {
+    "SFT_REVIEW.md": "56d2a317ef704499b741763bdbb010cb2e293757780e3628e5f5f840110466bf",
+    "pilot_runner/runner.py": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+    "pilot_runner/data_gate.py": "8c601e51cf132642550643834b853acc18089f90744df1fc06de453429d3945c",
+    "current-export/export.py": "d976fe63057951eb788fde649d4334af8c43c4c66dbb03f4541f4865fff36fbc",
+    "current-export/verify.py": "cd5ef98d000545d24fb2d56a620154bb6a85e599981ab0c743efc8d1f0df0c86",
+    "review/test_sft_review.py": "af192c9dfd41c710f0e0b21542766637294cbc0c348648483b5bced7089b6dae",
+    "review/review-tests-v3.xml": "24e03ee72aa1e0bb38c0fd4da4ac0f281b4f9decdf8d64ba83b2961acd242c9b",
+    "review/review-tests-v3.log": "67847f47afe9a7acba7370596d6092639fecedf96be9f0bdb614cee6b175a09d",
+    "review/dataset-verification.json": "9a3d3075107cbe3b27019541c5bd55bf601b01ab61ea7baf3aa61448b8ac150a",
+    "review/decoder-schema-verification.json": "618f20f981a69831e8e04ede0e110e24d7ab1f193e804e0dfee3eb98254c53c1",
+    "review/native-vllm033-parser/CAPTURE.json": "b56073f2b881aea0410640d204d1cc6f10a1f2b21113610abb0ae3807e9c5ebe",
+    "review/native-replay-prep/VERIFICATION.json": "aef9af41f12fbcbdf4b9b03f2866d2ec42f004bf699ddc99d3c8f45a1859d074"
+  }
+}

@@ -1,0 +1,11 @@
+[
+  {
+    "teacher_id": "synth_dispensary_validation:pharmacy_nonrx",
+    "split": "validation",
+    "business_id": "synth_dispensary_validation",
+    "target_plan_sha256": "826046722998793a8f7a3989192b84c7b9cf992eb65c5de10f868e0cd04d1b55",
+    "status": "quarantine",
+    "reason": "current_source_preflight_absent",
+    "error_type": "ValueError"
+  }
+]

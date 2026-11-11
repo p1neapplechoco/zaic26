@@ -1,0 +1,83 @@
+{
+  "status": "both94_arms_independently_source_scored",
+  "base": {
+    "n": 94,
+    "correct": 83,
+    "wrong": 9,
+    "abstain": 2,
+    "PA": 0.7872340425531915
+  },
+  "adapter": {
+    "n": 94,
+    "correct": 79,
+    "wrong": 15,
+    "abstain": 0,
+    "PA": 0.6808510638297872
+  },
+  "signed_points_gain": -10,
+  "PA_delta": -0.10638297872340426,
+  "transitions": [
+    {
+      "base_score": -1,
+      "adapter_score": -1,
+      "n": 9
+    },
+    {
+      "base_score": 0,
+      "adapter_score": -1,
+      "n": 2
+    },
+    {
+      "base_score": 1,
+      "adapter_score": -1,
+      "n": 4
+    },
+    {
+      "base_score": 1,
+      "adapter_score": 1,
+      "n": 79
+    }
+  ],
+  "common_id": "8d2bd44906d70ece2edee993a9e3f7a28bfb5a56b9b1f9c9541ce24c8112f4e7",
+  "base_run_id": "ced62f33557d0d64f493870cade1edd4d395b536e93fd7bb86ec2626b59f92bd",
+  "adapter_run_id": "5b4fa78be78fa53b1914392061855aa486ff822799e9808b1b38e09b04028b7b",
+  "pipeline_validation_denominator": 94,
+  "model_calls": 0,
+  "parameters_updated": false,
+  "actual_initial_request_controls": {
+    "matched": true,
+    "shared_initial_requests": 182,
+    "prompt_or_schema_or_settings_drift": [],
+    "mandatory_requests_missing": [],
+    "model_question_sets_equal": true,
+    "deterministic_bypass_mismatches": [],
+    "adaptive_third_sample_only_in_base": [
+      [
+        "q_4726d037f8a8",
+        2
+      ],
+      [
+        "q_4f3e9153b2b0",
+        2
+      ],
+      [
+        "q_657bc80121e8",
+        2
+      ],
+      [
+        "q_9266ece83b4a",
+        2
+      ],
+      [
+        "q_b3b16e699a67",
+        2
+      ],
+      [
+        "q_c6a0bb80b9f9",
+        2
+      ]
+    ],
+    "adaptive_third_sample_only_in_adapter": []
+  },
+  "scope": "DEV88+fictional6 source-certified validation; does not replace full TRAIN/public evaluation"
+}

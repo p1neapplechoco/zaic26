@@ -1,0 +1,22 @@
+{
+  "focused_tests": 7,
+  "passed": 7,
+  "failed": 0,
+  "errors": 0,
+  "wall_seconds": 19.87,
+  "scope": "Native source/tokenizer/retrieval/export gates only; main full suite not rerun for research-only files.",
+  "red_record": "Missing exporter produced seven setup assertion errors. The first implementation then hit the frozen-import guard (2pass5errors); fixing helper-induced sys.path ordering yielded7pass.",
+  "pretrained_weights_loaded": false,
+  "GPU_used": false,
+  "files": {
+    "test_export.py": "e0a284fde7592a51381dc779f413381a806312b72c6da6d4fec8ed732a8595db",
+    "export.py": "d976fe63057951eb788fde649d4334af8c43c4c66dbb03f4541f4865fff36fbc",
+    ".gitignore": "04e1e90aeba21b6b0a9496731378b27064aba39ff365277904939220df4698c9",
+    "README.md": "893fb2bef61c206b1ec41d2990c26a5252d16758e8c49eb2c21a946fe5bc1448",
+    "verify.py": "cd5ef98d000545d24fb2d56a620154bb6a85e599981ab0c743efc8d1f0df0c86",
+    "template-isolation.json": "6aee073702703868379f407789f07b0659df1d0d8f6bda8fd69252f4de097569",
+    "tests-red-missing-exporter.txt": "e60aa9abebbce47afcc142bb3d33a6bf29589acadbd054d9b8f2bbdcb5d5f59f",
+    "tests-import-guard-red.txt": "29a27b2ea84c3bada7ea68d7e1c04b43d157cafa42f263d482fd1a5878a9fcb8",
+    "tests-green.txt": "518f1cd8d00f2310c93bb9bf9609258c59f53928f2fa1b33a6ffd408160f55b7"
+  }
+}

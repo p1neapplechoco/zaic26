@@ -1,0 +1,20 @@
+{
+  "status": "portable_paired94_evaluator_config_binding_verified_not_run",
+  "archive": "local/goal096-native-parity/paired94-evaluator-bf2c77ca22e6.tar.xz",
+  "archive_sha256": "113e7f64f3705af2e0ac08ef266e412782df4c1a237c4d472d6a27ea16624a74",
+  "archive_bytes": 18760,
+  "archive_regular_members": 7,
+  "package_manifest_sha256": "bf2c77ca22e62e67d5916116a4f9c7a8b9596f90a5e234b71679f78086dc0cbc",
+  "evaluator_sha256": "5a262d74f72d09ff06a4d857da956722b12d42238f7b9b316bc1596d0f56bafb",
+  "files": {
+    "evaluate.py": "5a262d74f72d09ff06a4d857da956722b12d42238f7b9b316bc1596d0f56bafb",
+    "prepare.py": "e098a055b9c9273c8d3dd05b9c209310891f22f132d7a8799ecd9dd2f4284217",
+    "serving_controls.py": "4183817974d27cfe89761fd0812ab77a1a2e657b14a832ee5e90e13b2e00618c",
+    "questions.jsonl": "86f39ee97541607850039b8c99b60aeed3d5d8b9521db945082bb8b8f44dad90",
+    "questions.meta.json": "af861239ee1ec8fc64d4051275b7bc026220c61f040bffedbb56d68248666bd9",
+    "README.md": "b6a5502f84bd7f4da4db7079a12c52ca229167da77559d328a80a79c8fa3cb3a"
+  },
+  "supersedes_archive": "local/goal096-native-parity/paired94-evaluator-3d4380842e9c.tar.xz",
+  "supersedes_archive_sha256": "3610a3db4ec1387cd6498e7f3ce033fdf9a1587b6420d8a425aed5a3906c731d",
+  "previous_archive_unchanged": true
+}

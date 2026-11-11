@@ -1,0 +1,11 @@
+{
+  "vllm_version": "0.33.0",
+  "files": {
+    "reasoning/gemma4_engine_reasoning_parser.py": "3e9adef8ae56ee993fbaee43e82aa36216fb71251ee2de14dc9f8b326220a594",
+    "reasoning/gemma4_utils.py": "3a4416eff8e6d0401cdf27226328a21fa3f72f509f4bd26b480f284f5265e03d",
+    "parser/engine/registered_adapters.py": "fd9e1f019e16103f7e15a07ee3706fdd9b66487bb2523dfb2f95cf50d0b41740",
+    "parser/gemma4.py": "0c0a4dde69fe2c9e8083aa7f973cbc632844c985e38117ab98a1f54ce399031d"
+  },
+  "source": "installed Molab evaluation environment; read-only inspection",
+  "model_calls": 0
+}

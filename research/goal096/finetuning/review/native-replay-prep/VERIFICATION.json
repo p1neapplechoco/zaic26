@@ -1,0 +1,32 @@
+{
+  "status": "offline_manifest_and_worker_verified_no_remote_execution",
+  "manifest_sha256": "35ed26451ce6b2e7cbdf3d6f8bce230a379d9201a5ecb72165094bcbd2b389fb",
+  "businesses": 20,
+  "files_pinned": 93,
+  "source_bytes": 110352078,
+  "tests": {
+    "red_missing_worker": 7,
+    "green_initial": 7,
+    "race_red_failures": 1,
+    "race_red_passes": 7,
+    "final_passed": 8,
+    "final_failed": 0
+  },
+  "network_calls": 0,
+  "GPU_calls": 0,
+  "model_calls": 0,
+  "official_archive_restored": false,
+  "files": {
+    "test_restore.py": "f5a2fb6ebe29b94621adf5e267ac0406f59314fb64202205a313854588d0713e",
+    "tests-red.log": "71190632e82cd2185a3ab8bc57a8e1c85301247b75e5de9e0d1e5e6842e37019",
+    "restore_dev_sources.py": "b972854bceba66324788a03ec3bbdeff03d22d95544a4d4831906bf526f8b346",
+    "tests-green.log": "3b699c09a131f6fce9f8c5f77719de7f8be6f3d226bd0fbfbe7c408b1742ff02",
+    "tests-green.xml": "6e1ff38f121c2863bedbb365ea721debc25163fc822d9a94bf36b01e061e3f9d",
+    "tests-race-red.log": "b8d7a75e6fd8f3e92d0d2d4f19f69d9bb3c68b3e10558dd21e997773c1056a5c",
+    "tests-final.log": "8c5860a4fde55bb3f8bc96315697c810c727d8a7c4ee80276de4d19c682ae372",
+    "tests-final.xml": "8b8ed6bffe9581d3e24ee0fdf36ac7425e69886935453d7c8ca91db9e366c8e5",
+    "build_manifest.py": "0d3c09f683317a961aa8230a3114b2cc434da184691c6ab3481dcb725b98bad0",
+    "dev-raw-inputs.json": "35ed26451ce6b2e7cbdf3d6f8bce230a379d9201a5ecb72165094bcbd2b389fb",
+    "README.md": "a0ff19005ea2d6c0b53675b2bc24311abf77f3a487040c85c47f7630217fe56e"
+  }
+}

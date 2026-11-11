@@ -1,0 +1,299 @@
+{
+  "status": "final20_training_backup_independently_verified_pipeline_accuracy_unmeasured",
+  "reviewed_utc": "2026-11-11T17:08:44.169583+00:00",
+  "snapshot_id": "c592fefe335d4263988da6025075f4ff",
+  "experiment_id": "cdbaa9ac8f972e7aa11309af7f5db03fd49e128fbe8fb07aa4c1181c7a21fb4e",
+  "identity": {
+    "controls_sha256": "170ca223ef5c2829ee173872478eb3d48d86e7f5682139360c6bbe4cfb323db2",
+    "native_receipt_sha256": "a883795aa3d6c7ab65d16c836e0c84f99c69c16644c357c85fdf9f9ca371677d",
+    "CPU_compat_sha256": "d3b64bcbfae895b3956728689b8bad0990bf191472317f8f7c825371af88a08f",
+    "worker_sha256": "cb041dee9687be74e3edc4cdf0acad804c5e5ed4123fc001b22413c10e483d2e",
+    "runner_sha256": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+    "dataset_manifest_sha256": "4801dd9eda4bfdf3744eaa2dfd83f199a897b49280296f9a22ffbba66268af32"
+  },
+  "training": {
+    "pretrained_weights_loaded": true,
+    "base_model": "google/gemma-4-12B-it",
+    "base_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "base_precision": "BF16 unquantized",
+    "base_parameter_count": 11959730176,
+    "base_parameters_frozen": true,
+    "trainable_parameters": 5193728,
+    "adapted_modules": 88,
+    "q_projection_modules": 48,
+    "v_projection_modules": 40,
+    "adapter_tensors": 176,
+    "adapter_saved_dtype": "F32",
+    "rank": 8,
+    "alpha": 16,
+    "dropout": 0,
+    "epochs": 1,
+    "training_examples": 153,
+    "DEV_training_examples": 135,
+    "fictional_training_examples": 18,
+    "optimizer": "AdamW",
+    "learning_rate": 0.0001,
+    "weight_decay": 0,
+    "microbatch": 1,
+    "accumulation": 8,
+    "seed": 20261111,
+    "optimizer_steps": 20,
+    "group_sizes": [
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      1
+    ],
+    "completed_unique_teacher_ids": 153
+  },
+  "metrics": {
+    "teacher_forced_validation_examples": 93,
+    "pipeline_validation_denominator": 94,
+    "initial_validation": {
+      "examples": 93,
+      "example_mean_loss": 1.3931124165493955,
+      "target_token_mean_loss": 1.2620813231409331,
+      "optimizer_steps": 0
+    },
+    "final_validation": {
+      "examples": 93,
+      "example_mean_loss": 0.06489639648427856,
+      "target_token_mean_loss": 0.06617824247883651,
+      "optimizer_steps": 0
+    },
+    "example_mean_loss_reduction_fraction": 0.9534162529072703,
+    "target_token_mean_loss_reduction_fraction": 0.9475642010816394,
+    "online_training_example_weighted_mean_loss": 0.5865734465761884,
+    "online_training_group_history": [
+      {
+        "group": 1,
+        "size": 8,
+        "mean_loss": 1.5859987661242485,
+        "seed": 20261111
+      },
+      {
+        "group": 2,
+        "size": 8,
+        "mean_loss": 1.4135576263070107,
+        "seed": 20261112
+      },
+      {
+        "group": 3,
+        "size": 8,
+        "mean_loss": 0.8258780501782894,
+        "seed": 20261113
+      },
+      {
+        "group": 4,
+        "size": 8,
+        "mean_loss": 0.9692085683345795,
+        "seed": 20261114
+      },
+      {
+        "group": 5,
+        "size": 8,
+        "mean_loss": 0.9329370632767677,
+        "seed": 20261115
+      },
+      {
+        "group": 6,
+        "size": 8,
+        "mean_loss": 0.872198797762394,
+        "seed": 20261116
+      },
+      {
+        "group": 7,
+        "size": 8,
+        "mean_loss": 0.8118864148855209,
+        "seed": 20261117
+      },
+      {
+        "group": 8,
+        "size": 8,
+        "mean_loss": 0.7255318984389305,
+        "seed": 20261118
+      },
+      {
+        "group": 9,
+        "size": 8,
+        "mean_loss": 0.5293653160333633,
+        "seed": 20261119
+      },
+      {
+        "group": 10,
+        "size": 8,
+        "mean_loss": 0.5302530452609062,
+        "seed": 20261120
+      },
+      {
+        "group": 11,
+        "size": 8,
+        "mean_loss": 0.3756279181689024,
+        "seed": 20261121
+      },
+      {
+        "group": 12,
+        "size": 8,
+        "mean_loss": 0.38923815451562405,
+        "seed": 20261122
+      },
+      {
+        "group": 13,
+        "size": 8,
+        "mean_loss": 0.3171610925346613,
+        "seed": 20261123
+      },
+      {
+        "group": 14,
+        "size": 8,
+        "mean_loss": 0.27775237429887056,
+        "seed": 20261124
+      },
+      {
+        "group": 15,
+        "size": 8,
+        "mean_loss": 0.22904477175325155,
+        "seed": 20261125
+      },
+      {
+        "group": 16,
+        "size": 8,
+        "mean_loss": 0.19395761750638485,
+        "seed": 20261126
+      },
+      {
+        "group": 17,
+        "size": 8,
+        "mean_loss": 0.05335103045217693,
+        "seed": 20261127
+      },
+      {
+        "group": 18,
+        "size": 8,
+        "mean_loss": 0.10173729981761426,
+        "seed": 20261128
+      },
+      {
+        "group": 19,
+        "size": 8,
+        "mean_loss": 0.08346314467780758,
+        "seed": 20261129
+      },
+      {
+        "group": 20,
+        "size": 1,
+        "mean_loss": 0.0005457235383801162,
+        "seed": 20261130
+      }
+    ],
+    "training_loss_scope": "Online changing-model losses before each optimizer update; not a post-training full-TRAIN metric.",
+    "final_group_scope": "Group20 contains one example; its loss is not final aggregate training loss.",
+    "pipeline_accuracy_measured": false,
+    "public_accuracy_measured": false,
+    "adapter_serving_verified_in_training_receipt": false
+  },
+  "independent_checks": {
+    "archive_sha256_and_size": true,
+    "archive_all_15_regular_members_match_extracted_files_and_manifest": true,
+    "archive_uncompressed_bytes": 62530838,
+    "all_checkpoint_payload_SHA256_pins": true,
+    "START_controls_preflight_native_checkpoint_adapter_completion_identity_equal": true,
+    "current_worker_and_runner_bytes_match_recorded_training_identity": true,
+    "CPU_weights_only_optimizer_and_RNG_load": true,
+    "completed_prefix_matches_153_pinned_IDs_seeded_shuffle": true,
+    "state_history_matches_training_complete": true,
+    "optimizer_states": 176,
+    "all_optimizer_state_steps": 20,
+    "optimizer_moments_finite": true,
+    "optimizer_moment_shapes_equal_176_adapter_header_shapes": true,
+    "adapter_header_offsets_contiguous_and_bounded": true,
+    "adapter_parameter_counts_match_GPU_preflight": true,
+    "actual_saved_adapter_target_regex_matches_expected_module_name": true,
+    "no_base_or_adapter_weights_loaded_by_this_review": true,
+    "GPU_used_by_this_review": false,
+    "network_or_remote_calls_by_this_review": false,
+    "bounded_backup_verifier_fresh_rerun": {
+      "status": "terminal_backup_verified",
+      "completed_updates": 20,
+      "total_updates": 20,
+      "terminal_complete": true,
+      "experiment_id": "cdbaa9ac8f972e7aa11309af7f5db03fd49e128fbe8fb07aa4c1181c7a21fb4e",
+      "checkpoint_sha256": "18081beeefd79a9de89db97037cb7db6a67d8ff3e8017faff81cc70cb0ee7d33",
+      "CPU_state_prefix_verified": true,
+      "model_or_pretrained_weights_loaded": false,
+      "GPU_used": false
+    }
+  },
+  "checkpoint": {
+    "archive": {
+      "bytes": 57464908,
+      "sha256": "68ada4a05d15ae767ff4c68c24227e55d770a28b0cebc62b84ac8820ad6ed436"
+    },
+    "checkpoint_commit_sha256": "18081beeefd79a9de89db97037cb7db6a67d8ff3e8017faff81cc70cb0ee7d33",
+    "adapter_weights": {
+      "bytes": 20800952,
+      "sha256": "eb671529eb4a98167b5e2ccd6522fd86dc1cad53643c0be7a4a18e5917916146"
+    },
+    "optimizer_RNG_state": {
+      "bytes": 41691563,
+      "sha256": "7d3bb0933baf0ecb4082fd26108a6455b7fd962e091e448c0f6ac8eb5a6a6ef0"
+    },
+    "training_complete_sha256": "1ad5f0c3df05b4017aa3662d750018115a276a240ff3a2d769c13dc039972361"
+  },
+  "data_integrity": {
+    "source": "Frozen V48 CACHE8 SEM36,58 source files; later main SEM37 is outside experiment.",
+    "native_manifest_sha256": "4801dd9eda4bfdf3744eaa2dfd83f199a897b49280296f9a22ffbba66268af32",
+    "CPU_parent_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+    "retrieval_pool_sha256": "cc4e271727e78cfb529a7e13a6914aaf5f1cbf15804923d78bdbcdbb3a988a7a",
+    "retrieval_examples": 153,
+    "validation_excluded_from_training_and_demonstrations": true,
+    "source_certified_replays": 247,
+    "native_exact_context_records": 232,
+    "native_candidate_drift_records": 15,
+    "derivation": "explicit_native_reexport",
+    "teacher_loss_validation": 93,
+    "full_pipeline_validation": 94,
+    "quarantined_case": "synth_dispensary_validation:pharmacy_nonrx",
+    "quarantine_preserved_in_pipeline_denominator": true,
+    "public_or_HOLDOUT_targets_used_for_optimization": false
+  },
+  "limitations": [
+    "Teacher-forced JSON/EOT loss does not measure free-generation plan selection or end-to-end answers.",
+    "No post-training full-TRAIN accuracy,94-case paired accuracy or public accuracy is established by this training backup.",
+    "Final group20 has only one example; its small loss must not be reported as full training loss.",
+    "Source contexts/candidate order can drift across independent processes; actual initial request parity remains mandatory for base/adapter comparison.",
+    "Frozen V48 deterministically misclassifies the quarantined fictional non-prescription cohort before planning; adapter training cannot change that branch."
+  ],
+  "HF_staging_decision": {
+    "private_repository": "pineapplechoco/zaic26-molab-outputs",
+    "upload_performed_by_this_review": false,
+    "allowed": "Completed adapter+optimizer/RNG archive,exact pinned receipts,loss metrics,source/export/native historical reviews,authored helper code and tests.",
+    "excluded": [
+      "raw business source data",
+      "DuckDB caches",
+      "pretrained base weights",
+      "credentials",
+      "execution logs",
+      "stale global STATE or pre-training current-state summaries",
+      "public/HOLDOUT question or answer payloads"
+    ]
+  }
+}

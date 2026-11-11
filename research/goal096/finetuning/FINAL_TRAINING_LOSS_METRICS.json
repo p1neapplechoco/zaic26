@@ -1,0 +1,146 @@
+{
+  "teacher_forced_validation_examples": 93,
+  "pipeline_validation_denominator": 94,
+  "initial_validation": {
+    "examples": 93,
+    "example_mean_loss": 1.3931124165493955,
+    "target_token_mean_loss": 1.2620813231409331,
+    "optimizer_steps": 0
+  },
+  "final_validation": {
+    "examples": 93,
+    "example_mean_loss": 0.06489639648427856,
+    "target_token_mean_loss": 0.06617824247883651,
+    "optimizer_steps": 0
+  },
+  "example_mean_loss_reduction_fraction": 0.9534162529072703,
+  "target_token_mean_loss_reduction_fraction": 0.9475642010816394,
+  "online_training_example_weighted_mean_loss": 0.5865734465761884,
+  "online_training_group_history": [
+    {
+      "group": 1,
+      "size": 8,
+      "mean_loss": 1.5859987661242485,
+      "seed": 20261111
+    },
+    {
+      "group": 2,
+      "size": 8,
+      "mean_loss": 1.4135576263070107,
+      "seed": 20261112
+    },
+    {
+      "group": 3,
+      "size": 8,
+      "mean_loss": 0.8258780501782894,
+      "seed": 20261113
+    },
+    {
+      "group": 4,
+      "size": 8,
+      "mean_loss": 0.9692085683345795,
+      "seed": 20261114
+    },
+    {
+      "group": 5,
+      "size": 8,
+      "mean_loss": 0.9329370632767677,
+      "seed": 20261115
+    },
+    {
+      "group": 6,
+      "size": 8,
+      "mean_loss": 0.872198797762394,
+      "seed": 20261116
+    },
+    {
+      "group": 7,
+      "size": 8,
+      "mean_loss": 0.8118864148855209,
+      "seed": 20261117
+    },
+    {
+      "group": 8,
+      "size": 8,
+      "mean_loss": 0.7255318984389305,
+      "seed": 20261118
+    },
+    {
+      "group": 9,
+      "size": 8,
+      "mean_loss": 0.5293653160333633,
+      "seed": 20261119
+    },
+    {
+      "group": 10,
+      "size": 8,
+      "mean_loss": 0.5302530452609062,
+      "seed": 20261120
+    },
+    {
+      "group": 11,
+      "size": 8,
+      "mean_loss": 0.3756279181689024,
+      "seed": 20261121
+    },
+    {
+      "group": 12,
+      "size": 8,
+      "mean_loss": 0.38923815451562405,
+      "seed": 20261122
+    },
+    {
+      "group": 13,
+      "size": 8,
+      "mean_loss": 0.3171610925346613,
+      "seed": 20261123
+    },
+    {
+      "group": 14,
+      "size": 8,
+      "mean_loss": 0.27775237429887056,
+      "seed": 20261124
+    },
+    {
+      "group": 15,
+      "size": 8,
+      "mean_loss": 0.22904477175325155,
+      "seed": 20261125
+    },
+    {
+      "group": 16,
+      "size": 8,
+      "mean_loss": 0.19395761750638485,
+      "seed": 20261126
+    },
+    {
+      "group": 17,
+      "size": 8,
+      "mean_loss": 0.05335103045217693,
+      "seed": 20261127
+    },
+    {
+      "group": 18,
+      "size": 8,
+      "mean_loss": 0.10173729981761426,
+      "seed": 20261128
+    },
+    {
+      "group": 19,
+      "size": 8,
+      "mean_loss": 0.08346314467780758,
+      "seed": 20261129
+    },
+    {
+      "group": 20,
+      "size": 1,
+      "mean_loss": 0.0005457235383801162,
+      "seed": 20261130
+    }
+  ],
+  "training_loss_scope": "Online changing-model losses before each optimizer update; not a post-training full-TRAIN metric.",
+  "final_group_scope": "Group20 contains one example; its loss is not final aggregate training loss.",
+  "pipeline_accuracy_measured": false,
+  "public_accuracy_measured": false,
+  "adapter_serving_verified_in_training_receipt": false
+}

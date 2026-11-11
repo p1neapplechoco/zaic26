@@ -1,0 +1,122 @@
+{
+  "V45": {
+    "before": {
+      "n": 1000,
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931
+    },
+    "after": {
+      "n": 1000,
+      "correct": 944,
+      "wrong": 19,
+      "abstain": 37,
+      "PA": 0.925
+    },
+    "signed_points_gain": -6,
+    "source_score_sha256": "7a17eb27fafe4a8a71374e162420d7eb0386c6a7c701327434389c456415de59",
+    "transitions": [
+      {
+        "old_score": -1,
+        "new_score": -1,
+        "n": 11
+      },
+      {
+        "old_score": -1,
+        "new_score": 1,
+        "n": 6
+      },
+      {
+        "old_score": 0,
+        "new_score": -1,
+        "n": 3
+      },
+      {
+        "old_score": 0,
+        "new_score": 0,
+        "n": 27
+      },
+      {
+        "old_score": 0,
+        "new_score": 1,
+        "n": 5
+      },
+      {
+        "old_score": 1,
+        "new_score": -1,
+        "n": 5
+      },
+      {
+        "old_score": 1,
+        "new_score": 0,
+        "n": 10
+      },
+      {
+        "old_score": 1,
+        "new_score": 1,
+        "n": 933
+      }
+    ]
+  },
+  "V46": {
+    "before": {
+      "n": 1000,
+      "correct": 944,
+      "wrong": 23,
+      "abstain": 33,
+      "PA": 0.921
+    },
+    "after": {
+      "n": 1000,
+      "correct": 944,
+      "wrong": 19,
+      "abstain": 37,
+      "PA": 0.925
+    },
+    "signed_points_gain": 4,
+    "source_score_sha256": "3ba58de46e102a1957190f930c03189d66a38f727663ade71f310b62469d9767",
+    "transitions": [
+      {
+        "old_score": -1,
+        "new_score": -1,
+        "n": 14
+      },
+      {
+        "old_score": -1,
+        "new_score": 0,
+        "n": 2
+      },
+      {
+        "old_score": -1,
+        "new_score": 1,
+        "n": 7
+      },
+      {
+        "old_score": 0,
+        "new_score": 0,
+        "n": 26
+      },
+      {
+        "old_score": 0,
+        "new_score": 1,
+        "n": 7
+      },
+      {
+        "old_score": 1,
+        "new_score": -1,
+        "n": 5
+      },
+      {
+        "old_score": 1,
+        "new_score": 0,
+        "n": 9
+      },
+      {
+        "old_score": 1,
+        "new_score": 1,
+        "n": 930
+      }
+    ]
+  }
+}

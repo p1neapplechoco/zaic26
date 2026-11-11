@@ -1,8 +1,7 @@
 # Essential experiment artifacts
 
 The selected measured baseline remains V45, public PA **0.931**. V46 is independently
-verified at **0.921** and is not selected. V48 is a fresh full run in progress;
-its result is not yet measured. See `STATE.json` and the versioned verification files.
+verified at **0.921** and is not selected. V48 is independently verified at **0.925** and is not selected. See `STATE.json` and the versioned verification files.
 
 The private Hugging Face checkpoint is pinned by
 `HF_V46_TERMINAL_V48_UPLOAD_RECEIPT.json`, revision
@@ -35,7 +34,46 @@ profiles equal. This proves parity for those saved plans, not every possible que
 The later retrieval audit and replay outputs are separate from the earlier
 199-file checkpoint and require their own checkpoint receipt.
 
-V45 and V46 full train performance are unmeasured. Historical V38 train PA 0.935
-belongs to that baseline. The LoRA runner's optimizer smoke used a tiny random CPU
-model; no pretrained model has been finetuned. Current-source token export and
-native GPU/adapter-serving checks remain separate gates.
+V45, V46 and V48 full train performance are unmeasured. Historical V38 train PA
+0.935 belongs to that baseline. A real Gemma4 12B LoRA pilot has now completed
+20 optimizer updates on 153 certified DEV/fictional examples. The final adapter
+and optimizer/RNG checkpoint are independently verified on local disk. Teacher
+validation loss (93 cases) changed from 1.2621 to 0.06618; pipeline PA on all94
+reserved cases remains unmeasured until the paired base/adapter evaluation.
+This loss is neither full TRAIN PA nor public PA. Frozen V48 SEM36 supplies
+the experiment source; pending SEM37 development changes are outside it.
+
+The later private checkpoint `HF_V48_TERMINAL_NATIVE_UPLOAD_RECEIPT.json`
+(revision `f028d983eb2c1091dc91fd8732902d996fb681d2`) contains the full V48
+terminal evidence and native training export. Native prompt parity was232/247
+exact with15 candidate-order/membership changes; the actual pilot trains on the
+explicit native re-export. Earlier checkpoint statements describe their capture
+time and do not establish the later training or evaluation status.
+
+The final trained adapter and optimizer/RNG checkpoint are saved in the private
+Hugging Face revision `63c42a572b6f1cf5a8d2b180fc771e565dbca339`, prefix
+`experiments/goal096/2026-11-12/trained-planner-final20-4fa3b0757ff9`.
+`HF_TRAINED_FINAL20_UPLOAD_RECEIPT.json` verifies all49 files (57,730,274 bytes)
+by fresh download and SHA256. Structured JSON/thinking smoke requests passed
+for both shared-service aliases; the 94+94 paired pipeline evaluation subsequently completed and was rejected.
+No adapter public or full TRAIN PA is measured at this checkpoint.
+
+`PAIRED94_VERIFICATION.json` records the completed controlled comparison:
+base83 correct/9 wrong/2 abstain, PA0.7872; adapter79 correct/15 wrong/0 abstain,
+PA0.6809. All182 shared initial requests matched. There were no gains, four
+correct-to-wrong changes and two abstain-to-wrong changes. All regressions were
+in the34 template-validation questions; business54 and fictional6 were unchanged.
+The failed adapter is unselected and has no public or full-TRAIN run.
+
+The generic SEM37 request/cohort changes are separate from that frozen SEM36
+experiment. Commit `d0fc6ea` passed3974 tests, with8 skips and1 deselected;
+`V49_SOURCE_VERIFICATION.json` independently pins all58 source and127 test files.
+No SEM37 public gain is claimed.
+
+The latest essential checkpoint is revision `7fc5f0bd31a3db493005113e01baf1ff6fde943f`, prefix
+`experiments/goal096/2026-11-12/rejected-pair-greenfixes-5c1812eb7e16`.
+`HF_REJECTED_PAIR_GREENFIXES_UPLOAD_RECEIPT.json` verifies all67 files
+(1,973,398 bytes) by fresh download and SHA256, including the complete188-case
+trace archive, negative result, coverage diagnosis and3974-pass test proof.
+The trained weights remain in revision `63c42a572b6f1cf5a8d2b180fc771e565dbca339`;
+they are preserved for audit and are not selected for deployment or public scoring.

@@ -1,0 +1,16 @@
+{
+  "kind": "V48_paired94_validation_evaluator_no_execution",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "files": {
+    "evaluate.py": "5a262d74f72d09ff06a4d857da956722b12d42238f7b9b316bc1596d0f56bafb",
+    "prepare.py": "e098a055b9c9273c8d3dd05b9c209310891f22f132d7a8799ecd9dd2f4284217",
+    "serving_controls.py": "4183817974d27cfe89761fd0812ab77a1a2e657b14a832ee5e90e13b2e00618c",
+    "questions.jsonl": "86f39ee97541607850039b8c99b60aeed3d5d8b9521db945082bb8b8f44dad90",
+    "questions.meta.json": "af861239ee1ec8fc64d4051275b7bc026220c61f040bffedbb56d68248666bd9",
+    "README.md": "b6a5502f84bd7f4da4db7079a12c52ca229167da77559d328a80a79c8fa3cb3a"
+  },
+  "questions": 94,
+  "actual_model_calls": 0,
+  "model_parameter_updates": 0,
+  "config_binding": "actual_configuration_bytes_and_frozen_manifest_entry_checked_before_model_access"
+}

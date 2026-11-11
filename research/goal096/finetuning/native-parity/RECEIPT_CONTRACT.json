@@ -1,0 +1,38 @@
+{
+  "receipt_file": "summary.json",
+  "required_status": "native_context_export_verified",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "tokenizer": {
+    "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+    "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+    "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+  },
+  "retrieval_pool_sha256": "cc4e271727e78cfb529a7e13a6914aaf5f1cbf15804923d78bdbcdbb3a988a7a",
+  "cpu_dataset_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+  "required_values": {
+    "all_247_targets_terminal": true,
+    "source_typed_execution_matches": 247,
+    "request_source_gate_decisions_match_CPU": true,
+    "quarantine_unchanged": true,
+    "teacher_loss_counts": {
+      "train": 153,
+      "validation": 93
+    },
+    "pipeline_validation_denominator": 94,
+    "native_export_rows_roundtrip_verified": true,
+    "input_pins_unchanged": true,
+    "derivation": "explicit_native_reexport",
+    "model_calls": 0,
+    "optimizer_steps": 0
+  },
+  "native_runtime": {
+    "duckdb": "1.5.4"
+  },
+  "dataset_manifest_sha256": "Must be the completed separately pinned native-export manifest, never a silent CPU-token fallback.",
+  "CPU_exact_context_and_token_parity": "Boolean audit field. False permits only explicit native re-export with the exact remaining integrity gates.",
+  "bundle_manifest_sha256": "466f18d4bda006891a21b8662c58e5b3f510b6a8aeada68214c77292bac1c9ca",
+  "worker_sha256": "96b8a7de195a47da87b305714a16a986076c78b5a05436ea2e3a234b7029cba7",
+  "scope": "Native-source/token preparation only. Does not authorize or prove GPU memory, gradient, adapter serving or PA."
+}

@@ -1,0 +1,30 @@
+{
+  "status": "all246_target_plans_validate_against_their_recorded_decoder_schemas",
+  "schema_count": 3,
+  "partitions": {
+    "train": {
+      "n": 153,
+      "origins": {
+        "provided_DEV": 135,
+        "synthetic": 18
+      },
+      "min_tokens": 7431,
+      "max_tokens": 14449,
+      "target_tokens": 6134
+    },
+    "validation": {
+      "n": 93,
+      "origins": {
+        "provided_DEV": 88,
+        "synthetic": 5
+      },
+      "min_tokens": 7381,
+      "max_tokens": 11876,
+      "target_tokens": 3645
+    }
+  },
+  "referenced_teacher_ids_are_train_only": true,
+  "model_calls": 0,
+  "optimizer_steps": 0,
+  "dataset_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c"
+}

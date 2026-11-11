@@ -1,0 +1,43 @@
+{
+  "status": "portable_text_archive_verified",
+  "dataset_root": "local/goal096-current-export/dataset-v1",
+  "archive": "local/goal096-current-export/current-v48-initial-plans-0fd11fec6576.tar.xz",
+  "archive_bytes": 269208,
+  "archive_sha256": "d1d85270afe0b2f190618b17cbdf588d55a8debe0174ac69cdd0ed1d8f726f4d",
+  "dataset_manifest_sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "files": {
+    "contexts.json": {
+      "bytes": 21436,
+      "sha256": "d79929fa2d6d25e012904314f3d0fb9d8bd29c316819b81cb0f9c15c0ba030d2"
+    },
+    "manifest.json": {
+      "bytes": 8612,
+      "sha256": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c"
+    },
+    "quarantine.json": {
+      "bytes": 355,
+      "sha256": "b0d7b9ddbf1e59c78fc81eb328f29822774134279c47cbce8b6dac1777e131c0"
+    },
+    "replay-receipts.jsonl": {
+      "bytes": 265458,
+      "sha256": "477da11d175ccf1dbe872d1005a2487f047b1c3eb8f6d1c90c801f87ea0854e1"
+    },
+    "retrieval.train.jsonl": {
+      "bytes": 44655,
+      "sha256": "cc4e271727e78cfb529a7e13a6914aaf5f1cbf15804923d78bdbcdbb3a988a7a"
+    },
+    "train.jsonl": {
+      "bytes": 47297788,
+      "sha256": "6fc28fae104b8ef119f5c8ac04251370cb0c6ef75498aab13bb194ad53d1a62b"
+    },
+    "validation.jsonl": {
+      "bytes": 28244279,
+      "sha256": "e648dc802d8ab46752baa17cacb0db5ffc1351c64ebe0364d85fd35dc1da7ee5"
+    }
+  },
+  "binary_caches_included": false,
+  "pretrained_weights_included": false,
+  "model_calls": 0,
+  "optimizer_steps": 0
+}

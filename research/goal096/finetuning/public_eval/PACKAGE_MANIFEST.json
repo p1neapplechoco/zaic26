@@ -1,0 +1,14 @@
+{
+  "kind": "unlaunched_frozen_V48_public1000_adapter_controller_current_gate_rejected",
+  "source_freeze_sha256": "5f18c66a37389e85495748a8e4248b517cdb638dc962b5c2008e6ede2a0eaa5a",
+  "files": {
+    "LAUNCH_PLAN.json": "cbfdc25141b9d5fc195026e675dae619be7538e80442b86b903e76428e96d7b1",
+    "README.md": "7f033fd340eb321207339f4a1a50836dec6e98d2bdf2521fc5cee990639de526",
+    "REJECTED_CURRENT_PAIR.json": "cd13b79c4e9b446f3b64821ffbbcaf8b027731883c0b05f17beb87660ebad025",
+    "VERIFICATION.json": "90caba2bcbae63139c7448b5279dae0eb5f948cc1f4b106e833a949717dd19f8",
+    "controls.py": "4e84b83a0917ea6d3482f794a90c0d27733a84efc1a28341b986c58a72efe94c",
+    "full_public_adapter.py": "f2a23a33c42a22f8a11d8630ec7a858524bad69c2a36ae98f3aea7b9aa709dd0",
+    "terminal_score.py": "5675c3723dfa9ec5a1e17c735f7219bc1f0222e41f0377d2cc99853d38dcd701",
+    "test_public_eval.py": "4d85d0697d0f5344a2f1f9b3a3b5c65e0edd3bf9f273638b6a765eb59102f377"
+  }
+}
