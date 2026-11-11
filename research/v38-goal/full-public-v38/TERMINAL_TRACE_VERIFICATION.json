@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "run_id": "d3b143c52de5f39eca8dcd2b98bf4ab44401c5e6858b8b52dcbd6c608d4ee7ba",
+  "pins_sha256": "f93e8358622393c7a431d88b00fd9af365281f2d0253bd3659e9f94eaf6353aa",
+  "n": 1000,
+  "journal_rows": 1000,
+  "historical_infrastructure_records": 0,
+  "current_infrastructure_records": 0,
+  "canonical_and_submission_match_latest_blind_journal": true,
+  "reference_opened": false,
+  "official_questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+  "verified_utc": "2026-11-11T01:30:23.577682+00:00"
+}

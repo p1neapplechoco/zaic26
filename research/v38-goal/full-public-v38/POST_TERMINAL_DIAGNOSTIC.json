@@ -1,0 +1,5670 @@
+{
+  "source_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "V38_independent_score_sha256": "edad3b2bf7302068bfc2f231a1439898ad1fb48af5fd376c91c8048a65ee9727",
+  "V34_independent_score_sha256": "fecd8f5a9c286cc43e0195dda073f4ea924366f590e7c890b530814fa190ff24",
+  "V38_terminal_receipt_sha256": "9c184a1a230bfcbeb9db41bdffc008d112f8aadda705a5ac9b55f735fc31e9cf",
+  "overall": {
+    "V34": {
+      "n": 1000,
+      "correct": 922,
+      "wrong": 31,
+      "abstain": 47,
+      "PA": 0.891
+    },
+    "V38": {
+      "n": 1000,
+      "correct": 925,
+      "wrong": 25,
+      "abstain": 50,
+      "PA": 0.9
+    },
+    "transitions": {
+      "A->A": 34,
+      "A->C": 11,
+      "A->W": 2,
+      "C->A": 10,
+      "C->C": 909,
+      "C->W": 3,
+      "W->A": 6,
+      "W->C": 5,
+      "W->W": 20
+    },
+    "net_points": 9
+  },
+  "by_business": {
+    "dev_001": {
+      "V34": {
+        "n": 87,
+        "correct": 84,
+        "wrong": 2,
+        "abstain": 1,
+        "PA": 0.942529
+      },
+      "V38": {
+        "n": 87,
+        "correct": 83,
+        "wrong": 2,
+        "abstain": 2,
+        "PA": 0.931034
+      },
+      "transitions": {
+        "A->A": 1,
+        "C->C": 83,
+        "C->W": 1,
+        "W->A": 1,
+        "W->W": 1
+      },
+      "net_points": -1
+    },
+    "dev_002": {
+      "V34": {
+        "n": 41,
+        "correct": 40,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.95122
+      },
+      "V38": {
+        "n": 41,
+        "correct": 40,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.95122
+      },
+      "transitions": {
+        "C->C": 40,
+        "W->W": 1
+      },
+      "net_points": 0
+    },
+    "dev_003": {
+      "V34": {
+        "n": 129,
+        "correct": 119,
+        "wrong": 6,
+        "abstain": 4,
+        "PA": 0.875969
+      },
+      "V38": {
+        "n": 129,
+        "correct": 122,
+        "wrong": 3,
+        "abstain": 4,
+        "PA": 0.922481
+      },
+      "transitions": {
+        "A->A": 3,
+        "A->C": 1,
+        "C->C": 119,
+        "W->A": 1,
+        "W->C": 2,
+        "W->W": 3
+      },
+      "net_points": 6
+    },
+    "dev_004": {
+      "V34": {
+        "n": 96,
+        "correct": 92,
+        "wrong": 0,
+        "abstain": 4,
+        "PA": 0.958333
+      },
+      "V38": {
+        "n": 96,
+        "correct": 89,
+        "wrong": 1,
+        "abstain": 6,
+        "PA": 0.916667
+      },
+      "transitions": {
+        "A->A": 4,
+        "C->A": 2,
+        "C->C": 89,
+        "C->W": 1
+      },
+      "net_points": -4
+    },
+    "dev_005": {
+      "V34": {
+        "n": 87,
+        "correct": 86,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.988506
+      },
+      "V38": {
+        "n": 87,
+        "correct": 86,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.988506
+      },
+      "transitions": {
+        "A->A": 1,
+        "C->C": 86
+      },
+      "net_points": 0
+    },
+    "dev_006": {
+      "V34": {
+        "n": 111,
+        "correct": 100,
+        "wrong": 4,
+        "abstain": 7,
+        "PA": 0.864865
+      },
+      "V38": {
+        "n": 111,
+        "correct": 99,
+        "wrong": 4,
+        "abstain": 8,
+        "PA": 0.855856
+      },
+      "transitions": {
+        "A->A": 5,
+        "A->C": 1,
+        "A->W": 1,
+        "C->A": 3,
+        "C->C": 97,
+        "W->C": 1,
+        "W->W": 3
+      },
+      "net_points": -1
+    },
+    "dev_007": {
+      "V34": {
+        "n": 60,
+        "correct": 56,
+        "wrong": 2,
+        "abstain": 2,
+        "PA": 0.9
+      },
+      "V38": {
+        "n": 60,
+        "correct": 57,
+        "wrong": 1,
+        "abstain": 2,
+        "PA": 0.933333
+      },
+      "transitions": {
+        "A->A": 1,
+        "A->C": 1,
+        "C->C": 56,
+        "W->A": 1,
+        "W->W": 1
+      },
+      "net_points": 2
+    },
+    "dev_008": {
+      "V34": {
+        "n": 99,
+        "correct": 85,
+        "wrong": 6,
+        "abstain": 8,
+        "PA": 0.79798
+      },
+      "V38": {
+        "n": 99,
+        "correct": 85,
+        "wrong": 5,
+        "abstain": 9,
+        "PA": 0.808081
+      },
+      "transitions": {
+        "A->A": 6,
+        "A->C": 2,
+        "C->A": 2,
+        "C->C": 83,
+        "W->A": 1,
+        "W->W": 5
+      },
+      "net_points": 1
+    },
+    "dev_009": {
+      "V34": {
+        "n": 21,
+        "correct": 21,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "V38": {
+        "n": 21,
+        "correct": 21,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "transitions": {
+        "C->C": 21
+      },
+      "net_points": 0
+    },
+    "dev_010": {
+      "V34": {
+        "n": 59,
+        "correct": 54,
+        "wrong": 1,
+        "abstain": 4,
+        "PA": 0.898305
+      },
+      "V38": {
+        "n": 59,
+        "correct": 55,
+        "wrong": 1,
+        "abstain": 3,
+        "PA": 0.915254
+      },
+      "transitions": {
+        "A->A": 3,
+        "A->C": 1,
+        "C->C": 54,
+        "W->W": 1
+      },
+      "net_points": 1
+    },
+    "dev_011": {
+      "V34": {
+        "n": 40,
+        "correct": 39,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.975
+      },
+      "V38": {
+        "n": 40,
+        "correct": 39,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.975
+      },
+      "transitions": {
+        "A->A": 1,
+        "C->C": 39
+      },
+      "net_points": 0
+    },
+    "dev_012": {
+      "V34": {
+        "n": 50,
+        "correct": 42,
+        "wrong": 5,
+        "abstain": 3,
+        "PA": 0.74
+      },
+      "V38": {
+        "n": 50,
+        "correct": 43,
+        "wrong": 4,
+        "abstain": 3,
+        "PA": 0.78
+      },
+      "transitions": {
+        "A->A": 2,
+        "A->C": 1,
+        "C->C": 42,
+        "W->A": 1,
+        "W->W": 4
+      },
+      "net_points": 2
+    },
+    "dev_013": {
+      "V34": {
+        "n": 57,
+        "correct": 55,
+        "wrong": 1,
+        "abstain": 1,
+        "PA": 0.947368
+      },
+      "V38": {
+        "n": 57,
+        "correct": 54,
+        "wrong": 0,
+        "abstain": 3,
+        "PA": 0.947368
+      },
+      "transitions": {
+        "A->A": 1,
+        "C->A": 1,
+        "C->C": 54,
+        "W->A": 1
+      },
+      "net_points": 0
+    },
+    "dev_014": {
+      "V34": {
+        "n": 63,
+        "correct": 49,
+        "wrong": 3,
+        "abstain": 11,
+        "PA": 0.730159
+      },
+      "V38": {
+        "n": 63,
+        "correct": 52,
+        "wrong": 3,
+        "abstain": 8,
+        "PA": 0.777778
+      },
+      "transitions": {
+        "A->A": 6,
+        "A->C": 4,
+        "A->W": 1,
+        "C->A": 2,
+        "C->C": 46,
+        "C->W": 1,
+        "W->C": 2,
+        "W->W": 1
+      },
+      "net_points": 3
+    }
+  },
+  "by_reference_type": {
+    "boolean": {
+      "V34": {
+        "n": 11,
+        "correct": 11,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "V38": {
+        "n": 11,
+        "correct": 11,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "transitions": {
+        "C->C": 11
+      },
+      "net_points": 0
+    },
+    "date": {
+      "V34": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "V38": {
+        "n": 40,
+        "correct": 39,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.95
+      },
+      "transitions": {
+        "C->C": 39,
+        "C->W": 1
+      },
+      "net_points": -2
+    },
+    "list": {
+      "V34": {
+        "n": 64,
+        "correct": 58,
+        "wrong": 5,
+        "abstain": 1,
+        "PA": 0.828125
+      },
+      "V38": {
+        "n": 64,
+        "correct": 59,
+        "wrong": 3,
+        "abstain": 2,
+        "PA": 0.875
+      },
+      "transitions": {
+        "A->A": 1,
+        "C->C": 58,
+        "W->A": 1,
+        "W->C": 1,
+        "W->W": 3
+      },
+      "net_points": 3
+    },
+    "number": {
+      "V34": {
+        "n": 597,
+        "correct": 557,
+        "wrong": 16,
+        "abstain": 24,
+        "PA": 0.906198
+      },
+      "V38": {
+        "n": 597,
+        "correct": 562,
+        "wrong": 13,
+        "abstain": 22,
+        "PA": 0.919598
+      },
+      "transitions": {
+        "A->A": 13,
+        "A->C": 9,
+        "A->W": 2,
+        "C->A": 7,
+        "C->C": 550,
+        "W->A": 2,
+        "W->C": 3,
+        "W->W": 11
+      },
+      "net_points": 8
+    },
+    "percent": {
+      "V34": {
+        "n": 189,
+        "correct": 178,
+        "wrong": 4,
+        "abstain": 7,
+        "PA": 0.920635
+      },
+      "V38": {
+        "n": 189,
+        "correct": 176,
+        "wrong": 4,
+        "abstain": 9,
+        "PA": 0.910053
+      },
+      "transitions": {
+        "A->A": 5,
+        "A->C": 2,
+        "C->A": 3,
+        "C->C": 173,
+        "C->W": 2,
+        "W->A": 1,
+        "W->C": 1,
+        "W->W": 2
+      },
+      "net_points": -2
+    },
+    "string": {
+      "V34": {
+        "n": 57,
+        "correct": 53,
+        "wrong": 4,
+        "abstain": 0,
+        "PA": 0.859649
+      },
+      "V38": {
+        "n": 57,
+        "correct": 53,
+        "wrong": 3,
+        "abstain": 1,
+        "PA": 0.877193
+      },
+      "transitions": {
+        "C->C": 53,
+        "W->A": 1,
+        "W->W": 3
+      },
+      "net_points": 1
+    },
+    "table": {
+      "V34": {
+        "n": 11,
+        "correct": 10,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.818182
+      },
+      "V38": {
+        "n": 11,
+        "correct": 10,
+        "wrong": 1,
+        "abstain": 0,
+        "PA": 0.818182
+      },
+      "transitions": {
+        "C->C": 10,
+        "W->W": 1
+      },
+      "net_points": 0
+    },
+    "unanswerable": {
+      "V34": {
+        "n": 31,
+        "correct": 15,
+        "wrong": 1,
+        "abstain": 15,
+        "PA": 0.451613
+      },
+      "V38": {
+        "n": 31,
+        "correct": 15,
+        "wrong": 0,
+        "abstain": 16,
+        "PA": 0.483871
+      },
+      "transitions": {
+        "A->A": 15,
+        "C->C": 15,
+        "W->A": 1
+      },
+      "net_points": 1
+    }
+  },
+  "source_evidence_cohorts": {
+    "sold_device_scope": {
+      "targets": {
+        "V34": {
+          "n": 6,
+          "correct": 3,
+          "wrong": 1,
+          "abstain": 2,
+          "PA": 0.333333
+        },
+        "V38": {
+          "n": 6,
+          "correct": 5,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.833333
+        },
+        "transitions": {
+          "A->A": 1,
+          "A->C": 1,
+          "C->C": 3,
+          "W->C": 1
+        },
+        "net_points": 3
+      },
+      "controls": {
+        "V34": {
+          "n": 3,
+          "correct": 3,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "V38": {
+          "n": 3,
+          "correct": 3,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "transitions": {
+          "C->C": 3
+        },
+        "net_points": 0
+      }
+    },
+    "dated_debtor_count": {
+      "targets": {
+        "V34": {
+          "n": 5,
+          "correct": 1,
+          "wrong": 1,
+          "abstain": 3,
+          "PA": 0.0
+        },
+        "V38": {
+          "n": 5,
+          "correct": 5,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "transitions": {
+          "A->C": 3,
+          "C->C": 1,
+          "W->C": 1
+        },
+        "net_points": 5
+      },
+      "controls": {
+        "V34": {
+          "n": 2,
+          "correct": 1,
+          "wrong": 1,
+          "abstain": 0,
+          "PA": 0.0
+        },
+        "V38": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "transitions": {
+          "C->C": 1,
+          "W->C": 1
+        },
+        "net_points": 2
+      }
+    },
+    "counter_sale_channel": {
+      "targets": {
+        "V34": {
+          "n": 3,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.666667
+        },
+        "V38": {
+          "n": 3,
+          "correct": 3,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "transitions": {
+          "A->C": 1,
+          "C->C": 2
+        },
+        "net_points": 1
+      },
+      "controls": {
+        "V34": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "V38": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "transitions": {
+          "C->C": 4
+        },
+        "net_points": 0
+      }
+    }
+  },
+  "remaining_misses_by_observation": {
+    "unanswered_with_rejection_evidence": 31,
+    "answered_without_correct_final_sample": 24,
+    "correct_final_sample_not_selected": 16,
+    "no_answered_sample": 4
+  },
+  "remaining_misses": [
+    {
+      "id": "q_052834325528",
+      "business_id": "dev_006",
+      "reference_type": "percent",
+      "question": "10/25 doanh thu ca chieu hon hay kem ca sang may %?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "intent_conflict",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "period": {
+              "kind": "day",
+              "date": "2025-10-25"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 1,
+            "intent": 2
+          },
+          "last_error": "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2025-10\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2025-10-25\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 5, \"text\": \"10/25\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]"
+        },
+        {
+          "i": 1,
+          "status": "intent_conflict",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "ca chieu"
+              }
+            ],
+            "period": {
+              "kind": "day",
+              "date": "2025-10-25"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "ca sang"
+                }
+              ]
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "intent": 3
+          },
+          "last_error": "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2025-10\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2025-10-25\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 5, \"text\": \"10/25\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_0537f6e4f5ab",
+      "business_id": "dev_001",
+      "reference_type": "date",
+      "question": "So sánh 3/25, 4/25 và 5/25 xem tháng nào cửa hàng bán đc nhiều tiền nhất",
+      "as_of_date": "2026-07-08",
+      "selected_type": "list",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-03"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-04"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-05"
+                }
+              }
+            ]
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-03"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-04"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "period": {
+                  "kind": "month",
+                  "month": "2025-05"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "C",
+      "V38": "W"
+    },
+    {
+      "id": "q_08f075b54698",
+      "business_id": "dev_001",
+      "reference_type": "number",
+      "question": "Từ đầu năm tới hết hnay tiệm có tổng cộng bnhiu đh rồi?",
+      "as_of_date": "2025-09-12",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "ytd"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "period": {
+              "kind": "ytd"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "ytd"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_0a9819711554",
+      "business_id": "dev_006",
+      "reference_type": "list",
+      "question": "Le Son Trung T7/2026: no them bnhiu tien, tra no bnhiu?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "list",
+      "selection_status": "agree",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "debt_collected",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "debt_added",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "debt_collected",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "debt_collected",
+                "where": [
+                  {
+                    "field": "customer",
+                    "value": "Lê Sơn Trung"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2026-07"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_15711c61bb0d",
+      "business_id": "dev_008",
+      "reference_type": "unanswerable",
+      "question": "Quán mình bạn nhân viên nào phục vụ khách thân thiện nhất nhỉ?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "staff_rating",
+          "decision": "unknown",
+          "reason": "documented_fact_or_mixed_content"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The question requires ranking staff by a qualitative rating (friendliness), which corresponds to the 'staff_rating' source fact. However, there is no available measure in the DSL to perform a ranking or calculation based on this specific fact."
+          },
+          "attempts": 3,
+          "rejections": {
+            "source": 2
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"staff_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"revenue\"}], \"decision\": \"missing_rating_dependency\"}"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The question asks to identify the most friendly staff member, which would require ranking by a staff rating. However, there is no measure available for 'friendliness' or 'staff rating' to perform such a ranking."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_1bd68f25b288",
+      "business_id": "dev_005",
+      "reference_type": "unanswerable",
+      "question": "Tiệm mình thường đông khách nhất dào mấy giờ z?",
+      "as_of_date": "2026-05-10",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "order_time",
+          "decision": "unknown",
+          "reason": "raw_order_date_may_include_clock_values"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "this_month"
+            },
+            "by": "hour",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 3
+          },
+          "last_error": "shop does not record shift"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "this_month"
+            },
+            "by": "hour",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 3
+          },
+          "last_error": "shop does not record shift"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_1d7f8fb3a5df",
+      "business_id": "dev_013",
+      "reference_type": "unanswerable",
+      "question": "Tháng 8/2025 khách ở Trường Chinh mua nhiều tiềng hơn hay khách ở Lạc Long Quân?",
+      "as_of_date": "2026-06-30",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The location fields 'Trường Chinh' and 'Lạc Long Quân' were not found in the business profile."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The location entities 'Trường Chinh' and 'Lạc Long Quân' are not found in the shop's data profile."
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_1f7113a48e4b",
+      "business_id": "dev_010",
+      "reference_type": "number",
+      "question": "Hom qua ban duoc bao nhieu goi, tinh tat ca mat hang ban theo goi?",
+      "as_of_date": "2026-04-24",
+      "selected_type": "table",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "goi"
+                },
+                "period": {
+                  "kind": "yesterday"
+                }
+              },
+              {
+                "type": "table",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "goi"
+                },
+                "period": {
+                  "kind": "yesterday"
+                },
+                "by": "item",
+                "pick": {
+                  "output": "table"
+                }
+              }
+            ]
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 1,
+            "intent": 1,
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "answer does not fit type list: list elements must be numbers or non-empty names"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "qty",
+            "args": {
+              "base_unit": "goi"
+            },
+            "period": {
+              "kind": "yesterday"
+            },
+            "by": "item",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "qty",
+            "args": {
+              "base_unit": "goi"
+            },
+            "period": {
+              "kind": "yesterday"
+            },
+            "by": "item",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "intent": 1,
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "answer does not fit type list: list elements must be numbers or non-empty names"
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_203767dd52af",
+      "business_id": "dev_004",
+      "reference_type": "number",
+      "question": "Trong tháng 3/2026, giờ cao điểm trong ngày của cửa hàng là mấy giờ?",
+      "as_of_date": "2026-06-10",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2026-03"
+            },
+            "by": "hour",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 3
+          },
+          "last_error": "answer does not fit type string: VALUE must be one name copied exactly from the data"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2026-03"
+            },
+            "by": "hour",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 3
+          },
+          "last_error": "answer does not fit type string: VALUE must be one name copied exactly from the data"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_29efb04a938b",
+      "business_id": "dev_006",
+      "reference_type": "unanswerable",
+      "question": "Khach nu 5-2025 dong gop may phan tram tong doanh thu?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "no_answered_sample",
+      "source_fact_decisions": [
+        {
+          "fact": "customer_gender",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The field for customer gender (to identify 'Khách nữ') is not available in the provided business profile."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The field for customer gender ('customer_gender') is not available for filtering in the current query plan."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_32733a8ce625",
+      "business_id": "dev_012",
+      "reference_type": "string",
+      "question": "10/2025 dòng xe mô đem lại nhiều tiền sửa nhất?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-10"
+            },
+            "by": "model",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "avg_order_value",
+            "period": {
+              "kind": "month",
+              "month": "2025-10"
+            },
+            "by": "model",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record order lines"
+        },
+        {
+          "i": 2,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-10"
+            },
+            "by": "model_line",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "source": 2,
+            "cutoff": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record order lines"
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_35b891c4eebe",
+      "business_id": "dev_012",
+      "reference_type": "unanswerable",
+      "question": "Trong tháng 3/2026, ai là thợ nhiệt tình nhất?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "staff_rating",
+          "decision": "unknown",
+          "reason": "documented_fact_or_mixed_content"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The measure for 'thợ nhiệt tình nhất' (staff_rating) is not available in the query DSL to perform a ranking."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"staff_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The question asks to rank staff by 'enthusiasm' (staff_rating), which is a source fact and not a measure; the DSL cannot perform rankings or comparisons on source facts."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"staff_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_393267cfdee1",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "Mấy lô còn tồn có hạn dùng từ 08/08/2026 tới hết 06/12/2026 đang đọng bnhiu tiền vốn ha?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "list",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "expiring_lots",
+                "args": {
+                  "n": 120
+                },
+                "period": {
+                  "kind": "until",
+                  "date": "2026-08-08"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "expiring_value",
+                "args": {
+                  "n": 120
+                },
+                "period": {
+                  "kind": "until",
+                  "date": "2026-08-08"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "expiring_lots",
+                "args": {
+                  "n": 120
+                },
+                "period": {
+                  "kind": "until",
+                  "date": "2026-08-08"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "expiring_value",
+                "args": {
+                  "n": 120
+                },
+                "period": {
+                  "kind": "until",
+                  "date": "2026-08-08"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_393d0d4ee0e2",
+      "business_id": "dev_007",
+      "reference_type": "number",
+      "question": "Bữa qua bán ra được nhiêu lon vậy?",
+      "as_of_date": "2026-04-16",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The unit 'lon' cannot be resolved as a conversion target for the items sold yesterday because no conversion factors are recorded in the system."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors."
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "where": [
+              {
+                "field": "item_group",
+                "value": "bia"
+              }
+            ],
+            "period": {
+              "kind": "yesterday"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "where": [
+              {
+                "field": "item",
+                "op": "in",
+                "value": [
+                  "Bia Tiger lon",
+                  "Bia Tiger Bạc lon"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "yesterday"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_3ac94b30991c",
+      "business_id": "dev_014",
+      "reference_type": "percent",
+      "question": "Th4/2026 máy mới chiếm mấy % tiền bán máy?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "percent",
+      "selection_status": "agree",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "máy mới"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-04"
+            },
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "item_group",
+                  "op": "in",
+                  "value": [
+                    "máy mới",
+                    "máy cũ"
+                  ]
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "máy mới"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-04"
+            },
+            "compare": {
+              "kind": "share"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "máy mới"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-04"
+            },
+            "compare": {
+              "kind": "share"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_3b20bc6d6427",
+      "business_id": "dev_001",
+      "reference_type": "percent",
+      "question": "Lạc rang muối 200g lên giá 21.000đ từ ngày 01/09/2025; so 30 ngày kể từ ngày tăng giá với 30 ngày ngay trước, số gói bán ra tăng hay giảm bao nhiêu phần trăm?",
+      "as_of_date": "2026-07-08",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "item 'Lạc rang muối 200g' not found"
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2
+          },
+          "last_error": "item not found: 'Lạc rang muối 200g'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "item 'Lạc rang muối 200g' not found in profile"
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2
+          },
+          "last_error": "item not found: 'Lạc rang muối 200g'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_408c2137f088",
+      "business_id": "dev_014",
+      "reference_type": "unanswerable",
+      "question": "02/2026 mặt hàng nào lời nhiều nhất z?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The shop does not record costs, which are required to calculate profit (gross_profit or net_profit)."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record cost"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The shop does not record cost, making it impossible to calculate profit (lời)."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record cost"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_41922e7c51ec",
+      "business_id": "dev_004",
+      "reference_type": "percent",
+      "question": "Tháng 1 năm 2026 dthu ca chiều so với ca sáng chênh bao nhiêu %?",
+      "as_of_date": "2026-06-10",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "chiều"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-01"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "sáng"
+                }
+              ]
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 2,
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "shift must be morning or afternoon"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_4b82c6814a0d",
+      "business_id": "dev_014",
+      "reference_type": "percent",
+      "question": "Bỏ phụ kiện ra thì dthu máy mới th này chiếm bnhiu % tổng dthu máy?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "percent",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "item_group",
+                  "op": "in",
+                  "value": [
+                    "máy mới",
+                    "máy cũ"
+                  ]
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "item_group",
+                  "op": "in",
+                  "value": [
+                    "máy mới",
+                    "máy cũ"
+                  ]
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "C",
+      "V38": "W"
+    },
+    {
+      "id": "q_4c24acd737a8",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Đơn bán 02/2026, trừ tiền bớt với tiền máy cũ thu lại rồi, khách phải trả tổng cộng bao nhiêu vậy?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "customer_pays",
+            "period": {
+              "kind": "month",
+              "month": "2026-02"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-02"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_4d20e306e0bc",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "Cuoi ngay hom nay co may mat hang dang chay hang?",
+      "as_of_date": "2026-06-07",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "period": {
+              "kind": "today"
+            },
+            "by": "item",
+            "pick": {
+              "output": "count"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "period": {
+              "kind": "today"
+            },
+            "by": "item",
+            "pick": {
+              "output": "count"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "A",
+      "V38": "W"
+    },
+    {
+      "id": "q_4e280a1755de",
+      "business_id": "dev_012",
+      "reference_type": "number",
+      "question": "Lượt xe sửa điện tháng 8/25 bnhiu?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "job",
+                "op": "eq",
+                "value": "sửa điện"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-08"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The job 'sửa điện' could not be resolved to a specific value in the source data."
+          },
+          "attempts": 2,
+          "rejections": {
+            "scope": 1
+          },
+          "last_error": "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"điện\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"electrical_repair\"]}]"
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "job",
+                "op": "eq",
+                "value": "sửa điện"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-08"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_4f77d67fdf9c",
+      "business_id": "dev_001",
+      "reference_type": "number",
+      "question": "T11/2025 bao nhieu ngay doanh thu tu 9.500.000d tro lne?",
+      "as_of_date": "2026-07-08",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            },
+            "by": "day",
+            "having": {
+              "op": "gte",
+              "value": 9500000
+            },
+            "compare": null
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "per_day with by is not supported"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            },
+            "by": "day",
+            "pick": {
+              "output": "count"
+            },
+            "having": {
+              "op": "lte",
+              "value": 9500000
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            },
+            "by": "day",
+            "having": {
+              "op": "lte",
+              "value": 9500000
+            },
+            "compare": null
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_5160c511711f",
+      "business_id": "dev_008",
+      "reference_type": "number",
+      "question": "Tiền bán Đậu phụ rán giòn tháng 10/2025 là bao nhiêu?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Đậu phụ rán giòn' could not be found in the shop's records or name candidates."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Đậu phụ rán giòn'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Đậu phụ rán giòn' could not be found in the shop's records."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Đậu phụ rán giòn'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_51b4d4e4e063",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Hết ngày hôm nay, tổng số tiền góp khách chưa trả, kể cả các kỳ chưa tới hạn, là bao nhiêu?",
+      "as_of_date": "2025-09-30",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_51b767a7dd05",
+      "business_id": "dev_013",
+      "reference_type": "percent",
+      "question": "Từ ngày 07/06/2025, Pho mát Con Bò Cười hộp 8 miếng tăng giá lên 38.000đ. So 30 ngày kể từ ngày 07/06/2025 với 30 ngày ngay trước đó, số hộp bán ra thay đổi bao nhiêu phần trăm?",
+      "as_of_date": "2026-06-30",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "scope_conflict",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "percent",
+            "measure": "price_effect",
+            "args": {
+              "date": "2025-06-07",
+              "n": 30
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Pho mát Con Bò Cười hộp 8 miếng"
+              }
+            ]
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "scope": 2
+          },
+          "last_error": "scope contradiction: [{\"field\": \"item\", \"state\": \"contradiction\", \"actual\": \"Pho mát Con Bò Cười hộp 8 miếng\", \"plan_path\": \"$.where[0]\", \"reason\": \"repair introduced an entity absent from the original question\", \"evidence_source\": \"original_question\", \"expected_source_identities\": []}]"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "Item 'Pho mát Con Bò Cười hộp 8 miếng' could not be resolved to a valid identity in the shop's catalog."
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2
+          },
+          "last_error": "item not found: 'Pho mát Con Bò Cười hộp 8 miếng'"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_56ffb6b638d7",
+      "business_id": "dev_008",
+      "reference_type": "percent",
+      "question": "Má lợn nướng nước mắm đổi giá từ 99.000đ lên 104.000đ vào ngày 15/04/2026. 30 ngày kể từ ngày đó bán được nhiều hay ít hơn 30 ngày liền trước bao nhiêu %, tính theo đĩa?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Má lợn nướng nước mắm' was not found in the business profile or name candidates."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_575157e63e1c",
+      "business_id": "dev_007",
+      "reference_type": "list",
+      "question": "5 khách mua nhiều tiền nhất th3/2025 là ai z?",
+      "as_of_date": "2026-09-19",
+      "selected_type": "list",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-03"
+            },
+            "by": "customer",
+            "pick": {
+              "k": 5,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-03"
+            },
+            "by": "customer",
+            "pick": {
+              "k": 5,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_5971d8343cc7",
+      "business_id": "dev_008",
+      "reference_type": "number",
+      "question": "Tháng 9/2025 Cháo ngao bán được mấy nồi?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Cháo ngao' could not be found in the database."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Cháo ngao'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Cháo ngao' could not be found in the database."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Cháo ngao'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_5df03c21af61",
+      "business_id": "dev_008",
+      "reference_type": "percent",
+      "question": "Số đh ca chiều th4/2025 nhiều hay ít hơn ca sáng mấy %?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "percent",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "afternoon"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-04"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "afternoon"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-04"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_60022421ae73",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "Vitamin C 500mg Quapharco hop 10 vi x 10 vien thang 9 nam 2025: lay so vien nhap vo tru so vien ban ra thi duoc bao nhieu?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "import_qty",
+            "args": {
+              "unit": "viên"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            },
+            "compare": {
+              "kind": "diff",
+              "other": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "unit": "viên"
+                },
+                "where": [
+                  {
+                    "field": "item",
+                    "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2025-09"
+                }
+              }
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "diff.other needs common unit and item scope"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "number",
+            "measure": "import_qty",
+            "args": {
+              "unit": "viên"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            },
+            "compare": {
+              "kind": "diff",
+              "other": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "viên",
+                  "unit": "viên"
+                },
+                "where": [
+                  {
+                    "field": "item",
+                    "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2025-09"
+                }
+              }
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2,
+            "cutoff": 1
+          },
+          "last_error": "diff.other needs common unit and item scope"
+        },
+        {
+          "i": 2,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "number",
+            "measure": "import_qty",
+            "args": {
+              "unit": "viên"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            },
+            "compare": {
+              "kind": "diff",
+              "other": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "viên",
+                  "unit": "viên"
+                },
+                "where": [
+                  {
+                    "field": "item",
+                    "value": "Vitamin C 500mg Quapharco hộp 10 vỉ x 10 viên"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2025-09"
+                }
+              }
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2,
+            "cutoff": 1
+          },
+          "last_error": "diff.other needs common unit and item scope"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_605c59254c52",
+      "business_id": "dev_010",
+      "reference_type": "list",
+      "question": "cho mik hoi xiu, thang nay don tra tien mat voi don tra vi dien tu, tung ben dthu bnhiu",
+      "as_of_date": "2026-09-06",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [
+        {
+          "fact": "return_reason",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "payment_method",
+                    "op": "eq",
+                    "value": "cash"
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "payment_method",
+                    "op": "in",
+                    "value": [
+                      "transfer",
+                      "ewallet"
+                    ]
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "list",
+            "items": [
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "payment_method",
+                    "op": "eq",
+                    "value": "cash"
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              },
+              {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "payment_method",
+                    "op": "eq",
+                    "value": "ewallet"
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "in",
+                "value": [
+                  "cash",
+                  "ewallet"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "this_month"
+            },
+            "by": "payment_method",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_611bf24dd2f9",
+      "business_id": "dev_006",
+      "reference_type": "unanswerable",
+      "question": "Xem giúp mình tháng 11/2025, nhà cung cấp uy tín của cửa hàng là ai?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "supplier_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL cannot express a filter or ranking based on 'supplier_rating' as it is not available as a measure or a filterable field."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"supplier_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"import_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "string",
+            "measure": "import_count",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            },
+            "by": "supplier",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "source": 3
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"supplier_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"import_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_62010007db00",
+      "business_id": "dev_003",
+      "reference_type": "list",
+      "question": "Dthu th4, th5, th6 mỗi tháng được nhiêu z?",
+      "as_of_date": "2026-08-21",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "weekday",
+                "op": "in",
+                "value": [
+                  4,
+                  5,
+                  6
+                ]
+              }
+            ],
+            "period": {
+              "kind": "range",
+              "from": "2025-03-01",
+              "to": "2026-08-21"
+            },
+            "by": "month",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "period required"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "weekday",
+                "op": "in",
+                "value": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "period": {
+              "kind": "range",
+              "from": "2025-03-01",
+              "to": "2026-08-21"
+            },
+            "by": "month",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "period required"
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "weekday",
+                "op": "in",
+                "value": [
+                  3,
+                  4,
+                  5
+                ]
+              }
+            ],
+            "period": {
+              "kind": "year",
+              "year": 2026
+            },
+            "by": "month",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "period required"
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_67412073e116",
+      "business_id": "dev_008",
+      "reference_type": "table",
+      "question": "Tính đến hết ngày 22/07/2026, 5 khách nào đang nợ nhiều nhất, mỗi người còn nợ bao nhiêu?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "table",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "debt_left",
+            "period": {
+              "kind": "until",
+              "date": "2026-07-22"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 5,
+              "output": "table"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "table",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "table",
+            "measure": "debt_left",
+            "period": {
+              "kind": "until",
+              "date": "2026-07-22"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 5,
+              "output": "table"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "per_day with by is not supported"
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_693e2a329c10",
+      "business_id": "dev_008",
+      "reference_type": "list",
+      "question": "Top 5 khach chi nhieu tien nhat tuan roi la ai vay?",
+      "as_of_date": "2025-07-29",
+      "selected_type": "list",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "measure": "revenue",
+            "period": {
+              "kind": "last_week"
+            },
+            "by": "customer",
+            "pick": {
+              "k": 5,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "list",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "list",
+            "measure": "revenue",
+            "period": {
+              "kind": "last_week"
+            },
+            "by": "customer",
+            "pick": {
+              "k": 5,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_6d42e3d7b79b",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Den het ngay 01/06/2026, khach con chua dong bao nhieu tien thuoc cac ky gop da qua han?",
+      "as_of_date": "2026-06-01",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "source": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_6e929cf36203",
+      "business_id": "dev_003",
+      "reference_type": "unanswerable",
+      "question": "Khách trung thực nhất tháng 10/2025 là ai?",
+      "as_of_date": "2026-08-21",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "no_answered_sample",
+      "source_fact_decisions": [
+        {
+          "fact": "customer_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The metric for 'honesty' (trung thực) is not available in the provided tools."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The metric 'trung thực' (honest) is not supported by the available business measures."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_7305db18bf51",
+      "business_id": "dev_004",
+      "reference_type": "number",
+      "question": "Tính đến hôm nay, trong mọi đơn bán chịu, có mấy đơn ghi ngày phải trả trong tháng 4/2026?",
+      "as_of_date": "2026-03-02",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "due_date",
+                "op": "in",
+                "value": [
+                  "2026-04"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "until",
+              "date": "2026-03-02"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 2,
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "due_date needs one ISO date"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_735ea0888aab",
+      "business_id": "dev_002",
+      "reference_type": "string",
+      "question": "Tháng 3/2025, trong các khách hàng, ai trung thành nhất?",
+      "as_of_date": "2026-05-24",
+      "selected_type": "string",
+      "selection_status": "agree",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2025-03"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "string",
+            "measure": "customer_purchase_days",
+            "period": {
+              "kind": "month",
+              "month": "2025-03"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2025-03"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_76bdadbeb802",
+      "business_id": "dev_010",
+      "reference_type": "unanswerable",
+      "question": "Khách thân thiện nhất tháng 12/2025 là ai?",
+      "as_of_date": "2026-09-06",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "no_answered_sample",
+      "source_fact_decisions": [
+        {
+          "fact": "customer_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The metric for 'friendliness' (thân thiện) is not available in the shop's data tools."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The measure for 'friendliness' (thân thiện) is not available in the shop's data or toolset."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_78b9ca050ca1",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Th này khách phải trả tiệm tổng cộng bnhiu, xau khi trừ tiền bớt và tiền thu máy cũ?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "W"
+    },
+    {
+      "id": "q_7c6452fd1c4b",
+      "business_id": "dev_014",
+      "reference_type": "unanswerable",
+      "question": "Tiem co bao nhieu khach o duong Nguyen Van Linh?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "customer_address",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL does not support filtering customers by address or street name."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The field for customer address is not available in the shop's data schema."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "source fact not proven absent: opaque_or_free_text_columns"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_7de8d58e315c",
+      "business_id": "dev_012",
+      "reference_type": "number",
+      "question": "Tháng 9/2025 tiệm thay dầu láp cho bao nhiêu lượt xe?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "job",
+                "op": "eq",
+                "value": "thay dầu láp"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "job",
+                "op": "eq",
+                "value": "thay dầu láp"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_7e5199bfe720",
+      "business_id": "dev_008",
+      "reference_type": "number",
+      "question": "Thang nay nhap hagn het bnhiu tien roi?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "import_total",
+            "period": {
+              "kind": "this_month"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The shop does not record lot information, making it impossible to calculate the value of expiring goods."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record lots"
+        },
+        {
+          "i": 2,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The shop does not record lot information, which is required to calculate the value of expiring items."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "executor unanswerable needs original-question source absence proof: shop does not record lots"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_8865baf2a84d",
+      "business_id": "dev_006",
+      "reference_type": "percent",
+      "question": "Th6/2026 dthu ca chiều so ca sáng chênh bnhiu %?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "afternoon"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            },
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "shift",
+                "value": "afternoon"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 2,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "intent": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_8e50e264d157",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Th này ko tính phụ kiện, trung bình 1 máy đt bán đc bnhiu tiền?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "number",
+            "measure": "avg_unit_revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "phụ kiện"
+              }
+            ],
+            "period": {
+              "kind": "this_month"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 2,
+            "scope": 1
+          },
+          "last_error": "sold-device counts do not reconcile to selected sale quantities"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "avg_unit_revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "in",
+                "value": [
+                  "máy mới",
+                  "máy cũ"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "this_month"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL does not support 'not equal' or 'exclusion' operations (e.g., 'ko tính phụ kiện'), and using alternative categories ('máy mới', 'máy cũ') is restricted as they were not explicitly provided in the question."
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "scope": 1
+          },
+          "last_error": "scope contradiction: [{\"field\": \"item_group\", \"state\": \"contradiction\", \"actual\": \"máy mới\", \"plan_path\": \"$.where[0]\", \"reason\": \"repair introduced an entity absent from the original question\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"phụ kiện\"]}, {\"field\": \"item_group\", \"state\": \"contradiction\", \"actual\": \"máy cũ\", \"plan_path\": \"$.where[0]\", \"reason\": \"repair intro"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_95aa9007198f",
+      "business_id": "dev_008",
+      "reference_type": "unanswerable",
+      "question": "Tháng 10/2025, trong các khách hàng, ai khó tính nhất?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "customer_rating",
+          "decision": "unbound",
+          "reason": "qualitative_request_not_independently_bound"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The measure 'khó tính' (difficult/fussy) is not supported by the available tools or defined in the rulebook."
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The metric 'khó tính' (difficult/picky) is not a supported measure in the provided tool index."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_95f39e8f5fd0",
+      "business_id": "dev_013",
+      "reference_type": "percent",
+      "question": "01/2026 tính tất cả các hãng, bỉm size NB được mấy % tổng số bịch bỉm bán ra nhỉ?",
+      "as_of_date": "2026-06-30",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "qty",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "bỉm tã"
+              },
+              {
+                "field": "size",
+                "op": "eq",
+                "value": "Size NB"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-01"
+            },
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "item_group",
+                  "op": "eq",
+                  "value": "bỉm tã"
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "qty",
+            "args": {
+              "base_unit": "bịch"
+            },
+            "where": [
+              {
+                "field": "item_group",
+                "op": "eq",
+                "value": "bỉm tã"
+              },
+              {
+                "field": "size",
+                "op": "eq",
+                "value": "Size NB"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-01"
+            },
+            "by": "brand",
+            "compare": {
+              "kind": "share",
+              "denom_where": [
+                {
+                  "field": "item_group",
+                  "op": "eq",
+                  "value": "bỉm tã"
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "A"
+    },
+    {
+      "id": "q_9ee4a6de0ca1",
+      "business_id": "dev_011",
+      "reference_type": "number",
+      "question": "Tháng 1/2026 tiệm bán Kệ điện thoại để bàn được bao nhiêu tiền?",
+      "as_of_date": "2026-07-31",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Kệ điện thoại để bàn' could not be found in the shop's records or aliases."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Kệ điện thoại để bàn'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "item 'Kệ điện thoại để bàn' not found"
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Kệ điện thoại để bàn'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_a18fefbb07ad",
+      "business_id": "dev_004",
+      "reference_type": "number",
+      "question": "Tính tới hôm nay, có bao nhiêu đơn bán chịu có ngày phải trả ghi trên sổ rơi vào tháng 11/2025?",
+      "as_of_date": "2025-10-02",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "order_count",
+            "where": [
+              {
+                "field": "due_date",
+                "op": "gte",
+                "value": "2025-11-01"
+              },
+              {
+                "field": "due_date",
+                "op": "lte",
+                "value": "2025-11-30"
+              }
+            ],
+            "period": {
+              "kind": "until",
+              "date": "2025-10-02"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 2,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_a897b21c864d",
+      "business_id": "dev_003",
+      "reference_type": "unanswerable",
+      "question": "T9/2025 có mấy đơn khách trả lại vì gọi nhầm món?",
+      "as_of_date": "2026-08-21",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "no_answered_sample",
+      "source_fact_decisions": [
+        {
+          "fact": "return_reason",
+          "decision": "unbound",
+          "reason": "fact_mention_overlaps_literal_source_entity"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL does not support filtering by return reason."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The filter for the reason 'gọi nhầm món' (wrong order) is not available in the provided data schema or tools."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_a8d7ce013c6d",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "Hết ngày 26/11/2025 tiền chậm góp của khách trả góp tổng cộng bnhiu?",
+      "as_of_date": "2025-11-26",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "debt_left",
+            "period": {
+              "kind": "day",
+              "date": "2025-11-26"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "instalments_overdue",
+            "period": {
+              "kind": "until",
+              "date": "2025-11-26"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 2,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The available tools for instalment overdue money (instalments_overdue, instalments_due) only provide percentage ratios, and there is no tool to retrieve the absolute sum of overdue instalment money alone."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_af96aaf1f4e2",
+      "business_id": "dev_004",
+      "reference_type": "number",
+      "question": "Tính tới hnay, có mấy đơn bán chịu ghi ngày phải trả trong th2/2026?",
+      "as_of_date": "2026-01-05",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The shop does not record payment methods, making it impossible to identify 'đơn bán chịu' (credit orders) specifically."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "shop does not record payment_method"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "cutoff": 3
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_b01bee67cde2",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "Hết ngày hôm nay tiệm đang đứt hàng mấy mặt hàng?",
+      "as_of_date": "2025-10-25",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "intent_conflict",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "number",
+            "measure": "stock",
+            "period": {
+              "kind": "today"
+            },
+            "by": "item",
+            "having": {
+              "op": "eq",
+              "value": 0
+            },
+            "compare": null
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "intent": 2
+          },
+          "last_error": "intent contradiction: [{\"field\": \"output\", \"state\": \"contradiction\", \"expected\": {\"type\": \"number\", \"output\": \"count\"}, \"actual\": {\"type\": \"number\", \"output\": \"value\", \"k\": 1}, \"evidence\": [{\"source\": \"question\", \"start\": 36, \"end\": 48, \"text\": \"mấy mặt hàng\"}, {\"source\": \"question\", \"start\": 27, \"end\": 35, \"text\": \"đứt hàng\"}, {\"source\": \"semantic\", \"pointer\": \"/source_bindings/4\", \"source_id\": {"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "intent": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_b0bffe2031c5",
+      "business_id": "dev_008",
+      "reference_type": "string",
+      "question": "Th 9/25 khách mô mua nhiều đơn nhất rứa?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "string",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "order_count",
+            "period": {
+              "kind": "month",
+              "month": "2025-09"
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_b38db1ef2bcc",
+      "business_id": "dev_008",
+      "reference_type": "string",
+      "question": "Trong quý 3/2025, ai là khách hay đổi ý nhất của cửa hàng?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "string",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "cancel_rate",
+            "period": {
+              "kind": "quarter",
+              "q": 3,
+              "year": 2025
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "status_count",
+            "args": {
+              "status": "cancelled"
+            },
+            "period": {
+              "kind": "quarter",
+              "q": 3,
+              "year": 2025
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "string",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "string",
+            "measure": "cancel_rate",
+            "period": {
+              "kind": "quarter",
+              "q": 3,
+              "year": 2025
+            },
+            "by": "customer",
+            "pick": {
+              "order": "desc",
+              "k": 1,
+              "output": "key"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_b4171cc74531",
+      "business_id": "dev_003",
+      "reference_type": "number",
+      "question": "nhờ xíu nha, trog th3/2026 shop mik banh croissant nhập zìa tru so ban ra thi dc bnhiu cai luôn đi e",
+      "as_of_date": "2026-08-21",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "where": [
+              {
+                "field": "item",
+                "op": "eq",
+                "value": "Bánh croissant"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-03"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "where": [
+              {
+                "field": "item",
+                "value": "Bánh croissant"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-03"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_b5e65648c9dc",
+      "business_id": "dev_003",
+      "reference_type": "unanswerable",
+      "question": "Th5/2026 khách huỷ đơn chủ yếu vì sao z?",
+      "as_of_date": "2026-08-21",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "cancellation_reason",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The data does not contain information regarding the reasons for order cancellations."
+          },
+          "attempts": 3,
+          "rejections": {
+            "source": 2
+          },
+          "last_error": "source fact not proven absent: opaque_or_free_text_columns"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unanswerable",
+            "fact": "cancellation_reason"
+          },
+          "attempts": 3,
+          "rejections": {
+            "source": 3
+          },
+          "last_error": "source fact not proven absent: opaque_or_free_text_columns"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_b6d750b9ba50",
+      "business_id": "dev_012",
+      "reference_type": "number",
+      "question": "Có bao nhiêu chiếc xe Wave Alpha được mang tới sửa tháng 12/2025, mỗi xe tính một lần?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "plate_count",
+            "where": [
+              {
+                "field": "model",
+                "op": "eq",
+                "value": "Alpha"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-12"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "plate_count",
+            "where": [
+              {
+                "field": "model",
+                "op": "eq",
+                "value": "Alpha"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-12"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_baa735ba5e5f",
+      "business_id": "dev_008",
+      "reference_type": "unanswerable",
+      "question": "6-2025 khách trả món vì món bị lỗi nhiều hơn hay vì gọi nhầm nhiều hơn hả?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "return_reason",
+          "decision": "unknown",
+          "reason": "documented_fact_or_mixed_content"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The requested filter field 'return_reason' (or specific reasons like 'món bị lỗi' and 'gọi nhầm') is not available in the provided data fields to distinguish between different types of returns."
+          },
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 1
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL does not support filtering or grouping by 'return_reason' to compare specific counts of reasons."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_bfbe25641230",
+      "business_id": "dev_003",
+      "reference_type": "number",
+      "question": "06/2026 khach tra bot no mua chiu duoc bnhiu tien?",
+      "as_of_date": "2026-08-21",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "returned"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "debt_collected",
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+        },
+        {
+          "i": 2,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "where": [
+              {
+                "field": "status",
+                "op": "eq",
+                "value": "returned"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-06"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_c38425d8aec8",
+      "business_id": "dev_012",
+      "reference_type": "number",
+      "question": "Tháng ni bnhiu phiếu sửa có vá ruột xe rứa?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The requested identity 'vá ruột xe' could not be resolved to a known value in the data."
+          },
+          "attempts": 2,
+          "rejections": {
+            "scope": 1
+          },
+          "last_error": "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"vá ruột xe\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"ruot xe\", \"tube_patch\"]}]"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The identity 'vá ruột xe' for the field 'job' could not be resolved to a known source value in the profile or name candidates."
+          },
+          "attempts": 2,
+          "rejections": {
+            "scope": 1
+          },
+          "last_error": "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"vá ruột xe\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"ruot xe\", \"tube_patch\"]}]"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_ce16270f4c20",
+      "business_id": "dev_003",
+      "reference_type": "number",
+      "question": "30 ngay gan nhat quan ban duoc tat ca bao nheiu ly?",
+      "as_of_date": "2025-12-27",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "period": {
+              "kind": "last_n_days",
+              "n": 30
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors."
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "qty",
+            "period": {
+              "kind": "last_n_days",
+              "n": 30
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_d08785ea5577",
+      "business_id": "dev_014",
+      "reference_type": "number",
+      "question": "12-2025 tiem ban dien thoai, tinh ca may moi lan may cu, trung binh moi may gia bao nhieu vay?",
+      "as_of_date": "2026-09-30",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "intent": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "number",
+            "measure": "avg_unit_revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "in",
+                "value": [
+                  "máy mới",
+                  "máy cũ"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-12"
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "intent": 1
+          },
+          "last_error": "intent contradiction: [{\"field\": \"grouping\", \"state\": \"contradiction\", \"expected\": null, \"actual\": \"item_group\", \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 94, \"text\": \"12-2025 tiem ban dien thoai, tinh ca may moi lan may cu, trung binh moi may gia bao nhieu vay?\"}, {\"source\": \"semantic\", \"pointer\": \"/source_bindings/1\", \"source_id\": {\"extracted\": \"SoBanHang.xlsx\", \"declared\": \"SoBanHa"
+        },
+        {
+          "i": 2,
+          "status": "intent_conflict",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "table",
+            "measure": "avg_unit_revenue",
+            "where": [
+              {
+                "field": "item_group",
+                "op": "in",
+                "value": [
+                  "máy mới",
+                  "máy cũ"
+                ]
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2025-12"
+            },
+            "by": "item_group",
+            "pick": {
+              "output": "table"
+            }
+          },
+          "attempts": 3,
+          "rejections": {
+            "intent": 2,
+            "cutoff": 1
+          },
+          "last_error": "intent contradiction: [{\"field\": \"grouping\", \"state\": \"contradiction\", \"expected\": null, \"actual\": \"item_group\", \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 94, \"text\": \"12-2025 tiem ban dien thoai, tinh ca may moi lan may cu, trung binh moi may gia bao nhieu vay?\"}, {\"source\": \"semantic\", \"pointer\": \"/source_bindings/1\", \"source_id\": {\"extracted\": \"SoBanHang.xlsx\", \"declared\": \"SoBanHa"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_d27e2e7a44a6",
+      "business_id": "dev_010",
+      "reference_type": "number",
+      "question": "Tháng 1/2026 bán Hoa quả nghiền HiPPiS Organic 100g được bao nhiêu tiền?",
+      "as_of_date": "2026-09-06",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Hoa quả nghiền HiPPiS Organic 100g' could not be found in the shop's records."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Hoa quả nghiền HiPPiS Organic 100g'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Hoa quả nghiền HiPPiS Organic 100g' could not be resolved in the shop's records."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Hoa quả nghiền HiPPiS Organic 100g'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_d3ed369d528c",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "Đếm dúp các khách còn thiếu tiền đến hết 16/11/2025 được bao nhiêu người nhé?",
+      "as_of_date": "2025-11-16",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_d76d6563e547",
+      "business_id": "dev_006",
+      "reference_type": "number",
+      "question": "11/25 tiem lai gop bao nhieu z?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-11"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_e2e4e0639619",
+      "business_id": "dev_007",
+      "reference_type": "unanswerable",
+      "question": "Trong tháng 11/2025, sản phẩm nào ngon nhất?",
+      "as_of_date": "2026-09-19",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "item_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The question requires ranking products by 'item_rating' to determine which is 'ngon nhất' (best), but 'item_rating' is a source fact and not available as a measure in the DSL to support ranking or comparison."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"item_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL cannot express a ranking or selection based on the qualitative source fact 'item_rating'."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"item_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_ec61b4f5b9ab",
+      "business_id": "dev_004",
+      "reference_type": "percent",
+      "question": "tuần trước số đơn ca chiều cao hay thấp hơn ca sáng bao nhiêu phần trăm?",
+      "as_of_date": "2025-05-18",
+      "selected_type": "percent",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "order_count",
+            "period": {
+              "kind": "last_week"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "shift must be morning or afternoon"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "order_count",
+            "period": {
+              "kind": "last_week"
+            },
+            "compare": {
+              "kind": "pct_vs",
+              "where": [
+                {
+                  "field": "shift",
+                  "value": "morning"
+                }
+              ]
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "C",
+      "V38": "W"
+    },
+    {
+      "id": "q_f3a93a869037",
+      "business_id": "dev_012",
+      "reference_type": "number",
+      "question": "7-2026 tien hang cac phieu tho Ha Loan Dat lam cong lai bnhiu?",
+      "as_of_date": "2026-08-31",
+      "selected_type": "number",
+      "selection_status": "agree",
+      "observation": "answered_without_correct_final_sample",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "commission",
+            "where": [
+              {
+                "field": "staff",
+                "value": "Hà Loan Đạt"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "number",
+          "final_answer_score": -1,
+          "final_plan": {
+            "type": "number",
+            "measure": "commission",
+            "where": [
+              {
+                "field": "staff",
+                "value": "Hà Loan Đạt"
+              }
+            ],
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            }
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "W",
+      "V38": "W"
+    },
+    {
+      "id": "q_f963e5fc774c",
+      "business_id": "dev_004",
+      "reference_type": "percent",
+      "question": "Cát xây trát lên 315.000đ từ ngày 22/06/2025, số m3 bán trong 14 ngày kể từ hôm đó tăng hay giảm mấy % so với 14 ngày trước đó?",
+      "as_of_date": "2026-06-10",
+      "selected_type": "abstain",
+      "selection_status": "no_agreement",
+      "observation": "correct_final_sample_not_selected",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "Item 'Cát xây trát' could not be resolved in the shop's records."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Cát xây trát'"
+        },
+        {
+          "i": 1,
+          "status": "answered",
+          "answer_type": "percent",
+          "final_answer_score": 1,
+          "final_plan": {
+            "type": "percent",
+            "measure": "price_effect",
+            "args": {
+              "date": "2025-06-22",
+              "n": 14
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Cát xây tô"
+              }
+            ]
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        },
+        {
+          "i": 2,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Cát xây trát' could not be resolved in the shop's data."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Cát xây trát'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_f971c5fb2353",
+      "business_id": "dev_008",
+      "reference_type": "percent",
+      "question": "Mực rán nước mắm lên giá 146.000đ ngày 29/05/2025, số đĩa bán trong 14 ngày kể từ 29/05/2025 cao hay thấp hơn 14 ngày liền trước bao nhiêu %?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        },
+        {
+          "i": 1,
+          "status": "failed",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": null,
+          "attempts": 3,
+          "rejections": {
+            "other_recorded_repair_error": 1,
+            "cutoff": 2
+          },
+          "last_error": "the reply was cut off at the token limit; return one complete bare JSON object"
+        }
+      ],
+      "V34": "C",
+      "V38": "A"
+    },
+    {
+      "id": "q_f9c2f8a2a73e",
+      "business_id": "dev_008",
+      "reference_type": "number",
+      "question": "Tháng 10/2025 bán Canh chua cá tràu được bao nhiêu tiền?",
+      "as_of_date": "2026-07-22",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The item 'Canh chua cá tràu' could not be found in the shop's data."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Canh chua cá tràu'"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "Item 'Canh chua cá tràu' not found in the database."
+          },
+          "attempts": 2,
+          "rejections": {
+            "other_recorded_repair_error": 1
+          },
+          "last_error": "item not found: 'Canh chua cá tràu'"
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    },
+    {
+      "id": "q_fa1084dc1d3f",
+      "business_id": "dev_006",
+      "reference_type": "unanswerable",
+      "question": "Bà bầu dùng Acemuc Kids 200mg hộp 30 gói được không?",
+      "as_of_date": "2026-08-08",
+      "selected_type": "abstain",
+      "selection_status": "all_failed",
+      "observation": "unanswered_with_rejection_evidence",
+      "source_fact_decisions": [
+        {
+          "fact": "medical_suitability",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "samples": [
+        {
+          "i": 0,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The system cannot provide medical advice or check suitability for pregnancy."
+          },
+          "attempts": 2,
+          "rejections": {
+            "source": 1
+          },
+          "last_error": "source fact not proven absent: opaque_or_free_text_columns"
+        },
+        {
+          "i": 1,
+          "status": "unsupported",
+          "answer_type": null,
+          "final_answer_score": null,
+          "final_plan": {
+            "type": "unsupported",
+            "reason": "The DSL does not support filtering medical_suitability by item."
+          },
+          "attempts": 1,
+          "rejections": {},
+          "last_error": null
+        }
+      ],
+      "V34": "A",
+      "V38": "A"
+    }
+  ],
+  "interpretation": "Sample outcomes use reference values in the verified independent score. Observed cohort transitions include sampling variation. The saved plans and rejections support diagnosis, with no retrospective sample used for the submitted output."
+}

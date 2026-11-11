@@ -53,6 +53,8 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | revenue | Σ line `amount` of counted orders | service-fee lines included (§3) |
 | order_count | # counted orders | |
 | avg_order_value | revenue / order_count | round half up to đồng (§3) |
+| avg_customer_pays | sum counted orders' payable totals / counted order count | extended only; after order discounts/trade-ins; whole-order filters/groups only, no item allocation, no args; missing totals or zero orders are errors; round half up to đồng |
+| avg_unit_revenue | counted non-service line revenue / sold base quantity | extended only; no args; compatible base units per output group; unknown-unit multi-item scope needs exact selected order/item quantities matched by sold-device occurrences; missing/nonpositive quantities, missing revenue or zero sales are errors; round half up to đồng |
 | cancel_rate | # cancelled / # all orders ×100 | 2 dp (§1) |
 | status_count | # orders with `args.status` | cancelled / returned / shipping |
 | customer_count | # distinct customers with a counted order | walk-in excluded; customer identity §3 |
@@ -82,6 +84,9 @@ Counted orders = not cancelled, not returned (§1); "all orders" = every status.
 | commission | commission % of the mechanic × Σ `Tiền` of the tickets he did in the period (`by: staff` → table) | Sửa xe §6 |
 | tradein_total / customer_pays | phones: Σ old-phone money / Σ what customers must pay (after discount and trade-in, debt included) of counted orders; trade-in is not taken off revenue | Cửa hàng điện thoại §6 |
 | overdue_customers / instalments_due | phones: # customers with an instalment due strictly before the date and not paid up / unpaid instalment money due up to and including the date (`where customer`) | Trả góp §6; instalments count in debt_left / debt_collected |
+| instalments_matured | count scheduled instalment entries due on or before D, including entries already paid; omitted period means as-of, or use until D; optional exact customer | Trả góp §6; number only, no args/grouping/pick/having/comparison |
+| warrantied_devices | distinct sold IMEIs in the required sale period with a warranty receipt through as-of, including later receipts after that sale period; repeat visits count once | Bảo hành §6; number only, optional item/brand/model_line filters; no args/grouping/pick/having/comparison |
+| warranty_events | warranty receipt visits in the period, including repeats and devices sold earlier; by model_line ranks recorded receipt labels | Bảo hành §6; only model_line grouping, missing selected labels fail |
 | instalments_left / instalments_overdue | phones: all instalment money not yet paid at the date, periods not yet due included / unpaid money of instalments due strictly before the date (`where customer`) | Trả góp §6 |
 | import_count | # non-cancelled import receipts; `by: supplier` → "Nhà cung cấp chính" (not import_total) | §5 (public row) |
 
@@ -187,6 +192,15 @@ Unknown due dates never satisfy either overdue or not-overdue comparisons.
 Cancellation/COD/marketplace exclusions remain the debt-state rules; returned
 orders can still owe. Collection events do not accept state-age/due predicates.
 
+`order_count` with `due_date` or `days_overdue` filters counts recorded order terms,
+including paid or settled orders. Its period selects order dates, through as-of;
+`days_overdue` is as-of minus due date (negative for future dues, zero today).
+Missing due dates do not match. Default cancelled/returned exclusions and explicit
+status overrides keep their ordinary order-count behavior. A missing payment-method
+column permits only the debt class, and only with explicit per-order credit evidence
+in this due-term operation. Item filters select order identities without multiplying
+the count; item and repair grouping remain unsupported. Debt-age guards are unchanged.
+
 For explicit age groups use, for example:
 ```json
 {"type":"table","measure":"debt_left","by":"debt_age_bucket",
@@ -228,12 +242,25 @@ prompt did not advertise them. `qty.args.base_unit` remains an item filter, and
 These operations require `extended_tools=True`. The constrained decoder reads the
 live `ARG_PROPERTIES` / `MEASURE_ARGS` catalogue; the executor independently checks
 source capabilities and the reviewed rule rows. Public `unit_price` remains disabled.
-`new_members` and `cash_in` remain unsupported. Rule permission does not imply a
+`cash_in` remains unsupported. Rule permission does not imply a
 source exists: every auxiliary family reports `available`, `empty`, `absent`, or
 `error`, with source columns, physical row identities and coverage. Absent required
 facts produce typed unanswerable; malformed or unbound declared facts raise a scoped
 execution error. They do not disable unrelated sales revenue.
 
+- `new_members`: scalar member-catalog registration count in a required period,
+  through as-of, including inactive members and nonbuyers. No purchase join,
+  filters, args, grouping, pick, having or comparison. Incomplete dates, conflicting
+  identities and unproven multiple catalog namespaces are errors, not zero or
+  source absence. Empty explicit catalogs give zero. Normal preparation still
+  requires the existing dated positive-sales checks for the shop.
+- `delivered_qty`: extended scalar physical quantity with required `args.unit` and
+  original-order-date period; optional one exact item equality. Physical delivery
+  dates independently run through as-of, including later-returned orders. A
+  complete dedicated base-quantity ledger, unique order/batch/item grain, parent
+  FKs and declared item-specific conversions are required. Compatible multi-item
+  totals are supported; an unconverted selected row is an error. No sold-quantity
+  or batch-count proxy, return subtraction, grouping, having, pick or comparison.
 - `voucher_total`, `points_total`, `ship_total`: positive magnitudes of their invoice
   adjustments, counted invoices by invoice date. Header/row duplicates reconcile;
   goods revenue remains the goods sum. Standard order filters and grouping apply.
@@ -252,6 +279,15 @@ execution error. They do not disable unrelated sales revenue.
   divides those events by counted sold-device occurrences in the same period;
   repeated visits and devices sold before the period remain in the numerator.
   Exact item/brand/model-line filters apply independently to both sides.
+  `warranty_events` additionally supports `by: model_line`, with ordinary
+  list/table/pick behavior and ties by source label. Grouping uses recorded receipt
+  labels, merging NFC/case/whitespace equivalents only; punctuation, digits and
+  qualifiers remain distinct. A missing selected receipt label errors. Existing
+  filters retain their sold-item attribute meaning; `warranty_rate` stays scalar.
+  `warrantied_devices` instead selects counted sold devices by the required sale
+  period and counts distinct sold IMEIs with any receipt through as-of. Receipt
+  dates are not restricted to the sale period; repeated receipts count once.
+  Number output only; no args/grouping/pick/having/comparison.
 - `instalments_left` is all principal less receipts through D, including future
   instalments. `instalments_due` uses schedules due on or before D;
   `instalments_overdue` and `overdue_customers` use strictly earlier due dates.
@@ -261,6 +297,11 @@ execution error. They do not disable unrelated sales revenue.
   General debt includes recorded ordinary obligations and instalments. Ambiguous
   overlap between separate receipt books errors instead of counting twice.
   A bound readable empty ordinary receipt ledger supports zero-receipt replay.
+  `instalments_matured` separately counts schedule entries due on or before D,
+  whether paid or unpaid, and never reads the repayment ledger. Number only,
+  optional exact customer filter, no args/grouping/pick/having/comparison. Omitted
+  period means as-of; the only explicit period is until D, clipped to as-of.
+  Sale existence and credit exclusions match debt, retaining returned credit.
   `profile.extended_debt` marks declared obligation/instalment dependencies so the
   source-only control excludes those debt measures when extended tools are off.
 - `expiring_value`, `expiring_lots`, `expiring_items` require positive integer `args.n`;

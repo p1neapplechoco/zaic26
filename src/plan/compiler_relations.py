@@ -7,9 +7,11 @@ EXTRAS = {'voucher_total':'voucher','points_total':'points','ship_total':'shippi
 INSTALMENTS = {'instalments_due','instalments_left','instalments_overdue','overdue_customers'}
 EXPIRY = {'expiring_value','expiring_lots','expiring_items','nearest_expiry'}
 PRICES = {'price_effect','price_change_date'}
-EXTENDED = set(EXTRAS) | INSTALMENTS | EXPIRY | PRICES | {'net_profit','commission','plate_count','repeat_plates','warranty_rate','warranty_events','tradein_total','customer_pays','active_days','delivery_orders','customer_purchase_days'}
+EXTENDED = set(EXTRAS) | INSTALMENTS | EXPIRY | PRICES | {'new_members','delivered_qty','net_profit','commission','plate_count','repeat_plates','warranty_rate','warranty_events','warrantied_devices','instalments_matured','tradein_total','customer_pays','active_days','delivery_orders','customer_purchase_days','avg_customer_pays','avg_unit_revenue'}
 REPAIR_FIELDS = {'plate','model','job','warranty'}
 DEPENDENCIES = {
+    'new_members':['member_registrations'],
+    'delivered_qty':['delivery_lines'],
     **{m:['invoice_extras'] for m in EXTRAS},
     **{m:['obligations','instalment_schedules'] for m in INSTALMENTS},
     **{m:['lots','lot_sales'] for m in EXPIRY},
@@ -19,6 +21,8 @@ DEPENDENCIES = {
     'repeat_plates':['repair_tickets','repair_tickets.plate','repair_tickets.warranty'],
     'tradein_total':['tradeins'], 'customer_pays':[], 'active_days':[],
     'warranty_events':['warranty_events'],
+    'warrantied_devices':['devices','warranty_events'],
+    'instalments_matured':['obligations','instalment_schedules'],
 }
 
 
@@ -73,7 +77,10 @@ def available_relations(sem, m, where, by):
             for r in ('obligations','instalment_payments'):
                 require(sem,r,optional=True)
         return False
-    if m == 'delivery_orders':
+    if m == 'delivered_qty':
+        if sem.profile.get('capabilities', {}).get('delivery_lines', {}).get('status') not in {'available','empty'}:
+            raise ExecError('delivery quantities require a complete verified physical item ledger')
+    elif m == 'delivery_orders':
         if sem.profile.get('deliveries_unreadable'):
             raise ExecError('delivery source unreadable')
         if 'delivery_batches' not in sem.profile.get('measures',[]):
@@ -96,11 +103,17 @@ def available_relations(sem, m, where, by):
     groups = {None,'day','week','month','customer','customer_group','staff','channel','payment_method','order'}
     if m in EXPIRY | PRICES:
         allowed, groups = {'item'}, {None}
+    elif m == 'instalments_matured':
+        allowed, groups = {'customer'}, {None}
+    elif m == 'warrantied_devices':
+        allowed, groups = {'item','brand','model_line'}, {None}
     elif m in {'warranty_rate','warranty_events'} and not sem.profile.get('ticket_ledger'):
         allowed, groups = {'item','brand','model_line'}, {None}
+        if m == 'warranty_events': groups.add('model_line')
     elif m in {'commission','plate_count','repeat_plates','warranty_rate','active_days'}:
         allowed |= REPAIR_FIELDS; groups |= {'plate','model'}
-    elif m == 'net_profit': allowed, groups = set(), {None}
+    elif m in {'new_members', 'net_profit'}: allowed, groups = set(), {None}
+    elif m == 'delivered_qty': allowed, groups = {'item'}, {None}
     elif m == 'delivery_orders': groups={None}; allowed -= {'order_revenue'}
     if m == 'repeat_plates': groups = {None,'plate'}
     if m == 'active_days':
@@ -124,6 +137,31 @@ def compile_relation(m,args,where,rng,by,sem,names,as_of,trace):
     conds = [('d <= ?',[top])] + ([('d >= ?',[start])] if start else [])
     filters = [_cond(w,names) for w in where]
     counted = [('counted',[])]
+    if m == 'new_members':
+        return _select('count(*)', 'member_registrations', conds, None)
+    if m == 'delivered_qty':
+        unit = fold(args['unit'])
+        cap = sem.profile.get('capabilities', {}).get('delivery_lines', {})
+        if unit not in cap.get('units', []): raise ExecError('requested delivery unit is not source-proven')
+        cohort = _select('order_id', 'orders', conds, None)
+        scope = ' AND e.ik = ?' if where else ''
+        item_params = names.resolve('item', where[0]['value']) if where else []
+        if item_params and not run(sem,Query('SELECT count(*) FROM delivery_unit_factors WHERE ik=? AND unit=?', [item_params[0],unit]),trace=trace)[0][0]:
+            raise ExecError('requested delivery unit is not proven for the selected item')
+        source = f'(SELECT e.* FROM delivery_lines e WHERE e.d <= ? AND e.order_id IN ({cohort.sql}){scope}) e'
+        params = [as_of, *cohort.params, *item_params]
+        joined = source+' LEFT JOIN delivery_unit_factors f ON f.ik=e.ik AND f.unit=?'
+        missing = Query('SELECT count(*) FROM '+joined+' WHERE f.factor IS NULL', [*params,unit])
+        if run(sem,missing,trace=trace)[0][0]:
+            raise ExecError('selected physical delivery item has no conversion to the requested unit')
+        return Query('SELECT coalesce(sum(e.qty_base / f.factor),0) FROM '+joined, [*params,unit])
+    if m == 'instalments_matured':
+        src = "(SELECT o.*, s.due_date FROM instalment_schedules s JOIN obligations b USING(order_id) JOIN orders o USING(order_id) WHERE b.debt_kind='instalment')"
+        return _select('count(*)',src,[(OPEN_ORDER,[]),('d <= ?',[top]),('due_date <= ?',[top])]+filters,None)
+    if m == 'warrantied_devices':
+        src = '(SELECT o.*, v.imei, v.ik, a.brand, a.model_line FROM devices v JOIN orders o USING(order_id) LEFT JOIN item_attributes a USING(ik)) sold'
+        return _select('count(DISTINCT imei)',src,conds+counted+filters+[
+            ('EXISTS (SELECT 1 FROM warranty_events e WHERE e.imei=sold.imei AND e.d <= ?)',[as_of])],None)
     if m == 'customer_purchase_days':
         return _select('count(DISTINCT d)','orders',conds+counted+filters+[('NOT walk_in AND ckey IS NOT NULL',[])],by)
     if m in EXTRAS:
@@ -208,7 +246,15 @@ def compile_relation(m,args,where,rng,by,sem,names,as_of,trace):
                 vals=[x for v in vals for x in names.resolve(w['field'],v)]
                 event_filters.append((w['field']+' IN ('+','.join('?'*len(vals))+')',vals))
         numerator=_select('count(*)','warranty_events',conds+event_filters,None)
-        if m=='warranty_events': return numerator
+        if m=='warranty_events':
+            if by == 'model_line':
+                selected = conds+event_filters
+                if run(sem,_select('count(*)','warranty_events',selected+[('recorded_model_line IS NULL',[])],None),trace=trace)[0][0]:
+                    raise ExecError('warranty_events missing recorded model_line for selected visits')
+                # Filters keep their established sold-item meaning; grouping uses receipt labels.
+                scoped = _select('recorded_model_line','warranty_events',selected,None)
+                return Query(f'SELECT recorded_model_line AS k, count(*) AS v FROM ({scoped.sql}) GROUP BY 1',scoped.params)
+            return numerator
         denominator=_select('count(*)','(SELECT o.*, v.ik, a.brand, a.model_line FROM devices v JOIN orders o USING(order_id) LEFT JOIN item_attributes a USING(ik))',conds+counted+event_filters,None)
         return Query(f'SELECT ({numerator.sql})*100.0/nullif(({denominator.sql}),0)',numerator.params+denominator.params)
     src='(SELECT o.*, r.plate, r.model, r.warranty FROM orders o JOIN repair_tickets r USING(order_id))'

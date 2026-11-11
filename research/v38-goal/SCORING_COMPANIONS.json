@@ -1,0 +1,80 @@
+{
+  "actual_scoring_performed": false,
+  "data_version": "8:34",
+  "helpers": {
+    "dev32": {
+      "baseline_v26_score_sha256": "a57f96681f3dc90244a6de59a3de0c92225c691fbcc00e86f2aa6fe45c524c2f",
+      "cli_required": [
+        "--run",
+        "--preflight",
+        "--pins",
+        "--pins-sha256",
+        "--source"
+      ],
+      "file": "independent_dev32_score.py",
+      "sha256": "e46b45d6b9f0824a11ab306b6882d75c64ce0dd0ad06446e3af4c0efdab4089f",
+      "terminal_file_keys": [
+        "attempt-records.jsonl",
+        "evaluation-oracle-freeze.json",
+        "frozen-artifacts.after.json",
+        "frozen-artifacts.before.json",
+        "metrics.json",
+        "records.jsonl",
+        "records.run.json",
+        "scored.json"
+      ]
+    },
+    "public": {
+      "baseline_v26_score_sha256": "8a147e9e4c4f3275f5e81a86dcb684b740fdaa404d988f274f4e64e90b2bc141",
+      "cli_required": [
+        "--run",
+        "--preflight",
+        "--pins",
+        "--pins-sha256"
+      ],
+      "file": "independent_public_score.py",
+      "sha256": "6760e304340773bdb6de02d971d577806f834ad092ddf240aefbe85bad6bfe20",
+      "terminal_file_keys": [
+        "attempt-records.jsonl",
+        "evaluation-oracle-freeze.json",
+        "evaluation.json",
+        "frozen-artifacts.after.json",
+        "frozen-artifacts.before.json",
+        "metrics.json",
+        "records.jsonl",
+        "records.run.json",
+        "submission.jsonl"
+      ]
+    }
+  },
+  "local_source_freeze": "research/v38-goal/source-freeze.json",
+  "original_v34_sha256_reverified": {
+    "candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "candidate_dev.py": "84c0f20b9fda3c231e7f8f11928a03e6d8b10abee3c1e01287e3117676917a82",
+    "config-pilot/selection.json": "f1712828ff4768ca243eb303fa8b36dcb98f738fd91943526240e5f58881114e",
+    "full_public.py": "b81c4e63c94d69e9e40d2a1b316a7e9c0beb840888e9776942c0909c0d90aa0d",
+    "independent_dev32_score.py": "de1632a83a32b002b4ade435146082ec348ccdbf4542ab765da7079b4336433f",
+    "independent_public_score.py": "afeaa9c5cef3929d3bc8ba9a59b41e5ba51289f2f634980ff4235a3dbcbfdb5c",
+    "runner_readiness.py": "78b53a9623654933e8e342c1853e6f84c03777abd202d306b797198fab9a72aa"
+  },
+  "remote_prepared_suffixes": {
+    "dev32": "local/v38-goal/dev",
+    "public": "local/v38-goal/public"
+  },
+  "remote_runner_suffix": "research/v34-goal",
+  "remote_source_root": "/marimo/zaic26-v38",
+  "reviewed_pin_keys": [
+    "run_id",
+    "source_freeze_sha256",
+    "preflight_sha256",
+    "files"
+  ],
+  "runtime_ids_or_terminal_pins_materialized": false,
+  "status": "offline_fictional_checks_passed",
+  "tests": {
+    "test_independent_dev32_score.py": "7aa2fdd98ee0c0f348ca9810c1e571837cf7d6be2a4a1b4dbc9fe6648b840aa3",
+    "test_independent_public_score.py": "6dd00cf0e094573379e47093c4727d2ec6768251b63cfeaff8d81705207920eb"
+  },
+  "v34_fictional_tests_passed": 26,
+  "v38_fictional_tests_passed": 30
+}

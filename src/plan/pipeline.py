@@ -17,12 +17,13 @@ from src.plan.examples import ExamplePool
 from src.plan.intent import check_intent, extraction_messages, question_evidence, unknown_contract, validate_evidence, walk_plans
 from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
 from src.plan.names import NameIndex
-from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message
-from src.plan.rules import enabled_comparisons, enabled_fields, enabled_measures
+from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message, repair_context_message, repair_diagnostic
+from src.plan.rules import approved_ranking_criteria, enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
 from src.plan.vote import decide
-from src.plan.source_facts import FACTS, verify_source_fact
+from src.plan.source_facts import FACTS, RATING_FACTS, requested_source_facts, verify_source_fact
+from src.plan.scope import check_scope
 
 REPAIRABLE = (ValueError, TypeError, KeyError, IndexError, ExecError)
 
@@ -44,7 +45,9 @@ class PlanConfig:
     structured_output: bool = False
     source_fact_checks: bool = False
     tool_docs: str = "legacy"
+    value_hints: bool = False
     allowed_example_businesses: tuple[str, ...] | None = None
+    repair_context: bool = False
 
     def __post_init__(self):
         for field, choices in (("cutoff_recovery", {"legacy", "short", "larger"}),
@@ -54,6 +57,8 @@ class PlanConfig:
                 raise ValueError(f"invalid {field}")
         if not isinstance(self.max_repairs, int) or not 0 <= self.max_repairs <= 2:
             raise ValueError("max_repairs must be between zero and two")
+        if type(self.repair_context) is not bool:
+            raise ValueError("repair_context must be a boolean")
         if self.allowed_example_businesses is not None:
             if not isinstance(self.allowed_example_businesses, (tuple, list)) or not all(
                     isinstance(b, str) for b in self.allowed_example_businesses):
@@ -120,7 +125,7 @@ class PlanPipeline:
         sem, names = self._sem_names(q["business_id"])
         if not (cfg.intent_checks or cfg.retrieval == "intent") or not enabled_measures(self.rulebook, sem.profile):
             return None, None
-        deterministic = question_evidence(q["question"], names, sem.profile)
+        deterministic = question_evidence(q["question"], names, sem.profile, as_of=q["as_of_date"], calendar=self.cal)
         if cfg.intent_source == "deterministic" or sem.status != "ok":
             return deterministic, None
         fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
@@ -139,7 +144,8 @@ class PlanPipeline:
             if reply.get("finish_reason") == "length":
                 raise ValueError("intent extraction cut off")
             raw = extract_plan(reply["content"], structured_output=True)
-            contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names)
+            contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names,
+                                         as_of=q["as_of_date"], calendar=self.cal)
             # Entity roles can only come from the independently bound source slice.
             contract["fields"]["entities"] = deterministic["fields"]["entities"]
             return contract, telemetry
@@ -152,7 +158,7 @@ class PlanPipeline:
         seed = zlib.crc32(f"{q['id']}|{i}".encode())
         rec = {"i": i, "seed": seed, "status": "failed", "answer": None, "plans": [], "errors": [], "sql": [],
                "messages": [], "llm_time_s": 0.0, "completion_tokens": 0, "attempts": [], "intent_findings": [],
-               "example_audit": [], "source_fact_certificates": [], "token_accounting_complete": True}
+               "example_audit": [], "source_fact_certificates": [], "scope_findings": [], "token_accounting_complete": True}
         sem, names = self._sem_names(q["business_id"])
         if sem.status != "ok":
             rec["errors"].append("norm_fail")
@@ -165,7 +171,8 @@ class PlanPipeline:
             return rec
         if intent is None and (cfg.intent_checks or cfg.retrieval == "intent"):
             intent, rec["intent_extraction"] = self._intent(q, cfg)
-        deterministic_intent = question_evidence(q["question"], names, sem.profile) if cfg.intent_checks else None
+        deterministic_intent = question_evidence(q["question"], names, sem.profile,
+            as_of=q["as_of_date"], calendar=self.cal) if cfg.intent_checks else None
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
@@ -175,7 +182,8 @@ class PlanPipeline:
         base_messages = build_messages(q["question"], q["as_of_date"], sem, enabled, candidates, examples,
                                        self.comparisons, structured_output=cfg.structured_output, fields=fields,
                                        extended_tools=cfg.extended_tools, tool_docs=cfg.tool_docs,
-                                       source_fact_checks=cfg.source_fact_checks)
+                                       source_fact_checks=cfg.source_fact_checks, intent=deterministic_intent,
+                                       ranking_criteria=approved_ranking_criteria(self.rulebook) if cfg.tool_docs == "compact" else None)
         messages = base_messages
         response_format = None
         if cfg.structured_output:
@@ -185,6 +193,9 @@ class PlanPipeline:
         rec["messages"] = messages
         mode, thinking, max_tokens = "initial", cfg.thinking, cfg.max_tokens
         recovery_used, budget = False, None
+        last_validated_plan=None
+        feedback_enabled = cfg.repair_context and cfg.intent_checks
+        repair_errors, last_parsed_plan, last_parsed_attempt = [], None, None
         for attempt in range(cfg.max_repairs + 1):
             telemetry = _attempt(attempt, mode, messages, thinking, max_tokens, cfg.temperature, cfg.structured_output)
             telemetry.update({"sample_index": i, "seed": seed, "schema_hash": _hash(response_format) if response_format else None,
@@ -208,16 +219,24 @@ class PlanPipeline:
             rec["completion_tokens"] += reply.get("completion_tokens") or 0
             content = reply["content"]
             plan, trace = None, []
+            failure_stage = "cutoff"
             try:
                 if reply.get("finish_reason") == "length":
                     raise ValueError("the reply was cut off at the token limit; answer with a shorter reasoning and one complete ```json block"
                                      if not cfg.structured_output else "the reply was cut off at the token limit; return one complete bare JSON object")
+                failure_stage = "parse"
                 plan = extract_plan(content, structured_output=cfg.structured_output)
+                if feedback_enabled:
+                    last_parsed_plan, last_parsed_attempt = plan, attempt
+                failure_stage = "schema"
                 validate(plan, enabled, self.comparisons, fields=fields)
+                failure_stage = "surface"
                 validate_surface(plan, cfg.extended_tools, profile=sem.profile)
+                previous_plan,last_validated_plan=last_validated_plan,plan
                 telemetry["plan_hash"] = _hash(plan)
                 # A standalone bounded request needs independent original-question/source proof.
                 if plan["type"] == "unanswerable" and cfg.source_fact_checks:
+                    failure_stage = "source"
                     if set(plan) != {"type", "fact"} or not isinstance(plan.get("fact"), str) or plan["fact"] not in FACTS:
                         raise ValueError("unanswerable requires only type and a supported fact")
                     readme_path = self.split_dir / "data" / q["business_id"] / "README.md"
@@ -243,11 +262,14 @@ class PlanPipeline:
                     rec["status"] = "unsupported"
                     return rec
                 if cfg.intent_checks and intent is not None:
-                    findings = [dict(f, origin=intent.get("origin")) for f in check_intent(plan, intent)]
+                    failure_stage = "intent"
+                    findings = [dict(f, origin=intent.get("origin")) for f in check_intent(plan, intent,
+                        as_of=q["as_of_date"], calendar=self.cal)]
                     # Keep model hypotheses for audit, but independently enforce the original
                     # question on every repair. Extraction failure cannot erase these facts.
                     if intent != deterministic_intent:
-                        findings += [dict(f, origin="deterministic") for f in check_intent(plan, deterministic_intent)]
+                        findings += [dict(f, origin="deterministic") for f in check_intent(plan, deterministic_intent,
+                            as_of=q["as_of_date"], calendar=self.cal)]
                     telemetry["intent_findings"] = findings
                     rec["intent_findings"].extend(findings)
                     # Blind same-model interpretations are hypotheses, never independent proof.
@@ -257,12 +279,45 @@ class PlanPipeline:
                         if attempt == cfg.max_repairs:
                             rec["status"] = "intent_conflict"
                         raise ValueError("intent contradiction: " + json.dumps(conflicts, ensure_ascii=False))
+                    failure_stage = "scope"
+                    scope=check_scope(plan,q['question'],names,previous=previous_plan,
+                                      deterministic_intent=deterministic_intent)
+                    telemetry['scope_findings']=scope
+                    rec['scope_findings'].extend(scope)
+                    if scope:
+                        if attempt==cfg.max_repairs:rec['status']='scope_conflict'
+                        raise ValueError('scope contradiction: '+json.dumps(scope,ensure_ascii=False))
+                if cfg.source_fact_checks:
+                    certificates = self._source_preflight(q)
+                    required = [c for c in certificates if c.get("fact") in RATING_FACTS
+                                and c.get("question_matches") is True]
+                    operations = [{"path": path, "measure": leaf["measure"]}
+                                  for path, leaf in walk_plans(plan) if "measure" in leaf]
+                    # Current typed operations have no rating dependency. A raw
+                    # rating field cannot make an unrelated quantitative plan use it.
+                    if required and operations:
+                        failure_stage = "source"
+                        rec["source_fact_certificates"].extend(c for c in required if c not in rec["source_fact_certificates"])
+                        finding = {"required_facts": sorted({c["fact"] for c in required}),
+                                   "selected_operations": operations, "decision": "missing_rating_dependency"}
+                        telemetry["source_requirement_findings"] = [finding]
+                        raise ExecError("quantitative plan does not consume the original qualitative rating requirement: "
+                                        + json.dumps(finding, ensure_ascii=False))
+                failure_stage = "execute"
                 try:
                     answer = evaluate(plan, sem, names, q["as_of_date"], self.cal, trace)
                 except Unanswerable as e:
                     answer, err = coerce_answer("unanswerable", str(e))
                     if err:
                         raise ExecError(err)
+                if cfg.source_fact_checks and answer["type"] == "unanswerable":
+                    failure_stage = "source"
+                    certificates = self._source_preflight(q)
+                    rec["source_fact_certificates"].extend(certificates)
+                    telemetry["source_fact_certificates"] = certificates
+                    if not any(c.get("decision") == "absent" for c in certificates):
+                        raise ExecError("executor unanswerable needs original-question source absence proof: "
+                                        + answer.get("reason", ""))
                 rec["sql"].extend(trace)
                 rec["plans"].append(plan)
                 rec["answer"], rec["status"] = answer, "answered"
@@ -272,6 +327,10 @@ class PlanPipeline:
                 rec["plans"].append(plan)
                 rec["errors"].append(_err(e))
                 telemetry["repair_error"] = _err(e)
+                if feedback_enabled:
+                    diagnostic = repair_diagnostic(failure_stage, _err(e), plan, attempt_index=attempt)
+                    repair_errors.append(diagnostic)
+                    repair_errors = repair_errors[-2:]
                 if attempt == cfg.max_repairs:
                     break
                 mode, thinking, max_tokens, budget = "repair", cfg.thinking, cfg.max_tokens, None
@@ -298,22 +357,70 @@ class PlanPipeline:
                         continue
                     rec["errors"].append("cutoff_large_skipped_context")
                     budget = None
-                messages = messages + [{"role": "assistant", "content": content},
-                                       repair_message(_err(e), structured_output=cfg.structured_output)]
+                hint = names.repair_hint(_err(e)) if cfg.value_hints else ""
+                if hint:
+                    telemetry["value_hint"] = hint
+                error=_err(e) + ("\n" + hint if hint else "")
+                if feedback_enabled:
+                    messages = base_messages + [repair_context_message(repair_errors, last_parsed_plan,
+                        candidate_attempt=last_parsed_attempt, structured_output=cfg.structured_output)]
+                elif cfg.intent_checks:
+                    # Earlier failed model text is not evidence for a new scope.
+                    messages=base_messages+[repair_message(error,structured_output=cfg.structured_output,
+                        question=q['question'],as_of=q['as_of_date'])]
+                else:
+                    messages = messages + [{"role": "assistant", "content": content},
+                                           repair_message(error, structured_output=cfg.structured_output)]
                 rec["messages"] = messages
         return rec
 
+    def _source_preflight(self, q):
+        certificates, fact = [], None
+        try:
+            facts = requested_source_facts(q["question"])
+            if not facts:
+                return certificates
+            fact = facts[0]
+            sem = self.semantic(q["business_id"])
+            db_path = self.db_paths.get(q["business_id"])
+            if sem.status != "ok" or not db_path or not Path(db_path).is_file():
+                reason = "normalization_not_ok" if sem.status != "ok" else "missing_source_db"
+                return [{"fact": requested, "decision": "unknown", "reason": reason} for requested in facts]
+            readme = (self.split_dir / "data" / q["business_id"] / "README.md").read_text(encoding="utf-8")
+            for fact in facts:
+                try:
+                    certificate = verify_source_fact(q["question"], fact, db_path=db_path,
+                                                     readme_text=readme, profile=sem.profile)
+                    if not isinstance(certificate, dict):
+                        raise ValueError("source verifier returned a malformed certificate")
+                except Exception as error:
+                    certificate = {"fact": fact, "decision": "unknown", "reason": "preflight_error",
+                                   "error": f"{type(error).__name__}: {error}"}
+                certificates.append(certificate)
+                if certificate.get("decision") == "absent":
+                    break
+        except Exception as error:
+            certificates.append({"fact": fact, "decision": "unknown", "reason": "preflight_error",
+                                 "error": f"{type(error).__name__}: {error}"})
+        return certificates
+
     def solve(self, q: dict, cfg: PlanConfig, enc: dict, n_samples: int, temperature2: float) -> dict:
         t0 = time.time()
-        intent, extraction = self._intent(q, cfg)
-        cands = self.candidates(q)
-        samples = []
-        for i in range(n_samples):
-            samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
-            if cfg.early_stop and n_samples == 3 and len(samples) == 2:
-                if decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
-                    break
-        pred, reason = decide(samples, self.semantic(q["business_id"]).status)
+        certificates = self._source_preflight(q) if cfg.source_fact_checks else []
+        intent, extraction, cands, samples = None, None, [], []
+        if any(c.get("decision") == "absent" for c in certificates):
+            pred, reason = {"type": "unanswerable"}, "source_verified"
+        else:
+            intent, extraction = self._intent(q, cfg)
+            cands = self.candidates(q)
+            for i in range(n_samples):
+                samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
+                if cfg.early_stop and n_samples == 3 and len(samples) == 2:
+                    # With no answer yet, one remaining sample cannot meet the two-answer quorum.
+                    if not any(s.get("answer") is not None for s in samples) or \
+                            decide(samples, self.semantic(q["business_id"]).status)[0] is not None:
+                        break
+            pred, reason = decide(samples, self.semantic(q["business_id"]).status)
         features = {
             "exec_failure": pred is None and reason in ("all_failed", "norm_fail"),
             "invalid": False,
@@ -338,5 +445,6 @@ class PlanPipeline:
             "samples": samples,
             "intent": intent,
             "intent_extraction": extraction,
+            "source_fact_certificates": certificates,
             "latency_s": round(time.time() - t0, 2),
         }

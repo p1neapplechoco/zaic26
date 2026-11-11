@@ -7,9 +7,8 @@ H2 = re.compile(r"^## (.*)$", re.MULTILINE)
 COL_HEAD = re.compile(r"^Cột trong `([^`]+)`(?:, sheet `([^`]+)`)?\s*$")
 COL_LINE = re.compile(r"^- \*\*(.+?)\*\*:\s*(.*)$")
 CONV_TITLE = re.compile(r"^- \*\*(.+?)\*\*:\s*(.*)$")
-UNIT_LINE = re.compile(r"^(.*): 1 (.+?) = (\d[\d.,]*) (.+)$")
 DATA_END = re.compile(r"Dữ liệu có đến hết (\d{2})/(\d{2})/(\d{4})")
-FACTOR_TEXT = re.compile(r"1 (\S+) = (\d[\d.,]*) (\S+?)(?=[;,.]|\s|$)")
+FACTOR_TEXT = re.compile(r"\b1\s+([^=;:,\n]+?)\s*=\s*(\d[\d.,]*)\s+([^;,.\n]+?)(?=[;,.]|$)")
 
 
 def _sections(text: str) -> tuple[str, list[tuple[str, str]]]:
@@ -52,17 +51,16 @@ def _factor(s: str) -> float | None:
 def _unit_conversions(conventions: list[dict]) -> list[dict]:
     out = []
     for c in conventions:
-        m = FACTOR_TEXT.search(c["text"])
-        if m and (names := re.split(r"\s+(?:bán|tính|ghi|quy đổi)\b", c["text"][:m.start()])[0].strip(" ,;:")):
-            # "<item>, <item> bán theo bó, 1 bó = 10 cây": one sentence for several items
-            factor = _factor(m.group(2))
-            out += [{"item": n.strip(), "big_unit": m.group(1), "factor": factor, "base_unit": m.group(3)}
-                    for n in names.split(",") if n.strip()]
-        for sub in c["items"]:
-            m = UNIT_LINE.match(sub)
-            if m:
-                out.append({"item": m.group(1).strip(), "big_unit": m.group(2).strip(),
-                            "factor": _factor(m.group(3)), "base_unit": m.group(4).strip()})
+        for index, text in enumerate([c["text"], *c["items"]]):
+            matches = list(FACTOR_TEXT.finditer(text))
+            if not matches:
+                continue
+            names = re.split(r"\s+(?:bán|tính|ghi|quy đổi)\b", text[:matches[0].start()])[0].strip(" ,;:")
+            if names:
+                # Indented entries name one item; a top-level sentence may list several.
+                items = [names] if index else names.split(",")
+                out += [{"item": n.strip(), "big_unit": m[1].strip(), "factor": _factor(m[2]), "base_unit": m[3].strip()}
+                        for m in matches for n in items if n.strip()]
     return out
 
 

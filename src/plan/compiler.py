@@ -55,6 +55,7 @@ BY_KEY = {"plate": "plate", "model": "model", "job": "job_key",
 BY_FIELD = {"hour": "shift", "day": None, "week": None, "month": None, "order": None, "debt_age_bucket": "debt_age"}
 DEBT = {"debt_left", "debt_added", "debt_collected", "debt_age"}
 DEBT_AGG = {"max", "min"}
+SALE_AVERAGES = {"avg_customer_pays", "avg_unit_revenue"}
 # orders that can owe (rulebook §4): not cancelled, not COD, not sold on a marketplace
 OPEN_ORDER = "status <> 'cancelled' AND pmc IS DISTINCT FROM 'cod' AND NOT coalesce(market, false)"
 DEBT_ORDER = "debt AND status <> 'cancelled'"
@@ -86,9 +87,23 @@ def available(sem: Semantic, measure: str, where: list, by: str | None, args=Non
             continue
         if error.get("critical") or measure in error.get("measures", []) or fields.intersection(error.get("fields", [])):
             raise ExecError(f"{measure} source {error['source']} unreadable: {error['error']}")
+    if measure in SALE_AVERAGES:
+        if measure == "avg_customer_pays":
+            if "customer_pays" not in sem.profile.get("measures", []):
+                raise Unanswerable("shop does not record order payable totals")
+            available(sem, "customer_pays", where, by)
+        else:
+            if sem.no_items or "qty" not in sem.profile.get("measures", []):
+                raise Unanswerable("shop does not record sale quantities")
+            available(sem, "revenue", where, by)
+            available(sem, "qty", where, by)
+        return
     from src.plan.compiler_relations import available_relations
     if available_relations(sem, measure, where, by):
         return
+    from src.plan.order_terms import available_order_terms, is_order_terms_count
+    if is_order_terms_count(measure, where):
+        return available_order_terms(sem, where, by)
     if measure == "delivery_batches":
         if where or by is not None:
             raise ExecError("delivery_batches supports no filters or grouping")
@@ -319,13 +334,26 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
     if measure in {"debt_left", "debt_age"}:
         if measure == "debt_age" and args.get("agg", "max") not in DEBT_AGG:
             raise ExecError(f"debt_age agg must be one of {sorted(DEBT_AGG)}")
-        base = [(OPEN_ORDER, []), ("d <= ?", [top])]
+        # Receipt coverage belongs to its order; an unrelated cash sale is not unpaid.
+        history = "EXISTS (SELECT 1 FROM payments p WHERE p.order_id=o.order_id)"
+        obligation = "EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id)"
+        evidence = (f"coalesce(debt, false) OR {history} OR {obligation} OR coalesce(debt_left, 0) > 0 "
+                    "OR (paid IS NOT NULL AND paid < order_total)")
+        base = [(OPEN_ORDER, []), ("d <= ?", [top]), (evidence, [])]
         if n["pays"] or n["obligations"]:
             if not n["total"]:
                 raise ExecError("orders without a total to take the paid money from")
-            owed = "coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0)"
-            missing = _select("count(*)", "orders", base + [_cond(w, names) for w in where if w["field"] not in DEBT_FIELDS] +
-                              [("order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=orders.order_id)", [])], None)
+            selected = base + [_cond(w, names) for w in where if w["field"] not in DEBT_FIELDS]
+            if sem.data_end is None or top < sem.data_end:
+                snapshot_only = (f"NOT {history} AND NOT {obligation} AND "
+                                 "(debt_left IS NOT NULL OR paid IS NOT NULL)")
+                if run(sem, _select("count(*)", "orders o", selected + [(snapshot_only, [])], None), trace=trace)[0][0]:
+                    raise ExecError("no payments to replay an order's debt snapshot before the last day of data")
+            replay = "coalesce((SELECT principal FROM obligations b WHERE b.order_id=o.order_id), order_total) - coalesce((SELECT sum(p.amount) FROM payments p WHERE p.order_id = o.order_id AND p.d <= ? AND (NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id) OR p.d > o.d OR p.kind='instalment')), 0)"
+            owed = (f"CASE WHEN {history} OR {obligation} OR (debt_left IS NULL AND paid IS NULL) THEN {replay} "
+                    "ELSE coalesce(debt_left, order_total-paid, 0) END")
+            missing = _select("count(*)", "orders o", selected +
+                              [("order_total IS NULL AND NOT EXISTS (SELECT 1 FROM obligations b WHERE b.order_id=o.order_id)", [])], None)
             if run(sem, missing, trace=trace)[0][0]:
                 raise ExecError("selected order has no payable total or original principal")
             pre = [top]
@@ -334,13 +362,13 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
         elif n["left"]:
             owed, pre = "coalesce(debt_left, 0)", []
         elif n["paid"] and n["total"]:
-            probe = _select("count(*)", "orders", base + [("paid IS NULL", [])], None)
+            probe = _select("count(*)", "orders o", base + [("paid IS NULL", [])], None)
             if run(sem, probe, trace=trace)[0][0]:
                 raise ExecError("orders without a paid amount")
             owed, pre = "order_total - paid", []
         else:
             raise ExecError("no payments table, paid or debt column to find the debt")
-        src = f"(SELECT o.*, {owed} AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id))"
+        src = f"(SELECT o.*, {owed} AS owed, date_diff('day', d, ?) AS age, t.due_date, date_diff('day', t.due_date, ?) AS days_overdue FROM orders o LEFT JOIN order_terms t USING (order_id)) o"
         if by == "debt_age_bucket":
             edges = args.get("age_buckets")
             if (not isinstance(edges, list) or not 1 <= len(edges) <= 32 or
@@ -349,7 +377,7 @@ def _debt(measure: str, args: dict, where: list[dict], rng: tuple, by: str | Non
                 raise ExecError("debt_age_bucket needs ordered age_buckets starting at 0")
             cases = " ".join(f"WHEN age < {upper} THEN '[{lower},{upper})'" for lower, upper in zip(edges, edges[1:]))
             bucket = f"CASE {cases} ELSE '[{edges[-1]},inf)' END" if cases else "'[0,inf)'"
-            src = f"(SELECT *, {bucket} AS debt_age_bucket FROM {src})"
+            src = f"(SELECT *, {bucket} AS debt_age_bucket FROM {src}) o"
         val = "coalesce(sum(owed), 0)" if measure == "debt_left" else f"{args.get('agg', 'max')}(age)"
         return _select(val, src, base + [("owed > 0", [])] + filters, by, pre + [top, top])
     if not (n["pays"] or n["obligations"]):
@@ -494,9 +522,57 @@ def _unit_price(where, rng, sem, names, as_of, trace):
     return _select(f"min({price})", "lines", conds, None)
 
 
+def _sale_average(measure, where, rng, by, sem, names, as_of, trace):
+    start, end = rng
+    conds = [("counted", []), ("d <= ?", [min(end, as_of)])]
+    if start is not None:
+        conds.append(("d >= ?", [start]))
+    conds += [_cond(w, names) for w in where]
+    if measure == "avg_customer_pays":
+        # Reuse the payable measure's complete-total check and order-only scope.
+        compile_value("customer_pays", {}, where, rng, by, sem, names, as_of, trace)
+        return _select("sum(order_total) / nullif(count(*), 0)", "orders", conds, by)
+    conds.append(("NOT service", []))
+    statistics = ("count(*), count(*) FILTER (WHERE amount IS NULL OR NOT isfinite(amount)), "
+                  "count(*) FILTER (WHERE qty_base IS NULL OR NOT isfinite(qty_base) OR qty_base <= 0), "
+                  "count(DISTINCT lower(trim(i_base_unit))), count(DISTINCT ik), "
+                  "count(*) FILTER (WHERE i_base_unit IS NULL)")
+    rows = run(sem, _select(statistics, "lines", conds, by), trace=trace)
+    if not rows:
+        raise ExecError("division by zero: no sale quantities in the period")
+    for row in rows:
+        key, values = (row[0], row[1:]) if by else (None, row)
+        count, bad_revenue, bad_quantity, units, items, unknown_units = values
+        if not count:
+            raise ExecError("division by zero: no sale quantities in the period")
+        if bad_revenue:
+            raise ExecError("unit average requires recorded sale-line revenue amounts")
+        if bad_quantity:
+            raise ExecError("unit average requires positive recorded base quantities")
+        if units > 1 or units and unknown_units:
+            raise ExecError("unit average requires compatible base units")
+        if unknown_units and items > 1:
+            from src.plan.compiler_relations import require
+            if require(sem, "devices", optional=True) not in {"available", "empty"}:
+                raise ExecError("unknown base units need complete sold-device quantity evidence")
+            selected = conds + ([(f"{BY_KEY[by]} = ?", [key])] if by else [])
+            groups = _select("order_id, ik, sum(qty_base) AS q", "lines", selected, None)
+            groups = Query(groups.sql + " GROUP BY order_id, ik", groups.params)
+            mismatch = Query("SELECT count(*) FROM (" + groups.sql + ") s WHERE q <> "
+                             "(SELECT count(*) FROM devices d WHERE d.order_id=s.order_id AND d.ik=s.ik)", groups.params)
+            if run(sem, mismatch, trace=trace)[0][0]:
+                raise ExecError("sold-device counts do not reconcile to selected sale quantities")
+    return _select("sum(amount) / nullif(sum(qty_base), 0)", "lines", conds, by)
+
+
 def compile_value(measure: str, args: dict, where: list[dict], rng: tuple, by: str | None, sem: Semantic,
                   names: NameIndex, as_of: date, trace: list | None = None) -> Query:
     available(sem, measure, where, by, args)
+    if measure in SALE_AVERAGES:
+        return _sale_average(measure, where, rng, by, sem, names, as_of, trace)
+    from src.plan.order_terms import compile_order_terms_count, is_order_terms_count
+    if is_order_terms_count(measure, where):
+        return compile_order_terms_count(args, where, rng, by, sem, names, as_of, trace)
     from src.plan.compiler_relations import EXTENDED, compile_relation
     if measure in EXTENDED:
         return compile_relation(measure, args, where, rng, by, sem, names, as_of, trace)

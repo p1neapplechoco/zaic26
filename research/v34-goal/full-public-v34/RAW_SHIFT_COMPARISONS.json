@@ -1,0 +1,76 @@
+{
+  "method": "Raw orders and line money, explicit order timestamp by recorded order ID, whole-order eligibility, source rulebook morning base. No model, semantic DB, or score input.",
+  "source_files_sha256": {
+    "data/public_test/data/dev_003/BanHang_TongHop_2025.xlsx": "3ad16d5df3e1cb6e615f34c26cc1d53886160fae5279eb5c94fbe860f0ce4692",
+    "data/public_test/data/dev_003/BanHang_TongHop_2026.xlsx": "dd7bfee7e257979b1c6de4244f44c34808e7b796fa65dc90ca64875ca012deb2",
+    "data/public_test/data/dev_004/SoBanHang.xlsx": "bfeb3c26e4b205bf849d82c54b2634a8e9acf03a567fb650a03cff44079df5ee",
+    "data/public_test/data/dev_006/pos.sqlite": "6602bc3d75368904fd52fcd6785aeb4c6ce0f694aef2ed50eea80a13f42a6740",
+    "data/public_test/data/dev_008/ChiTietHoaDon_1.xlsx": "ae35b9523c0e33eccdcd9ec377df197158d64c1e2cd793d6a816ffbd94b51670",
+    "data/public_test/data/dev_008/ChiTietHoaDon_2.xlsx": "2850407a1a399071ab060990b8989da1d019ea5b5c4a4abbd9565e26578936ff"
+  },
+  "source_parser_sha256": "4a52ff172bc834913e3d967e4b55974b68d9f0a63c4a01373cc573c8a5d538f9",
+  "rulebook_sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+  "source_files_unchanged": true,
+  "results": [
+    {
+      "id": "q_5d05956fc827",
+      "business_id": "dev_003",
+      "period": "2026-03",
+      "measure": "revenue",
+      "counted_order_clock_rows": {
+        "morning": 2170,
+        "afternoon": 1681
+      },
+      "values_by_shift": {
+        "morning": "154289400.0",
+        "afternoon": "119865000.0"
+      },
+      "source_pct_change": -22.31
+    },
+    {
+      "id": "q_41922e7c51ec",
+      "business_id": "dev_004",
+      "period": "2026-01",
+      "measure": "revenue",
+      "counted_order_clock_rows": {
+        "morning": 563,
+        "afternoon": 256
+      },
+      "values_by_shift": {
+        "morning": "717368299.9999999995",
+        "afternoon": "349159800.0"
+      },
+      "source_pct_change": -51.33
+    },
+    {
+      "id": "q_052834325528",
+      "business_id": "dev_006",
+      "period": "2025-10",
+      "measure": "revenue",
+      "counted_order_clock_rows": {
+        "morning": 961,
+        "afternoon": 1337
+      },
+      "values_by_shift": {
+        "morning": "106213300.0",
+        "afternoon": "163954500.0"
+      },
+      "source_pct_change": 54.36
+    },
+    {
+      "id": "q_5df03c21af61",
+      "business_id": "dev_008",
+      "period": "2025-04",
+      "measure": "order_count",
+      "counted_order_clock_rows": {
+        "morning": 793,
+        "afternoon": 1160
+      },
+      "values_by_shift": {
+        "morning": "793",
+        "afternoon": "1160"
+      },
+      "source_pct_change": 46.28
+    }
+  ]
+}

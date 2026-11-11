@@ -1,0 +1,60 @@
+{
+  "recorded_on": "2026-11-10",
+  "timezone": "Asia/Ho_Chi_Minh",
+  "submission": "submissions/public_test_answers_double_checked/submission.jsonl",
+  "frozen_reference": "research/public-test-double-check/reference/answers.jsonl",
+  "sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "checksum_file": "research/public-test-double-check/reference/answers.sha256",
+  "questions": 1000,
+  "abstentions": 0,
+  "by_type": {
+    "unanswerable": 31,
+    "number": 597,
+    "list": 64,
+    "percent": 189,
+    "date": 40,
+    "string": 57,
+    "boolean": 11,
+    "table": 11
+  },
+  "leaderboard": {
+    "dataset": "public_test",
+    "metric": "penalized_accuracy",
+    "reported_outcome": "maximum_score",
+    "reported_score": 1.0,
+    "numeric_score_basis": "Maximum PA is 1.0; owner reported maximum rather than supplying a numeric leaderboard receipt.",
+    "evidence_source": "owner_report_in_this_conversation",
+    "verbatim_report": "ok it achieved the maximum score",
+    "independently_verified_from_leaderboard": false,
+    "submission_id": null,
+    "submission_attempt_number": null,
+    "grading_subset": null
+  },
+  "verification": "research/public-test-double-check/verification.json",
+  "audit": "research/public-test-double-check/audit.jsonl",
+  "corrections": "research/public-test-double-check/changes.jsonl",
+  "second_pass": {
+    "checked": 1000,
+    "confirmed_without_change": 994,
+    "corrected": 6,
+    "unresolved": 0,
+    "correction_cause": "Duplicate voucher, points-discount and shipping rows within the same invoice."
+  },
+  "third_pass": {
+    "status": "stopped_after_owner_reported_maximum_score",
+    "completed": false,
+    "changed_successful_submission": false
+  },
+  "offline_evaluation": {
+    "script": "scripts/evaluate_reference.py",
+    "reference": "data/public_test/answers.jsonl",
+    "consumes_leaderboard_submission_attempt": false,
+    "score_name": "PA_vs_reference",
+    "meaning": "Agreement with the preserved successful submission, not a new official leaderboard score.",
+    "alias_limit": "Uploaded answers do not carry official accepted alias/code sets; investigate valid alternative names or codes before treating local differences as errors.",
+    "restore_from": "research/public-test-double-check/reference/answers.jsonl"
+  },
+  "official_answer_key_released": false,
+  "usage": "Use the frozen reference for offline evaluation and diagnostics; keep public references out of training, production retrieval and model examples.",
+  "answers": "data/public_test/answers.jsonl"
+}

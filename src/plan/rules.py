@@ -77,12 +77,37 @@ def _r(section, row):
     return f"{section}{SEP}{row}"
 
 
+# Ranking policy approval is separate from availability of its base measure.
+_RANKING_CRITERIA = {
+    "Nhà cung cấp chính": (S5, "100023d8865a17fca531128eb771633842432c901a2e56a4ad91db2b2cb803cf", "string", "import_count", "supplier", {}),
+    "Mặt hàng được ưa chuộng nhất": (S3, "cb78937e2b5a0afa8dfe61a01df9c9d2cba4b447aabb54f92ce1360d54aa4214", "string", "order_count", "item", {}),
+    "Ngày đắt khách nhất": (S3, "7ab23fda0e9f87d0533ec5141fb20eb54e7ee60647fb1aa9ebc60ea8589a865a", "date", "order_count", "day", {}),
+    "Khách sộp nhất": (S3, "06acb24595df132ec0983cf195bfc842e3d33c519ae036c1ea75d0b653c7ba98", "string", "avg_order_value", "customer", {"min_orders": 3}),
+}
+
+
+def approved_ranking_criteria(rulebook_text: str) -> dict:
+    parsed = parse_rulebook(unicodedata.normalize("NFC", rulebook_text))
+    approved = {}
+    for label, (section, expected, kind, measure, grouping, args) in _RANKING_CRITERIA.items():
+        row = parsed.get(section, {}).get("rows", {}).get(label)
+        if row is None:
+            continue
+        normalized = " ".join(unicodedata.normalize("NFC", f"{label} | {row['text']}").split())
+        if hashlib.sha256(normalized.encode("utf-8")).hexdigest() == expected:
+            approved[label] = {"type": kind, "measure": measure, **({"args": dict(args)} if args else {}),
+                               "by": grouping, "pick": {"order": "desc", "k": 1, "output": "key"}}
+    return approved
+
+
 # every period kind of src/plan/periods.py reads one of these rows
 TIME_REFS = [_r(S2, row) for row in (
     "Ngày X, hôm nay, hôm qua", "Đến hết ngày X, tính đến hôm nay", "Từ X đến Y, nhóm X–Y", "N ngày gần nhất", "Tuần",
     "Tháng M/Y", "Tháng này", "Từ đầu năm, từ đầu năm tới nay", "Tháng M, quý Q không ghi năm", "Tết năm Y, dịp Tết, mùa Tết")]
 
 _MEASURE_ROWS = {
+    "new_members": [_r("Mẹ và bé", "Khách thành viên mới trong tháng")],
+    "delivered_qty": [_r(S1, "Đơn thuộc kỳ nào"), _r("Vật liệu xây dựng", "Giao nhiều đợt"), _r(S9, "Làm tròn")],
     "unit_price": [_r(S5, "Giá bán X ngày D"), _r(S9, "Làm tròn")],
     "delivery_batches": [_r("Vật liệu xây dựng", "Giao nhiều đợt")],
     "revenue": [_r(S1, "Đơn thuộc kỳ nào"), _r(S1, "Đơn tính vào doanh thu"), _r(S1, "Doanh thu một đơn"),
@@ -117,12 +142,17 @@ _REPAIR_TICKETS = _r("Sửa xe", "Lượt xe, phiếu")
 _PHONE_DEBT = _r("Cửa hàng điện thoại", "Trả góp")
 _WARRANTY_ROWS = [_r("Sửa xe", "Bảo hành"), _r("Cửa hàng điện thoại", "Bảo hành")]
 _MEASURE_ROWS.update({
+    "avg_customer_pays": [*_MEASURE_ROWS["order_count"], _r(S4, "Nợ một đơn tại ngày X"),
+                          _r("Cửa hàng điện thoại", "Thu máy cũ"), _r(S9, "Làm tròn")],
+    "avg_unit_revenue": [*_MEASURE_ROWS["revenue"], *_MEASURE_ROWS["qty"], _r(S9, "Làm tròn")],
     **{m: [_EXTRAS_ROW, _r(S1, "Đơn thuộc kỳ nào")] for m in ("voucher_total", "points_total", "ship_total")},
     "commission": [_REPAIR_TICKETS, _r(S9, "Làm tròn")],
     "plate_count": [_r("Sửa xe", "Dòng xe, biển số"), _REPAIR_TICKETS],
     "repeat_plates": [_r("Sửa xe", "Khách quen, xe tới nhiều lần"), _REPAIR_TICKETS],
     "warranty_rate": [_r(S9, "Làm tròn")],
     "warranty_events": [_r("Cửa hàng điện thoại", "Bảo hành")],
+    "warrantied_devices": [_r("Cửa hàng điện thoại", "Bảo hành"), *_MEASURE_ROWS["order_count"]],
+    "instalments_matured": [_PHONE_DEBT, *_MEASURE_ROWS["debt_left"]],
     **{m: [_r("Cửa hàng điện thoại", "Thu máy cũ"), _r(S1, "Đơn thuộc kỳ nào")] for m in ("tradein_total", "customer_pays")},
     **{m: [_PHONE_DEBT, *_MEASURE_ROWS["debt_left"]] for m in ("instalments_due", "instalments_left", "instalments_overdue", "overdue_customers")},
     **{m: [_r("Nhà thuốc", "Hàng hết hạn trong N ngày tới")] for m in ("expiring_value", "expiring_lots", "expiring_items")},

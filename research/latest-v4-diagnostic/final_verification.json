@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "manifest_files": 177,
+  "manifest_sha256": "c6389ef111c9a85844ed97fb7d676e84ad9c01935c697f652075e2424e3031a3",
+  "report_relative_links_checked": true,
+  "missing_links": [],
+  "saved_run_checks_passed": 18,
+  "paired_questions_per_arm": 66,
+  "experiment_arms": 3,
+  "unresolved_infrastructure_or_call_errors": 0,
+  "candidate_net_points": {
+    "documented_tools": -7,
+    "short_recovery": -4
+  },
+  "source_businesses_prepared": 14,
+  "verified_primary_pdfs": 9,
+  "research_records": 42,
+  "production_tree_unchanged": true,
+  "scope": "Pod calculations/probes only; no new public score, population score, or target-hardware benchmark."
+}

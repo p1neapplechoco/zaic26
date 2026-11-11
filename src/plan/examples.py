@@ -116,6 +116,6 @@ def intent_tags(intent):
             tags.setdefault("role", set()).update(e["role"] for e in value)
         elif field == "grouping" and value is not None:
             tags.setdefault("role", set()).add(value)
-        elif field == "output":
+        elif field == "output" and "output" in value:
             tags["output"] = {(value["type"], value["output"])}
     return tags

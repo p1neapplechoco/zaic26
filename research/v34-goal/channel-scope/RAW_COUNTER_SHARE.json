@@ -1,0 +1,308 @@
+{
+  "scope": "Independent raw source arithmetic for the three V26 counter-sale revenue-share residuals",
+  "reference_answer_values_opened_before_result_pinned": false,
+  "sources": "Only the public raw sale sources, matching READMEs, and rulebook §1, §3, and §8",
+  "money_scope": "Parent order date and status determine the period and eligibility. Sum recorded line money for eligible parents. The numerator selects the recorded in-store channel and the denominator includes all eligible channels.",
+  "rounding": "100 × numerator / denominator, Decimal rounded half up to 2 places",
+  "exact_repeat_policy": "dev_006 and dev_008 require each repeated stable line key to match the whole raw row. dev_013 has physical row identity without a line ordinal, so both treatments of adjacent identical payloads were pinned.",
+  "raw_input_root": "data/public_test",
+  "raw_input_stamps_match_before_and_after": true,
+  "raw_input_stamps": {
+    "data/dev_006/pos.sqlite": {
+      "sha256": "6602bc3d75368904fd52fcd6785aeb4c6ce0f694aef2ed50eea80a13f42a6740",
+      "bytes": 21086208,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989379
+    },
+    "data/dev_006/README.md": {
+      "sha256": "4fdcfdb174b0f28d0473e7ca870d8be34f8e754a99c7fc99ef441520c7729040",
+      "bytes": 2414,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989378
+    },
+    "rulebook.md": {
+      "sha256": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10",
+      "bytes": 23816,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989405
+    },
+    "data/dev_008/ChiTietHoaDon_1.xlsx": {
+      "sha256": "ae35b9523c0e33eccdcd9ec377df197158d64c1e2cd793d6a816ffbd94b51670",
+      "bytes": 13929713,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989385
+    },
+    "data/dev_008/ChiTietHoaDon_2.xlsx": {
+      "sha256": "2850407a1a399071ab060990b8989da1d019ea5b5c4a4abbd9565e26578936ff",
+      "bytes": 7445226,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989387
+    },
+    "data/dev_008/README.md": {
+      "sha256": "7294aef0ad498fa8b543b745bbbae05b70e981c4d6e3671936f779b93f5b8fe3",
+      "bytes": 6519,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989386
+    },
+    "data/dev_013/BanHang_2025.xlsx": {
+      "sha256": "15a64c63ed4cab0188c6a42819ba844ee58f363b779ea44eaa86773266533191",
+      "bytes": 759593,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989403
+    },
+    "data/dev_013/BanHang_2026.xlsx": {
+      "sha256": "8236f8b065dc93eac587552c3bcd834194120b72acbc8afda05d1d50ef606879",
+      "bytes": 589520,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989401
+    },
+    "data/dev_013/README.md": {
+      "sha256": "1a9c05fa623e79069b014240744c30bfb4c9210df44c155efb2b617049921c19",
+      "bytes": 4838,
+      "mtime_ns": 1792927864000000000,
+      "inode": 11989402
+    }
+  },
+  "cases": [
+    {
+      "residual_index": 23,
+      "id": "q_4e3c77d294d3",
+      "period": "2026-05",
+      "as_of": "2026-08-08",
+      "counter_value": "store",
+      "orders_in_period_by_status": {
+        "cancelled": 24,
+        "eligible": 2406,
+        "returned": 21
+      },
+      "eligible_by_channel": {
+        "phone": {
+          "orders": 126,
+          "lines": 245,
+          "revenue": "15517400"
+        },
+        "store": {
+          "orders": 2147,
+          "lines": 4045,
+          "revenue": "248931600"
+        },
+        "zalo_oa": {
+          "orders": 133,
+          "lines": 252,
+          "revenue": "14419200"
+        }
+      },
+      "counter_revenue_vnd": "248931600",
+      "total_revenue_vnd": "278868200",
+      "revenue_share_percent": "89.26",
+      "source_proof": {
+        "order_key": "don_hang.MaHoaDon, unique across export",
+        "line_key": "chi_tiet_don.(MaHoaDon, SoThuTu), unique across export",
+        "order_date": "don_hang.ThoiGianLap, corroborated by NgayLap",
+        "line_amount": "chi_tiet_don.TriGia",
+        "eligible_status": "completed or shipping and no return",
+        "returned_orders_in_return_ledger": 352,
+        "return_rows": 352,
+        "order_rows": 37833,
+        "line_rows": 71061,
+        "physical_line_rows": 72411,
+        "exact_duplicate_line_rows": 1350,
+        "orphan_lines": 0,
+        "orders_without_lines": 0,
+        "duplicate_order_keys": 0,
+        "duplicate_line_keys": 0,
+        "channels_all_orders": {
+          "phone": 1888,
+          "store": 34090,
+          "zalo_oa": 1855
+        },
+        "raw_status_all_orders": {
+          "cancelled": 395,
+          "completed": 37070,
+          "returned": 352,
+          "shipping": 16
+        },
+        "channel_role_evidence": "store is the recorded in-store channel; phone and zalo_oa are separate"
+      },
+      "business": "dev_006"
+    },
+    {
+      "residual_index": 42,
+      "id": "q_6bf3c6b59786",
+      "period": "2026-01",
+      "as_of": "2026-07-22",
+      "counter_value": "store",
+      "orders_in_period_by_status": {
+        "cancelled": 44,
+        "eligible": 2260,
+        "returned": 4
+      },
+      "eligible_by_channel": {
+        "phone": {
+          "orders": 110,
+          "lines": 413,
+          "revenue": "61384000"
+        },
+        "store": {
+          "orders": 2035,
+          "lines": 7772,
+          "revenue": "1068970000"
+        },
+        "zalo_oa": {
+          "orders": 115,
+          "lines": 420,
+          "revenue": "58219200"
+        }
+      },
+      "counter_revenue_vnd": "1068970000",
+      "total_revenue_vnd": "1188573200",
+      "revenue_share_percent": "89.94",
+      "source_proof": {
+        "order_key": "Bill, with consistent Giờ bán, Kênh bán and TT đơn on every unique line",
+        "line_key": "(Bill, Số dòng) across both exports",
+        "order_date": "Giờ bán (recorded ordering timestamp)",
+        "line_amount": "Thành tiền; recorded Phí phục vụ included per rulebook §3",
+        "line_rows": 151392,
+        "order_rows": 40154,
+        "orphan_lines": 0,
+        "orders_without_lines": 0,
+        "file_counts": {
+          "ChiTietHoaDon_1.xlsx": {
+            "physical_keyed_lines": 99607,
+            "date_field_disagreements": 0,
+            "unique_lines": 98733,
+            "exact_duplicate_lines": 874,
+            "unkeyed_nonorder_rows": 393,
+            "nonorder_fields:Thành tiền,Khách": 393,
+            "distinct_orders": 26195
+          },
+          "ChiTietHoaDon_2.xlsx": {
+            "physical_keyed_lines": 53132,
+            "date_field_disagreements": 0,
+            "unique_lines": 52659,
+            "exact_duplicate_lines": 473,
+            "unkeyed_nonorder_rows": 194,
+            "nonorder_fields:Thành tiền,Khách": 194,
+            "distinct_orders": 13959
+          }
+        },
+        "raw_status_all_orders": {
+          "Hoàn trả": 31,
+          "Thành công": 13027,
+          "hủy đơn": 444,
+          "khách hủy": 390,
+          "trả hàng": 29,
+          "Đang giao": 9,
+          "Đang giao dịch": 9,
+          "Đã hoàn hàng": 22,
+          "đã lấy": 13232,
+          "đã xong": 12961
+        },
+        "channels_all_orders": {
+          "phone": 2107,
+          "store": 36039,
+          "zalo_oa": 2008
+        },
+        "table_presence_by_channel": {
+          "zalo_oa": {
+            "false": 2008
+          },
+          "store": {
+            "true": 36039
+          },
+          "phone": {
+            "false": 2107
+          }
+        },
+        "eligible_period_service_lines_included": 377,
+        "eligible_period_service_revenue_included_vnd": "11405000"
+      },
+      "business": "dev_008"
+    },
+    {
+      "residual_index": 70,
+      "id": "q_ba2c318fc2be",
+      "period": "2025-11",
+      "as_of": "2026-06-30",
+      "counter_value": "Tại tiệm",
+      "orders_in_period_by_status": {
+        "cancelled": 26,
+        "eligible": 786
+      },
+      "eligible_by_channel": {
+        "Sàn TMĐT": {
+          "orders": 139,
+          "lines": 248,
+          "revenue": "86391000.000"
+        },
+        "Tại tiệm": {
+          "orders": 462,
+          "lines": 815,
+          "revenue": "268069000.0000"
+        },
+        "Zalo": {
+          "orders": 185,
+          "lines": 322,
+          "revenue": "102050000.000"
+        }
+      },
+      "counter_revenue_vnd": "268069000.0000",
+      "total_revenue_vnd": "456510000.0000",
+      "revenue_share_percent": "58.72",
+      "source_proof": {
+        "order_key": "HĐ, unique to one workbook/sheet; merchandise Ngày and Kênh agree, with at most one nonblank Ghi chú value per order",
+        "line_key": "physical workbook/sheet row within HĐ; no line ordinal; report exact-payload-dedup and physical-row totals",
+        "order_date": "Ngày, short dates use the explicit year in the worksheet name",
+        "line_amount": "TT on merchandise rows; exclude voucher, member points, and shipping labels",
+        "line_rows": 20643,
+        "physical_line_rows": 20754,
+        "exact_duplicate_line_rows": 111,
+        "exact_duplicate_lines_in_period": 9,
+        "physical_row_gaps_on_repeat": {
+          "1": 111
+        },
+        "order_rows": 11834,
+        "orphan_lines": 0,
+        "orders_without_lines": 0,
+        "file_counts": {
+          "BanHang_2025.xlsx": {
+            "merchandise_rows": 11775,
+            "standalone_notes": 11
+          },
+          "BanHang_2026.xlsx": {
+            "merchandise_rows": 8979,
+            "standalone_notes": 10
+          }
+        },
+        "channels_all_orders": {
+          "Sàn TMĐT": 2161,
+          "Tại tiệm": 7056,
+          "Zalo": 2617
+        },
+        "raw_status_all_orders": {
+          "": 11456,
+          "Huỷ": 178,
+          "cancel": 180,
+          "chưa giao": 8,
+          "đang giao": 12
+        },
+        "nonmerch_rows_excluded_all": {
+          "voucher": 8109,
+          "shipping": 2634,
+          "points": 656
+        },
+        "nonmerch_rows_excluded_in_period": {
+          "voucher": 552,
+          "shipping": 189,
+          "points": 38
+        }
+      },
+      "physical_rows_sensitivity": {
+        "counter_revenue_vnd": "270146000.0000",
+        "total_revenue_vnd": "459820000.0000",
+        "revenue_share_percent": "58.75"
+      },
+      "business": "dev_013"
+    }
+  ]
+}

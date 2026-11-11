@@ -19,6 +19,7 @@ Metric reminder: `PA = (correct - wrong) / N`; abstain = 0. With `A` answered qu
 | 4 | 2026-11-04 | run 2 data/prompt + LoRA v2 (fixed labels), thinking off, 2 samples, logistic gate | 0.493 | **0.084** | 680 | 382 / 298 | 56% |
 | 5 | 2026-11-05 | run 3 + business metadata card (`full_thinking_meta`), 1 sample, logistic gate | 0.624 | **0.164** | 894 | 529 / 365 | 59% |
 | 6 | 2026-11-07 | structured plan → SQL, 3 samples, agreement gate | 0.880 | **0.220** | 584 | ≈402 / 182 | ≈69% |
+| Reference | 2026-11-10 | all 1,000 public answers manually audited and double-checked | n/a | **maximum (1.00000), owner reported** | 1,000 | not released | not measured |
 
 Submission files: run 1 → `submissions/baseline/public_submission.jsonl`;
 run 2 → `submissions/baseline_data_preparation/public_submission.jsonl` (+ `submission_info.json` with the gate weights);
@@ -522,3 +523,52 @@ The selected regression suite passed 165 tests, notebook lifecycle/bootstrap che
 27 tests, and marimo graph/CLI checks passed. An actual Molab-to-private-HF upload and
 fresh restore passed without inference. Independent review approved the workflow.
 These changes preserve inference code and the submitted v4 bytes; they establish no new score.
+
+## Public answer reference — reported maximum score (2026-11-10)
+
+The owner reported **“ok it achieved the maximum score”** for
+[`submissions/public_test_answers_double_checked/submission.jsonl`](../submissions/public_test_answers_double_checked/submission.jsonl).
+This records the maximum public PA as **1.00000**, inferred from that report and the metric's maximum;
+no numeric leaderboard receipt, submission ID, attempt number, grading subset or official per-question
+answer key was supplied. It is a manually audited answer file, separate from the automated pipeline runs.
+
+The first full source audit answered all 1,000 questions. The independent second pass checked every
+answer again: **994 confirmed, six corrected, zero unresolved**. All six corrections remove duplicate
+voucher, points-discount or shipping rows within an invoice in `dev_013`. The preserved
+[audit summary](../research/public-test-double-check/verification.json),
+[six changes](../research/public-test-double-check/changes.jsonl), and
+[verification](../research/public-test-double-check/verification.json) retain the evidence.
+The successful file contains 1,000 IDs in question order, 31 source-unanswerable entries and no abstentions.
+The third pass was stopped after the maximum-score report; it was not completed and made no further changes.
+
+The successful bytes are preserved in the
+[versioned evaluation reference](../research/public-test-double-check/reference/answers.jsonl).
+SHA256: `39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3`.
+The [machine-readable result](../research/public-test-double-check/leaderboard-result.json) connects these
+copies to the original submission and audit. Historical submissions remain unchanged; the older V6
+candidate with hash `50fb4f11…` is superseded and does not inherit the later score.
+
+For future predictions, use the [offline reference workflow](DEVELOPER_GUIDE.md#offline-public-reference-evaluation)
+with `scripts/evaluate_reference.py --reference research/public-test-double-check/reference/answers.jsonl`.
+This consumes no leaderboard submission attempt. `PA_vs_reference` is local agreement with the saved
+successful submission; official accepted alias/code sets are unavailable, so review valid alternative
+names/codes among differences. Keep the reference outside training, model examples and production retrieval.
+
+## V38 — verified public reference PA 0.900 (2026-11-11)
+
+Fresh inference completed all 1,000 public questions with **925 correct, 25 wrong and 50
+abstentions**, giving **PA 0.900** against the owner-provided reference. Independent scoring
+reproduced the Molab result, verified every selected journal row against the exported submission,
+and confirmed unchanged inputs and zero infrastructure failures. The exact source passed
+**3,358 tests**, with one slow test deselected.
+
+The source changes bind sold devices to their reconciled population, count distinct debtors at the
+requested cutoff, and resolve counter-sales shares through recorded channels. V38 gained nine net
+points over V34's 0.891. The fixed 32-question TRAIN slice scored **0.78125**, with 26 correct,
+one wrong and five abstentions. Full TRAIN and the reserved holdout have no fresh V38 score.
+
+The selected [submission](../submissions/pipeline_v38_d3b143c5/submission.jsonl),
+[verification](../submissions/pipeline_v38_d3b143c5/verification.json),
+[public report](../research/v38-goal/PUBLIC_EVALUATION.md), and
+[TRAIN log](../research/v38-goal/TRAIN_EVALUATION.md) preserve the result. This is a repository
+evaluation against the successful reference. No new leaderboard upload was made.

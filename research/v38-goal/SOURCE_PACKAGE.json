@@ -1,0 +1,26 @@
+{
+  "source_root": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v38-contingency",
+  "source_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "archive": "research/v38-goal/v38-source-e83c2f9c67ce.tar.gz",
+  "archive_bytes": 535390,
+  "archive_sha256": "0d39edc81d674a396c9a257426a3ab05585ff1d3f7624c82a36b1fe012cf3399",
+  "payload_files": 169,
+  "production_files": 58,
+  "support_files_checked": 24,
+  "archive_members": 170,
+  "cache_version": 8,
+  "semantic_version": 34,
+  "changes_from_v34": {
+    "src/plan/intent.py": "9edf7115409e9df39340e383b30c10e3d903f69a8004f5b8d04e5aa3dd1d0527",
+    "src/plan/names.py": "1bd063d7cebc6b040c5d908bdfaa2dd4fa0ef05b97691b36b8c7d4545ed7e949",
+    "src/plan/pipeline.py": "e3ae3a1ee3aab6491a05eb64614ed9b2a326528156b7ed9f1be9f02d993dc898",
+    "src/plan/scope.py": "62561162e36919b88235e7366f49f81b1300b2bc16ebb37ea68eca9d6ad70275",
+    "tests/test_plan_counter_channel.py": "1a83e545c202638cd190297e697f2a2ac3bba0c26aeabb0b88e07a7fcd06eb00",
+    "tests/test_plan_debt_snapshot_count.py": "c1afa52baab63eeb1e956cbcc8459df629c630b2d9f2963db84e32346306db96",
+    "tests/test_plan_sold_device_scope.py": "5e69ab5b2bb3f1348e85f90b0ad110953e484359a22e773082457d1fa700b356"
+  },
+  "full_suite_status": "pending",
+  "pod_installed": false,
+  "supersedes_freeze_sha256": "312fe7fef2cf37b759da03376a871c9665df82ab60c44691ffa49446e4f73ad8",
+  "channel_review_sha256": "7b1aa7b297e45647cacb5b24c814f331f196a511e663991bd35c68407e2b6292"
+}

@@ -143,7 +143,7 @@ def test_qty_without_conversion_is_error(tiny_sem, tmp_path):
 
     sem = variant(tiny_sem, tmp_path, edit=drop_e_conversion)
     assert ev(sem, {"type": "number", "measure": "qty", "period": THIS_MONTH})["answer"] == 3
-    with pytest.raises(ExecError, match="no conversion"):
+    with pytest.raises(ExecError, match="base quantities"):
         ev(sem, {"type": "number", "measure": "qty", "period": MAY})
 
 

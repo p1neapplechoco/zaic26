@@ -89,6 +89,11 @@
    "hash": "d87f49dfd1ae",
    "reason": "Reviewed bounded auxiliary semantics against published rule row; no source absence bypass.",
    "ref": "Sửa xe :: Việc ghi trong ô Làm gì"
+  },
+  {
+   "hash": "836aecde73c1",
+   "reason": "Reviewed registration-population rule: count explicit member-catalog registration dates within the period through as-of, including inactive members and nonbuyers; no purchase joins or invented filters. Source completeness and scalar-only operation required.",
+   "ref": "Mẹ và bé :: Khách thành viên mới trong tháng"
   }
  ],
  "train": {

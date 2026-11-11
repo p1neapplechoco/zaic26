@@ -11,7 +11,7 @@ IMPORT = {"import_total", "import_qty", "avg_import_price", "import_count"}
 
 TRAIN = Path("data/train/rulebook.md").read_text(encoding="utf-8")
 # the "Nhà cung cấp chính" row exists only in the public rulebook
-TRAIN_EXTENDED = {"delivery_orders", "expiring_items", "expiring_lots", "expiring_value", "nearest_expiry", "net_profit", "price_effect", "price_change_date"}
+TRAIN_EXTENDED = {"delivered_qty", "delivery_orders", "expiring_items", "expiring_lots", "expiring_value", "nearest_expiry", "net_profit", "price_effect", "price_change_date", "avg_unit_revenue"}
 TRAIN_ENABLED = ENABLED_MEASURES - {"import_count"} | TRAIN_EXTENDED
 
 
@@ -157,8 +157,9 @@ def test_public_rulebook_enables_reviewed_measures():
 def test_further_edit_of_reviewed_row_disables_dependents():
     edited = PUB.replace(PERIOD_ROW, "theo **ngày giao**. Đơn trả hàng sau kỳ")
     assert edited != PUB
-    # debt_left, debt_age, debt_collected do not read the period row (§4 dates by order day up to X, or by payment day)
+    # Debt/state dates and catalog registrations do not use the original-sale
+    # cohort rule; new_members selects its independently recorded registration date.
     assert enabled_measures(edited) == {"debt_left", "debt_age", "debt_collected", "stock", "stock_value", "delivery_batches", *IMPORT - {"avg_import_price"},
         "active_days", "commission", "plate_count", "repeat_plates", "warranty_rate", "warranty_events", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry",
-        "instalments_due", "instalments_left", "instalments_overdue", "overdue_customers"}
+        "instalments_due", "instalments_left", "instalments_overdue", "instalments_matured", "overdue_customers", "new_members"}
     assert any("Đơn thuộc kỳ nào" in r for r in changed_refs(edited))

@@ -58,6 +58,38 @@ def test_disagreeing_samples_abstain(pipe_tiny, FakeLLM):
     assert rec["features"]["disagree"] is True and rec["features"]["exec_failure"] is False
 
 
+@pytest.mark.parametrize("reply,status", [(UNSUPPORTED_REPLY, "unsupported"), ("not json", "failed")])
+def test_two_failed_samples_skip_third_that_cannot_form_agreement(pipe_tiny, FakeLLM, reply, status):
+    llm = FakeLLM([reply, reply, GOOD_REPLY])
+    rec = pipe_tiny(llm).solve(Q, PlanConfig(max_repairs=0), {}, 3, 0.6)
+    assert rec["prediction"] is None and rec["status"] == "all_failed"
+    assert [s["status"] for s in rec["samples"]] == [status, status]
+    assert [s["i"] for s in rec["samples"]] == [0, 1]
+    assert all(len(s["attempts"]) == 1 for s in rec["samples"])
+    assert llm.calls == 2
+
+
+def test_one_answer_and_one_failure_still_need_third_sample(pipe_tiny, FakeLLM):
+    llm = FakeLLM([UNSUPPORTED_REPLY, GOOD_REPLY, GOOD_REPLY])
+    rec = pipe_tiny(llm).solve(Q, PlanConfig(), {}, 3, 0.6)
+    assert rec["prediction"] == {"type": "number", "answer": 50000} and rec["status"] == "agree"
+    assert len(rec["samples"]) == llm.calls == 3
+
+
+def test_no_answer_early_stop_can_be_disabled(pipe_tiny, FakeLLM):
+    llm = FakeLLM([UNSUPPORTED_REPLY, UNSUPPORTED_REPLY, GOOD_REPLY])
+    rec = pipe_tiny(llm).solve(Q, PlanConfig(early_stop=False), {}, 3, 0.6)
+    assert rec["prediction"] is None and rec["status"] == "no_agreement"
+    assert len(rec["samples"]) == llm.calls == 3
+
+
+def test_two_failures_do_not_stop_four_sample_run(pipe_tiny, FakeLLM):
+    llm = FakeLLM([UNSUPPORTED_REPLY, UNSUPPORTED_REPLY, GOOD_REPLY, GOOD_REPLY])
+    rec = pipe_tiny(llm).solve(Q, PlanConfig(), {}, 4, 0.6)
+    assert rec["prediction"] == {"type": "number", "answer": 50000} and rec["status"] == "agree"
+    assert len(rec["samples"]) == llm.calls == 4
+
+
 def test_unsupported_stops_without_repair(pipe_tiny, FakeLLM):
     llm = FakeLLM([UNSUPPORTED_REPLY])
     s = pipe_tiny(llm).run_sample(Q, 0, PlanConfig())
@@ -98,7 +130,7 @@ def test_changed_global_rulebook_row_makes_no_llm_call(tiny_sem, FakeLLM, tmp_pa
     p = PlanPipeline(tmp_path, {}, tiny_sem.path.parent, llm, ExamplePool.load(ROOT / "src" / "plan" / "examples.jsonl"))
     rec = p.solve(Q, PlanConfig(), {}, 3, 0.6)
     assert llm.calls == 0 and rec["prediction"] is None
-    assert [s["status"] for s in rec["samples"]] == ["guarded"] * 3
+    assert [s["status"] for s in rec["samples"]] == ["guarded"] * 2
 
 
 def test_norm_fail_makes_no_llm_call(tiny_sem_broken, FakeLLM):
@@ -315,3 +347,17 @@ def test_blind_core_extractor_sees_only_control_profile(tiny_sem):
     payload=json.loads(llm.calls[0][0][1]["content"])
     assert not {"active_days","debt_left"} & set(payload["profile"]["measures"])
     assert not {"active_days","debt_left"} & set(payload["measures"])
+
+
+@pytest.mark.parametrize('enabled', [False, True])
+def test_value_hints_are_opt_in_and_do_not_bypass_execution(pipe_tiny, FakeLLM, enabled):
+    import json
+    plan = {'type':'number','measure':'revenue','period':{'kind':'this_month'},
+            'where':[{'field':'item','value':'Cà phê sữaa'}]}
+    corrected = {**plan, 'where':[{'field':'item','value':'Cà phê sữa'}]}
+    reply = lambda value: '```json\n'+json.dumps(value,ensure_ascii=False)+'\n```'
+    rec = pipe_tiny(FakeLLM([reply(plan),reply(corrected)])).run_sample(Q,0,PlanConfig(value_hints=enabled))
+    assert rec['answer'] == {'type':'number','answer':30000}
+    assert bool(rec['attempts'][0].get('value_hint')) is enabled
+    assert ('Source candidates:' in rec['messages'][-1]['content']) is enabled
+    assert len(rec['errors']) == 1 and rec['sql']

@@ -1,0 +1,137 @@
+{
+  "status": "terminal_backup_and_files_verified",
+  "mode": "public",
+  "run_id": "d3b143c52de5f39eca8dcd2b98bf4ab44401c5e6858b8b52dcbd6c608d4ee7ba",
+  "manifest_sha256": "4ff43b5f742d8638293e99960b6d0dfe1635e0d87c07586b8d0b64dacf6758a3",
+  "identity_sha256": "f46b47e53cf93c499c5979f55dedf619d4f50563b2e844f8f91fbf7816cdcfad",
+  "cycles": [
+    {
+      "cycle": 1,
+      "rows": 114,
+      "snapshot_id": "d7d5e91cf10640af9592174cd3d13501",
+      "archive_sha256": "d88ec7fdfdaa645ce1b35119f8031290d986d026da7ad95086c5b96a0739b0d4"
+    },
+    {
+      "cycle": 2,
+      "rows": 180,
+      "snapshot_id": "8d4f7b64abc24092ad539ee8b672fbd3",
+      "archive_sha256": "aeb06bad30198116e54c5b12dbd711376777b4cb17acc2960d99b62bd41a8191"
+    },
+    {
+      "cycle": 3,
+      "rows": 240,
+      "snapshot_id": "bb475107c51d43f390f25dfd13ffc9e8",
+      "archive_sha256": "91f345c8f5011c8c7212b68b71b3abbecf1ff8f04b0e1a8e90092609b15f32cf"
+    },
+    {
+      "cycle": 4,
+      "rows": 291,
+      "snapshot_id": "81f3d8b63c7442c0be35b905d57b5ae2",
+      "archive_sha256": "5806e0b0a1aacadfffd4a897609dcd70e5dbfab8d8cc21ccdee13a4be59c6a54"
+    },
+    {
+      "cycle": 5,
+      "rows": 357,
+      "snapshot_id": "5e3ff80b408847659984805cc3ff6d82",
+      "archive_sha256": "8a71f9bb09f07e4d5195df9f4f42fdfa5e5cbbb6c657dd897ebd7eaf8cdec089"
+    },
+    {
+      "cycle": 6,
+      "rows": 415,
+      "snapshot_id": "38829758b010407e9b1034dd3ba7c46f",
+      "archive_sha256": "293fbdd6dc0339b420845a8d86905e7a71963129a6de3d3beaed5fb719bcce84"
+    },
+    {
+      "cycle": 7,
+      "rows": 463,
+      "snapshot_id": "6c7fef827c054c84a8652c63e57ee878",
+      "archive_sha256": "b5f26b10119b962cfe43d34df5a1d6253b86bb3bb01abc75f56516a442849d40"
+    },
+    {
+      "cycle": 8,
+      "rows": 533,
+      "snapshot_id": "1a8e781aaf4a4c2092eb6ad7b12ef560",
+      "archive_sha256": "e3cca5e833f9b9cc7ff66f618c8fb604a0616a4af14df86e4dfeafcdef459ac9"
+    },
+    {
+      "cycle": 9,
+      "rows": 578,
+      "snapshot_id": "a5e7ac59b17c4d7daf4b350d3a91fed1",
+      "archive_sha256": "c1cd7b91b5ce1f1e2c8629e7a873b2d93ff8035fa6b698f6616f8ba007ff60c6"
+    },
+    {
+      "cycle": 10,
+      "rows": 648,
+      "snapshot_id": "cd3e44f10bb94dfc88102f414b2aea3d",
+      "archive_sha256": "1a5ff0f1bf0d100321808fc28762a4876508ae4d7b720caac5ca5afbf81be490"
+    },
+    {
+      "cycle": 11,
+      "rows": 695,
+      "snapshot_id": "8067feca2794464e9bc0734736540d23",
+      "archive_sha256": "8f9c747c138f5d690f811b21c861fa5aec4a8106bb73ea7ca77b2b602c3af5be"
+    },
+    {
+      "cycle": 12,
+      "rows": 741,
+      "snapshot_id": "371a718ab4f244319ee96614c47d0519",
+      "archive_sha256": "2808c070218cb73eb0d13bd14d48e0b754ce7337703d0d347042fce76618bab8"
+    },
+    {
+      "cycle": 13,
+      "rows": 781,
+      "snapshot_id": "78ea662031aa433aa5fa8e60500d77e9",
+      "archive_sha256": "b77b5699a25836c5c27ba62f5f5a79a88563aa5c6eb65895075e4a12c62fd147"
+    },
+    {
+      "cycle": 14,
+      "rows": 833,
+      "snapshot_id": "0215e1f4d7d24a08b79eea1ae2219737",
+      "archive_sha256": "6286284d1637eecb010c7f74725aae1778c19a64a973dfb692e8afaa2599476d"
+    },
+    {
+      "cycle": 15,
+      "rows": 887,
+      "snapshot_id": "c7b0b97f18c747b48a4b07970a94366e",
+      "archive_sha256": "a867d33f9b5bb6b161885c3e8b1996f3b33daa67b98728a5757df95f34c369d8"
+    },
+    {
+      "cycle": 16,
+      "rows": 948,
+      "snapshot_id": "5e27341c3ab646748932d1925fbf8d68",
+      "archive_sha256": "1dec5bebe220a4ec1ae6441d425d1b6e1cebd2675676eb56d7a1708187b251a7"
+    },
+    {
+      "cycle": 17,
+      "rows": 990,
+      "snapshot_id": "a38d84a820c846f79de4e26c12926644",
+      "archive_sha256": "d17d3a6c934a64b1ca1745c8821b52a4363c9a190c19642dcac48292f446dc53"
+    },
+    {
+      "cycle": 18,
+      "rows": 997,
+      "snapshot_id": "01baf6bd214f42acbcd760b034dc8f58",
+      "archive_sha256": "d74556b4f3697d84bddf45fc455480d67f7294a2e9d8deaaad1788f40f218108"
+    },
+    {
+      "cycle": 19,
+      "rows": 999,
+      "snapshot_id": "9954ed97d4634dd4b7b39314e245e875",
+      "archive_sha256": "bc02bfe813ff6f271023f35ad333b5532081673023c9607dad45a35d1efd5ed7"
+    },
+    {
+      "cycle": 20,
+      "rows": 1000,
+      "snapshot_id": "0394ea3033044d1e95e9f72145f96763",
+      "archive_sha256": "95618878394394fbba1667f50b35234b615ff00187e5e9027a1d64609c1c04d3"
+    }
+  ],
+  "final_snapshot": "0394ea3033044d1e95e9f72145f96763",
+  "terminal_directory": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/full-public-v38",
+  "terminal_pins_sha256": "f93e8358622393c7a431d88b00fd9af365281f2d0253bd3659e9f94eaf6353aa",
+  "terminal_receipt_sha256": "9c184a1a230bfcbeb9db41bdffc008d112f8aadda705a5ac9b55f735fc31e9cf",
+  "verified_terminal_artifacts": 9,
+  "reference_opened": false,
+  "score_computed": false,
+  "completed_utc": "2026-11-11T01:30:17.670619+00:00"
+}

@@ -93,6 +93,19 @@ def test_repair_jobs_never_multiply_money_and_commission(tmp_path):
         answer(sem,'revenue',type='table',by='job')
 
 
+@pytest.mark.parametrize('alias,key,count', [('thay dầu láp', 'gear_oil', 1), ('thay dầu máy', 'engine_oil', 2)])
+def test_known_job_alias_resolves_without_that_spelling_in_source(tmp_path, alias, key, count):
+    sem = repair(tmp_path)
+    assert NameIndex.from_semantic(sem).resolve('job', alias) == [key]
+    assert answer(sem, 'order_count', where=[dict(field='job', value=alias)])['answer'] == count
+
+
+def test_known_job_alias_cannot_create_an_unrecorded_job(tmp_path):
+    sem = repair(tmp_path)
+    with pytest.raises(PlanError, match='job not found'):
+        NameIndex.from_semantic(sem).resolve('job', 'vá săm')
+
+
 def test_repair_plate_warranty_and_paying_denominator(tmp_path):
     sem = repair(tmp_path)
     assert answer(sem,'plate_count')['answer'] == 2

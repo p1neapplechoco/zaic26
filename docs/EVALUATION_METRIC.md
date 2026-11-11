@@ -51,3 +51,34 @@ When a question asks for a ranking (e.g., top-k, "bán chạy nhất", "mua nhi�
 1. **Primary Score:** Penalized Accuracy ($\text{PA}$).
 2. **Tie Breaker 1:** Lower total inference time during the organizers' official container re-run.
 3. **Tie Breaker 2:** Earlier submission timestamp on the platform.
+
+## 5. Offline Public Reference
+
+On 2026-11-10 the owner reported that the double-checked public submission achieved the maximum
+score (PA **1.00000**). The exact submitted bytes are preserved in a
+[versioned evaluation reference](../research/public-test-double-check/reference/answers.jsonl).
+The [result receipt](../research/public-test-double-check/leaderboard-result.json) records the
+report, SHA256 and audit paths. No official answer key or per-question leaderboard results were released.
+
+Evaluate future predictions locally without using a leaderboard submission attempt:
+
+```bash
+.venv/bin/python scripts/evaluate_reference.py \
+    --pred outputs/new_submission.jsonl \
+    --reference research/public-test-double-check/reference/answers.jsonl \
+    --out outputs/public-reference-comparison.json
+```
+
+The comparator reuses `src/evaluator.py` and reports
+`PA_vs_reference = (matching - differing) / 1000` for this complete reference.
+Missing predictions count as abstentions; duplicate or unknown IDs are rejected. This measures
+agreement with the preserved submission, rather than a new official leaderboard score. The output
+retains `reference_is_gold: false` because the organizer's answer key is unavailable. Submitted
+answers do not contain official accepted alias/code sets, so inspect valid alternative names/codes
+before treating a local difference as an error. Separately verify complete IDs and submission format
+before uploading any future candidate.
+
+The saved reference has 1,000 entries, 31 source-unanswerable answers and zero abstentions.
+The maximum-score report does not establish the leaderboard's grading subset, private-test
+performance or reproducibility of an automated pipeline. Keep the reference outside training,
+model examples and production retrieval. See the [restore and checksum workflow](DEVELOPER_GUIDE.md#offline-public-reference-evaluation).

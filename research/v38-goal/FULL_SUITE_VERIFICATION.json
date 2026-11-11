@@ -1,0 +1,32 @@
+{
+  "source_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc",
+  "cwd": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v38-contingency",
+  "wrapper": {
+    "pid": 2960695,
+    "start_ticks": 19528725,
+    "argv": [
+      "python",
+      "/tmp/zaic26-v38-release/full_suite_polarity.py"
+    ]
+  },
+  "pytest": {
+    "pid": 2960698,
+    "start_ticks": 19528778,
+    "argv": [
+      "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+      "-m",
+      "pytest",
+      "-q"
+    ]
+  },
+  "started_utc": "2026-11-10T23:52:12.666808+00:00",
+  "log": "/home/pineapple/.codex/worktrees/6c9f/zaic26/outputs/v38-contingency/research/contingency/FULL_V38_POLARITY.log",
+  "pythonpath": "/home/pineapple/Desktop/projects/zaic26/outputs/v10-goal/local-native-site",
+  "payload_before_verified": 169,
+  "support_before_verified": 24,
+  "returncode": 0,
+  "summary": "3358 passed, 1 deselected, 268 warnings in 1274.16s (0:21:14)",
+  "wall_seconds": 1279.52,
+  "payload_after_verified": 169,
+  "support_after_verified": 24
+}

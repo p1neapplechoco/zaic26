@@ -1,0 +1,317 @@
+{
+  "passed": true,
+  "independently_rescored": true,
+  "frozen_inputs_unchanged": true,
+  "metrics": {
+    "all": {
+      "n": 32,
+      "correct": 27,
+      "wrong": 0,
+      "abstain": 5,
+      "PA": 0.84375
+    },
+    "exact_example_context": {
+      "n": 5,
+      "correct": 4,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.8
+    },
+    "not_exact_example_context": {
+      "n": 27,
+      "correct": 23,
+      "wrong": 0,
+      "abstain": 4,
+      "PA": 0.8518518518518519
+    },
+    "exact_example_text": {
+      "n": 6,
+      "correct": 5,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.8333333333333334
+    },
+    "not_exact_example_text": {
+      "n": 26,
+      "correct": 22,
+      "wrong": 0,
+      "abstain": 4,
+      "PA": 0.8461538461538461
+    }
+  },
+  "changes": [
+    {
+      "id": "q_853bb1d1a1db",
+      "score": 0,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "all_failed"
+    }
+  ],
+  "scope": "Fixed failure-enriched DEV32; not all TRAIN or a business-disjoint holdout",
+  "overlap_definitions": {
+    "exact_example_context": "same business_id, question text and as_of_date",
+    "exact_example_text": "same question text in any business; no business-disjoint claim"
+  },
+  "full_train_evaluated": false,
+  "holdout_labels_decoded": false,
+  "details": [
+    {
+      "id": "q_f7cbf061f59d",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": true,
+      "example_exact_text": true,
+      "status": "source_verified"
+    },
+    {
+      "id": "q_bc9c524d61dc",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_f9d7b9c41145",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": true,
+      "example_exact_text": true,
+      "status": "agree"
+    },
+    {
+      "id": "q_6c1ca5ce7bd4",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "source_verified"
+    },
+    {
+      "id": "q_bfec45414252",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_a2392de37a99",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_d15bde861202",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_04ad09f4f1fc",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_1af6e691fc94",
+      "score": 0,
+      "old_score": 0,
+      "example_exact_context": true,
+      "example_exact_text": true,
+      "status": "all_failed"
+    },
+    {
+      "id": "q_994960428219",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_37e713f4edfe",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_fcafb39ec35f",
+      "score": 0,
+      "old_score": 0,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "all_failed"
+    },
+    {
+      "id": "q_c39654b0cc07",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_796cdbc9ba34",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_56927a1f062a",
+      "score": 0,
+      "old_score": 0,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "no_agreement"
+    },
+    {
+      "id": "q_ec5c0d7eed96",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "source_verified"
+    },
+    {
+      "id": "q_8a2a46882e39",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_d51ebe36aad3",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_af5a0d2292fd",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_eeb6d0366f5d",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_4bc3846b6f5b",
+      "score": 0,
+      "old_score": 0,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "all_failed"
+    },
+    {
+      "id": "q_d28ba56752c1",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_040c9dd7f4de",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_2248491383ad",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": true,
+      "status": "agree"
+    },
+    {
+      "id": "q_bd7f91b76149",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": true,
+      "example_exact_text": true,
+      "status": "agree"
+    },
+    {
+      "id": "q_051bb0f610e4",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": true,
+      "example_exact_text": true,
+      "status": "agree"
+    },
+    {
+      "id": "q_b0ff97ca1db9",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_746d1c505fd5",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_853bb1d1a1db",
+      "score": 0,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "all_failed"
+    },
+    {
+      "id": "q_9f82b2f25fd6",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "source_verified"
+    },
+    {
+      "id": "q_68d262d101db",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    },
+    {
+      "id": "q_54209fe01815",
+      "score": 1,
+      "old_score": 1,
+      "example_exact_context": false,
+      "example_exact_text": false,
+      "status": "agree"
+    }
+  ]
+}

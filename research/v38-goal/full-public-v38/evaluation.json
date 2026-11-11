@@ -1,0 +1,214 @@
+{
+  "scope": "all",
+  "reference_n": 1000,
+  "evaluated_n": 1000,
+  "missing_outside_scope_ignored": 0,
+  "missing_predictions_scored_as_abstain": 0,
+  "all": {
+    "n": 1000,
+    "correct": 925,
+    "wrong": 25,
+    "abstain": 50,
+    "PA": 0.9
+  },
+  "by_business": {
+    "dev_001": {
+      "n": 87,
+      "correct": 83,
+      "wrong": 2,
+      "abstain": 2,
+      "PA": 0.931034
+    },
+    "dev_002": {
+      "n": 41,
+      "correct": 40,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.95122
+    },
+    "dev_003": {
+      "n": 129,
+      "correct": 122,
+      "wrong": 3,
+      "abstain": 4,
+      "PA": 0.922481
+    },
+    "dev_004": {
+      "n": 96,
+      "correct": 89,
+      "wrong": 1,
+      "abstain": 6,
+      "PA": 0.916667
+    },
+    "dev_005": {
+      "n": 87,
+      "correct": 86,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.988506
+    },
+    "dev_006": {
+      "n": 111,
+      "correct": 99,
+      "wrong": 4,
+      "abstain": 8,
+      "PA": 0.855856
+    },
+    "dev_007": {
+      "n": 60,
+      "correct": 57,
+      "wrong": 1,
+      "abstain": 2,
+      "PA": 0.933333
+    },
+    "dev_008": {
+      "n": 99,
+      "correct": 85,
+      "wrong": 5,
+      "abstain": 9,
+      "PA": 0.808081
+    },
+    "dev_009": {
+      "n": 21,
+      "correct": 21,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "dev_010": {
+      "n": 59,
+      "correct": 55,
+      "wrong": 1,
+      "abstain": 3,
+      "PA": 0.915254
+    },
+    "dev_011": {
+      "n": 40,
+      "correct": 39,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.975
+    },
+    "dev_012": {
+      "n": 50,
+      "correct": 43,
+      "wrong": 4,
+      "abstain": 3,
+      "PA": 0.78
+    },
+    "dev_013": {
+      "n": 57,
+      "correct": 54,
+      "wrong": 0,
+      "abstain": 3,
+      "PA": 0.947368
+    },
+    "dev_014": {
+      "n": 63,
+      "correct": 52,
+      "wrong": 3,
+      "abstain": 8,
+      "PA": 0.777778
+    }
+  },
+  "by_type": {
+    "boolean": {
+      "n": 11,
+      "correct": 11,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "date": {
+      "n": 40,
+      "correct": 39,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.95
+    },
+    "list": {
+      "n": 64,
+      "correct": 59,
+      "wrong": 3,
+      "abstain": 2,
+      "PA": 0.875
+    },
+    "number": {
+      "n": 597,
+      "correct": 562,
+      "wrong": 13,
+      "abstain": 22,
+      "PA": 0.919598
+    },
+    "percent": {
+      "n": 189,
+      "correct": 176,
+      "wrong": 4,
+      "abstain": 9,
+      "PA": 0.910053
+    },
+    "string": {
+      "n": 57,
+      "correct": 53,
+      "wrong": 3,
+      "abstain": 1,
+      "PA": 0.877193
+    },
+    "table": {
+      "n": 11,
+      "correct": 10,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.818182
+    },
+    "unanswerable": {
+      "n": 31,
+      "correct": 15,
+      "wrong": 0,
+      "abstain": 16,
+      "PA": 0.483871
+    }
+  },
+  "metadata": {
+    "metric": "repository Penalized Accuracy against user-authorized public reference",
+    "scorer": "src.evaluator.score_single_prediction",
+    "prediction": {
+      "path": "/marimo/zaic26-v6/outputs/v38-goal/full-public-v38/submission.jsonl",
+      "sha256": "5d0b755e90b02acbc18340d140ff08082d6f36bacd86c3eed19664d950bec88c"
+    },
+    "reference": {
+      "path": "/marimo/zaic26-v38/submissions/public_test_answers_double_checked/submission.jsonl",
+      "sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3"
+    },
+    "questions": {
+      "path": "/marimo/zaic26-v38/data/public_test/questions.jsonl",
+      "sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832"
+    },
+    "reference_ids_exactly_match_all_1000_questions": true,
+    "reference_answer_formats_valid": true,
+    "official_answer_key_released": false,
+    "official_alias_sets_available": false,
+    "alias_limit": "The successful submission lacks official accepted alias/code sets; valid alternative names may score differently locally.",
+    "leaderboard_receipt_sha256_matches_reference": true,
+    "owner_reported_leaderboard": {
+      "dataset": "public_test",
+      "metric": "penalized_accuracy",
+      "reported_outcome": "maximum_score",
+      "reported_score": 1.0,
+      "numeric_score_basis": "Maximum PA is 1.0; owner reported maximum rather than supplying a numeric leaderboard receipt.",
+      "evidence_source": "owner_report_in_this_conversation",
+      "verbatim_report": "ok it achieved the maximum score",
+      "independently_verified_from_leaderboard": false,
+      "submission_id": null,
+      "submission_attempt_number": null,
+      "grading_subset": null
+    },
+    "leaderboard_receipt": {
+      "path": "/marimo/zaic26-v38/submissions/public_test_answers_double_checked/leaderboard-result.json",
+      "sha256": "a1da4ba3a83aa474da5cff7dbb6da819761f426743e31e22d82da24af6535c45"
+    },
+    "llm_calls": 0,
+    "network_calls": 0,
+    "submission_attempts": 0
+  }
+}

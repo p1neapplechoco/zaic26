@@ -1,0 +1,123 @@
+{
+  "submission": "submissions/public_test_answers_double_checked/submission.jsonl",
+  "sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "original_submission": "submissions/public_test_answers/submission.jsonl",
+  "original_sha256": "b0786c112cb0a9c83306d758fa683857c1dceb81322583ba7e6e33680d8f8271",
+  "original_preserved": true,
+  "questions": 1000,
+  "unique_ids": 1000,
+  "missing_ids": [],
+  "unexpected_ids": [],
+  "question_order_preserved": true,
+  "all_answer_formats_valid": true,
+  "status_counts": {
+    "confirmed": 994,
+    "corrected": 6
+  },
+  "substantive_corrections": 6,
+  "unresolved": 0,
+  "abstentions": 0,
+  "by_type": {
+    "unanswerable": 31,
+    "number": 597,
+    "list": 64,
+    "percent": 189,
+    "date": 40,
+    "string": 57,
+    "boolean": 11,
+    "table": 11
+  },
+  "by_business": {
+    "dev_001": 87,
+    "dev_002": 41,
+    "dev_003": 129,
+    "dev_004": 96,
+    "dev_005": 87,
+    "dev_006": 111,
+    "dev_007": 60,
+    "dev_008": 99,
+    "dev_009": 21,
+    "dev_010": 59,
+    "dev_011": 40,
+    "dev_012": 50,
+    "dev_013": 57,
+    "dev_014": 63
+  },
+  "correction_cause": "Duplicate voucher/point-redemption/shipping rows within an invoice were counted more than once; rulebook §8 requires retaining one identical row.",
+  "corrections": [
+    {
+      "id": "q_1c7bef344864",
+      "question": "th6/2026 shop mik giam voucher cko khach het bnhiu tieenf?",
+      "before": 5520000,
+      "after": 5500000
+    },
+    {
+      "id": "q_4497ce0830d8",
+      "question": "5/26 tiem thu phi ship duoc bao nhieu tien?",
+      "before": 4850000,
+      "after": 4825000
+    },
+    {
+      "id": "q_5355ac6722f8",
+      "question": "Tháng 6/2026 tổng tiền phí ship là bao nhiêu?",
+      "before": 4450000,
+      "after": 4350000
+    },
+    {
+      "id": "q_5cd8a3c09d08",
+      "question": "Tháng 12/2025 vâu chơ giảm cho khách tổng bao nhiêu?",
+      "before": 5920000,
+      "after": 5880000
+    },
+    {
+      "id": "q_dae1955698d3",
+      "question": "Th này phí ship tổng cộng bnhiu?",
+      "before": 2200000,
+      "after": 2125000
+    },
+    {
+      "id": "q_dbb9f4aff4c3",
+      "question": "06/2026 khach dung diem tru duoc bao nhieu tien?",
+      "before": 2240000,
+      "after": 2220000
+    }
+  ],
+  "source_files_hashed": 97,
+  "audit_receipts": [
+    {
+      "shard": "audit_a",
+      "answers": 270,
+      "validation": "research/public-test-double-check/audit_a/validation.json",
+      "validation_sha256": "012da632eb0b412866cd519632c915bb8d329cb5b0f80892185e0a02b7da6b8a",
+      "audit_sha256": "20aa90ec320b4211ed30701ab1ee08aa6ee7000a32c93e8010e3a79cb727ac5f"
+    },
+    {
+      "shard": "audit_b",
+      "answers": 210,
+      "validation": "research/public-test-double-check/audit_b/validation.json",
+      "validation_sha256": "121e56dd9ff0a5ce78addcf165668c208831847f2bdaf060c2327edbd73d3786",
+      "audit_sha256": "08078b11f46ffb66ce465a4bb930f82c87fcdefad0d2f64feb1a4c88042b0f72"
+    },
+    {
+      "shard": "audit_c",
+      "answers": 251,
+      "validation": "research/public-test-double-check/audit_c/validation.json",
+      "validation_sha256": "9f7a6acd1621b297c500d957f243dc49f50395a9214d698ee7795b2a283c3b60",
+      "audit_sha256": "bf880deda189e0fe6de4c19ec9c272394371e4728439eda6cd748fd7d5751940"
+    },
+    {
+      "shard": "audit_root",
+      "answers": 269,
+      "validation": "research/public-test-double-check/audit_root/validation.json",
+      "validation_sha256": "1214f462fdc997a75e77cbe56f5800aa0dd9706e08a5edcc6e1f34e2ecbdb4b0",
+      "audit_sha256": "7a8f4ac75df8db38446fa00897146b22fe6718327d41d445e4282aa46c045afa"
+    }
+  ],
+  "independent_correction_witnesses": [
+    "research/public-test-double-check/audit_root/extras-independent-check.json",
+    "research/public-test-double-check/audit_a/extra-peer-review.json"
+  ],
+  "official_public_answers_available": false,
+  "official_accuracy": null,
+  "limitation": "Every question was freshly source-checked; no official answer key was available to certify perfect accuracy."
+}

@@ -1,0 +1,185 @@
+{
+  "synthetic_cases": [
+    {
+      "case": "control",
+      "status": "ok",
+      "revenue": {
+        "type": "number",
+        "answer": 45000
+      },
+      "quantity": {
+        "type": "number",
+        "answer": 3
+      },
+      "checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "3 of 3 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 45000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 0 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ]
+    },
+    {
+      "case": "invalid_date",
+      "status": "ok",
+      "revenue": {
+        "type": "number",
+        "answer": 30000
+      },
+      "quantity": {
+        "type": "number",
+        "answer": 2
+      },
+      "checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "2 of 3 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 45000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 0 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ]
+    },
+    {
+      "case": "missing_amount",
+      "status": "ok",
+      "revenue": {
+        "type": "number",
+        "answer": 30000
+      },
+      "quantity": {
+        "type": "number",
+        "answer": 3
+      },
+      "checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "3 of 3 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 30000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 0 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ]
+    },
+    {
+      "case": "missing_qty",
+      "status": "ok",
+      "revenue": {
+        "type": "number",
+        "answer": 45000
+      },
+      "quantity": {
+        "type": "number",
+        "answer": 2
+      },
+      "checks": [
+        {
+          "name": "dated_orders",
+          "passed": true,
+          "detail": "3 of 3 orders dated"
+        },
+        {
+          "name": "dates_in_calendar",
+          "passed": true,
+          "detail": "0 orders outside calendar 2026-01-01..2026-12-31"
+        },
+        {
+          "name": "revenue_positive",
+          "passed": true,
+          "detail": "counted revenue 45000"
+        },
+        {
+          "name": "line_math",
+          "passed": true,
+          "detail": "skipped: 0 lines with qty, unit_price and amount"
+        },
+        {
+          "name": "order_sum",
+          "passed": true,
+          "detail": "skipped: no order goods total or no item lines"
+        },
+        {
+          "name": "stock",
+          "passed": true,
+          "detail": "0 items in stock tables, 0 ledger rows"
+        }
+      ]
+    }
+  ],
+  "reversed_range": {
+    "type": "number",
+    "answer": 0
+  },
+  "mixed_error_questions_pending_on_resume": 0
+}

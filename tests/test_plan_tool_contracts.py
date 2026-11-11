@@ -15,7 +15,7 @@ def sem(profile=None):
 def test_compact_cards_are_enabled_and_argument_examples_validate():
     from src.plan import tool_contracts
     cards = tool_contracts.tool_cards({"revenue", "price_effect", "expiring_lots", "delivery_orders", "cash_in", "new_members"}, extended_tools=True)
-    assert set(cards) == {"revenue", "price_effect", "expiring_lots", "delivery_orders"}
+    assert set(cards) == {"revenue", "price_effect", "expiring_lots", "delivery_orders", "new_members"}
     assert set(cards["price_effect"]["arguments"]) == {"date", "target_price", "n"}
     assert cards["price_effect"]["arguments"]["n"]["maximum"] == 100
     assert "maximum" not in cards["expiring_lots"]["arguments"]["n"] or cards["expiring_lots"]["arguments"]["n"]["maximum"] > 100
@@ -82,3 +82,38 @@ def test_nearest_expiry_card_has_no_horizon_argument_or_limit():
     assert not any("D+n" in limit or "n positive" in limit for limit in nearest["limits"])
     assert any("no upper horizon" in limit for limit in nearest["limits"])
     assert any("D+n" in limit for limit in cards["expiring_lots"]["limits"])
+
+
+@pytest.mark.parametrize("measure, argument, limit", [
+    ("price_effect", "target_price", "date OR target_price"),
+    ("delivery_orders", "min_batches", "period selects order cohort"),
+])
+def test_legacy_extended_prompt_exposes_executable_operation_contracts(measure, argument, limit):
+    system = build_messages("q", "2026-06-16", sem(), {measure}, [], [],
+                            comparisons={"diff"}, extended_tools=True)[0]["content"]
+    contracts = json.loads(system.split('## Executable tool contracts\n', 1)[1].split('\n', 1)[0])
+    assert set(contracts) == {measure}
+    assert argument in contracts[measure]['arguments']
+    assert any(limit in text for text in contracts[measure]['limits'])
+    assert "## Parser side" not in system
+
+
+def test_legacy_cross_measure_diff_needs_both_operands_and_comparison_permission():
+    from src.plan.prompt import dsl_text
+    assert 'other:numeric leaf' in dsl_text({'import_qty', 'qty'}, {'diff'}, extended_tools=True)
+    assert 'other:numeric leaf' not in dsl_text({'import_qty'}, {'diff'}, extended_tools=True)
+    assert 'other:numeric leaf' not in dsl_text({'import_qty', 'qty'}, {'share'}, extended_tools=True)
+
+
+def test_core_prompt_keeps_its_pre_extension_contract():
+    system = build_messages("q", "2026-06-16", sem(), {"price_effect"}, [], [])[0]["content"]
+    assert "exactly one `date`/`target_price`" not in system
+    assert "## Auxiliary relations" not in system
+
+
+def test_legacy_extended_subset_omits_disabled_operation_contracts():
+    from src.plan.prompt import dsl_text
+    text = dsl_text({'revenue'}, {'share'}, extended_tools=True)
+    assert 'target_price' not in text
+    assert '`delivery_orders`' not in text
+    assert 'kind: diff, other:' not in text

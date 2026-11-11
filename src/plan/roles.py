@@ -181,8 +181,8 @@ NAME_ROLES = {
     "số kỳ góp": "term_count", "góp mỗi kỳ": "monthly_amount", "ngày hạn": "due_day", "ngày trả góp": "instalment_paid_at",
     "tiền góp lần này": "instalment_pay_amount",
     "mã hóa đơn": "order_id", "mã phiếu": "payment_id", "mã nhập hàng": "import_id", "mã ncc": "supplier_id",
-    "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id",
-    "khách hàng": "customer_name", "tên khách hàng": "customer_name", "điện thoại": "phone",
+    "mã hàng": "item_id", "tên hàng": "item_name", "mã kh": "customer_id", "mã khách hàng": "customer_id", "mã kh mua": "customer_id",
+    "khách hàng": "customer_name", "tên khách hàng": "customer_name", "khách hàng mua": "customer_name", "điện thoại": "phone",
     "thời gian": "date", "thời gian tạo": "created_at", "ngày tạo": "created_at",
     "tổng tiền hàng": "order_gross", "giảm giá": "discount", "tổng sau giảm giá": "order_total", "khách đã trả": "paid",
     "phương thức thanh toán": "payment_method", "trạng thái": "status", "kênh bán": "channel", "người bán": "staff",
@@ -190,7 +190,7 @@ NAME_ROLES = {
     "số lượng quy đổi": "qty_base", "đơn giá": "unit_price", "thành tiền": "amount", "giá vốn": "cost", "giá bán": "price",
     "giá trị": "pay_amount", "cần trả ncc": "import_total", "quy đổi": "factor", "tồn cuối kỳ": "stock",
     "nhóm hàng 3 cấp": "item_group", "nhóm khách hàng": "customer_group",
-    "kiểu khách": "customer_group", "loại khách": "customer_group", "hạng khách": "customer_group", "phân loại khách": "customer_group",
+    "kiểu khách": "customer_group", "loại khách": "customer_group", "loại khách hàng": "customer_group", "hạng khách": "customer_group", "phân loại khách": "customer_group",
     "nhóm kh": "customer_group", "đối tượng kh": "customer_type", "đối tượng khách": "customer_type",
     "người tạo": "creator", "người lập": "creator", "nguoi tao": "creator", "ca": "shift_name", "tiền mặt thu": "shift_cash", "tiền mặt ròng của ca": "shift_net", "sl": "qty",
     "tiền chi": "expense_amount", "số tiền chi": "expense_amount", "khoản chi": "expense_amount",
@@ -218,7 +218,7 @@ PLAIN_NAME_ROLES = {
     "ma phieu thu": "payment_id", "ngay gio thu": "paid_at", "so tien thu": "pay_amount",
     "ngay gio phat sinh": "ledger_at", "ton cuoi": "stock",
     "don so": "order_id", "ngay hd": "ordered_at", "gio tao don": "order_time", "trang thai giao": "status",
-    "hang hoa": "item_name", "ten hang hoa": "item_name", "barcode": "item_id", "ma h hoa": "item_id",
+    "hang hoa": "item_name", "ten hang hoa": "item_name", "barcode": "item_id", "ma vach": "item_id", "ma h hoa": "item_id",
     "s l": "qty", "sl dv co ban": "qty_base", "gia 1 dv": "unit_price", "thanh tien d": "amount",
     "giam d": "line_discount", "dv": "unit", "tien hang truoc giam": "order_gross", "tien giam": "order_discount",
     "ma khach": "customer_id", "khach hang ten": "customer_name", "ma nv ban": "staff",
@@ -275,6 +275,33 @@ def _references_column(text: str, table: str, column: str) -> bool:
     return False
 
 
+def _import_schema_roles(table: str, cols: list[str], raw: dict, conventions: dict) -> dict:
+    """Bootstrap handwritten imports only when their source schema and README agree."""
+    defined = {conventions.get(norm(f"{table}.{c}"), conventions.get(norm(c))) for c in cols}
+    if "order_id" in raw.values() or not defined & {"import_price", "import_amount"}:
+        return {}
+    hints = {}
+    for c in cols:
+        plain = _plain(c)
+        if re.fullmatch(r"(?:so|ma) phieu(?: nhap)?", plain):
+            hints[c] = "import_id"
+        elif raw[c] in ITEM_ROLES or plain in {"product", "item"}:
+            hints[c] = raw[c] if raw[c] in ITEM_ROLES else "item_name"
+        elif raw[c] == "supplier_name" or plain == "nha cung cap":
+            hints[c] = "supplier_name"
+        elif re.fullmatch(r"(?:sl|so luong) nhap", plain):
+            hints[c] = "qty"
+        elif re.fullmatch(r"(?:dvt|don vi(?: tinh)?) nhap", plain):
+            hints[c] = "import_unit"
+        elif re.fullmatch(r"ngay nhap(?: kho)?", plain):
+            hints[c] = "imported_at"
+    values = set(hints.values())
+    required = {"import_id", "supplier_name", "qty", "import_unit", "imported_at"}
+    if required <= values and values & ITEM_ROLES and list(hints.values()).count("import_id") == 1:
+        return hints
+    return {}
+
+
 def _ledger_roles(table: str, plain: dict, raw: dict, conventions: list[dict]) -> dict:
     roles, values = {}, set(raw.values())
     has_item = bool(ITEM_ROLES & values)
@@ -293,6 +320,15 @@ def _ledger_roles(table: str, plain: dict, raw: dict, conventions: list[dict]) -
             roles.update({"ngay ap dung": "price_from", new_price: "new_price", "gia cu": "old_price"})
     if "expense_amount" in values and standalone:
         roles["ngay mua"] = "expense_date"
+    if has_item and standalone and {"bang", "quy cach"} <= plain.keys() and any(
+        "he so quy doi" in strip_accents(norm(c["text"])) for c in conventions
+    ):
+        roles.update({"bang": "factor", "quy cach": "big_unit"})
+    if "pay_amount" in values and not has_item and "ma thanh toan" in plain:
+        roles["ma thanh toan"] = "payment_id"
+        for column in plain:
+            if re.fullmatch(r"ngay (?:tt|thanh toan)", column):
+                roles[column] = "paid_at"
     if has_item and "import_id" in values:
         roles["sl nhap quy doi"] = "qty_base"
     if has_item and standalone and "ban theo don" in plain and any(
@@ -314,20 +350,22 @@ def uses_sales_ordinal_notes(readme: dict, roles: dict) -> bool:
             and any("ghi chu ghi so thu tu don o so ban" in text for text in conventions))
 
 
-def _descs(readme: dict, file: str | None) -> dict[str, str]:
-    # sheet-less sections win; a column described only under a sheet still counts
+def _descs(readme: dict, file: str | None, sheet: str | None = None) -> dict[str, str]:
     def matches(template):
         pattern = re.sub(r"<[^>]+>", r"\\d+", re.escape(template))
         return file is not None and re.fullmatch(pattern, file) is not None
 
-    cols = [c for c in readme["columns"] if c["file"] == file or matches(c["file"])]
+    cols = [c for c in readme["columns"] if (c["file"] == file or matches(c["file"]))
+            and (sheet is None or c["sheet"] is None or norm(c["sheet"]) == norm(sheet))]
     out: dict[str, str] = {}
-    for c in sorted(cols, key=lambda c: (c["file"] != file, c["sheet"] is not None)):
+    # A known worksheet wins over file-wide defaults; legacy sources without sheet identity retain their fallback.
+    for c in sorted(cols, key=lambda c: (c["file"] != file, c["sheet"] is None if sheet else c["sheet"] is not None)):
         out.setdefault(norm(c["column"]), norm(c["description"]))
     return out
 
 
-def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, str]) -> dict[str, dict[str, str]]:
+def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, str],
+                 sheets: dict[str, str] | None = None) -> dict[str, dict[str, str]]:
     conv = conv_pairs(readme["conventions"])
     order_heads = {norm(m[1]) for c in readme["conventions"]
                    for m in re.finditer(r"các dòng cùng \*\*([^*]+)\*\* là một đơn", c["text"].lower())}
@@ -336,16 +374,17 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
     result = {}
     for table, cols in tables.items():
         identity = identities.get(sources.get(table), {})
-        descs = _descs(readme, identity.get("declared") or sources.get(table))
+        descs = _descs(readme, identity.get("declared") or sources.get(table), (sheets or {}).get(table))
         by_desc = {c: desc_role(descs.get(norm(c))) for c in cols}
         by_name = {c: (c if c in ROLES else NAME_ROLES.get(norm(c)) or PLAIN_NAME_ROLES.get(_plain(c))) for c in cols}
-        has_imp = "import_id" in {by_desc[c] or by_name[c] for c in cols}
+        by_import = _import_schema_roles(table, cols, {c: by_desc[c] or by_name[c] for c in cols}, conv)
+        has_imp = "import_id" in {by_desc[c] or by_import.get(c) or by_name[c] for c in cols}
         raw = {}
         for c in cols:
             cv = conv.get(norm(f"{table}.{c}"), conv.get(norm(c)))
             if cv in CONV_NEEDS_IMPORT_ID and not has_imp:
                 cv = None
-            raw[c] = by_desc[c] or cv or by_name[c]
+            raw[c] = by_desc[c] or cv or by_import.get(c) or by_name[c]
         plain = {_plain(c): c for c in cols}
         for key, role in _ledger_roles(table, plain, raw, readme["conventions"]).items():
             if key in plain:
@@ -361,6 +400,10 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
             contextual = {"gia thu":"tradein", "tru vao stt so ban":"order_id", "imei":"incoming_imei"}
         elif {"ngay nhan", "imei"} <= plain.keys() and "bao hanh" in conventions:
             contextual = {"ngay nhan":"warranty_received_at", "imei":"imei"}
+            if "may" in plain and any("dong may" in strip_accents(norm(c["text"]))
+                                      and _references_column(c["text"], table, plain["may"])
+                                      for c in readme["conventions"]):
+                contextual["may"] = "model_line"
         for key, role in contextual.items():
             if key in plain: raw[plain[key]] = role
         # Short handwritten sales headers are meaningful together, not in unrelated side books.
@@ -376,6 +419,13 @@ def column_roles(readme: dict, tables: dict[str, list[str]], sources: dict[str, 
         elif ITEM_ROLES & set(raw.values()) and not has_imp:
             for c in cols:
                 raw[c] = raw[c] or {"ghi tat": "alias_names", "loai": "item_group"}.get(_plain(c))
+        # In a standalone staff roster, the generic name belongs to the staff code.
+        if not set(raw.values()) & {"order_id", "ordered_at", "customer_id", "item_id", "item_name", "qty", "amount"}:
+            codes = [c for c in cols if raw[c] == "staff_id" or
+                     raw[c] == "staff" and _plain(c) in {"ma nhan vien", "ma nv"}]
+            names = [c for c in cols if raw[c] == "name"]
+            if len(codes) == len(names) == 1:
+                raw[codes[0]], raw[names[0]] = "staff_id", "staff"
         kind = "item" if ITEM_ROLES & set(raw.values()) else "other"
         generic = {**GENERIC[kind], **IMPORT_GENERIC} if has_imp else GENERIC[kind]
         roles = {}
@@ -397,3 +447,8 @@ def table_sources(meta: dict) -> dict[str, str]:
         src = re.sub(r"^\d+ files unioned \(column _source\):\s*", "", t.get("source") or "")
         out[t["name"]] = src.split(",")[0].strip()
     return out
+
+
+def table_sheets(meta: dict) -> dict[str, str]:
+    return {t["name"]: t["sheet"] for t in meta["tables"] if t.get("sheet")
+            and not re.fullmatch(r"\d+ sheets unioned, column _sheet", t["sheet"])}

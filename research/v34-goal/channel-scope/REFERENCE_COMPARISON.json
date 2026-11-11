@@ -1,0 +1,34 @@
+{
+  "scope": "Independent source results pinned before comparison to verified V26 reference values",
+  "raw_receipt": "research/v34-goal/channel-scope/RAW_COUNTER_SHARE.json",
+  "raw_receipt_sha256": "ce5acf7bfb91efc38b36bb61582d109954be9c9e99614a45bf1a889e71b172f5",
+  "reference_comparison_source": "research/v26-goal/full-public-v26/independent-score.json",
+  "reference_comparison_source_sha256": "8a147e9e4c4f3275f5e81a86dcb684b740fdaa404d988f274f4e64e90b2bc141",
+  "exact_matches": 3,
+  "comparison": [
+    {
+      "id": "q_4e3c77d294d3",
+      "business": "dev_006",
+      "raw_percent": "89.26",
+      "reference_percent": "89.26",
+      "exact_match": true
+    },
+    {
+      "id": "q_6bf3c6b59786",
+      "business": "dev_008",
+      "raw_percent": "89.94",
+      "reference_percent": "89.94",
+      "exact_match": true
+    },
+    {
+      "id": "q_ba2c318fc2be",
+      "business": "dev_013",
+      "raw_percent": "58.72",
+      "reference_percent": "58.72",
+      "exact_match": true,
+      "physical_row_percent": "58.75",
+      "physical_row_exact_match": false
+    }
+  ],
+  "new_inference_or_scoring_performed": false
+}

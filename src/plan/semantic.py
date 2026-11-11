@@ -15,14 +15,15 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from src.agent.canonical import map_status, parse_number
+from src.agent.canonical import map_status, parse_number, parse_whole_vnd
 from src.agent.data_layer import connect_ro, load_meta
 from src.evaluator import normalize_string
 from src.normalizer.vn_text import strip_accents
 from src.plan.readme import parse_readme
-from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sources, uses_sales_ordinal_notes
+from src.plan.compound_items import expand_compound_lines
+from src.plan.roles import ORDER_LEVEL, column_roles, norm, table_sheets, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 25
+SEM_VERSION = 34
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -30,7 +31,6 @@ NEG_QTY = "số lượng âm"
 # total words only as the whole name: "Công tắc", "Tông đơ" are goods
 JUNK_LINE = re.compile(r"(voucher|dung \d+ diem|phi ship|phi giao|giam gia|ghi chu)\b|(tong cong|tong tien|cong tien|tong|cong|total)$")
 PHONE_TAIL = re.compile(r"\s*(?:[-–]\s*[\d\s.+]{6,}|\(?\+?\d[\d\s.\-]{7,}\d\)?)\s*$")
-FACTOR_CELL = re.compile(r"\s*1\s+(.+?)\s*=\s*(\d[\d.,]*)\s+(.+?)\s*")
 QTY_CELL = re.compile(r"\s*(-?\d+(?:[.,]\d+)*)\s*(\D.*?)?\s*")
 SOURCE_DATE_ROLES = {"paid_at", "imported_at", "delivery_date", "due_date", "instalment_paid_at", "first_due_date",
                      "price_from", "expense_date", "warranty_received_at", "returned_at", "expiry", "registered_at",
@@ -38,6 +38,7 @@ SOURCE_DATE_ROLES = {"paid_at", "imported_at", "delivery_date", "due_date", "ins
 DATE_ROLES = SOURCE_DATE_ROLES | {"ordered_at", "order_time", "created_at", "ledger_at"}
 NUM_ROLES = {"qty", "qty_base", "unit_price", "amount", "line_discount", "order_gross", "order_total", "factor", "cost", "paid",
              "debt_left", "debt_days", "upfront", "initial_debt", "term_count", "monthly_amount", "due_day", "instalment_pay_amount", "pay_amount", "import_price", "import_amount", "import_total", "stock"}
+DEBT_MONEY_ROLES = {"order_total", "paid", "debt_left", "upfront", "initial_debt", "monthly_amount", "instalment_pay_amount", "pay_amount"}
 IMPORT_SLIP = ["imported_at", "supplier_id", "supplier_name", "import_status", "import_total"]
 IMPORT_CANCELLED = re.compile(r"\bhuy\b|cancel")
 ITEM = {"item_id", "item_name"}
@@ -58,9 +59,12 @@ CARD_ROLES = {
     ("status", "column"): "status_raw",
 }
 LINE_MATH_MIN, LINE_MATH_SHARE, ORDER_SUM_SHARE = 20, 0.97, 0.99
+UNIT_MEASURES = {"qty", "import_qty", "stock", "stock_big", "stock_value", "unit_price", "price_effect",
+                 "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}
 _ORDER = [("order_id", "VARCHAR"), ("d", "DATE"), ("hour", "INTEGER"), ("status", "VARCHAR"), ("counted", "BOOLEAN"),
           ("walk_in", "BOOLEAN"), ("ckey", "VARCHAR"), ("customer_group", "VARCHAR"), ("channel", "VARCHAR")]
 from src.plan.semantic_relations import RELATION_SCHEMA, build_relations
+from src.plan.delivery_quantity import SCHEMA as DELIVERY_SCHEMA
 from src.plan.staff_identity import StaffIdentity
 
 SCHEMA = {
@@ -70,7 +74,8 @@ SCHEMA = {
     "lines": _ORDER + [("pmc", "VARCHAR"), ("staff", "VARCHAR"), ("tbl", "VARCHAR"), ("ik", "VARCHAR"), ("item_name", "VARCHAR"),
                        ("i_group", "VARCHAR"), ("i_base_unit", "VARCHAR"), ("qty", "DOUBLE"), ("qty_base", "DOUBLE"),
                        ("unit", "VARCHAR"), ("unit_price", "DOUBLE"), ("amount", "DOUBLE"), ("service", "BOOLEAN"),
-                       ("cost", "DOUBLE"), ("base_cost", "DOUBLE")],
+                       ("cost", "DOUBLE"), ("base_cost", "DOUBLE"), ("source_line", "VARCHAR"),
+                       ("component_index", "INTEGER"), ("source_item_name", "VARCHAR")],
     "item_labels": [("ik", "VARCHAR"), ("label", "VARCHAR")],
     "cust_labels": [("ckey", "VARCHAR"), ("label", "VARCHAR")],
     "deliveries": [("order_id", "VARCHAR"), ("batch_id", "VARCHAR"), ("d", "DATE")],
@@ -89,6 +94,7 @@ SCHEMA = {
 }
 
 SCHEMA.update(RELATION_SCHEMA)
+SCHEMA.update(DELIVERY_SCHEMA)
 
 @dataclass
 class Semantic:
@@ -203,7 +209,13 @@ def _series(df: pd.DataFrame, col: str, role: str) -> pd.Series:
     if role == "rx":
         return df[col].map(lambda v: None if pd.isna(v) else v)
     if role in NUM_ROLES:
-        return pd.to_numeric(df[f"{col}__num" if f"{col}__num" in df else col], errors="coerce")
+        numeric = pd.to_numeric(df[f"{col}__num" if f"{col}__num" in df else col], errors="coerce")
+        if role in DEBT_MONEY_ROLES:
+            # Canonical __num may contain float multiplication noise. The raw
+            # source column also retains explicitly filled continuation facts.
+            whole = pd.to_numeric(_umap(df[col], parse_whole_vnd), errors="coerce")
+            numeric = numeric.where(whole.isna(), whole)
+        return numeric
     return _umap(df[col], _text)
 
 
@@ -300,6 +312,91 @@ def _kinds(roles: dict, rows: dict) -> dict:
 def _source_error(source, family, error, measures=(), fields=()):
     return {"source": source, "family": family, "roles": [], "measures": sorted(measures),
             "fields": sorted(fields), "critical": False, "error": str(error)}
+
+
+def _note_debt(note, total):
+    """Read an explicit remaining/advance/full-payment fact, never infer a receipt."""
+    text = " ".join(strip_accents(str(note)).lower().split())
+    if not np.isfinite(total) or total < 0:
+        raise ValueError("debt note requires a valid order total")
+    clauses = [c.strip(" .!:") for c in re.split(r"[;,]", text) if c.strip()]
+    if clauses and re.fullmatch(r"(?:khach )?(?:da )?(?:tra (?:du|het)(?: roi)?|(?:ck|chuyen khoan) du roi)", clauses[-1]):
+        return 0.0
+    token = r"(-?\d[\d.,]*(?:\s*(?:tr\d{0,3}|nghin|ngan|k|dong|d))?)(?!\w)"
+
+    def affirmative(match):
+        if re.search(r"\b(?:khong|chua)(?:\s+\w+){0,2}\s*$", text[:match.start()]):
+            raise ValueError("negated amount in debt note")
+
+    def amounts(prefix):
+        values = []
+        for match in re.finditer(prefix + r"\s+" + token, text):
+            affirmative(match)
+            raw = re.sub(r"\b(?:nghin|ngan)\b", "k", match[1].rstrip(".,"))
+            parsed = parse_number(raw)
+            if parsed is None or parsed[1] is not None or not np.isfinite(parsed[0]):
+                raise ValueError("invalid amount in debt note")
+            whole = parse_whole_vnd(raw)
+            values.append(parsed[0] if whole is None else whole)
+        return values
+
+    remaining = amounts(r"\b(?:con thieu|thieu lai|ghi so|ghi no|no)")
+    for match in re.finditer(r"\bno ca don\b", text):
+        affirmative(match)
+        remaining.append(total)
+    remaining += [total - paid for paid in amounts(r"\b(?:dua|tra) truoc")]
+    if not remaining:
+        raise ValueError("debt note has no explicit remaining or advance amount")
+    if any(not np.isclose(value, remaining[0], rtol=0, atol=1e-6) for value in remaining):
+        raise ValueError("conflicting amounts in debt note")
+    value = remaining[0]
+    if not 0 <= value <= total:
+        raise ValueError("debt note amount is outside the order total")
+    return value
+
+
+def _note_debt_snapshots(frames, roles, readme, orders):
+    """Only a named README note contract can supply end-of-data debt state."""
+    errors, values, sources = [], {}, []
+    eligible = orders.loc[orders["debt"].eq(True) & orders["status"].ne("cancelled") & ~orders["market"]].set_index("order_id")
+    for table, frame in frames.items():
+        note_column = next((c for c, role in roles[table].items() if role == "note"), None)
+        if note_column is None:
+            continue
+        contracts = [c for c in readme.get("conventions", [])
+                     if fold(note_column) in {fold(a or b) for a, b in re.findall(r"\*\*([^*]+)\*\*|`([^`]+)`", c["text"])}
+                     and re.search(r"\b(?:no|con thieu)\b", fold((c.get("title") or "") + " " + c["text"]))
+                     and "tinh den het ngay cuoi du lieu" in fold(c["text"])]
+        if not contracts:
+            continue
+        sources.append(table)
+        try:
+            if not readme.get("data_end"):
+                raise ValueError("debt note snapshot has no declared data-end date")
+            if not {"order_id", "note"} <= set(frame):
+                raise ValueError("debt note snapshot requires an order and note")
+            for oid, group in frame.loc[frame["order_id"].isin(eligible.index)].groupby("order_id"):
+                total = pd.to_numeric(eligible.at[oid, "order_total"], errors="coerce")
+                notes = group["note"].dropna().unique()
+                if not len(notes):
+                    raise ValueError(f"missing debt note for order {oid}")
+                for note in notes:
+                    value = _note_debt(note, total)
+                    recorded = eligible.at[oid, "debt_left"]
+                    if pd.notna(recorded) and not np.isclose(recorded, value, rtol=0, atol=1e-6):
+                        raise ValueError(f"conflicting recorded debt and note for order {oid}")
+                    if oid in values and not np.isclose(values[oid], value, rtol=0, atol=1e-6):
+                        raise ValueError(f"conflicting debt notes for order {oid}")
+                    values[oid] = value
+        except (TypeError, ValueError) as exc:
+            errors.append(_source_error(table, "debt_notes", exc, {"debt_left", "debt_age"}))
+    missing = set(eligible.index[eligible["debt_left"].isna()]) - set(values)
+    if sources and missing and not errors:
+        errors.append(_source_error(",".join(sources), "debt_notes", f"{len(missing)} orders missing debt-note snapshot",
+                                    {"debt_left", "debt_age"}))
+    derived = orders["order_id"].map(values)
+    orders["debt_left"] = orders["debt_left"].where(orders["debt_left"].notna(), derived)
+    return errors
 
 
 def _payments(src: _Source, tables: list, roles: dict, *, readme=None, order_ids=None) -> tuple:
@@ -594,7 +691,7 @@ def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
         grp = grp + "|" + df["_sheet"].astype(str)
     if not real:  # not written per order: every row is one sale, identical rows included (rulebook §8)
         L["order_id"] = [f"{t}|{i}" for i in L.index]
-        return L
+        return expand_compound_lines(L, readme, used, t)
     L["order_id"] = L["order_id"].where(L["order_id"].notna(), L["order_id"].groupby(grp).ffill())
     L = L[L["order_id"].notna()]
     grp = grp.loc[L.index]
@@ -610,7 +707,7 @@ def _lines(src: _Source, t: str, troles: dict, readme: dict) -> pd.DataFrame:
     for r in lvl + ["order_id"]:
         if r in used and used[r] in raw:
             raw[used[r]] = L[r].astype(str)
-    return L[~raw.astype(str).duplicated()]
+    return expand_compound_lines(L[~raw.astype(str).duplicated()], readme, used, t)
 
 
 def _first(df: pd.DataFrame, cols: list) -> pd.DataFrame:
@@ -673,8 +770,6 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
 
     for u in readme["unit_conversions"]:
         k = ("nm", fold(u["item"]))
-        if u.get("factor"):
-            cat["fac"].setdefault((k, fold(u["big_unit"])), float(u["factor"]))
         put("base", [k], fold(u["base_unit"]))
         put("base_label", [k], u["base_unit"])
         edges.setdefault(k, []).append((fold(u["big_unit"]), fold(u["base_unit"]), u["factor"]))
@@ -732,19 +827,45 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
             if pd.notna(row.get("cost")):
                 put("cost", keys, float(row["cost"]))
             f, big = row.get("factor_raw"), row.get("big_unit")
-            m = FACTOR_CELL.fullmatch(f) if isinstance(f, str) else None
-            if m:
-                big, f = big or m[1], m[2]
-                put("base", keys, fold(m[3]))
-                put("base_label", keys, m[3])
-            f = pd.to_numeric(str(f).replace(",", ""), errors="coerce") if f is not None else np.nan
-            if big and not np.isnan(f):
+            if isinstance(f, str) and "=" in f:
+                from src.plan.unit_graph import parse_conversion_cell
+                try:
+                    conversions = parse_conversion_cell(f)
+                except ValueError as exc:
+                    cat["attribute_errors"].append(_source_error(t, "units", exc, UNIT_MEASURES))
+                    continue
+                for key in keys:
+                    if key[1] is None or key[0] == "nm" and len(name_codes.get(key[1], ())) > 1:
+                        continue
+                    if row.get("base_unit"):
+                        declared_bases.setdefault(key, set()).add(fold(row["base_unit"]))
+                    edges.setdefault(key, []).extend((fold(a), fold(b), factor) for a, b, factor in conversions)
+                continue
+            target = row.get("base_unit")
+            if big and pd.notna(f):
+                from src.plan.unit_graph import parse_factor_cell
+                try:
+                    f, explicit_target = parse_factor_cell(f)
+                    target = explicit_target or target
+                    if explicit_target and row.get("base_unit"):
+                        for key in keys:
+                            if key[1] is not None: declared_bases.setdefault(key, set()).add(fold(row["base_unit"]))
+                except ValueError as exc:
+                    cat["attribute_errors"].append(_source_error(t, "units", exc, UNIT_MEASURES))
+                    continue
                 for k in keys:
                     if k[1] is not None:
-                        cat["fac"].setdefault((k, fold(big)), float(f))
-                        base_unit = m[3] if m else row.get("base_unit")
-                        if base_unit and not (k[0] == "nm" and len(name_codes.get(k[1], ())) > 1):
-                            edges.setdefault(k, []).append((fold(big), fold(base_unit), float(f)))
+                        if k[0] == "nm" and len(name_codes.get(k[1], ())) > 1:
+                            continue
+                        if target:
+                            edges.setdefault(k, []).append((fold(big), fold(target), float(f)))
+                        elif not target:
+                            factor_key = (k, fold(big))
+                            existing = cat["fac"].get(factor_key)
+                            if existing is not None and not np.isclose(existing, f, rtol=1e-9, atol=0):
+                                cat["attribute_errors"].append(_source_error(t, "units", f"conflicting conversion for {factor_key}", UNIT_MEASURES))
+                            else:
+                                cat["fac"][factor_key] = float(f)
     for alias, targets in cat["alias_targets"].items():
         targets.update(n for n in canonical_names if fold(n) == alias)
     cat["ambiguous_aliases"] = {alias for alias, names in cat["alias_targets"].items() if len({fold(n) for n in names}) > 1}
@@ -772,27 +893,77 @@ def _catalog(src: _Source, tables: list, roles: dict, readme: dict) -> dict:
     factors = cat["fac"]
     merged = {(k, u): f for (k, u), f in factors.items() if canonical_key(k) == k}
     for (k, u), f in factors.items():
-        merged.setdefault((canonical_key(k), u), f)
+        target = (canonical_key(k), u)
+        if target in merged and not np.isclose(merged[target], f, rtol=1e-9, atol=0):
+            cat["attribute_errors"].append(_source_error("catalogue aliases", "units", f"conflicting conversion for {target}", UNIT_MEASURES))
+        else:
+            merged[target] = f
     cat["fac"] = merged
     from src.plan.unit_graph import conversion_factors
     canonical_edges = {}
     for key, values in edges.items(): canonical_edges.setdefault(canonical_key(key), []).extend(values)
+    canonical_bases = {}
+    for key, bases in declared_bases.items():
+        key = canonical_key(key)
+        if key[0] == "nm" and len(name_codes.get(key[1], ())) > 1:
+            continue
+        canonical_bases.setdefault(key, set()).update(bases)
+    for key, bases in canonical_bases.items():
+        if len(bases) != 1:
+            cat["attribute_errors"].append(_source_error("catalogue units", "units", f"conflicting declared base units for {key}", UNIT_MEASURES))
+            cat["base"].pop(key, None)
+            cat["base_label"].pop(key, None)
+        else:
+            cat["base"][key] = cat["base_label"][key] = next(iter(bases))
     for key, values in canonical_edges.items():
         try:
             terminals = {b for _, b, _ in values} - {a for a, _, _ in values}
-            bases = declared_bases.get(key) or terminals
+            bases = canonical_bases.get(key) or terminals
             if len(bases) != 1:
-                # A cyclic graph can still have one explicit source base.
-                base = cat["base"].get(key)
-                if not base: raise ValueError("conversion graph has no unique base unit")
-            else: base = next(iter(bases))
+                raise ValueError("conversion graph has no unique base unit")
+            base = next(iter(bases))
             factors = conversion_factors(values, base)
+            units = {unit for a, b, _ in values for unit in (a, b)}
+            if units - factors.keys():
+                raise ValueError(f"conversion graph has units disconnected from base {base}")
+            if any((key, unit) in cat["fac"] and not np.isclose(cat["fac"][(key, unit)], factor, rtol=1e-9, atol=0)
+                   for unit, factor in factors.items()):
+                raise ValueError(f"conflicting direct and chained conversion for {key}")
             cat["base"][key] = base
             cat["base_label"][key] = base
             for unit, factor in factors.items(): cat["fac"][(key,unit)] = factor
         except ValueError as exc:
-            cat["attribute_errors"].append(_source_error("unit conversions", "units", exc,
-                {"qty", "import_qty", "stock", "stock_big", "stock_value", "unit_price", "price_effect", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}))
+            cat["attribute_errors"].append(_source_error("unit conversions", "units", exc, UNIT_MEASURES))
+    # Handwritten books have names; a unique recorded catalogue code/name pair
+    # carries its code-keyed attributes and conversion factors into those books.
+    names_by_code, codes_by_name = {}, {}
+    for name, codes in name_codes.items():
+        target = canonical_key(("nm", name))
+        codes_by_name.setdefault(target, set()).update(codes)
+        if len(codes) == 1:
+            names_by_code.setdefault(next(iter(codes)), set()).add(target)
+    for key, values in list(cat["attributes"].items()):
+        if key[0] != "id":
+            continue
+        for target in names_by_code.get(key[1], ()):
+            if len(codes_by_name[target]) != 1:
+                continue
+            named = cat["attributes"].setdefault(target, {})
+            for field, value in values.items():
+                if named.get(field) is not None and value is not None and _attribute_key(named[field]) != _attribute_key(value):
+                    cat["attribute_errors"].append(_source_error(",".join(tables), "catalogue", f"conflicting {field} for {target}", fields={field}))
+                elif named.get(field) is None:
+                    named[field] = value
+    for (key, unit), factor in list(cat["fac"].items()):
+        if key[0] != "id":
+            continue
+        for target in names_by_code.get(key[1], ()):
+            existing = cat["fac"].get((target, unit))
+            if existing is not None and not np.isclose(existing, factor, rtol=1e-9, atol=0):
+                cat["attribute_errors"].append(_source_error(",".join(tables), "units", f"conflicting catalogue conversion for {target}, {unit}",
+                                                            UNIT_MEASURES))
+            else:
+                cat["fac"][(target, unit)] = factor
     return cat
 
 
@@ -1032,6 +1203,9 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     else:
         O["debt"] = None
     O["market"] = _umap(O["channel"], lambda v: bool(MARKET.search(fold(v)))).eq(True)
+    note_frames = {t: L for t in kinds["lines"]}
+    note_frames.update({t: H for t in kinds["header"]})
+    note_errors = _note_debt_snapshots(note_frames, roles, readme, O)
     cust_labels = dict(cust_names.get("customer_name", {})) if coded_c else {}
     if coded_c or named:
         for k, v in _mode(O["ckey"], _key(col("customer_name"), _cn)).items():
@@ -1054,7 +1228,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             L["amount"] = L["qty"] * L["unit_price"] - disc if {"qty", "unit_price"} <= set(L) else np.nan
         L, item_labels = _items(L, cat, coded_i)
     line_cols = ["order_id", "ik", "item_name", "i_group", "i_base_unit", "qty", "qty_base", "unit", "unit_price", "amount",
-                 "service", "line_discount", "cost", "base_cost"]
+                 "service", "line_discount", "cost", "base_cost", "source_line", "component_index", "source_item_name"]
     order_cols = ["order_id", "d", "hour", "status", "counted", "walk_in", "ckey", "customer_group", "channel", "pmc", "staff", "tbl"]
     lines = L.reindex(columns=line_cols).merge(O[order_cols], on="order_id", how="left")
     for c in ("counted", "walk_in"):
@@ -1073,6 +1247,11 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     deliveries, delivery_checks, delivery_recorded, delivery_bad = _deliveries(src, roles)
     relation_catalog = {**cat, **{field: {("id", row["ik"]): row[field] for row in attributes.to_dict("records") if pd.notna(row[field])} for field in ("brand", "model_line")}}
     relations = build_relations(src, roles, readme, O, lines, item_labels, coded_i, relation_catalog, staff_identity=staff_identity)
+    from src.plan.delivery_quantity import build_delivery_quantity
+    delivery_frames, delivery_capability = build_delivery_quantity(src, roles, readme, O, lines, item_labels, cat)
+    relations.frames.update(delivery_frames)
+    if delivery_capability['status'] != 'absent':
+        relations.capabilities['delivery_lines'] = delivery_capability
     repayment = relations.frames["instalment_payments"]
     if len(repayment):
         # Separate books without shared receipt identity cannot prove equal events are duplicates.
@@ -1093,7 +1272,7 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
             "relations": relations.frames, "capabilities": relations.capabilities, "relation_checks": relations.checks,
             "payments_recorded": payments_recorded,
             "staff_aliases": staff_identity.profile(),
-            "source_errors": pay_errors + term_errors + cat["attribute_errors"],
+            "source_errors": pay_errors + term_errors + note_errors + cat["attribute_errors"],
             "rx_complement": bool(readme.get("files") and any("rx" in roles[t].values() for t in kinds["catalog"]) and not any("rx" in e["fields"] for e in cat["attribute_errors"])),
             "size_basis": "catalogue" if "size" in cat["attribute_fields"] else "cafe_suffix" if any(re.search(r"\bca phe\b|\btra sua\b", fold(v)) for v in item_labels.values()) else None,
             "imports": imp, "unit_factors": factors, "imports_unreadable": imp_bad,
@@ -1151,7 +1330,7 @@ def write_tables(path: Path, orders: pd.DataFrame, lines: pd.DataFrame, item_lab
               "item_cost": pd.DataFrame() if item_cost is None else item_cost,
               "item_attributes": pd.DataFrame() if item_attributes is None else item_attributes,
               "order_terms": pd.DataFrame() if order_terms is None else order_terms}
-    frames.update({name: (relations or {}).get(name, pd.DataFrame()) for name in RELATION_SCHEMA})
+    frames.update({name: (relations or {}).get(name, pd.DataFrame()) for name in (*RELATION_SCHEMA, *DELIVERY_SCHEMA)})
     con = duckdb.connect(str(tmp))
     try:
         for name, df in frames.items():
@@ -1183,6 +1362,8 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("customer_count")
     if one("SELECT count(qty_base) FROM lines"):
         measures.add("qty")
+        if not no_items:
+            measures.add("avg_unit_revenue")
     if one("SELECT count(unit_price) FROM lines") and not no_items:
         measures.add("unit_price")
     if (delivery_recorded or one("SELECT count(*) FROM deliveries")) and not deliveries_unreadable:
@@ -1191,6 +1372,8 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
         measures.add("gross_profit")
     total, paid, left, debt, pays = con.execute("SELECT count(order_total), count(paid), count(debt_left), count(debt), "
                                                 "(SELECT count(*) FROM payments) FROM orders").fetchone()
+    if total:
+        measures.add("avg_customer_pays")
     if left or total and (pays or paid or payments_recorded):
         measures |= {"debt_left", "debt_age"}
     if debt and (pays or payments_recorded):
@@ -1319,10 +1502,11 @@ def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
         measures, fields = set(), set()
         families = []
         for candidate, evidence, dependencies in (
+            ("member_registrations", {"registered_at"}, {"new_members"}),
             ("deliveries", {"delivery_date", "delivery_batch"}, {"delivery_batches", "delivery_orders"}),
             ("expenses", {"expense_amount", "expense_month", "expense_date"}, {"net_profit"}),
             ("invoice_extras", {"extra_kind", "ship_fee", "voucher_amount", "points_amount"}, {"ship_total", "voucher_total", "points_total"}),
-            ("warranty_events", {"warranty_received_at"}, {"warranty_events", "warranty_rate"}),
+            ("warranty_events", {"warranty_received_at"}, {"warranty_events", "warranty_rate", "warrantied_devices"}),
             ("tradeins", {"tradein", "incoming_imei"}, {"tradein_total", "customer_pays"}),
             ("price_history", {"price_from", "new_price", "old_price"}, {"price_change_date", "price_effect"}),
             ("lots", {"lot_id", "expiry", "returned_at"}, {"expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}),
@@ -1333,6 +1517,7 @@ def _missing_source_errors(readme: dict, unmatched: list[str]) -> list[dict]:
             ("terms", {"due_date", "debt_days"}, set()),
             ("obligations", {"upfront", "initial_debt", "term_count", "instalment_paid_at", "instalment_pay_amount"},
              {"debt_left", "debt_age", "debt_added", "debt_collected", "instalments_due", "instalments_left", "instalments_overdue", "overdue_customers"}),
+            ("instalment_schedules", {"upfront", "term_count", "monthly_amount", "due_day"}, {"instalments_matured"}),
             ("stock", {"stock", "ledger_at"}, {"stock", "stock_big", "stock_value"}),
         ):
             if r & evidence:
@@ -1391,7 +1576,7 @@ def build_semantic(biz: str, db_path: Path, readme_text: str, out_dir: Path, llm
     meta = load_meta(db_path)
     src = _Source(db_path, meta)
     try:
-        roles = column_roles(readme, src.raw, table_sources(meta))
+        roles = column_roles(readme, src.raw, table_sources(meta), sheets=table_sheets(meta))
         res = _try_build(src, readme, roles)
         if not _ok(res) and (valid_card or llm is not None):
             rec = card if valid_card and llm is None else build_metadata(biz, db_path, readme_text, llm, card_path)

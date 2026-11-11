@@ -1,0 +1,1898 @@
+{
+  "business_ids": [
+    "biz_102",
+    "biz_103",
+    "biz_105",
+    "biz_106",
+    "biz_108",
+    "biz_109",
+    "biz_111",
+    "biz_112",
+    "biz_113",
+    "biz_114",
+    "biz_116",
+    "biz_117",
+    "biz_118",
+    "biz_125",
+    "biz_126",
+    "biz_127"
+  ],
+  "candidate_dev": {
+    "frozen_artifacts": {
+      "context_fingerprints": {
+        "biz_102": {
+          "raw": [
+            8,
+            [
+              "DanhSachQuyDoi.xlsx",
+              7331,
+              "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+            ],
+            [
+              "DonHang_ChiTiet.xlsx",
+              4164123,
+              "81040a59e3cd95f9f1d02c942d7a636be4f476676e5917c15ff8529ee4bbd1f7"
+            ],
+            [
+              "README.md",
+              1562,
+              "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "DanhSachQuyDoi.xlsx",
+              7331,
+              "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+            ],
+            [
+              "DonHang_ChiTiet.xlsx",
+              4164123,
+              "81040a59e3cd95f9f1d02c942d7a636be4f476676e5917c15ff8529ee4bbd1f7"
+            ],
+            [
+              "README.md",
+              1562,
+              "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_103": {
+          "raw": [
+            8,
+            [
+              "DanhSachQuyDoi.xlsx",
+              7331,
+              "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+            ],
+            [
+              "DonHang_ChiTiet.xlsx",
+              1732323,
+              "eba63ea1f9a684e0064a18d1728d2848761db398520464177daf5fe4c11aa7e1"
+            ],
+            [
+              "README.md",
+              1239,
+              "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "DanhSachQuyDoi.xlsx",
+              7331,
+              "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+            ],
+            [
+              "DonHang_ChiTiet.xlsx",
+              1732323,
+              "eba63ea1f9a684e0064a18d1728d2848761db398520464177daf5fe4c11aa7e1"
+            ],
+            [
+              "README.md",
+              1239,
+              "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_105": {
+          "raw": [
+            8,
+            [
+              "BangGia.xlsx",
+              6795,
+              "24c3658d579cc0c5046b8e04e10c32266316a7ddce40b72a665a30d8ebe8eae7"
+            ],
+            [
+              "DanhMuc.xlsx",
+              4958,
+              "3cc9a8e184706fe4af564600aa7c5695d90e7a2b0185d7adf1446867eb5f8586"
+            ],
+            [
+              "README.md",
+              3083,
+              "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326"
+            ],
+            [
+              "SoBanHang_1.xlsx",
+              5250351,
+              "387e4151cd4dfc3dad8c7fb2c3cba91dba9403ea9c1bb15ee70e4605ecc8d335"
+            ],
+            [
+              "SoBanHang_2026.xlsx",
+              2198939,
+              "fb1fd5da18bd4128429a6f8c8c07de13ada8f75cb79b795344daf72e86f08273"
+            ],
+            [
+              "SoNhapHang.xlsx",
+              60958,
+              "f462d1bb26ef9c33b647c8b2382670dd11265bc96270baf5b75907a5959680b6"
+            ],
+            [
+              "TonKho.xlsx",
+              6067,
+              "093fa583177476dccf4cc23ff1376cc3aa493fd365049632e2b5404269055ef9"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "BangGia.xlsx",
+              6795,
+              "24c3658d579cc0c5046b8e04e10c32266316a7ddce40b72a665a30d8ebe8eae7"
+            ],
+            [
+              "DanhMuc.xlsx",
+              4958,
+              "3cc9a8e184706fe4af564600aa7c5695d90e7a2b0185d7adf1446867eb5f8586"
+            ],
+            [
+              "README.md",
+              3083,
+              "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326"
+            ],
+            [
+              "SoBanHang_1.xlsx",
+              5250351,
+              "387e4151cd4dfc3dad8c7fb2c3cba91dba9403ea9c1bb15ee70e4605ecc8d335"
+            ],
+            [
+              "SoBanHang_2026.xlsx",
+              2198939,
+              "fb1fd5da18bd4128429a6f8c8c07de13ada8f75cb79b795344daf72e86f08273"
+            ],
+            [
+              "SoNhapHang.xlsx",
+              60958,
+              "f462d1bb26ef9c33b647c8b2382670dd11265bc96270baf5b75907a5959680b6"
+            ],
+            [
+              "TonKho.xlsx",
+              6067,
+              "093fa583177476dccf4cc23ff1376cc3aa493fd365049632e2b5404269055ef9"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_106": {
+          "raw": [
+            8,
+            [
+              "BaoCaoTonKho.xlsx",
+              6422,
+              "df3bd6d0acfaab22c1a69dba3ac6643d971a06776b3ca417e4bb8f3653da967d"
+            ],
+            [
+              "DanhSachChiTietNhapHang.xlsx",
+              50490,
+              "4bfa60cf0851d3102820f1dd0724cb7a3e89f6f25fdbbcdc8693bbb4c3509e12"
+            ],
+            [
+              "DanhSachDonViTinh.xlsx",
+              4941,
+              "d885d01ac84278ad12caeac6fff3a1fa68a045f1de5be84dc446371600b230ba"
+            ],
+            [
+              "DanhSachHoaDon.xlsx",
+              4490407,
+              "bdb2cd6da60abb0355072478f29f906378fccb7e4a40bb0bb436d2a8c7644cc1"
+            ],
+            [
+              "DanhSachHoaDonChiTiet_1.xlsx",
+              4855395,
+              "89f31dd5d91536fa133008ca8e0032ce0253bb61f580bb3f98f7a1d1cd277804"
+            ],
+            [
+              "DanhSachHoaDonChiTiet_2.xlsx",
+              1431527,
+              "9737a62da1e22537927005dbd8280f1a1e9f9fd0a63cf42b4da1092fdfd6dc7d"
+            ],
+            [
+              "DanhSachKhachHang.xlsx",
+              17679,
+              "e430bf5a46802d2167660d0b645d36a0afc2a7f45697958cdef0a1e9b738efc9"
+            ],
+            [
+              "DanhSachNhapHang.xlsx",
+              19054,
+              "53a6371723c69eb1cf3cb24fd188e7168532a6368f97fefa490c9fcbf35ade32"
+            ],
+            [
+              "DanhSachSanPham.xlsx",
+              9031,
+              "8118bb300d091607fa1f6f4c862aa45757a00cbbf4a9a238c2a487dd844c3025"
+            ],
+            [
+              "README.md",
+              1135,
+              "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515"
+            ],
+            [
+              "SoQuy.xlsx",
+              2621767,
+              "3b60c2a2fe0ec33ed756af91f7686cf591487be426047e0163f378a24c34a523"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "BaoCaoTonKho.xlsx",
+              6422,
+              "df3bd6d0acfaab22c1a69dba3ac6643d971a06776b3ca417e4bb8f3653da967d"
+            ],
+            [
+              "DanhSachChiTietNhapHang.xlsx",
+              50490,
+              "4bfa60cf0851d3102820f1dd0724cb7a3e89f6f25fdbbcdc8693bbb4c3509e12"
+            ],
+            [
+              "DanhSachDonViTinh.xlsx",
+              4941,
+              "d885d01ac84278ad12caeac6fff3a1fa68a045f1de5be84dc446371600b230ba"
+            ],
+            [
+              "DanhSachHoaDon.xlsx",
+              4490407,
+              "bdb2cd6da60abb0355072478f29f906378fccb7e4a40bb0bb436d2a8c7644cc1"
+            ],
+            [
+              "DanhSachHoaDonChiTiet_1.xlsx",
+              4855395,
+              "89f31dd5d91536fa133008ca8e0032ce0253bb61f580bb3f98f7a1d1cd277804"
+            ],
+            [
+              "DanhSachHoaDonChiTiet_2.xlsx",
+              1431527,
+              "9737a62da1e22537927005dbd8280f1a1e9f9fd0a63cf42b4da1092fdfd6dc7d"
+            ],
+            [
+              "DanhSachKhachHang.xlsx",
+              17679,
+              "e430bf5a46802d2167660d0b645d36a0afc2a7f45697958cdef0a1e9b738efc9"
+            ],
+            [
+              "DanhSachNhapHang.xlsx",
+              19054,
+              "53a6371723c69eb1cf3cb24fd188e7168532a6368f97fefa490c9fcbf35ade32"
+            ],
+            [
+              "DanhSachSanPham.xlsx",
+              9031,
+              "8118bb300d091607fa1f6f4c862aa45757a00cbbf4a9a238c2a487dd844c3025"
+            ],
+            [
+              "README.md",
+              1135,
+              "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515"
+            ],
+            [
+              "SoQuy.xlsx",
+              2621767,
+              "3b60c2a2fe0ec33ed756af91f7686cf591487be426047e0163f378a24c34a523"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_108": {
+          "raw": [
+            8,
+            [
+              "BaoCaoTonKho.xlsx",
+              7156,
+              "d409c65e108b55167bfaed3738eab9581589519c07589f68e3e5928a4e7625d9"
+            ],
+            [
+              "DanhSachChiTietNhapHang.xlsx",
+              70954,
+              "498f816fd4f3e16716d4ee61c4d69999499031e9ac4d055b276605b353b8fbe3"
+            ],
+            [
+              "DanhSachHoaDon.xlsx",
+              2054137,
+              "3c5b6b6b2cdbb4378654454373a800d15d5a50a1dd80063126cf894b98f9a26b"
+            ],
+            [
+              "DanhSachHoaDonChiTiet.xlsx",
+              3945077,
+              "33492fdea8d49a72e5da58f9f0bfa13cc2bbb352003937cf85956d094e6dd425"
+            ],
+            [
+              "DanhSachKhachHang.xlsx",
+              26957,
+              "ee65181e469011c92e0d67d6fddff4459474be7388f7682e3a341a4f66ae4973"
+            ],
+            [
+              "DanhSachNhapHang.xlsx",
+              18728,
+              "0082cdcd48c648f642c69e838dd6b3f91d588ef5c99fb208a697d32d45a8f591"
+            ],
+            [
+              "DanhSachSanPham.xlsx",
+              8709,
+              "41aa5f6d4cb612aca857294d4263f4bd071f80715d14134e14038fd54f6bbf21"
+            ],
+            [
+              "README.md",
+              7086,
+              "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "BaoCaoTonKho.xlsx",
+              7156,
+              "d409c65e108b55167bfaed3738eab9581589519c07589f68e3e5928a4e7625d9"
+            ],
+            [
+              "DanhSachChiTietNhapHang.xlsx",
+              70954,
+              "498f816fd4f3e16716d4ee61c4d69999499031e9ac4d055b276605b353b8fbe3"
+            ],
+            [
+              "DanhSachHoaDon.xlsx",
+              2054137,
+              "3c5b6b6b2cdbb4378654454373a800d15d5a50a1dd80063126cf894b98f9a26b"
+            ],
+            [
+              "DanhSachHoaDonChiTiet.xlsx",
+              3945077,
+              "33492fdea8d49a72e5da58f9f0bfa13cc2bbb352003937cf85956d094e6dd425"
+            ],
+            [
+              "DanhSachKhachHang.xlsx",
+              26957,
+              "ee65181e469011c92e0d67d6fddff4459474be7388f7682e3a341a4f66ae4973"
+            ],
+            [
+              "DanhSachNhapHang.xlsx",
+              18728,
+              "0082cdcd48c648f642c69e838dd6b3f91d588ef5c99fb208a697d32d45a8f591"
+            ],
+            [
+              "DanhSachSanPham.xlsx",
+              8709,
+              "41aa5f6d4cb612aca857294d4263f4bd071f80715d14134e14038fd54f6bbf21"
+            ],
+            [
+              "README.md",
+              7086,
+              "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_109": {
+          "raw": [
+            8,
+            [
+              "DanhSachHoaDonChiTiet.xlsx",
+              4680160,
+              "5e12fc47c74736c4ffeedaebac162816686e9c190117dc1e05109b76024468b9"
+            ],
+            [
+              "DuLieuBanHang.xlsx",
+              3611239,
+              "36e462b86a18cfdd30c49dfe52367d5f49d08f92966039442d2b08f81001f600"
+            ],
+            [
+              "README.md",
+              1100,
+              "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "DanhSachHoaDonChiTiet.xlsx",
+              4680160,
+              "5e12fc47c74736c4ffeedaebac162816686e9c190117dc1e05109b76024468b9"
+            ],
+            [
+              "DuLieuBanHang.xlsx",
+              3611239,
+              "36e462b86a18cfdd30c49dfe52367d5f49d08f92966039442d2b08f81001f600"
+            ],
+            [
+              "README.md",
+              1100,
+              "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_111": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              2033,
+              "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8"
+            ],
+            [
+              "chi_tiet_don.csv",
+              4262790,
+              "977218d1b3d0b1a3eb9188d305275ab973fc4f3a9ae294e1b81c6de37d82ac1b"
+            ],
+            [
+              "don_hang.csv",
+              4148992,
+              "18bca47e5ea21f43664ed7d69e3b6f1dc3c1e25b7b54f9052098777c22214a1e"
+            ],
+            [
+              "khach_hang.csv",
+              23670,
+              "d1b27ea42ee453059e9560f382bc2147b37a9146c88e864b0bc50a58c56c12d7"
+            ],
+            [
+              "san_pham.csv",
+              4027,
+              "bc64ea41056fe880858a34d09a46693237428b5c19b37e04a148c79226fccea9"
+            ],
+            [
+              "thanh_toan.csv",
+              3519305,
+              "5eb1967401e520dadb633af4ae82c26629d3fde54e74729a7c09bfc3c1b0af51"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              2033,
+              "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8"
+            ],
+            [
+              "chi_tiet_don.csv",
+              4262790,
+              "977218d1b3d0b1a3eb9188d305275ab973fc4f3a9ae294e1b81c6de37d82ac1b"
+            ],
+            [
+              "don_hang.csv",
+              4148992,
+              "18bca47e5ea21f43664ed7d69e3b6f1dc3c1e25b7b54f9052098777c22214a1e"
+            ],
+            [
+              "khach_hang.csv",
+              23670,
+              "d1b27ea42ee453059e9560f382bc2147b37a9146c88e864b0bc50a58c56c12d7"
+            ],
+            [
+              "san_pham.csv",
+              4027,
+              "bc64ea41056fe880858a34d09a46693237428b5c19b37e04a148c79226fccea9"
+            ],
+            [
+              "thanh_toan.csv",
+              3519305,
+              "5eb1967401e520dadb633af4ae82c26629d3fde54e74729a7c09bfc3c1b0af51"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_112": {
+          "raw": [
+            8,
+            [
+              "Danh sách hàng hóa.xlsx",
+              7759,
+              "6f68e3121a8f3d8fc1de521527c9ca2f01fde91c4d6f7af8c2f0b9e0a9648de9"
+            ],
+            [
+              "README.md",
+              1726,
+              "358a56a6030c5ec3ae1507c1f771d66d61c08c3521fcbbe32df58f343d9d5878"
+            ],
+            [
+              "So_chi_tiet_ban_hang_1.xlsx",
+              3723763,
+              "0aaba15ef31bb48c48cb34280d80844819d631692c26e4e20af2430421523c06"
+            ],
+            [
+              "So_chi_tiet_ban_hang_2026.xlsx",
+              567451,
+              "547c093995c1709e72c7afbf010a817720a00b4168a4df1992f246cf6466bdd1"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "Danh sách hàng hóa.xlsx",
+              7759,
+              "6f68e3121a8f3d8fc1de521527c9ca2f01fde91c4d6f7af8c2f0b9e0a9648de9"
+            ],
+            [
+              "README.md",
+              1726,
+              "358a56a6030c5ec3ae1507c1f771d66d61c08c3521fcbbe32df58f343d9d5878"
+            ],
+            [
+              "So_chi_tiet_ban_hang_1.xlsx",
+              3723763,
+              "0aaba15ef31bb48c48cb34280d80844819d631692c26e4e20af2430421523c06"
+            ],
+            [
+              "So_chi_tiet_ban_hang_2026.xlsx",
+              567451,
+              "547c093995c1709e72c7afbf010a817720a00b4168a4df1992f246cf6466bdd1"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_113": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              1330,
+              "b4049fceb2bc428c311fceb768e68fd448739cb58136f682f591b6f7ca1e894c"
+            ],
+            [
+              "SoBanHang.xlsx",
+              1261484,
+              "187ca4ebbe8a453b0f679303d25713d10aed087db742c271462a011a6307257d"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              1330,
+              "b4049fceb2bc428c311fceb768e68fd448739cb58136f682f591b6f7ca1e894c"
+            ],
+            [
+              "SoBanHang.xlsx",
+              1261484,
+              "187ca4ebbe8a453b0f679303d25713d10aed087db742c271462a011a6307257d"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_114": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              1286,
+              "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03"
+            ],
+            [
+              "ban_hang.csv",
+              2672061,
+              "1f99dfcf691eb2ee1b250871f3a7b4fb0e0374e81b557099b338f928fff06db3"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              1286,
+              "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03"
+            ],
+            [
+              "ban_hang.csv",
+              2672061,
+              "1f99dfcf691eb2ee1b250871f3a7b4fb0e0374e81b557099b338f928fff06db3"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_116": {
+          "raw": [
+            8,
+            [
+              "Bao_cao_ban_hang.xlsx",
+              3467387,
+              "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227"
+            ],
+            [
+              "README.md",
+              3348,
+              "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "Bao_cao_ban_hang.xlsx",
+              3467387,
+              "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227"
+            ],
+            [
+              "README.md",
+              3348,
+              "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_117": {
+          "raw": [
+            8,
+            [
+              "BangGia.xlsx",
+              7933,
+              "b2b124b20abde7a53dabc177973958b72cd171bd1678400fcddd048c057c0fb5"
+            ],
+            [
+              "DanhMuc.xlsx",
+              5419,
+              "83ccf3e364c3680f706c33c3d87b6fc099ff5766cb08fd2b88cc95d96a828c2d"
+            ],
+            [
+              "README.md",
+              3721,
+              "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26"
+            ],
+            [
+              "SoBanHang.xlsx",
+              2057708,
+              "56212e51338d57c82dbca1685fdefc5a2cecfbdf2f3ae1750adfa7f2c2b2f2d9"
+            ],
+            [
+              "SoGiaoHang.xlsx",
+              1105555,
+              "be376b68d6bc845f46cd7f9dd9740b1021f7f03ba32181127b98e783072bdddd"
+            ],
+            [
+              "SoHanNo.xlsx",
+              50319,
+              "f6738ec0b1b3ae512a73b3e7323c9d68d7c1e4853c69d3c96c987139cb240fa5"
+            ],
+            [
+              "SoNhapHang.xlsx",
+              62646,
+              "3075b73996e748da0ae7f258211715c2eaa0f61e3ba6005bdcb9fa7b6691e50e"
+            ],
+            [
+              "TonKho.xlsx",
+              6986,
+              "4240a49832a6ae6a53c01d03f1e667361d4f1f493f785a1500561fad707d3ada"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "BangGia.xlsx",
+              7933,
+              "b2b124b20abde7a53dabc177973958b72cd171bd1678400fcddd048c057c0fb5"
+            ],
+            [
+              "DanhMuc.xlsx",
+              5419,
+              "83ccf3e364c3680f706c33c3d87b6fc099ff5766cb08fd2b88cc95d96a828c2d"
+            ],
+            [
+              "README.md",
+              3721,
+              "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26"
+            ],
+            [
+              "SoBanHang.xlsx",
+              2057708,
+              "56212e51338d57c82dbca1685fdefc5a2cecfbdf2f3ae1750adfa7f2c2b2f2d9"
+            ],
+            [
+              "SoGiaoHang.xlsx",
+              1105555,
+              "be376b68d6bc845f46cd7f9dd9740b1021f7f03ba32181127b98e783072bdddd"
+            ],
+            [
+              "SoHanNo.xlsx",
+              50319,
+              "f6738ec0b1b3ae512a73b3e7323c9d68d7c1e4853c69d3c96c987139cb240fa5"
+            ],
+            [
+              "SoNhapHang.xlsx",
+              62646,
+              "3075b73996e748da0ae7f258211715c2eaa0f61e3ba6005bdcb9fa7b6691e50e"
+            ],
+            [
+              "TonKho.xlsx",
+              6986,
+              "4240a49832a6ae6a53c01d03f1e667361d4f1f493f785a1500561fad707d3ada"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_118": {
+          "raw": [
+            8,
+            [
+              "Bảng kê phiếu giao hàng.xlsx",
+              1543852,
+              "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef"
+            ],
+            [
+              "Chi tiết công nợ theo hạn.xlsx",
+              79885,
+              "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992"
+            ],
+            [
+              "Danh sách hàng hóa.xlsx",
+              8303,
+              "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20"
+            ],
+            [
+              "README.md",
+              3065,
+              "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371"
+            ],
+            [
+              "So_chi_tiet_ban_hang.xlsx",
+              2405611,
+              "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "Bảng kê phiếu giao hàng.xlsx",
+              1543852,
+              "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef"
+            ],
+            [
+              "Chi tiết công nợ theo hạn.xlsx",
+              79885,
+              "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992"
+            ],
+            [
+              "Danh sách hàng hóa.xlsx",
+              8303,
+              "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20"
+            ],
+            [
+              "README.md",
+              3065,
+              "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371"
+            ],
+            [
+              "So_chi_tiet_ban_hang.xlsx",
+              2405611,
+              "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_125": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              1257,
+              "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad"
+            ],
+            [
+              "ban_hang.csv",
+              8018553,
+              "02636b47a1dbac21678808fd6d1e7f65a7a353ffef377c55655cf2539524ba19"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              1257,
+              "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad"
+            ],
+            [
+              "ban_hang.csv",
+              8018553,
+              "02636b47a1dbac21678808fd6d1e7f65a7a353ffef377c55655cf2539524ba19"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_126": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              1249,
+              "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441"
+            ],
+            [
+              "SoBanHang.xlsx",
+              2497068,
+              "16fb6d1b796f12a8333f73823f08fe130649e41e7567c0c048553e7c5dbf269d"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              1249,
+              "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441"
+            ],
+            [
+              "SoBanHang.xlsx",
+              2497068,
+              "16fb6d1b796f12a8333f73823f08fe130649e41e7567c0c048553e7c5dbf269d"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        },
+        "biz_127": {
+          "raw": [
+            8,
+            [
+              "README.md",
+              2548,
+              "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+            ],
+            [
+              "chi_tiet_don.csv",
+              5805224,
+              "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+            ],
+            [
+              "don_hang.csv",
+              2221071,
+              "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+            ],
+            [
+              "khach_hang.csv",
+              17234,
+              "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+            ],
+            [
+              "san_pham.csv",
+              5533,
+              "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+            ],
+            [
+              "thanh_toan.csv",
+              1804055,
+              "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ],
+          "semantic": [
+            8,
+            [
+              "README.md",
+              2548,
+              "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+            ],
+            [
+              "chi_tiet_don.csv",
+              5805224,
+              "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+            ],
+            [
+              "don_hang.csv",
+              2221071,
+              "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+            ],
+            [
+              "khach_hang.csv",
+              17234,
+              "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+            ],
+            [
+              "san_pham.csv",
+              5533,
+              "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+            ],
+            [
+              "thanh_toan.csv",
+              1804055,
+              "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+            ],
+            [
+              "calendar.csv",
+              44048,
+              "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+            ]
+          ]
+        }
+      },
+      "fixed": {
+        "/marimo/zaic26-v26/data/train/answers.jsonl": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+        "/marimo/zaic26-v26/research/v26-goal/candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+        "/marimo/zaic26-v26/research/v26-goal/candidate_dev.py": "09bcdc340b041f1f4de6140fbda73182d5602af2b58ba1189ef18ce043c0ded4",
+        "/marimo/zaic26-v26/research/v26-goal/config-pilot/selection.json": "f1712828ff4768ca243eb303fa8b36dcb98f738fd91943526240e5f58881114e",
+        "/marimo/zaic26-v26/research/v26-goal/full_public.py": "1b4062d70041ea6f64954773d8f33d0ad37d5f7e8744d90ba1ee9db424b6e32a",
+        "/marimo/zaic26-v26/research/v26-goal/runner_readiness.py": "8f255ff975c4e72130848803e6a2b15d1f0b471b6b4143f663a05cf5e2fc8074",
+        "/marimo/zaic26-v26/research/v26-goal/source-freeze.json": "cb8c7ac9b8cb615fe4b3b40265065b11aaad94090154d1f01ac28f92cf98c2f5",
+        "/marimo/zaic26-v26/src/plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3"
+      },
+      "prepared": {
+        "db/biz_102.duckdb": "e4b1bb2b1b7c1202b6bebcea8c7e9c22e4394f1908ec869722d39d8dafb63eb6",
+        "db/biz_102.meta.json": "2fddae0515118023abf5ac8d1665bf9686a98028d49d2246d2cb0ba0c28a5114",
+        "db/biz_103.duckdb": "a9c1a5a87840c6f119b76ee2125365b6140f389defb9454ca0741c6b0506a881",
+        "db/biz_103.meta.json": "3107a6e1c905332cc85288a7dfc6762c35aa9c8482404b76aa09fd4c8fe89e77",
+        "db/biz_105.duckdb": "62fcf8c936f09293289b7f5a00ea5fa9c6bef17c468115579014f37bc4dfc01f",
+        "db/biz_105.meta.json": "144c0448a387bc10c8d3d38a2f26a6018e080cc42b3e1863065f8c275c7947e1",
+        "db/biz_106.duckdb": "11b73f00987642dc0a068b320f16fd5934be34bdbe5d94044ef14fb56b1a3857",
+        "db/biz_106.meta.json": "e1d251f38cb02f65e577995dc61c64d5d64baeedab6ff66752c9a98398777e1d",
+        "db/biz_107.duckdb": "68bf93b101e975777fb75c5c3603458d4b1add4b9cc21475ff0a960de30b8299",
+        "db/biz_107.meta.json": "658192e3d287c7fed78e20523eca1816e4bf4b197adb95dbc20654d83a62018e",
+        "db/biz_108.duckdb": "8d6f32854d74e86adfeeb486532fdad3935c0e192eaa972cf30782c756d00690",
+        "db/biz_108.meta.json": "3f0edd3b00b8f8b04674327d5a595178c9936b9704a7e3fc77a740b569f64e2b",
+        "db/biz_109.duckdb": "944f0cff0ca2a2ffb1e9f035b7b139a1e1550b4f95d57efd22169f72891d9799",
+        "db/biz_109.meta.json": "7400f391a44bc6488f67e3b1d8bbe009fb09204652dfb5a860aa9baff103a8e0",
+        "db/biz_110.duckdb": "e5bf21e53e862e2280da225e1332b6d78baa6e8bd07e53d9bb8726a161c82347",
+        "db/biz_110.meta.json": "d1dec7c386f0f78f1ff960d7502ad3705fefee09d0b8bb2c29c026e6baf9568c",
+        "db/biz_111.duckdb": "5fa7def883ca120130c8764635735e70ca661ea32ac35e289001f744c7f643ac",
+        "db/biz_111.meta.json": "b2e41d0a42dc0739e420b3b7693b1622e1b4c09a42e72785ac3bf4ae10a164b3",
+        "db/biz_112.duckdb": "4368635a07465f6cd45d343cb51d2e3c088b9dabe302a2afb844731e874a5a47",
+        "db/biz_112.meta.json": "074b7e3a8b99960f0bc7a3c065e2c806e945725ed222745af7385818928e8f60",
+        "db/biz_113.duckdb": "175caa313400757899960adcf2ecb4471a79f59f70f230adb6919d197b7b3fa3",
+        "db/biz_113.meta.json": "675180100143d219dfdf625852ffb642e0a7da0c462a2301d08a57959c26c0e3",
+        "db/biz_114.duckdb": "1cd76d0021a2800f668200e533b7d774ab05dd3b9f71478baeae7a59eb66ec4c",
+        "db/biz_114.meta.json": "d95997b2e37055830a32902aab3ffacba162272a15ed070e71845330fec01624",
+        "db/biz_116.duckdb": "0ed572b60b7af43af84beeab16b7de81791355b17b0be3f6d14983bc6ffacb4e",
+        "db/biz_116.meta.json": "a04a3d468a1377d2fd05ea97f3df7d1b0d019933c603847302cc753d5595cbe2",
+        "db/biz_117.duckdb": "5990d164e022ed32fa60a702bf1149af14a21df000f092d56939ee48a54a2664",
+        "db/biz_117.meta.json": "9d50494e48a6ec97541f6fbe37fbdc67653d0c2c5b106e95d021cc747a88315e",
+        "db/biz_118.duckdb": "77eb0a8080cfafcf8b52c98eb7a6aac4a4399cce9624c99d511d018398c4426a",
+        "db/biz_118.meta.json": "af3fc8099ece0eb7a1cf797e0ad5141e1b0da492e457e75ba9c398a6d5d377a8",
+        "db/biz_125.duckdb": "20128ef1d36ac87cc1a4940f58fc67203a2906b757010ebac75e224ffc63ccc3",
+        "db/biz_125.meta.json": "618c65c88859aff2a88071ad4fdb375c531bdc35cedd6b680f9fea625c4f12f6",
+        "db/biz_126.duckdb": "ad7c3b344937e06bf16352c017c556ae934d6e9c84b0c3ca8797ffafde21dba1",
+        "db/biz_126.meta.json": "90a77dcf660f274cfc02454a435a86aa1562b95e8a2055ba9dbb0aecd36aa0ed",
+        "db/biz_127.duckdb": "425d5a26083d8edf99cd246daec1d71bbe87412a713e4affac3ab91dfe7bf2e2",
+        "db/biz_127.meta.json": "fd1a5f4d82e8b343b92d1b01e7d9451fffaa15b50531e1591aaa9365f85eb4e7",
+        "db/biz_128.duckdb": "2512718010bcb0cea0bbc73065ae5f2d598c9642c9e2c22c0baa1d04bd58953e",
+        "db/biz_128.meta.json": "daf8b5a23ca29591586f7a034a2d7b01a26bd3c94b24f4b480e7aeef79e58995",
+        "db/biz_130.duckdb": "120c09198985c519dd2cd6ba76889b6a6a0456506843bae2eee6e6a88f95ada1",
+        "db/biz_130.meta.json": "637048c7901212e11c6476d710f74ba0d5e0cb6d359dca928e89f1b97edc4aff",
+        "sem/biz_102.sem.duckdb": "ed074a9aec83f914a0caf4ffae4067c4693216c7001d3e59267947c9fb09a695",
+        "sem/biz_102.semantic.json": "c041f4ce89a76fb2813f24cbc7fd4857bfaf7141d58994bb8d13c2b86cb3ada9",
+        "sem/biz_103.sem.duckdb": "13c69b4955446c5fa6a656fa56a0422a345717d1e9e07af48fd6c4530f616d0f",
+        "sem/biz_103.semantic.json": "514b8590e280b4953b93f905dec333b17b55fa81362e5aac534df455419d7f6a",
+        "sem/biz_105.sem.duckdb": "941037e0a0a2c0c224803b0832c2058aeabae686a673395c710246db2fe813c1",
+        "sem/biz_105.semantic.json": "2d843aae6701f35a12fc9510906106197bcd184b7105c86b4983b248ab7c5e3a",
+        "sem/biz_106.sem.duckdb": "90fdd7472828d7747a403623739e3eef1b67dd826cf2e706ced7b98100a1d128",
+        "sem/biz_106.semantic.json": "4b924e4ea55229a46ef7c52d165db58bfb810ccbfd3da0dc6b99369b032b3dfd",
+        "sem/biz_107.sem.duckdb": "5358e351fc4f9f7120659d1fb198061998d671cf07de364bf82b7e521d9cf0fe",
+        "sem/biz_107.semantic.json": "849de764b4c3bbe62e10fff0286565a4c933191f6647811f265f56666503c63c",
+        "sem/biz_108.sem.duckdb": "583629837540ad3d5be01c3162e426cc99e6897267c8221bd2b4c00a415a5870",
+        "sem/biz_108.semantic.json": "dbcc14a98572c82cb5256601121e6dca8eb9bbd98cf22bc1cbd7a0146da616d9",
+        "sem/biz_109.sem.duckdb": "89f3820d48d9126105109d4ccd8273ff442da379ac6eb59f2eacf2e8e1f04822",
+        "sem/biz_109.semantic.json": "a0118b327348a5dab2d6173a9fec0a354a15f63acab339a2d065b7e80683fc81",
+        "sem/biz_110.sem.duckdb": "76012cebfc596a48a8d0ce333afe0b9c53a6f16a72fa749217a6922f1edb6a28",
+        "sem/biz_110.semantic.json": "31e50d09bb509ea2c49e822c942318725cb66d825628842b61dd2d858a1956bd",
+        "sem/biz_111.sem.duckdb": "ac62d1608043d595761928ed1783645508b88603093cf6163e5d8d32af4ab2e6",
+        "sem/biz_111.semantic.json": "74c698b1ce26121762319f0ad530803c562fce4bb57e71634379ecd1c031be9d",
+        "sem/biz_112.sem.duckdb": "708b374940ebb657a4cdcefa2106ae6d7d8bd91b0d750fe6f0e97c9590feb216",
+        "sem/biz_112.semantic.json": "8a1ccf35a4b1a8aea30f299a1ce86d491bc58f298d839fb1f593464995165984",
+        "sem/biz_113.sem.duckdb": "a69b777ac4de433c05dd923a701e73783ac7ea362ccfabb30828b3931421d0ae",
+        "sem/biz_113.semantic.json": "63dfe40a8f3183bed07d3490bf5bfe3643811d9f18944b163f7fb20f227b8310",
+        "sem/biz_114.sem.duckdb": "60ab8de1689da58faf5afa32bfb0211f59aaef096526eace901bec76945a6cd4",
+        "sem/biz_114.semantic.json": "8c583b154c6fe9a7066bd1c8803b03cfca40a8ef45f5b8ecda1fcc051076ecba",
+        "sem/biz_116.sem.duckdb": "ce2438f9edae31bc52a628d2610228c23ed44ca4e0ce5786525aa74a68be1708",
+        "sem/biz_116.semantic.json": "fd3f9823168b46bba4467ec9c77479284fb4c0723c8bbdf140331f96aa5494fc",
+        "sem/biz_117.sem.duckdb": "10afaa74cca5b2944f75bc9e50ffc27c7ed5eb54cf9b4ecd9617b8783bb7f5a0",
+        "sem/biz_117.semantic.json": "112be86436624f341ef89e2376181928615f23dec6582e9c1de9bfb86e5ef97b",
+        "sem/biz_118.sem.duckdb": "401933004f0807f4467fd4883e7961edc496dc2b6c61aa85fa80d0cd777e5b26",
+        "sem/biz_118.semantic.json": "843c576598f5d1c72fc6bc77a565ed33183aa1bedda8739b226de0c610375b9f",
+        "sem/biz_125.sem.duckdb": "9dad5542822c48158ef1202b90bada55f0a1ac4b053a8873adc57ccad06df368",
+        "sem/biz_125.semantic.json": "4cac35eeeef530a63acea3f4b7d1c3dedd5afbf0a511a4a1c73ca7883779e970",
+        "sem/biz_126.sem.duckdb": "48b7b087e1e1ff9ec9be26ed1852228cedb33d1a3c8ed6d14cc2a4a0427a9b3a",
+        "sem/biz_126.semantic.json": "d495f4d2a0710034900126b9b00d2dc2d735a116ccc6c5c84b988480c34b61d7",
+        "sem/biz_127.sem.duckdb": "227966782b30b368933163beaf462baf742787f7435a0752e5287eb58a5eb770",
+        "sem/biz_127.semantic.json": "60c24b02276999746856da8b3c9f34ab78c41271fd743c6e0e48d16364fdd405",
+        "sem/biz_128.sem.duckdb": "48db9e98a98fcb03f7dbaf6f15d92700665298c8e7529198ce91c8858936a7bb",
+        "sem/biz_128.semantic.json": "8f917ed057532c4e38e041a6c3dc2f7fb0bf018d02d7cb06644899bf2d78e45e",
+        "sem/biz_130.sem.duckdb": "626323845705a541215d3adc33f826df869a22c858a36f6eab5fb830a257f3f1",
+        "sem/biz_130.semantic.json": "5bb3a7b6fe594e94ea87e69bd39eefd736129f7a5a6b7173bc46151152a56efc"
+      },
+      "prepared_root": "/marimo/zaic26-v26/local/v26-goal/dev",
+      "source": {
+        "src/__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+        "src/agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+        "src/agent/answers.py": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017",
+        "src/agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+        "src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+        "src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+        "src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+        "src/agent/loop.py": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98",
+        "src/agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+        "src/agent/question_encoder.py": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e",
+        "src/agent/runner.py": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822",
+        "src/agent/sandbox.py": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643",
+        "src/agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+        "src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+        "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+        "src/legacy/__init__.py": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f",
+        "src/legacy/baseline.py": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc",
+        "src/legacy/data_loader.py": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548",
+        "src/normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+        "src/normalizer/encoder_normalizer.py": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034",
+        "src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+        "src/normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+        "src/plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/plan/compiler.py": "20196f8f5c1bb5f07a0cd9f73f6774b93b4cdf660e695ce873a11ca81b9c3dba",
+        "src/plan/compiler_relations.py": "3447d4065ccb9bd1e9f760132ee04be36fd5a37916f7d2c0910b86fb833833f3",
+        "src/plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+        "src/plan/dsl.md": "ecc86f8aed6b2798a78136cc63358631dab665568ca91316ac1972a148018139",
+        "src/plan/engine.py": "1e4f56bc617b5a8484d95a9930d6ec8e4ad09d782dea345b0ef3f261dbf722ce",
+        "src/plan/eval.py": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602",
+        "src/plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+        "src/plan/examples.py": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+        "src/plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+        "src/plan/intent.py": "52090f981a10644f9c1f2f3aff3d881eb877ce37b7934e9ee2d6cf56213b1f0a",
+        "src/plan/json_schema.py": "b285748994db924b6c6be19cc61d41808a8351babfebeb1f602ff228c1fd6fe8",
+        "src/plan/launch.py": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a",
+        "src/plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+        "src/plan/names.py": "f8b881ffc01f6e0b921f2057eafc17386a4ff9ee67a4bab9f92ea762289565ee",
+        "src/plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+        "src/plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+        "src/plan/pipeline.py": "4195cf3416f59f74d2fbf15c88fae03c58caa45e34c0b9eb676f0b9e656e1937",
+        "src/plan/prompt.py": "d6ddbc854701a85cb8010d6b24039669ef3120f9e27b19fd4b20c8022efff6cd",
+        "src/plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+        "src/plan/roles.py": "b03cd3fd01c0cb45b19b0a976853c99d6802ec7191ffb3914038e8d40a1b37a8",
+        "src/plan/rule_hashes.json": "c6eab562110960a23f24fdff278bb1b820bee6ca7e5311ff9d5d624133deffd9",
+        "src/plan/rules.py": "d8c139caae260397723399817c261ffe7f0c46b099b87d34afb0fcdbb061f66e",
+        "src/plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+        "src/plan/schema.py": "e29355fc3a85fda4f4e61d2b38df8fd70cac427311078118c92e3020c5fd3833",
+        "src/plan/scope.py": "331158942942cae9d00a9d0fa7a6161917636d3bb79714940a3f281a40497326",
+        "src/plan/semantic.py": "cae7bc63d51c988a894fbb173047e84bf1cb73a1f12593aefee0e662e8c29095",
+        "src/plan/semantic_relations.py": "cdde6cafd5206a4358211d44d5e03662f6111ade610c2b7cfbe98b20a2663b98",
+        "src/plan/source_facts.py": "1b0fd94bf6d741b037d673f193adbac961c60e73997d9ea137a9d4475a3caae2",
+        "src/plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+        "src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+        "src/plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+        "src/plan/tool_contracts.py": "89de276b4a188a775c5b574714cafebbd5392d1f69fe88be4d4e1e1fc31edd4c",
+        "src/plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c",
+        "src/plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+      },
+      "source_inputs": {
+        "/marimo/zaic26-v26/data/train/calendar.csv": "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3",
+        "/marimo/zaic26-v26/data/train/data/biz_102/DanhSachQuyDoi.xlsx": "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e",
+        "/marimo/zaic26-v26/data/train/data/biz_102/DonHang_ChiTiet.xlsx": "81040a59e3cd95f9f1d02c942d7a636be4f476676e5917c15ff8529ee4bbd1f7",
+        "/marimo/zaic26-v26/data/train/data/biz_102/README.md": "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551",
+        "/marimo/zaic26-v26/data/train/data/biz_103/DanhSachQuyDoi.xlsx": "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e",
+        "/marimo/zaic26-v26/data/train/data/biz_103/DonHang_ChiTiet.xlsx": "eba63ea1f9a684e0064a18d1728d2848761db398520464177daf5fe4c11aa7e1",
+        "/marimo/zaic26-v26/data/train/data/biz_103/README.md": "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622",
+        "/marimo/zaic26-v26/data/train/data/biz_105/BangGia.xlsx": "24c3658d579cc0c5046b8e04e10c32266316a7ddce40b72a665a30d8ebe8eae7",
+        "/marimo/zaic26-v26/data/train/data/biz_105/DanhMuc.xlsx": "3cc9a8e184706fe4af564600aa7c5695d90e7a2b0185d7adf1446867eb5f8586",
+        "/marimo/zaic26-v26/data/train/data/biz_105/README.md": "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326",
+        "/marimo/zaic26-v26/data/train/data/biz_105/SoBanHang_1.xlsx": "387e4151cd4dfc3dad8c7fb2c3cba91dba9403ea9c1bb15ee70e4605ecc8d335",
+        "/marimo/zaic26-v26/data/train/data/biz_105/SoBanHang_2026.xlsx": "fb1fd5da18bd4128429a6f8c8c07de13ada8f75cb79b795344daf72e86f08273",
+        "/marimo/zaic26-v26/data/train/data/biz_105/SoNhapHang.xlsx": "f462d1bb26ef9c33b647c8b2382670dd11265bc96270baf5b75907a5959680b6",
+        "/marimo/zaic26-v26/data/train/data/biz_105/TonKho.xlsx": "093fa583177476dccf4cc23ff1376cc3aa493fd365049632e2b5404269055ef9",
+        "/marimo/zaic26-v26/data/train/data/biz_106/BaoCaoTonKho.xlsx": "df3bd6d0acfaab22c1a69dba3ac6643d971a06776b3ca417e4bb8f3653da967d",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachChiTietNhapHang.xlsx": "4bfa60cf0851d3102820f1dd0724cb7a3e89f6f25fdbbcdc8693bbb4c3509e12",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachDonViTinh.xlsx": "d885d01ac84278ad12caeac6fff3a1fa68a045f1de5be84dc446371600b230ba",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachHoaDon.xlsx": "bdb2cd6da60abb0355072478f29f906378fccb7e4a40bb0bb436d2a8c7644cc1",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachHoaDonChiTiet_1.xlsx": "89f31dd5d91536fa133008ca8e0032ce0253bb61f580bb3f98f7a1d1cd277804",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachHoaDonChiTiet_2.xlsx": "9737a62da1e22537927005dbd8280f1a1e9f9fd0a63cf42b4da1092fdfd6dc7d",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachKhachHang.xlsx": "e430bf5a46802d2167660d0b645d36a0afc2a7f45697958cdef0a1e9b738efc9",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachNhapHang.xlsx": "53a6371723c69eb1cf3cb24fd188e7168532a6368f97fefa490c9fcbf35ade32",
+        "/marimo/zaic26-v26/data/train/data/biz_106/DanhSachSanPham.xlsx": "8118bb300d091607fa1f6f4c862aa45757a00cbbf4a9a238c2a487dd844c3025",
+        "/marimo/zaic26-v26/data/train/data/biz_106/README.md": "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515",
+        "/marimo/zaic26-v26/data/train/data/biz_106/SoQuy.xlsx": "3b60c2a2fe0ec33ed756af91f7686cf591487be426047e0163f378a24c34a523",
+        "/marimo/zaic26-v26/data/train/data/biz_108/BaoCaoTonKho.xlsx": "d409c65e108b55167bfaed3738eab9581589519c07589f68e3e5928a4e7625d9",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachChiTietNhapHang.xlsx": "498f816fd4f3e16716d4ee61c4d69999499031e9ac4d055b276605b353b8fbe3",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachHoaDon.xlsx": "3c5b6b6b2cdbb4378654454373a800d15d5a50a1dd80063126cf894b98f9a26b",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachHoaDonChiTiet.xlsx": "33492fdea8d49a72e5da58f9f0bfa13cc2bbb352003937cf85956d094e6dd425",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachKhachHang.xlsx": "ee65181e469011c92e0d67d6fddff4459474be7388f7682e3a341a4f66ae4973",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachNhapHang.xlsx": "0082cdcd48c648f642c69e838dd6b3f91d588ef5c99fb208a697d32d45a8f591",
+        "/marimo/zaic26-v26/data/train/data/biz_108/DanhSachSanPham.xlsx": "41aa5f6d4cb612aca857294d4263f4bd071f80715d14134e14038fd54f6bbf21",
+        "/marimo/zaic26-v26/data/train/data/biz_108/README.md": "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9",
+        "/marimo/zaic26-v26/data/train/data/biz_109/DanhSachHoaDonChiTiet.xlsx": "5e12fc47c74736c4ffeedaebac162816686e9c190117dc1e05109b76024468b9",
+        "/marimo/zaic26-v26/data/train/data/biz_109/DuLieuBanHang.xlsx": "36e462b86a18cfdd30c49dfe52367d5f49d08f92966039442d2b08f81001f600",
+        "/marimo/zaic26-v26/data/train/data/biz_109/README.md": "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3",
+        "/marimo/zaic26-v26/data/train/data/biz_111/README.md": "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8",
+        "/marimo/zaic26-v26/data/train/data/biz_111/chi_tiet_don.csv": "977218d1b3d0b1a3eb9188d305275ab973fc4f3a9ae294e1b81c6de37d82ac1b",
+        "/marimo/zaic26-v26/data/train/data/biz_111/don_hang.csv": "18bca47e5ea21f43664ed7d69e3b6f1dc3c1e25b7b54f9052098777c22214a1e",
+        "/marimo/zaic26-v26/data/train/data/biz_111/khach_hang.csv": "d1b27ea42ee453059e9560f382bc2147b37a9146c88e864b0bc50a58c56c12d7",
+        "/marimo/zaic26-v26/data/train/data/biz_111/san_pham.csv": "bc64ea41056fe880858a34d09a46693237428b5c19b37e04a148c79226fccea9",
+        "/marimo/zaic26-v26/data/train/data/biz_111/thanh_toan.csv": "5eb1967401e520dadb633af4ae82c26629d3fde54e74729a7c09bfc3c1b0af51",
+        "/marimo/zaic26-v26/data/train/data/biz_112/Danh sách hàng hóa.xlsx": "6f68e3121a8f3d8fc1de521527c9ca2f01fde91c4d6f7af8c2f0b9e0a9648de9",
+        "/marimo/zaic26-v26/data/train/data/biz_112/README.md": "358a56a6030c5ec3ae1507c1f771d66d61c08c3521fcbbe32df58f343d9d5878",
+        "/marimo/zaic26-v26/data/train/data/biz_112/So_chi_tiet_ban_hang_1.xlsx": "0aaba15ef31bb48c48cb34280d80844819d631692c26e4e20af2430421523c06",
+        "/marimo/zaic26-v26/data/train/data/biz_112/So_chi_tiet_ban_hang_2026.xlsx": "547c093995c1709e72c7afbf010a817720a00b4168a4df1992f246cf6466bdd1",
+        "/marimo/zaic26-v26/data/train/data/biz_113/README.md": "b4049fceb2bc428c311fceb768e68fd448739cb58136f682f591b6f7ca1e894c",
+        "/marimo/zaic26-v26/data/train/data/biz_113/SoBanHang.xlsx": "187ca4ebbe8a453b0f679303d25713d10aed087db742c271462a011a6307257d",
+        "/marimo/zaic26-v26/data/train/data/biz_114/README.md": "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03",
+        "/marimo/zaic26-v26/data/train/data/biz_114/ban_hang.csv": "1f99dfcf691eb2ee1b250871f3a7b4fb0e0374e81b557099b338f928fff06db3",
+        "/marimo/zaic26-v26/data/train/data/biz_116/Bao_cao_ban_hang.xlsx": "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227",
+        "/marimo/zaic26-v26/data/train/data/biz_116/README.md": "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c",
+        "/marimo/zaic26-v26/data/train/data/biz_117/BangGia.xlsx": "b2b124b20abde7a53dabc177973958b72cd171bd1678400fcddd048c057c0fb5",
+        "/marimo/zaic26-v26/data/train/data/biz_117/DanhMuc.xlsx": "83ccf3e364c3680f706c33c3d87b6fc099ff5766cb08fd2b88cc95d96a828c2d",
+        "/marimo/zaic26-v26/data/train/data/biz_117/README.md": "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26",
+        "/marimo/zaic26-v26/data/train/data/biz_117/SoBanHang.xlsx": "56212e51338d57c82dbca1685fdefc5a2cecfbdf2f3ae1750adfa7f2c2b2f2d9",
+        "/marimo/zaic26-v26/data/train/data/biz_117/SoGiaoHang.xlsx": "be376b68d6bc845f46cd7f9dd9740b1021f7f03ba32181127b98e783072bdddd",
+        "/marimo/zaic26-v26/data/train/data/biz_117/SoHanNo.xlsx": "f6738ec0b1b3ae512a73b3e7323c9d68d7c1e4853c69d3c96c987139cb240fa5",
+        "/marimo/zaic26-v26/data/train/data/biz_117/SoNhapHang.xlsx": "3075b73996e748da0ae7f258211715c2eaa0f61e3ba6005bdcb9fa7b6691e50e",
+        "/marimo/zaic26-v26/data/train/data/biz_117/TonKho.xlsx": "4240a49832a6ae6a53c01d03f1e667361d4f1f493f785a1500561fad707d3ada",
+        "/marimo/zaic26-v26/data/train/data/biz_118/Bảng kê phiếu giao hàng.xlsx": "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef",
+        "/marimo/zaic26-v26/data/train/data/biz_118/Chi tiết công nợ theo hạn.xlsx": "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992",
+        "/marimo/zaic26-v26/data/train/data/biz_118/Danh sách hàng hóa.xlsx": "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20",
+        "/marimo/zaic26-v26/data/train/data/biz_118/README.md": "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371",
+        "/marimo/zaic26-v26/data/train/data/biz_118/So_chi_tiet_ban_hang.xlsx": "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861",
+        "/marimo/zaic26-v26/data/train/data/biz_125/README.md": "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad",
+        "/marimo/zaic26-v26/data/train/data/biz_125/ban_hang.csv": "02636b47a1dbac21678808fd6d1e7f65a7a353ffef377c55655cf2539524ba19",
+        "/marimo/zaic26-v26/data/train/data/biz_126/README.md": "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441",
+        "/marimo/zaic26-v26/data/train/data/biz_126/SoBanHang.xlsx": "16fb6d1b796f12a8333f73823f08fe130649e41e7567c0c048553e7c5dbf269d",
+        "/marimo/zaic26-v26/data/train/data/biz_127/README.md": "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b",
+        "/marimo/zaic26-v26/data/train/data/biz_127/chi_tiet_don.csv": "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930",
+        "/marimo/zaic26-v26/data/train/data/biz_127/don_hang.csv": "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85",
+        "/marimo/zaic26-v26/data/train/data/biz_127/khach_hang.csv": "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103",
+        "/marimo/zaic26-v26/data/train/data/biz_127/san_pham.csv": "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23",
+        "/marimo/zaic26-v26/data/train/data/biz_127/thanh_toan.csv": "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6",
+        "/marimo/zaic26-v26/data/train/rulebook.md": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113"
+      }
+    },
+    "infra_retry_passes": 2,
+    "reference_used_only_after_all_terminal": true,
+    "server_max_num_seqs_declared": 48
+  },
+  "config": {
+    "allowed_example_businesses": null,
+    "cutoff_recovery": "legacy",
+    "early_stop": true,
+    "extended_tools": true,
+    "intent_checks": true,
+    "intent_source": "deterministic",
+    "max_repairs": 2,
+    "max_tokens": 4096,
+    "n_examples": 2,
+    "n_samples": 3,
+    "repair_context": false,
+    "retrieval": "lexical",
+    "source_fact_checks": true,
+    "structured_output": true,
+    "temperature": 0.6,
+    "thinking": true,
+    "tool_docs": "compact",
+    "value_hints": false
+  },
+  "examples": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "format": 2,
+  "implementation": [
+    [
+      "__init__.py",
+      "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af"
+    ],
+    [
+      "agent/__init__.py",
+      "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97"
+    ],
+    [
+      "agent/answers.py",
+      "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017"
+    ],
+    [
+      "agent/canonical.py",
+      "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557"
+    ],
+    [
+      "agent/data_layer.py",
+      "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3"
+    ],
+    [
+      "agent/grounding.py",
+      "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22"
+    ],
+    [
+      "agent/llm.py",
+      "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a"
+    ],
+    [
+      "agent/loop.py",
+      "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98"
+    ],
+    [
+      "agent/metadata.py",
+      "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343"
+    ],
+    [
+      "agent/question_encoder.py",
+      "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e"
+    ],
+    [
+      "agent/runner.py",
+      "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822"
+    ],
+    [
+      "agent/sandbox.py",
+      "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643"
+    ],
+    [
+      "agent/sft.py",
+      "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d"
+    ],
+    [
+      "agent/source_names.py",
+      "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6"
+    ],
+    [
+      "evaluator.py",
+      "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77"
+    ],
+    [
+      "legacy/__init__.py",
+      "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f"
+    ],
+    [
+      "legacy/baseline.py",
+      "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc"
+    ],
+    [
+      "legacy/data_loader.py",
+      "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548"
+    ],
+    [
+      "normalizer/__init__.py",
+      "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c"
+    ],
+    [
+      "normalizer/encoder_normalizer.py",
+      "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034"
+    ],
+    [
+      "normalizer/fuzzy_normalizer.py",
+      "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de"
+    ],
+    [
+      "normalizer/vn_text.py",
+      "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2"
+    ],
+    [
+      "plan/__init__.py",
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    [
+      "plan/compiler.py",
+      "20196f8f5c1bb5f07a0cd9f73f6774b93b4cdf660e695ce873a11ca81b9c3dba"
+    ],
+    [
+      "plan/compiler_relations.py",
+      "3447d4065ccb9bd1e9f760132ee04be36fd5a37916f7d2c0910b86fb833833f3"
+    ],
+    [
+      "plan/compound_items.py",
+      "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf"
+    ],
+    [
+      "plan/dsl.md",
+      "ecc86f8aed6b2798a78136cc63358631dab665568ca91316ac1972a148018139"
+    ],
+    [
+      "plan/engine.py",
+      "1e4f56bc617b5a8484d95a9930d6ec8e4ad09d782dea345b0ef3f261dbf722ce"
+    ],
+    [
+      "plan/eval.py",
+      "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602"
+    ],
+    [
+      "plan/examples.jsonl",
+      "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3"
+    ],
+    [
+      "plan/examples.py",
+      "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641"
+    ],
+    [
+      "plan/experiments.py",
+      "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740"
+    ],
+    [
+      "plan/intent.py",
+      "52090f981a10644f9c1f2f3aff3d881eb877ce37b7934e9ee2d6cf56213b1f0a"
+    ],
+    [
+      "plan/json_schema.py",
+      "b285748994db924b6c6be19cc61d41808a8351babfebeb1f602ff228c1fd6fe8"
+    ],
+    [
+      "plan/launch.py",
+      "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a"
+    ],
+    [
+      "plan/model_identity.py",
+      "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443"
+    ],
+    [
+      "plan/names.py",
+      "f8b881ffc01f6e0b921f2057eafc17386a4ff9ee67a4bab9f92ea762289565ee"
+    ],
+    [
+      "plan/order_terms.py",
+      "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae"
+    ],
+    [
+      "plan/periods.py",
+      "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f"
+    ],
+    [
+      "plan/pipeline.py",
+      "4195cf3416f59f74d2fbf15c88fae03c58caa45e34c0b9eb676f0b9e656e1937"
+    ],
+    [
+      "plan/prompt.py",
+      "d6ddbc854701a85cb8010d6b24039669ef3120f9e27b19fd4b20c8022efff6cd"
+    ],
+    [
+      "plan/readme.py",
+      "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea"
+    ],
+    [
+      "plan/roles.py",
+      "b03cd3fd01c0cb45b19b0a976853c99d6802ec7191ffb3914038e8d40a1b37a8"
+    ],
+    [
+      "plan/rule_hashes.json",
+      "c6eab562110960a23f24fdff278bb1b820bee6ca7e5311ff9d5d624133deffd9"
+    ],
+    [
+      "plan/rules.py",
+      "d8c139caae260397723399817c261ffe7f0c46b099b87d34afb0fcdbb061f66e"
+    ],
+    [
+      "plan/run_identity.py",
+      "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076"
+    ],
+    [
+      "plan/schema.py",
+      "e29355fc3a85fda4f4e61d2b38df8fd70cac427311078118c92e3020c5fd3833"
+    ],
+    [
+      "plan/scope.py",
+      "331158942942cae9d00a9d0fa7a6161917636d3bb79714940a3f281a40497326"
+    ],
+    [
+      "plan/semantic.py",
+      "cae7bc63d51c988a894fbb173047e84bf1cb73a1f12593aefee0e662e8c29095"
+    ],
+    [
+      "plan/semantic_relations.py",
+      "cdde6cafd5206a4358211d44d5e03662f6111ade610c2b7cfbe98b20a2663b98"
+    ],
+    [
+      "plan/source_facts.py",
+      "1b0fd94bf6d741b037d673f193adbac961c60e73997d9ea137a9d4475a3caae2"
+    ],
+    [
+      "plan/splits.json",
+      "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110"
+    ],
+    [
+      "plan/staff_identity.py",
+      "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90"
+    ],
+    [
+      "plan/submit.py",
+      "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77"
+    ],
+    [
+      "plan/tool_contracts.py",
+      "89de276b4a188a775c5b574714cafebbd5392d1f69fe88be4d4e1e1fc31edd4c"
+    ],
+    [
+      "plan/unit_graph.py",
+      "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c"
+    ],
+    [
+      "plan/vote.py",
+      "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+    ]
+  ],
+  "model": {
+    "endpoint": "http://localhost:8000/v1",
+    "local_files": null,
+    "requested": "gemma-43c9d014b231-43c9d014b231",
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "served": {
+      "id": "gemma-43c9d014b231-43c9d014b231",
+      "parent": null,
+      "root": "google/gemma-4-12B-it"
+    },
+    "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  },
+  "questions": [
+    "3d49422ef6549bab479edf7ed61cb6bd3a7a1b2bc2972fa36c29584b6587dc42",
+    "c9a26ee09c07208253672105dee384f1e516a9397c4d1c7f4adc281fa9b31a99",
+    "50bd8c634affffde44320767b99b62e408d2653bf53d035bf0cad3f120e05597",
+    "5d35fc5934e20a64111e62d6df10ffbffe34ec84807d7301143c8a2751a808a5",
+    "3bab39edc01d20ccf7f052d2d665805cb8ccfe18f3f1ba5e2a07caf9d31d07f8",
+    "37fe87024a4aa32f9d4fd037623b0a6e64ab981b631d73654a50e265c542eaf9",
+    "32efd5eb813b4d3bb7dd54a0afac51006170c002f552336ca7ec4f991b4ec776",
+    "c407f286bd86a5119269e24de36b635f4ad3696b88d4a52ece74eba4d6dca961",
+    "f2ed26364884d399b71c2e8cb0101c36b4121fdc71dbbf45e3cd3fa7f8d25d5d",
+    "596c8cdcc664473f6fded51467b0e9e6d9c8cfed10ae551ce58c1612f3da2059",
+    "420201afcd455da0fee7dd2de729fe01f2cf437afc89cdc9563085d4914ea029",
+    "b4414a14e27fe9870ac6ec9bf6f7c35064bdc355596cd1219b8ed961e8e27843",
+    "c7f898638fe409300c08208a70c20f1764ac388b1c33c528f8152df1bfd15fc3",
+    "43e1911173a2eed04fd279f46637bc852cbd5f1000dce88c4ac567e0df5d0106",
+    "4eadfe677e6c2fd0569f135353d3a11e417cbe54479ccb4b655819d965eb1abe",
+    "da11ad4c1c28a40cb200f6b4947ac8868d41695cae8cda6f83ec9746a8c18e40",
+    "a9e3ea27febf7a91a835b326852aca90230ac27f09dfd1e60e54642c156bed5c",
+    "4da42c234e5fac4c7dc07c1e662a59efd0fcdadfc99e4cf569af6eede1e80295",
+    "a4b5d07ef05028f437a606045f0af7839cefc4dd76731f9292a91a9be696f621",
+    "b6caa9bfac092f6f15fd10542b1c881ada83b6b6ede09820fe941834fae9c4ed",
+    "64408e60972b8d3cf03c81c3d8902550bfe2ac47efc7749255d39285855ca3a7",
+    "6cb4572e0e335763972acc13df4a39bdb04878cfe702bbb30b36b0ce7742306c",
+    "676570d24b30426c20af5a5c562dbca3527c1edc2c5982cb7d057c46fbab212c",
+    "3b62049d051c726c8faed2f9454bf52b245f4a57137ff172edfcc7f78d3aa8c1",
+    "ce53afab69309080491d8b27f699f6acc0a872bebfcf250d5b367b22c2369475",
+    "daa4b63434b14376d285c5b8bf8e9881b05495788f29caa03de1c901aad8ccbd",
+    "6180b98ac6494556f18d3061e7201f6e975e3587ff91c93a53cef93a06e9083d",
+    "c02ddaccad60a92e91c4739ac4b61468cf121217754105254e77fda1a3c8225e",
+    "6535294cfcda9c790090ff9597cc1b949056a42fb9269b378700eddb0ea0acb2",
+    "924c9619709346e971aed51ea06c965884536c016e6cf2df311e1e0051e15a98",
+    "16224cab45c98aac4afff78955c080715fce9deb5ba970f49e2f2fdeb36ec952",
+    "bdcd185cf8c30801c9461493374860186b19c1321d4d7275a4f330c0fe331daf"
+  ],
+  "run_id": "5e1138c9a23817d84f6c24209a316064665205082abf43a7d33ec0b0147d473a",
+  "runtime": {
+    "MAX_MODEL_LEN": null,
+    "TENSOR_PARALLEL_SIZE": null,
+    "VLLM_ATTENTION_BACKEND": null,
+    "workers": 24
+  },
+  "source_files": [
+    [
+      "calendar.csv",
+      "c2579905e8b4eb152a4833b05f1f72de3e3d2c517b5d610d7664aeeb2d6a75b3"
+    ],
+    [
+      "data/biz_102/DanhSachQuyDoi.xlsx",
+      "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+    ],
+    [
+      "data/biz_102/DonHang_ChiTiet.xlsx",
+      "81040a59e3cd95f9f1d02c942d7a636be4f476676e5917c15ff8529ee4bbd1f7"
+    ],
+    [
+      "data/biz_102/README.md",
+      "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551"
+    ],
+    [
+      "data/biz_103/DanhSachQuyDoi.xlsx",
+      "9446644c5e207599c027e7714a06e118307568bb5d06a2f66246f6d500a6b22e"
+    ],
+    [
+      "data/biz_103/DonHang_ChiTiet.xlsx",
+      "eba63ea1f9a684e0064a18d1728d2848761db398520464177daf5fe4c11aa7e1"
+    ],
+    [
+      "data/biz_103/README.md",
+      "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622"
+    ],
+    [
+      "data/biz_105/BangGia.xlsx",
+      "24c3658d579cc0c5046b8e04e10c32266316a7ddce40b72a665a30d8ebe8eae7"
+    ],
+    [
+      "data/biz_105/DanhMuc.xlsx",
+      "3cc9a8e184706fe4af564600aa7c5695d90e7a2b0185d7adf1446867eb5f8586"
+    ],
+    [
+      "data/biz_105/README.md",
+      "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326"
+    ],
+    [
+      "data/biz_105/SoBanHang_1.xlsx",
+      "387e4151cd4dfc3dad8c7fb2c3cba91dba9403ea9c1bb15ee70e4605ecc8d335"
+    ],
+    [
+      "data/biz_105/SoBanHang_2026.xlsx",
+      "fb1fd5da18bd4128429a6f8c8c07de13ada8f75cb79b795344daf72e86f08273"
+    ],
+    [
+      "data/biz_105/SoNhapHang.xlsx",
+      "f462d1bb26ef9c33b647c8b2382670dd11265bc96270baf5b75907a5959680b6"
+    ],
+    [
+      "data/biz_105/TonKho.xlsx",
+      "093fa583177476dccf4cc23ff1376cc3aa493fd365049632e2b5404269055ef9"
+    ],
+    [
+      "data/biz_106/BaoCaoTonKho.xlsx",
+      "df3bd6d0acfaab22c1a69dba3ac6643d971a06776b3ca417e4bb8f3653da967d"
+    ],
+    [
+      "data/biz_106/DanhSachChiTietNhapHang.xlsx",
+      "4bfa60cf0851d3102820f1dd0724cb7a3e89f6f25fdbbcdc8693bbb4c3509e12"
+    ],
+    [
+      "data/biz_106/DanhSachDonViTinh.xlsx",
+      "d885d01ac84278ad12caeac6fff3a1fa68a045f1de5be84dc446371600b230ba"
+    ],
+    [
+      "data/biz_106/DanhSachHoaDon.xlsx",
+      "bdb2cd6da60abb0355072478f29f906378fccb7e4a40bb0bb436d2a8c7644cc1"
+    ],
+    [
+      "data/biz_106/DanhSachHoaDonChiTiet_1.xlsx",
+      "89f31dd5d91536fa133008ca8e0032ce0253bb61f580bb3f98f7a1d1cd277804"
+    ],
+    [
+      "data/biz_106/DanhSachHoaDonChiTiet_2.xlsx",
+      "9737a62da1e22537927005dbd8280f1a1e9f9fd0a63cf42b4da1092fdfd6dc7d"
+    ],
+    [
+      "data/biz_106/DanhSachKhachHang.xlsx",
+      "e430bf5a46802d2167660d0b645d36a0afc2a7f45697958cdef0a1e9b738efc9"
+    ],
+    [
+      "data/biz_106/DanhSachNhapHang.xlsx",
+      "53a6371723c69eb1cf3cb24fd188e7168532a6368f97fefa490c9fcbf35ade32"
+    ],
+    [
+      "data/biz_106/DanhSachSanPham.xlsx",
+      "8118bb300d091607fa1f6f4c862aa45757a00cbbf4a9a238c2a487dd844c3025"
+    ],
+    [
+      "data/biz_106/README.md",
+      "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515"
+    ],
+    [
+      "data/biz_106/SoQuy.xlsx",
+      "3b60c2a2fe0ec33ed756af91f7686cf591487be426047e0163f378a24c34a523"
+    ],
+    [
+      "data/biz_108/BaoCaoTonKho.xlsx",
+      "d409c65e108b55167bfaed3738eab9581589519c07589f68e3e5928a4e7625d9"
+    ],
+    [
+      "data/biz_108/DanhSachChiTietNhapHang.xlsx",
+      "498f816fd4f3e16716d4ee61c4d69999499031e9ac4d055b276605b353b8fbe3"
+    ],
+    [
+      "data/biz_108/DanhSachHoaDon.xlsx",
+      "3c5b6b6b2cdbb4378654454373a800d15d5a50a1dd80063126cf894b98f9a26b"
+    ],
+    [
+      "data/biz_108/DanhSachHoaDonChiTiet.xlsx",
+      "33492fdea8d49a72e5da58f9f0bfa13cc2bbb352003937cf85956d094e6dd425"
+    ],
+    [
+      "data/biz_108/DanhSachKhachHang.xlsx",
+      "ee65181e469011c92e0d67d6fddff4459474be7388f7682e3a341a4f66ae4973"
+    ],
+    [
+      "data/biz_108/DanhSachNhapHang.xlsx",
+      "0082cdcd48c648f642c69e838dd6b3f91d588ef5c99fb208a697d32d45a8f591"
+    ],
+    [
+      "data/biz_108/DanhSachSanPham.xlsx",
+      "41aa5f6d4cb612aca857294d4263f4bd071f80715d14134e14038fd54f6bbf21"
+    ],
+    [
+      "data/biz_108/README.md",
+      "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9"
+    ],
+    [
+      "data/biz_109/DanhSachHoaDonChiTiet.xlsx",
+      "5e12fc47c74736c4ffeedaebac162816686e9c190117dc1e05109b76024468b9"
+    ],
+    [
+      "data/biz_109/DuLieuBanHang.xlsx",
+      "36e462b86a18cfdd30c49dfe52367d5f49d08f92966039442d2b08f81001f600"
+    ],
+    [
+      "data/biz_109/README.md",
+      "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3"
+    ],
+    [
+      "data/biz_111/README.md",
+      "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8"
+    ],
+    [
+      "data/biz_111/chi_tiet_don.csv",
+      "977218d1b3d0b1a3eb9188d305275ab973fc4f3a9ae294e1b81c6de37d82ac1b"
+    ],
+    [
+      "data/biz_111/don_hang.csv",
+      "18bca47e5ea21f43664ed7d69e3b6f1dc3c1e25b7b54f9052098777c22214a1e"
+    ],
+    [
+      "data/biz_111/khach_hang.csv",
+      "d1b27ea42ee453059e9560f382bc2147b37a9146c88e864b0bc50a58c56c12d7"
+    ],
+    [
+      "data/biz_111/san_pham.csv",
+      "bc64ea41056fe880858a34d09a46693237428b5c19b37e04a148c79226fccea9"
+    ],
+    [
+      "data/biz_111/thanh_toan.csv",
+      "5eb1967401e520dadb633af4ae82c26629d3fde54e74729a7c09bfc3c1b0af51"
+    ],
+    [
+      "data/biz_112/Danh sách hàng hóa.xlsx",
+      "6f68e3121a8f3d8fc1de521527c9ca2f01fde91c4d6f7af8c2f0b9e0a9648de9"
+    ],
+    [
+      "data/biz_112/README.md",
+      "358a56a6030c5ec3ae1507c1f771d66d61c08c3521fcbbe32df58f343d9d5878"
+    ],
+    [
+      "data/biz_112/So_chi_tiet_ban_hang_1.xlsx",
+      "0aaba15ef31bb48c48cb34280d80844819d631692c26e4e20af2430421523c06"
+    ],
+    [
+      "data/biz_112/So_chi_tiet_ban_hang_2026.xlsx",
+      "547c093995c1709e72c7afbf010a817720a00b4168a4df1992f246cf6466bdd1"
+    ],
+    [
+      "data/biz_113/README.md",
+      "b4049fceb2bc428c311fceb768e68fd448739cb58136f682f591b6f7ca1e894c"
+    ],
+    [
+      "data/biz_113/SoBanHang.xlsx",
+      "187ca4ebbe8a453b0f679303d25713d10aed087db742c271462a011a6307257d"
+    ],
+    [
+      "data/biz_114/README.md",
+      "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03"
+    ],
+    [
+      "data/biz_114/ban_hang.csv",
+      "1f99dfcf691eb2ee1b250871f3a7b4fb0e0374e81b557099b338f928fff06db3"
+    ],
+    [
+      "data/biz_116/Bao_cao_ban_hang.xlsx",
+      "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227"
+    ],
+    [
+      "data/biz_116/README.md",
+      "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c"
+    ],
+    [
+      "data/biz_117/BangGia.xlsx",
+      "b2b124b20abde7a53dabc177973958b72cd171bd1678400fcddd048c057c0fb5"
+    ],
+    [
+      "data/biz_117/DanhMuc.xlsx",
+      "83ccf3e364c3680f706c33c3d87b6fc099ff5766cb08fd2b88cc95d96a828c2d"
+    ],
+    [
+      "data/biz_117/README.md",
+      "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26"
+    ],
+    [
+      "data/biz_117/SoBanHang.xlsx",
+      "56212e51338d57c82dbca1685fdefc5a2cecfbdf2f3ae1750adfa7f2c2b2f2d9"
+    ],
+    [
+      "data/biz_117/SoGiaoHang.xlsx",
+      "be376b68d6bc845f46cd7f9dd9740b1021f7f03ba32181127b98e783072bdddd"
+    ],
+    [
+      "data/biz_117/SoHanNo.xlsx",
+      "f6738ec0b1b3ae512a73b3e7323c9d68d7c1e4853c69d3c96c987139cb240fa5"
+    ],
+    [
+      "data/biz_117/SoNhapHang.xlsx",
+      "3075b73996e748da0ae7f258211715c2eaa0f61e3ba6005bdcb9fa7b6691e50e"
+    ],
+    [
+      "data/biz_117/TonKho.xlsx",
+      "4240a49832a6ae6a53c01d03f1e667361d4f1f493f785a1500561fad707d3ada"
+    ],
+    [
+      "data/biz_118/Bảng kê phiếu giao hàng.xlsx",
+      "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef"
+    ],
+    [
+      "data/biz_118/Chi tiết công nợ theo hạn.xlsx",
+      "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992"
+    ],
+    [
+      "data/biz_118/Danh sách hàng hóa.xlsx",
+      "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20"
+    ],
+    [
+      "data/biz_118/README.md",
+      "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371"
+    ],
+    [
+      "data/biz_118/So_chi_tiet_ban_hang.xlsx",
+      "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861"
+    ],
+    [
+      "data/biz_125/README.md",
+      "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad"
+    ],
+    [
+      "data/biz_125/ban_hang.csv",
+      "02636b47a1dbac21678808fd6d1e7f65a7a353ffef377c55655cf2539524ba19"
+    ],
+    [
+      "data/biz_126/README.md",
+      "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441"
+    ],
+    [
+      "data/biz_126/SoBanHang.xlsx",
+      "16fb6d1b796f12a8333f73823f08fe130649e41e7567c0c048553e7c5dbf269d"
+    ],
+    [
+      "data/biz_127/README.md",
+      "5870360d102d5a33b113a6a42432aad9ceac93d0c46834e380065bf4c091246b"
+    ],
+    [
+      "data/biz_127/chi_tiet_don.csv",
+      "ca26b72ad489cda8abd819f6b47d639805d58133a139a8fea55d01af74e90930"
+    ],
+    [
+      "data/biz_127/don_hang.csv",
+      "127a7df4b6a896a44c4ba363554afd096293c21651234d5de56236af332c6e85"
+    ],
+    [
+      "data/biz_127/khach_hang.csv",
+      "1dc13d72f069d503573117a6be5ce12ed5897a3c9455d9abf3def0a929b60103"
+    ],
+    [
+      "data/biz_127/san_pham.csv",
+      "2135b02feed31217230814dccfe03a5bfe1a02664e63454aa8588c255fbcce23"
+    ],
+    [
+      "data/biz_127/thanh_toan.csv",
+      "9ca965687543761de7fec83c1c1758c87f8ffbae0197fd0fe02700fe68773ec6"
+    ],
+    [
+      "rulebook.md",
+      "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113"
+    ]
+  ]
+}

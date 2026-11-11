@@ -11,18 +11,22 @@ import hashlib
 import json
 import math
 import re
+import unicodedata
 from dataclasses import dataclass
 
 import pandas as pd
 
+from src.plan.model_identity import observed_model_aliases
+
 
 RELATION_SCHEMA = {
+    'member_registrations': [('member_key', 'VARCHAR'), ('d', 'DATE')],
     'invoice_extras': [('extra_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('kind', 'VARCHAR'), ('signed_amount', 'DOUBLE')],
     'repair_tickets': [('order_id', 'VARCHAR'), ('plate', 'VARCHAR'), ('model', 'VARCHAR'), ('warranty', 'BOOLEAN')],
     'repair_jobs': [('order_id', 'VARCHAR'), ('job_key', 'VARCHAR'), ('job', 'VARCHAR')],
     'staff_rates': [('staff', 'VARCHAR'), ('commission_pct', 'DOUBLE')],
     'devices': [('device_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('imei', 'VARCHAR'), ('ik', 'VARCHAR')],
-    'warranty_events': [('event_key', 'VARCHAR'), ('d', 'DATE'), ('imei', 'VARCHAR'), ('ik', 'VARCHAR'), ('brand', 'VARCHAR'), ('model_line', 'VARCHAR')],
+    'warranty_events': [('event_key', 'VARCHAR'), ('d', 'DATE'), ('imei', 'VARCHAR'), ('ik', 'VARCHAR'), ('brand', 'VARCHAR'), ('model_line', 'VARCHAR'), ('recorded_model_line', 'VARCHAR')],
     'obligations': [('order_id', 'VARCHAR'), ('principal', 'DOUBLE'), ('initial_paid', 'DOUBLE'), ('debt_kind', 'VARCHAR'), ('origin_date', 'DATE')],
     'instalment_schedules': [('order_id', 'VARCHAR'), ('installment_no', 'INTEGER'), ('due_date', 'DATE'), ('amount', 'DOUBLE')],
     'instalment_payments': [('payment_key', 'VARCHAR'), ('order_id', 'VARCHAR'), ('d', 'DATE'), ('amount', 'DOUBLE'), ('kind', 'VARCHAR')],
@@ -137,6 +141,8 @@ def _free_warranty_contract(readme):
 def _families(roles):
     r = set(roles)
     result = []
+    if 'registered_at' in r:
+        result += ['member_registrations']
     if r & {'ship_fee', 'voucher_amount', 'points_amount', 'extra_kind'} or {'item_name', 'amount'} <= r:
         result += ['invoice_extras']
     delivery_only = bool(r & {'delivery_date', 'delivery_batch', 'driver'}) and not r & {'job', 'warranty'}
@@ -183,6 +189,12 @@ class _Builder:
         self.frames = {n: pd.DataFrame(columns=[c for c, _ in schema]) for n, schema in RELATION_SCHEMA.items()}
         self.caps, self.checks = {}, []
         self.tables = {n: [t for t, tr in roles.items() if n in _families(tr.values())] for n in RELATION_SCHEMA}
+        # Detect a plausible unbound source without assigning its columns roles.
+        for table, columns in getattr(src, 'raw', {}).items():
+            if any(re.fullmatch(r'ngay dang ky(?: thanh vien)?|registration date|registered at',
+                                _fold(str(c).replace('_', ' '))) for c in columns):
+                if table not in self.tables['member_registrations']:
+                    self.tables['member_registrations'].append(table)
         self.free_warranty = _free_warranty_contract(readme)
         self.conventions = _fold(readme.get('intro', '')) + ' ' + ' '.join(_fold(c.get('text', '')) for c in readme.get('conventions', []))
         self.lot_lookup = {}
@@ -192,6 +204,8 @@ class _Builder:
         self.shared_lot_items = {}
         self.shared_lot_keys = set()
         self.unproven_lot_costs = set()
+        self.declared_lot_costs = set()
+        self.unconverted_lot_costs = set()
         self.unique_lot_ids = bool(re.search(
             r'\b(?:lot ids? (?:do not repeat|(?:are )?unique)|'
             r'(?:ma lo|malo|so lo)(?: \([^)]*\))? (?:khong (?:lap|trung)|(?:la )?duy nhat))\b',
@@ -234,9 +248,22 @@ class _Builder:
         previous_import = {}
         sales_rows = {'item_name', 'amount'} <= set(self.roles[table].values())
         identity = self.verified_table_source(table)
-        for index, row in resolved.iterrows():
-            data = row.to_dict()
-            original = raw.loc[index]
+        # Preserve pandas' row promotion and missing-value boxing in resolved data.
+        data_rows = (row.to_dict() for _, row in resolved.iterrows())
+        provenance = [c for c in ('_source', '_sheet', '_source_row', '_row', '_row_id') if c in raw]
+        if not provenance:
+            original_rows = ({} for _ in resolved.index)
+        elif (raw.index.is_unique and raw.columns.is_unique
+              and (raw.empty or pd.api.types.is_object_dtype(raw.iloc[0].dtype))):
+            aligned = raw.reindex(index=resolved.index, columns=provenance)
+            columns = {column: aligned[column].array for column in provenance}
+            # Scalar array access retains low-precision provenance floats; both
+            # record conversion and array iteration can box them differently.
+            original_rows = ({column: values[pos] for column, values in columns.items()}
+                             for pos in range(len(aligned)))
+        else:
+            original_rows = (raw.loc[index] for index in resolved.index)
+        for index, data, original in zip(resolved.index, data_rows, original_rows, strict=True):
             source = _text(original.get('_source')) or table
             sheet = _text(original.get('_sheet')) or ''
             group = (source, sheet)
@@ -277,6 +304,65 @@ class _Builder:
             rows.append(data)
         self.cache[table] = rows
         return rows
+
+    def members(self, table, rows):
+        """An explicitly bound complete catalog, independent of transactions."""
+        from src.agent.canonical import fold as source_fold, parse_date
+        roles = self.roles[table]
+        values = list(roles.values())
+        if set(values) & {'order_id', 'ordered_at', 'item_id', 'item_name', 'qty', 'amount'}:
+            raise _Invalid('ambiguous_key', 'registration source must be a standalone customer catalog')
+        if any(values.count(role) > 1 for role in ('registered_at', 'customer_id', 'customer_name')):
+            raise _Invalid('ambiguous_key', 'registration catalog has competing identity/date columns')
+        metadata = self.table_meta.get(table, {})
+        if len(metadata.get('source_identities', [])) > 1 or len({r['_source_id'] for r in rows}) > 1:
+            raise _Invalid('ambiguous_key', 'registration source namespaces are not proven equivalent')
+        raw = self.src.data(table)
+        date_col = next(c for c, role in roles.items() if role == 'registered_at')
+        if not raw.index.is_unique:
+            raise _Invalid('ambiguous_key', 'registration source rows are not uniquely identified')
+        coded = 'customer_id' in values
+        seen_names, labels, facts = {}, {}, []
+        for row in rows:
+            original = raw.loc[row['_index']]
+            if pd.api.types.is_number(original[date_col]):
+                raise _Invalid('parse_error', 'numeric registration date has no declared epoch')
+            day = _date(row.get('registered_at'))
+            raw_day = original[date_col]
+            if isinstance(raw_day, str):
+                clock = r'(?:[ t,]+\d{1,2}:\d{2}(?::\d{2}(?:\.\d+)?)?)?'
+                whole = (r'(?:\d{4}-\d{1,2}-\d{1,2}' + clock +
+                         r'|\d{1,2}[/.-]\d{1,2}[/.-](?:\d{4}|\d{2})' + clock +
+                         r'|(?:ngay\s*)?\d{1,2}\s*(?:thg|thang)\s*\d{1,2},?\s*(?:nam\s*)?\d{4})')
+                parsed = parse_date(raw_day, allow_serial=False)
+                if not re.fullmatch(whole, source_fold(raw_day)) or parsed is None or parsed.date() != day:
+                    raise _Invalid('parse_error', 'registration date is incomplete or disagrees with its raw value')
+            elif _date(raw_day) != day:
+                raise _Invalid('parse_error', 'registration date disagrees with its typed raw value')
+            if coded:
+                code_col = next(c for c, role in roles.items() if role == 'customer_id')
+                if pd.api.types.is_bool_dtype(type(original[code_col])):
+                    raise _Invalid('parse_error', 'boolean is not a member identity code')
+            identity = _text(row.get('customer_id' if coded else 'customer_name'))
+            if not identity or (not coded and not isinstance(row.get('customer_name'), str)):
+                raise _Invalid('partial_values', 'registration member identity is missing or invalid')
+            if coded:
+                label = _text(row.get('customer_name'))
+                if label and identity in labels and labels[identity] != label:
+                    raise _Invalid('ambiguous_key', 'one member code has conflicting names')
+                if label:
+                    labels[identity] = label
+            else:
+                # Same-name people cannot be merged using accents or phone tails.
+                content = {c: None if pd.isna(v) else str(v) for c, v in original.items()
+                           if not str(c).startswith('_') and '__' not in str(c)}
+                signature = json.dumps(content, sort_keys=True, ensure_ascii=False)
+                ambiguity_key = unicodedata.normalize('NFC', identity).casefold()
+                if ambiguity_key in seen_names and seen_names[ambiguity_key] != signature:
+                    raise _Invalid('ambiguous_key', 'name-only registration identity is ambiguous')
+                seen_names[ambiguity_key] = signature
+            facts.append(dict(member_key=_key('code' if coded else 'name', identity), d=day))
+        return facts
 
     def order(self, row, table, synthetic=False):
         oid = _text(row.get('order_id'))
@@ -335,6 +421,8 @@ class _Builder:
             return
         rows = []
         try:
+            if name == 'member_registrations' and len(tables) != 1:
+                raise _Invalid('ambiguous_key', 'registration catalogs have no proven shared identity namespace')
             for table in tables:
                 self.require_roles(name, table)
                 records = self.load(table)
@@ -358,6 +446,7 @@ class _Builder:
     def require_roles(self, name, table):
         r = set(self.roles[table].values())
         required = {
+            'member_registrations': [{'registered_at'}, {'customer_id', 'customer_name'}],
             'repair_jobs': [{'job'}], 'staff_rates': [{'staff'}, {'commission_pct'}],
             'devices': [{'imei'}, {'item_id', 'item_name'}],
             'warranty_events': [{'warranty_received_at'}, {'imei'}],
@@ -396,6 +485,19 @@ class _Builder:
             self.checks.append({'name': name, 'passed': False, 'detail': str(exc)})
 
     def extras(self, table, rows):
+        if rows and 'order_id' in self.roles[table].values():
+            raw = self.src.data(table)
+            if raw.index.is_unique and raw.columns.is_unique:
+                literal = getattr(self.src, 'raw', {}).get(table, list(raw))
+                literal = [c for c in literal if c in raw and not c.startswith('_') and '__' not in c]
+                original = raw.reindex(index=[row['_index'] for row in rows], columns=literal).copy()
+                order_column = next(c for c, role in self.roles[table].items() if role == 'order_id')
+                # §8 duplicates require every literal cell, within one written
+                # invoice/source. Retain physical event keys from the first row.
+                original[order_column] = [row.get('order_id') for row in rows]
+                original['_invoice_source'] = [row['_source_id'] for row in rows]
+                original['_invoice_sheet'] = [row['_sheet'] for row in rows]
+                rows = [row for row, duplicate in zip(rows, original.duplicated(), strict=True) if not duplicate]
         facts, headers = [], {}
         for row in rows:
             kind = _fold(row.get('extra_kind'))
@@ -552,7 +654,8 @@ class _Builder:
             brand = 'Apple' if name and _fold(name).startswith('iphone') else name.split()[0] if name else None
             brand = self.cat.get('brand', {}).get(('id', ik), brand)
             model = self.cat.get('model_line', {}).get(('id', ik), model)
-            facts.append(dict(event_key=row['_row_key'], d=d, imei=imei, ik=ik, brand=brand, model_line=model))
+            facts.append(dict(event_key=row['_row_key'], d=d, imei=imei, ik=ik, brand=brand, model_line=model,
+                              recorded_model_line=_text(row.get('model_line'))))
         return facts
 
     def contract(self, table, row):
@@ -716,6 +819,11 @@ class _Builder:
         return target
 
     def lots(self, table, rows):
+        price_columns = [column for column, role in self.roles[table].items() if role == 'import_price']
+        declared_price_unit = any(re.search(
+            r'\b' + re.escape(_fold(table + '.' + column)) +
+            r' la gia nhap mot don vi theo don vi nhap cua dong\b', _fold(convention.get('text', '')))
+            for column in price_columns for convention in self.readme.get('conventions', []))
         facts = []
         for row in rows:
             lot, import_id = _text(row.get('lot_id')), _text(row.get('import_id'))
@@ -751,6 +859,13 @@ class _Builder:
                     if not row.get('_lot_source') or exc.reason != 'partial_values':
                         raise
                     unproven = True
+                    self.unconverted_lot_costs.add(key)
+            if declared_price_unit and cost is not None and row.get('_lot_source'):
+                if (_text(row.get('qty')) is None or not _text(row.get('import_unit', row.get('unit')))):
+                    raise _Invalid('partial_values', 'declared import price needs quantity and import unit')
+                if not math.isclose(_number(row['qty']) * self.factor(row, ik), qty, rel_tol=0, abs_tol=1e-8):
+                    raise _Invalid('conflicting_values', 'import quantity and converted lot quantity disagree')
+                self.declared_lot_costs.add(key)
             if cost is None and _text(row.get('import_amount')) is not None and qty:
                 cost = _number(row['import_amount']) / qty
             if unproven and cost is None:
@@ -775,11 +890,13 @@ class _Builder:
                 self.caps['lots'].update(status='error', reason='conflicting_values', detail='same unique lot has conflicting proven base costs')
                 return
             costs[row.lot_key] = row.unit_cost_base
-        # Absence may use another proven representation. An explicitly recorded
-        # price with unknown unit basis remains unknown, even if another cost exists.
+        # A table-scoped import-unit declaration prices the identical verified lot;
+        # an unlabelled duplicate price is never interpreted or compared numerically.
         for index, row in frame.iterrows():
             if row.lot_key in self.shared_lot_keys:
-                frame.at[index, 'unit_cost_base'] = None if row.lot_key in self.unproven_lot_costs else costs.get(row.lot_key)
+                unknown = (row.lot_key in self.unconverted_lot_costs or
+                           row.lot_key in self.unproven_lot_costs and row.lot_key not in self.declared_lot_costs)
+                frame.at[index, 'unit_cost_base'] = None if unknown else costs.get(row.lot_key)
 
     def allocations(self, table, rows):
         if self.caps['lots']['status'] == 'error':
@@ -1013,7 +1130,7 @@ class _Builder:
 def build_relations(src, roles, readme, orders, lines, item_labels, coded_items, catalog, *, staff_identity=None) -> RelationBuild:
     """Build fixed optional tables. Base payments/attributes/order terms belong to semantic.py."""
     b = _Builder(src, roles, readme, orders, lines, item_labels, coded_items, catalog, staff_identity)
-    for name, fn in [('invoice_extras', b.extras), ('repair_tickets', b.tickets), ('repair_jobs', b.jobs),
+    for name, fn in [('member_registrations', b.members), ('invoice_extras', b.extras), ('repair_tickets', b.tickets), ('repair_jobs', b.jobs),
                      ('staff_rates', b.rates), ('devices', b.devices), ('warranty_events', b.warranty),
                      ('obligations', b.obligations), ('instalment_schedules', b.schedules),
                      ('instalment_payments', b.repayments), ('tradeins', b.tradeins), ('lots', b.lots),
@@ -1021,13 +1138,27 @@ def build_relations(src, roles, readme, orders, lines, item_labels, coded_items,
         b.run(name, fn)
         if name == 'lots':
             b.reconcile_lot_costs()
-        keys = {'invoice_extras': ['extra_key'], 'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
+        keys = {'member_registrations': ['member_key'], 'invoice_extras': ['extra_key'], 'repair_tickets': ['order_id'], 'repair_jobs': ['order_id', 'job_key'], 'staff_rates': ['staff'],
                 'devices': ['order_id', 'imei'], 'obligations': ['order_id'], 'instalment_schedules': ['order_id', 'installment_no'],
                 'instalment_payments': ['payment_key'], 'warranty_events': ['event_key'], 'lots': ['lot_key'],
                 'lot_sales': ['allocation_key'], 'expenses': ['expense_key'], 'price_history': ['ik', 'effective_at']}.get(name)
         if keys:
             b.finalize_unique(name, keys, ignore=('device_key',) if name == 'devices' else ())
+    if b.caps['repair_tickets']['status'] in {'available', 'empty'}:
+        tickets = b.frames['repair_tickets']
+        models = tickets['model']
+        observations = tickets.loc[models.notna(), ['model', 'plate']].itertuples(index=False, name=None)
+        aliases, evidence = observed_model_aliases(observations)
+        b.frames['repair_tickets']['model'] = models.map(lambda value: aliases.get(value, value))
+        b.caps['repair_tickets']['model_aliases'] = aliases
+        b.caps['repair_tickets']['model_alias_evidence'] = evidence
     b.validate_price_chain()
+    # Receipt labels merge only formatting equivalents; retain source spelling for output.
+    from src.plan.semantic import _attribute_key, _mode
+    warranty = b.frames['warranty_events']
+    labels = warranty.recorded_model_line.dropna()
+    display = _mode(labels.map(_attribute_key), labels)
+    warranty['recorded_model_line'] = warranty.recorded_model_line.map(lambda v: display.get(_attribute_key(v)) if pd.notna(v) else None)
     b.reconcile_extras()
     b.reconcile_tradeins()
     b.declared_sources()

@@ -1,0 +1,53 @@
+{
+  "archive_sha256": "95618878394394fbba1667f50b35234b615ff00187e5e9027a1d64609c1c04d3",
+  "completed_questions": 1000,
+  "directory": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/full-public-v38",
+  "files": {
+    "attempt-records.jsonl": {
+      "bytes": 111776909,
+      "sha256": "b31fe731dca77f343962f8bcd1a0fb20d7320b1a071a07bbf90e726dac3659f2"
+    },
+    "evaluation-oracle-freeze.json": {
+      "bytes": 705,
+      "sha256": "fee1d83d6ad2875700a02936c1e5b21310520672fd78be40a714cafdf077e771"
+    },
+    "evaluation.json": {
+      "bytes": 4920,
+      "sha256": "25d628c14c130ac78adb340512e03cfeec9100080f305d2502e273bf8b5cf75d"
+    },
+    "frozen-artifacts.after.json": {
+      "bytes": 59348,
+      "sha256": "2f72ca9c0fbc634702014173b476b55b49325ca53ee508aba656a97836c28607"
+    },
+    "frozen-artifacts.before.json": {
+      "bytes": 59327,
+      "sha256": "6acf456df99ff0817fa37af2009eff53af1f1278552b0626e3e51c4b3944525d"
+    },
+    "metrics.json": {
+      "bytes": 7201,
+      "sha256": "efa33be4f2be77b61cfaec5b6f546d2a648ebee519424dd7204e4bfec1a0b425"
+    },
+    "records.jsonl": {
+      "bytes": 111776909,
+      "sha256": "dcc729a8334e02c94a1ba6a6ce17421c7bcf5960552afc43de4a50b0f7b7b699"
+    },
+    "records.run.json": {
+      "bytes": 157854,
+      "sha256": "4ff43b5f742d8638293e99960b6d0dfe1635e0d87c07586b8d0b64dacf6758a3"
+    },
+    "submission.jsonl": {
+      "bytes": 67199,
+      "sha256": "5d0b755e90b02acbc18340d140ff08082d6f36bacd86c3eed19664d950bec88c"
+    }
+  },
+  "final_snapshot": "0394ea3033044d1e95e9f72145f96763",
+  "mode": "public",
+  "pins_sha256": "f93e8358622393c7a431d88b00fd9af365281f2d0253bd3659e9f94eaf6353aa",
+  "process_state": "absent",
+  "reference_opened": false,
+  "run_id": "d3b143c52de5f39eca8dcd2b98bf4ab44401c5e6858b8b52dcbd6c608d4ee7ba",
+  "run_manifest_sha256": "4ff43b5f742d8638293e99960b6d0dfe1635e0d87c07586b8d0b64dacf6758a3",
+  "score_computed": false,
+  "status": "terminal_files_verified",
+  "verified_utc": "2026-11-11T01:29:49.910168+00:00"
+}

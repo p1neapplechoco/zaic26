@@ -17,12 +17,13 @@ from src.plan.compiler_relations import EXPIRY, PRICES, INSTALMENTS, EXTRAS
 
 MONEY = {"revenue", "avg_order_value", "gross_profit", "debt_left", "debt_added", "debt_collected", "import_total", "avg_import_price", "stock_value", "unit_price"}
 MONEY |= set(EXTRAS) | INSTALMENTS - {"overdue_customers"} | {"net_profit", "commission", "tradein_total", "customer_pays", "expiring_value"}
+MONEY |= {"avg_customer_pays", "avg_unit_revenue"}
 COUNTS = {"order_count", "status_count", "customer_count", "import_count", "delivery_batches"}
-COUNTS |= {"plate_count", "repeat_plates", "warranty_events", "expiring_lots", "expiring_items", "overdue_customers", "delivery_orders", "active_days", "customer_purchase_days"}
+COUNTS |= {"plate_count", "repeat_plates", "warranty_events", "warrantied_devices", "instalments_matured", "expiring_lots", "expiring_items", "overdue_customers", "delivery_orders", "active_days", "customer_purchase_days"}
 # state at the end of a day: no period means until today
 STATE = {"debt_left", "debt_age", "stock", "stock_big", "stock_value"}
-STATE |= INSTALMENTS | EXPIRY | PRICES
-NON_NEGATIVE = {"revenue", "avg_order_value"}
+STATE |= INSTALMENTS | EXPIRY | PRICES | {"instalments_matured"}
+NON_NEGATIVE = {"revenue", "avg_order_value", "avg_customer_pays", "avg_unit_revenue"}
 ZERO_CHECKED = {"revenue", "qty", "order_count", "gross_profit"}
 NAMED_FIELDS = {"item", "item_group", "customer", "customer_group", "staff", "channel"}
 HAVING = {"eq": lambda a, b: a == b, "gt": lambda a, b: a > b, "gte": lambda a, b: a >= b, "lt": lambda a, b: a < b,
@@ -46,6 +47,10 @@ class _Ctx:
 
 
 def _span(c: _Ctx, rng, m: str):
+    if m == "new_members":
+        # A complete catalog's registration population has no purchase span.
+        # Source availability is checked separately; SQL caps dates at as-of.
+        return
     s, e = rng
     lo, hi = c.sem.data_min, c.sem.data_end
     event_relation = {"warranty_events":"warranty_events", "price_effect":"price_history", "price_change_date":"price_history"}.get(m)
@@ -81,10 +86,15 @@ def _rng(c: _Ctx, spec: dict, period=None):
     return P.resolve(p, c.as_of, c.cal)
 
 
-def _not_null(m: str, v):
+def _not_null(m: str, v, args=None):
+    if m == 'delivered_qty' and v is not None and not Decimal(str(v)).is_finite():
+        raise ExecError('physical delivery quantity overflow: result is not finite')
     if v is None:
         if m == "qty":
-            raise ExecError("sale lines in a unit with no conversion factor to the base unit")
+            if (args or {}).get("unit"):
+                raise ExecError("qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. "
+                                "args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors.")
+            raise ExecError("selected sale lines lack proven base quantities or source-to-base conversion; do not invent a factor or change item scope")
         if m == "import_qty":
             raise ExecError("import lines in a unit with no conversion to the asked unit")
         if m == "avg_import_price":
@@ -126,8 +136,8 @@ def _raw(c: _Ctx, m: str, args: dict, where: list, rng, by):
     q = compile_value(m, args, where, rng, by, c.sem, c.names, c.as_of, trace=c.trace)
     rows = c.rows(q.sql, q.params)
     if by is None:
-        return _not_null(m, rows[0][0])
-    return {k: _not_null(m, v) for k, v in rows}
+        return _not_null(m, rows[0][0], args)
+    return {k: _not_null(m, v, args) for k, v in rows}
 
 
 def _value(c: _Ctx, spec: dict, rng, where=None):
@@ -323,7 +333,9 @@ def _compare_by(c: _Ctx, spec: dict, cmp: dict, rng):
     if kind not in {"pct_change", "diff", "share"}:
         raise ExecError(f"compare {kind} with by is not supported")
     if kind == "share" and not cmp.get("denom_where"):
-        raise ExecError("share per group needs denom_where")  # without it every group's share of itself is 100
+        raise ExecError("share per group needs denom_where; compare.share is a within-group measure ratio requiring nonempty denominator filters"
+                        + ("; for the percentage of groups meeting having, omit compare and use type=percent with pick.output=share"
+                           if spec.get("having") else ""))  # without it every group's share of itself is 100
     if (spec.get("pick") or {}).get("output") in {"count", "share"}:
         raise ExecError("pick count/share of a compared value is ambiguous")
     cur = _value(c, spec, rng)

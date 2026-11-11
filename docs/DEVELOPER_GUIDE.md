@@ -8,22 +8,37 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
 
 ---
 
-## 1. Status at a glance (2026-11-08)
+## 1. Status at a glance (2026-11-11)
 
+- V38 reached **0.900 PA** on all 1,000 public questions against the saved owner reference.
+  It produced 925 correct answers, 25 wrong answers and 50 abstentions, with zero infrastructure
+  failures. The exact source passed **3,358 tests**. See the
+  [evaluation and source release](../research/v38-goal/PUBLIC_EVALUATION.md).
+- The matching TRAIN diagnostic scored **0.78125 PA** on the fixed 32-question development
+  slice. Full TRAIN and the reserved business holdout have no fresh score for V38.
+  [TRAIN evaluation](../research/v38-goal/TRAIN_EVALUATION.md)
+
+- Latest public reference: the owner reported the double-checked submission achieved the maximum
+  public score (PA **1.00000**). All 1,000 answers are preserved in a
+  [versioned evaluation reference](../research/public-test-double-check/reference/answers.jsonl) and
+  [result receipt](../research/public-test-double-check/leaderboard-result.json).
+  This manually audited result is separate from automated pipeline scores.
 - Current pipeline: `src/plan/`, driven by `notebooks/molab_plan.py`. Gemma produces JSON; deterministic
   templates execute it against normalized DuckDB views. No model-generated SQL/Python or learned gate.
-- Best reported public score: **0.59200**, rework v3; 820 attempted and 180 abstained out of 1000.
+- Historical v3 public score: **0.59200**; 820 attempted and 180 abstained out of 1000.
   This implies 706 correct / 114 wrong, precision 86.10%, from the reported PA; public gold is unavailable.
   V3 artifacts match the local submission byte-for-byte and are pinned at Hub revision `cfa153b84bbe`.
 - V3 work repairs monthly source coverage, repeated order numbering, repair-ticket semantics,
   missing-cost handling, zero-fill and run identity; adds bounded comparison, delivery and train-price tools.
   Fresh DEV PA is **0.81339**, answered precision **98.49%**; all 118 `biz_128` questions lack current records.
   HOLDOUT aggregate PA is **0.59927**; target-hardware startup/timing remain pending.
-- Current diagnostic: dotted monthly sheets affect 237 DEV questions; filename encoding loses group and
+- Historical v3 diagnostic: dotted monthly sheets affect 237 DEV questions; filename encoding loses group and
   delivery roles. Isolated replays restore execution; fresh inference after fixes is still required.
 - Rework v4 implements the approved source fixes, complete failure validation and optional tool/planner
   treatments. [V4 configuration and experiments](REWORK_V4.md) explains the default source-only control,
-  preparation-only checks and discovery-only example pools. No fresh v4 score is available.
+  preparation-only checks and discovery-only example pools. The selected `tools` arm scored
+  **0.66100** publicly (owner reported), DEV PA **0.96784**, and aggregate HOLDOUT PA **0.81505**;
+  see [the completed v4 experiment](EXPERIMENT_LOG.md#rework-v4--completed-gpu-comparison-and-public-pa-066100-2026-11-09).
 - Read [the v3 diagnostic and priorities](REWORK_V3_DIAGNOSTIC_2026-11-08.md),
   [abstention tools and remaining views](REWORK_V3_ABSTENTION_TOOLS.md), and the
   [v4 implementation plan](superpowers/plans/2026-11-08-rework-v4.md).
@@ -72,12 +87,38 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt   # uv also wo
 
 - Always use `.venv/bin/python`; the system Python lacks pandas.
 - Data: `data/train/` (30 businesses, 3000 Q&A with `answers.jsonl`) and `data/public_test/` (14 businesses,
-  1000 questions; the local copy is missing `dev_004`). Archive URLs are in `notebooks/molab_train_infer.py`.
+  1000 questions; all 14 source directories are now restored). Public `answers.jsonl` is the saved
+  successful submission, not an organizer-released answer key. Archive URLs are in `notebooks/molab_train_infer.py`.
 - Local GPU is an RTX 3050 (4 GB): enough for the encoder and tiny-model tests, not for Gemma. Real runs happen
   on **molab** (RTX Pro 6000, 96 GB).
 - Disk is ~90% full: avoid pulling full model weights locally. `outputs/` is gitignored and holds large artifacts.
 - Use the active shell's quoting rules; the current development session uses **bash**.
   `/tmp` can be wiped on reboot, so keep scratch scripts under `outputs/` (gitignored) or `scripts/`.
+
+### Offline public reference evaluation
+
+From the repository root:
+
+```bash
+sha256sum -c research/public-test-double-check/reference/answers.sha256
+.venv/bin/python scripts/evaluate_reference.py \
+    --pred outputs/new_submission.jsonl \
+    --reference research/public-test-double-check/reference/answers.jsonl \
+    --out outputs/public-reference-comparison.json
+```
+
+The comparator reports matching, differing and abstained answers plus `PA_vs_reference`, rejects
+duplicate/unknown IDs, and makes no network request. It does not certify submission coverage or
+format: missing predictions count as abstentions. The reference contains all 1,000 question IDs in
+dataset order, with 31 source-unanswerable entries and no abstentions. It lacks official accepted
+alias/code sets, so inspect alternative valid names/codes among differences.
+
+Official dataset files are supplied locally. The versioned evaluation reference and selected
+submission files are included explicitly in Git. The checksum command verifies the committed copy.
+
+Keep these public references outside training, model examples and production retrieval.
+See [evaluation semantics](EVALUATION_METRIC.md#5-offline-public-reference) and the
+[recorded result](../research/public-test-double-check/leaderboard-result.json).
 
 ---
 
@@ -133,8 +174,9 @@ outputs/ (gitignored)     molab_runs/ (pulled HF mirror), diag/, diag_cache/, en
 ## 4. Ground rules (do not break these)
 
 1. **Split by business, never by question.** Test businesses are unseen; question-level splits overstate scores.
-2. **Never train or tune on public/private test data.** Public answers come only from leaderboard scores. Use the
-   public set for one-off checks and diagnosis, not threshold tuning.
+2. **Never train or tune on public/private test data.** The saved public answers are a manually audited,
+   successful submission. Use them for one-off offline checks and diagnosis, not training, model examples,
+   production retrieval or threshold tuning.
 3. **Raw data is never overwritten.** Cleaning adds columns (`<col>__date`, `_status`, ...) and flags rows; the
    only in-place edits are rulebook §8 fill-down (flagged `_filled`) and whitespace trimming.
 4. **Format strictness matters.** A number sent as a string, or `1` for `true`, is wrong (rulebook §9). Use

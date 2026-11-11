@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 from datetime import datetime, timedelta
+from decimal import Decimal, localcontext
 from typing import Callable, Dict, List, Optional, Tuple
 
 import pandas as pd
@@ -103,6 +104,53 @@ def parse_number(value) -> Optional[Tuple[float, Optional[str]]]:
 
 
 # ---------------------------------------------------------------------------
+def parse_whole_vnd(value) -> Optional[int]:
+    """Exact whole VND from the existing grammar, for bound debt-money roles.
+
+    Fractions, units, and integers outside DOUBLE's exact integer range are
+    left to the caller's unchanged numeric path; no amount is rounded.
+    """
+    parsed = parse_number(value)
+    if parsed is None or parsed[1] is not None:
+        return None
+    text = str(value).strip()
+    negative = text.startswith("-") or (text.startswith("(") and text.endswith(")"))
+    text = text.strip("()").lstrip("-").strip()
+    folded = fold(text)
+    with localcontext() as context:
+        # Keep the full literal precision before deciding whether it is whole.
+        context.prec = max(32, len(text) + 10)
+        match = _MILLION_RE.match(folded)
+        if match:
+            amount = Decimal(match[1].replace(",", ".")) * 1000000
+            amount += int(match[2].ljust(3, "0")) * 1000 if match[2] else 0
+        elif match := _THOUSAND_RE.match(folded):
+            amount = Decimal(match[1].replace(",", ".")) * 1000
+        else:
+            core = _CURRENCY_RE.sub("", text).strip().replace(" ", "")
+            if match := _GROUPED_RE.match(core):
+                group, decimal = match[1], match[2]
+                if decimal == group:
+                    return None
+                whole = core if not decimal else core[:core.rfind(decimal)]
+                amount = Decimal(whole.replace(group, ""))
+                if decimal:
+                    amount += Decimal("0." + match[3])
+            elif match := _PLAIN_RE.match(core):
+                if not match[1]:
+                    amount = Decimal(core)
+                else:
+                    head, tail = core.split(match[1])
+                    amount = Decimal(head + tail if len(tail) == 3 and head != "0" else head + "." + tail)
+            else:
+                return None
+        if negative:
+            amount = -amount
+        if amount != amount.to_integral_value() or abs(amount) > 2**53 - 1:
+            return None
+        return int(amount)
+
+
 # Dates
 # ---------------------------------------------------------------------------
 
@@ -202,7 +250,9 @@ def map_status(value) -> str:
     # Inspection and change-money phrases are not goods returns, including mixed-accent notes.
     t = re.sub(r"\bkiem tra\b", "kiem xem", t)
     t = re.sub(r"\btra lai tien thua\b", "tien thua", t)
-    if t == "khach tra":
+    t = re.sub(r"\b(?:khong|chua|chang)\s+(?:(?:co|mang|dem)\s+)*"
+               r"(?:tra(?:\s+lai)?|hoan(?:\s+tra)?|doi\s+tra)(?:\s+(?:hang|may))?\b", "", t)
+    if t == "khach tra" or re.search(r"\bkhach (?:mang|dem) tra\b(?!\s+(?:tien|no|gop)\b)", t):
         return "returned"
     for state, keys in STATUS_RULES:
         if any(re.search(rf"\b{re.escape(k)}\b", t) for k in keys):

@@ -7,7 +7,7 @@ import json
 import re
 from copy import deepcopy
 
-from src.plan import schema
+from src.plan import periods, schema
 from src.plan.semantic import fold
 from src.normalizer.vn_text import strip_accents
 
@@ -55,7 +55,8 @@ def _valid_value(field, value):
     if field == "output":
         return isinstance(value, dict) and isinstance(value.get("type"), str) and value["type"] in schema.TYPES - {"unsupported", "unanswerable"} \
             and ("output" not in value or isinstance(value["output"], str) and value["output"] in {"scalar", "key", "value", "table", "count", "share", "items"}) \
-            and ("k" not in value or isinstance(value["k"], int) and not isinstance(value["k"], bool) and value["k"] >= 1)
+            and ("k" not in value or value["k"] is None and value["type"] in {"table", "list"}
+                 or isinstance(value["k"], int) and not isinstance(value["k"], bool) and value["k"] >= 1)
     if field == "period":
         if isinstance(value, dict) and "period" in value:
             if set(value) - {"period", "vs"} or not _valid_value("period", value["period"]):
@@ -70,12 +71,21 @@ def _valid_value(field, value):
     return False
 
 
-def validate_evidence(question, contract, *, origin=None, profile=None, names=None):
+def validate_evidence(question, contract, *, origin=None, profile=None, names=None, as_of=None, calendar=None):
     """Discard unsupported assertions and invalid code-point spans, never guess a repair."""
     result = unknown_contract(origin or (contract.get("origin", "model") if isinstance(contract, dict) else "model"))
+    deterministic = _question_semantics(question, profile or {}, names=names) if isinstance(question, str) else unknown_contract()
+    quantity_proof = _quantity_unit_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
+    phone_proof = _phone_financial_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
+    device_proof = _sold_device_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
+    debt_proof = _debt_snapshot_count_evidence(question, names, profile or {}, as_of) if isinstance(question, str) else None
+    trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {})}
+    result["fields"].update(trusted)
     if not isinstance(contract, dict) or not isinstance(contract.get("fields"), dict):
         return result
     for field in FIELDS:
+        if field in trusted:
+            continue  # This atomic original-question proof is independent of model fields.
         entry = contract["fields"].get(field)
         if not isinstance(entry, dict) or entry.get("state") != "known" or not _valid_value(field, entry.get("value")):
             continue
@@ -112,14 +122,354 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         if not valid or not spans:
             continue
         if field == "entities" and result["origin"] == "model":
-            safe = question_evidence(question, names, profile or {})["fields"]["entities"] if names else {}
+            safe = question_evidence(question, names, profile or {}, as_of=as_of, calendar=calendar)["fields"]["entities"] if names else {}
             if safe.get("state") != "known" or any(v not in safe["value"] for v in entry["value"]):
                 continue
         result["fields"][field] = deepcopy(entry)
+        # Argument requirements are independent question facts, never imported annotations.
+        result["fields"][field].pop("required_args", None)
+        result["fields"][field].pop("exact", None)
+        result["fields"][field].pop("sold_device_scope", None)
+        result["fields"][field].pop("debt_snapshot_cutoff", None)
+        if field == "unit":
+            result["fields"][field].pop("argument", None)
+            result["fields"][field].pop("exclusive_argument", None)
+            result["fields"][field].pop("unfiltered", None)
+            safe = deterministic["fields"]["unit"]
+            if safe.get("state") == "known" and fold(str(safe.get("value"))) == fold(str(entry["value"])):
+                for key in ("argument", "exclusive_argument", "unfiltered"):
+                    if key in safe:
+                        result["fields"][field][key] = safe[key]
+        if field == "measure" and entry["value"] == "delivery_orders":
+            delivery = _delivery_order_evidence(question, names, profile or {}, as_of)
+            if delivery and delivery["measure"].get("state") == "known":
+                result["fields"][field]["required_args"] = delivery["measure"]["required_args"]
     return result
 
 
-def _question_semantics(question):
+def _amount_column_spans(question, text, profile, names):
+    """Prove one flat named-row request explicitly retains an amount column."""
+    amounts = list(re.finditer(r"\bkem(?:\s+theo)?\s+(?:so\s+)?tien\b", text))
+    if len(amounts) != 1 or question[amounts[0].start():amounts[0].end()].split()[0].lower() not in {"kèm", "kem"}:
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if names is None or not isinstance(getattr(names, "pairs", None), dict) \
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys() \
+            or not isinstance(getattr(names, "staff_aliases", None), dict) \
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ("ckeys", "pmc")) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
+        return None
+    rows = list(re.finditer(
+        r"\b(?:top|bang(?:\s+top)?|liet\s+ke(?:\s+danh\s+sach)?|(?:tra\s+ve\s+)?danh\s+sach)"
+        r"\s+(?:[1-9]\d*|cac|nhung)\s+(khach(?:\s+hang)?|mat\s+hang|san\s+pham|nhan\s+vien|tho)\b", text))
+    if len(rows) != 1 or rows[0].end() > amounts[0].start():
+        return None
+    row, amount = rows[0], amounts[0]
+    role = {"khach": "customer", "khach hang": "customer", "mat hang": "item", "san pham": "item",
+            "nhan vien": "staff", "tho": "staff"}[" ".join(row[1].split())]
+    if role not in (profile.get("fields") or []):
+        return None
+    residual = text[:row.start()] + " " * len(row[0]) + text[row.end():amount.start()] + " " * len(amount[0]) + text[amount.end():]
+    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|cung|roi|lan luot|tuong ung|moi|tung|theo|nhom|chi nhanh|phan tram|ty le|cum|ghi lai|ghi chu|chu thich|nhac den|noi den|tieu de)\b|%|[;\n]|[?.](?=\s*\S)", residual):
+        return None
+    quoted = re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question)
+    if any(q.start() < span.end() and span.start() < q.end() for q in quoted for span in (row, amount)):
+        return None
+    # Include resolvable identities outside pairs, especially declared staff
+    # aliases. Space folding must agree with source lookup without changing spans.
+    labels = {_cn(label) if role == "customer" else label for role, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases) for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and any(match.start() < span.end() and span.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", text) for span in (row, amount)):
+            return None
+    return [row, amount]
+
+
+def _top_n_output(question, text, profile, names):
+    """Prove only named-key output and a cap from one explicit top/list-N request."""
+    # Nine ASCII digits bound conversion without a dataset-specific count list.
+    rows = list(re.finditer(r"\b(top|liet\s+ke)\s+([1-9][0-9]{0,8})\s+(khach(?:\s+hang)?|mat\s+hang|san\s+pham)\b", text))
+    if len(rows) != 1 or len(re.findall(r"\b(?:top|liet\s+ke)\b", text)) != 1:
+        return None
+    row = rows[0]
+    n = int(row[2])
+    if n < 2:
+        return None
+    # A rank used as a subset/value modifier does not request the ranked keys.
+    if re.search(r"\b(?:ngoai|tru|con lai|trong|thuoc|cua|tu|dua tren|voi|dau tien|dung dau|cuoi cung|doanh thu|loi nhuan|doanh so|so|tien|no|gia tri|con so|so lieu)\b", text[:row.start()]):
+        return None
+    proof = [row]
+    role = "customer" if row[3].startswith("khach") else "item"
+    if row[1] == "top":
+        target = "ai" if role == "customer" else "nhung gi"
+        named = re.search(r"\bla " + target + r"(?:\s+(?:a|nhi|ha|ta))?\s*[?.]?\s*$", text)
+        if not named or named.start() < row.end():
+            return None
+        proof.append(named)
+    else:
+        ranking = re.compile(r"\bnhat\b").search(text, row.end())
+        if not ranking or re.search(r"\b(?:ai|nao|gi)\b", text[row.end():]):
+            return None
+        proof.append(ranking)
+    outside = list(text)
+    for span in proof:
+        outside[span.start():span.end()] = " " * len(span[0])
+    if re.search(r"\b(?:khach|mat hang|san pham|nhan vien|tho|nguoi)\b", "".join(outside)):
+        return None
+    # This complete temporal phrase is not a sequential request; no date is inferred.
+    residual = re.sub(r"\btuan\s+roi\b", lambda m: " " * len(m[0]), text)
+    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|cung|roi|lan luot|tuong ung|moi|tung|theo|nhom|chi nhanh|kem|so tien|so no|bao nhieu|bn|bnhiu|tong|trung binh|binh quan|gia tri|chi can|chi lay|bang|cot|so voi|chenh lech|phan tram|ty le|dong hang|bang nhau|cum|ghi lai|ghi chu|chu thich|nhac den|noi den|tieu de|ngoai|tru|so dien thoai|dien thoai|dia chi|email|xep hang|vi tri|cho biet|hien thi|lay)\b|\bthu\s+[0-9]+\b|\btra ve\s+(?:doanh thu|so luong|tien|gia tri|con so|so lieu)\b|%|[,;:\n]|[?.](?=\s*\S)", residual):
+        return None
+    if any(q.start() < span.end() and span.start() < q.end()
+            for q in re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question) for span in proof):
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if names is None or not isinstance(getattr(names, "pairs", None), dict) \
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys() \
+            or not isinstance(getattr(names, "staff_aliases", None), dict) \
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ("ckeys", "pmc")) \
+            or role not in (profile.get("fields") or []) or not names.pairs.get(role) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
+        return None
+    labels = {_cn(label) if field == "customer" else label for field, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases) for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and any(match.start() < span.end() and span.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", text) for span in proof):
+            return None
+    return n, proof
+
+
+def _colloquial_order_count_spans(question, text, profile, names):
+    """Bind explicit count nouns only when source identities cannot explain them."""
+    count = r"(?:bao nhieu|bnhiu|may|so(?: luong)?|tong(?: cong)?(?: so)?)"
+    matches = list(re.finditer(r"\b" + count + r"\s+(?:dh|o\s+do)\b", text))
+    if len(matches) != 1:
+        return None
+    row = matches[0]
+    # These new spellings establish no status, delivery, ratio or discourse scope.
+    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|cung|roi|lan luot|tuong ung|moi|tung|theo|nhom|huy|tra lai|dang giao|giao|van chuyen|dot|luot|trung binh|binh quan|phan tram|ty le|cum|ghi lai|ghi chu|chu thich|nhac den|noi den|tieu de|bao cao|kiem tra)\b|%|[;\n]|[?.](?![0-9])(?=\s*\S)", text):
+        return None
+    if re.search(r"\b(?:ai|nao|gi|tai sao|vi sao|ky hieu|ma so|so hieu)\b", text):
+        return None
+    if not (re.match(r"\s*(?:tinh|dem|cho biet)\b", text) or question.rstrip().endswith("?")):
+        return None
+    if any(q.start() < row.end() and row.start() < q.end()
+            for q in re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question)):
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if names is None or not isinstance(getattr(names, "pairs", None), dict) \
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys() \
+            or not isinstance(getattr(names, "staff_aliases", None), dict) \
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ("ckeys", "pmc")) \
+            or "order_count" not in (profile.get("measures") or []) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
+        return None
+    bindings = profile.get("source_bindings") or []
+    if not bindings or any(not b.get("source_identities") for b in bindings) \
+            or not any("order_id" in b.get("roles", {}).values() for b in bindings):
+        return None
+    labels = {_cn(label) if role == "customer" else label for role, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases)
+                  for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    # NameIndex ignores punctuation during lookup. Replace it one character at
+    # a time here so a full SKU alias can overlap the original count span.
+    identity_text = "".join(c if c.isalnum() or c.isspace() else " " for c in text)
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and any(match.start() < row.end() and row.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", identity_text)):
+            return None
+    # Model lookup additionally ignores spaces between letters and digits.
+    from src.plan.model_identity import model_key
+    model_text = question.casefold()
+    if len(model_text) != len(question):
+        return None
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and any(match.start() < row.end() and row.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", model_text)):
+            return None
+    return matches
+
+
+def _relative_month_spans(question, text, profile, names):
+    """Prove only an explicit temporal use of the short relative month phrase."""
+    matches = list(re.finditer(r"\bth[ \t]+nay\b", text))
+    if len(matches) != 1:
+        return None
+    row = matches[0]
+    before = text[:row.start()]
+    if not (re.fullmatch(r"\s*(?:trong\s+)?", before)
+            or re.search(r"\b(?:trong|vao|doanh thu|so don(?: hang)?)\s+$", before)):
+        return None
+    if not re.search(r"\b(?:doanh thu|ban|mua|tra no|thu no|so don(?: hang)?|ton kho|nhap|xuat|sua|hoa hong)\b", text):
+        return None
+    if "," in before + re.sub(r"^\s*,", "", text[row.end():], count=1):
+        return None
+    if re.match(r"\s*(?:[,:/\-–—]\s*)?(?:\(|\[)?\s*\d{4}\b", text[row.end():]):
+        return None
+    # The new abbreviation does not establish discourse, interval or fiscal scope.
+    if re.search(r"\b(?:khong|chua|chang|ko|dung|khoi|neu|hoac|hay|va|lan luot|tuong ung|tu|den|toi|so voi|cum|ghi chu|chu thich|ky hieu|ma|ten|nhac den|noi den|tieu de|bao cao|kiem tra|nghia|viet tat|la ai|la gi|tai chinh|tai khoa|nien do|fiscal|ngan sach|chu ky|ke toan|quy uoc|lich)\b|[;\n]|[?.](?![0-9])(?=\s*\S)", text):
+        return None
+    residual = text[:row.start()] + " " * len(row[0]) + text[row.end():]
+    if re.search(r"\b(?:thang|quy|nam|ngay|tuan|hom|hnay|tet|th|ytd)\b|\b(?:t|q)\s*\d|\d\s*[/\-]\s*\d", residual):
+        return None
+    if not (question.rstrip().endswith("?") or re.match(r"\s*(?:tinh|dem|cho biet|xem)\b", text)):
+        return None
+    if any(match.start() < row.end() and row.start() < match.end() for match in re.finditer(
+            r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'|‘[^’\n]*’|`[^`\n]*`|«[^»\n]*»', question)):
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if names is None or not isinstance(getattr(names, "pairs", None), dict) \
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys() \
+            or not isinstance(getattr(names, "staff_aliases", None), dict) \
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ("ckeys", "pmc")) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
+        return None
+    bindings = profile.get("source_bindings") or []
+    if not bindings or any(not b.get("source_identities") for b in bindings):
+        return None
+    labels = {_cn(label) if role == "customer" else label for role, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases)
+                  for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    identity_text = "".join(c if c.isalnum() or c.isspace() else " " for c in text)
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and any(match.start() < row.end() and row.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", identity_text)):
+            return None
+    from src.plan.model_identity import model_key
+    model_text = question.casefold()
+    if len(model_text) != len(question):
+        return None
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and any(match.start() < row.end() and row.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", model_text)):
+            return None
+    return matches
+
+
+def _counted_group_output(question, text, profile, names, period_entry):
+    """A single cardinal group request; unavailable or ambiguous sources stay unknown."""
+    count = r"(?:bao nhieu|bnhiu|may|so(?: luong)?|tong(?: cong)?(?: so)?)"
+    noun = r"(khach(?: hang)?|ngay|mat hang|san pham)"
+    counts = list(re.finditer(r"\b" + count + r"\s+" + noun + r"\b", text))
+    counts += list(re.finditer(r"\bdem\s+" + noun + r"\b", text))
+    if len(counts) != 1:
+        return None
+    row = counts[0]
+    role = "customer" if row[1].startswith("khach") else "day" if row[1] == "ngay" else "item"
+    patterns = {
+        "customer": (r"\b(?:con (?:cong )?no|chua tra het no|thieu tien)\b", "debt_left", {"customer_id", "customer_name", "customer_phone"}),
+        "day": (r"\bdoanh thu\s+(?:dat\s+)?(?:tu|tren|hon|duoi|it nhat|lon hon|nho hon)\s+[0-9]+(?:[.,][0-9]+)*(?:\s*(?:dong|vnd|trieu|nghin|ngan|k|tr|d)\b)?(?:\s+tro\s+(?:len|xuong))?\b", "revenue", {"ordered_at"}),
+        "item": (r"\b(?:het hang|dut hang|ton kho (?:bang )?0(?![0-9.,]))\b", "stock", {"item_id", "item_name"}),
+    }
+    pattern, measure, raw_roles = patterns[role]
+    qualifiers = list(re.finditer(pattern, text))
+    if len(qualifiers) != 1:
+        return None
+    qualifier = qualifiers[0]
+    # The qualifier belongs to the counted group, not another subject in the clause.
+    connectors = {"customer": "co|dang|con|van", "day": "co|dat", "item": "co|dang|con|bi"}
+    if qualifier.start() >= row.end():
+        bridge = re.compile(r"\s*(?:(?:" + connectors[role] + r")\s+){0,2}").fullmatch(text, row.end(), qualifier.start())
+    elif role == "item" and qualifier.end() <= row.start():
+        bridge = re.compile(r"\s*(?:co\s+)?").fullmatch(text, qualifier.end(), row.start())
+    else:
+        return None
+    if bridge is None:
+        return None
+    proof = [row, qualifier] + ([bridge] if bridge[0].strip() else [])
+    command = re.match(r"\s*(?:tinh(?!\s+(?:den|toi)\b)|dem|cho biet)\b", text)
+    cardinal = re.search(r"\b(?:la\s+)?(?:bao nhieu|bnhiu|may)(?:\s+nguoi)?\s*[?.!]?\s*$", text)
+    nominal = re.match(r"(?:so|tong)\b", row[0])
+    if nominal and not (command or cardinal):
+        return None
+    query = command or (cardinal if nominal else None)
+    if query and not (row.start() <= query.start() and query.end() <= row.end()):
+        proof.append(query)
+    # Only one positive request remains after its predicate and known time spans.
+    # Unknown residue is not another inferred clause or a metalinguistic question.
+    residual = list(text)
+    for match in proof:
+        residual[match.start():match.end()] = " " * len(match[0])
+    if period_entry.get("state") == "known":
+        for entry in period_entry.get("evidence", []):
+            if entry.get("source") == "question":
+                residual[entry["start"]:entry["end"]] = " " * (entry["end"] - entry["start"])
+    for i in range(min(row.start(), qualifier.start())):
+        if residual[i] == ",":
+            residual[i] = " "
+    remaining = "".join(residual).strip().rstrip("?.!").strip()
+    neutral = r"(?:tinh\s+(?:den|toi)|cua\s+hang|co|con|dang|van|da|bi|la|duoc|cua|voi|tai|trong|vao|den|toi|het|cuoi|ngay|tiem|shop)"
+    if remaining and not re.fullmatch(neutral + r"(?:\s+" + neutral + r")*", remaining):
+        return None
+    if any(match.start() < q.end() and q.start() < match.end()
+           for q in re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question) for match in proof):
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if names is None or not isinstance(getattr(names, "pairs", None), dict) \
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys() \
+            or not isinstance(getattr(names, "staff_aliases", None), dict) \
+            or any(not isinstance(getattr(names, attr, None), (set, list, tuple)) for attr in ("ckeys", "pmc")) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources") \
+            or measure not in (profile.get("measures") or []) \
+            or role != "day" and role not in (profile.get("fields") or []):
+        return None
+    bindings = profile.get("source_bindings") or []
+    if not bindings or any(not b.get("source_identities") for b in bindings):
+        return None
+    sources = [(i, b) for i, b in enumerate(bindings) if raw_roles & set(b.get("roles", {}).values())]
+    if not sources:
+        return None
+    labels = {_cn(label) if field == "customer" else label for field, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, names.staff_aliases)
+                  for label in values if isinstance(label, str) and label)
+    labels.update(_cn(key) for key in names.ckeys if isinstance(key, str))
+    identity_text = "".join(c if c.isalnum() or c.isspace() else " " for c in text)
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and any(match.start() < span.end() and span.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", identity_text) for span in proof):
+            return None
+    from src.plan.model_identity import model_key
+    model_text = question.casefold()
+    if len(model_text) != len(question):
+        return None
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and any(match.start() < span.end() and span.start() < match.end()
+                for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", model_text) for span in proof):
+            return None
+    source_proof = [{"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identity}
+                    for i, binding in sources for identity in binding["source_identities"]]
+    return role, proof, source_proof
+
+
+
+def _question_semantics(question, profile=None, *, names=None):
     """Small explicit language contracts; ambiguity leaves each field unknown.
 
     These are independent question facts, never model-produced interpretations.
@@ -127,7 +477,9 @@ def _question_semantics(question):
     """
     result = unknown_contract()
     text = strip_accents(question).lower()
-    if len(text) != len(question) or re.search(r"\b(?:khong can|khong hoi|bo qua|hoac|hay|lan luot|tuong ung)\b", text):
+    # Opposite directions ask for one signed change, rather than alternative metrics.
+    ambiguity = re.sub(r"\b(?:tang|cao|nhieu|hon) hay (?:giam|thap|it|kem)\b", "", text)
+    if len(text) != len(question) or re.search(r"\b(?:khong can|khong hoi|bo qua|hoac|hay|lan luot|tuong ung)\b", ambiguity):
         return result
 
     def set_field(field, value, matches):
@@ -135,18 +487,74 @@ def _question_semantics(question):
             {"source": "question", "start": m.start(), "end": m.end(), "text": question[m.start():m.end()]} for m in matches]}
 
     metrics = []
+    count = r"(?:bao nhieu|bnhiu|may|so (?:luong )?|tong (?:cong )?(?:so )?)"
+    order = r"(?:don(?: hang)?|hoa don)"
+    colloquial_orders = _colloquial_order_count_spans(question, text, profile or {}, names)
+    threshold_order = r"(?:" + order + r"|dh|o\s+do)" if colloquial_orders else order
+    negated = re.search(r"\b(?:khong|chua|chang|ko)\b", text)
     for value, pattern in (("revenue", r"\bdoanh thu\b"), ("qty", r"\bso luong (?:da )?ban\b"),
-                           ("order_count", r"\bso (?:luong )?(?:don hang|hoa don)\b")):
+                           ("order_count", r"\b" + count + r"\s*" + order + r"\b"),
+                           ("active_days", r"\b(?:" + count + r"\s*ngay (?:lam viec|di lam)|lam (?:viec )?" + count + r"\s*ngay)\b")):
         matches = list(re.finditer(pattern, text))
+        if value == "revenue":
+            # In "how many orders with revenue >= X", revenue is a filter attribute.
+            matches = [m for m in matches if not (
+                re.search(r"\b" + threshold_order + r"(?: (?:co|voi))?\s*$", text[:m.start()])
+                and re.match(r"\s*(?:tu|tren|duoi|it nhat|toi da|lon hon|nho hon|[<>])", text[m.end():]))]
+            if re.search(r"\b" + count + r"\s*(?:ngay|bua|tuan|thang|khach hang|mat hang|nhan vien)\b", text):
+                matches = []  # The requested output counts groups, not their money.
         if matches:
             metrics.append((value, matches))
-    modifiers = re.search(r"\b(?:trung binh|binh quan|thuan|loi nhuan|gia von|nhap|ton kho|ty le huy|chia cho|moi (?:don|hoa don|phieu|san pham|mat hang|don vi))\b", text)
+    if colloquial_orders:
+        metrics.append(("order_count", colloquial_orders))
+    diligence = re.search(r"\b(?:nhan vien|tho)\b.*?\bcham chi nhat\b", text)
+    if diligence:
+        metrics.append(("active_days", [diligence]))
+    ticket = re.search(r"\b" + count + r"\s*(?:phieu|luot)(?: sua(?: xe)?)?\b", text)
+    if ticket and not re.search(r"\b(?:nhap|xuat|thu|chi|kho|khach|bao hanh)\b", text) \
+            and ((profile or {}).get("ticket_ledger") or re.search(r"\b(?:phieu|luot) sua(?: xe)?\b", text)):
+        metrics.append(("order_count", [ticket]))
+    repeated = re.search(r"\b" + count + r"\s*(?:chiec )?(?:bien so|xe)\b.*?\b(?:it nhat|tu) (?:2|hai) (?:lan|phieu)\b", text)
+    paid = re.search(r"\b(?:thu tien|tra tien)\b", text)
+    if repeated and ((profile or {}).get("ticket_ledger") or paid) \
+            and not re.search(r"\b(?:bao hanh|doanh thu|so luong ban)\b", text):
+        metrics = [("repeat_plates", [repeated])]
+    spending = re.search(r"\b(?:nhap|cat) hang\b", text)
+    if spending and re.search(r"\b(?:tien|dong)\b", text) and not re.search(
+            r"\b(?:trung binh|binh quan|moi|tung|va|so voi|chenh|ton kho|gia nhap|gia von)\b|%", text):
+        metrics.append(("import_total", [spending]))
+    sale_units = r"ly|dia|lon|noi|chai|goi|vien|cai|hop|thung|binh|cuon|kg|lit"
+    units = list(re.finditer(r"\b(?:bao nhieu|bnhiu|may|bn) (" + sale_units + r")\b", text))
+    abbreviated_unit = len(units) == 1 and text[units[0].start():units[0].start() + 3] == "bn "
+    unit_list = abbreviated_unit and re.search(
+        r"\b(?:" + sale_units + r")\s*[,;/]\s*(?:(?:bao nhieu|bnhiu|may|bn) )?(?:" + sale_units + r")\b", text)
+    # The short abbreviation can be a source identity; a missing index cannot disambiguate it.
+    unit_identity_overlap = abbreviated_unit and (names is None or any(
+        match.start() < units[0].end() and units[0].start() < match.end()
+        for pairs in names.pairs.values() for label, _ in pairs if isinstance(label, str) and label
+        for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", question, re.IGNORECASE)))
+    quantity_source = ("qty" in (profile or {}).get("measures", []) and not
+                       ((profile or {}).get("source_errors") or (profile or {}).get("unmatched_declared_sources")))
+    if len(units) == 1 and not unit_list and not unit_identity_overlap and quantity_source and not negated and re.search(r"\bban(?: ra)?(?: duoc| dc)?\b", text) \
+            and not re.search(r"\b(?:nhap|va|so voi|moi|tung|tru)\b", text):
+        unit = units[0]
+        set_field("unit", question[unit.start(1):unit.end(1)], [unit])
+        result["fields"]["unit"]["argument"] = "base_unit"
+        metrics.append(("qty", [unit]))
+    if (diligence or repeated) and re.search(r"\bva\b", text):
+        metrics = []
+    if len({value for value, _ in metrics}) == 1 and len(metrics) > 1:
+        metrics = [(metrics[0][0], [m for _, matches in metrics for m in matches])]
+    modifiers = re.search(r"\b(?:trung binh|binh quan|thuan|loi nhuan|gia von|nhap|ton kho|ty le huy|chia cho|ban chiu|phai tra|den han|tra gop|moi (?:don|hoa don|phieu|san pham|mat hang|don vi))\b", text)
     status_scope = re.search(r"\b(?:huy|tra lai|dang giao)\b", text)
-    if len(metrics) == 1 and not modifiers and not (metrics[0][0] == "order_count" and status_scope):
+    if len(metrics) == 1 and (not modifiers or metrics[0][0] == "import_total") and not negated and not (metrics[0][0] == "order_count" and status_scope):
         set_field("measure", *metrics[0])
     table = re.search(r"\b(?:lap|tra ve) bang\b", text)
     listing = re.search(r"\b(?:liet ke|tra ve) danh sach\b", text)
-    if table and not listing:
+    amount_columns = _amount_column_spans(question, text, profile or {}, names)
+    if amount_columns:
+        set_field("output", {"type": "table", "output": "table"}, amount_columns)
+    elif table and not listing:
         set_field("output", {"type": "table", "output": "table"}, [table])
     elif listing and not table:
         set_field("output", {"type": "list"}, [listing])
@@ -154,6 +562,19 @@ def _question_semantics(question):
         scalar = re.search(r"\btong (?:doanh thu|so luong (?:da )?ban)\b.*\bla bao nhieu\b", text)
         if scalar and not re.search(r"\b(?:theo|tung|so voi|danh sach|bang|phan tram|ty trong)\b", text):
             set_field("output", {"type": "number", "output": "scalar"}, [scalar])
+    percent = re.search(r"\b(?:bao nhieu|bnhiu|may)\s*(?:%|phan tram\b)", text)
+    if percent and not negated and not table and not listing and not re.search(
+            r"\b(?:moi|tung|danh sach|bang)\b", text):
+        set_field("output", {"type": "percent"}, [percent])
+    all_staff = re.search(r"\b(?:moi|tat ca(?: cac)?|toan bo(?: cac)?) (?:tho|nhan vien)\b", text)
+    commission = re.search(r"\bhoa hong\b", text)
+    if all_staff and commission and re.search(r"\bbang\b", text) and not negated \
+            and not re.search(r"\btop\b|\b\d+ (?:tho|nhan vien)\b", text):
+        set_field("output", {"type": "table", "output": "table", "k": None}, [all_staff, commission])
+    winner = re.search(r"\b(?:ai|(?:khach(?: hang)?|nhan vien|tho|mat hang|san pham) nao)\b.*?\bnhat\b", text)
+    multiple = re.search(r"\b(?:top|nhung|cac|va|danh sach|bang)\b|\b\d+ (?:khach|nhan vien|tho|mat hang|san pham)\b", text)
+    if winner and not multiple and not negated and not percent:
+        set_field("output", {"type": "string", "output": "key", "k": 1}, [winner])
     groups = []
     for value, phrase in (("item", "mat hang"), ("staff", "nhan vien"), ("customer", "khach hang"),
                           ("day", "ngay"), ("month", "thang")):
@@ -167,11 +588,28 @@ def _question_semantics(question):
                          ("this_week", "tuan nay"), ("last_week", "tuan truoc"),
                          ("today", "hom nay"), ("yesterday", "hom qua")):
         found.extend((m, {"kind": kind}) for m in re.finditer(r"\b" + phrase + r"\b", text))
-    for m in re.finditer(r"\bthang (0?[1-9]|1[0-2])(?:/| nam )(20\d{2})\b", text):
-        found.append((m, {"kind": "month", "month": f"{m[2]}-{int(m[1]):02}"}))
+    for m in re.finditer(r"(?<![\w/\-])(?:(thang\s+|th\s*|t\s*))?(0?[1-9]|1[0-2])(?:\s*[/\-]\s*|\s+nam\s+)(20\d{2}|\d{2})(?![\w/\-])", text):
+        # A day prefix or a short m/d without a month marker is ambiguous.
+        if re.search(r"\b(?:ngay|quy|q)\s*$", text[:m.start()]) or not m[1] and len(m[3]) == 2 and int(m[3]) <= 12:
+            continue
+        year = int(m[3]) + (2000 if len(m[3]) == 2 else 0)
+        found.append((m, {"kind": "month", "month": f"{year:04}-{int(m[2]):02}"}))
+    for m in re.finditer(r"\b(?:quy\s*|q\s*)([1-4])(?:\s*[/\-]\s*|\s+nam\s+)(20\d{2}|\d{2})(?![\w/\-])", text):
+        year = int(m[2]) + (2000 if len(m[2]) == 2 else 0)
+        found.append((m, {"kind": "quarter", "q": int(m[1]), "year": year}))
+    for pattern, iso_order in ((r"(?<![\w/\-])(\d{1,2})/(\d{1,2})/(20\d{2})(?![\w/\-])", False),
+                               (r"(?<![\w/\-])(20\d{2})-(\d{2})-(\d{2})(?![\w/\-])", True)):
+        for m in re.finditer(pattern, text):
+            year, month, day = (int(m[1]), int(m[2]), int(m[3])) if iso_order else (int(m[3]), int(m[2]), int(m[1]))
+            value = {"kind": "day", "date": f"{year:04}-{month:02}-{day:02}"}
+            if _valid_value("period", value):
+                found.append((m, value))
     found.sort(key=lambda pair: pair[0].start())
     # A named period after from/to is an interval boundary, not the whole scope.
-    if any(re.search(r"\b(?:tu|den)\s+(?:(?:dau|cuoi)\s+)?$", text[:m.start()]) for m, _ in found):
+    if any(re.search(r"\b(?:tu|den|toi)(?:\s+(?:dau|cuoi|het|ngay)){0,3}\s+$", text[:m.start()]) for m, _ in found) \
+            or re.search(r"\b(?:doi|thay doi|tang|giam) gia\b", text) \
+            or re.search(r"\b(?:dau nam|nam nay|\d+ ngay (?:gan nhat|vua qua|qua)|thang sau|tuan sau|(?:den|toi|het) (?:het )?hnay)\b", text) \
+            or len(list(re.finditer(r"\b(?:thang\s+|th\s*|t\s*)(?:0?[1-9]|1[0-2])\b", text))) > len(found):
         found = []
     if len(found) == 1 and not re.search(r"\b(?:so voi|nam truoc|nam sau)\b", text):
         set_field("period", found[0][1], [found[0][0]])
@@ -180,6 +618,10 @@ def _question_semantics(question):
         diff = re.search(r"\bchenh lech bao nhieu\b", text)
         if diff and not re.search(r"\b(?:phan tram|%)", text):
             set_field("operation", "diff", [diff])
+    if not found and result["fields"]["period"]["state"] == "unknown":
+        relative_month = _relative_month_spans(question, text, profile or {}, names)
+        if relative_month:
+            set_field("period", {"kind": "this_month"}, relative_month)
     unit = re.search(r"\bquy doi sang don vi (kg|g|lit|ml|ly|cai|hop|thung|vien|chai)\b", text)
     if unit:
         set_field("unit", unit[1], [unit])
@@ -189,23 +631,567 @@ def _question_semantics(question):
     denominator = re.search(r"\bchiem bao nhieu phan tram (?:tren )?tong doanh thu(?:[?.]|$)", text)
     if denominator:
         set_field("comparison", {"kind": "share", "denom_where": []}, [denominator])
+    if result["fields"]["output"]["state"] == "unknown":
+        top_n = _top_n_output(question, text, profile or {}, names)
+        if top_n:
+            n, proof = top_n
+            set_field("output", {"type": "list", "output": "key", "k": n}, proof)
+    if result["fields"]["output"]["state"] == "unknown":
+        counted = _counted_group_output(question, text, profile or {}, names, result["fields"]["period"])
+        if counted:
+            role, proof, source_proof = counted
+            grouping = result["fields"]["grouping"]
+            if grouping["state"] == "unknown" or grouping["value"] == role:
+                set_field("output", {"type": "number", "output": "count"}, proof)
+                result["fields"]["output"]["evidence"].extend(source_proof)
+                if grouping["state"] == "unknown":
+                    set_field("grouping", role, proof)
+                    result["fields"]["grouping"]["evidence"].extend(source_proof)
     return result
 
 
-def question_evidence(question, names, profile):
-    result = _question_semantics(question)
+def _quantity_unit_evidence(question, names, profile, base):
+    """One scalar native-unit cohort or explicit conversion, with no unexplained scope."""
+    text = strip_accents(question).lower()
+    cohort = re.search(r"\bcong (?:moi|tat ca(?: cac)?) mat hang (?:tinh theo|co don vi co ban)\b", text)
+    if not cohort and not re.search(r"\bquy doi sang don vi\b", text):
+        return None
+    unknown = {"unit": unknown_contract()["fields"]["unit"]} if cohort else None
+    if len(text) != len(question):
+        return unknown
+    from src.plan.names import RAW
+    domain = getattr(names, "quantity_unit_roles", None)
+    if (names is None or not isinstance(getattr(names, "pairs", None), dict)
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))
+            or "qty" not in profile.get("measures", []) or profile.get("source_errors")
+            or profile.get("unmatched_declared_sources") or not isinstance(domain, dict)
+            or domain.get("complete") is not True
+            or any(not isinstance(domain.get(key), dict) for key in ("base", "native", "declared"))):
+        return unknown
+    if any(not isinstance(unit, str) or not unit or not isinstance(items, set) or not items
+           or any(not isinstance(item, str) or not item for item in items)
+           for key in ("base", "native", "declared") for unit, items in domain[key].items()):
+        return unknown
+    members = set().union(*domain["base"].values())
+    native = set().union(*domain["native"].values())
+    declared = set().union(*domain["declared"].values())
+    if not members or sum(map(len, domain["base"].values())) != len(members) or native != members or declared - members:
+        return unknown
+    bindings = profile.get("source_bindings") or []
+    if not isinstance(bindings, list) or any(not isinstance(b, dict) or not isinstance(b.get("roles"), dict)
+                                           or not b["roles"] for b in bindings):
+        return unknown
+    catalogs = [(i, b) for i, b in enumerate(bindings)
+                if {"unit", "base_unit"} & set(b.get("roles", {}).values())
+                and {"item_id", "item_name"} & set(b.get("roles", {}).values())
+                and not {"order_id", "qty", "import_id"} & set(b.get("roles", {}).values())]
+    if not catalogs or any(not b.get("source_identities") for b in bindings):
+        return unknown
+    # Literal names/codes/aliases use the same punctuation/accent treatment as lookup.
+    from src.plan.semantic import _cn
+    labels = {_cn(label) if role == "customer" else label for role, pairs in names.pairs.items()
+              for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(label for values in (names.ckeys, names.pmc, getattr(names, "staff_aliases", {}))
+                  for label in values if isinstance(label, str) and label)
+    identity_text = "".join(c if c.isalnum() or c.isspace() else " " for c in text)
+    for label in labels:
+        literal = r"\s+".join(re.escape(word) for word in fold(label).split())
+        if literal and re.search(r"(?<!\w)" + literal + r"(?!\w)", identity_text):
+            return unknown
+    from src.plan.model_identity import model_key
+    model_text = question.casefold()
+    if len(model_text) != len(question):
+        return unknown
+    if any(model_key(label) and re.search(r"(?<!\w)" + r"[\W_]*".join(re.escape(c) for c in model_key(label)) + r"(?!\w)", model_text)
+           for label, _ in names.pairs["model"]):
+        return unknown
+    period = base["fields"]["period"]
+    masked = list(text)
+    if period.get("state") == "known" and "period" not in period.get("value", {}):
+        for span in period["evidence"]:
+            if span.get("source") == "question":
+                masked[span["start"]:span["end"]] = " " * (span["end"] - span["start"])
+    text = "".join(masked)
+    proof, role = None, "unit"
+    if cohort:
+        if period.get("state") != "known" or "period" in period.get("value", {}):
+            return unknown
+        units = "|".join(re.escape(u) for u in sorted(domain["base"], key=len, reverse=True))
+        if not units:
+            return unknown
+        proof = re.fullmatch(r"\s*cong (?:moi|tat ca(?: cac)?) mat hang (?P<explicit>tinh theo|co don vi co ban) "
+                             r"(?P<unit>" + units + r")\s*,?\s*ban(?: ra)?(?: duoc| dc)? (?:bao nhieu|bnhiu|may|bn) "
+                             r"(?P<output>" + units + r")\s*[?.!]?\s*", text)
+        if not proof or proof["unit"] != proof["output"]:
+            return unknown
+        unit = proof["unit"]
+        members = domain["base"][unit]
+        if not members or (proof["explicit"] == "tinh theo" and
+                (domain["native"].get(unit, set()) | domain["declared"].get(unit, set())) - members):
+            return unknown
+        role = "base_unit"
+    else:
+        proof = re.fullmatch(r"\s*tong so luong (?:da )?ban\s*,?\s*quy doi sang don vi "
+                             r"(?P<unit>kg|g|lit|ml|ly|cai|hop|thung|vien|chai)(?: la bao nhieu)?\s*[?.!]?\s*", text)
+        if not proof:
+            return None
+    evidence = [{"source": "question", "start": proof.start(), "end": proof.end(), "text": question[proof.start():proof.end()]}]
+    i, binding = catalogs[0]
+    evidence.append({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": binding["source_identities"][0]})
+    entry = lambda value: {"state": "known", "value": value, "evidence": deepcopy(evidence)}
+    result = {"unit": {**entry(proof["unit"]), "argument": role, "exclusive_argument": True, "unfiltered": True}}
+    if cohort:
+        result.update(measure=entry("qty"), grouping=entry(None), operation=entry("aggregate"),
+                      output=entry({"type": "number", "output": "scalar"}), period=deepcopy(period))
+    return result
+
+
+def _delivery_order_evidence(question, names, profile, as_of):
+    """Bind a completed minimum-batch predicate to the existing order-cohort tool.
+
+    This is deliberately narrower than ordinary order counting. Missing source
+    proof or unresolved delivery semantics withhold the generic count contract.
+    """
+    text = strip_accents(question).lower()
+    if len(text) != len(question):
+        return None
+    # Quoted notes and source names cannot establish a delivery predicate.
+    text = re.sub(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', lambda m: " " * len(m[0]), text)
+    if names is not None:
+        for pairs in names.pairs.values():
+            for label, _ in pairs:
+                if not isinstance(label, str) or not label:
+                    continue
+                literal = strip_accents(label).lower()
+                for m in list(re.finditer(r"(?<!\w)" + re.escape(literal) + r"(?!\w)", text)):
+                    delivery_name = re.search(r"\b(?:giao|cho|van chuyen)\b.*\b(?:dot|luot)\b", literal)
+                    if delivery_name or re.search(r"\b(?:khach(?: hang)?|mat hang|san pham|nhan vien|tho|nha cung cap|ban)\s*$", text[:m.start()]):
+                        text = text[:m.start()] + " " * len(m[0]) + text[m.end():]
+    base = _question_semantics(text, profile)["fields"]["measure"]
+    hint = re.search(r"\b(?:giao|cho|van chuyen)\b[^?.;\n]{0,80}\b(?:dot|luot)\b", text)
+    if not hint or base.get("value") != "order_count":
+        return None
+    unknown = {"measure": {"state": "unknown", "value": None, "evidence": []}}
+    if re.search(r"\b(?:khong|chua|chang|ko|dang|nhap|hoac|hay|hon|dung|moi|tung|theo|liet ke|danh sach|bang|va)\b", text):
+        return unknown
+    if re.search(r"\b(?:bao nhieu|bnhiu|may|so(?: luong)?)\s+(?:dot|luot|lan)\b", text):
+        return unknown
+    completed = list(re.finditer(r"\bda (?:duoc )?(?:giao|cho|van chuyen)\b", text))
+    minimum = list(re.finditer(r"\b(it nhat|tu|thanh)\s+([1-9]\d{0,3})\s+(?:dot|luot)(?:\s+tro len)?\b", text))
+    month = r"(?:thang\s*|th\s*|t\s*)(0?[1-9]|1[0-2])(?:\s*[/\-]\s*|\s+nam\s+)(20\d{2})(?![\w/\-])"
+    cohorts = list(re.finditer(r"\b(?:don(?: hang)?|hoa don)\s+(?:dat|lap)\s+(" + month + r")", text))
+    months = list(re.finditer(r"(?<![\w/\-])" + month, text))
+    if len(completed) != 1 or len(minimum) != 1 or len(cohorts) != 1 or len(months) != 1:
+        return unknown
+    done, threshold, cohort = completed[0], minimum[0], cohorts[0]
+    if len(re.findall(r"\b\d+\s+(?:dot|luot)\b", text)) != 1 \
+            or re.search(r"\b(?:toi da|duoi|khong qua|den\s+\d+|toi\s+\d+)\b", text):
+        return unknown
+    if cohort.end() > done.start() or done.end() > threshold.start() or text[done.end():threshold.start()].strip() \
+            or threshold[1] == "thanh" and not threshold[0].endswith("tro len"):
+        return unknown
+    residual = text[:cohort.start()] + " " * len(cohort[0]) + text[cohort.end():]
+    residual = re.sub(r"\b(?:tinh\s+)?(?:toi|den)\s+(?:hom nay|hnay)\b", "", residual)
+    if re.search(r"\b(?:hom|hnay|ngay|tuan|thang|quy|nam|truoc|sau|mai|nay)\b", residual):
+        return unknown
+    # The tool uses the caller's as-of date; an additional explicit date/window
+    # cannot silently be treated as that cutoff or as the placement cohort.
+    if re.search(r"(?<!\d)\d{1,2}/\d{1,2}/20\d{2}\b|\b20\d{2}-\d{2}-\d{2}\b", text) \
+            or not _valid_value("period", {"kind": "day", "date": as_of}):
+        return unknown
+    if profile.get("delivery_recorded") is not True or profile.get("deliveries_unreadable") is not False \
+            or "delivery_batches" not in profile.get("measures", []) \
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
+        return unknown
+    bindings = [(i, b) for i, b in enumerate(profile.get("source_bindings") or [])
+                if {"order_id", "delivery_date", "delivery_batch"} <= set(b.get("roles", {}).values())]
+    if len(bindings) != 1:
+        return unknown
+    i, binding = bindings[0]
+    identities = binding.get("source_identities") or []
+    if len(identities) != 1 or not isinstance(identities[0], dict) or identities[0].get("transform") != "exact":
+        return unknown
+    def entry(value, matches):
+        return {"state": "known", "value": value, "evidence": [
+            {"source": "question", "start": m.start(), "end": m.end(), "text": question[m.start():m.end()]}
+            for m in matches]}
+    measure = entry("delivery_orders", [cohort, done, threshold])
+    measure["evidence"].append({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identities[0]})
+    measure["required_args"] = {"min_batches": int(threshold[2])}
+    return {"measure": measure,
+            "period": entry({"kind": "month", "month": f"{cohort[3]}-{int(cohort[2]):02}"}, [cohort]),
+            "output": entry({"type": "number", "output": "scalar"}, [cohort, threshold])}
+
+
+def _phone_financial_evidence(question, names, profile, base):
+    """Bind one unscoped sale-period amount or order share to its recorded role."""
+    text = strip_accents(question).lower()
+    if len(text) != len(question) or any(c in text for c in '\n\r;'):
+        return None
+    period = base["fields"]["period"]
+    if period["state"] == "unknown":
+        relative = list(re.finditer(r"\b(?:th[ \t]+nay|thang[ \t]+ni)\b", text))
+        if len(relative) != 1:
+            return None
+        start, end = relative[0].span()
+        period = {"state": "known", "value": {"kind": "this_month"}, "evidence": [
+            {"source": "question", "start": start, "end": end, "text": question[start:end]}]}
+    if "period" in period["value"] or len(period["evidence"]) != 1:
+        return None
+    span = period["evidence"][0]
+    if re.fullmatch(r"\d{1,2}\s*[/\-]\s*\d{2}", span["text"]):
+        return None  # A bare short month can also name a day.
+    start, end = span["start"], span["end"]
+    preposition = re.search(r"\b(?:trong|vao)\s+$", text[:start])
+    request = text[:preposition.start() if preposition else start] + " " + text[end:]
+    request = " ".join(request.split()).strip(" ,?")
+    request = re.sub(r"\s+(?:a|nhi|ha|vay|z)$", "", request)
+
+    ask = r"(?:bao nhieu|bnhiu|may|nhieu)"
+    incoming = r"(?:thu(?: lai)? may cu(?: cua khach)?|thu mua may cu cua khach)"
+    order = r"(?:don(?: hang)?|hoa don|dh)"
+    pct = rf"{ask}\s*(?:%|phan tram)"
+    credit = rf"(?:tien|gia tri) {incoming}(?: (?:da )?tru vao (?:cac )?{order})?"
+    tradein_total = rf"(?:(?:tong|cong)(?: cac khoan)? {credit}|{credit} cong lai)(?:,? (?:(?:la|duoc|het) )?{ask}(?: tien)?)?"
+    event = rf"{order} co thu(?: lai)? may cu(?: cua khach)?"
+    share = rf"(?:{event} chiem {pct} (?:trong |tren )?tong (?:so )?{order}|{pct} {event})"
+    deductions = r"tru (?:tien )?(?:bot|giam gia) va (?:tien )?(?:thu(?: lai)? may cu|may cu thu lai)"
+    payable = (rf"(?:tong tien khach phai tra(?: (?:la )?{ask})?|khach phai tra(?: tiem)? "
+               rf"(?:tong(?: cong)?|het) {ask}(?: tien)?)")
+    payable = rf"(?:(?:cac )?{order} ban ra {deductions} thi {payable}|{payable}(?:,? sau khi {deductions})?)"
+    for measure, pattern in (("tradein_total", tradein_total), ("order_count", share), ("customer_pays", payable)):
+        if re.fullmatch(pattern, request):
+            break
+    else:
+        return None
+
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    bindings = profile.get("source_bindings") or []
+    if (measure not in (profile.get("measures") or []) or profile.get("source_errors")
+            or profile.get("unmatched_declared_sources") or not bindings
+            or any(not b.get("source_identities") for b in bindings)
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= getattr(names, "pairs", {}).keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, k, None), (set, list, tuple)) for k in ("ckeys", "pmc"))):
+        return None
+
+    def proven_bindings(capability, required):
+        cap = (profile.get("capabilities") or {}).get(capability, {})
+        sources = cap.get("sources") or []
+        if cap.get("status") not in {"available", "empty"} or len(sources) != 1:
+            return []
+        source = sources[0]
+        columns = source.get("columns") or {}
+        return [(i, binding) for i, binding in enumerate(bindings)
+                if source.get("table") == binding.get("table")
+                and all((binding.get("roles") or {}).get(columns.get(role)) == role for role in required)
+                and all(isinstance(identity, dict) and all(isinstance(identity.get(key), str) and identity[key]
+                                                         for key in ("extracted", "declared", "identity", "transform"))
+                        for identity in binding["source_identities"])]
+
+    sale_roles = {"order_id", "ordered_at", "qty", "imei", "amount"}
+    sales = [(i, b) for i, b in proven_bindings("devices", sale_roles)
+             if {"item_name", "item_id"} & set(b["roles"].values())]
+    if len(sales) != 1:
+        return None
+    sale_i, sale = sales[0]
+    source_proof = [(sale_i, sale)]
+    if measure == "customer_pays":
+        if "order_total" not in sale["roles"].values():
+            return None
+    else:
+        if "tradein" not in (profile.get("fields") or []) or "tradein_total" not in profile["measures"]:
+            return None
+        trade_roles = {"order_id", "tradein"}
+        inline = [i for i, _ in proven_bindings("tradeins", trade_roles) if i == sale_i]
+        if not inline:
+            linked = proven_bindings("tradeins", trade_roles | {"incoming_imei"})
+            if len(linked) != 1:
+                return None
+            source_proof.extend(linked)
+
+    # In the closed grammar, the used-item group words can only occur in an
+    # incoming-event or deduction phrase. A label in another role is ambiguous.
+    labels = {fold(_cn(label) if role == "customer" else label)
+              for role, pairs in names.pairs.items() for label, _ in pairs
+              if isinstance(label, str) and label and not (role == "item_group" and fold(label) == "may cu")}
+    labels.update(fold(_cn(label)) for label in names.ckeys)
+    labels.update(fold(label) for label in (*names.pmc, *names.staff_aliases))
+    question_words = re.sub(r"[^\w\s]", " ", text)
+    for label in labels:
+        words = re.findall(r"\w+", label)
+        if words and re.search(r"(?<!\w)" + r"\s+".join(map(re.escape, words)) + r"(?!\w)", question_words):
+            return None
+    from src.plan.model_identity import model_key
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and re.search(r"(?<!\w)" + literal + r"(?!\w)", question.casefold()):
+            return None
+
+    evidence = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    evidence.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identity}
+                    for i, binding in source_proof for identity in binding["source_identities"])
+    entry = lambda value: {"state": "known", "value": value, "evidence": evidence}
+    is_share = measure == "order_count"
+    predicates = [{"field": "tradein", "value": True}] if is_share else []
+    fields = {
+        "period": period, "measure": entry(measure), "grouping": entry(None),
+        "operation": entry("share" if is_share else "aggregate"),
+        "output": entry({"type": "percent" if is_share else "number", "output": "scalar"}),
+        "predicates": {**entry(predicates), "exact": True},
+    }
+    if is_share:
+        fields["comparison"] = entry({"kind": "share", "denom_where": []})
+    return fields
+
+
+def _sold_device_evidence(question, names, profile, base):
+    """Bind a complete original request to the reconciled sold-device population."""
+    scope = getattr(names, "sold_device_scope", None)
+    period = base["fields"]["period"]
+    if (not scope or profile.get("source_errors") or profile.get("unmatched_declared_sources")
+            or period["state"] != "known" or "period" in period["value"]
+            or len(period["evidence"]) != 1 or any(c in question for c in "\n\r;")):
+        return None
+    span = period["evidence"][0]
+    if re.fullmatch(r"\d{1,2}\s*[/\-]\s*\d{2}", span["text"]):
+        return None
+    text = strip_accents(question).lower()
+    marker = re.search(r"\b(?:trong|vao)\s+$", text[:span["start"]])
+    left = marker.start() if marker else span["start"]
+    tail = question[span["end"]:].lstrip()
+    separator = "" if tail.startswith(",") else " "
+    original = " ".join((question[:left].rstrip() + separator + tail).split()).strip(" ,?.!")
+    request = strip_accents(original).lower()
+    if len(request) != len(original) or not re.search(r"\b(?:may|chiec|dien thoai)\b", request):
+        return None
+    request = re.sub(r"\s+(?:a|nha|nhi|ha|vay|z|roi|the|giup minh)$", "", request)
+
+    ask = r"(?:bao nhieu|bnhiu|may|nhieu)"
+    sell = r"(?:tiem )?(?:da )?ban(?: ra)?(?: duoc| dc)?"
+    all_devices = r"(?:chiec )?(?:may|dien thoai|may dien thoai)"
+    both = r"(?:(?:tinh|gop) )?ca may moi (?:va|voi|lan) may cu"
+    no_accessory = r"(?:khong|ko) (?:tinh|ke) phu kien"
+    total = rf"{sell} (?:tat ca )?{ask} {all_devices}(?:,? (?:{both}|{no_accessory}))?"
+    model = (rf"(?:{sell} {ask} (?:chiec|may) (?P<target>.+)|"
+             rf"(?P<before>.+) {sell} {ask} (?:chiec|may))")
+    share = (rf"(?:may|dien thoai) (?P<target>.+?) chiem {ask}\s*(?:%|phan tram) "
+             rf"(?:(?:tren|trong) )?tong (?:so )?(?:may|dien thoai)(?: ban ra)?")
+    ranking = (r"(?:top )?(?P<k>[1-9]\d?) dong may (?:nao )?ban(?: duoc| dc)? nhieu may nhat"
+               r"(?:,? xep tu (?:cao xuong thap|nhieu den it))?")
+    average = (rf"(?:(?:{no_accessory}|(?:tiem )?ban dien thoai,? {both}),? )?"
+               rf"trung binh (?:moi|mot|1) (?:may(?: dt| dien thoai)?|dien thoai) "
+               rf"(?:gia {ask}|ban(?: duoc| dc)? {ask} tien)")
+    for shape, pattern in (("total", total), ("share", share), ("ranking", ranking), ("average", average), ("model", model)):
+        if match := re.fullmatch(pattern, request):
+            break
+    else:
+        return None
+
+    if ((shape in {"model", "ranking"} and not scope["model_partition"])
+            or (shape == "share" and not scope["brands_complete"])):
+        return None
+    measure = "avg_unit_revenue" if shape == "average" else "qty"
+    bindings = profile.get("source_bindings") or []
+    if (measure not in profile.get("measures", [])
+            or any(i >= len(bindings) or bindings[i] != binding for i, binding in scope["bindings"].items())):
+        return None
+    target_role = {"model": "model_line", "share": "brand"}.get(shape)
+    target_span = None
+    target_filter = None
+    if target_role:
+        target_span = match.span("before" if match.groupdict().get("before") else "target")
+        try:
+            value, = names.resolve(target_role, original[slice(*target_span)])
+        except (schema.PlanError, ValueError):
+            return None
+        target_filter = {"field": target_role, "value": value}
+
+    from src.plan.model_identity import model_key
+    from src.plan.semantic import _cn
+    aliases = [(role, _cn(label) if role == "customer" else label)
+               for role, pairs in names.pairs.items() for label, _ in pairs if isinstance(label, str) and label]
+    aliases.extend(("other", value) for value in (*names.ckeys, *names.pmc, *names.staff_aliases))
+    words = re.sub(r"[^\w\s]", " ", request)
+    full_words = re.sub(r"[^\w\s]", " ", text)
+    for role, label in aliases:
+        key = fold(label)
+        if not key or role == "item_group" and key in {"may moi", "may cu", "phu kien"}:
+            continue
+        pattern = r"(?<!\w)" + r"\s+".join(map(re.escape, key.split())) + r"(?!\w)"
+        if role == "model":
+            literal = r"[\W_]*".join(map(re.escape, model_key(label)))
+            if literal and re.search(r"(?<!\w)" + literal + r"(?!\w)", question.casefold()):
+                return None
+        if any(hit.start() < span["end"] and left < hit.end() for hit in re.finditer(pattern, full_words)):
+            return None
+        for hit in re.finditer(pattern, words):
+            if (target_span is not None and target_span[0] <= hit.start() <= hit.end() <= target_span[1]
+                    and role in {target_role, "brand"}):
+                continue
+            return None
+
+    groups = {"field": "item_group", "op": "in", "value": scope["groups"]}
+    where = [target_filter] if shape == "model" else [groups]
+    alternate = [target_filter, groups] if shape == "model" else [] if shape == "ranking" else None
+    if shape == "share":
+        where.append(target_filter)
+    evidence = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    evidence.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identity}
+                    for i in scope["bindings"] for identity in bindings[i]["source_identities"])
+    entry = lambda value: {"state": "known", "value": value, "evidence": evidence}
+    output = ({"type": "list", "output": "key", "k": int(match["k"])} if shape == "ranking" else
+              {"type": "percent" if shape == "share" else "number", "output": "scalar"})
+    proof = {
+        "period": period, "measure": entry(measure), "output": entry(output),
+        "grouping": entry("model_line" if shape == "ranking" else None),
+        "operation": entry({"ranking": "ranking", "share": "share"}.get(shape, "aggregate")),
+        "predicates": {**entry(where), "exact": True, "sold_device_scope": {
+            "equivalent_where": alternate, "pick_order": "desc" if shape == "ranking" else None}},
+    }
+    if shape == "share":
+        proof["comparison"] = entry({"kind": "share", "denom_where": [groups]})
+    return proof
+
+
+def _debt_snapshot_count_evidence(question, names, profile, as_of):
+    """Bind one whole request for customers still owing at the current cutoff."""
+    if as_of is None or "debt_left" not in (profile.get("measures") or []):
+        return None
+    text = strip_accents(question).lower()
+    if len(text) != len(question):
+        return None
+    date_prefix = r"(?:(?:tinh )?(?:den|toi) het ngay|tinh (?:den|toi) ngay)"
+    date_value = r"(?P<day>[0-9]{1,2})/(?P<month>[0-9]{1,2})/(?P<year>20[0-9]{2})"
+    count = r"(?:bao nhieu|bnhiu|may)"
+    customer = r"khach(?: hang)?"
+    positive = (r"(?:(?:con (?:cong )?no)(?: (?:voi )?(?:cua hang|tiem))?"
+                r"|chua tra het no|no chua tra xong|(?:con )?thieu tien (?:tiem|cua hang))")
+    frames = (
+        rf"(?:(?:tiem|cua hang) )?(?:co |con )?{count} {customer} {positive}",
+        rf"(?:so|so luong|tong so) {customer} {positive} la {count}(?: nguoi)?",
+        rf"(?P<command>dem) (?:cac )?{customer} {positive} (?:duoc )?(?:{count}|nhieu) nguoi",
+    )
+    request = re.fullmatch(rf"{date_prefix} {date_value},? (?:{'|'.join(frames)})(?: (?:a|nhi|ha|z|nhe))?\??", text)
+    if not request or (request['command'] and question[slice(*request.span('command'))].lower() not in {"đếm", "dem"}):
+        return None
+    try:
+        cutoff = periods._date(f"{request['year']}-{int(request['month']):02}-{int(request['day']):02}")
+        if cutoff != periods._date(as_of):
+            return None
+    except (TypeError, ValueError):
+        return None
+    cutoff = cutoff.isoformat()
+
+    from src.plan.names import NameIndex, RAW
+    from src.plan.semantic import _cn
+    bindings = profile.get("source_bindings") or []
+    if ("customer" not in (profile.get("fields") or []) or profile.get("source_errors")
+            or profile.get("unmatched_declared_sources") or not bindings
+            or any(not b.get("source_identities") for b in bindings)
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= getattr(names, "pairs", {}).keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, k, None), (set, list, tuple)) for k in ("ckeys", "pmc"))):
+        return None
+    evidence = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    for i, binding in enumerate(bindings):
+        roles = set((binding.get("roles") or {}).values())
+        if not ({"order_id", "ordered_at"} <= roles and {"customer_id", "customer_name", "customer_phone"} & roles):
+            continue
+        # The advertised debt measure already includes validated note-derived balances.
+        if "debt_left" not in roles and not ("order_total" in roles and {"paid", "note"} & roles):
+            continue
+        identities = binding["source_identities"]
+        if not all(isinstance(identity, dict) and all(isinstance(identity.get(k), str) and identity[k]
+                   for k in ("extracted", "declared", "identity", "transform")) for identity in identities):
+            return None
+        evidence.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identity}
+                        for identity in identities)
+    if len(evidence) == 1:
+        return None
+
+    from src.plan.scope import _matches
+    literal_pairs = [(_cn(label) if role == "customer" else label, key)
+                     for role, pairs in names.pairs.items() for label, key in pairs
+                     if isinstance(label, str) and label]
+    literal_pairs.extend((_cn(key), key) for key in names.ckeys)
+    literal_pairs.extend((label, label) for label in (*names.pmc, *names.staff_aliases))
+    literals = NameIndex({"literal": literal_pairs}, set(), set())
+    if _matches(question, "literal", literals):
+        return None
+    from src.plan.model_identity import model_key
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and re.search(r"(?<!\w)" + literal + r"(?!\w)", question.casefold()):
+            return None
+
+    entry = lambda value: {"state": "known", "value": value, "evidence": evidence}
+    return {"measure": entry("debt_left"), "period": entry({"kind": "until", "date": cutoff}),
+            "grouping": entry("customer"), "output": entry({"type": "number", "output": "count"}),
+            "predicates": {**entry([]), "exact": True, "debt_snapshot_cutoff": cutoff}}
+
+
+
+def counter_revenue_share_month(question):
+    """One positive monthly counter-sales share of the shop's revenue."""
+    if any(char in question for char in "\r\n"):
+        return None
+    text = " ".join(strip_accents(question).lower().split())
+    request = re.fullmatch(
+        r"(?:hoi nhanh,? )?(?:th(?:ang)? *)?(?P<month>0?[1-9]|1[0-2])"
+        r"(?: */ *| *- *| nam )(?P<year>[1-9]\d{3}),? "
+        r"(?:(?:doanh thu|dthu|tien) )?(?:cac )?don ban tai quay chiem "
+        r"(?:bao nhieu|bnhiu|bn|may) *(?:%|phan tram) tong (?:doanh thu|dthu)"
+        r"(?: ca thang| (?:cua|kua) (?:shop|tiem)(?: (?:minh|mik))?)?"
+        r"(?: vay| luon| a| nha)?[?.]?",
+        text,
+    )
+    if request:
+        return f"{request['year']}-{int(request['month']):02d}"
+    return None
+
+
+def question_evidence(question, names, profile, *, as_of=None, calendar=None):
+    result = _question_semantics(question, profile, names=names)
+    quantity_unit = _quantity_unit_evidence(question, names, profile, result)
+    if quantity_unit:
+        result["fields"].update(quantity_unit)
+    delivery = _delivery_order_evidence(question, names, profile, as_of)
+    if delivery:
+        result["fields"].update(delivery)
+    phone_financial = _phone_financial_evidence(question, names, profile, result)
+    if phone_financial:
+        result["fields"].update(phone_financial)
+        return result  # The closed request has no independent item/entity scope.
+    sold_device = _sold_device_evidence(question, names, profile, result)
+    if sold_device:
+        result["fields"].update(sold_device)
+        return result
+    debt_snapshot = _debt_snapshot_count_evidence(question, names, profile, as_of)
+    if debt_snapshot:
+        result["fields"].update(debt_snapshot)
+        return result
     # Missing sources can hide a same-name identity in another role: absence is not evidence.
     if names is None or profile.get("source_errors") or profile.get("unmatched_declared_sources"):
         return result
     bindings = profile.get("source_bindings") or []
     if not bindings or any(not b.get("source_identities") for b in bindings):
         return result
+    counter_aliases = getattr(names, "counter_channel_aliases", ())
+    counter_month = counter_revenue_share_month(question) if counter_aliases else None
     mentioned = {}
     for role, pairs in names.pairs.items():
         if role not in ENTITY_ROLES:
             continue
         for label, key in pairs:
             if not isinstance(label, str) or not label:
+                continue
+            if role == "channel" and counter_aliases and fold(label) in counter_aliases and counter_month is None:
                 continue
             for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", question, re.IGNORECASE):
                 entry = mentioned.setdefault((match.start(), match.end()), {"roles": set(), "keys": set()})
@@ -326,6 +1312,39 @@ def _period_identity(period):
     return result
 
 
+def _period_matches(expected, actual, leaf, as_of, calendar):
+    """Compare the date scopes the executor uses, with no model interpretation."""
+    if _period_identity(expected) == _period_identity(actual):
+        return True
+    if as_of is None:
+        return False
+    # These measures read a snapshot at the cutoff, ignoring the range start.
+    snapshot = leaf.get("measure") in {
+        "stock", "stock_big", "stock_value", "debt_left", "debt_age", "instalments_due", "instalments_left",
+        "instalments_overdue", "instalments_matured", "overdue_customers", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry"}
+
+    def scope(value, base=None):
+        if value is None and snapshot:
+            value = {"kind": "until", "date": periods._date(as_of).isoformat()}
+        if value == "previous":
+            start, end = periods.previous(base, as_of, calendar)
+        elif value == "same_period_last_year":
+            start, end = periods.last_year(base, as_of, calendar)
+        else:
+            start, end = periods.resolve(value, as_of, calendar)
+        end = min(end, periods._date(as_of))
+        return end if snapshot else (start, end)
+
+    try:
+        if isinstance(expected, dict) and "period" in expected:
+            return isinstance(actual, dict) and "period" in actual \
+                and scope(expected["period"]) == scope(actual["period"]) \
+                and scope(expected.get("vs"), expected["period"]) == scope(actual.get("vs"), actual["period"])
+        return scope(expected) == scope(actual)
+    except (schema.PlanError, TypeError, ValueError, KeyError):
+        return False
+
+
 def _predicate_identity(predicate):
     field, op, value = predicate.get("field"), predicate.get("op", "eq"), predicate.get("value")
     if field in ENTITY_ROLES:
@@ -337,13 +1356,35 @@ def _filter_identities(filters):
     return {_predicate_identity(predicate) for predicate in filters or []}
 
 
-def check_intent(plan, contract):
+def _device_filter_identities(filters):
+    """Canonicalize only equivalent source predicates for a proved device scope."""
+    from src.plan.semantic import _attribute_key
+    result = set()
+    for predicate in filters or []:
+        field, op, value = predicate["field"], predicate.get("op", "eq"), predicate["value"]
+        if field == "item_group" and op in {"eq", "in"}:
+            values = value if op == "in" else [value]
+            if all(isinstance(v, str) for v in values):
+                result.add((field, "members", frozenset(map(fold, values))))
+                continue
+        if field in {"model_line", "brand"} and op == "eq" and isinstance(value, str):
+            result.add((field, op, _attribute_key(value)))
+            continue
+        result.add(_predicate_identity(predicate))
+    return result
+
+
+def check_intent(plan, contract, *, as_of=None, calendar=None):
     findings = []
+    device_scope = contract.get("fields", {}).get("predicates", {}).get("sold_device_scope")
+    filter_keys = _device_filter_identities if device_scope else _filter_identities
     for field, entry in contract.get("fields", {}).items():
         if entry.get("state") != "known":
             continue
         expected = entry["value"]
         for path, leaf in walk_plans(plan):
+            if leaf.get("type") in {"unsupported", "unanswerable"}:
+                continue
             if field == "entities":
                 scopes = [("where", leaf.get("where") or [])]
                 compare = leaf.get("compare") or {}
@@ -365,9 +1406,35 @@ def check_intent(plan, contract):
                 continue
             if field == "predicates":
                 actual = leaf.get("where") or []
-                matches = _filter_identities(expected) <= _filter_identities(actual)
+                expected_filters, actual_filters = filter_keys(expected), filter_keys(actual)
+                matches = expected_filters <= actual_filters
+                scope = {}
+                if entry.get("exact") is True:
+                    equivalent = device_scope.get("equivalent_where") if device_scope else None
+                    same = expected_filters == actual_filters or equivalent is not None and filter_keys(equivalent) == actual_filters
+                    matches = (same and not leaf.get("args")
+                               and not set(leaf.get("compare") or {}) - {"kind", "denom_where"})
+                    scope = {"expected_args": {}, "actual_args": leaf.get("args") or {}, "exact": True}
+                    if device_scope and device_scope["pick_order"]:
+                        order = (leaf.get("pick") or {}).get("order", "desc")
+                        matches = matches and order == device_scope["pick_order"]
+                        scope.update(expected_order=device_scope["pick_order"], actual_order=order)
+                    cutoff = entry.get("debt_snapshot_cutoff")
+                    if cutoff is not None:
+                        try:
+                            start, end = periods.resolve(leaf.get("period") or {"kind": "all"}, as_of, calendar)
+                            actual_cutoff = end.isoformat() if start is None or start <= end else None
+                        except (schema.PlanError, TypeError, ValueError, KeyError):
+                            actual_cutoff = None
+                        # The debt executor already filters positive orders before grouping.
+                        having = leaf.get("having")
+                        allowed_having = (None, {"op": "gt", "value": 0})
+                        matches = (matches and cutoff == actual_cutoff and not leaf.get("compare")
+                                   and having in allowed_having)
+                        scope.update(expected_cutoff=cutoff, actual_cutoff=actual_cutoff,
+                                     allowed_having=allowed_having, actual_having=having)
                 findings.append({"field": field, "state": "match" if matches else "contradiction", "expected": expected,
-                                 "actual": actual, "evidence": entry["evidence"], "plan_path": path})
+                                 "actual": actual, "evidence": entry["evidence"], "plan_path": path, **scope})
                 continue
             if field == "period" and "period" in expected and ".compare.other" in path:
                 continue
@@ -375,6 +1442,15 @@ def check_intent(plan, contract):
                       "unit": (leaf.get("args") or {}).get("base_unit", (leaf.get("args") or {}).get("unit")),
                       "grouping": leaf.get("by"), "operation": plan_operation(leaf), "output": plan_output(leaf),
                       "comparison": leaf.get("compare") or {}}.get(field)
+            if field == "unit" and actual is None and entry.get("argument") == "base_unit" and not entry.get("unfiltered") and any(
+                    w["field"] in {"item", "item_group", "size", "brand", "ingredient", "rx", "model_line"}
+                    for w in leaf.get("where") or []):
+                # An exact source scope may already select only this unit; its units
+                # are not established by the question contract alone.
+                findings.append({"field": field, "state": "unknown", "expected": expected, "actual": actual,
+                                 "evidence": entry["evidence"], "plan_path": path,
+                                 "reason": "selected item base units require source proof"})
+                continue
             if field == "period" and "period" in expected:
                 compare = leaf.get("compare") or {}
                 actual = {"period": leaf.get("period"), "vs": (compare["other"].get("period") if "other" in compare else compare.get("vs", "previous")) if compare.get("kind") in {"diff", "pct_change"} else None}
@@ -382,16 +1458,61 @@ def check_intent(plan, contract):
                 # An omitted denominator denotes the complete population in the executor.
                 actual = {**actual, **{k: actual.get(k) or [] for k in ("where", "denom_where") if k in expected}}
             if field == "comparison":
-                matches = all(_filter_identities(actual.get(k)) == _filter_identities(v) if k in {"where", "denom_where"}
+                matches = all(filter_keys(actual.get(k)) == filter_keys(v) if k in {"where", "denom_where"}
                               else actual.get(k) == v for k, v in expected.items())
             elif field == "period":
-                matches = _period_identity(expected) == _period_identity(actual)
+                matches = _period_matches(expected, actual, leaf, as_of, calendar)
+            elif field == "measure":
+                # Counting order groups after a revenue threshold still returns orders.
+                count_groups = (leaf.get("pick") or {}).get("output") == "count"
+                matches = actual == expected
+                if count_groups and actual in {"revenue", "qty", "gross_profit", "order_count"}:
+                    matches = expected == "order_count" and actual == "order_count" and leaf.get("by") == "order"
+                matches = matches or (
+                    expected == "order_count" and actual == "revenue" and leaf.get("type") == "number"
+                    and leaf.get("by") == "order" and count_groups
+                    and bool(leaf.get("having")) and not leaf.get("compare")
+                    and not (leaf.get("args") or {}).get("per_day"))
+                if expected == "delivery_orders" and entry.get("required_args"):
+                    required = entry["required_args"]
+                    arguments = leaf.get("args") or {}
+                    matches = matches and all(arguments.get(k) == v for k, v in required.items())
+                    if not matches and actual == expected:
+                        actual = {"measure": actual, "args": arguments}
             elif field == "unit" and isinstance(expected, str) and isinstance(actual, str):
                 matches = fold(expected) == fold(actual)
+                argument = entry.get("argument")
+                if argument in {"base_unit", "unit"}:
+                    arguments = leaf.get("args") or {}
+                    matches = matches and argument in arguments
+                    if entry.get("exclusive_argument"):
+                        matches = matches and set(arguments) == {argument}
             else:
                 matches = all(actual.get(k) == v for k, v in expected.items()) if field == "output" else actual == expected
-            findings.append({"field": field, "state": "match" if matches else "contradiction", "expected": expected,
-                             "actual": actual, "evidence": entry["evidence"], "plan_path": path})
+            if field == "unit" and entry.get("unfiltered") and leaf.get("where"):
+                matches = False
+            finding = {"field": field, "state": "match" if matches else "contradiction"}
+            if field == "unit" and entry.get("argument") == "base_unit" and not matches:
+                # Explain the existing key requirement before bounded feedback
+                # can truncate the evidence. Matching decisions stay unchanged.
+                arguments = leaf.get("args") or {}
+                finding.update(expected_argument="base_unit", actual_argument=(
+                    "base_unit" if "base_unit" in arguments else "unit" if "unit" in arguments else None),
+                    reason="base-unit selection requires args.base_unit; args.unit requests conversion")
+            if field == "unit" and entry.get("argument") == "unit" and "unit" not in (leaf.get("args") or {}):
+                finding.update(expected_argument="unit", actual_argument="base_unit" if "base_unit" in (leaf.get("args") or {}) else None,
+                               reason="target conversion requires args.unit; args.base_unit selects a cohort")
+            if field == "unit" and entry.get("exclusive_argument"):
+                arguments = leaf.get("args") or {}
+                argument = entry.get("argument")
+                if set(arguments) != {argument}:
+                    finding.update(expected_argument=argument, actual_argument="+".join(sorted(arguments)) or None,
+                                   reason=f"this single total requires only args.{argument}; extra arguments change the requested quantity")
+            if field == "unit" and entry.get("unfiltered") and leaf.get("where"):
+                finding.update(expected_scope="all_items", actual_scope="filtered",
+                               reason="the whole unit request establishes no item or other filter; retain the complete requested cohort")
+            finding.update(expected=expected, actual=actual, evidence=entry["evidence"], plan_path=path)
+            findings.append(finding)
     return findings
 
 

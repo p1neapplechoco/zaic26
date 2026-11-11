@@ -1,0 +1,49 @@
+{
+  "archive_sha256": "517dbf9e2df279f1c05c310b1e630ba7b9899f753a4b41cf982901e09636ed3d",
+  "completed_questions": 32,
+  "directory": "/home/pineapple/Desktop/projects/zaic26/research/v38-goal/train-dev32-v38",
+  "files": {
+    "attempt-records.jsonl": {
+      "bytes": 2503265,
+      "sha256": "0323e2f9f81264c9640b8b70eb36533881463a21321c7c89a589905c953a08d8"
+    },
+    "evaluation-oracle-freeze.json": {
+      "bytes": 240,
+      "sha256": "294a9bec8d0119d1a3da6ade4f984f0c9630f80daa25a81f65a5a59518496134"
+    },
+    "frozen-artifacts.after.json": {
+      "bytes": 52547,
+      "sha256": "be8afcbe538a143609772c08bf8dac05884cab805fe519247dc582e5a28318df"
+    },
+    "frozen-artifacts.before.json": {
+      "bytes": 52526,
+      "sha256": "d4a8bd4e4237e428b7a0ab4b90ce4152ccda955b9714d9cbeed4e1edaaf6247c"
+    },
+    "metrics.json": {
+      "bytes": 1096,
+      "sha256": "266db378b2e48efec1937243623650ea3e651382f0b689d5d4dc0c4a0164441c"
+    },
+    "records.jsonl": {
+      "bytes": 2503265,
+      "sha256": "4b667570e81bed52239274d882b1e80166b23b48ddeb0c2c1e2b44587537068f"
+    },
+    "records.run.json": {
+      "bytes": 77705,
+      "sha256": "9d69d359d4578023eeb9f21527ad01a4135e3fad4cd734ca91fe95da9cb670e1"
+    },
+    "scored.json": {
+      "bytes": 16359,
+      "sha256": "48f9165685cbe00b92a0a314530a16c1dc29f99a04206dba33d56f1729e36a31"
+    }
+  },
+  "final_snapshot": "6db0474f586f4e6882a62dfe6e8e37ff",
+  "mode": "dev32",
+  "pins_sha256": "8a554f1dfa2427b982279b037e7b58c30f9f7f0b7144a55d5199a3bc6a516745",
+  "process_state": "Z",
+  "reference_opened": false,
+  "run_id": "c94282e95066908dac79bac59db3d4ea6a21ffb5e9c6c67359a2aa1ac3776b1d",
+  "run_manifest_sha256": "9d69d359d4578023eeb9f21527ad01a4135e3fad4cd734ca91fe95da9cb670e1",
+  "score_computed": false,
+  "status": "terminal_files_verified",
+  "verified_utc": "2026-11-11T00:26:08.286027+00:00"
+}

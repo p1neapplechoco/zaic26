@@ -41,7 +41,10 @@ def surface_fields(profile=None, extended_tools=False):
 
 
 def surface_measures(enabled, profile=None, extended_tools=False):
-    measures = set(enabled) & schema.MEASURES - {"cash_in", "new_members"}
+    measures = set(enabled) & schema.MEASURES - {"cash_in"}
+    delivery_cap = (profile or {}).get('capabilities', {}).get('delivery_lines', {})
+    if delivery_cap.get('status') not in {'available','empty'} or not delivery_cap.get('units'):
+        measures.discard('delivered_qty')
     if not extended_tools:
         measures &= CORE_MEASURES
         if (profile or {}).get("extended_debt"):
@@ -104,6 +107,41 @@ def measure_arg_properties(measure, extended_tools=False):
     if extended_tools:
         return dict(sorted(deepcopy(schema.argument_properties(measure)).items()))
     return {key: deepcopy(value) for key, value in CORE_ARGS.items() if key in CORE_MEASURE_ARGS[measure]}
+
+
+def _phone_count_contract(measure, fields, profile=None):
+    if measure == "new_members":
+        return {"properties": {"type": {"const": "number"}, "args": _obj({}),
+                               "where": _nullable({"type": "array", "maxItems": 0}), "period": _ref("period"),
+                               **{key: {"type": "null"} for key in ("by", "pick", "having", "compare")}},
+                "required": ["period"]}
+    if measure == 'delivered_qty':
+        filt = _obj({'field': {'const':'item'}, 'op': {'const':'eq'},
+                     'value': {'type':'string','minLength':1}}, ['field','value'])
+        filters = {'type':'array','maxItems':1,'items':filt} if 'item' in fields else {'type':'array','maxItems':0}
+        return {'properties': {'type':{'const':'number'}, 'period':_ref('period'),
+                              'args':_obj({'unit':{'type':'string','enum':(profile or {}).get('capabilities', {}).get('delivery_lines', {}).get('units', [])}}, ['unit']),
+                              'where':_nullable(filters),
+                              **{k:{'type':'null'} for k in ('by','pick','having','compare')}},
+                'required':['period','args']}
+    if measure not in {"instalments_matured", "warrantied_devices"}:
+        return None
+    matured = measure == "instalments_matured"
+    scalar = {"type": ["string", "number", "boolean", "null"]}
+    allowed = sorted(set(fields) & ({"customer"} if matured else {"item", "brand", "model_line"}))
+    filt = _obj({"field": {"enum": allowed} if allowed else {"not": {}},
+                 "op": {"const": "eq"}, "value": scalar}, ["field", "value"])
+    if not matured:
+        member = deepcopy(filt)
+        member["properties"].update(op={"const": "in"}, value={"type": "array", "items": scalar})
+        member["required"].append("op")
+        filt = {"anyOf": [filt, member]}
+    # Native decoding ignores not:{}, so an empty field set needs an empty-only array.
+    filters = {"type": "array", "items": filt} if allowed else {"type": "array", "maxItems": 0}
+    props = {"type": {"const": "number"}, "where": _nullable(filters),
+             **{key: {"type": "null"} for key in ("by", "pick", "having", "compare")}}
+    props["period"] = _nullable(_obj({"kind": {"const": "until"}, "date": {"type": "string"}}, ["kind", "date"])) if matured else _ref("period")
+    return {"properties": props, "required": [] if matured else ["period"]}
 
 
 def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, fields=None, profile=None, source_fact_checks=False):
@@ -174,6 +212,10 @@ def build_plan_json_schema(enabled, comparisons=None, *, extended_tools=False, f
         props = measure_arg_properties(measure, extended_tools)
         argument_rules.append({"if": {"properties": {"measure": {"const": measure}}, "required": ["measure"]},
                                "then": {"properties": {"args": _obj(props)}}})
+        contract = _phone_count_contract(measure, fields, profile) if extended_tools else None
+        if contract:
+            argument_rules.append({"if": {"properties": {"measure": {"const": measure}}, "required": ["measure"]},
+                                   "then": contract})
     defs["numeric"]["allOf"] = deepcopy(argument_rules)
     shapes = []
     for t in sorted(schema.TYPES - {"unsupported", "unanswerable"}):
@@ -241,20 +283,35 @@ def build_decoder_json_schema(enabled, comparisons=None, *, extended_tools=False
     # objects rather than relying on allOf semantics the backend can discard.
     shapes = native["allOf"][-3]["anyOf"]
     grouped = {}
+    filter_fields = defs["filter"]["anyOf"][0]["properties"]["field"].get("enum", [])
     for measure in sorted(surface_measures(enabled, profile, extended_tools)):
         arguments = measure_arg_properties(measure, extended_tools)
-        signature = json.dumps(arguments, sort_keys=True)
+        contract = _phone_count_contract(measure, filter_fields, profile) if extended_tools else None
+        signature = json.dumps([arguments, contract], sort_keys=True) if contract else json.dumps(arguments, sort_keys=True)
         grouped.setdefault(signature, (arguments, []))[1].append(measure)
     aggregates, numerics = [], []
     for arguments, measures in grouped.values():
+        contract = _phone_count_contract(measures[0], filter_fields, profile) if extended_tools else None
         for shape in shapes:
+            if contract and shape["properties"]["type"]["const"] != "number":
+                continue
             properties = deepcopy(native["properties"])
             properties.update(deepcopy(shape["properties"]))
+            # These scalar types have no count/share output exception. Compile
+            # their optional k bound while retaining omitted/null pick defaults.
+            if shape["properties"]["type"]["const"] in {"string", "date"}:
+                for pick in properties["pick"]["anyOf"]:
+                    if pick.get("type") == "object":
+                        pick["properties"]["k"] = {"const": 1}
             properties.update(measure={"enum": measures}, args=_obj(arguments))
-            aggregates.append(_obj(properties, dict.fromkeys(["type", "measure", *shape.get("required", [])])))
+            if contract: properties.update(deepcopy(contract["properties"]))
+            aggregates.append(_obj(properties, dict.fromkeys(["type", "measure", *shape.get("required", []), *(contract or {}).get("required", [])])))
         numeric = deepcopy(defs["numeric"])
         numeric.pop("allOf", None)
         numeric["properties"].update(measure={"enum": measures}, args=_obj(arguments))
+        if contract:
+            numeric["properties"].update(deepcopy(contract["properties"]))
+            numeric["required"] += contract["required"]
         numerics.append(numeric)
     defs["aggregate"] = {"anyOf": aggregates} if aggregates else {"not": {}}
     defs["numeric"] = {"anyOf": numerics} if numerics else {"not": {}}

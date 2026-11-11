@@ -12,7 +12,7 @@ class StaffIdentity:
             fold(c.get('text', '')) for c in readme.get('conventions', []))
         self.calling_names = bool(re.search(r'\bten goi\b|\bcalling names?\b', conventions))
         for table, columns in roles.items():
-            if 'staff' not in columns.values() or not set(columns.values()) & {'commission_pct', 'staff_aliases'}:
+            if 'staff' not in columns.values() or not set(columns.values()) & {'commission_pct', 'staff_aliases', 'staff_id'}:
                 continue
             try:
                 roster = _resolve(src.data(table), columns, readme=readme)
@@ -23,6 +23,8 @@ class StaffIdentity:
                 if not name:
                     continue
                 aliases = {name} | {x.strip() for x in re.split(r'[,;]', _text(row.get('staff_aliases')) or '') if x.strip()}
+                if code := _text(row.get('staff_id')):
+                    aliases.add(code)
                 if self.calling_names:
                     aliases.add(name.split()[-1])
                 for alias in aliases:
@@ -43,7 +45,7 @@ class StaffIdentity:
                     observed.add(name)
         bare = set()
         for table, columns in roles.items():
-            if 'staff' not in columns.values() or set(columns.values()) & {'commission_pct', 'staff_aliases'}:
+            if 'staff' not in columns.values() or set(columns.values()) & {'commission_pct', 'staff_aliases', 'staff_id'}:
                 continue
             try:
                 bare.update(self.key(name) for name in _resolve(src.data(table), columns, readme=readme).get('staff', [])

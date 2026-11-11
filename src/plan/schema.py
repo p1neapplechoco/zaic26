@@ -6,13 +6,14 @@ from copy import deepcopy
 
 TYPES = {"number", "percent", "date", "string", "list", "table", "boolean", "unanswerable", "unsupported"}
 MEASURES = {
+    "delivered_qty",
     "revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty", "gross_profit",
     "net_profit", "unit_price", "import_total", "avg_import_price", "import_qty", "debt_left", "debt_added",
     "debt_collected", "debt_age", "stock", "stock_big", "stock_value", "delivery_batches", "price_effect",
     "active_days", "import_count", "cash_in", "voucher_total", "points_total", "ship_total", "new_members",
-    "customer_purchase_days",
+    "customer_purchase_days", "avg_customer_pays", "avg_unit_revenue",
     "warranty_rate", "plate_count", "repeat_plates", "commission", "tradein_total", "customer_pays", "overdue_customers",
-    "instalments_due", "instalments_left", "instalments_overdue", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry", "delivery_orders", "price_change_date", "warranty_events",
+    "instalments_due", "instalments_left", "instalments_overdue", "instalments_matured", "warrantied_devices", "expiring_value", "expiring_lots", "expiring_items", "nearest_expiry", "delivery_orders", "price_change_date", "warranty_events",
 }
 ENABLED_MEASURES = {"revenue", "order_count", "avg_order_value", "cancel_rate", "status_count", "customer_count", "qty",
                     "gross_profit", "debt_left", "debt_added", "debt_collected", "debt_age", "import_total", "avg_import_price",
@@ -66,9 +67,13 @@ for _m in ("expiring_value", "expiring_lots", "expiring_items"):
 MEASURE_ARGS["price_effect"] = frozenset({"date", "target_price", "n"})
 MEASURE_ARGS["price_change_date"] = frozenset({"date", "target_price", "direction", "occurrence"})
 MEASURE_ARGS["delivery_orders"] = frozenset({"min_batches"})
-for _m in ("nearest_expiry", "net_profit", "repeat_plates", "warranty_events", "warranty_rate"):
+MEASURE_ARGS["delivered_qty"] = frozenset({"unit"})
+for _m in ("nearest_expiry", "net_profit", "repeat_plates", "warranty_events", "warranty_rate", "instalments_matured", "warrantied_devices"):
     MEASURE_ARGS[_m] = frozenset()
 MEASURE_ARGS["customer_purchase_days"] = frozenset()
+MEASURE_ARGS["new_members"] = frozenset()
+for _m in ("avg_customer_pays", "avg_unit_revenue"):
+    MEASURE_ARGS[_m] = frozenset()
 
 
 def argument_properties(measure: str) -> dict:
@@ -174,7 +179,9 @@ def _args(plan):
     if plan.get("by") == "debt_age_bucket":
         _req(m in {"debt_left", "debt_age"} and edges is not None, "debt_age_bucket needs debt state and explicit age_buckets")
     debt_fields = {w["field"] for w in (plan.get("where") or [])} & {"debt_age", "due_date", "days_overdue"}
-    _req(not debt_fields or m in {"debt_left", "debt_age"}, "debt predicates require a debt state measure")
+    order_terms = m == "order_count" and "debt_age" not in debt_fields
+    _req(not debt_fields or m in {"debt_left", "debt_age"} or order_terms,
+         "debt predicates require a debt state measure, except recorded order terms on order_count")
 
 
 def validate(plan: dict, enabled: set[str] | None = None, comparisons: set[str] | None = None,
@@ -193,6 +200,7 @@ def validate(plan: dict, enabled: set[str] | None = None, comparisons: set[str] 
     _req(isinstance(plan.get("args", {}), dict), "args must be an object")
     _where(plan.get("where"), fields)
     _args(plan)
+    _req(plan.get("by") is None or isinstance(plan["by"], str), "$.by must be a grouping string or null")
     if fields is not None:
         group_field = "debt_age" if plan.get("by") == "debt_age_bucket" else plan.get("by")
         used = {w["field"] for w in (plan.get("where") or [])} | ({group_field} if group_field in FIELDS else set())
@@ -276,6 +284,28 @@ def validate(plan: dict, enabled: set[str] | None = None, comparisons: set[str] 
             if isinstance(v, dict):
                 validate_period(v)
     m, args = plan["measure"], plan.get("args") or {}
+    if m == "new_members":
+        _req(plan["type"] == "number" and plan.get("period") is not None and not plan.get("where")
+             and not args and not any(plan.get(x) is not None for x in ("by", "pick", "having", "compare")),
+             "new_members needs a registration period and scalar number; no filters/args/grouping/comparison")
+    if m == "delivered_qty":
+        ws = plan.get("where") or []
+        _req(plan["type"] == "number" and plan.get("period") is not None and bool(args.get("unit"))
+             and len(ws) <= 1 and all(w["field"] == "item" and w.get("op", "eq") == "eq"
+                                      and isinstance(w['value'],str) and bool(w['value'].strip()) for w in ws)
+             and not any(plan.get(x) is not None for x in ("by", "pick", "having", "compare")),
+             "delivered_qty needs number, original-order period, explicit unit, optional exact item; no grouping/compare")
+    if m in {"instalments_matured", "warrantied_devices"}:
+        _req(plan["type"] == "number" and not any(plan.get(x) is not None for x in ("by", "pick", "having", "compare")),
+             f"{m} needs number output and no grouping/pick/having/comparison")
+        allowed = {"customer"} if m == "instalments_matured" else {"item", "brand", "model_line"}
+        _req(all(w["field"] in allowed and w.get("op", "eq") in ({"eq"} if m == "instalments_matured" else {"eq", "in"})
+                 for w in plan.get("where") or []), f"{m} unsupported filters")
+        period = plan.get("period")
+        if m == "instalments_matured":
+            _req(period is None or period["kind"] == "until", "instalments_matured needs until or omitted period")
+        else:
+            _req(period is not None, "warrantied_devices needs a sale period")
     if m in {"price_effect", "price_change_date"}:
         ws = plan.get("where") or []
         _req(len(ws) == 1 and ws[0]["field"] == "item" and ws[0].get("op", "eq") == "eq"

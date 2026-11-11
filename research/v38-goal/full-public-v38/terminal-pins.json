@@ -1,0 +1,16 @@
+{
+  "files": {
+    "attempt-records.jsonl": "b31fe731dca77f343962f8bcd1a0fb20d7320b1a071a07bbf90e726dac3659f2",
+    "evaluation-oracle-freeze.json": "fee1d83d6ad2875700a02936c1e5b21310520672fd78be40a714cafdf077e771",
+    "evaluation.json": "25d628c14c130ac78adb340512e03cfeec9100080f305d2502e273bf8b5cf75d",
+    "frozen-artifacts.after.json": "2f72ca9c0fbc634702014173b476b55b49325ca53ee508aba656a97836c28607",
+    "frozen-artifacts.before.json": "6acf456df99ff0817fa37af2009eff53af1f1278552b0626e3e51c4b3944525d",
+    "metrics.json": "efa33be4f2be77b61cfaec5b6f546d2a648ebee519424dd7204e4bfec1a0b425",
+    "records.jsonl": "dcc729a8334e02c94a1ba6a6ce17421c7bcf5960552afc43de4a50b0f7b7b699",
+    "records.run.json": "4ff43b5f742d8638293e99960b6d0dfe1635e0d87c07586b8d0b64dacf6758a3",
+    "submission.jsonl": "5d0b755e90b02acbc18340d140ff08082d6f36bacd86c3eed19664d950bec88c"
+  },
+  "preflight_sha256": "80c4b61df4d5873ee2a418d580a92082ace845c26754c8b4df7c04f1f5a65c96",
+  "run_id": "d3b143c52de5f39eca8dcd2b98bf4ab44401c5e6858b8b52dcbd6c608d4ee7ba",
+  "source_freeze_sha256": "e83c2f9c67ce09a1c0061efadde0c1cf4c5506dae215357437334ce1cfb157dc"
+}
