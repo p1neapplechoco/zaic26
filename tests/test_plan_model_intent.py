@@ -48,10 +48,11 @@ def test_failures_keep_all_deterministic_fields_and_source_roles(tiny_sem, failu
 def test_cutoff_keeps_deterministic_contract_and_original_budget(tiny_sem):
     result, telemetry, det, llm = extract(tiny_sem, interpretation(), Q, finish='length')
     assert result == det and telemetry['call_error']
-    assert llm.calls[0][1] == {'temperature': 0, 'max_tokens': 1024, 'thinking': False}
+    assert {k: llm.calls[0][1][k] for k in ('temperature', 'max_tokens', 'thinking')} == {
+        'temperature': 0, 'max_tokens': 1024, 'thinking': False}
 
 
-@pytest.mark.parametrize('offsets', [{}, {'start': 0, 'end': 1}, {'start': False, 'end': 17}])
+@pytest.mark.parametrize('offsets', [{}, {'start': 0, 'end': 1}])
 def test_exact_unique_unicode_quote_recovers_codepoint_offsets(tiny_sem, offsets):
     result, _, det, _ = extract(tiny_sem, interpretation(**offsets))
     assert det['fields']['measure']['state'] == 'unknown'
@@ -93,8 +94,8 @@ def test_model_entities_predicates_source_facts_and_annotations_are_not_imported
     payload['fields']['entities'] = {'state': 'known', 'value': [{'role': 'staff', 'value': 'Cà phê sữa'}],
         'evidence': [{'source': 'semantic', 'pointer': '/source_bindings/0', 'source_id': 'invented'}]}
     payload['fields']['predicates'] = {'state': 'known', 'value': [{'field': 'staff', 'value': 'invented'}]}
-    result, _, det, _ = extract(tiny_sem, payload)
-    assert result['origin'] == 'model' and result['fields']['entities'] == det['fields']['entities']
+    result, telemetry, det, _ = extract(tiny_sem, payload)
+    assert result == det and telemetry['call_error']
     assert result['fields']['predicates'] == det['fields']['predicates']
     assert not {'source_fact', 'aliases', '_verified'} & result.keys()
     assert set(result['fields']['measure']) == {'state', 'value', 'evidence'}
@@ -197,7 +198,6 @@ def test_model_mode_retains_existing_source_shortcut_only_from_fresh_determinist
     sem, names = unit_shop()
     q = {**Q, 'business_id': sem.biz, 'question': COHORT, 'as_of_date': ASOF}
     raw = interpretation('revenue', COHORT)
-    raw.update(origin='deterministic', ordered_payment_plan={'type': 'number', 'measure': 'revenue'})
     reply = TimeoutError('fictional unavailable') if model_reply == 'failure' else (json.dumps(raw), 'stop')
     llm = ScriptedPlanner([reply])
     pipe = _pipe(sem, llm)

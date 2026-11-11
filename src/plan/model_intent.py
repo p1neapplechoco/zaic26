@@ -1,10 +1,13 @@
 """Question-only model interpretations. These are planner advice, never proof."""
 import json
+import hashlib
 import re
 from copy import deepcopy
 
 from src.normalizer.vn_text import strip_accents
 from src.plan.intent import validate_evidence
+from src.plan import schema
+from src.plan.json_schema import build_plan_json_schema
 from src.plan.schema import PERIOD_KEYS
 from src.plan.semantic import fold
 from src.plan.model_identity import model_key
@@ -12,7 +15,10 @@ from src.plan.source_facts import _request_text
 
 ADVISORY_FIELDS = ("measure", "operation", "output", "grouping", "unit", "period")
 EXTRACTION_GUIDANCE = (
-    " Return only measure, operation, output, grouping, unit or period when unambiguous; omit unknowns. "
+    ' Keep the outer {"fields":{...}} envelope and return one bare JSON object, without fences or prose. '
+    'Inside fields, include only optional measure, operation, output, grouping, unit or period entries. '
+    'Each included entry MUST contain state="known", value, and evidence with one or two '
+    '{"source":"question","text":"verbatim original-question quote"} objects; omit unknown entries. '
     "Use SHORT verbatim original-question quotes; start/end offsets may be omitted. Never quote notes or "
     "source names as semantic evidence. Do not emit entities, predicates, filters, source assertions or annotations. "
     "The underlying measure differs from requested output: counting daily revenue groups still uses revenue. "
@@ -21,6 +27,51 @@ EXTRACTION_GUIDANCE = (
     "For scalar group KEY output, hour uses type number, day/week/month use date, other groups use string. "
     "Group count uses number, share uses percent, value uses the metric's unit; omit unclear output."
 )
+
+
+def extraction_response_format():
+    """Closed wire envelope; question anchoring and semantic validation remain independent."""
+    def obj(properties, required=()):
+        return {"type": "object", "properties": properties, "required": list(required), "additionalProperties": False}
+
+    # Reuse the DSL period grammar and selectors, without importing plan arguments or filters.
+    catalog = build_plan_json_schema(set())["$defs"]
+    period = catalog["period"]
+    selectors = set(catalog["pick"]["properties"]["output"]["enum"]) | {"scalar", "items"}
+    values = {
+        "measure": {"type": "string", "enum": sorted(schema.MEASURES)},
+        "operation": {"type": "string", "enum": sorted(schema.COMPARE | {"aggregate", "ranking", "threshold", "ordered_items"})},
+        "grouping": {"anyOf": [{"type": "string", "enum": sorted(schema.BY)}, {"type": "null"}]},
+        "unit": {"anyOf": [{"type": "string", "minLength": 1}, {"type": "null"}]},
+        "output": obj({"type": {"enum": sorted(schema.TYPES - {"unsupported", "unanswerable"})},
+                       "output": {"enum": sorted(selectors)},
+                       "k": {"anyOf": [{"type": "integer", "minimum": 1}, {"type": "null"}]}}, ["type"]),
+        "period": {"anyOf": [period, obj({"period": period,
+            "vs": {"anyOf": [{"enum": ["previous", "same_period_last_year"]}, period]}}, ["period", "vs"])]},
+    }
+    evidence = {"type": "array", "minItems": 1, "maxItems": 2, "items": obj({
+        "source": {"const": "question"}, "text": {"type": "string", "minLength": 1},
+        "start": {"type": "integer", "minimum": 0}, "end": {"type": "integer", "minimum": 1}}, ["source", "text"])}
+    fields = {field: obj({"state": {"const": "known"}, "value": values[field], "evidence": evidence},
+                         ["state", "value", "evidence"]) for field in ADVISORY_FIELDS}
+    return {"type": "json_schema", "json_schema": {"name": "intent_contract", "strict": True,
+            "schema": obj({"fields": obj(fields)}, ["fields"])}}
+
+
+def validate_extraction_protocol(raw, response_format):
+    from jsonschema import Draft202012Validator
+    if not Draft202012Validator(response_format["json_schema"]["schema"]).is_valid(raw):
+        # Do not serialize a reply body into telemetry through ValidationError.__str__.
+        raise ValueError("invalid intent extraction envelope, values or question evidence")
+
+
+def reply_fingerprints(reply):
+    result = {}
+    for field in ("raw_content", "content", "reasoning"):
+        value = reply.get(field)
+        result[field + "_sha256"] = hashlib.sha256(value.encode()).hexdigest() if isinstance(value, str) else None
+        result[field + "_chars"] = len(value) if isinstance(value, str) else None
+    return result
 
 
 def _period_shape(value):

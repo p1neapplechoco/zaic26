@@ -19,7 +19,8 @@ from src.plan.examples import ExamplePool
 from src.plan.intent import check_intent, extraction_messages, question_evidence, source_plan, walk_plans
 from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
 from src.plan.names import NameIndex
-from src.plan.model_intent import EXTRACTION_GUIDANCE, advisory_message, model_interpretation
+from src.plan.model_intent import (EXTRACTION_GUIDANCE, advisory_message, extraction_response_format,
+                                   model_interpretation, reply_fingerprints, validate_extraction_protocol)
 from src.plan.prompt import build_messages, extract_plan, profile_for_surface, repair_message, repair_context_message, repair_diagnostic
 from src.plan.rules import approved_ranking_criteria, enabled_comparisons, enabled_fields, enabled_measures
 from src.plan.schema import validate
@@ -143,14 +144,18 @@ class PlanPipeline:
             payload["measures"] = sorted(surface_measures(payload["measures"], sem.profile))
             payload["groupings"] = sorted(set(payload["groupings"]) & CORE_BY)
             messages[1]["content"] = json.dumps(payload, ensure_ascii=False)
-        telemetry = _attempt(0, "intent_extraction", messages, False, 1024, 0, False)
-        telemetry["output_mode"] = "bare_json"
+        response_format = extraction_response_format()
+        telemetry = _attempt(0, "intent_extraction", messages, False, 1024, 0, True)
+        telemetry.update(reply_fingerprints({}))
+        telemetry["response_format_hash"] = _hash(response_format)
         try:
-            reply = self.llm.chat(messages, temperature=0, max_tokens=1024, thinking=False)
+            reply = self.llm.chat(messages, temperature=0, max_tokens=1024, thinking=False, response_format=response_format)
             _usage(telemetry, reply)
+            telemetry.update(reply_fingerprints(reply))
             if reply.get("finish_reason") == "length":
                 raise ValueError("intent extraction cut off")
             raw = extract_plan(reply["content"], structured_output=True)
+            validate_extraction_protocol(raw, response_format)
             contract = model_interpretation(q["question"], raw, deterministic, profile=sem.profile, names=names,
                                          as_of=q["as_of_date"], calendar=self.cal,
                                          shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
