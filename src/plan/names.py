@@ -10,6 +10,7 @@ from src.evaluator import normalize_string
 from src.plan.schema import PlanError
 from src.plan.model_identity import model_key
 from src.plan.semantic import Semantic, _attribute_key, _cn, _ckey, _pm, fold
+from src.plan.lookup_advice import build_lookup_advice
 
 TIERS = (normalize_string, fold)
 RAW = {"item_group": "SELECT DISTINCT i_group FROM lines", "customer_group": "SELECT DISTINCT customer_group FROM orders",
@@ -121,6 +122,7 @@ class NameIndex:
         self.pmc = pmc
         self.counter_channel = None
         self.counter_channel_aliases = set()
+        self._observed_lookup_values = {}
 
     @classmethod
     def from_semantic(cls, sem: Semantic) -> "NameIndex":
@@ -131,16 +133,23 @@ class NameIndex:
             models = {key for _, key in pairs['model']}
             pairs['model'] += [(alias, key) for alias, key in sem.profile.get('capabilities', {}).get(
                 'repair_tickets', {}).get('model_aliases', {}).items() if key in models]
-            item = [(n, k) for k, n in q("SELECT ik, label FROM item_labels") if n is not None]
-            item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM lines") if n is not None and k is not None]
+            labels = q("SELECT ik, label FROM item_labels")
+            item = [(n, k) for k, n in labels if n is not None]
+            observed = {"item": [(n, k, "item_labels.label") for k, n in labels if n is not None and k is not None]}
+            labels = q("SELECT DISTINCT ik, item_name FROM lines")
+            item += [(n, k) for k, n in labels if n is not None and k is not None]
+            observed["item"] += [(n, k, "lines.item_name") for k, n in labels if n is not None and k is not None]
             if sem.coded_items:
                 item += [(k, k) for k, _ in q("SELECT ik, label FROM item_labels WHERE ik IS NOT NULL")]
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM lines WHERE ik IS NOT NULL")]
                 item += [(k, k) for k, _ in q("SELECT DISTINCT ik, 1 FROM imports WHERE ik IS NOT NULL")]
-            item += [(n, k) for k, n in q("SELECT DISTINCT ik, item_name FROM imports") if n is not None and k is not None]
+            labels = q("SELECT DISTINCT ik, item_name FROM imports")
+            item += [(n, k) for k, n in labels if n is not None and k is not None]
+            observed["item"] += [(n, k, "imports.item_name") for k, n in labels if n is not None and k is not None]
             item += [(alias, key) for alias, keys in sem.profile.get("item_aliases", {}).items() for key in keys]
             from src.plan.semantic_relations import _JOB_ALIASES
             jobs = q("SELECT DISTINCT job_key,job FROM repair_jobs")
+            observed["job"] = [(n, k, "repair_jobs.job") for k, n in jobs if n is not None and k is not None]
             job_keys = {k for k, _ in jobs}
             pairs["job"] = ([(n, k) for k, n in jobs] + [(k, k) for k in sorted(job_keys)] +
                             [(alias, k) for alias, k in _JOB_ALIASES.items() if k in job_keys])
@@ -195,6 +204,11 @@ class NameIndex:
         finally:
             con.close()
         index = cls(pairs, ckeys, pmc)
+        if sem.status == "ok":
+            # A display-name fallback, or a name equal to its code, does not prove a natural name.
+            index._observed_lookup_values = {field: [(label, key, source) for label, key, source in rows
+                if not (field == "item" and sem.coded_items and fold(label) == fold(key))]
+                for field, rows in observed.items()}
         index.staff_aliases = sem.profile.get("staff_aliases", {})
         index.size_basis = sem.profile.get("size_basis")
         index.rx_complement = sem.profile.get("rx_complement", False)
@@ -225,6 +239,9 @@ class NameIndex:
             if hits:
                 return hits
         return set()
+
+    def lookup_advice(self, error: Exception, plan: dict, *, attempt_index=None):
+        return build_lookup_advice(self._observed_lookup_values, error, plan, attempt_index, self._lookup)
 
     def repair_hint(self, error: str) -> str:
         field, separator, raw = error.partition(" not found: ")
