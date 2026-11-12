@@ -23,7 +23,7 @@ from src.plan.readme import parse_readme
 from src.plan.compound_items import expand_compound_lines
 from src.plan.roles import ORDER_LEVEL, column_roles, complete_source_roles, norm, table_sheets, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 36
+SEM_VERSION = 38
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -1255,7 +1255,8 @@ def _build(src: _Source, readme: dict, roles: dict) -> dict:
     relation_catalog = {**cat, **{field: {("id", row["ik"]): row[field] for row in attributes.to_dict("records") if pd.notna(row[field])} for field in ("brand", "model_line")}}
     relations = build_relations(src, roles, readme, O, lines, item_labels, coded_i, relation_catalog, staff_identity=staff_identity)
     from src.plan.delivery_quantity import build_delivery_quantity
-    delivery_frames, delivery_capability = build_delivery_quantity(src, roles, readme, O, lines, item_labels, cat)
+    delivery_frames, delivery_capability = build_delivery_quantity(src, roles, readme, O, lines, item_labels, cat,
+                                                                  coded_items=coded_i)
     relations.frames.update(delivery_frames)
     if delivery_capability['status'] != 'absent':
         relations.capabilities['delivery_lines'] = delivery_capability

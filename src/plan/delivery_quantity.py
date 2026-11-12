@@ -21,7 +21,7 @@ SCHEMA = {
 }
 
 
-def build_delivery_quantity(src, roles, readme, orders, lines, labels, catalog):
+def build_delivery_quantity(src, roles, readme, orders, lines, labels, catalog, *, coded_items=True):
     """Return new frames/capability only. Unproved rows never become an empty log."""
     from src.plan.semantic import _resolve, _text, _qty_cell
     frames = {t: pd.DataFrame(columns=[c for c, _ in s]) for t, s in SCHEMA.items()}
@@ -118,13 +118,45 @@ def build_delivery_quantity(src, roles, readme, orders, lines, labels, catalog):
         order_items = positive.groupby('order_id').ik.agg(set).to_dict()
         known_items = set(lines.ik.dropna()) | set(labels)
 
+        # A catalogue code is not a sale key in a name-keyed source. Prove its
+        # one-to-one name bridge from the same declared catalogue rows used below.
+        catalog_rows, code_names, name_codes = [], defaultdict(set), defaultdict(set)
+        for table, tr in roles.items():
+            if not {'item_id','item_name'} & set(tr.values()) or not {'base_unit','factor'} & set(tr.values()):
+                continue
+            if table in tables: continue
+            required = {'base_unit'} | ({'factor','big_unit'} if 'factor' in tr.values() else set())
+            raw, proof, _ = bound(table, required, {'item_id','item_name'})
+            resolved = _resolve(raw, {c: 'factor_raw' if r == 'factor' else r for c, r in proof.items()})
+            catalog_rows.append((tr, resolved))
+            for row in resolved.to_dict('records'):
+                code, name = _text(row.get('item_id')), _text(row.get('item_name'))
+                if code is not None and name is not None:
+                    code_names[code].add(fold(name))
+                    name_codes[fold(name)].add(code)
+        canonical_codes = defaultdict(set)
+        for code, declared_names in code_names.items():
+            for name in declared_names:
+                for ik in names.get(name, ()):
+                    canonical_codes[ik].add(code)
+
         def item(record, scope=None):
             code, name = _text(record.get('item_id')), _text(record.get('item_name'))
             by_name = names.get(fold(name), set()) if name else set()
             if code is not None:
-                if code not in known_items or (name and code not in by_name):
-                    raise ValueError('item code/name does not uniquely agree with sales')
-                ik = code
+                if coded_items:
+                    if code not in known_items or (name and code not in by_name):
+                        raise ValueError('item code/name does not uniquely agree with sales')
+                    ik = code
+                else:
+                    declared = code_names.get(code, set())
+                    if len(declared) != 1 or len(name_codes[next(iter(declared))]) != 1:
+                        raise ValueError('catalogue code/name bridge is missing or ambiguous')
+                    targets = names.get(next(iter(declared)), set())
+                    if (len(targets) != 1 or (name and targets != by_name)
+                            or len(canonical_codes[next(iter(targets))]) != 1):
+                        raise ValueError('catalogue code/name bridge conflicts with sales')
+                    ik = next(iter(targets))
             else:
                 if len(by_name) != 1:
                     raise ValueError('item name is unknown or ambiguous')
@@ -207,13 +239,7 @@ def build_delivery_quantity(src, roles, readme, orders, lines, labels, catalog):
             raise ValueError('physical dates conflict within a batch')
 
         edges = defaultdict(list)
-        for table, tr in roles.items():
-            if not {'item_id','item_name'} & set(tr.values()) or not {'base_unit','factor'} & set(tr.values()):
-                continue
-            if table in tables: continue
-            required = {'base_unit'} | ({'factor','big_unit'} if 'factor' in tr.values() else set())
-            raw, proof, _ = bound(table, required, {'item_id','item_name'})
-            resolved = _resolve(raw, {c: 'factor_raw' if r == 'factor' else r for c, r in proof.items()})
+        for tr, resolved in catalog_rows:
             for _, row in resolved.iterrows():
                 ik = item(row)
                 base = _text(row.get('base_unit'))
