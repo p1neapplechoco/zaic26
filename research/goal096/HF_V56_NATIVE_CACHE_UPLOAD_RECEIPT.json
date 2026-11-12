@@ -1,0 +1,51 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "e6297abcd340b07547c43b06cd1288daa95e133e",
+  "prefix": "experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e6297abcd340b07547c43b06cd1288daa95e133e/experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/e6297abcd340b07547c43b06cd1288daa95e133e",
+  "files": {
+    "BACKUP_INPUTS.json": {
+      "bytes": 20835,
+      "sha256": "d4141135e2049729c26802cea2d464020416807440891b385ca0b89c2c4c2c22"
+    },
+    "CACHE_BACKUP_RECEIPT.json": {
+      "bytes": 28045,
+      "sha256": "5411795770caee837b4a724237805056176bd749054c59f0b5602b69614e5148"
+    },
+    "PROOF_BACKUP_RECEIPT.json": {
+      "bytes": 1669,
+      "sha256": "7c5d8bf72264bca20d30a5f1d8bdfd095f585076a94ad0aa4852808891a19c1e"
+    },
+    "v56-source-caches.tar.gz": {
+      "bytes": 190331939,
+      "sha256": "65a4282ae28415ffb62ca3161d8af19870b95198dbc3fac08bbb0e597137b74f"
+    },
+    "v56-source-proofs.tar.gz": {
+      "bytes": 35518,
+      "sha256": "eb2e98cff5b75f46b164dc2f5c82d756aabbff451dbe0112bb01e64f1d3b6e3e"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1001,
+      "sha256": "11bda5ac0db508f0207280511f747ba4d747b48b5e268a92fc3ea4fecd2ac6f0"
+    }
+  },
+  "file_count": 6,
+  "bytes": 190419007,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "Fresh V56 source-only caches verified; no accuracy evaluation in this backup",
+  "verified_results": {
+    "PUBLIC14_prepared_artifacts": 56,
+    "TRAIN30_prepared_artifacts": 120,
+    "cache_archive_members": 178,
+    "old_V45_cache_relabelled": false,
+    "raw_QA_weights_included": false,
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c"
+  },
+  "completed_utc": "2026-11-12T08:13:18.041384+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "610110f11c21658a4cbc2e1516edf2364ca0b93d",
+  "prefix": "experiments/goal096/2026-11-12/v56-dev24-terminal-9bd8f069b5da",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/610110f11c21658a4cbc2e1516edf2364ca0b93d/experiments/goal096/2026-11-12/v56-dev24-terminal-9bd8f069b5da",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/610110f11c21658a4cbc2e1516edf2364ca0b93d",
+  "files": {
+    "BANK_TERMINAL_EXPORT.json": {
+      "bytes": 3345,
+      "sha256": "4003941f614764814c11ffa8d867693a0904f899d63aadc7431b84c461eaa7c1"
+    },
+    "bank-terminal-v1.tar.gz": {
+      "bytes": 1195076,
+      "sha256": "9bd8f069b5dad29fdffc7081123cd50e9ceb81db8db8e2d8ee52366f4d0d5466"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 434,
+      "sha256": "8ac04f5dc3fdd2cd20d58fea66bf6bcb87a930491ac6daba9aa2109e319e3de8"
+    }
+  },
+  "file_count": 3,
+  "bytes": 1198855,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "DEV24_native_terminal_rc0_independent_audit_and_score_pending",
+  "verified_results": {
+    "run_id": "9453ff67b38c524b37318c8c05674a0bbdeb02ab56d8c0a82a6e49f9c76128c4",
+    "actual_native_returncode": 0,
+    "terminal_cases": 24,
+    "calls": 54,
+    "cutoffs": 0,
+    "model_training_updates": 0
+  },
+  "completed_utc": "2026-11-12T08:06:50.359901+00:00"
+}

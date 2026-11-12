@@ -1,0 +1,526 @@
+{
+  "aligned_sample_counts": {
+    "aligned_samples": 51,
+    "changed_answer_on_same_final_plan": 0,
+    "changed_first_saved_plan": 14,
+    "changed_initial_validated_plan_hash": 14,
+    "changed_message_hash": 11,
+    "rag_full_audit_changed": 0,
+    "rag_selected_changed": 0,
+    "same_final_executed_plan": 38,
+    "same_initial_request_metadata": 40,
+    "same_prompt_changed_first_saved_plan": 8,
+    "same_prompt_changed_initial_validated_plan_hash": 8
+  },
+  "causal_aggregate_claim": false,
+  "changed_prompt_section_counts": {
+    "1:## Established intent evidence": 4,
+    "1:## Name candidates": 7
+  },
+  "context_fingerprints_equal": true,
+  "cross_sample_same_plan_consistency": {
+    "changed_answer_hash": 0,
+    "shared_unique_question_plan_pairs": 25,
+    "within_run_plan_groups_with_different_answer_hashes": 0,
+    "within_run_question_plan_groups": 62
+  },
+  "definitions": {
+    "initial_prompt": "attempt mode initial message_hash; independently reproduced by first two saved messages",
+    "same_plan_result": "exact final saved plan and saved typed-answer hashes only; no arithmetic",
+    "score_metadata": "body-free SUMMARY only; no reference/private score file read"
+  },
+  "generation_counts": {
+    "v54": {
+      "calls": 57,
+      "intent_findings": {
+        "match": 47
+      },
+      "modes": {
+        "initial": 54,
+        "repair": 3
+      },
+      "samples": 54,
+      "scope_findings": 0
+    },
+    "v56": {
+      "calls": 54,
+      "intent_findings": {
+        "match": 54
+      },
+      "modes": {
+        "initial": 54
+      },
+      "samples": 54,
+      "scope_findings": 0
+    }
+  },
+  "manifest_equalities": {
+    "base_url": true,
+    "businesses": true,
+    "config": true,
+    "expected_questions": true,
+    "infra_retry_passes": true,
+    "model": true,
+    "model_root": true,
+    "questions_sha256": true,
+    "revision": true,
+    "runtime": true,
+    "tokenizer_revision": true,
+    "workers": true
+  },
+  "n": 24,
+  "prepared_hashes_by_suffix": {
+    ".duckdb": {
+      "files": 60,
+      "same_hashes": 0
+    },
+    ".meta.json": {
+      "files": 30,
+      "same_hashes": 30
+    },
+    ".semantic.json": {
+      "files": 30,
+      "same_hashes": 24
+    }
+  },
+  "question_change_counts": {
+    "category": 0,
+    "changed_message_hash": 5,
+    "encoder": 0,
+    "entities": 3,
+    "features": 1,
+    "first_saved_plan_changed": 11,
+    "intent": 2,
+    "intent_extraction": 0,
+    "links": 0,
+    "prediction": 4,
+    "rag_selected_changed": 0,
+    "same_prompt_first_saved_plan_changed": 8,
+    "sample_presence": 6,
+    "source_fact_certificates": 0,
+    "status": 1
+  },
+  "raw_source_input_hashes_equal": true,
+  "real_question_answer_bodies_in_outputs": false,
+  "saved_scores": {
+    "v54": {
+      "all": {
+        "PA": 0.208333,
+        "abstain": 1,
+        "correct": 14,
+        "n": 24,
+        "wrong": 9
+      },
+      "strata": {
+        "historical_error12": {
+          "PA": -0.583333,
+          "abstain": 1,
+          "correct": 2,
+          "n": 12,
+          "wrong": 9
+        },
+        "metadata_selected_control12": {
+          "PA": 1.0,
+          "abstain": 0,
+          "correct": 12,
+          "n": 12,
+          "wrong": 0
+        }
+      }
+    },
+    "v56": {
+      "all": {
+        "PA": 0.416667,
+        "abstain": 0,
+        "correct": 17,
+        "n": 24,
+        "wrong": 7
+      },
+      "strata": {
+        "historical_error12": {
+          "PA": -0.166667,
+          "abstain": 0,
+          "correct": 5,
+          "n": 12,
+          "wrong": 7
+        },
+        "metadata_selected_control12": {
+          "PA": 1.0,
+          "abstain": 0,
+          "correct": 12,
+          "n": 12,
+          "wrong": 0
+        }
+      }
+    }
+  },
+  "score_transitions": {
+    "A->W": 1,
+    "C->C": 14,
+    "W->C": 3,
+    "W->W": 6
+  },
+  "source_paths_changed": [
+    "src/agent/grounding.py",
+    "src/normalizer/fuzzy_normalizer.py",
+    "src/plan/intent.py"
+  ],
+  "status": "saved_DEV24_paired_source_intervention_audit",
+  "unit_targets": [
+    {
+      "aligned_samples": [
+        {
+          "changed_prompt_sections": [
+            "1:## Established intent evidence"
+          ],
+          "final_plan_sha256": [
+            "cef0927e3925ee40a775b84862a07de8414c120fec3130cf8c9b713d60f89f7a",
+            "ffd29a492cb411d005866dc9bcf33b1592943c93c6d8d16728d87d4487c3fd3a"
+          ],
+          "initial_plan_sha256": [
+            "cef0927e3925ee40a775b84862a07de8414c120fec3130cf8c9b713d60f89f7a",
+            "ffd29a492cb411d005866dc9bcf33b1592943c93c6d8d16728d87d4487c3fd3a"
+          ],
+          "initial_request_equal": false,
+          "initial_validated_plan_hash": [
+            "a92a09c150105ef3fa74bae611544b0a26e8e5f057569e2baa4bbac107a7fdf9",
+            "3ee9cd452898db7e67aed47bfa677d11ecc845f1cf620b6458304cc44be402b1"
+          ],
+          "intent_findings": [
+            [],
+            [
+              {
+                "field": "unit",
+                "state": "match"
+              }
+            ]
+          ],
+          "same_answered_final_plan": false,
+          "sample_index": 0,
+          "saved_answer_sha256": [
+            "c6e7d996ec8301d67f9ec5f95d74aa881bfee9e4fbec6c90f6c2d832e8e1cf7c",
+            "502f52b976484814eda745604854e8886a62526e21796784802c60249fe31c0b"
+          ],
+          "scope_findings_sha256": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "selected_rag_equal": true
+        },
+        {
+          "changed_prompt_sections": [
+            "1:## Established intent evidence"
+          ],
+          "final_plan_sha256": [
+            "8c0bea3309731b74630807eccc47f88c911a1f077d0f6e9f121f55e1ec8fb65b",
+            "ffd29a492cb411d005866dc9bcf33b1592943c93c6d8d16728d87d4487c3fd3a"
+          ],
+          "initial_plan_sha256": [
+            "8c0bea3309731b74630807eccc47f88c911a1f077d0f6e9f121f55e1ec8fb65b",
+            "ffd29a492cb411d005866dc9bcf33b1592943c93c6d8d16728d87d4487c3fd3a"
+          ],
+          "initial_request_equal": false,
+          "initial_validated_plan_hash": [
+            "01865accb45016be8ab60e9cdbcc4344fd1a1b8f5a41d47f9a61c202d90cee8f",
+            "3ee9cd452898db7e67aed47bfa677d11ecc845f1cf620b6458304cc44be402b1"
+          ],
+          "intent_findings": [
+            [],
+            [
+              {
+                "field": "unit",
+                "state": "match"
+              }
+            ]
+          ],
+          "same_answered_final_plan": false,
+          "sample_index": 1,
+          "saved_answer_sha256": [
+            "4a9b81d4402e6059ec0eed3fdfa5bee4498e1d00770a46b5261fadb96d273234",
+            "502f52b976484814eda745604854e8886a62526e21796784802c60249fe31c0b"
+          ],
+          "scope_findings_sha256": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "selected_rag_equal": true
+        }
+      ],
+      "changed": {
+        "category": false,
+        "encoder": false,
+        "entities": false,
+        "features": false,
+        "intent": true,
+        "intent_extraction": false,
+        "links": false,
+        "prediction": true,
+        "sample_presence": true,
+        "source_fact_certificates": false,
+        "status": false
+      },
+      "known_intent_fields": [
+        [],
+        [
+          "unit"
+        ]
+      ],
+      "prediction_types": [
+        "table",
+        "number"
+      ],
+      "samples_old_new": [
+        3,
+        2
+      ],
+      "saved_score_transition": "W->C",
+      "selected_prediction_sha256": [
+        "4a9b81d4402e6059ec0eed3fdfa5bee4498e1d00770a46b5261fadb96d273234",
+        "502f52b976484814eda745604854e8886a62526e21796784802c60249fe31c0b"
+      ],
+      "unit_coverage_target": true,
+      "unit_obligation": [
+        {
+          "state": "unknown",
+          "value": null
+        },
+        {
+          "argument": "base_unit",
+          "state": "known",
+          "value": "ly"
+        }
+      ],
+      "unit_plan_roles": [
+        [
+          {
+            "attempts": 1,
+            "first_args": {},
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 0,
+            "status": "answered"
+          },
+          {
+            "attempts": 1,
+            "first_args": {},
+            "first_by": "item",
+            "first_measure": "qty",
+            "first_type": "table",
+            "sample_index": 1,
+            "status": "answered"
+          },
+          {
+            "attempts": 1,
+            "first_args": {},
+            "first_by": "item",
+            "first_measure": "qty",
+            "first_type": "table",
+            "sample_index": 2,
+            "status": "answered"
+          }
+        ],
+        [
+          {
+            "attempts": 1,
+            "first_args": {
+              "base_unit": "ly"
+            },
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 0,
+            "status": "answered"
+          },
+          {
+            "attempts": 1,
+            "first_args": {
+              "base_unit": "ly"
+            },
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 1,
+            "status": "answered"
+          }
+        ]
+      ]
+    },
+    {
+      "aligned_samples": [
+        {
+          "changed_prompt_sections": [
+            "1:## Established intent evidence"
+          ],
+          "final_plan_sha256": [
+            "381f3cc0a0e2bd590cbf06afb5dc691ba479c51748fc28e9e39f3edf1895e15f",
+            "b6f93ba1a7a5295c8ab540040aae4a30341f8108a4681e52e8cf79960243bbfd"
+          ],
+          "initial_plan_sha256": [
+            "381f3cc0a0e2bd590cbf06afb5dc691ba479c51748fc28e9e39f3edf1895e15f",
+            "b6f93ba1a7a5295c8ab540040aae4a30341f8108a4681e52e8cf79960243bbfd"
+          ],
+          "initial_request_equal": false,
+          "initial_validated_plan_hash": [
+            "26e029ecc05997aa6015159c03ef27a331838dbf6a0185f7ab6ca643e067b50a",
+            "74f39abcf9be2686bab43ad3419ddbfaa0798b2cc0c78ef6f53713fd57492691"
+          ],
+          "intent_findings": [
+            [],
+            [
+              {
+                "field": "unit",
+                "state": "match"
+              }
+            ]
+          ],
+          "same_answered_final_plan": false,
+          "sample_index": 0,
+          "saved_answer_sha256": [
+            "342ba9cb1e7c873b001044185872cdc6f360e9bcd7480ff35942b8b6346a5398",
+            "27fc0a7f77f728d5fb8972ee25cbc4ec50db2faf2d1957b89c7e7a7271ebfb14"
+          ],
+          "scope_findings_sha256": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "selected_rag_equal": true
+        },
+        {
+          "changed_prompt_sections": [
+            "1:## Established intent evidence"
+          ],
+          "final_plan_sha256": [
+            "381f3cc0a0e2bd590cbf06afb5dc691ba479c51748fc28e9e39f3edf1895e15f",
+            "b6f93ba1a7a5295c8ab540040aae4a30341f8108a4681e52e8cf79960243bbfd"
+          ],
+          "initial_plan_sha256": [
+            "381f3cc0a0e2bd590cbf06afb5dc691ba479c51748fc28e9e39f3edf1895e15f",
+            "b6f93ba1a7a5295c8ab540040aae4a30341f8108a4681e52e8cf79960243bbfd"
+          ],
+          "initial_request_equal": false,
+          "initial_validated_plan_hash": [
+            "26e029ecc05997aa6015159c03ef27a331838dbf6a0185f7ab6ca643e067b50a",
+            "74f39abcf9be2686bab43ad3419ddbfaa0798b2cc0c78ef6f53713fd57492691"
+          ],
+          "intent_findings": [
+            [],
+            [
+              {
+                "field": "unit",
+                "state": "match"
+              }
+            ]
+          ],
+          "same_answered_final_plan": false,
+          "sample_index": 1,
+          "saved_answer_sha256": [
+            "342ba9cb1e7c873b001044185872cdc6f360e9bcd7480ff35942b8b6346a5398",
+            "27fc0a7f77f728d5fb8972ee25cbc4ec50db2faf2d1957b89c7e7a7271ebfb14"
+          ],
+          "scope_findings_sha256": [
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+            "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+          ],
+          "selected_rag_equal": true
+        }
+      ],
+      "changed": {
+        "category": false,
+        "encoder": false,
+        "entities": false,
+        "features": false,
+        "intent": true,
+        "intent_extraction": false,
+        "links": false,
+        "prediction": true,
+        "sample_presence": false,
+        "source_fact_certificates": false,
+        "status": false
+      },
+      "known_intent_fields": [
+        [],
+        [
+          "unit"
+        ]
+      ],
+      "prediction_types": [
+        "number",
+        "number"
+      ],
+      "samples_old_new": [
+        2,
+        2
+      ],
+      "saved_score_transition": "W->C",
+      "selected_prediction_sha256": [
+        "342ba9cb1e7c873b001044185872cdc6f360e9bcd7480ff35942b8b6346a5398",
+        "27fc0a7f77f728d5fb8972ee25cbc4ec50db2faf2d1957b89c7e7a7271ebfb14"
+      ],
+      "unit_coverage_target": true,
+      "unit_obligation": [
+        {
+          "state": "unknown",
+          "value": null
+        },
+        {
+          "argument": "base_unit",
+          "state": "known",
+          "value": "ly"
+        }
+      ],
+      "unit_plan_roles": [
+        [
+          {
+            "attempts": 1,
+            "first_args": {},
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 0,
+            "status": "answered"
+          },
+          {
+            "attempts": 1,
+            "first_args": {},
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 1,
+            "status": "answered"
+          }
+        ],
+        [
+          {
+            "attempts": 1,
+            "first_args": {
+              "base_unit": "ly"
+            },
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 0,
+            "status": "answered"
+          },
+          {
+            "attempts": 1,
+            "first_args": {
+              "base_unit": "ly"
+            },
+            "first_by": null,
+            "first_measure": "qty",
+            "first_type": "number",
+            "sample_index": 1,
+            "status": "answered"
+          }
+        ]
+      ]
+    }
+  ],
+  "detail_projection": {
+    "full_body_free_count_artifact_sha256": "1847df3a1e6b050324dddc48f8174f0b7e87da79c281e34ebbed8ef1ed846ba1",
+    "full_artifact": "research/goal096/runs/v56-native/paired-source-intervention/COUNTS.json",
+    "per_question_hash_details_retained_in_private_artifacts": true,
+    "omitted_case_count": 24
+  }
+}

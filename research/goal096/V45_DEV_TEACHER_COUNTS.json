@@ -1,0 +1,217 @@
+{
+  "status": "V45_DEV_candidate_inventory_not_semantic_certification",
+  "counts": {
+    "DEV_samples": 3789,
+    "correct_cases": 1822,
+    "correct_cases_with_model_samples": 1805,
+    "correct_model_samples": 3628,
+    "correct_answer_aligned_samples": 3610,
+    "correct_samples_failing_one_attempt": 120,
+    "correct_samples_failing_initial_mode": 0,
+    "correct_samples_failing_answered": 7,
+    "correct_samples_failing_no_errors": 120,
+    "correct_samples_failing_one_plan": 120,
+    "correct_samples_failing_not_cutoff": 19,
+    "correct_samples_failing_no_call_or_repair_error": 120,
+    "correct_samples_failing_plan_hash_matches": 93,
+    "candidate_samples": 3496,
+    "candidate_samples_with_message_hash": 3496,
+    "candidate_samples_with_schema_hash": 3496,
+    "candidate_samples_with_exact_original_messages": 3496,
+    "candidate_samples_with_raw_schema": 0,
+    "positive_DSL_candidate_samples": 3496,
+    "positive_DSL_candidate_samples_with_exact_messages_and_hashes": 3496,
+    "correct_cases_with_answer_aligned_sample": 1805,
+    "correct_cases_with_at_least_two_exact_aligned_samples": 1805,
+    "correct_cases_with_distinct_successful_payloads": 11,
+    "correct_cases_needing_any_repair_in_any_sample": 89,
+    "candidate_cases": 1779,
+    "positive_DSL_candidate_cases": 1779,
+    "positive_DSL_cases_with_exact_messages_and_hashes": 1779,
+    "distinct_case_plan_pairs": 1932
+  },
+  "groups": {
+    "DEV_outcome": {
+      "correct": 1822,
+      "abstain": 63,
+      "wrong": 12
+    },
+    "DEV_category_metadata": {
+      "inventory": 379,
+      "ratio": 182,
+      "other": 354,
+      "ranking": 251,
+      "debt": 70,
+      "revenue": 380,
+      "count": 147,
+      "change": 134
+    },
+    "DEV_record_status": {
+      "agree": 1817,
+      "source_plan": 9,
+      "all_failed": 58,
+      "no_agreement": 5,
+      "source_verified": 8
+    },
+    "DEV_sample_count": {
+      "2": 1851,
+      "0": 17,
+      "3": 29
+    },
+    "correct_record_status": {
+      "agree": 1805,
+      "source_plan": 9,
+      "source_verified": 8
+    },
+    "correct_category_metadata": {
+      "inventory": 356,
+      "ratio": 175,
+      "other": 339,
+      "ranking": 239,
+      "debt": 64,
+      "revenue": 374,
+      "count": 145,
+      "change": 130
+    },
+    "DEV_sample_status": {
+      "answered": 3659,
+      "unsupported": 102,
+      "failed": 22,
+      "intent_conflict": 6
+    },
+    "DEV_attempts_per_sample": {
+      "1": 3553,
+      "2": 194,
+      "3": 42
+    },
+    "correct_sample_status": {
+      "answered": 3621,
+      "failed": 5,
+      "unsupported": 2
+    },
+    "correct_attempts_per_sample": {
+      "1": 3508,
+      "2": 104,
+      "3": 16
+    },
+    "correct_attempt_modes": {
+      "initial": 3628,
+      "repair": 136
+    },
+    "correct_attempt_finish_reason": {
+      "stop": 3730,
+      "length": 34
+    },
+    "correct_attempt_error_bucket": {
+      "no_recorded_error": 3623,
+      "cutoff": 34,
+      "schema_or_surface_validation_failure": 77,
+      "post_validation_source_execution_or_other_failure": 21,
+      "intent_contradiction": 8,
+      "parse_or_extraction_failure": 1
+    },
+    "candidate_plan_type": {
+      "number": 2335,
+      "percent": 618,
+      "string": 98,
+      "list": 236,
+      "date": 161,
+      "table": 20,
+      "boolean": 28
+    },
+    "correct_case_exclusion_waterfall": {
+      "positive_initial_DSL_candidate_for_later_certification": 1779,
+      "no_model_samples": 17,
+      "no_clean_initial_success": 26
+    }
+  },
+  "schema_keys": {
+    "record": [
+      "as_of_date",
+      "business_id",
+      "category",
+      "data_version",
+      "encoder",
+      "entities",
+      "features",
+      "id",
+      "intent",
+      "intent_extraction",
+      "latency_s",
+      "links",
+      "prediction",
+      "question",
+      "question_hash",
+      "question_normalized",
+      "run_id",
+      "samples",
+      "source_fact_certificates",
+      "source_plan",
+      "status"
+    ],
+    "sample": [
+      "answer",
+      "attempts",
+      "completion_tokens",
+      "errors",
+      "example_audit",
+      "i",
+      "intent_findings",
+      "llm_time_s",
+      "messages",
+      "plans",
+      "scope_findings",
+      "seed",
+      "source_fact_certificates",
+      "sql",
+      "status",
+      "token_accounting_complete"
+    ],
+    "attempt": [
+      "attempt_index",
+      "call_error",
+      "completion_tokens",
+      "context_budget",
+      "cutoff_recovery",
+      "finish_reason",
+      "intent_findings",
+      "latency_s",
+      "message_hash",
+      "mode",
+      "output_mode",
+      "plan_hash",
+      "prompt_tokens",
+      "reasoning_tokens",
+      "repair_error",
+      "request_id",
+      "requested_max_tokens",
+      "sample_index",
+      "schema_hash",
+      "scope_findings",
+      "seed",
+      "source_fact_certificates",
+      "temperature",
+      "thinking"
+    ]
+  },
+  "read_boundary": {
+    "records": {
+      "decoded_DEV_rows": 1897,
+      "opaque_HOLDOUT_rows": 1103
+    },
+    "scores": {
+      "decoded_DEV_rows": 1897,
+      "opaque_HOLDOUT_rows": 1103
+    },
+    "PUBLIC_bodies_decoded": 0,
+    "new_targets": 0
+  },
+  "definitions": {
+    "aligned": "Exact saved typed answer-payload hash equality with saved selected prediction; no scoring.",
+    "clean_initial": "Historical answered sample; one attempt0/initial and one dict plan; no errors/cutoff/call/repair error; saved post-validation plan_hash equals plan.",
+    "strict_candidate": "Clean aligned answer-correct positive DSL with stored initial messages matching message_hash and stored schema_hash. Not semantic certification.",
+    "error_buckets": "Inferences from historical plan/attempt/error telemetry; no validation or execution is rerun."
+  },
+  "candidate_ID_set_sha256": "7ee0839bb5a3012ee9c297b7058768a88c0ef15105857120edcba77fbb1dd5ef",
+  "strict_candidate_ID_set_sha256": "7ee0839bb5a3012ee9c297b7058768a88c0ef15105857120edcba77fbb1dd5ef"
+}

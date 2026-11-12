@@ -1,0 +1,124 @@
+{
+  "status": "metadata_only_feasibility_candidates_exist_semantic_teacher_count_unmeasured",
+  "evidence": {
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/metrics.json": "a706e3d0d6ebbbaa4fed345536953b2461655c35b5e937ce54cc4b872814d4ed",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/manifest.json": "925f058232797ff9402a91c72f08aa2355d0481eabbd0b7bdbc08a8b1c187487",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/records.run.json": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "research/goal096/runs/v45/ROOT_TRAIN_TERMINAL_VERIFICATION.json": "7ee5157fce6891199dd1d24ccdd89cce10f8a09b4b4e9f7e0aa525b561c01d3e",
+    "research/goal096/finetuning/proposal-inventory.json": "2cea16439de3c67699f2c44901441291dbb002fac5a4c6d1586afb9b5aaeb800",
+    "research/goal096/finetuning/FINAL_TRAINING_REVIEW.md": "f4ef0e462dade29ccc1d5607a88295e5b0687a306545f6da832de407c17e83b6",
+    "research/goal096/finetuning/PAIRED94_REGRESSION_AUDIT.md": "567ae7776575a4ed640657a64dc68e91f591e039fdeef961b63884e742c3bbda",
+    "research/goal096/finetuning/PAIRED94_TEACHER_COVERAGE.md": "00dbdff5f8b9c14687c4cf91c43711e817f73b2eba098e3db962a7421a5a49fb",
+    "research/goal096/finetuning/SFT_REVIEW.md": "56d2a317ef704499b741763bdbb010cb2e293757780e3628e5f5f840110466bf",
+    "research/goal096/finetuning/PLANNER_LORA_PILOT.md": "906bd9d58a8ef3a96cf55274d416bab9f69824b9e882a46c8c0bb17e54796222",
+    "research/goal096/candidate-v56-grounding/src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "research/goal096/finetuning/export_initial_plans.py": "e40f8b2dc655cb1e0053536b1497f9b0c3536a6e22c0af512906e38b14a60685"
+  },
+  "V45_trace": {
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "R0_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+    "terminal_cases": 3000,
+    "DEV_businesses": 20,
+    "excluded_HOLDOUT_businesses": 10,
+    "DEV_metrics": {
+      "n": 1897,
+      "correct": 1822,
+      "wrong": 12,
+      "abstain": 63,
+      "PA": 0.954138,
+      "coverage": 0.96679
+    },
+    "all_terminal_noninfra": true,
+    "record_attempts": 3000,
+    "maximum_records_per_question": 1,
+    "records": {
+      "present": true,
+      "bytes_observed": 254626578,
+      "manifest_sha256": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+      "bodies_decoded": 0
+    },
+    "journal": {
+      "present": true,
+      "bytes_observed": 254626578,
+      "manifest_sha256": "6716b5cc2a009e5d231896f9e5f151f72dbff29a5b6c762bd5114f6e799178d9",
+      "bodies_decoded": 0
+    },
+    "full_run_same_as_current_V56": false
+  },
+  "candidate_limits": {
+    "answer_correct_DEV_case_upper_bound": 1822,
+    "current_V45_initial_attempt_aligned_teacher_count": null,
+    "current_V45_independently_semantic_certified_teacher_count": null,
+    "V45_to_V56_prompt_profile_compatibility_proved": false,
+    "historical_V38_inventory_scope": "Prior verified V38 DEV-selected-correct, single-attempt/no-error samples equal selected prediction. Token lengths are feasibility only, not target certification.",
+    "historical_V38_matching_single_attempt_samples": 3512,
+    "old_oracle_candidates_for_certification": 234,
+    "old_legacy_abstention_quarantine": 4
+  },
+  "prior153_failure": {
+    "training_rows": 153,
+    "real_DEV_training_rows": 135,
+    "fictional_training_rows": 18,
+    "optimizer_updates": 20,
+    "loss_validation_rows": 93,
+    "pipeline_validation_rows": 94,
+    "base_CWA": [
+      83,
+      9,
+      2
+    ],
+    "adapter_CWA": [
+      79,
+      15,
+      0
+    ],
+    "signed_point_delta": -10,
+    "template_validation_signed_delta": -10,
+    "training_MTD_previous_comparison_targets": 0,
+    "validation_MTD_previous_comparison_targets": 13,
+    "operator_documentation_exposure_in_all153": true,
+    "reasoning_shortening_causal_effect_established": false
+  },
+  "future_teacher_schema_only": {
+    "input": [
+      "current_initial_messages",
+      "decoder_response_schema",
+      "source_context_and_retrieval_hashes"
+    ],
+    "target": [
+      "canonical_initial_plan_JSON",
+      "EOT"
+    ],
+    "audit_only": [
+      "qid",
+      "DEV_business",
+      "family/split",
+      "teacher_origin",
+      "attempt0_message_hash",
+      "plan_hash",
+      "dimension_proof/checklist",
+      "source_raw_semantic_calendar_rulebook_code_pins",
+      "parse/surface/scope/intent/type/executor_status"
+    ],
+    "exclude_from_model_target": [
+      "numerical_answer",
+      "gold/ref/prediction",
+      "SQL",
+      "repair_feedback",
+      "unproved_scope",
+      "HOLDOUT/PUBLIC_contexts"
+    ]
+  },
+  "boundaries": {
+    "new_targets_written": 0,
+    "raw_trace_JSONL_rows_decoded": 0,
+    "HOLDOUT_or_PUBLIC_question_answer_bodies_decoded": 0,
+    "model_generation_training_network_or_native_calls": 0,
+    "corpus_or_production_edits": 0
+  },
+  "schema_note": "Future schema only; V56 static producer schema is not proof of exact V45 sample payloads. No mixed trace row was parsed."
+}

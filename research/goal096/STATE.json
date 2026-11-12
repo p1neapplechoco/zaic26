@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Cold-prepare V56 TRAIN30 and PUBLIC14 in fresh native paths; run DEV24 paired mechanism bank first (two observed unit obligations). Public regeneration waits for actual V56 source/prompt intervention and runtime-control review.",
+  "next_evaluation": "Run full V56 PUBLIC1000 with frozen code/config/cold contexts on unchanged service after adapter review and preflight. Preserve independent scoring and private checkpoints; no promotion before complete public result.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V45_public0p931_selected_V54_public0p926_rejected_V56_full_passed_cold_native_preparation_pending",
-  "updated_utc": "2026-11-12T07:33:02.003008+00:00",
+  "status": "V56_PUBLIC1000_native_running_V45_public0p931_selected",
+  "updated_utc": "2026-11-12T08:35:19.176205+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V54",
     "run_id": "9e205154ca0bb6060b4eb495e47e2ddb13af437530b785f517af47900c94a5d1",
@@ -28,12 +28,12 @@
     "selected_as_best": false
   },
   "hf_checkpoint": {
-    "revision": "7eebc005c51c08e0edc0c69f22c93972eb18fa30",
-    "prefix": "experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7eebc005c51c08e0edc0c69f22c93972eb18fa30/experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
-    "file_count": 7,
-    "bytes": 1246716,
-    "completed_utc": "2026-11-12T07:24:43.599305+00:00"
+    "revision": "e6297abcd340b07547c43b06cd1288daa95e133e",
+    "prefix": "experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e6297abcd340b07547c43b06cd1288daa95e133e/experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
+    "file_count": 6,
+    "bytes": 190419007,
+    "completed_utc": "2026-11-12T08:13:18.041384+00:00"
   },
   "automatic_backup": {
     "status": "terminal_durable_1000",
@@ -1615,5 +1615,154 @@
       "78d9f7d339f14d398522e02da615891b"
     ],
     "updated_unix": 1794443515.7867117
+  },
+  "V56_native_preparation": {
+    "status": "native_V56_cold_TRAIN30_PUBLIC14_ready",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "cache_version": 8,
+    "semantic_version": 36,
+    "duckdb_version": "1.5.4",
+    "old_cache_adopted": false,
+    "model_calls": 0,
+    "question_payloads_decoded": 0,
+    "reference_files_opened": 0,
+    "datasets": {
+      "TRAIN30": {
+        "businesses": 30,
+        "prepared_artifacts": 120,
+        "preparation_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+        "preparation_worker_sha256": "bfe85f20b5e20255b1eb466d1b398b5a97fe76eff4b54db233d9b48ee2300525",
+        "actual_child_pid": 49404,
+        "actual_child_start_ticks": 2180592,
+        "actual_returncode": 0,
+        "result_sha256": "6a09a384fafc111e28fb0f9c13aa123329eec76069f8dbc9b0f16558138b5269",
+        "readiness": "all_businesses_passed",
+        "raw_and_source_before_after_unchanged": true
+      },
+      "PUBLIC14": {
+        "businesses": 14,
+        "prepared_artifacts": 56,
+        "preparation_sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0",
+        "preparation_worker_sha256": "bfe85f20b5e20255b1eb466d1b398b5a97fe76eff4b54db233d9b48ee2300525",
+        "actual_child_pid": 49403,
+        "actual_child_start_ticks": 2180592,
+        "actual_returncode": 0,
+        "result_sha256": "01309e871b404ee1c4af9e7989ce5b790073d0e7d384be7acf3a6df9a8c0bc7f",
+        "readiness": "all_businesses_passed",
+        "raw_and_source_before_after_unchanged": true
+      }
+    },
+    "private_cache_backup": {
+      "receipt": "research/goal096/HF_V56_NATIVE_CACHE_UPLOAD_RECEIPT.json",
+      "revision": "e6297abcd340b07547c43b06cd1288daa95e133e",
+      "cache_members": 178,
+      "file_count": 6,
+      "all_files_download_hash_verified": true
+    }
+  },
+  "V56_grounding_repeatability": {
+    "questions": 1000,
+    "fresh_process_seeds": [
+      0,
+      1
+    ],
+    "V54_changed_candidate_lists_between_seeds": 12,
+    "V56_changed_candidate_lists_between_seeds": 0,
+    "V54_to_V56_changed_candidate_lists_each_seed": 90,
+    "same_cold_V56_source_cache": true,
+    "whole_pipeline_or_accuracy_claim": false,
+    "report": "research/goal096/V56_GROUNDING_REPEATABILITY.md"
+  },
+  "V56_DEV24_live": {
+    "run_id": "9453ff67b38c524b37318c8c05674a0bbdeb02ab56d8c0a82a6e49f9c76128c4",
+    "status": "independently_verified_and_scored",
+    "workers": 4,
+    "evaluated_pid": 54199,
+    "evaluated_start_ticks": 2282030,
+    "supervisor_pid": 54198,
+    "supervisor_start_ticks": 2282025,
+    "selected_as_best": false,
+    "fresh_accuracy_measured": true,
+    "all": {
+      "n": 24,
+      "correct": 17,
+      "wrong": 7,
+      "abstain": 0,
+      "PA": 0.416667
+    },
+    "strata": {
+      "historical_error12": {
+        "n": 12,
+        "correct": 5,
+        "wrong": 7,
+        "abstain": 0,
+        "PA": -0.166667
+      },
+      "metadata_selected_control12": {
+        "n": 12,
+        "correct": 12,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      }
+    },
+    "model_calls": 54,
+    "cutoffs": 0,
+    "infrastructure_failures": 0,
+    "actual_returncode": 0,
+    "verifier_sha256": "143fc576c9b46bcdb2b55ff9e6e66f91aef0c167feaf43cbc98a892f6c1e8d86",
+    "comparison_limit": "Historically enriched diagnostic DEV cohort; not public or population accuracy",
+    "observed_unit_intervention": {
+      "cases": 2,
+      "V54": "wrong",
+      "V56": "correct",
+      "V56_samples_choosing_required_argument_on_first_draft": 4,
+      "guard_repair_caused_change": false,
+      "aggregate_causal_gain_claim": false
+    }
+  },
+  "finetuning_next_data_gate": {
+    "V45_DEV_answer_correct_candidate_cases_upper_bound": 1822,
+    "certified_current_source_teacher_count": null,
+    "prior_153_row_pilot_regressed": true,
+    "new_targets_created": 0,
+    "new_benchmark_optimizer_updates": 0,
+    "report": "research/goal096/FINETUNING_FEASIBILITY.md",
+    "clean_initial_candidate_DEV_cases": 1779,
+    "clean_initial_candidate_samples": 3496,
+    "current_source_semantic_certification": false,
+    "raw_decoder_schema_objects_available": false,
+    "teacher_targets_created": 0
+  },
+  "V56_repeatability_canary": {
+    "status": "arm0_complete",
+    "requests": 8,
+    "warmups": 2,
+    "measured": 6,
+    "measured_target_A": 4,
+    "distinct_parsed_target_plan_hashes": 1,
+    "distinct_target_content_hashes": 3,
+    "distinct_target_reasoning_hashes": 3,
+    "actual_batch_composition_proven": false,
+    "service_restarted": false,
+    "batch_invariant_flag_enabled": false,
+    "accuracy_or_causal_gain_claim": false
+  },
+  "V56_PUBLIC_live": {
+    "status": "running_not_scored",
+    "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "questions": 1000,
+    "workers": 32,
+    "evaluated_pid": 60403,
+    "evaluated_pgid": 60402,
+    "evaluated_start_ticks": 2515728,
+    "supervisor_pid": 60402,
+    "supervisor_start_ticks": 2515724,
+    "native_preflight_returncode": 0,
+    "progress_backup": "bound_tools_ready_deployment_next",
+    "fresh_public_accuracy_measured": false,
+    "selected_as_best": false
   }
 }

@@ -1,0 +1,37 @@
+{
+  "status": "native_V56_cold_TRAIN30_PUBLIC14_ready",
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "cache_version": 8,
+  "semantic_version": 36,
+  "duckdb_version": "1.5.4",
+  "old_cache_adopted": false,
+  "model_calls": 0,
+  "question_payloads_decoded": 0,
+  "reference_files_opened": 0,
+  "datasets": {
+    "TRAIN30": {
+      "businesses": 30,
+      "prepared_artifacts": 120,
+      "preparation_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+      "preparation_worker_sha256": "bfe85f20b5e20255b1eb466d1b398b5a97fe76eff4b54db233d9b48ee2300525",
+      "actual_child_pid": 49404,
+      "actual_child_start_ticks": 2180592,
+      "actual_returncode": 0,
+      "result_sha256": "6a09a384fafc111e28fb0f9c13aa123329eec76069f8dbc9b0f16558138b5269",
+      "readiness": "all_businesses_passed",
+      "raw_and_source_before_after_unchanged": true
+    },
+    "PUBLIC14": {
+      "businesses": 14,
+      "prepared_artifacts": 56,
+      "preparation_sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0",
+      "preparation_worker_sha256": "bfe85f20b5e20255b1eb466d1b398b5a97fe76eff4b54db233d9b48ee2300525",
+      "actual_child_pid": 49403,
+      "actual_child_start_ticks": 2180592,
+      "actual_returncode": 0,
+      "result_sha256": "01309e871b404ee1c4af9e7989ce5b790073d0e7d384be7acf3a6df9a8c0bc7f",
+      "readiness": "all_businesses_passed",
+      "raw_and_source_before_after_unchanged": true
+    }
+  }
+}

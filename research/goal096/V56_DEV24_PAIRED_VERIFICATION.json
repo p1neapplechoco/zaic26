@@ -1,0 +1,42 @@
+{
+  "actual_rows_decoded": {
+    "V54": 24,
+    "V56": 24
+  },
+  "actual_same_plan_answer_inconsistencies": 0,
+  "actual_score_transitions_reconcile": true,
+  "all_input_pins_rechecked": true,
+  "analysis_code_sha256": "e9a886a0783b61517cd8605497558fd63106edc7674215cf3cd67d5cb6af3af4",
+  "causal_aggregate_credit": false,
+  "initial_message_hash_reproductions": 102,
+  "input_sha256": {
+    "coverage": "9dafb35b18ed37e461c357c163139a2b25342c6b91d5537e5af1e4cde88dc18f",
+    "v54:freeze": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+    "v54:frozen-artifacts.before.json": "44b48aff9b7bc25983047a04c664bc75189cc1ce98731aa6a7a7e13cff397da1",
+    "v54:records.jsonl": "af82095c81a1c8fe067247913f93d06d295c4022fec1e9a6bc6799e1807b5af2",
+    "v54:records.run.json": "e6fbd41853f60cad20e55b922f53e39aa71e38e734c0e18adfe32d98f2eb015a",
+    "v54:score": "daf1d7e960ee210b3aa1d8e4e5adbf03e94121f134b5a511dcde9404d9adb18e",
+    "v56:freeze": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "v56:frozen-artifacts.before.json": "95b9b1dc0fe594f4d1ea206dbc54e55f56ca788a9125d8e42d0050be7af9c6d3",
+    "v56:records.jsonl": "09f9aa748c9b326e1c29689d6977edef7f3ece7c7f5b5b83853b43b20cbb0f57",
+    "v56:records.run.json": "a2fd2eede71221c2106c2a8064cdf93e4655c7884d7f6ad4bbc501aa958a3c72",
+    "v56:score": "665da554e84004093570016325ffe8f90e492a95884f75af64f5e462cefa4452"
+  },
+  "new_model_native_engine_evaluator_network_calls": 0,
+  "ordered24_question_identities_equal": true,
+  "output_sha256": {
+    "COUNTS.json": "1847df3a1e6b050324dddc48f8174f0b7e87da79c281e34ebbed8ef1ed846ba1",
+    "REPORT.md": "1ad95eff05620ce4c20d2a735246f26778306c32af89f004685309ed6d361da7",
+    "audit.py": "e9a886a0783b61517cd8605497558fd63106edc7674215cf3cd67d5cb6af3af4"
+  },
+  "preserved_failed_local_analysis_attempts": [
+    "audit.stderr",
+    "audit-v2.stderr"
+  ],
+  "production_or_corpus_edits": 0,
+  "reference_or_private_score_files_opened": 0,
+  "status": "body_free_saved_trace_counts_reconciled",
+  "unit_obligation_targets": 2,
+  "unit_targets_W_to_C": 2,
+  "unselected_TRAIN_HOLDOUT_or_PUBLIC_question_bodies_decoded": 0
+}

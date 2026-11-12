@@ -1,0 +1,45 @@
+{
+  "accuracy_measured": false,
+  "actual_integer_zero_exit_receipts": 4,
+  "businesses_each": 14,
+  "cold_preparation": {
+    "cache_version": 8,
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "duckdb_version": "1.5.4",
+    "full_gate_sha256": "92d2ffabeb6317d0f13691e4bec666a0d7937717f8dfa0a776030b3e042be5a0",
+    "preparation_worker_sha256": "bfe85f20b5e20255b1eb466d1b398b5a97fe76eff4b54db233d9b48ee2300525",
+    "prepared_artifacts": 56,
+    "raw_manifest_sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+    "raw_source_and_question_files": 97,
+    "receipt_sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0",
+    "semantic_version": 36,
+    "source_archive_sha256": "9e1dc5c58e42c03d86679a590b0ec71fdf372c03f9d0f0ab29595449eb2f3afa",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c"
+  },
+  "controller_sha256": "7e1025f6edd263c3946e2311263baaa864f1458e1b68468384d7b7f136e839bb",
+  "exhaustive_determinism_claim": false,
+  "input_sha256": {
+    "V54-seed0-result.json": "9772bb34ffe3015e9baa3962e7bf50929f26f08cca22cf07bd7502ea11fc2851",
+    "V54-seed0.json": "1d2508ecfddd13ca017bc5ef259fe4a29a1eed6417a8755b7c67aee72aaa8901",
+    "V54-seed1-result.json": "07458bf0dbebdc1556f17cb5237b48d1d350c922ff7d9349d6966bd23e35743b",
+    "V54-seed1.json": "d2610f9a3f3babeb8b9e633d29dc8e9670d68601ac48e6a9eee17578f794456a",
+    "V56-seed0-result.json": "231f51ecdeec29c21ec057772119c6ea14b05e2b4441b93ab584c0dd70417758",
+    "V56-seed0.json": "997f604a9827eb6464d90653ed2cc6543b73f2fbef458e09c97c7a73306bf28d",
+    "V56-seed1-result.json": "aca76a4d59a5e3386e59fe6eff2c96594167d09eaa710c2045ec6d3eccd96c3d",
+    "V56-seed1.json": "68f2912105b0b7b80ce6761da0c928595eef6c670c84387ce18c7ca885fa47b6",
+    "research/goal096/runs/v56-native-preparation-tools/PUBLIC_PREPARATION.json": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0"
+  },
+  "model_native_network_evaluator_calls_by_reviewer": 0,
+  "output_sha256": {
+    "COUNTS.json": "5b26aee339c1389a34cf435a3adc76bca2f1420514295ed0ebbe117a37cee6d6",
+    "REPORT.md": "a6b891a2453ca57f2c56f84ee6afba35198eb7607f8aa34863d8ae23b4d1ae4a"
+  },
+  "projected_candidate_equality_exactly_matches_candidate_sequence_hash_equality": true,
+  "question_answer_reference_bodies_decoded_by_reviewer": 0,
+  "rows_each": 1000,
+  "same_ordered_question_identities": true,
+  "source_freeze_pins_matched_version": true,
+  "source_raw_prepared_before_after_unchanged_all": true,
+  "status": "independently_verified_four_readonly_grounder_outputs",
+  "worker_sha256": "fa2d392cdbc65e6edd4255dbacc18e3c6f37dbb4f7ebe6855951c11a1aed10da"
+}

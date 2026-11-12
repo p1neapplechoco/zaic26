@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "research/goal096/runs/batch-invariance-canary/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "research/goal096/runs/v45-dev-teacher-inventory/inventory.py": "4e4e3ea1b598bad5024380ed68e1a24c555359c549b508ced6b599b957e63092",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/manifest.json": "925f058232797ff9402a91c72f08aa2355d0481eabbd0b7bdbc08a8b1c187487",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/metrics.json": "a706e3d0d6ebbbaa4fed345536953b2461655c35b5e937ce54cc4b872814d4ed",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/source-freeze.json": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/records.run.json": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/records.jsonl": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+    "research/goal096/runs/v45/train-terminal-root-reextract-2e7c84f5f4c744f39e1f8f42acce6b46/scored.jsonl": "8f55ec32ae30428c2e3815e92cdeb63277893739e80d43921dffed1e02644846"
+  },
+  "counts_sha256": "8ccb29b5b62a63b66228848eed53fa275cd3be3bbc9d3f079e151646c95cd723",
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+  "model_native_executor_validator_scorer_teacher_calls": 0,
+  "targets_or_corpus_changes": 0,
+  "semantically_certified_teacher_count": null
+}
