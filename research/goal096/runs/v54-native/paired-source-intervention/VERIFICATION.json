@@ -1,0 +1,72 @@
+{
+  "status": "PASS_body_free_counts_reconciled_no_causal_or_fix_gain_claim",
+  "input_sha256": {
+    "research/goal096/runs/v53-structural-r2/bank-terminal-files/records.jsonl": "8eb9f94dfa18eba2e1820af1a3225bd749958b9cab27d446aa1516bf0a0bd21c",
+    "research/goal096/runs/v54-native/bank-terminal-files/records.jsonl": "af82095c81a1c8fe067247913f93d06d295c4022fec1e9a6bc6799e1807b5af2",
+    "research/goal096/runs/v53-structural-r2/review-contexts/MAPPING.private.json": "0b7964d3639a4936462b27c34af0c72fe9eed32b3bf3a1435d7011a61412be1c",
+    "research/goal096/runs/v53-structural-r2/review-contexts/CASES.json": "f009fbf99fa393c2f32ea25278db10d3963d060715563fcd8853928f97546014",
+    "research/goal096/runs/v53-structural-r2/dev24-score/SUMMARY.json": "2c4e091094d5c624d8fb3194806fa002cf8bcf7e256ac3700865b103bb9890fa",
+    "research/goal096/runs/v54-native/dev24-score/SUMMARY.json": "daf1d7e960ee210b3aa1d8e4e5adbf03e94121f134b5a511dcde9404d9adb18e",
+    "research/goal096/candidate-v53-structural-r2/src/plan/intent.py": "52ada805725db3fa12b5707bfdf55a876b1d019c80f8cfde991336a0a07441ea",
+    "research/goal096/candidate-v54-debt-alias/src/plan/intent.py": "fa1b6290740a394459b5031d835443897602b29be626a1887aa0c2deee544122",
+    "research/goal096/runs/v53-structural-r2/bank-terminal-files/records.run.json": "06b93ae27d0149eb951d12edc6aa61790a420010da4effeb2d42e7ede557db5f",
+    "research/goal096/runs/v54-native/bank-terminal-files/records.run.json": "e6fbd41853f60cad20e55b922f53e39aa71e38e734c0e18adfe32d98f2eb015a",
+    "research/goal096/candidate-v53-structural-r2/research/v53-goal/source-freeze.json": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+    "research/goal096/candidate-v54-debt-alias/research/v54-goal/source-freeze.json": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+    "research/goal096/candidate-v53-structural-r2/src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "research/goal096/candidate-v54-debt-alias/src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "research/goal096/candidate-v53-structural-r2/src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "research/goal096/candidate-v54-debt-alias/src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "research/goal096/candidate-v53-structural-r2/src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "research/goal096/candidate-v54-debt-alias/src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "research/goal096/candidate-v53-structural-r2/src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "research/goal096/candidate-v54-debt-alias/src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de"
+  },
+  "output_sha256": {
+    "REPORT.md": "19ee7e5bc2524d59f1b5047078ab2f0cdae73ae6e8aaebae04c7ee1cc312dd4c",
+    "COUNTS.json": "8f116a2cd9c0ba9d2bd570e6b5df7b7728b4b802e57f95e19234ebb30b946e1e"
+  },
+  "checks": {
+    "same_24_question_identities": true,
+    "all_initial_schema_and_seed_pairs_equal": true,
+    "intent_contract_changes": 0,
+    "debt_marker_old_new": {
+      "V53R2": 0,
+      "V54": 0
+    },
+    "single_source_line_changed": true,
+    "same_final_plan_changed_answer_pairs": 0,
+    "score_transition_counts_reconcile": {
+      "C->C": 14,
+      "W->W": 5,
+      "C->W": 4,
+      "W->A": 1
+    },
+    "exact_source_native_prepared_raw_and_runtime_equalities_checked": true,
+    "candidate_rank_ties_checked_from_saved_candidate_strings_only": true,
+    "all_case_records_keyed_by_opaque_id": true
+  },
+  "method": "Standard-library hashes/structural comparisons of saved24 inference records and body-free SUMMARY metadata. Lexical regex and tie-key probes only; no DB/query execution or answer arithmetic.",
+  "source_trace_anchors": [
+    "src/plan/intent.py:1084–1108",
+    "src/plan/pipeline.py:123–138",
+    "src/plan/pipeline.py:187–210",
+    "src/plan/pipeline.py:342–385",
+    "src/agent/grounding.py:28–52",
+    "src/agent/grounding.py:86–101",
+    "src/normalizer/fuzzy_normalizer.py:627–686",
+    "src/plan/prompt.py:285"
+  ],
+  "boundaries": {
+    "new_gold_reference_private_score_files_opened": false,
+    "numeric_answers_recomputed_or_graded": false,
+    "real_question_answer_bodies_in_outputs": false,
+    "model_native_network_calls": 0,
+    "production_or_prior_report_edits": false,
+    "outputs_only": [
+      "REPORT.md",
+      "COUNTS.json",
+      "VERIFICATION.json"
+    ]
+  }
+}

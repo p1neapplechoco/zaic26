@@ -1,0 +1,12 @@
+{
+  "status": "checkpoint_verified",
+  "snapshot_id": "8ff29b34d746478090753f732c30b27c",
+  "study_id": "9e205154ca0bb6060b4eb495e47e2ddb13af437530b785f517af47900c94a5d1",
+  "completed_cases": 359,
+  "observed_cases": 359,
+  "total_cases": 1000,
+  "terminal_complete": false,
+  "process_exited": false,
+  "archive_sha256": "c5baff9f5e78cb5065c5875171b039d9a113e138ec926e39588b1b2e1bacdf37",
+  "archive_bytes": 1392244
+}

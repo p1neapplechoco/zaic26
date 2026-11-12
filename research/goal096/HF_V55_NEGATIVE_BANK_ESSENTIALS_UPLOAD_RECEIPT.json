@@ -1,0 +1,112 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "fccb23d94649da986d547fe859158b4bf814e41c",
+  "prefix": "experiments/goal096/2026-11-12/v55-gate-v54-negative-9542b6937d24",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/fccb23d94649da986d547fe859158b4bf814e41c/experiments/goal096/2026-11-12/v55-gate-v54-negative-9542b6937d24",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/fccb23d94649da986d547fe859158b4bf814e41c",
+  "files": {
+    "GROUNDING/feature-handoff.tar.gz": {
+      "bytes": 2678,
+      "sha256": "b136c0a45871b69f3dd443663de686b3f12be48032fe40833c8a45c075190990"
+    },
+    "GROUNDING/reviewed-feature.patch": {
+      "bytes": 4233,
+      "sha256": "e363417caa19092fc39bb8d49187660362edc22b3ebd8b20d910fdee547746d6"
+    },
+    "PUBLIC/backup-helper-controls.tar.gz": {
+      "bytes": 23160,
+      "sha256": "d46ac12271c2b5b78c9dbbd7db8fbfa93eaf67c1e69da4c0d287408b9b5a143f"
+    },
+    "PUBLIC/backup-helper-package.tar.gz": {
+      "bytes": 14375,
+      "sha256": "75c7c248c562175047d1dd62194e0adc12c182144163924a886ad84f13c36406"
+    },
+    "PUBLIC/inference-runner-controls.tar.gz": {
+      "bytes": 56285,
+      "sha256": "6fcdc7c18bff0e2d3be4cb9e6dfe09d365363cda2e2f788ed5b8601391649ab3"
+    },
+    "PUBLIC/initial-native-identity-and-live-proof.tar.gz": {
+      "bytes": 92216,
+      "sha256": "8e744278af3da362eb42d299a2fdb9e7f9db7441703401a166dec2a48bdd1735"
+    },
+    "PUBLIC/sealed-inference-packet.tar.gz": {
+      "bytes": 110238,
+      "sha256": "8dae17a76a52fb5c2cbd84878ace502e7d0b69e62496499c69fe4caa82b491be"
+    },
+    "RELEASE/essential-state-and-reports.tar.gz": {
+      "bytes": 24262,
+      "sha256": "40d48cc8688e7f610578ffa233621e9bb343568bf7d92df7d5ac7822937866f9"
+    },
+    "STAGING_SCOPE.json": {
+      "bytes": 52584,
+      "sha256": "0339ca6dc5009325c72a8ed17f59960e8444e4f5849fb8f2b531cf892045da1d"
+    },
+    "V54/DEV24-sealed-packet.tar.gz": {
+      "bytes": 121845,
+      "sha256": "0bcaea89d9924e30b977683691704928464affaa5311508e39d63342e270bc19"
+    },
+    "V54/DEV24-terminal.tar.gz": {
+      "bytes": 1205845,
+      "sha256": "80b406de609913f8ca43acbd6679959e198a489f65b998c6f2f95bc80fe68c5c"
+    },
+    "V54/DEV24-verification-and-score-summary.tar.gz": {
+      "bytes": 27164,
+      "sha256": "99eb8577346bcee53382c36627e16740dfc426b33e0d11c1723593a87b189172"
+    },
+    "V55/curated-source-metadata.tar.gz": {
+      "bytes": 29545,
+      "sha256": "534603e114000fd75ae1a1b54647f200ed8a0045dd751f0316b2ab6c45dcb6b4"
+    },
+    "V55/full-CPU-proof.tar.gz": {
+      "bytes": 191650,
+      "sha256": "07050ca9ee93b9b5adac2fcd63b5cb41e6284ccdfc89c8420b0ba3045ee8d399"
+    },
+    "V55/preserved-runner-environment-attempts.tar.gz": {
+      "bytes": 235389,
+      "sha256": "e1ac6b72529d21d0f3445014a9bccdd3e865e6bf1041cfeaf581ccc24c0f241a"
+    },
+    "V55/source-capsule.tar.xz": {
+      "bytes": 554876,
+      "sha256": "45d805d083cd993f4467a23d1c23159cf577c60542a7e5671f1e57a824ccf181"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2596,
+      "sha256": "9542b6937d249ac695dfa823dae49ccf417b116e6a85ef78e960ff31dc344aa1"
+    }
+  },
+  "file_count": 17,
+  "bytes": 2748941,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "V54_diagnostic_DEV24_weaker_V55_CPU_PASS_public1000_pending_V45_selected",
+  "verified_results": {
+    "V54_DEV24": {
+      "PA": 0.208333,
+      "abstain": 1,
+      "correct": 14,
+      "n": 24,
+      "unselected": true,
+      "wrong": 9
+    },
+    "V55_full_CPU": {
+      "deselected": 1,
+      "errors": 0,
+      "failures": 0,
+      "passed": 3984,
+      "skipped": 13
+    },
+    "benchmark_optimizer_updates": 0,
+    "fresh_public_PA_measured": false,
+    "new_QA_rows": 0,
+    "public_checkpoint_independently_verified_cases": 359,
+    "selected_public": {
+      "PA": 0.931,
+      "candidate": "V45"
+    }
+  },
+  "completed_utc": "2026-11-12T05:59:11.624152+00:00"
+}

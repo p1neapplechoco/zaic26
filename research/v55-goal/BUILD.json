@@ -1,0 +1,37 @@
+{
+  "accuracy_measured": false,
+  "archive": "research/goal096/candidate-v55-combined.tar.xz",
+  "archive_bytes": 554876,
+  "archive_members": 229,
+  "archive_sha256": "45d805d083cd993f4467a23d1c23159cf577c60542a7e5671f1e57a824ccf181",
+  "baseline_commit": "f1bd862b8651451e0f3ad048c4da577f550d2109",
+  "builder_sha256": "41ba08450d207b42e58bf216f242f45ba995c6a4d50e683343aa7eb6cd9eb0fe",
+  "cache_version": 8,
+  "combined_commit": "bcfd5c0edf8d6e080c53fdae1ce3c0f3e3a7b99a",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "model_network_native_calls": 0,
+  "new_tests": [
+    "tests/test_plan_partial_unit_obligation.py",
+    "tests/test_plan_tet_comparison_intent.py"
+  ],
+  "parent_archive_sha256": "96f55aa589054009cdf7ae7d6d1bcf73d7c5cbae750f43772b833327a557d658",
+  "parent_source_freeze_sha256": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+  "payload_files": 228,
+  "production_changed_from_parent": [
+    "src/plan/intent.py"
+  ],
+  "production_source_files": 59,
+  "reviewed_feature_commits": [
+    "677f318863906036fe20d5df4a130f38c15e996f",
+    "4700ae30348787eefa9e8631e1ce821305bc394a"
+  ],
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v55-combined",
+  "run_archive": "research/goal096/runs/v55-combined/candidate-v55-combined.tar.xz",
+  "run_source_freeze": "research/goal096/runs/v55-combined/source-freeze.json",
+  "semantic_version": 36,
+  "source_freeze_sha256": "f7edec98859f9ac844631cf57fde6cc962b4e3ee00a2db7a15651936a377c9a9",
+  "source_parity_sha256": "3e267ab749002ddabf59e7fb9554230206f36fbecca07c8bcc1fa59898d06f22",
+  "status": "frozen_unpromoted_V55_no_model_calls"
+}

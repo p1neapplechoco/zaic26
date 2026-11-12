@@ -1,0 +1,33 @@
+{
+  "accuracy_measured": false,
+  "all_127_parent_test_payloads_unchanged": true,
+  "all_58_other_parent_source_payloads_unchanged": true,
+  "baseline_commit": "f1bd862b8651451e0f3ad048c4da577f550d2109",
+  "cache_version": 8,
+  "candidate": "V55_reviewed_unit_and_named_calendar_binders",
+  "combined_commit": "bcfd5c0edf8d6e080c53fdae1ce3c0f3e3a7b99a",
+  "config_changes": {},
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "historical_namespace_bytes_unchanged": true,
+  "model_network_native_calls": 0,
+  "named_calendar_original_undeclared_typo_wording_still_unknown": true,
+  "new_tests": [
+    "tests/test_plan_partial_unit_obligation.py",
+    "tests/test_plan_tet_comparison_intent.py"
+  ],
+  "parent_archive_sha256": "96f55aa589054009cdf7ae7d6d1bcf73d7c5cbae750f43772b833327a557d658",
+  "parent_source_freeze_sha256": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+  "production_changed_from_V54": [
+    "src/plan/intent.py"
+  ],
+  "promoted": false,
+  "reviewed_feature_commits": [
+    "677f318863906036fe20d5df4a130f38c15e996f",
+    "4700ae30348787eefa9e8631e1ce821305bc394a"
+  ],
+  "revision": 1,
+  "semantic_version": 36,
+  "unrelated_newer_main_fixes_included": false
+}

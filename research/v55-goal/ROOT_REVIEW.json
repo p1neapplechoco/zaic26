@@ -1,0 +1,22 @@
+{
+  "status": "PASS_root_independent_combined_source_archive_and_focused_review",
+  "source_freeze_sha256": "f7edec98859f9ac844631cf57fde6cc962b4e3ee00a2db7a15651936a377c9a9",
+  "archive_sha256": "45d805d083cd993f4467a23d1c23159cf577c60542a7e5671f1e57a824ccf181",
+  "payloads": 228,
+  "members": 229,
+  "source_files": 59,
+  "production_changes_vs_V54": [
+    "src/plan/intent.py"
+  ],
+  "all_127_parent_test_payloads_unchanged": true,
+  "combined_intent_matches_reviewed_clean_cherry_picks": true,
+  "focused_passed": 427,
+  "collected_full_cases": 3997,
+  "root_reviewed_feature_commits": [
+    "677f318863906036fe20d5df4a130f38c15e996f",
+    "4700ae30348787eefa9e8631e1ce821305bc394a"
+  ],
+  "new_public_PA_measured": false,
+  "original_undeclared_Tet_prefix_remains_unknown": true,
+  "blocking_findings": []
+}
