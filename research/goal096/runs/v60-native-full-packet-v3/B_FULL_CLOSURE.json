@@ -1,0 +1,92 @@
+{
+  "status": "PASS_INDEPENDENT_PRIVATE_NATIVE_V60_FULL_CLOSURE",
+  "candidate_commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+  "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+  "actual_full": {
+    "selected_cases": 4167,
+    "passed": 4154,
+    "skipped": 13,
+    "deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "actual_returncode": 0,
+    "pid": 1398,
+    "pgid": 1398,
+    "proc_start_ticks": 984152,
+    "supervisor": {
+      "pid": 1397,
+      "pgid": 1396,
+      "proc_start_ticks": 984130
+    },
+    "outer_child": {
+      "pid": 1396,
+      "pgid": 1396,
+      "start_ticks": 984127,
+      "started_at": 1794510437.7379699,
+      "supervisor_pid": 1395
+    },
+    "outer_returncode": 0,
+    "exact_local_collection_ID_set": true,
+    "baseline4010_IDs_preserved": true,
+    "exact_original13_skip_ID_reason_parity": true
+  },
+  "byte_closure": {
+    "private_owner_revision_force_download_files": 4,
+    "proof_archive_regular_members": 34,
+    "all_MEMBERS_sizes_hashes_verified": true,
+    "local_capsule_regular_members": 307,
+    "local_capsule_payload_pins_verified": 306,
+    "native_source_test_support_files_before_after_and_capsule_bytes": 300,
+    "production_source_freeze_files": 59,
+    "fixture_files_before_after_restore_expected_pins": 14,
+    "source_receipt_local_stage_files_verified": 19,
+    "worker_sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa"
+  },
+  "native_environment": {
+    "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+    "executable": "/marimo/zaic26-evaluation-venv/bin/python",
+    "packages": {
+      "pytest": "9.2.0",
+      "duckdb": "1.5.4",
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "xgrammar": "0.2.8",
+      "openai": "3.49.0"
+    }
+  },
+  "input_pins": {
+    "full_HF_receipt": "9c35e73259d9accb6c345288fab5f31bc687cebf21fbbb74d92c0bb8f8d7df20",
+    "DOWNLOAD.json": "16f610924ba86eebbab622f2f072f9c364f8109efab88fe5ec05ceb086e7ca62",
+    "proof_archive": "70a54a2f9c9fb53d68a3dcee0ac566dcdcb979cce56f6e6862a624b3abcde51a",
+    "MEMBERS.json": "e613ee98b1c6eff48ef970415daba692bbc3dd59693bf69d635286e7af869301",
+    "FULL_GATE.json": "2e8dbfb7ecfc28106a465a78c9530bd30daf0dfe4865f6350455ca4d0b0bf48f",
+    "source_HF_receipt": "30b1d2d67852ad1bcbe6705376a49c1fb15ce34f827fc4ce77802d99381e6b9e",
+    "capsule": "986d2cba95e9bc6cd8768c46c2f494552e8f9be0ee0ba8f630d816778afae913",
+    "local_COLLECTION.json": "12937749730f8d3f135737bafe22bc6636b826e39597c03103f9efcb5cadbb8e",
+    "SOURCE_BEFORE.json": "98217a9a4069690d68d0d910240473478d5791778c53ad60cf07b61ddfb678b7",
+    "SOURCE_AFTER.json": "98217a9a4069690d68d0d910240473478d5791778c53ad60cf07b61ddfb678b7",
+    "FIXTURES_BEFORE.json": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f",
+    "FIXTURES_AFTER.json": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f",
+    "fixture_inputs": "796a5d22f920513a222140dbb72b2350cda2f5ebedca2fed53652ec2a6f094aa",
+    "worker": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa",
+    "validator": "525ebb896062a75d006cf81e36e0cebd67703a07518235e32c4e90f8bc79c6d6"
+  },
+  "historical_state_bounds": {
+    "prior_failed_attempts_and_environment_repair_members_preserved": true,
+    "source_19file_HF_snapshot_state_retained": "RUNNING_FRESH_V3_EXPECTED4167_NOT_YET_PASS",
+    "later_native_PASS_is_bound_only_to_this_new4file_receipt": true
+  },
+  "scope": {
+    "live_pod_rehash_or_native_calls": 0,
+    "model_generation_training_scoring_calls": 0,
+    "source_QA_reference_or_public_question_bodies_decoded": 0,
+    "notebook_template_members_opaque_hashed_only": 2,
+    "live_notebook_or_credentials_read": 0
+  },
+  "limits": [
+    "Native source/fixture parity is independently joined to archived before/after receipts and local capsule bytes; no live pod/filesystem rehash claimed.",
+    "Only four native proof files were independently HF force-downloaded here; the earlier19-file source publication is bound through its existing verified receipt and all local stage bytes.",
+    "Unit fixture Tiny weights/tokenizers are distinct from selected Gemma training/evaluation; Gemma fixture files contain no weights.",
+    "This establishes source/test/process closure, not public model quality, benchmark answers, training benefit or promotion."
+  ]
+}

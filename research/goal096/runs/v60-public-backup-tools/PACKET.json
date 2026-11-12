@@ -1,0 +1,14 @@
+{
+  "status": "DETERMINISTIC_SOURCE_ONLY_THREE_TOOL_PACKET_PENDING_NATIVE_IDENTITY",
+  "archive": "v60-public-backup-tools-v1.tar.gz",
+  "bytes": 10998,
+  "sha256": "b5be6a7e322ee6375caf66ab466594ee426d5383ee6ad78996584bc6193ff834",
+  "files": {
+    "core.py": "9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9",
+    "watch.py": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da",
+    "hf_upload_essentials.py": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+  },
+  "verification_sha256": "22f90cfaf2bdbbc0002ce7e733a649ae94dc7b175644f4f0cddc36341d2f5a46",
+  "peer_review_sha256": "7f6d55a4741ec142dbb697876948a22e268af522215fff8590dd14c9a6b45b23",
+  "actual_native_upload_or_inference_calls": 0
+}

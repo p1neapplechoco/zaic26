@@ -1,0 +1,237 @@
+{
+  "status": "V60_FULL_NATIVE_PASS_PUBLIC1000_RUNNING_NO_NEW_QUALITY_RESULT",
+  "snapshot_utc": "2026-11-12T19:58:38.897461+00:00",
+  "V59": {
+    "commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+    "intent_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+    "scope": "Selective prior MTD obligation helper and trusted hooks,TRAIN-derived anchored courtesy prefix; raw negation/source identity guards retained.",
+    "peer_review": {
+      "path": "research/goal096/runs/v59-mtd-peer-review/REVIEW.json",
+      "bytes": 4802,
+      "sha256": "fe8c1d32b078d6abe684ec0c893c804459d1783fdfe0a9e5cf853f039b0a56c6"
+    }
+  },
+  "V60": {
+    "commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+    "parent_commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+    "intent_sha256": "b097ad23152668f9f12c32e370a9f60b3dcd210847206c65d134917041316322",
+    "source59_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+    "scope": "Existing deterministic adjacent explicit-month comparison anchors bare previous-month to requested month; new model-origin trusted-period hook was removed after adversarialRED.",
+    "peer_review": {
+      "path": "research/goal096/runs/v60-month-anchor-peer-review/REVIEW.json",
+      "bytes": 3464,
+      "sha256": "0b87406210863b86b4afc67df2d4ffbcfb96de2c3284543b38a6832bf1999af1"
+    },
+    "native_gate": {
+      "attempt": "fresh_v3",
+      "actual_child_pid": 1398,
+      "actual_child_pgid": 1398,
+      "actual_child_start_ticks": 984152,
+      "actual_returncode": 0,
+      "selected_cases": 4167,
+      "passed": 4154,
+      "skipped": 13,
+      "deselected": 1,
+      "failures": 0,
+      "errors": 0,
+      "exact_candidate_case_ids": true,
+      "baseline4010_preserved": true,
+      "exact_original13_skip_ids_and_reasons": true,
+      "source_test_support_files_unchanged": 300,
+      "fixture_files_unchanged": 14,
+      "capsule_members": 307,
+      "full_gate": {
+        "path": "research/goal096/runs/v60-native-full-packet-v3/independent-hf-download/FULL_GATE.json",
+        "bytes": 2327,
+        "sha256": "2e8dbfb7ecfc28106a465a78c9530bd30daf0dfe4865f6350455ca4d0b0bf48f"
+      },
+      "independent_closure": {
+        "path": "research/goal096/runs/v60-native-full-packet-v3/B_FULL_CLOSURE.json",
+        "bytes": 4368,
+        "sha256": "a46f485c0279a446bee99f89dadbfbb5302e9008edeebeab94d2ca5f19409bbe"
+      }
+    },
+    "prior_attempts": [
+      {
+        "attempt": "v1",
+        "actual_returncode": 2,
+        "cause": "Capsule omitted42 original payload helper paths; four collection errors, before test bodies. Original source bytes/fixtures unchanged.",
+        "result": {
+          "path": "research/goal096/runs/v60-native-full-packet-v3/independent-hf-download/actual/first-missing-capsule/out/result.json",
+          "bytes": 897,
+          "sha256": "012d319c928eca05648234961ea8652c5e9fe3f0723788514bc17ae7a7d1d70b"
+        }
+      },
+      {
+        "attempt": "v2",
+        "actual_returncode": -15,
+        "cause": "Explicitly aborted after direct probe proved missing Marimo dependency. No source/assertion change; historical result is failed,not passed.",
+        "result": {
+          "path": "research/goal096/runs/v60-native-full-packet-v3/independent-hf-download/actual/second-missing-marimo/out/result.json",
+          "bytes": 677,
+          "sha256": "32d7d38004b87c9fcc28fb1e609d95313f12a5cbc2858e01ff8748e6a891b4b6"
+        },
+        "termination": {
+          "path": "research/goal096/runs/v60-native-full-packet-v3/independent-hf-download/actual/second-missing-marimo/OWN_TERMINATION.json",
+          "bytes": 341,
+          "sha256": "909b14009928541e35206497311691cf8333f32aa6e5d9b0a34a9cd4c12b3ad9"
+        }
+      }
+    ],
+    "environment_repair": {
+      "focused_probe_passed": 110,
+      "actual_returncode": 0,
+      "source_and_full_v2_capsule_unchanged": true,
+      "receipt": {
+        "path": "research/goal096/runs/v60-native-full-packet-v3/independent-hf-download/actual/environment-repair-probe/RESULT.json",
+        "bytes": 130,
+        "sha256": "47abbd75854da4e1d653270b3db06ea5cb5ca8c827b10484ff28c555b97fe526"
+      }
+    },
+    "training_boundary": "Full gate includes unchanged synthetic Tiny CUDA train/resume/merge regression. No selected Gemma/benchmark-adapter optimizer updates are claimed or performed by this gate."
+  },
+  "immutable_private_restoration": {
+    "source": {
+      "receipt": {
+        "path": "research/goal096/runs/v60-frozen-source-hf-v1/HF_UPLOAD_RECEIPT.json",
+        "bytes": 4704,
+        "sha256": "30b1d2d67852ad1bcbe6705376a49c1fb15ce34f827fc4ce77802d99381e6b9e"
+      },
+      "revision": "4a8124bc10d1e15b26a529e55f4013a044e7cea7",
+      "prefix": "experiments/goal096/2026-11-12/v60-frozen-source-5b568c5e7e58",
+      "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/4a8124bc10d1e15b26a529e55f4013a044e7cea7/experiments/goal096/2026-11-12/v60-frozen-source-5b568c5e7e58",
+      "files": 19,
+      "historical_upload_status": "RUNNING_FRESH_V3_EXPECTED4167_NOT_YET_PASS; preserved as historical,not rewritten."
+    },
+    "native_full": {
+      "receipt": {
+        "path": "research/goal096/runs/v60-native-full-packet-v3/HF_UPLOAD_RECEIPT.json",
+        "bytes": 1973,
+        "sha256": "9c35e73259d9accb6c345288fab5f31bc687cebf21fbbb74d92c0bb8f8d7df20"
+      },
+      "revision": "5deeb76f8e18a7853a6f1f2c6ca46e8a4eecdc0c",
+      "prefix": "experiments/goal096/2026-11-12/v60-native-full-gate-1398-984152",
+      "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5deeb76f8e18a7853a6f1f2c6ca46e8a4eecdc0c/experiments/goal096/2026-11-12/v60-native-full-gate-1398-984152",
+      "files": 4,
+      "proof_archive_sha256": "70a54a2f9c9fb53d68a3dcee0ac566dcdcb979cce56f6e6862a624b3abcde51a",
+      "proof_archive_regular_members": 34,
+      "later_PASS": true
+    }
+  },
+  "PUBLIC_attempts": {
+    "settings": {
+      "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+      "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+      "examples": "R0-238",
+      "workers": 32,
+      "server_max_num_seqs": 48,
+      "infra_retries": 2,
+      "selected_adapter": false
+    },
+    "v1": {
+      "native_root": "/marimo/goal096-v60-public-v1",
+      "preflight_pid": 54482,
+      "preflight_returncode": 0,
+      "inference_pid": 54552,
+      "inference_start_ticks": 1106186,
+      "inference_returncode": 1,
+      "cause": "Read fence rejected bulk build_run_identity file hashing outside per-worker scope.",
+      "chats_before_failure": 0,
+      "RUN_or_journal_created": false,
+      "evidence": {
+        "path": "research/goal096/runs/v59-public-native-tools/bound-v60-v1/inference-status-native-root.out",
+        "bytes": 3874,
+        "sha256": "f4d6fe7792f0cd966549dfcfccfe6ca7c934601e4e1b2769f98f2c1e79c66a4f"
+      }
+    },
+    "r2": {
+      "native_root": "/marimo/goal096-v60-public-v2",
+      "entry_sha256": "8943b1768b4ecd2de4a2750c52a861269193d5c236bb531d665e8c8de909b1ce",
+      "derive_sha256": "9119f7b747fb98a9bc6a2a623f19d7fd3f602a2dab2aa2e5e71f45a336e34d3e",
+      "fictional_entry_controls": 11,
+      "fictional_derive_controls": 3,
+      "review": {
+        "path": "research/goal096/runs/v59-public-native-tools/B_SOURCE_REVIEW_V2.json",
+        "bytes": 3987,
+        "sha256": "3f7cde70e16e5953338cad22f7f0743e9ad94c06a09d279e399128942c4c2154"
+      },
+      "status_at_snapshot": "actual_preflight_PASS_and_fresh_inference_running_at_verified_checkpoint",
+      "fresh_preflight_or_inference_success_asserted": true,
+      "run_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+      "process": {
+        "pid": 60288,
+        "pgid": 60287,
+        "start_ticks": 1200281,
+        "started_utc": "2026-11-12T19:43:19.277857+00:00"
+      },
+      "preflight": {
+        "status": "ROOT_NATIVE_PREFLIGHT_AND_REAL_IDENTITY_HASH_PROBE_ACCEPTED",
+        "pid": 59111,
+        "start_ticks": 1184908,
+        "actual_returncode": 0,
+        "selected_contexts": 1000,
+        "businesses": 14,
+        "model_network_calls": 0,
+        "identity_hash_probe_no_generation": true,
+        "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+        "stdout_sha256": "a30cb84267f3476f3ca1af2f63d4b1f0d34926b8319b6d748e48278639834217",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "checkpoint": {
+        "completed_cases": 227,
+        "observed_cases": 227,
+        "revision": "d2124b09e9672b3825eb151986475b2f79991c0a",
+        "prefix": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/2e387562202c47c95fdc/22f2e5a794c24d9399e62efef0363439/attempt-1",
+        "terminal_complete": false,
+        "process_exited": false
+      },
+      "watcher": {
+        "pid": 60662,
+        "pgid": 60662,
+        "start_ticks": 1215337,
+        "identity_sha256": "00b1efe2df1dd6dd15753dacb73f39bc38e0e43dea3e5fb083d59ba4359658c0"
+      },
+      "new_public_score": null
+    },
+    "production_source_model_config_sampling_settings_unchanged": true,
+    "new_quality_measured": false
+  },
+  "V61": {
+    "commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+    "parent_commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+    "scope": "Separate source adapter experiment: one-to-one catalog-code/name/canonical-key bridge for name-keyed delivery sales,with ambiguity withholding.",
+    "focused_passed": 257,
+    "new_fictional_cases": 23,
+    "peer_review": {
+      "path": "research/goal096/runs/v61-delivery-peer-review/REVIEW.json",
+      "bytes": 4499,
+      "sha256": "37fe857afb182be710562bed846777c91fdcde7b5839fec19f7dbb72efda21a2"
+    },
+    "receipt": {
+      "path": "research/goal096/runs/v61-delivery-catalog-identity/A_RECEIPT.json",
+      "bytes": 2182,
+      "sha256": "5a1e7814d15d9c17c046b61dd191f276d2a005728e8d5d9c3ce83c80e6298484"
+    },
+    "CACHE_VERSION": 8,
+    "SEM_VERSION": 38,
+    "preparation_dependencies": 27,
+    "changed_preparation_dependencies": 2,
+    "fresh_native_full_and_cold_semantic_preparation_required": true,
+    "V56_old_PREPARATION64b_or92b_relabel_allowed": false,
+    "activation_or_quality_measured": false,
+    "promoted": false
+  },
+  "selected_and_goal": {
+    "selected_public_candidate": "V45",
+    "best_public_PA": 0.931,
+    "last_full_TRAIN_PA": 0.954,
+    "goal_public_PA": 0.96,
+    "goal_met": false,
+    "new_public_score": null
+  },
+  "curation_boundary": {
+    "staging_commits_pushes_uploads_tests_native_model_scoring_calls": 0,
+    "source_or_QA_answer_bodies_read": false,
+    "metadata_only": true
+  }
+}

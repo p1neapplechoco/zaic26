@@ -1,0 +1,107 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "4a8124bc10d1e15b26a529e55f4013a044e7cea7",
+  "prefix": "experiments/goal096/2026-11-12/v60-frozen-source-5b568c5e7e58",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/4a8124bc10d1e15b26a529e55f4013a044e7cea7/experiments/goal096/2026-11-12/v60-frozen-source-5b568c5e7e58",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/4a8124bc10d1e15b26a529e55f4013a044e7cea7",
+  "files": {
+    "runs/v60-native-full-packet-v2/capsule.tar.gz": {
+      "bytes": 1137376,
+      "sha256": "986d2cba95e9bc6cd8768c46c2f494552e8f9be0ee0ba8f630d816778afae913"
+    },
+    "runs/v60-native-full-packet-v2/BUILD.json": {
+      "bytes": 36684,
+      "sha256": "0cc706257839be4c4caf061c19c2ec57cb9c41da3c867d80a49508b41e2c8615"
+    },
+    "runs/v60-native-full-packet-v2/ROOT_PACKAGE_VERIFICATION.json": {
+      "bytes": 521,
+      "sha256": "c38a60e6ffa47fe8f9b35432dbecc202e8ceec4144f6a1d1c46a706ba28b48b9"
+    },
+    "runs/candidate-native-full-tools/run_full.py": {
+      "bytes": 8334,
+      "sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa"
+    },
+    "runs/candidate-native-full-tools/seal.py": {
+      "bytes": 6688,
+      "sha256": "f6ae01a0ccdcf9ea8285b076e3da25a7c2bf3407164f0cf791e38da293a4808e"
+    },
+    "runs/candidate-native-full-tools/capture_cases.py": {
+      "bytes": 756,
+      "sha256": "3c8c94e5fa6374dd4109445281fd4e284919204e1f8b438902610569be472cb7"
+    },
+    "runs/candidate-native-full-tools/restore_test_fixtures.py": {
+      "bytes": 2155,
+      "sha256": "11a60ad8c8f06b725054735a0ce55e573be4674c5aaccfb392421cb0dd96845e"
+    },
+    "runs/candidate-native-full-tools/FIXTURE_INPUTS.json": {
+      "bytes": 2454,
+      "sha256": "796a5d22f920513a222140dbb72b2350cda2f5ebedca2fed53652ec2a6f094aa"
+    },
+    "runs/candidate-native-full-tools/TEST_FIXTURE_RESTORE.json": {
+      "bytes": 4365,
+      "sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78"
+    },
+    "runs/candidate-native-full-tools/MARIMO_TEST_REQUIREMENTS.json": {
+      "bytes": 820,
+      "sha256": "5a8213d3b0d7342248e1701e7b80ab47f262c68d1ab5037e1817df6014bc65f7"
+    },
+    "runs/candidate-native-full-tools/A_SOURCE_REVIEW.json": {
+      "bytes": 3185,
+      "sha256": "3c77efab0a55f41f11c6e456c067c2742d3b72a9f44e175934ac635ba72d0f6b"
+    },
+    "runs/candidate-native-full-tools/A_SOURCE_REVIEW_V2.json": {
+      "bytes": 799,
+      "sha256": "5e29ed872694b2eeb1cb91e714e7e66dd36658501f0e6830d2468c2a9c698774"
+    },
+    "runs/v59-mtd-period-obligation/VERIFICATION.json": {
+      "bytes": 2175,
+      "sha256": "fdcd38ce7a9b8248d5eb7c87afd0e6eeabcd8b0fdf506b7132edf9a5754f6dcf"
+    },
+    "runs/v59-mtd-peer-review/REVIEW.json": {
+      "bytes": 4802,
+      "sha256": "fe8c1d32b078d6abe684ec0c893c804459d1783fdfe0a9e5cf853f039b0a56c6"
+    },
+    "runs/v60-month-comparison-anchor/VERIFICATION.json": {
+      "bytes": 5286,
+      "sha256": "6d02de8b8bc997c36e07c0421feb447f7d2624f187d7a0b1fb3411c2abc7da36"
+    },
+    "runs/v60-month-anchor-peer-review/REVIEW.json": {
+      "bytes": 3464,
+      "sha256": "0b87406210863b86b4afc67df2d4ffbcfb96de2c3284543b38a6832bf1999af1"
+    },
+    "runs/v60-native-full-packet-v3/RETRY.json": {
+      "bytes": 553,
+      "sha256": "a4318208d58db6fc47783167618acbd9cd352c48c60a283cb5d7d6e6918f0ce2"
+    },
+    "STATUS.json": {
+      "bytes": 556,
+      "sha256": "9bad69caf250b85f9070c8d916f5c768785c2850ed503bf4e822a30201e8bd70"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 3045,
+      "sha256": "e227814f8f34d9803f6239f1c44d724044eab89718325862e19af6d52a9309cf"
+    }
+  },
+  "file_count": 19,
+  "bytes": 1224018,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "native_full_V3_running_no_public_result",
+  "verified_results": {
+    "candidate": "V60",
+    "commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+    "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+    "native_full_gate": "RUNNING_FRESH_V3_EXPECTED4167_NOT_YET_PASS",
+    "selected_public_baseline": "V45",
+    "selected_public_PA": 0.931,
+    "new_public_quality_measured": false,
+    "new_public_generation_started": false,
+    "candidate_promoted": false,
+    "scope": "Frozen source/tests/capsule and restoration tools only. Tiny unit fixtures are distinct from selected Gemma training."
+  },
+  "completed_utc": "2026-11-12T19:15:53.999427+00:00"
+}

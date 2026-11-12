@@ -1,0 +1,48 @@
+{
+  "status": "LOCAL_REVIEWED_COMMIT_NOT_PROMOTED",
+  "commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "parent_commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+  "branch": "work/goal096-v61-delivery-catalog-identity",
+  "worktree": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v61-delivery-catalog-identity",
+  "files_committed": [
+    "docs/v61-delivery-catalog-identity.md",
+    "src/plan/delivery_quantity.py",
+    "src/plan/semantic.py",
+    "tests/test_plan_delivery_catalog_identity.py"
+  ],
+  "production_changes": [
+    "src/plan/delivery_quantity.py:source-bound one-to-one raw and canonical catalog-code/name bridge for uncoded sales only",
+    "src/plan/semantic.py:pass source coded_i and bump SEM_VERSION36\u219238"
+  ],
+  "source_pins_sha256": "91fb389472b6ba83b8d4410daa9c7cd6f0bb14f15a9ec8ce95db5491cead645c",
+  "focused_verification_sha256": "a1965165dce7f8e57f44604ca3d323b1bce129525507189d208d804dc68391d7",
+  "source_evidence_sha256": "e1e0981bbee5772d74fd28ac63a054f04e2170a63bfb96148cf5eb39dfd459e7",
+  "independent_review": {
+    "path": "research/goal096/runs/v61-delivery-peer-review/REVIEW.json",
+    "sha256": "37fe857afb182be710562bed846777c91fdcde7b5839fec19f7dbb72efda21a2",
+    "status": "PASS_INDEPENDENT_V61_SOURCE_REVIEW_WITH_COLD_PREPARATION_GATES_PENDING"
+  },
+  "test_result": {
+    "passed": 257,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "actual_returncode": 0,
+    "explicit_real_TRAIN_deselections": 2,
+    "new_fictional_cases": 23
+  },
+  "preparation": {
+    "dependencies_total": 27,
+    "changed": 2,
+    "raw_cache_version": 8,
+    "semantic_version": 38,
+    "old_preparation_receipts_valid_for_V61": false,
+    "fresh_native_source_freeze_full_gate_and_preparation_required": true
+  },
+  "push_native_model_reference_scoring_actual_semantic_rebuild_calls": 0,
+  "limitations": [
+    "Saved128plans contain0delivered_qty requests,so no observed activation or quality gain.",
+    "Pinned raw/source facts plus synthetic reproduction establish the generic binding defect; no V61 actual source capability has been computed.",
+    "FrozenV60 and its active native evaluation remain unchanged."
+  ]
+}

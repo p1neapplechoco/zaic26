@@ -1,0 +1,89 @@
+{
+  "status": "PASS_READ_ONLY_INACTIVE_V60_PUBLIC_BACKUP_SOURCE_REVIEW",
+  "source_pins": {
+    "core.py": "9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9",
+    "watch.py": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da",
+    "derive.py": "80451396c6f708b394d63d1881fe04a0ed210bd1bde0537092a8058bcc853f2e",
+    "overrides.py": "f020d30b64eeacbc4ba5a3ad67ab515c793f0a815dc7b964b2827b09b695bab3",
+    "test_capture.py": "b2811314fdc9bdd5c509279fd4582eec8a1fa2521453665a145e45b673493ce0",
+    "test_prefix.py": "281677928dccb254067000aa3ad7dca741621bd7ef403f24668798f064dc9953",
+    "test_backup.py": "529d3a671160e4da04d65ecb881649ff34e3cc594e94e4598963a7d502ab1b59",
+    "hf_upload_essentials.py": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+  },
+  "parent_pins": {
+    "core.py": "2fd940f80331440176e00d0ebc93e063b29a4b902c9e221cca1ab35d03e00443",
+    "watch.py": "59da3533d0ffa1c821ecc36e0384ba4ff967c993cd7fa4f12dea80d6c7b38216"
+  },
+  "independent_AST_checks": {
+    "unchanged_prefix_archive_functions": [
+      "require",
+      "sha",
+      "canonical",
+      "no_links",
+      "bounded_read",
+      "complete_prefix",
+      "rows",
+      "observe_process",
+      "load_guards",
+      "official_questions",
+      "stable_prefix",
+      "capture",
+      "verify_archive"
+    ],
+    "journal_terminal_validation_tail_equal": true,
+    "watch_main_loop_equal": true
+  },
+  "findings": [],
+  "resolved_blockers": [
+    {
+      "issue": "Dynamic backup source_root was not tied to the original executed BINDING; a wrong root could be claimed while original protected paths were hashed.",
+      "fix": "Exact source_root/split/work/out-to-run equality is checked again in snapshot validation.",
+      "RED": "root-binding-red.log1failure"
+    },
+    {
+      "issue": "The late root join alone allowed watcher control directory/state writes under the real source before rejection.",
+      "fix": "configure now bounded-reads and hashes the pinned original BINDING and joins all four roots before any writable setup; malformed identity cannot create the control root.",
+      "RED": "early-root-red.log1failure"
+    }
+  ],
+  "reviewed_boundaries": [
+    "All23 metadata and26immutable members remain tightly pinned to actual finalized RUN/preflight/launch/runner/entry/proof bytes; no old V56 run IDs/PID constants are reused.",
+    "Exact public29f/R0-238/raw97/PREP92b/exact27 compatibility/native source gate/base alias with current service are joined to the new entry snapshot.",
+    "Source/raw/cache/run/base-model/input roots remain disjoint from writable snapshot/control roots, and no_links/regular/bounded reads protect filesystem ownership.",
+    "Stable double-read complete newline prefix and untouched tail, strict stock TRAIN guard, unique question/run ownership, infra-retry budget, canonical/submission equality and safe archive reopen checks retain parent implementation.",
+    "Cadence is20 then50additional completed noninfra IDs, plus exit/emergency; uploader845 retains private/force-download/SHA/credential scanning.",
+    "Backup never resamples/restarts/signals or writes inference journal; upload failures only affect backup state.",
+    "Archive metadata has no labels/evaluator output; full source/native evidence and model weights remain separately durable.",
+    "terminal_backup_verified is artifact/journal closure, not independent actualrc0, service-ledger accuracy or scoring proof."
+  ],
+  "provided_controls": {
+    "pytest_passed": 31,
+    "derivation_unittest_passed": 4,
+    "logs_report_no_failures": true,
+    "reviewer_reran": false,
+    "log_pins": {
+      "root-binding-red.log": "edcb9eec6e9174095ef51788b94ab81303b87122b84fee0fe1a1a26c72cfdfa3",
+      "early-root-red.log": "b68e40debc40d32859dc04badf4a253b8349d862a1397c5ad41f05146729685b",
+      "final-green-r3.log": "9bab0799811348abf710bacaff09fc0e08a9514372b66581f427ea98b88d4797",
+      "derivation-final-green-r3.log": "3aff259811a27216a5b846571190403f0ec586ac73e1f9fb79fef0c25fde1bb7"
+    }
+  },
+  "metadata_pins": {
+    "IDENTITY.pending.json": "e2db6098067816d83622ff69c14604443b602aa8fff0849c481e9e8bce54ab52",
+    "HANDOFF.md": "76d5c3981fab03b2ab21216c2200061b0505f3e40bf2806c316842a428677a70",
+    "WATCH_DIFF.patch": "2c379388b370515d94c6bc9ac3fb18c2a8de4ee704959d9865130e44dd829adf",
+    "VERIFICATION.json": "0ff78cb20f41824178e089f1bfc3ff7d242db6161a3375d5ab391c919a9cc507"
+  },
+  "boundary": {
+    "real_PUBLIC_question_prediction_reasoning_or_reference_bodies_read": 0,
+    "main_helper_or_tests_executed": false,
+    "native_model_network_HF_upload_calls": 0,
+    "source_edits_by_reviewer": 0
+  },
+  "limits": [
+    "Inactive template only; root must fill observed RUN/launch/birth/argv/preflight/immutable hashes after actual launch and use a fresh helper/no-bytecode directory.",
+    "Actual runtime/exit/stdout/stderr and offline scoring remain separate root gates; process absence alone is not rc0.",
+    "Physical model/full-source test evidence is linked by proof identities and actual before/after checks, not copied into the small prefix archive.",
+    "V61/SEM38 is a separate future source/cache study and is not accepted by this V60/SEM36 backup binding."
+  ]
+}

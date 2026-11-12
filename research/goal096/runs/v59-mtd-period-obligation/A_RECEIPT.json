@@ -1,0 +1,19 @@
+{
+  "status": "FINAL_A_V59_SOURCE_LINEAGE_RECEIPT",
+  "commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+  "parent": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "source_intent_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+  "verification_sha256": "fdcd38ce7a9b8248d5eb7c87afd0e6eeabcd8b0fdf506b7132edf9a5754f6dcf",
+  "source_pins_sha256": "4058252bddaefd19e35965232bf0557fc1cbec2cc1088230bcfa4bc74263e509",
+  "lineage": [
+    "V58 root-calendar-day-count0d0994f retained as complete parent.",
+    "Only final reviewed f4db MTD helper and trusted hooks were selectively reused; whole V50/SEM37 and its cache were not restored.",
+    "Added only anchored xem giup positive request prefix; whole original source-name/quote/meta/direction checks retained.",
+    "Two veto-only fixes came from synthetic counterexamples: accented compact model normalization and raw ch\u1edb before accent folding.",
+    "Other58 inference-source files and27 preparation dependency hashes remain unchanged.",
+    "Local587 focused controls and independent162 peer controls passed; no V59 full gate or source activation/quality claim. Root will gate child V60 independently."
+  ],
+  "peer_review_sha256": "fe8c1d32b078d6abe684ec0c893c804459d1783fdfe0a9e5cf853f039b0a56c6",
+  "no_native_model_VAL_PUBLIC_reference_calls_or_reads": true,
+  "no_push_or_promotion": true
+}

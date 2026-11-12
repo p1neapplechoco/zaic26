@@ -1,0 +1,8 @@
+{
+  "status": "OWN_FULL_TEST_PROCESS_TERMINATED_FOR_CONFIRMED_MISSING_DEPENDENCY",
+  "pid": 48204,
+  "proc_start_ticks": 921341,
+  "reason": "Separate direct first-fixture probe confirms ModuleNotFoundError marimo; no package mutation during ongoing tests.",
+  "selected_source_or_assertions_modified": false,
+  "time": 1794510013.1513805
+}

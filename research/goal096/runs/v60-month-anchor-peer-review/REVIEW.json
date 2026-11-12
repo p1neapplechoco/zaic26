@@ -1,0 +1,50 @@
+{
+  "status": "PASS_NARROW_V60_REVIEW_AFTER_TRUSTED_HOOK_REMOVAL",
+  "reviewer": "/root/blind_dev24_semantics_a",
+  "parent_commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+  "source_sha256": "b097ad23152668f9f12c32e370a9f60b3dcd210847206c65d134917041316322",
+  "author_test_sha256": "2d9d979c3c1fa12d9900b82f98acdba1dec69a46e4ebc1c37d506110deb4d205",
+  "production_changed_definitions": [
+    "_question_semantics"
+  ],
+  "validate_evidence_source_plan_check_intent_and_other_parent_definitions_unchanged": true,
+  "resolved_blocker": {
+    "initial_source_sha256": "4ff3ad231d5cce32e0ed3d89b1c054c9d1aeaa48045d11daee673d2cd18ca395",
+    "genuine_red_cases": 4,
+    "kinds": [
+      "known model date-like identity",
+      "known item date-like identity",
+      "metalinguistic explanation wrapper",
+      "raw negated calculation"
+    ],
+    "regression": "Initial new validate_evidence hook changed unknown model period into trusted known incorrectly; parentV59 kept these unknown.",
+    "resolution": "Root explicitly narrowed scope: remove new trusted hook entirely. Final model-origin validation remains byte/AST-identical to V59. Independent four controls now pass."
+  },
+  "independent_verification": {
+    "passed": 6,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 1.319,
+    "XML_sha256": "7989ccfc4049af6b1f98c720657d67f20a43ae2f0a5b07d738eb10e7c09d574e",
+    "log_sha256": "b67c1730ac030a19875f7e9a39083e34c74a41c6d96ca6e8e4d656dd167f33a8",
+    "genuine_RED_XML_sha256": "1b22d8ece6944bd7e59c2dc58f86ebd5cffb22c11b88c480c6fa3744a5cab4c3",
+    "parent_before_after_proof_sha256": "43daffa3f4e5f2c9f0e4a93fd8865535663cf189e19f9e957a3751a9ddbd319e",
+    "additional_real_consumer_controls": 2,
+    "consumer": "Unchanged PlanPipeline._intent with real generic rulebook and synthetic sem/name context, deterministic mode with extended_tools false/true; no model call permitted.",
+    "observed": "Returns deterministic anchored month/previous contract; literal previous-relative-to-request plan matches, execution-time last_month plan conflicts."
+  },
+  "owner_reported_focused_passed": 522,
+  "checks": [
+    "Only existing adjacent explicit month so-voi bare-last-month branch changes its RHS to previous relative to requested month. Reverse, explicit RHS and otherperiod forms keep existing behavior.",
+    "Only an exactly adjacent period pair is anchored; specified execution-time references, quotes, separators and additional-clause markers withhold the new anchor.",
+    "Periods/calendar/engine/sourceplan/modelvalidation/config/SEM/RAG unchanged. All V59 MTD behavior and raw-negation/source-name checks remain separate and unchanged.",
+    "No production parser changes were authored by reviewer. No real question/label/reference/answer/model/native calls were used."
+  ],
+  "remaining_blocking_findings": [],
+  "limits": [
+    "Broader inherited deterministic date/name/meta ambiguity is not claimed solved; root explicitly declined to add a new authority layer over it in this candidate.",
+    "This is synthetic local scope verification, not native fullgate, source activation or quality evidence.",
+    "Initial external-test pytest configuration selected main and was caught by source-pin guard; that harness-only failure is preserved separately and not counted as semanticRED. A plain-Python metadata comparison launch lacked duckdb and was corrected to the existingvenv before producing BEFORE_AFTER proof."
+  ]
+}

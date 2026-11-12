@@ -1,0 +1,12 @@
+{
+  "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+  "executable": "/marimo/zaic26-evaluation-venv/bin/python",
+  "packages": {
+    "pytest": "9.2.0",
+    "duckdb": "1.5.4",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "xgrammar": "0.2.8",
+    "openai": "3.49.0"
+  }
+}

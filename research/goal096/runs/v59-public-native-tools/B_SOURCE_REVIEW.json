@@ -1,0 +1,55 @@
+{
+  "status": "PASS_READ_ONLY_INACTIVE_PUBLIC_TEMPLATE_SOURCE_REVIEW",
+  "source_pins": {
+    "entry.py": "c0add2ba7aea0a8df62b6b499cc2a2539630ad95f6d9cbd915132a590b71760e",
+    "derive.py": "eefd27936d0e9db74ab0a989bde49094ca0fd32673c9da7ea6a3bd990e8a55cd",
+    "full_public.py": "5f934c5818c003be20812620616a94e4f4e49c31519b31352713aa67da2dd67d",
+    "test_entry.py": "28c1a2e5f202687f563a988df696bf8883e4773e607a431f64da3c9685d73eb8",
+    "test_derive.py": "3cbc5eef64f1c2546f2473c784548fbad29ecc487d5ec5c4d54369ee5bb6648b",
+    "train_guard.py": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "runner_readiness.py": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd"
+  },
+  "parent_executed_runner_sha256": "aece3321fd5087197c1ce5a6a1f0e28b892e89a1f0180a09f1be1a25e8096b17",
+  "generation_journal_tail_AST_parity_independently_checked": true,
+  "findings": [],
+  "checks": [
+    "Parent generation/early-stop/repair/seeds/whole-question infra retries/terminal-journal/canonical/submission/telemetry AST unchanged after exactly four declared IO wrappers.",
+    "Pending binding fails before public question decoding; actual native source/fullgate and ten proof files must bind before readiness.",
+    "Exact29f config/R0-238,1000 unique IDs/14 prepared businesses, raw97 and cache56/8:36 checks are retained.",
+    "Original20d PREPARATION92b remains original; candidate reuse requires exact27 dependency pins plus explicit non-relabel compatibility proof.",
+    "Current dedicated runtime/local seven-file base and before-service adapter proof are pinned; shared service may expose two cards but only exact base POST is permitted.",
+    "Per-thread selected-business raw/cache/DB reads, readonly olde39 SQL gate, output-only mutations, loopback bounded legacyHTTPX with SDK retries2/noauth and scorer-only voting closure inspected.",
+    "Source-only preflight forbids SDK construction and requires0 transport calls; generation remains a separate fresh child.",
+    "Before/after complete source/raw/cache/proof/model/service bytes and all imported src module origins are checked.",
+    "Fresh tools staging plus absent source bytecode namespace are explicit launch prerequisites; no actual deployment readiness inferred."
+  ],
+  "provided_control_logs": {
+    "entry_tests": 10,
+    "derivation_tests": 2,
+    "both_report_OK": true,
+    "log_pins": {
+      "focused-green-v4.log": "77cf494ecfeaf3acf9579237c23b938c8bb73e6356438088bcf65e1b6c468b89",
+      "derive-final-green.log": "6c6e85bc8f2cebb86c2395ab2385844c501d4b0d4b69a48a9082d6ecce781600"
+    },
+    "reviewer_rerun": false,
+    "separate_process_receipts_inspected": false
+  },
+  "additional_pins": {
+    "BINDING.pending.json": "58ce04f46ecda9d45ce0509fe6920b495a999527c08783ca348bc1fccf554445",
+    "HANDOFF.md": "7310c631b12bef4f57ef9a885b2952622cac56162447ee7e794de26cafe7c9b6",
+    "DECLARED_DIFF.patch": "3b24d2fe656512b85ae25be88b2d0979a825029a7af1cd2dc256c681ed971d9e",
+    "VERIFICATION.json": "0542d7951cca515c2f0e5c4771a60786c07f569a709bb36f9eb86d0c9fca314f"
+  },
+  "review_boundary": {
+    "entry_main_or_derive_function_executed": false,
+    "tests_native_SDK_model_network_calls": 0,
+    "actual_public_question_or_answer_reference_bodies_read": 0,
+    "source_edits": 0
+  },
+  "limits": [
+    "Inactive template only. Root must bind actual source/nativefull proof identities, reopen packet and stage fresh tools with no preexisting bytecode, then independently accept source-only preflight rc0 before generation.",
+    "Actual FULL_GATE status/schema/source/test/support/child/skip closure remains a runtime/root gate, not a current observation.",
+    "No initial-message14b parity is imposed on public29f/R0-238; paired9ee/view115 is a separate study.",
+    "No adapter public run, quality gain, bitwise repeatability or causal attribution is approved by this source review."
+  ]
+}

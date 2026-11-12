@@ -1,0 +1,64 @@
+{
+  "status": "PRIVATE_OWNER_REVISION_FORCE_DOWNLOAD_AND_SAFE_REGULAR_EXTRACTION_PASS_PENDING_SEMANTIC_PROOF_JOINS",
+  "receipt_sha256": "9c35e73259d9accb6c345288fab5f31bc687cebf21fbbb74d92c0bb8f8d7df20",
+  "files": {
+    "native-full-gate-proofs.tar.gz": {
+      "bytes": 277403,
+      "sha256": "70a54a2f9c9fb53d68a3dcee0ac566dcdcb979cce56f6e6862a624b3abcde51a"
+    },
+    "MEMBERS.json": {
+      "bytes": 4905,
+      "sha256": "e613ee98b1c6eff48ef970415daba692bbc3dd59693bf69d635286e7af869301"
+    },
+    "FULL_GATE.json": {
+      "bytes": 2327,
+      "sha256": "2e8dbfb7ecfc28106a465a78c9530bd30daf0dfe4865f6350455ca4d0b0bf48f"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 441,
+      "sha256": "f10e80f5e1cdbde87d56b627a76d87abfcce1a9bf689f3c47b455486ac478854"
+    }
+  },
+  "repo_private": true,
+  "owner_verified": true,
+  "revision": "5deeb76f8e18a7853a6f1f2c6ca46e8a4eecdc0c",
+  "prefix": "experiments/goal096/2026-11-12/v60-native-full-gate-1398-984152",
+  "regular_members": 34,
+  "member_names": [
+    "environment-repair-probe/RESULT.json",
+    "environment-repair-probe/launch.json",
+    "environment-repair-probe/probe.log",
+    "environment-repair-probe/probe.xml",
+    "first-missing-capsule/out/full.log",
+    "first-missing-capsule/out/full.xml",
+    "first-missing-capsule/out/launch.json",
+    "first-missing-capsule/out/result.json",
+    "process-and-environment/native-full-v60-retry2-launch.json",
+    "process-and-environment/native-full-v60-retry2-terminal.json",
+    "process-and-environment/native-marimo-test-install.log",
+    "process-and-environment/native-pytest-install.log",
+    "second-missing-marimo/OWN_TERMINATION.json",
+    "second-missing-marimo/missing-environment-probe.log",
+    "second-missing-marimo/out/full.log",
+    "second-missing-marimo/out/launch.json",
+    "second-missing-marimo/out/result.json",
+    "v3/BASELINE_CASES.json",
+    "v3/EXPECTED_CASES.json",
+    "v3/GATE_INPUTS.json",
+    "v3/PACKAGE_MANIFEST.json",
+    "v3/SOURCE_FREEZE.json",
+    "v3/TEST_FIXTURE_RESTORE.json",
+    "v3/out/FIXTURES_AFTER.json",
+    "v3/out/FIXTURES_BEFORE.json",
+    "v3/out/FULL_GATE.json",
+    "v3/out/SOURCE_AFTER.json",
+    "v3/out/SOURCE_BEFORE.json",
+    "v3/out/environment.json",
+    "v3/out/full.log",
+    "v3/out/full.xml",
+    "v3/out/launch.json",
+    "v3/out/result.json",
+    "v3/run_full.py"
+  ],
+  "script_sha256": "a9ef842eb4137897da2abc6e5b0c3df67c39eef135803471b3cb1efd775798fa"
+}

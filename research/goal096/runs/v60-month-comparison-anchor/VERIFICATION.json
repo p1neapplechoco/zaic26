@@ -1,0 +1,95 @@
+{
+  "status": "COMMITTED_CHILD_V60_FOCUSED_AND_PEER_PASS_NATIVE_FULL_GATE_PENDING",
+  "commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+  "parent_commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+  "branch": "work/goal096-v60-month-comparison-anchor",
+  "worktree": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v60-month-comparison-anchor",
+  "production_scope": "Only _question_semantics existing adjacent two-period branch; no new parser/operation/business vocabulary, model authority, source_plan or execution change.",
+  "intent_sha256": "b097ad23152668f9f12c32e370a9f60b3dcd210847206c65d134917041316322",
+  "new_test_sha256": "d6598519af563d4f950c3b1a187e5de9fe00b87a2263d8ef63c9cf2df69b503d",
+  "new_tests": 25,
+  "files_in_commit": [
+    "src/plan/intent.py",
+    "tests/test_plan_month_comparison_anchor.py"
+  ],
+  "preserved_boundaries": {
+    "other58tracked_source_files_unchanged": true,
+    "all_parent_tests_unchanged": true,
+    "all27preparation_dependencies_unchanged": true,
+    "validate_evidence_source_plan_check_intent_identical_to_parent": true,
+    "V59_MTD_Tet_unit_day_logic_unchanged": true
+  },
+  "behavior": "An explicit requested month immediately followed by so voi thang truoc uses native previous relative to that requested month. Deictic/reverse/explicit-second-period/other-kind behavior is retained; explicit execution-time or other-clause ambiguity withholds the new anchored fact.",
+  "verification": {
+    "passed": 526,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "process": {
+      "argv": [
+        "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "-q",
+        "tests/test_plan_month_comparison_anchor.py",
+        "tests/test_plan_question_contracts.py",
+        "tests/test_plan_intent.py",
+        "tests/test_plan_periods.py",
+        "tests/test_plan_mtd_comparison.py",
+        "tests/test_plan_mtd_independent.py",
+        "tests/test_plan_mtd_courtesy.py",
+        "tests/test_plan_calendar_day_count.py",
+        "tests/test_plan_partial_unit_obligation.py",
+        "tests/test_plan_tet_comparison_intent.py",
+        "tests/test_plan_shift_comparison_intent.py",
+        "tests/test_plan_ordered_clauses.py",
+        "tests/test_plan_phone_financial_intent.py",
+        "-p",
+        "no:cacheprovider",
+        "--basetemp=/tmp/goal096-v60-final-direct",
+        "--junitxml=/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v60-month-comparison-anchor/final-direct.xml"
+      ],
+      "cwd": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v60-month-comparison-anchor",
+      "pid": 1750416,
+      "pgid": 1750416,
+      "start_ticks": 34988653,
+      "returncode": 0,
+      "wall_seconds": 17.92847776412964,
+      "log_sha256": "b16c99ea2b409f75d3c321a2aaf0c558c98856d33b85e5103fae1eed5e7b9472",
+      "xml_sha256": "c61905270114ab8da874a3a2fcd1cd0d45664a859c37988d5b810a233b8e6b19",
+      "intent_sha256": "b097ad23152668f9f12c32e370a9f60b3dcd210847206c65d134917041316322",
+      "test_sha256": "d6598519af563d4f950c3b1a187e5de9fe00b87a2263d8ef63c9cf2df69b503d"
+    },
+    "process_receipt_sha256": "4a412ee3984ec9c66f5d60f65aa0dbf73483d1df0752b88710fb904ed109fda0",
+    "log_sha256": "b16c99ea2b409f75d3c321a2aaf0c558c98856d33b85e5103fae1eed5e7b9472",
+    "junit_sha256": "c61905270114ab8da874a3a2fcd1cd0d45664a859c37988d5b810a233b8e6b19"
+  },
+  "peer_review": {
+    "path": "research/goal096/runs/v60-month-anchor-peer-review/REVIEW.json",
+    "sha256": "0b87406210863b86b4afc67df2d4ffbcfb96de2c3284543b38a6832bf1999af1",
+    "four_peer_boundary_controls_retained_in_new_test": true,
+    "peer_deterministic_PlanPipeline_intent_consumer_controls": 2
+  },
+  "TDD": {
+    "initial_adjacent_anchor_red": "14failed7passed",
+    "initial_red_log_sha256": "215d8dd74632450f7698978994570b795660989d04847eb6c4d17d0cb708e53d",
+    "initial_green": "21passed",
+    "declined_new_model_authority": "Peer4failures and independent ownmodelunknown1failure showed newtrustedhook too broad; hook fully removed, exact4ff snapshot preserved. Parentmodel-origin behavior retained.",
+    "declined_hook_source_sha256": "4ff3ad231d5cce32e0ed3d89b1c054c9d1aeaa48045d11daee673d2cd18ca395",
+    "model_authority_red_sha256": "ee1d090135f0f703f9d9905f075717b98f984b85f2e50fbf7128ff9367c6406d"
+  },
+  "support": {
+    "receipt_sha256": "fa17863d7ebb746e457c959bf35bbc4faf1792e814c48514caf39703d7f42db1",
+    "generic_opaque_fixture_files": 4,
+    "question_answer_reference_fixture_files": 0,
+    "failed_missing_support_runs_preserved": true,
+    "support_outside_commit_and_source_freeze": true
+  },
+  "limitations": [
+    "No full/native gate executed by author; root collects actual full caseIDs/skip inventory and owns native process receipts.",
+    "No quality benefit, actual source-contract coverage or public result claimed.17TRAIN lexical comparison candidates motivated diagnosis; this patch does not implement their broader grammar.",
+    "Inherited deterministic literal/metarequest/negative ambiguity is not promoted into newmodel authority; general parser cleanup is out of scope.",
+    "No VAL/PUBLIC question/answer/reference bodies, trainingtargets, model/native/HF/network/deploy/push actions by author."
+  ]
+}

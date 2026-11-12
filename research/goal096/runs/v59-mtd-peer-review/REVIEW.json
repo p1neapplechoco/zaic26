@@ -1,0 +1,63 @@
+{
+  "status": "PASS_INDEPENDENT_V59_SOURCE_AND_FICTIONAL_CONTROL_REVIEW",
+  "parent_commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "source_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+  "source_changes": [
+    "src/plan/intent.py"
+  ],
+  "findings": [],
+  "resolved_blocker": {
+    "meaning": "Raw accented negative ch\u1edb folded into positive courtesy cho, incorrectly authorizing a trusted closed request.",
+    "old_sha256": "f2af12ca6b559d553d776c355974391af06214fdd961320d6a9123b95967de1d",
+    "independent_immutable_old_source_failures": 3,
+    "old_source_worktree_mutated": false,
+    "fix": "Two-line original-question ch\u1edb veto before folding; positive cho/courtesy retained."
+  },
+  "reviewed_boundaries": [
+    "Original105-line prior MTD request proof and trusted validation/question hooks; original-source recomputation defeats forged model period/scope annotations.",
+    "Source availability/collision gates retain complete NameIndex, existing bindings/error checks, literal and compact model vetoes.",
+    "Model-key accent folding is veto-only and conservative; no new identity preference, aliases or normalization of data.",
+    "Prefix xem giup is anchored once at original start, retains offsets, and must survive full source-name veto.",
+    "Directional current/prior ownership rejects reverse request forms, quotes/metatext/negation, alternate or extra scope.",
+    "MTD proof never authorizes source_plan; withholding precedes ordered-payment annotations.",
+    "Closed scope check retains measure/grouping/output/operation and all predicates/args/having/pick/comparison-extra protections.",
+    "Tet/unit/day-count implementation remains unchanged; adjacent49 day controls pass."
+  ],
+  "verification": {
+    "actual_returncode": 0,
+    "actual_passed": 162,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "independent_peer_cases": 30,
+    "case_groups": {
+      "outputs.worktrees.v59-mtd-period-obligation.tests.test_plan_mtd_comparison": 48,
+      "outputs.worktrees.v59-mtd-period-obligation.tests.test_plan_mtd_independent": 1,
+      "outputs.worktrees.v59-mtd-period-obligation.tests.test_plan_mtd_courtesy": 34,
+      "outputs.worktrees.v59-mtd-period-obligation.tests.test_plan_calendar_day_count": 49,
+      "research.goal096.runs.v59-mtd-peer-review.test_peer": 30
+    },
+    "scope": "Focused requested controls only; local fictional DuckDB/engine/pipeline fixtures included, zero real-data/model/native-service/network calls."
+  },
+  "preserved_harness_notes": [
+    "First peer launch from main cwd failed source-origin guard and is preserved as peer-harness-red, not a production finding.",
+    "An absent compact model label was initially given an incorrect veto expectation; preserved as peer-invalid-oracle, corrected to a present label and an explicit absent-label positive control.",
+    "The genuine raw-negation RED was reproduced independently from exact immutable oldf2af source without changing current worktree."
+  ],
+  "input_pins": {
+    "outputs/worktrees/v59-mtd-period-obligation/src/plan/intent.py": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+    "outputs/worktrees/v59-mtd-period-obligation/tests/test_plan_mtd_comparison.py": "f3230c690e0190afc6bca91ed1d0e24e5e97bfc021930e3d33c48493d87d64cf",
+    "outputs/worktrees/v59-mtd-period-obligation/tests/test_plan_mtd_independent.py": "ac083619f5fe6e76e702771c48cce7c596248735d56f062ef0c1d4f6e1a468ed",
+    "outputs/worktrees/v59-mtd-period-obligation/tests/test_plan_mtd_courtesy.py": "80a3823436914224ce60be9709d0e2cfcf77001007d4840f9cde29baded73987",
+    "outputs/worktrees/v59-mtd-period-obligation/tests/test_plan_calendar_day_count.py": "ea0fdc6896af2399ad65b696115e551ec83c9b16d386dbe4682aa0796e396978",
+    "research/goal096/runs/v59-mtd-peer-review/test_peer.py": "cb01acfbfbf23580abcdaf510dad98669c439dc87a44bafbc192d164fed7b2d4",
+    "research/goal096/runs/v59-mtd-peer-review/focused-green.log": "a307c316545c7382fa8d61deb4658ef3c3acf91b36b9ed5f48fb439390af298d",
+    "research/goal096/runs/v59-mtd-peer-review/focused-green.xml": "6cb75afe01c8bda449a18b7c95d4ca77b90bb7691c640a85ecafeebbf1e71c32",
+    "research/goal096/runs/v59-mtd-peer-review/peer-negation-red.json": "76fa726e86fff6301a2a4d97eb65f05544e1cc979cd4ac28dfcd432c6743d234"
+  },
+  "limits": [
+    "No VAL/PUBLIC/answer-reference bodies inspected, no native/model/network/deploy calls and no production edits by reviewer.",
+    "No new quality benefit or source coverage claim. Prior V50 was unselected; this is a selective source change review only.",
+    "The independent explicit-full-month\u2192last_month anchoring defect predates V59 and is separately diagnosed for a later childV60; it is not changed or excused by this review."
+  ]
+}

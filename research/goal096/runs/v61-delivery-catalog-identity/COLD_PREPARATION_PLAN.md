@@ -1,0 +1,9 @@
+# Future preparation boundary (inactive)
+
+The candidate changes2 of27 preparation dependencies: `src/plan/delivery_quantity.py` and its caller `src/plan/semantic.py`. Their exact replacement pins are in SOURCE_PINS.json. Raw CACHE_VERSION remains8. SEM_VERSION becomes38 because parent36 plus raw fingerprint would reuse the old semantic cache and historical37 already exists. Synthetic tests prove36/37 records rebuild and38 records can reuse. Submission resume identity therefore becomes8:38.
+
+After independent source review, a separate root step must freeze the exact candidate source, run the full native gate, then adapt the existing no-LLM preparation worker to that source/full proof and all27 dependency hashes. Use fresh source/work identities, such as `/marimo/zaic26-v61-delivery-catalog-identity` and `/marimo/goal096-v61-train30-cold-v1`; a later PUBLIC preparation uses a separate fresh root. These are proposed paths, not executed or attested locations.
+
+Original raw bytes and generic rulebook/calendar can be reused only after their original hashes are checked. No old semantic file, metadata card or preparation receipt may be adopted as a V61 cache. Old TRAIN64b/PUBLIC92b receipts remain historical evidence. An actual new receipt must bind current source/full/dependencies, raw bytes, SEM38/CACHE8, complete fresh prepared inventory and before/after source/raw guards, with no model calls/cards/cache adoption. Do not run an actual source/answer coverage or inference experiment until this new receipt exists.
+
+Follow-up source-only checks should first compare the unchanged physical batch capability with the newly built quantity capability, catalog bridge provenance and withheld ambiguous fixtures. Repeated preparation must reuse only its own exact38 fingerprint. No result is assumed: additional date, cancellation, row/grain or conversion blockers can still leave a real profile unavailable.

@@ -1,0 +1,21 @@
+{
+  "status": "METADATA_DOCS_UPDATED_NOT_STAGED_COMMITTED_OR_PUBLISHED",
+  "snapshot_utc": "2026-11-12T19:43:37.020188+00:00",
+  "STATE_before_sha256": "a32110f958cf9f851648ebf3a69f9a91b46385cb2de0047fa4f867f56a793081",
+  "STATE_after": {
+    "path": "research/goal096/STATE.json",
+    "bytes": 95491,
+    "sha256": "fa20cdeee1eb9422d86d2b247b2869f19e318a3ce96427cda7d2267c7b29574e"
+  },
+  "progress_json": {
+    "path": "research/goal096/V60_NATIVE_PROGRESS.json",
+    "bytes": 9299,
+    "sha256": "ff8dbf310a7787d189e24e2f8f989016bd27130704e2e5a773ea6714416232be"
+  },
+  "progress_md": {
+    "path": "research/goal096/V60_NATIVE_PROGRESS.md",
+    "bytes": 3096,
+    "sha256": "57cb91483d2e9d45e65d78f7e80ae82e863e0064e5a590af5e6221f6e48c23d2"
+  },
+  "metadata_inputs_only": true
+}

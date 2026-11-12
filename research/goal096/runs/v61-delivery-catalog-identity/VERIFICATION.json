@@ -1,0 +1,71 @@
+{
+  "status": "PASS_FOCUSED_SYNTHETIC_SOURCE_ADAPTER_TESTS_NOT_PROMOTED",
+  "revision": 2,
+  "source_pins_sha256": "91fb389472b6ba83b8d4410daa9c7cd6f0bb14f15a9ec8ce95db5491cead645c",
+  "source_evidence_sha256": "e1e0981bbee5772d74fd28ac63a054f04e2170a63bfb96148cf5eb39dfd459e7",
+  "final_source": {
+    "src/plan/delivery_quantity.py": "8437c836eab8fbaa226636eb9bc725c443c1bfa3f493ac57e41dc3673712319a",
+    "src/plan/semantic.py": "efb29b20c5e36e7d9c3352153e5c9a15759bb0ca748725f098d4729096126268"
+  },
+  "final_test_sha256": "8516471aafcacab580297317aeb96989044f6c5cc24479cc59a7fdc0fa435327",
+  "final_focused_cases": 257,
+  "final_focused_returncode": 0,
+  "final_focused_seconds": 114.48,
+  "new_fictional_cases": 23,
+  "test_evidence": {
+    "red": {
+      "cases": 17,
+      "failures": 6,
+      "errors": 0,
+      "skips": 0,
+      "xml_sha256": "655d4150afb968311f98c8cb80402034c92d0c3b94a735642b4b663be5bf7c4e",
+      "log_sha256": "31a566a292a1f71c3bf93e09f99d6a8fb9ca53fcb1d6aa45dae10177ab400c4f"
+    },
+    "alias-red": {
+      "cases": 2,
+      "failures": 1,
+      "errors": 0,
+      "skips": 0,
+      "xml_sha256": "58aa5b058be0b43fe69eec78fbf98174dc0c94c99ca6aaabd8bbba4956a7773b",
+      "log_sha256": "9f6be9e9aed766830e841ee6965c36e66e2bbb5a249ad0efd05433b027ab38eb"
+    },
+    "alias-green": {
+      "cases": 22,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml_sha256": "70705c4ec11d59b77fadfdf491b63c3a0fb13cea5a73db1fec6c447a5e1b4eef",
+      "log_sha256": "53b5fe3b16e1c6d6a3e61328a37f094a9c6aaf70aaa76a2acd61931687e0c045"
+    },
+    "neighbors-r2": {
+      "cases": 257,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "xml_sha256": "7c6fec5e4d88411c92d8f0fa9d0162211b9e6434c816198bd09f98bbd0412343",
+      "log_sha256": "1934f9c6d08af533a782be11a59eb69d8764500b1d3efdb45950115fed2974a1"
+    }
+  },
+  "actual_pytest_returncodes": {
+    "original_genuine_red": 1,
+    "alias_genuine_red": 1,
+    "alias_green": 0,
+    "neighbors_r2": 0
+  },
+  "revision_1_verification_sha256": "fded422537379a7be27e6a382eceedd03cee3389af58858191551b438e258cad",
+  "resolved_peer_blocker": "A declared alias could collapse two distinct raw catalog codes/names into one sale key. All bound catalog rows now establish reverse canonical-key/code uniqueness; even an unobserved second code withholds. One-code alias remains supported. No generalcatalog normalization changed.",
+  "neighbors_explicitly_deselected_real_TRAIN_tests": [
+    "tests/test_plan_semantic.py::test_biz102_builds_ok",
+    "tests/test_plan_semantic.py::test_invoice_only_shop"
+  ],
+  "neighbor_modules": 8,
+  "actual_source_semantic_rebuilds": 0,
+  "native_model_reference_scoring_or_full_suite_calls": 0,
+  "independent_peer_review": "pending final seal",
+  "limits": [
+    "No V61 real-source capability,question coverage or quality claim. The saved128 plans include no delivered_qty plan.",
+    "Old d442 source and all first-round source/test/proofs are immutable under revision-1/.",
+    "Initial shell path and first-draft helper/oracle errors are preserved and separate from genuine6-failureRED; see revision1verification.",
+    "Only4 byte-identical generic rulebook/calendar fixtures copied from parent,without business/QA sources."
+  ]
+}

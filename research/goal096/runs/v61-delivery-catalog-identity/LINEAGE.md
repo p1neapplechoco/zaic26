@@ -1,0 +1,5 @@
+V61 commit `f2f12c2914129ff405a73e59c1b349904aa7429e` is an isolated child of V60 `74bc840da5c8b2b2ac90db4514aa46337e834352`. Only delivery_quantity.py and semantic.py change in production; the other57 source files and25 preparation dependencies retain parent bytes. New synthetic tests and one source/cache boundary document are committed; raw evidence and test receipts remain ignored.
+
+The first generic code/name bridge exposed a declared-alias ambiguity under independent peer tests. Revision1 and both genuine RED stages remain preserved. Final reverse canonical-key/code uniqueness passes all257 focused fictional checks plus3 independent peer cases. Peer review37fe857a binds delivery8437c836, semanticefb29b20 and featuretest8516471a.
+
+New SEM38 prevents reuse of old36/37 semantic files; CACHE8 is unchanged. Any real use requires a new source freeze/full gate and an actual fresh preparation receipt binding all27 current dependencies. Old64b/92b preparation and V60 full proof cannot be relabeled. No actual source rebuild, native call, model generation, scoring, benchmark activation, quality improvement or promotion is claimed.

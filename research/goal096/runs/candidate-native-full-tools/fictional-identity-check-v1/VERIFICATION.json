@@ -1,0 +1,6 @@
+{
+  "status": "PASS_CAPTURED_COLLECTION_EQUALS_ACTUAL_JUNIT_FICTIONAL_IDS",
+  "cases": 2,
+  "scope": "Parameterized Unicode, ampersand, XML-control and nested-node separator identities; no source/model/data calls",
+  "helper_sha256": "3c8c94e5fa6374dd4109445281fd4e284919204e1f8b438902610569be472cb7"
+}

@@ -1,0 +1,122 @@
+{
+  "status": "INACTIVE_BACKUP_TEMPLATE_CONTROLS_AND_PEER_REVIEW_PASS_PENDING_ACTUAL_IDENTITY",
+  "pytest_controls": 31,
+  "derivation_controls": 4,
+  "failures": 0,
+  "errors": 0,
+  "parent_core_sha256": "2fd940f80331440176e00d0ebc93e063b29a4b902c9e221cca1ab35d03e00443",
+  "parent_watch_sha256": "59da3533d0ffa1c821ecc36e0384ba4ff967c993cd7fa4f12dea80d6c7b38216",
+  "uploader_sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c",
+  "reused_prefix_archive_functions_AST_equal": [
+    "bounded_read",
+    "canonical",
+    "capture",
+    "complete_prefix",
+    "load_guards",
+    "no_links",
+    "observe_process",
+    "official_questions",
+    "require",
+    "rows",
+    "sha",
+    "stable_prefix",
+    "verify_archive"
+  ],
+  "journal_terminal_validation_tail_reused_unchanged": true,
+  "cadence": {
+    "first_complete_cases": 20,
+    "additional_complete_cases": 50,
+    "always_preserve_exit": true
+  },
+  "resume_policy": "same_live_service_only_no_run_id_or_runtime_rewrite",
+  "actual_public_bodies_native_network_model_upload_calls": 0,
+  "actual_identity_bound": false,
+  "terminal_backup_is_not_independent_process_exit_or_accuracy_proof": true,
+  "review": {
+    "status": "PASS_READ_ONLY_FINAL_HELD_SOURCE",
+    "path": "research/goal096/runs/v60-public-backup-tools/B_SOURCE_REVIEW.json",
+    "sha256": "7f6d55a4741ec142dbb697876948a22e268af522215fff8590dd14c9a6b45b23",
+    "tests_rerun_by_reviewer": false
+  },
+  "files": {
+    "core.py": {
+      "bytes": 22944,
+      "sha256": "9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9"
+    },
+    "watch.py": {
+      "bytes": 7431,
+      "sha256": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da"
+    },
+    "derive.py": {
+      "bytes": 3695,
+      "sha256": "80451396c6f708b394d63d1881fe04a0ed210bd1bde0537092a8058bcc853f2e"
+    },
+    "overrides.py": {
+      "bytes": 9089,
+      "sha256": "f020d30b64eeacbc4ba5a3ad67ab515c793f0a815dc7b964b2827b09b695bab3"
+    },
+    "hf_upload_essentials.py": {
+      "bytes": 5024,
+      "sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+    },
+    "test_backup.py": {
+      "bytes": 2344,
+      "sha256": "529d3a671160e4da04d65ecb881649ff34e3cc594e94e4598963a7d502ab1b59"
+    },
+    "test_capture.py": {
+      "bytes": 14672,
+      "sha256": "b2811314fdc9bdd5c509279fd4582eec8a1fa2521453665a145e45b673493ce0"
+    },
+    "test_prefix.py": {
+      "bytes": 1561,
+      "sha256": "281677928dccb254067000aa3ad7dca741621bd7ef403f24668798f064dc9953"
+    },
+    "IDENTITY.pending.json": {
+      "bytes": 3144,
+      "sha256": "8906f5737dad770fcbbc5bfe38710e2059718e66a0b7ae1d1d112cfe3529fda0"
+    },
+    "focused-green.log": {
+      "bytes": 99,
+      "sha256": "5274b3b189e255c169096be1c39078afb70865c65fa225f658e928e9f16f0db0"
+    },
+    "derivation-final-green.log": {
+      "bytes": 102,
+      "sha256": "79f6ffed9512f6739b9551e74607731e4894812206b41cf1bf2679b7dae48c3e"
+    },
+    "path-ownership-red.log": {
+      "bytes": 4634,
+      "sha256": "1fe801ce2f14ed4feba3be96b607e463fec4971416f0b26bfc9fc083144665a5"
+    },
+    "path-ownership-green.log": {
+      "bytes": 113,
+      "sha256": "f9ebca223b1d2554b056082382909952531d99d7355c89e4d908bd01f9049c20"
+    },
+    "WATCH_DIFF.patch": {
+      "bytes": 2979,
+      "sha256": "2c379388b370515d94c6bc9ac3fb18c2a8de4ee704959d9865130e44dd829adf"
+    },
+    "HANDOFF.md": {
+      "bytes": 4800,
+      "sha256": "d2fd2eddfd3a120cd0c8fa833563ec5a1131cf095f512b060f34a47b8ef4ce28"
+    },
+    "root-binding-red.log": {
+      "bytes": 1569,
+      "sha256": "edcb9eec6e9174095ef51788b94ab81303b87122b84fee0fe1a1a26c72cfdfa3"
+    },
+    "early-root-red.log": {
+      "bytes": 1393,
+      "sha256": "b68e40debc40d32859dc04badf4a253b8349d862a1397c5ad41f05146729685b"
+    },
+    "final-green-r3.log": {
+      "bytes": 99,
+      "sha256": "9bab0799811348abf710bacaff09fc0e08a9514372b66581f427ea98b88d4797"
+    },
+    "derivation-final-green-r3.log": {
+      "bytes": 102,
+      "sha256": "3aff259811a27216a5b846571190403f0ec586ac73e1f9fb79fef0c25fde1bb7"
+    }
+  },
+  "revision": 3,
+  "peer_fix": "Pinned BINDING four-root join in configure before writable setup, repeated in validate; both negative witnesses observed failing before correction.",
+  "pending_namespace_update": "Public-v2 paths only; v1 pending schema preserved; all runtime core/watch/uploader bytes unchanged."
+}

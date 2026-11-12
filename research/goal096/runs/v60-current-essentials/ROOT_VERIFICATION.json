@@ -1,0 +1,26 @@
+{
+  "status": "ROOT_IMPORTANT_V60_V61_CODE_METADATA_CURATION_VERIFIED",
+  "files": 91,
+  "bytes": 512016,
+  "file_manifest_sha256": "d67f50d74dcd52ccb09f9f475314eb93d5e290585027b95e5b6a628611e48528",
+  "known_credentials_and_generic_token_patterns_absent": true,
+  "raw_QA_models_targets_capsules_full_logs_excluded": true,
+  "tiny_fictional_JUnit_receipt_allowed": {
+    "bytes": 404,
+    "cases": 2
+  },
+  "reviewed_public_fictional_controls_freshly_run": 14,
+  "reviewed_backup_fictional_controls_freshly_run": 35,
+  "native_V60_full": {
+    "passed": 4154,
+    "skipped": 13,
+    "deselected": 1,
+    "exact_cases": 4167,
+    "independent_archive_closure": "a46f485c0279a446bee99f89dadbfbb5302e9008edeebeab94d2ca5f19409bbe"
+  },
+  "PUBLIC_v2_live": true,
+  "new_public_accuracy_measured": false,
+  "selected_V45_and_official_evaluator_and_owner_reference_unchanged": true,
+  "production_feature_commits": "separate unpromoted branches; no root src changes",
+  "whitespace_policy": "Preserve exact reviewed synthetic control bytes, including one blank EOF; exclude two derivable unified-diff data artifacts. Command-scoped -blank-at-eof only, no repository config changed."
+}

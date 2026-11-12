@@ -1,0 +1,11 @@
+{
+  "status": "PASS_NARROW_ORIGINAL_PAYLOAD_CLOSURE_DELTA",
+  "reviewer": "/root/blind_dev24_semantics_a",
+  "seal_sha256": "f6ae01a0ccdcf9ea8285b076e3da25a7c2bf3407164f0cf791e38da293a4808e",
+  "unchanged_full_worker_sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa",
+  "scope": "seal.py41-48: read original232-memberV56 freeze; copy and hash every original payload path absent from prior191; assert complete original path containment. Prior test/source pins,only-intent exception,support63 disjoint check and expected4167 case parity unchanged.",
+  "cause": "First native attempt reported missing script imports during collection; preserve its actual rc2 and logs.",
+  "remaining_blockers": [],
+  "native_v2_executed_by_reviewer": false,
+  "native_pass_asserted": false
+}

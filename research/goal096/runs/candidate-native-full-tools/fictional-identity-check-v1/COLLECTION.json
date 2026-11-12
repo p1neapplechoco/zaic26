@@ -1,0 +1,13 @@
+{
+  "status": "COLLECTED_FULL_CANDIDATE_CPU_SELECTION",
+  "cases": [
+    [
+      "test_fiction",
+      "test_identity[A::B]"
+    ],
+    [
+      "test_fiction",
+      "test_identity[\\xe1 & \\x01]"
+    ]
+  ]
+}

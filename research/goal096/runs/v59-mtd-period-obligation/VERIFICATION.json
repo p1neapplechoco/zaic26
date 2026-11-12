@@ -1,0 +1,54 @@
+{
+  "status": "COMMITTED_ISOLATED_V59_LOCAL_FOCUSED_AND_PEER_PASS_NATIVE_FULL_GATE_PENDING",
+  "commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
+  "parent": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "worktree": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v59-mtd-period-obligation",
+  "intent_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+  "source_pins_sha256": "4058252bddaefd19e35965232bf0557fc1cbec2cc1088230bcfa4bc74263e509",
+  "patch_sha256": "08963b7b12c4efe6989aabb9be4b9721b44bd03885602e66f045b1e9677403ff",
+  "local_final": {
+    "passed": 587,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "seconds": 10.489,
+    "XML_sha256": "f6a4e53f7238bddd93adca6021a6df9b22dbb1fe58c43b3a5f80e3979a7ddf68",
+    "log_sha256": "5437b5537dc7f34e3b1ac420a555762381df8265354395fa672161d1b7d68e94"
+  },
+  "independent_review": {
+    "path": "research/goal096/runs/v59-mtd-peer-review/REVIEW.json",
+    "sha256": "fe8c1d32b078d6abe684ec0c893c804459d1783fdfe0a9e5cf853f039b0a56c6",
+    "reported_focused_passed": 162,
+    "additional_independent_controls": 30,
+    "no_remaining_blocker": true
+  },
+  "control_counts": {
+    "original_author_cases": 48,
+    "original_independent_behavior_checks": 52,
+    "original_independent_pytest_cases": 1,
+    "new_prefix_negation_cases": 34,
+    "unchanged_V58_day_count_cases": 49
+  },
+  "production_scope": {
+    "files_changed": [
+      "src/plan/intent.py"
+    ],
+    "definitions_changed": [
+      "_mtd_comparison_evidence",
+      "check_intent",
+      "question_evidence",
+      "source_plan",
+      "validate_evidence"
+    ],
+    "other58frozen_source_files_unchanged": true,
+    "all27_preparation_dependencies_unchanged": true,
+    "engine_periods_semantic_schema_config_RAG_changes": false
+  },
+  "limits": [
+    "Source experiment only; source activation and quality gain unmeasured.",
+    "Full native DuckDB1.5.4 pytest collection/gate belongs to root; no full local suite repeated.",
+    "No V50 SEM37/cache restoration; V58 parent retained.",
+    "No VAL/PUBLIC wording/reference/answer/model/native/network calls by author.",
+    "Not pushed or promoted."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PASS_INDEPENDENT_V61_SOURCE_REVIEW_WITH_COLD_PREPARATION_GATES_PENDING",
+  "parent": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+  "source_and_feature_test_pins": {
+    "src/plan/delivery_quantity.py": "8437c836eab8fbaa226636eb9bc725c443c1bfa3f493ac57e41dc3673712319a",
+    "src/plan/semantic.py": "efb29b20c5e36e7d9c3352153e5c9a15759bb0ca748725f098d4729096126268",
+    "tests/test_plan_delivery_catalog_identity.py": "8516471aafcacab580297317aeb96989044f6c5cc24479cc59a7fdc0fa435327"
+  },
+  "findings": [],
+  "resolved_blocker": {
+    "old_delivery_sha256": "d4423c20b93c0cca2121048d634d0bd90b9f622052c0b2c881964e9a4db7b894",
+    "meaning": "Two distinct raw code/name rows collapsed through declared factor-book alias resolution onto one name-keyed sale item. A physical C2 row could then borrow C1 parent membership.",
+    "independent_RED": {
+      "cases": 3,
+      "failed": 2,
+      "passed": 1,
+      "red_log_sha256": "dbf7429b01671752f384e5757324f273771aff4ba9a34ab15af9602fe5a2b042",
+      "red_xml_sha256": "7053942a6b179f50e22d89d21007a58abe746751d2e78b5727c1dfd55015bc64"
+    },
+    "fix": "Reverse canonical-item-key\u2192catalog-code uniqueness is checked over every bound catalog row, including unsold/unobserved codes. One-code declared alias support remains."
+  },
+  "source_checks": [
+    "Catalog bridge comes only from the same provenance/worksheet/role-bound raw catalog frames already used for base-unit/conversion proof.",
+    "Uncoded sales alone use bridge; coded_items defaultTrue preserves old direct helper callers, and semantic._build supplies actual coded_i.",
+    "Raw code\u2194folded name and canonical reverse uniqueness reject missing identities, alternate codes, conflicting names and alias collapse.",
+    "Physical-name agreement and positive original-order item membership remain mandatory; unsold catalog entries can supply unit/zero scope but cannot acquire another parent order.",
+    "Date/status/quantity/row provenance/duplicate grain/base-unit/conversion-graph gates are unchanged. No new alias/business normalization or identity preference.",
+    "SEM38 is distinct from36 and historical37; CACHE8 remains unchanged; old semantic version36/37 fingerprints rebuild under build_semantic."
+  ],
+  "verification": {
+    "independent_peer_cases": 3,
+    "independent_peer_returncode": 0,
+    "green_result_sha256": "10aedb910d8b6fb8ffba3af9079f41f356ce8842842ae991cd4d29b3669a18c8",
+    "green_xml_sha256": "1f251578f239518c3e93208d389fadbe270e089581c4c60209b53dc0413341f5",
+    "green_log_sha256": "dd4ccc6f57ed271ea7dcd04fb431b5d5ba086b2835f083dc3e6ce87fab04655b",
+    "author_neighbors_cases": 257,
+    "author_neighbor_failures_errors_skips": 0,
+    "author_neighbors_xml_sha256": "7c6fec5e4d88411c92d8f0fa9d0162211b9e6434c816198bd09f98bbd0412343",
+    "author_neighbors_log_sha256": "1934f9c6d08af533a782be11a59eb69d8764500b1d3efdb45950115fed2974a1",
+    "real_TRAIN_rebuild_cases_explicitly_deselected": 2,
+    "reviewer_reran_author_neighbors": false
+  },
+  "cache_boundary": {
+    "changed_preparation_dependencies": {
+      "src/plan/delivery_quantity.py": "8437c836eab8fbaa226636eb9bc725c443c1bfa3f493ac57e41dc3673712319a",
+      "src/plan/semantic.py": "efb29b20c5e36e7d9c3352153e5c9a15759bb0ca748725f098d4729096126268"
+    },
+    "total_preparation_dependencies": 27,
+    "version": "CACHE8/SEM38",
+    "fresh_native_source_and_cold_work_receipts_required": true,
+    "old_TRAIN64b_PUBLIC92b_receipts_reusable_as_V61": false,
+    "existing_V60_public_entry_accepts_V61": false,
+    "cold_plan_sha256": "dc7cc82c660a5302ede91826115e97d76a04fd0db9574c91f7fdd7e331e9f702"
+  },
+  "scope": {
+    "actual_benchmark_question_answer_reference_or_public_bodies_read": 0,
+    "actual_source_evaluation_native_model_network_calls": 0,
+    "peer_DB_connections_or_queries": 0,
+    "production_edits_by_reviewer": 0,
+    "fictional_in_memory_Source_builds_only": true
+  },
+  "limits": [
+    "Source/fictional review only; no actual V61 capability activation or quality gain measured. Saved128 contains0 delivered_qty plans, per author metadata; no gain follows.",
+    "Future root full gate and fresh source-only cold preparation must validate SEM38 and exact source/raw/dependency/prepared inventory. load_semantic is a direct loader; old files must not be placed in the new runtime workroot.",
+    "V60 source/run/cache remains frozen and separate. ExistingV60 public readiness assertsSEM36/exact27compat and is not a V61 launcher."
+  ]
+}

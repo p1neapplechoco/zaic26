@@ -1,0 +1,56 @@
+{
+  "status": "FOUR_PROVEN_NEW_TRUSTED_PERIOD_FALSE_PROOFS",
+  "parent_source_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
+  "initial_source_sha256": "4ff3ad231d5cce32e0ed3d89b1c054c9d1aeaa48045d11daee673d2cd18ca395",
+  "cases": [
+    {
+      "fictional_kind": "model",
+      "parent_v59_period_state": "unknown",
+      "initial_v60_period_state": "known",
+      "initial_v60_value": {
+        "period": {
+          "kind": "month",
+          "month": "2040-04"
+        },
+        "vs": "previous"
+      }
+    },
+    {
+      "fictional_kind": "item",
+      "parent_v59_period_state": "unknown",
+      "initial_v60_period_state": "known",
+      "initial_v60_value": {
+        "period": {
+          "kind": "month",
+          "month": "2040-04"
+        },
+        "vs": "previous"
+      }
+    },
+    {
+      "fictional_kind": "meta",
+      "parent_v59_period_state": "unknown",
+      "initial_v60_period_state": "known",
+      "initial_v60_value": {
+        "period": {
+          "kind": "month",
+          "month": "2040-04"
+        },
+        "vs": "previous"
+      }
+    },
+    {
+      "fictional_kind": "negative",
+      "parent_v59_period_state": "unknown",
+      "initial_v60_period_state": "known",
+      "initial_v60_value": {
+        "period": {
+          "kind": "month",
+          "month": "2040-04"
+        },
+        "vs": "previous"
+      }
+    }
+  ],
+  "real_QA_reference_model_native_calls": 0
+}

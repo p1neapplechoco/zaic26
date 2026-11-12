@@ -1,0 +1,14 @@
+{
+  "status": "FRESH_FULL_RETRY_AFTER_CONFIRMED_MISSING_MARIMO_ENVIRONMENT_REPAIR",
+  "same307_member_packet_sha256": "986d2cba95e9bc6cd8768c46c2f494552e8f9be0ee0ba8f630d816778afae913",
+  "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+  "candidate_commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+  "source_or_test_or_selection_changes": false,
+  "prior_failed_and_aborted_runs_preserved": true,
+  "environment_repair_probe": {
+    "passed": 110,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "status": "PASS_READ_ONLY_PUBLIC_ADAPTER_REVISION2_SOURCE_REVIEW",
+  "revision": 2,
+  "source_pins": {
+    "entry.py": "8943b1768b4ecd2de4a2750c52a861269193d5c236bb531d665e8c8de909b1ce",
+    "derive.py": "9119f7b747fb98a9bc6a2a623f19d7fd3f602a2dab2aa2e5e71f45a336e34d3e",
+    "full_public.py": "0a8953b4bd5b3ef5ec0a7009c9dfe646191b46402b5d2766d523b7351e705a18",
+    "test_entry.py": "2b83119cfc080ec2dad098b5bc19d943771a0b04f5e3e3ed7fe28242d4a5bced",
+    "test_derive.py": "f4097bf0a77a0691770770920422545af9db6fb52018a1e985cf35cea9ad52fb"
+  },
+  "prior_revision_review_sha256": "45fe9579b1d88dbdd06a1fa3ab352c3a46d4ee1214c8a387aa00e8ab970638d8",
+  "prior_c0_bytes_preserved": true,
+  "production_candidate_source_changed": false,
+  "scope": "Known identity-metadata hashing phase only; no planner/prompt/data/grader or sampling/retry/canonical logic change.",
+  "independent_AST_checks": {
+    "entry_existing_functions_and_PublicFence_unchanged": true,
+    "only_entry_function_added": "build_identity",
+    "complete_generation_journal_tail_equal_after_five_declared_IO_wrappers": true
+  },
+  "findings": [],
+  "checks": [
+    "Wrapper requires object identity with the loaded src.plan.run_identity.build_run_identity function; earlier runtime-input checks pin imported production module origins/bytes. Arbitrary callbacks are refused.",
+    "ACTIVE.opaque requires no active business worker, scopes bulk source/cache hashing to controller metadata and resets in finally. Existing reference/notebook/credential, output-write, process and socket checks remain outside this bypass.",
+    "Both inference identity creation and source-only preflight use the wrapper with the unchanged real builder arguments. Native source-only preflight exercises raw/implementation hashing with model_info=None, discards the temporary identity, emits only identity_hash_probe_no_generation and never claims/writes a RUN or journal.",
+    "Preflight retains forbidden SDK constructor and check_preflight zero-transport/hits gate; direct real-builder fictional test exercises hash denial before wrapper, success, worker/callback/reference denial.",
+    "Only the fifth declared IO wrapper changes the parent generation tail; source config29f/R0-238/source5b/SEM36/cache/profile/model/service and legacy sampling/repairs/seed/infra retry policy remain unchanged.",
+    "Current backupcore9b6 binds entry hash dynamically via actual BINDING/before/runtime metadata, so revision2 needs a fresh observed identity rather than backup code change."
+  ],
+  "supplied_controls": {
+    "entry_passed": 11,
+    "derivation_passed": 3,
+    "logs_report_OK": true,
+    "reviewer_rerun": false,
+    "log_pins": {
+      "identity-wrapper-red-v2.log": "41865c256ad87463658f800fa0109a510be9a72caaddec12a6b1a01cfbabbfeb",
+      "identity-wrapper-green-v2.log": "9ea8ad879c3216fc9214e99b89f14fafaae24b7b44c5eb8249af74ba1a5ad7b2",
+      "preflight-probe-red-v2.log": "ed7c8957e7eea4b888e576bbf168b26875898cf8a1f314508950e8c048a59952",
+      "preflight-probe-green-v2.log": "9802a7716d563858671349e47e297a14fd396215b692fbb42a1c62ce5443b8eb"
+    }
+  },
+  "review_boundary": {
+    "real_PUBLIC_question_or_answer_reference_bodies_read": 0,
+    "helper_main_or_tests_executed": false,
+    "native_model_network_upload_calls": 0,
+    "source_edits_by_reviewer": 0
+  },
+  "limits": [
+    "Source review only: root must derive a new finalized runner/BINDING and fresh v2 output, run/verify actual SDK-free preflight including the identity probe, and separately authorize generation.",
+    "The v1 root-reported failed GET-only attempt remains preserved; this review does not relabel its exit or create a runtime success claim.",
+    "Preflight temporary identity is not an inference RUN or prompt-parity result; actual runtime model metadata/revision fields remain generation-stage inputs.",
+    "Old c0 review and native source/fullgate proofs remain unchanged; no public quality, causal or bitwise-repeatability claim."
+  ]
+}

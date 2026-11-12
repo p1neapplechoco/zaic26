@@ -1,0 +1,106 @@
+{
+  "status": "REVISION2_FICTIONAL_CONTROLS_AND_PEER_REVIEW_PASS_PENDING_FRESH_NATIVE_PREFLIGHT",
+  "entry_controls": 11,
+  "derivation_controls": 3,
+  "failures": 0,
+  "errors": 0,
+  "executed_parent_sha256": "aece3321fd5087197c1ce5a6a1f0e28b892e89a1f0180a09f1be1a25e8096b17",
+  "generation_journal_tail_AST_equal_after_declared_IO_wrappers": true,
+  "public_config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "R0_238_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "base_only_alias": "gemma-43c9d014b231-43c9d014b231",
+  "rejected_adapter_never_forwarded": true,
+  "existing_PREPARATION92b_relabelled": false,
+  "actual_source_full_gate_and_compatibility_bound": false,
+  "actual_native_preflight_or_generation_calls": 0,
+  "actual_public_question_or_answer_payloads_decoded": 0,
+  "new_QA_or_prompts_or_aliases_or_grader_changes": 0,
+  "local_commands": [
+    ".venv/bin/python -B research/goal096/runs/v59-public-native-tools/test_entry.py",
+    ".venv/bin/python -B research/goal096/runs/v59-public-native-tools/test_derive.py"
+  ],
+  "files": {
+    "entry.py": {
+      "bytes": 21574,
+      "sha256": "8943b1768b4ecd2de4a2750c52a861269193d5c236bb531d665e8c8de909b1ce"
+    },
+    "derive.py": {
+      "bytes": 3317,
+      "sha256": "9119f7b747fb98a9bc6a2a623f19d7fd3f602a2dab2aa2e5e71f45a336e34d3e"
+    },
+    "full_public.py": {
+      "bytes": 16220,
+      "sha256": "0a8953b4bd5b3ef5ec0a7009c9dfe646191b46402b5d2766d523b7351e705a18"
+    },
+    "train_guard.py": {
+      "bytes": 30144,
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67"
+    },
+    "runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd"
+    },
+    "test_entry.py": {
+      "bytes": 18768,
+      "sha256": "2b83119cfc080ec2dad098b5bc19d943771a0b04f5e3e3ed7fe28242d4a5bced"
+    },
+    "test_derive.py": {
+      "bytes": 2690,
+      "sha256": "f4097bf0a77a0691770770920422545af9db6fb52018a1e985cf35cea9ad52fb"
+    },
+    "BINDING.pending.json": {
+      "bytes": 1880,
+      "sha256": "58ce04f46ecda9d45ce0509fe6920b495a999527c08783ca348bc1fccf554445"
+    },
+    "HANDOFF.md": {
+      "bytes": 7266,
+      "sha256": "e1652d3aa079a7cdc2f3e59a24447cd981c40657e121acf5aa7cc6ea016b3238"
+    },
+    "focused-green-v4.log": {
+      "bytes": 109,
+      "sha256": "77cf494ecfeaf3acf9579237c23b938c8bb73e6356438088bcf65e1b6c468b89"
+    },
+    "derive-final-green.log": {
+      "bytes": 100,
+      "sha256": "6c6e85bc8f2cebb86c2395ab2385844c501d4b0d4b69a48a9082d6ecce781600"
+    },
+    "DECLARED_DIFF.patch": {
+      "bytes": 8270,
+      "sha256": "6944bf678f4517c933078b7cdbf91a60943d8611546add23c569da707cba5420"
+    },
+    "identity-wrapper-red-v2.log": {
+      "bytes": 944,
+      "sha256": "41865c256ad87463658f800fa0109a510be9a72caaddec12a6b1a01cfbabbfeb"
+    },
+    "preflight-probe-red-v2.log": {
+      "bytes": 1573,
+      "sha256": "ed7c8957e7eea4b888e576bbf168b26875898cf8a1f314508950e8c048a59952"
+    },
+    "identity-wrapper-green-v2.log": {
+      "bytes": 110,
+      "sha256": "9ea8ad879c3216fc9214e99b89f14fafaae24b7b44c5eb8249af74ba1a5ad7b2"
+    },
+    "preflight-probe-green-v2.log": {
+      "bytes": 101,
+      "sha256": "9802a7716d563858671349e47e297a14fd396215b692fbb42a1c62ce5443b8eb"
+    }
+  },
+  "deployment": "NOT_DEPLOYED; no actual source bindings/launch or runtime observations invented.",
+  "revision": 2,
+  "IO_wrapper_count": 5,
+  "historical_c0_review": {
+    "B_SOURCE_REVIEW.json": {
+      "status": "PASS_READ_ONLY_HELD_SOURCE",
+      "sha256": "45fe9579b1d88dbdd06a1fa3ab352c3a46d4ee1214c8a387aa00e8ab970638d8",
+      "tests_rerun_by_reviewer": false
+    }
+  },
+  "review": {
+    "status": "PASS_REVISION2_READ_ONLY_HELD_SOURCE",
+    "path": "research/goal096/runs/v59-public-native-tools/B_SOURCE_REVIEW_V2.json",
+    "sha256": "3f7cde70e16e5953338cad22f7f0743e9ad94c06a09d279e399128942c4c2154",
+    "tests_rerun_by_reviewer": false
+  },
+  "identity_hash_probe_source_only": true,
+  "failure_fixed": "Root v1 startup exited1 before chats/RUN/journal: frozen bulk identity hashing was outside solve scope. The exact builder is now wrapped and exercised in no-SDK preflight."
+}

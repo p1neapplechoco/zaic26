@@ -1,0 +1,62 @@
+{
+  "status": "PENDING_ACTUAL_PUBLIC_SOURCE_INFERENCE_ONLY_BINDING",
+  "source_experiment": null,
+  "source_root": null,
+  "split": "/marimo/zaic26-v6/data/public_test",
+  "work": "/marimo/goal096-v56-public14-cold-v1",
+  "out": null,
+  "source_freeze_sha256": null,
+  "full_gate_sha256": null,
+  "selected_model": "gemma-43c9d014b231-43c9d014b231",
+  "rejected_adapter_model": "goal096-raw25-4step",
+  "adapter_root": "/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter",
+  "readonly_helper": null,
+  "readonly_helper_sha256": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945",
+  "proofs": {
+    "source-freeze.json": {
+      "path": null,
+      "sha256": null
+    },
+    "candidate-config.json": {
+      "path": null,
+      "sha256": null
+    },
+    "raw-input-freeze.json": {
+      "path": null,
+      "sha256": null
+    },
+    "PREPARATION.json": {
+      "path": null,
+      "sha256": null
+    },
+    "PREPARATION_COMPATIBILITY.json": {
+      "path": null,
+      "sha256": null
+    },
+    "FULL_GATE.json": {
+      "path": null,
+      "sha256": null
+    },
+    "SHARED_SERVICE.json": {
+      "path": null,
+      "sha256": null
+    },
+    "MODEL_CARDS.json": {
+      "path": null,
+      "sha256": null
+    },
+    "MODEL_AND_ADAPTER_BEFORE_SERVICE.json": {
+      "path": null,
+      "sha256": null
+    },
+    "EVALUATION_RUNTIME.json": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "question_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+  "raw_manifest_sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+  "preparation_sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0"
+}

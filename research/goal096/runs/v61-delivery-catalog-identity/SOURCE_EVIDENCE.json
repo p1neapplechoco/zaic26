@@ -1,0 +1,284 @@
+{
+  "status": "SOURCE_PRESENT_BINDING_GAP_CONFIRMED_NO_ACTUAL_REPREPARATION",
+  "eligible_train_contexts": 1414,
+  "businesses": 16,
+  "profile_summary": {
+    "biz_102": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_103": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_105": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_106": {
+      "status": "ok",
+      "coded_items": true,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_107": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_108": {
+      "status": "ok",
+      "coded_items": true,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_109": {
+      "status": "ok",
+      "coded_items": true,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_110": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_111": {
+      "status": "ok",
+      "coded_items": true,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_114": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_116": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {
+        "status": "error",
+        "reason": "unproven_delivery_quantity",
+        "detail": "item code/name does not uniquely agree with sales"
+      }
+    },
+    "biz_117": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {
+        "status": "available"
+      }
+    },
+    "biz_118": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {
+        "status": "error",
+        "reason": "unproven_delivery_quantity",
+        "detail": "item code/name does not uniquely agree with sales"
+      }
+    },
+    "biz_125": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_126": {
+      "status": "ok",
+      "coded_items": false,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    },
+    "biz_128": {
+      "status": "ok",
+      "coded_items": true,
+      "imports_unreadable": false,
+      "stock_unreadable": false,
+      "source_errors": [],
+      "unmatched_declared_sources": [],
+      "delivery_lines": {}
+    }
+  },
+  "mechanism_candidates": {
+    "biz_116": {
+      "all_declared_local_files_match_original_raw_receipt": true,
+      "catalog_sheet": "Danh sách hàng hóa",
+      "catalog_identity_columns": [
+        "Mã hàng hóa",
+        "Tên hàng hóa"
+      ],
+      "catalog_distinct_codes": 55,
+      "catalog_code_to_multiple_names": 0,
+      "catalog_name_to_multiple_codes": 0,
+      "catalog_identity_pair_sha256": "4c57c59273d981d4e250bb7028cc741c990b6e369157d5f9c8a3f180c0e61f9f",
+      "native_profile": {
+        "status": "ok",
+        "coded_items": false,
+        "imports_unreadable": false,
+        "stock_unreadable": false,
+        "source_errors": [],
+        "unmatched_declared_sources": [],
+        "delivery_lines": {
+          "status": "error",
+          "reason": "unproven_delivery_quantity",
+          "detail": "item code/name does not uniquely agree with sales"
+        }
+      }
+    },
+    "biz_118": {
+      "all_declared_local_files_match_original_raw_receipt": true,
+      "catalog_sheet": "Sheet1",
+      "catalog_identity_columns": [
+        "Mã hàng hóa",
+        "Tên hàng hóa"
+      ],
+      "catalog_distinct_codes": 55,
+      "catalog_code_to_multiple_names": 0,
+      "catalog_name_to_multiple_codes": 0,
+      "catalog_identity_pair_sha256": "4c57c59273d981d4e250bb7028cc741c990b6e369157d5f9c8a3f180c0e61f9f",
+      "native_profile": {
+        "status": "ok",
+        "coded_items": false,
+        "imports_unreadable": false,
+        "stock_unreadable": false,
+        "source_errors": [],
+        "unmatched_declared_sources": [],
+        "delivery_lines": {
+          "status": "error",
+          "reason": "unproven_delivery_quantity",
+          "detail": "item code/name does not uniquely agree with sales"
+        }
+      }
+    }
+  },
+  "saved_plan_projection": {
+    "records_hashed": 127,
+    "record_inventory_sha256": "9e80a69a3db2c80ae55d40755801d9b52c165487f91546a6d9139bdeff329991",
+    "measure_counts": {
+      "order_count": 21,
+      "revenue": 65,
+      "qty": 15,
+      "status_count": 1,
+      "avg_order_value": 4,
+      "debt_left": 8,
+      "avg_import_price": 2,
+      "price_effect": 3,
+      "cancel_rate": 1,
+      "unit_price": 2,
+      "stock_big": 1,
+      "delivery_batches": 1
+    },
+    "delivered_qty_plans": 0,
+    "answer_grade_question_fields_accessed": false
+  },
+  "input_pins": {
+    "research/goal096/runs/clean-train128-collection-design/frozen-cohort-v1/TRAIN_PROJECTION.json": "5e6e7cebeeffc027295bbe055d8a1ee977ff4e229c30a0e245af9a583352f34e",
+    "research/goal096/runs/v56-dev24-native-tools/proofs/raw30-manifest.json": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+    "research/goal096/runs/v56-native-preparation-tools/TRAIN_PREPARATION.json": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_102.semantic.json": "9f684336de4597f8dbbcf17f0c84539bee08e8d5963481696b08a9ba800aed1c",
+    "data/train/data/biz_102/README.md": "6d857ce98b60e60a31147247c7339a5d9ac935987da3042faa14fb4022e04551",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_103.semantic.json": "3c682413a84ae46fcf2cedbabedcdaac7fc0942f6bd6437034c324a0579d8ff6",
+    "data/train/data/biz_103/README.md": "2dcc4d7968fd2d7b74bf4ee2aae5f2bfca9dbdac69346148325e2ae8d82b3622",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_105.semantic.json": "25b9efb3e2f45e0e0d8e34c489c06e3f221ae2a1a9c9cb697799631be9688e01",
+    "data/train/data/biz_105/README.md": "a73db6b16c8768c2fca49d10e6e8dcb6cc1054881c63c8afcbef487ae025a326",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_106.semantic.json": "892db5e100b655d9a9dd188f12d1dbb0ddebf9694a0eeff25fba1d08c92b2f8f",
+    "data/train/data/biz_106/README.md": "f9a2ed4a39f784cc16180f013a2f56ae44b7aab33e5fbaa4899af8c54bbb3515",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_107.semantic.json": "0449f98658d6d0410a1397a9bc13f29fa00a6c32eadda0655eef8421c6a22834",
+    "data/train/data/biz_107/README.md": "8f1bb9e115bffdad77e112e42642ec86ab806af7f13bcfdb24dfcfa5e8c964df",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_108.semantic.json": "e37ac209f63ce7f55bd394c312ae3a5162a7b6c6b923b9d72f6b3b0a843870eb",
+    "data/train/data/biz_108/README.md": "47a853ffb79a0449190a5e331b209977a3a4b323943521c0d28037d01397e9c9",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_109.semantic.json": "106a805bb922264625d6c659691e0dda50547cd66a81dba552594ab99b099cca",
+    "data/train/data/biz_109/README.md": "77fad305fc6460c804107b5d928570d1c3abf4d1cd3c0e5a27a3053fb5f3c0d3",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_110.semantic.json": "98c72ca9f39754e33796bdec244335078c33749fd321c48a03c28b7d6a097f46",
+    "data/train/data/biz_110/README.md": "85a5aecce97f14d3841cb259d375962131b0b04d1e6b009c343c39c3dcde265f",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_111.semantic.json": "a04f38faeac11335f9c8aff74cccb9afa7d34e1f6b69f14a018719d755a18ab5",
+    "data/train/data/biz_111/README.md": "f8915c1d420a59ecad992ce62a0afe4ba1d017baf9ccf336d554ea5e9ce101a8",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_114.semantic.json": "7160bc8ae8f126cf9de2a77ac255eeb7fd3d27b5de99c7b5f5368a2ee1fef44d",
+    "data/train/data/biz_114/README.md": "f4b00c37c2c8e21cef94b2bbe6d2dc97752c6a8035b784cf9f5b507c7d01bc03",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_116.semantic.json": "60f4b1d8b6cd459f8125abefa3ef5391b303c43fa1d028d8125b2548d0322bf1",
+    "data/train/data/biz_116/README.md": "e0faa6edace43bad6e8db0a90dfe716eb09cdd38abb89ecdce3a926850cc3f1c",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_117.semantic.json": "52534a667c7abe721e5b029e69d7aae8651d72d82d2dadad2f53c1afcffeb261",
+    "data/train/data/biz_117/README.md": "0e237a73fe29dcd5a8e4aab110e8d9b6abf2fd5be9555e1f25a2a242ee463e26",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_118.semantic.json": "3d105bdce830a892b5c4081dd88278827f23906723931bc41b96a2a5fcc4689c",
+    "data/train/data/biz_118/README.md": "823953d5c57f774e437c05b2a1f9115007c82fdf5de875dcef8f44e0532de371",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_125.semantic.json": "d0e4496c415ef037ed33c128071795d14031967cdee91600c2c8310f62833f8f",
+    "data/train/data/biz_125/README.md": "cf97c5b9193c16d138c1ed72b1c1933503e3a1c4fd5b289260fb721af0d729ad",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_126.semantic.json": "8cd57b4029267864bde14bffeaf624780ca421d719476e59a6037ca06f4886c1",
+    "data/train/data/biz_126/README.md": "f4891e2a70845c86afcdb27c8f115b6f66f69b1dbd193d965778959e91a1a441",
+    "research/goal096/runs/train128-balanced-source-scope-review/native-metadata/biz_128.semantic.json": "daf9ca0cb8b8bc9c3e7e797cf3225fd05fb0b492ee96918cc3ec67532ab43e62",
+    "data/train/data/biz_128/README.md": "4a3bf5e4ad896fda5a8a3949c0ffb0cdc77c235579beb41dc4475a3372c97066",
+    "data/train/data/biz_116/Bao_cao_ban_hang.xlsx": "7e9579fd32e96bc0dbd0602e1b36522d41479c31ccd10d18c709fa5d413a2227",
+    "data/train/data/biz_118/Danh sách hàng hóa.xlsx": "45e78e28e83974a34b2106d3a8ce986280e54ded37418fd313bce2fe75a2ae20",
+    "data/train/data/biz_118/Bảng kê phiếu giao hàng.xlsx": "df15e7d9ff4e16c582c68042cbd177be178368e5703beaa058f9d129b3e6eeef",
+    "data/train/data/biz_118/So_chi_tiet_ban_hang.xlsx": "4d3e8e670d1a1c2f9b1a097e9d160d0a807545d882bb441c9c45feda9158e861",
+    "data/train/data/biz_118/Chi tiết công nợ theo hạn.xlsx": "79b6b0915631bbb45dd6fd74c3687a15942b374e3c21c65bfe4f13213c320992",
+    "research/goal096/runs/clean-dev-train128-collector/terminal-hf-download/actual/BINDING.json": "de824bff2479bf111e25b916442448135a47312cb267dd5315630d509bb870ba"
+  },
+  "script_sha256": "112f04548813c7e5b02917a820841f47b0734dd31d18e036da06fdf6788922a8",
+  "actual_source_answer_arithmetic": false,
+  "native_model_engine_or_scoring_calls": 0,
+  "limits": [
+    "Raw workbook inspection used identity columns only; no source quantities/money totals were computed.",
+    "Existing source roles/profile and fictional reproduction establish a join mechanism,not a successful rebuilt real capability or quality gain.",
+    "The fixed128 saved plans contain no delivered_qty plan; no observed benchmark activation is claimed."
+  ]
+}

@@ -1,0 +1,7 @@
+Independent V61 source review PASS on delivery8437c836 /semanticefb29b20 /featuretest8516471a. The bridge preserves coded behavior and uses only the same provenance/worksheet/role-bound catalog rows as conversion proof. Physical identity/name and original positive-parent membership, dates/status, row grain, quantities and unit graph guards remain.
+
+One blocker was found and fixed: distinct C1/Aster and C2/Birch catalog codes could collapse through a factor-book alias onto one sale key, borrowing parent membership. Independent fictionalRED:2 failures/1positive. The reverse canonical-key→code uniqueness check over all bound rows now rejects both observed and unobserved collapsed codes. IndependentGREEN:3pass/actualrc0; unique one-code aliases remain supported. Supplied final257-neighbor XML/log has0 failures/errors/skips, with2 realTRAIN rebuild tests explicitly deselected; reviewer did not rerun those modules.
+
+Two of27 preparation dependencies change. CACHE8/SEM38 therefore needs a separate native full gate and fresh source-only cold preparation; old TRAIN64b/PUBLIC92b or SEM36/37 artifacts cannot be relabelled. Direct load_semantic is not a version gate, so a new validated workroot is required. The existing V60 public entry rejects SEM38/V61 and stays separate.
+
+No real benchmark/source evaluation, question/answer/reference/PUBLIC bodies, DB/native/model/network calls or production edits by reviewer. Peer witnesses used in-memory fictional Source builds only. No actual activation/quality benefit is claimed; currentV60 remains frozen.

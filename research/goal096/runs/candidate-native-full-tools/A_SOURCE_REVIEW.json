@@ -1,0 +1,46 @@
+{
+  "status": "PASS_INDEPENDENT_SOURCE_AND_METADATA_REVIEW",
+  "reviewer": "/root/blind_dev24_semantics_a",
+  "source_pins": {
+    "seal.py": "ca8ec6d5bdb9942dd307c51bab03626be3cee2b375433a119cafc9c6a901bb1c",
+    "run_full.py": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa",
+    "capture_cases.py": "3c8c94e5fa6374dd4109445281fd4e284919204e1f8b438902610569be472cb7",
+    "restore_test_fixtures.py": "11a60ad8c8f06b725054735a0ce55e573be4674c5aaccfb392421cb0dd96845e",
+    "FIXTURE_INPUTS.json": "796a5d22f920513a222140dbb72b2350cda2f5ebedca2fed53652ec2a6f094aa",
+    "TEST_FIXTURE_RESTORE.json": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78"
+  },
+  "remaining_blocking_findings": [],
+  "resolved_findings": [
+    "Sealer resolves and rejects output nesting/equality with source worktree, held proof/support roots and helper source before writing.",
+    "Full native gate requires exact complete collected candidate JUnit IDs,49 inherited calendar-day cases,all4010 parent IDs and exact13 parent skip identities/reasons; failures/errors/duplicates/nonzero returncode fail closed.",
+    "Complete noncache capsule inventory is verified before/after; source59 subset and unchanged original tests/support flag are checked.",
+    "Pytest child clears PYTHONPATH and PYTEST_ADDOPTS, forces HF/Transformers offline, uses pinned fresh fixture cache and nonexistent fresh bytecode prefix with -B."
+  ],
+  "mechanically_rechecked_metadata": {
+    "candidate_commit": "74bc840da5c8b2b2ac90db4514aa46337e834352",
+    "collection_returncode": 0,
+    "collection_sha256": "12937749730f8d3f135737bafe22bc6636b826e39597c03103f9efcb5cadbb8e",
+    "selected_unique_case_ids": 4167,
+    "baseline4010_retained": true,
+    "inherited_day_cases": 49,
+    "parent_skip_inventory": 13,
+    "collection_model_or_test_body_executions": 0,
+    "fixture_entries": 14,
+    "fixture_spec_receipt_and_worker_join": true,
+    "fictional_collection_vs_actual_junit_cases": 2,
+    "fictional_proof_sha256": "37ee71922749f499d4072e95578e7ec75314112c0ebde304d13e6c9e63fe565e"
+  },
+  "evidence_anchors": {
+    "seal.py": "25-30,35-55,64-86",
+    "run_full.py": "50-74,83-98,100-145",
+    "capture_cases.py": "8-17",
+    "restore_test_fixtures.py": "17-43",
+    "unchanged_test_sft.py": "test_tokenize_turns_labels_whole_reply;test_tokenize_turns_gemma4_empty_thought_block;test_lora_train_resume_merge"
+  },
+  "limits": [
+    "This is source/metadata review before actual native full execution; no passing native full gate or quality result is asserted.",
+    "Reviewer did not run sealer,restorer,native code,full suite,model or training. Existing owner fictional2-case collection/JUnit proof was reopened and compared without rerunning.",
+    "Historical PASS_NATIVE_FULL_CPU_GATE status label is compatibility naming. Unchanged Tiny-model CUDA regression may train/resume/merge synthetic fixture; this is distinct from selected Gemma/benchmark adapter optimizer updates,which remain0 for this gate.",
+    "Fixture receipt certifies exact14 downloaded fixture files; gate rehashes those before/after. It does not make a general immutable-cache or GPU-no-activity claim."
+  ]
+}
