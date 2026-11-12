@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "returncode": 1,
+  "pid": 1456930,
+  "proc_start_ticks": "28940276",
+  "started_utc": "2026-11-12T02:00:47.649622+00:00",
+  "finished_utc": "2026-11-12T02:16:11.102395+00:00",
+  "launch_sha256": "a5740a3caac840491436258ce6f8a733c9097042b392bdac93a4016e6d6c1d8d",
+  "log_sha256": "6391d6d85aed7da3f415ce68ebc7173700b92b286f6f491a5d18711c2e8a8bad",
+  "source_freeze_sha256": "233ff46c7b5ee49ddddfeda5d7a4a9242a7a86e46246e585a0a504c0ef70d63b",
+  "junit_sha256": "d777717085fac1f628bf26df2058cfed9071ba98012058d233ee1452df8bb6b9",
+  "junit_suites": [
+    {
+      "name": "pytest",
+      "errors": "0",
+      "failures": "1",
+      "skipped": "13",
+      "tests": "3851",
+      "time": "917.537",
+      "timestamp": "2026-11-12T09:00:47.992037+07:00",
+      "hostname": "dih"
+    }
+  ]
+}

@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Review two generic source fixes on exactV45 baseline (numeric span ownership and required reason dependency), then freeze/test a combined candidate before new accuracy claims; keep V45.931 selected. DEV24 bank tools are prepared but inference is gated.",
+  "next_evaluation": "Repair supported exclusion-remainder reason dependency using preserved baseline reproduction; build a fresh source capsule and pass full suite before native DEV24 inference. V45.931 remains selected.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V52_full_public0.928_verified_unselected_V45_best0.931",
-  "updated_utc": "2026-11-12T01:18:36.711553+00:00",
+  "status": "V53_revision1_full_suite_failed_reason_exclusion_dependency_fix_in_progress_V45_best0.931",
+  "updated_utc": "2026-11-12T02:20:52.431472+00:00",
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
@@ -33,12 +33,12 @@
     "updated_unix": 1794443515.7867117
   },
   "hf_checkpoint": {
-    "revision": "479546b8a5b64637fbde61247982c43d716a0b9d",
-    "prefix": "experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/479546b8a5b64637fbde61247982c43d716a0b9d/experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
-    "file_count": 19,
-    "bytes": 316519,
-    "completed_utc": "2026-11-12T01:14:00.535794+00:00"
+    "revision": "4b09b4841f828137281e16ecaebb1ac004187782",
+    "prefix": "experiments/goal096/2026-11-12/v53-r1-source-failure-d1473981acc7",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/4b09b4841f828137281e16ecaebb1ac004187782/experiments/goal096/2026-11-12/v53-r1-source-failure-d1473981acc7",
+    "file_count": 35,
+    "bytes": 776526,
+    "completed_utc": "2026-11-12T02:19:57.968671+00:00"
   },
   "automatic_backup": {
     "status": "terminal_backup_verified",
@@ -204,15 +204,24 @@
     "bytes": 831309
   },
   "runtime_recovery": {
-    "notebook_url": "https://sb-90f55887c47330b4.sb.molab.run/",
-    "auth_location": "session memory only",
-    "remote_root": "/marimo/goal096-v46-recovery",
-    "runtime_pid": 7190,
-    "model_pid": 7191,
-    "data_pid": 7192,
-    "phase": "model_source_weights_and_runtime_verified_native_structured_smoke_passed",
-    "old_endpoint_status": 410,
-    "service_pid": 7628
+    "notebook_url": "https://sb-6b0399be641dc40f.sb.molab.run/",
+    "auth_location": "session memory only; never persisted",
+    "remote_root": "/marimo/goal096-v53-recovery",
+    "phase": "explicit_BF16_base_service_and_all30_native_TRAIN_contexts_ready",
+    "service_receipt": "research/goal096/runs/v53-recovery/base-service-v53.json",
+    "service_receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+    "service_pid": 3089,
+    "service_pgid": 3089,
+    "service_start_ticks": 212167,
+    "ready_receipt_sha256": "a9a876cebe6d60681ede8177d0f74c433decf348cba9a31b970dee94d583dde6",
+    "weight_sha256": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d",
+    "official_TRAIN_archive_sha256": "c1adbc654a301c30e4cf20b55d301381025f49db1162d88322b552d7472fea01",
+    "TRAIN_raw_sources_verified": 160,
+    "TRAIN_raw_bytes": 193542163,
+    "source_preparation_model_calls": 0,
+    "benchmark_generation_calls": 0,
+    "selected_V45_download_restored": true,
+    "TRAIN_preparation_sha256": "59190ad7122d4c22770fcc534461af90fa188d287277e5354f909e0264700b6e"
   },
   "latest_code_validation": {
     "candidate": "V50_SEM37_MTD_request_contract",
@@ -1191,19 +1200,22 @@
     "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290"
   },
   "V53_work": {
-    "status": "isolated_source_fixes_under_review_no_native_evaluation",
+    "status": "revision1_full_suite_failed_reason_exclusion_case_no_native_inference",
     "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
     "baseline_commit": "c2358eaa96d39c7723acf6dcb74417d764030196",
     "numeric_spans": {
-      "commit": "eaed0bd3990d632dade0c8eaaf5029b0015538e5",
+      "commit": "3ba4ad4ea2e050079dabdd6914303d8e8fc95914",
       "branch": "work/goal096-v53-numeric-spans",
-      "focused_passed": 365,
-      "unpromoted": true
+      "focused_passed": 378,
+      "unpromoted": true,
+      "pushed": true
     },
     "qualifier_dependencies": {
       "branch": "work/goal096-v53-qualifier-dependencies",
-      "status": "review_followup_in_progress",
-      "unpromoted": true
+      "status": "163_focused_pass_independently_reviewed",
+      "unpromoted": true,
+      "commit": "a1c344b8e81625ac4ab472428f10406a9a1b4b2c",
+      "pushed": true
     },
     "DEV24": {
       "questions_sha256": "346cba6313e55dee6c97ea148a9461eb0ee613731b3dc12d9ae8a2a1e11a97ae",
@@ -1211,10 +1223,35 @@
       "focused_controls_passed": 57,
       "native_preflight": false,
       "model_calls": 0,
-      "critic_schema_review_pending": true
+      "critic_schema_review_pending": true,
+      "recognition_design": "research/goal096/runs/v53-research/dev24-recognition-design/DESIGN.md"
     },
     "new_public_PA_measured": false,
     "optimizer_updates": 0,
-    "new_QA_rows": 0
+    "new_QA_rows": 0,
+    "combined": {
+      "source_freeze_sha256": "233ff46c7b5ee49ddddfeda5d7a4a9242a7a86e46246e585a0a504c0ef70d63b",
+      "archive_sha256": "1a48d8392e5478118ebecafc4d99d87d5b62e01e93b0739327e5f605b9f16c1f",
+      "archive_bytes": 548444,
+      "payload_files": 222,
+      "production_files": 59,
+      "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+      "R0_rows": 238,
+      "combined_focused_passed": 391,
+      "full_suite_status": "failed",
+      "full_suite_pid": 1456930,
+      "full_suite_start_ticks": 28940276,
+      "new_public_PA_measured": false,
+      "full_suite_result": {
+        "passed": 3837,
+        "failed": 1,
+        "skipped": 13,
+        "deselected": 1,
+        "wall_seconds": 917.76
+      }
+    },
+    "source_failure_receipt": "research/goal096/V53_R1_SOURCE_FAILURE.json",
+    "revision1_HF_receipt": "research/goal096/HF_V53_R1_FAILURE_UPLOAD_RECEIPT.json",
+    "revision1_failure_reproduction": "ExactV45 onecasePASS1, combinedsourceFAIL1; exclusion of reason-qualified rows before remaining aggregate is a real dependency."
   }
 }

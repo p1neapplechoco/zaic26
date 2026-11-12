@@ -1,0 +1,28 @@
+{
+  "archive_members": 223,
+  "archive_sha256": "1a48d8392e5478118ebecafc4d99d87d5b62e01e93b0739327e5f605b9f16c1f",
+  "build_receipt_sha256": "91156d706abca6e74b8434390725900f3492bb5dfcc0bcbe1223cf3e3cae896c",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "external_test_support_files": 63,
+  "final_production_source_files": 59,
+  "model_network_GPU_calls": 0,
+  "modified_original_source": [
+    "src/plan/intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/scope.py",
+    "src/plan/source_facts.py"
+  ],
+  "new_tests": 2,
+  "original_source_files": 58,
+  "original_tests_unchanged": 124,
+  "payload_files": 222,
+  "phase": "post-full",
+  "source_freeze_sha256": "233ff46c7b5ee49ddddfeda5d7a4a9242a7a86e46246e585a0a504c0ef70d63b",
+  "status": "exact_frozen_capsule_and_external_support_verified",
+  "support_receipt_sha256": "8b5edf818742d38f6878332b5c8af3c968ed1106306bf4cca287eedb160f2372",
+  "unchanged_original_source_files": 54,
+  "unexpected_noncache_files": [],
+  "verifier_sha256": "dcdbee18436c55e8c60807297c42455c68fd892a99cf5d04cda7f9fec9ca9dcd"
+}

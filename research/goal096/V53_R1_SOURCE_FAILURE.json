@@ -1,0 +1,71 @@
+{
+  "status": "full_suite_failed_unpromoted_no_benchmark_inference",
+  "created_utc": "2026-11-12T02:18:01.839190+00:00",
+  "candidate": "V53_structural_revision1",
+  "source_freeze_sha256": "233ff46c7b5ee49ddddfeda5d7a4a9242a7a86e46246e585a0a504c0ef70d63b",
+  "archive_sha256": "1a48d8392e5478118ebecafc4d99d87d5b62e01e93b0739327e5f605b9f16c1f",
+  "passed": 3837,
+  "failed": 1,
+  "skipped": 13,
+  "deselected": 1,
+  "wall_seconds": 917.76,
+  "production_numeric_commit": "3ba4ad4ea2e050079dabdd6914303d8e8fc95914",
+  "production_reason_commit": "a1c344b8e81625ac4ab472428f10406a9a1b4b2c",
+  "failure": {
+    "module": "tests/test_plan_source_request_closure.py",
+    "case": "test_requested_attribute_is_bound_to_existing_fact / cancellation_reason exclusion",
+    "expected": "absent",
+    "actual": "unbound",
+    "mechanism": "Excluding a cause-qualified population before aggregating the remainder still depends on the reason. The closed reason binder omitted this supported owning-clause frame.",
+    "diagnosis_status": "baseline_vs_combined_reproduction_in_progress"
+  },
+  "files": {
+    "full-result.json": {
+      "sha256": "1d660ed2fcfbfed58d5e7084421974beb41387ccac5a1b11d4c712d479a34feb",
+      "bytes": 809
+    },
+    "full-launch.json": {
+      "sha256": "a5740a3caac840491436258ce6f8a733c9097042b392bdac93a4016e6d6c1d8d",
+      "bytes": 1647
+    },
+    "full.log": {
+      "sha256": "6391d6d85aed7da3f415ce68ebc7173700b92b286f6f491a5d18711c2e8a8bad",
+      "bytes": 7570
+    },
+    "full.xml": {
+      "sha256": "d777717085fac1f628bf26df2058cfed9071ba98012058d233ee1452df8bb6b9",
+      "bytes": 646165
+    },
+    "focused-result.json": {
+      "sha256": "ee818eeb755bb650fd62eafe05957d6f5021b775ccc7f71a2ccf9b2c7e68e56f",
+      "bytes": 2088
+    },
+    "SOURCE_PARITY.json": {
+      "sha256": "870728b591276789cfc5a66213e4bf64d37a058a5b19a0529ca49c44aaf46603",
+      "bytes": 2350
+    },
+    "REVIEW.md": {
+      "sha256": "55d189bd9cf57d22d7ee09307c0cae9accdca7205a6aabb05bb64d5d2c596687",
+      "bytes": 1167
+    }
+  },
+  "native_recovery": {
+    "raw_sources": 160,
+    "ready_businesses": 30,
+    "prepared_artifacts": 120,
+    "preparation_sha256": "59190ad7122d4c22770fcc534461af90fa188d287277e5354f909e0264700b6e",
+    "preparation_result_sha256": "87db07c79fda8d9aac68dc3f8a38fc3040493a1b69cb32d648d9789542a01059",
+    "service_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+    "service_ready_sha256": "a9a876cebe6d60681ede8177d0f74c433decf348cba9a31b970dee94d583dde6",
+    "source_preparation_model_calls": 0,
+    "QA_payloads_opened": 0
+  },
+  "model_generation_calls": 0,
+  "new_QA_rows": 0,
+  "optimizer_updates": 0,
+  "quality_measured": false,
+  "selected_best_public": {
+    "candidate": "V45",
+    "PA": 0.931
+  }
+}
