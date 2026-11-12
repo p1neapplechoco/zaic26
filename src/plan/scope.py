@@ -3,7 +3,7 @@ import re
 import unicodedata
 
 from src.evaluator import normalize_string
-from src.plan.intent import PAYMENT_PAIR_METHODS, _period_identity, _without_period_spans, counter_revenue_share_month, plan_operation, walk_plans
+from src.plan.intent import PAYMENT_PAIR_METHODS, _period_identity, counter_revenue_share_month, plan_operation, walk_plans
 from src.plan.schema import PlanError
 from src.plan.semantic import fold
 
@@ -16,7 +16,7 @@ def _text(value, *, accents=False):
     return text if accents else fold(text)
 
 
-def _matches(question, field, names, *, include_numeric=True):
+def _matches(question, field, names):
     text=_text(question)
     spelling=_text(question,accents=True)
     if len(spelling)!=len(text):return []
@@ -26,8 +26,6 @@ def _matches(question, field, names, *, include_numeric=True):
     aliases = getattr(names, "counter_channel_aliases", ()) if field == "channel" else ()
     allow_counter = counter_revenue_share_month(question) if aliases else None
     for label,key in names.pairs.get(field,[]):
-        if not include_numeric and isinstance(label, str) and label.isdecimal():
-            continue
         if aliases and fold(label) in aliases and allow_counter is None:
             continue
         if _text(label):
@@ -169,20 +167,9 @@ def check_scope(plan, question, names, *, previous=None, deterministic_intent=No
     if names is None or plan.get('type') in {'unsupported','unanswerable'}:return []
     device_groups = _proved_device_group_paths(plan, names, deterministic_intent)
     current=list(_rows(plan,names));old=list(_rows(previous,names))
-    fields={field for field,_,_ in current+old}|{'job','table','item'}
+    fields={field for field,_,_ in current+old}|{'job'}
     allowed={field:_mentions(question,field,names) for field in fields}
     included={field:_included(question,field,names) for field in fields}
-    entity_request = _without_period_spans(question, deterministic_intent)
-    temporal_only = {}
-    if entity_request != question:
-        for field in fields:
-            numeric = {key for label, key in names.pairs.get(field, [])
-                       if isinstance(label, str) and label.isdecimal()}
-            temporal_only[field] = numeric - _mentions(entity_request, field, names)
-            temporal_only[field] -= {key for _, _, key in _matches(
-                question, field, names, include_numeric=False)}
-            allowed[field] -= temporal_only[field]
-            included[field] -= temporal_only[field]
     # A literal table noun without a bound identity leaves the identity
     # unknown (e.g. "bàn mười"). Accent-folded "bán" is not that noun.
     unknown_table=not allowed.get('table') and bool(re.search(
@@ -240,7 +227,6 @@ def check_scope(plan, question, names, *, previous=None, deterministic_intent=No
     if (plan.get('compare') or {}).get('kind')=='share' and len(parts)==2 and re.search(r'\btong\b',_text(parts[1])):
         for field in {'job','table','item'}:
             expected=_mentions(parts[0],field,names)-_included(parts[0],field,names)
-            expected -= temporal_only.get(field, set())
             if not expected or _mentions(parts[1],field,names):continue
             root_ids={key for f,value,path in current if f==field and path.startswith('$.where[')
                       for key in _identities(field,value,names)}

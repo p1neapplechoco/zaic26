@@ -96,12 +96,12 @@ def test_structured_compact_examples_have_identical_semantics_to_nonstructured()
 
 # Phone follow-on adds schedule counts, sale-cohort devices and recorded visit
 # ranking to extended contracts. The complete core surface is frozen separately.
-# Both snapshots include the reviewed per_day argument restrictions; the V47
-# permission audit preserves every other byte. Compact documents total/group grain,
+# Compact syntax teaches actual discriminated objects; the legacy snapshot stays
+# at the phone extension's value. Compact also documents total/group grain,
 # half-open age cuts and one enabled ordered-numeric example.
 @pytest.mark.parametrize("tool_docs,expected", [
-    ("legacy", "ba243f05e296d65f6bcd3d81bd334ed21a12b239dd71894bc7d376dc23087424"),
-    ("compact", "9d223d39b18e0700f272c1c8fd7788dc17f6e9cc7a2b54720bbd7d410b93a967"),
+    ("legacy", "cc5f507a4873dbe31996e6e52392aedcb1878206eedb5657f58a6b19bcef11d9"),
+    ("compact", "f55a9cac89de15139890a56c0cb70716ef536d34b376a0fd073722e91316ce0e"),
 ])
 def test_nonstructured_prompt_bytes_remain_frozen(tool_docs, expected):
     actual = hashlib.sha256(json.dumps(messages(structured=False,tool_docs=tool_docs),ensure_ascii=False,sort_keys=True).encode()).hexdigest()
