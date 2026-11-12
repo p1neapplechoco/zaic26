@@ -1,0 +1,69 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "c37051183c037c3b8fbba9fc97832b4418c3cf98",
+  "prefix": "experiments/goal096/2026-11-12/v56-public-scored-9115413f192a",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/c37051183c037c3b8fbba9fc97832b4418c3cf98/experiments/goal096/2026-11-12/v56-public-scored-9115413f192a",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/c37051183c037c3b8fbba9fc97832b4418c3cf98",
+  "files": {
+    "STAGING_SCOPE.json": {
+      "bytes": 6553,
+      "sha256": "e7d2482607b108f9116ee9710711b71c5dd138457907e6053e2f2067cf1e616e"
+    },
+    "proof/actual-native-exit-controls.tar.gz": {
+      "bytes": 2898,
+      "sha256": "d07d3962a8d84abd6fa71383e9948cca24d9b6d6d760756e258004711f392d53"
+    },
+    "proof/actual-terminal-binding-and-verification.tar.gz": {
+      "bytes": 12439,
+      "sha256": "9ee5f10a678b009bb7294964e424503f7602d50468b992e1ff6faaaaee8b79d8"
+    },
+    "proof/reviewed-terminal-template.tar.gz": {
+      "bytes": 19979,
+      "sha256": "9e050d6ccd52c98271cfbffec5a1b2d3e8e55efeac97c085765003e6aac0c0bb"
+    },
+    "release/curated-result-and-provenance.tar.gz": {
+      "bytes": 26727,
+      "sha256": "60719c1ba1d483454dbf95e2d76ae7d5192bbe8e3a2c511bd51f401040ce92ff"
+    },
+    "score/unchanged-scorer-results.tar.gz": {
+      "bytes": 19673,
+      "sha256": "62ab60684a1205ee8efd68661a2b8e7588847c169471b724c702ab3ae26d9032"
+    },
+    "submission-v56-pa0.926.jsonl": {
+      "bytes": 66725,
+      "sha256": "04f9eb743689f6efad0a5d2bdd5852b6837fb123c289ee2f2f78e8510d38fb39"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1131,
+      "sha256": "9115413f192af74a36fd4f1060b0a0988fe9ff8bdd9f09fe8bc957251b613cb5"
+    }
+  },
+  "file_count": 8,
+  "bytes": 156125,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "V56_public1000_PA0p926_rejected_V45_public0p931_selected",
+  "verified_results": {
+    "V56_public": {
+      "n": 1000,
+      "correct": 943,
+      "wrong": 17,
+      "abstain": 40,
+      "PA": 0.926
+    },
+    "actual_native_returncode": 0,
+    "independent_terminal_verification": "passed",
+    "selected_best": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "benchmark_optimizer_updates": 0,
+    "new_QA_rows": 0,
+    "leaderboard_upload_performed": false
+  },
+  "completed_utc": "2026-11-12T09:36:31.650349+00:00"
+}

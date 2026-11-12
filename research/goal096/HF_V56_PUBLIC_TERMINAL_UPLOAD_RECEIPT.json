@@ -1,0 +1,48 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "33efbd9dc74df531993b36fbeedf0ab29ce671b6",
+  "prefix": "experiments/goal096/2026-11-12/v56-public-progress/063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3/4437fa6282f1779e4963/b14c097003ec4747a6a33ab740b21717/attempt-1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/33efbd9dc74df531993b36fbeedf0ab29ce671b6/experiments/goal096/2026-11-12/v56-public-progress/063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3/4437fa6282f1779e4963/b14c097003ec4747a6a33ab740b21717/attempt-1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/33efbd9dc74df531993b36fbeedf0ab29ce671b6",
+  "files": {
+    "archive-verification.json": {
+      "bytes": 384,
+      "sha256": "7c21b4110e772231c4471720b6f0603508652329a21c3017174a338dbf5637d4"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 3765756,
+      "sha256": "8063fd7d54062e52d93c383401bddb0952ad84fe8ba9bc6df0a82378a5750827"
+    },
+    "identity.json": {
+      "bytes": 2662,
+      "sha256": "119923775c22464bb7166d665fa1b7d55cda6d8b7e28434de5825d35732d6a4f"
+    },
+    "receipt.json": {
+      "bytes": 695,
+      "sha256": "6d7c84db7a55bebb0529c5db76b911d93d8910da5c62eeefb31c2b2c87d5770a"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "feaf7d1feec896ab2bb325d9a2a22ea2d4a68b75040618d3d50231bf8f74509d"
+    }
+  },
+  "file_count": 5,
+  "bytes": 3770363,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "inference_only_unscored_journal_checkpoint",
+  "verified_results": {
+    "completed_cases": 1000,
+    "journal_prefix_sha256": "ce867659ac8f3dd65f73524b297523711872856fda04c3475c0a608f593e16dc",
+    "observed_cases": 1000,
+    "process_exited": true,
+    "study_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
+    "terminal_complete": true,
+    "total_cases": 1000
+  },
+  "completed_utc": "2026-11-12T09:25:13.128549+00:00"
+}

@@ -10,30 +10,27 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Run full V56 PUBLIC1000 with frozen code/config/cold contexts on unchanged service after adapter review and preflight. Preserve independent scoring and private checkpoints; no promotion before complete public result.",
+  "next_evaluation": "Review isolated delivery/courtesy fixes and run source-only contract coverage before any further benchmark. Recover clean DEV prompts and exact teacher-output format before supervised training; no public/reference-derived targets.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V56_PUBLIC1000_native_running_V45_public0p931_selected",
-  "updated_utc": "2026-11-12T08:35:19.176205+00:00",
+  "status": "V56_full_public0p926_rejected_V45_0p931_best_goal0p96_unmet",
+  "updated_utc": "2026-11-12T09:35:07.766518+00:00",
   "latest_verified_evaluation_checkpoint": {
-    "candidate": "V54",
-    "run_id": "9e205154ca0bb6060b4eb495e47e2ddb13af437530b785f517af47900c94a5d1",
+    "candidate": "V56",
+    "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
     "completed_cases": 1000,
     "total_cases": 1000,
     "terminal_complete": true,
-    "process_exited": true,
     "actual_returncode": 0,
-    "independent_terminal_verification": "research/goal096/V54_PUBLIC_VERIFICATION.json",
-    "private_HF_receipt": "research/goal096/HF_V54_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json",
     "public_PA": 0.926,
     "selected_as_best": false
   },
   "hf_checkpoint": {
-    "revision": "e6297abcd340b07547c43b06cd1288daa95e133e",
-    "prefix": "experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e6297abcd340b07547c43b06cd1288daa95e133e/experiments/goal096/2026-11-12/v56-native-source-cache/20d5393ae6f9fc8f-64b8050b92b8449c/v1",
-    "file_count": 6,
-    "bytes": 190419007,
-    "completed_utc": "2026-11-12T08:13:18.041384+00:00"
+    "revision": "c37051183c037c3b8fbba9fc97832b4418c3cf98",
+    "prefix": "experiments/goal096/2026-11-12/v56-public-scored-9115413f192a",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/c37051183c037c3b8fbba9fc97832b4418c3cf98/experiments/goal096/2026-11-12/v56-public-scored-9115413f192a",
+    "file_count": 8,
+    "bytes": 156125,
+    "completed_utc": "2026-11-12T09:36:31.650349+00:00"
   },
   "automatic_backup": {
     "status": "terminal_durable_1000",
@@ -1749,7 +1746,7 @@
     "accuracy_or_causal_gain_claim": false
   },
   "V56_PUBLIC_live": {
-    "status": "running_not_scored",
+    "status": "terminal_verified_and_scored_rejected",
     "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
     "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
     "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
@@ -1761,8 +1758,47 @@
     "supervisor_pid": 60402,
     "supervisor_start_ticks": 2515724,
     "native_preflight_returncode": 0,
-    "progress_backup": "bound_tools_ready_deployment_next",
-    "fresh_public_accuracy_measured": false,
-    "selected_as_best": false
+    "progress_backup": "terminal_private_1000_verified",
+    "fresh_public_accuracy_measured": true,
+    "selected_as_best": false,
+    "latest_reported_durable_cases": 1000,
+    "latest_reported_private_revision": "33efbd9dc74df531993b36fbeedf0ab29ce671b6",
+    "backup_failures": 0,
+    "first_root_force_download_verified_cases": 236,
+    "watcher_pid": 488,
+    "watcher_start_ticks": 2617967,
+    "all": {
+      "n": 1000,
+      "correct": 943,
+      "wrong": 17,
+      "abstain": 40,
+      "PA": 0.926
+    },
+    "actual_returncode": 0
+  },
+  "hf_scored_research_checkpoint": {
+    "revision": "5129fd5d7d0e67c78ee88e1ef78dd7614ffca5b3",
+    "prefix": "experiments/goal096/2026-11-12/v56-dev-scored-public-live-d8587b5189b2",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5129fd5d7d0e67c78ee88e1ef78dd7614ffca5b3/experiments/goal096/2026-11-12/v56-dev-scored-public-live-d8587b5189b2",
+    "file_count": 11,
+    "bytes": 2020260,
+    "completed_utc": "2026-11-12T08:49:58.642676+00:00"
+  },
+  "V56_PUBLIC_result": {
+    "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "all": {
+      "n": 1000,
+      "correct": 943,
+      "wrong": 17,
+      "abstain": 40,
+      "PA": 0.926
+    },
+    "selected_as_best": false,
+    "goal_achieved": false,
+    "submission_sha256": "04f9eb743689f6efad0a5d2bdd5852b6837fb123c289ee2f2f78e8510d38fb39",
+    "independent_verification": "research/goal096/V56_PUBLIC_VERIFICATION.json",
+    "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "leaderboard_upload_performed": false
   }
 }
