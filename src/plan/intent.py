@@ -830,6 +830,38 @@ def _partial_quantity_unit_evidence(question, names, profile, base):
     ]}}
 
 
+def _delivery_courtesy_span(question, names, profile):
+    """Own one explicit discourse introducer; an unindexed name can still explain it."""
+    courtesy = re.match(r"[ \t]*(?P<cho>cho)[ \t]+tôi[ \t]+biết[ \t]+", question, re.IGNORECASE)
+    from src.plan.names import RAW, NameIndex
+    if (not courtesy or names is None or not isinstance(getattr(names, "pairs", None), dict)
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= names.pairs.keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources")):
+        return None
+    from src.plan.scope import _matches, _text
+    from src.plan.semantic import _cn
+    pairs = [(_cn(label) if role == "customer" else label, key)
+             for role, values in names.pairs.items() for label, key in values if isinstance(label, str) and label]
+    pairs.extend((_cn(key), key) for key in names.ckeys)
+    pairs.extend((label, label) for label in (*names.pmc, *names.staff_aliases))
+    literals = NameIndex({"literal": pairs}, set(), set())
+    boundary = len(_text(question[:courtesy.end()]))
+    if any(start < boundary for start, _, _ in _matches(question, "literal", literals)):
+        return None  # Includes identities crossing from the introducer into its body.
+    from src.plan.model_identity import model_key
+    model_text = question.casefold()
+    if len(model_text) != len(question):
+        return None
+    for label, _ in names.pairs["model"]:
+        key = model_key(label)
+        literal = r"[\W_]*".join(re.escape(char) for char in key)
+        if key and any(m.start() < courtesy.end() for m in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", model_text)):
+            return None
+    return courtesy.span("cho")
+
+
 def _delivery_order_evidence(question, names, profile, as_of):
     """Bind a completed minimum-batch predicate to the existing order-cohort tool.
 
@@ -851,13 +883,11 @@ def _delivery_order_evidence(question, names, profile, as_of):
                     delivery_name = re.search(r"\b(?:giao|cho|van chuyen)\b.*\b(?:dot|luot)\b", literal)
                     if delivery_name or re.search(r"\b(?:khach(?: hang)?|mat hang|san pham|nhan vien|tho|nha cung cap|ban)\s*$", text[:m.start()]):
                         text = text[:m.start()] + " " * len(m[0]) + text[m.end():]
-    # Folding merges the preposition "cho" with transport "chở". Only the latter
-    # is a transport hint. Completed or quantified bare verbs stay ambiguous.
-    for match in list(re.finditer(r"\bcho\b", text)):
-        quantified = re.match(r"\s*(?:it nhat|tu|thanh|hon|dung|nhieu|toi da|duoi|khong qua|den|toi|\d+)\b"
-                              r"[^?.;\n]{0,80}\b(?:dot|luot)\b", text[match.end():])
-        if question[match.start():match.end()].casefold() != "chở" and not quantified and not re.search(r"\bda\s+(?:duoc\s+)?$", text[:match.start()]):
-            text = text[:match.start()] + " " * len(match[0]) + text[match.end():]
+    # Bare cho/chở remains unresolved except inside independently owned discourse.
+    courtesy = _delivery_courtesy_span(question, names, profile)
+    if courtesy:
+        start, end = courtesy
+        text = text[:start] + " " * (end - start) + text[end:]
     base = _question_semantics(text, profile)["fields"]["measure"]
     hint = re.search(r"\b(?:giao|cho|van chuyen)\b[^?.;\n]{0,80}\b(?:dot|luot)\b", text)
     if not hint or base.get("value") != "order_count":

@@ -20,12 +20,10 @@ def contract(q,profile=None,names=None):
  'Có bao nhiêu hoá đơn cho lượt tư vấn tháng 11/2041?',
  'Có bao nhiêu hoá đơn CHO lượt tư vấn tháng 11/2041?',
 ])
-def test_ordinary_for_preposition_does_not_erase_independent_count(q):
- c=contract(q)
- assert c['fields']['measure']['value']=='order_count'
- plain={'type':'number','measure':'order_count','period':{'kind':'month','month':'2041-11'}}
- assert not any(f['state']=='contradiction' and f['field']=='measure' for f in check_intent(plain,c,as_of=ASOF))
- assert any(f['state']=='contradiction' and f['field']=='measure' for f in check_intent(plain|{'measure':'revenue'},c,as_of=ASOF))
+def test_unproved_for_like_spelling_preserves_transport_ambiguity(q):
+ # Revision247 restored a count here without owning cho's prepositional role.
+ # The corrected policy withholds that exemption outside proved discourse.
+ assert contract(q)['fields']['measure']['state']=='unknown'
 
 @pytest.mark.parametrize('q',[
  'Có bao nhiêu đơn đặt tháng 11/2041 đã được chở ít nhất 4 lượt?',
