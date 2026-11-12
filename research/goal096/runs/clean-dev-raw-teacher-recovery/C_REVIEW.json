@@ -1,0 +1,37 @@
+{
+  "controls_inspected_not_rerun": {
+    "duration_seconds": 0.021,
+    "returncode": 0,
+    "tests": 12
+  },
+  "limits": [
+    "NativeCPU replay remains pending and must preserve original childrc1 even if replay succeeds",
+    "Replay is a reconstructed cachedresponse execution, not a new model sample, timing measurement or teacher-quality certificate"
+  ],
+  "recovery_main_independently_reviewed_not_authored": true,
+  "reviewed_files": {
+    "CONTROLS.json": "50f1688e0760ab74ada83fe11f3c2d87b99726bc60b797b533bce2b113dc17de",
+    "controls.log": "c80c0137da397d5400425be8ec43e7e74f425ee793fb4592653faa447252b3a5",
+    "json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "recover.py": "6ac9c3f4d89a6900315494e7ac53ffbfcbb660dc97706c705a4234f976f1e137",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "test_replay.py": "f4d86d5a5d6b2985fbb40fa25385574dd5dd788a234a1fdb986c2333641770e9",
+    "test_serialization.py": "743de483d1f5b975c755cdeabc2cedc32da9d441868bc3c0fe2e6aef18c34a91"
+  },
+  "reviewer_SDK_native_network_model_DB_or_realengine_calls": 0,
+  "reviewer_actual_QA_response_reference_or_label_bodies_read": 0,
+  "reviewer_held_recovery_main_edits": 0,
+  "serializer_author_fictional_tests_run": 6,
+  "serializer_authored_by_this_reviewer": true,
+  "source_findings": [
+    "Exact original child6593/actualreturncode1 and all9 outputfile pins; originalerror/invalid partialrecord immutable",
+    "Exact7e4 original/enriched/wire chain and savedSDK/wire IDs/content/reasoning/usage crosschecks before consumption",
+    "Real originalLLMClient.chat/run_sample with exactlyone cachedNamespace create; no SDKclient/constructor and every socket denied",
+    "Same selectedbusiness readonlyengine/nativeDuckDB1.5.4 and original522 source/cache/raw fingerprint beforeafter",
+    "SQLtrace-only date/datetime/Decimal string normalization; answers/plans strictJSON and unexpectedobject/nan errors remain errors",
+    "Closed originalplan/answer fragment hashes must match replay; comparison uses predictions, never references",
+    "New recoverydirectory, original_acquisition_returncode1 in recordandreport, cachedusage/freshreplaytiming/newgen0/newtokens0/quorum0/originalSDKinstanceFalse",
+    "No semanticcertification, acceptedteacher, target, scorer or label use"
+  ],
+  "status": "PASS_INDEPENDENT_RECOVERY_MAIN_SOURCE_REVIEW_NATIVE_REPLAY_PENDING"
+}

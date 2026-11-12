@@ -1,0 +1,40 @@
+{
+  "status": "PASS_READ_ONLY_CURATED_PROOF_AND_ESSENTIALS_REVIEW",
+  "reviewed_git_commit": "b18b41d",
+  "findings": [],
+  "full_length_curated_fields_match_sealed_independent_report": true,
+  "audit_code_preserved": true,
+  "HF_receipts": "Four private immutable revisions/file-count-byte sums reconcile; root force-download verification is attributed to root, no reviewer network call.",
+  "summary_state_feasibility": "Full1808 input/length counts, original rc1 versus offline rc0 distinction, max127 additional forwards, targets0 and V45 selected remain explicit. TRAIN128 ranking/exposure figures are attributed to separately pinned reproduction, not independently rerun here.",
+  "semantic_certificate": {
+    "path": "research/goal096/runs/clean-dev-raw-teacher-recovery/source-certification/CERTIFICATE.json",
+    "sha256": "c1fb3387e1254eefa108d982ab387b6fb727c941fe554ccb015335cd231c1c3d",
+    "status": "selected historical TRAIN source-correct; teacher/token-contract acceptance remains null",
+    "verified_frozen_question_identity_sha256": "2c34ebf9676b84b0bb3cd424b2e84f6a72d264db74d3a80e276abdb04cb46f80",
+    "question_text_hash_is_separately_named": true
+  },
+  "whitelist": {
+    "path": "research/goal096/CLEAN_TEACHER_PROOF_GIT_WHITELIST.txt",
+    "entries": 29,
+    "existing_payload_bytes_excluding_this_report": 171310,
+    "sha256": "80464fdb67d6dda9390f42c28dd64fa7848c2f02bdda3abfb8c0b9b2a7f67ace"
+  },
+  "input_pins": {
+    "research/goal096/FINETUNING_FEASIBILITY.md": "d9f3630c4be6f1e5420b3bc6da2a856d4f963ee8296019b8199c1e7bdd496b16",
+    "research/goal096/PROMPT_LENGTH_FULL_NATIVE_SUMMARY.json": "b4d764368809784d474ba90054b28f7d3651fab40c54a7c6d0057c4228074961",
+    "research/goal096/PROMPT_LENGTH_FULL_VERIFICATION.json": "8a6c4d9ca53275214e083507ca93cfc931eebed7f1f080147a74fb834499dd7b",
+    "research/goal096/STATE.json": "5d7043e6d724369b05dc11dd20b0a2733dafe961564ca7ba6a86a37581992582",
+    "research/goal096/HF_CLEAN_DEV_FULL_LENGTH_UPLOAD_RECEIPT.json": "514422a2e04a6611a1e43abed06c704fea1d9c02731bb6fba67c282b81c86626",
+    "research/goal096/HF_RAW_ONE_ATTEMPT_UPLOAD_RECEIPT.json": "35d6d1f5cbb74ed1236ada5c6695d6f659789fe64d0c8300856ab4eb6cbca7e4",
+    "research/goal096/HF_RAW_RECOVERY_UPLOAD_RECEIPT.json": "a22a6afbb27f94d430767c512fcc1c28f3f4dffb75eb91ee5077d62eea5d45a1",
+    "research/goal096/HF_TRAIN128_INPUT_UPLOAD_RECEIPT.json": "e4257cf67adb590c0d61227a09b8137525ee7933b3d214167e4e246884b98c2e"
+  },
+  "reviewer_native_model_network_calls": 0,
+  "reviewer_staging_commit_actions": 0,
+  "source_certification_execution": {
+    "actual_local_exit_code": 0,
+    "audit_script_sha256": "7a175ddaee071a587ec9dc38db2d7a26bc2a0a98fc3febef4be28cf473590640",
+    "pins_sha256": "23f29dd257df9ede54508dcd87524e04f854567c1fb5ed794dc7e3d600efb487",
+    "source_inputs_unchanged": true
+  }
+}

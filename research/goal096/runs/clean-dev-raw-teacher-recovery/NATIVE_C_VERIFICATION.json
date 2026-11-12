@@ -1,0 +1,35 @@
+{
+  "accepted_teacher": null,
+  "actual_child": {
+    "pgid": 38351,
+    "pid": 38352,
+    "returncode": 0,
+    "start_ticks": 3836846
+  },
+  "cached_create_calls": 1,
+  "files": {
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/child-launch.json": "bb62862e60fe30b13886b02be1f3b98736c56c13b560c46b1a37adcfdccf50d6",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/child-result.json": "c9a466a9208c4580e9710fa71e3bd23942e1b47cad7def30906112c8ecb86844",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/child.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/out/replay-v1/REPLAY_RESULT.json": "ddbfa5fe7411794d0002fbd7e36a647332f844a89d42502685278865c8efaee9",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/out/replay-v1/replay-record.json": "47cf88e3cf5ae318bd29f528777b8a9c7ccf39fdd1e09bda6482eb08749d720e"
+  },
+  "limitation": "Reopened child/control metadata and rehashed complete record bytes only. Closed answer/plan equality and native522-input immutability are checked as reviewed-worker receipts; no semantic payload parsing, independent arithmetic or remote cache replay by reviewer.",
+  "new_generated_tokens": 0,
+  "new_generation_calls": 0,
+  "original_acquisition_receipt_sha256": "6593d7bdd3105f9dc653e8308e48c09a86810a337a73e7161b2b0c68fd7fd955",
+  "original_acquisition_returncode": 1,
+  "original_closed_answer_plan_digests_reported_equal": true,
+  "protected_files": 522,
+  "protected_snapshot_unchanged": true,
+  "quorum_contribution": 0,
+  "readonly_queries_reported": 119,
+  "recovery_source_sha256": "6ac9c3f4d89a6900315494e7ac53ffbfcbb660dc97706c705a4234f976f1e137",
+  "reviewed_source_receipt_sha256": "532281c6aebec2f41f3600c917beb8111784d0c53ade1b03e66aa3bf72c6f052",
+  "reviewer_model_native_DB_network_or_evaluator_calls": 0,
+  "reviewer_semantic_payloads_decoded": 0,
+  "semantic_certification": false,
+  "status": "PASS_INDEPENDENT_NATIVE_RECOVERY_METADATA_CLOSURE",
+  "strict_timing_and_usage_provenance": true,
+  "targets": 0
+}

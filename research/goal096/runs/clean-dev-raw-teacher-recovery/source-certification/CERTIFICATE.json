@@ -1,0 +1,49 @@
+{
+  "status": "SELECTED_TRAIN_SOURCE_CORRECT",
+  "case": "q_001883280e83",
+  "business": "biz_128",
+  "question_text_sha256": "a7f14900131bd7be5dbef18f221ca1e939f7e5955ad1029d7366746c3ac6fc29",
+  "frozen_question_identity_sha256": "2c34ebf9676b84b0bb3cd424b2e84f6a72d264db74d3a80e276abdb04cb46f80",
+  "frozen_question_identity_scheme": "sha256(json.dumps(four question-only fields, sort_keys=True, ensure_ascii=False, default=str).encode())",
+  "as_of_date": "2026-09-07",
+  "inclusive_period": [
+    "2026-09-01",
+    "2026-09-07"
+  ],
+  "independent_method": "Sum each unique noncancelled header voucher once by voucher date; no line join or extra filter.",
+  "header_rows_scanned": 479,
+  "included_unique_vouchers": 7,
+  "independent_typed_result_sha256": "a2edaefb1efaaa74ee94c9208292d497b58549d7dd904dc79103daeb10ef1de8",
+  "model_plan_sha256": "114cbaeb7b6108957c775ddfa76333fdcf4c162870e60b15d769da9eeead434e",
+  "replay_matches_independent_result": true,
+  "model_content_sha256": "499f66285684d44d61695e8ace97135e7cb0ca623f9fb1fb93064bc7323fa36b",
+  "model_reasoning_sha256": "864ca862451fd745c071ba7f734b53de7d676704b0c5d8766e32127376a88e5b",
+  "reasoning_review": {
+    "supported": [
+      "this_month symbolic period",
+      "whole-voucher import_total by import date",
+      "no supplier/item filters",
+      "single scalar",
+      "per_day/sold_before not requested"
+    ],
+    "contradictory_or_unsupported_intermediate_claims_found": [],
+    "not_explicitly_narrated": [
+      "concrete as-of cutoff",
+      "cancelled-voucher exclusion",
+      "voucher deduplication"
+    ],
+    "limit": "Missing narration is established independently by source/tool semantics, not attributed to thought."
+  },
+  "authority": [
+    "README.md: Nhập hàng column definitions and Quy ước",
+    "rulebook.md: today/as_of_date; §2 Tháng này; §5 Tiền nhập hàng trong kỳ",
+    "frozen periods.py this_month; compiler.py import_total; schema.py global optional args"
+  ],
+  "protected_inputs_unchanged": true,
+  "production_engine_calls": 0,
+  "model_native_network_calls": 0,
+  "labels_references_other_QA_or_scoring_used": false,
+  "targets": 0,
+  "accepted_teacher": null,
+  "limit": "One historical source-certified observation; final token/continuation contract remains separate."
+}

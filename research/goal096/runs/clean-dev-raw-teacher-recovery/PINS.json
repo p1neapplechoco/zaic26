@@ -1,0 +1,53 @@
+{
+  "status": "REVIEWED_OFFLINE_RECOVERY_ONLY_NO_GENERATION",
+  "files": {
+    "recover.py": {
+      "sha256": "6ac9c3f4d89a6900315494e7ac53ffbfcbb660dc97706c705a4234f976f1e137",
+      "bytes": 13362
+    },
+    "serialization.py": {
+      "sha256": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+      "bytes": 778
+    },
+    "json_spans.py": {
+      "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+      "bytes": 1768
+    },
+    "test_replay.py": {
+      "sha256": "f4d86d5a5d6b2985fbb40fa25385574dd5dd788a234a1fdb986c2333641770e9",
+      "bytes": 4539
+    },
+    "test_serialization.py": {
+      "sha256": "743de483d1f5b975c755cdeabc2cedc32da9d441868bc3c0fe2e6aef18c34a91",
+      "bytes": 4197
+    },
+    "CONTROLS.json": {
+      "sha256": "50f1688e0760ab74ada83fe11f3c2d87b99726bc60b797b533bce2b113dc17de",
+      "bytes": 1397
+    },
+    "controls.log": {
+      "sha256": "c80c0137da397d5400425be8ec43e7e74f425ee793fb4592653faa447252b3a5",
+      "bytes": 111
+    },
+    "HANDOFF.md": {
+      "sha256": "cf298ece824398d6758876fd3d00d21c5c57e5b7143512a97d19a5ba63ef6634",
+      "bytes": 1688
+    },
+    "C_REVIEW.json": {
+      "sha256": "532281c6aebec2f41f3600c917beb8111784d0c53ade1b03e66aa3bf72c6f052",
+      "bytes": 2450
+    },
+    "proofs/original-live-child-result.json": {
+      "sha256": "6593d7bdd3105f9dc653e8308e48c09a86810a337a73e7161b2b0c68fd7fd955",
+      "bytes": 2232
+    }
+  },
+  "original_acquisition_returncode": 1,
+  "original_child_sha256": "6593d7bdd3105f9dc653e8308e48c09a86810a337a73e7161b2b0c68fd7fd955",
+  "native_base": "/marimo/goal096-raw-teacher-offline-recovery-v1",
+  "new_generation_calls": 0,
+  "quorum_contribution": 0,
+  "targets": 0,
+  "accepted_teacher": null,
+  "author_native_or_SDK_HTTP_calls": 0
+}

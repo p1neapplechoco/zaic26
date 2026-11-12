@@ -1,0 +1,12 @@
+{
+  "status": "PASS_READ_ONLY_SERIALIZER_REVIEW",
+  "serialization_sha256": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+  "test_sha256": "743de483d1f5b975c755cdeabc2cedc32da9d441868bc3c0fe2e6aef18c34a91",
+  "controls_sha256": "50f1688e0760ab74ada83fe11f3c2d87b99726bc60b797b533bce2b113dc17de",
+  "observed_existing_fake_controls": 12,
+  "existing_control_exit_code": 0,
+  "reviewer_test_or_native_calls": 0,
+  "findings": [],
+  "scope": "Only top-level sql subtree recursively normalizes date/datetime/Decimal to str; strict JSON answer/plan handling and allow_nan=False remain. Actual compiler.run AST witness covers typed params/rows; unexpected objects and nonfinite JSON floats are rejected.",
+  "limit": "Decimal NaN/Infinity inside SQL trace become diagnostic strings like other Decimal values; this does not alter or certify the strict answer/plan. Original acquisition rc1 remains; replay is no new sample."
+}

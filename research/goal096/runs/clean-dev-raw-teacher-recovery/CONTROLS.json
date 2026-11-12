@@ -1,0 +1,26 @@
+{
+  "status": "PASS_12_PURE_FICTIONAL_CONTROLS_OFFLINE_NATIVE_REPLAY_PENDING",
+  "tests": 12,
+  "actual_exit_code": 0,
+  "tools": {
+    "recover.py": "6ac9c3f4d89a6900315494e7ac53ffbfcbb660dc97706c705a4234f976f1e137",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "test_replay.py": "f4d86d5a5d6b2985fbb40fa25385574dd5dd788a234a1fdb986c2333641770e9",
+    "test_serialization.py": "743de483d1f5b975c755cdeabc2cedc32da9d441868bc3c0fe2e6aef18c34a91"
+  },
+  "log_sha256": "c80c0137da397d5400425be8ec43e7e74f425ee793fb4592653faa447252b3a5",
+  "red_logs": {
+    "replay-red.log": "57a731cb42d26131ea70fe2c5fd97aa4e3a1169cd427f00356d6039691dbbf52",
+    "replay-provenance-red.log": "edc7464d88cfb4b9a879a0c1070049d0da7bd44fc36548c2e75f1080efb57160",
+    "serialization-red.log": "3ec9f421b3492a0eac0a33388e422517caba642909ee31406375b807de391703"
+  },
+  "actual_LLMClient_chat_AST_cached_transport_witness": true,
+  "actual_compiler_run_AST_fake_typed_trace_witness": true,
+  "answer_plan_strict_JSON_and_trace_only_normalization": true,
+  "cached_usage_new_generation_and_quorum_zero_witness": true,
+  "author_SDK_model_HTTP_native_DB_tokenizer_calls": 0,
+  "targets": 0,
+  "accepted_teacher": null,
+  "explicit_original_returncode_one_in_record_and_report": true
+}

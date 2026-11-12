@@ -1,0 +1,32 @@
+# Supplemental exact essentials; root owns staging/commit. Some paths already preserved in b18b41d.
+# Preserve exact paths; native artifacts/source/cache restored privately via immutable HF receipts.
+# No real prompts/questions/SDK bodies/answers/tokens, archives, bulk manifests, deployment scripts or logs.
+research/goal096/CLEAN_TEACHER_INPUTS.md
+research/goal096/CLEAN_TEACHER_PROOF_GIT_WHITELIST.txt
+research/goal096/CLEAN_TEACHER_PROOF_REVIEW_A.json
+research/goal096/FINETUNING_FEASIBILITY.md
+research/goal096/PROMPT_LENGTH_FULL_NATIVE_SUMMARY.json
+research/goal096/PROMPT_LENGTH_FULL_VERIFICATION.json
+research/goal096/HF_CLEAN_DEV_FULL_LENGTH_UPLOAD_RECEIPT.json
+research/goal096/HF_RAW_ONE_ATTEMPT_UPLOAD_RECEIPT.json
+research/goal096/HF_RAW_RECOVERY_UPLOAD_RECEIPT.json
+research/goal096/HF_TRAIN128_INPUT_UPLOAD_RECEIPT.json
+research/goal096/RAW_TRAJECTORY_RECOVERY_VERIFICATION.json
+research/goal096/TRAIN128_INPUT_COHORT_VERIFICATION.json
+research/goal096/STATE.json
+research/goal096/runs/clean-dev-prompt-length-full-tools/audit_full_actual.py
+research/goal096/runs/clean-dev-prompt-length-full-tools/ACTUAL_RECONCILIATION_A.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/recover.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/serialization.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/json_spans.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/test_replay.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/test_serialization.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/PINS.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/CONTROLS.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/HANDOFF.md
+research/goal096/runs/clean-dev-raw-teacher-recovery/C_REVIEW.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/NATIVE_C_VERIFICATION.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/SERIALIZATION_REVIEW_A.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/source-certification/certify_source.py
+research/goal096/runs/clean-dev-raw-teacher-recovery/source-certification/CERTIFICATE.json
+research/goal096/runs/clean-dev-raw-teacher-recovery/source-certification/SOURCE_PINS.json

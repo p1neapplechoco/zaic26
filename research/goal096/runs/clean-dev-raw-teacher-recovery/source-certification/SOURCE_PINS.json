@@ -1,0 +1,21 @@
+{
+  "audit_script_sha256": "7a175ddaee071a587ec9dc38db2d7a26bc2a0a98fc3febef4be28cf473590640",
+  "inputs_before_and_after": {
+    "research/goal096/runs/clean-dev-teacher-recovery/frozen-inputs-v1/questions.jsonl": "ad61a294b77e061c26c1541108674fe4b8bb78c872da1479df7b5c469c253b35",
+    "research/goal096/runs/clean-dev-teacher-recovery/frozen-inputs-v1/MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "data/train/data/biz_128/README.md": "4a3bf5e4ad896fda5a8a3949c0ffb0cdc77c235579beb41dc4475a3372c97066",
+    "data/train/data/biz_128/DanhSachNhapHang.xlsx": "8417752e780360338c684fc004829246bc224f7d6706c95a2ed2100ef3b4afd5",
+    "data/train/rulebook.md": "740267bccba29df70f745bc39968bbec5b3e62dada2c858c45314f3ec723d113",
+    "research/goal096/runs/v56-native-preparation-tools/TRAIN_PREPARATION.json": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+    "research/goal096/runs/clean-dev-raw-pilot-hf/original-live-attempt/out/live-v1/sdk-response.json": "ca5450c23c892b621d70f1cca4fb822fa35dd80a758acbc301d094dd50fc6b45",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/native-actual/out/replay-v1/replay-record.json": "47cf88e3cf5ae318bd29f528777b8a9c7ccf39fdd1e09bda6482eb08749d720e",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "research/goal096/candidate-v56-grounding/research/v56-goal/source-freeze.json": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "research/goal096/candidate-v56-grounding/src/plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+    "research/goal096/candidate-v56-grounding/src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "research/goal096/candidate-v56-grounding/src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "research/goal096/candidate-v56-grounding/src/plan/tool_contracts.py": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e"
+  },
+  "source_receipt_binding": "TRAIN_PREPARATION.json raw_inputs_sha256 exact match",
+  "opaque_fields": "Other question bodies; SDK prompt_text; replay messages; all labels/references remain unselected."
+}

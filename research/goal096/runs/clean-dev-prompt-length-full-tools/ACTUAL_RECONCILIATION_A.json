@@ -1,0 +1,97 @@
+{
+  "status": "PASS_INDEPENDENT_FULL_TOKENIZATION_CLOSURE",
+  "LENGTHS_sha256": "5e506cde80981b7f2d8f1386a79dbd0b1021269168518fe3f71a200f1ac146b9",
+  "CAPTURE_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+  "script_sha256": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+  "actual_process": {
+    "pid": 25744,
+    "pgid": 25743,
+    "start_ticks": 3396943
+  },
+  "actual_returncode": 0,
+  "service_before_after": {
+    "pid": 3089,
+    "pgid": 3089,
+    "start_ticks": 212167,
+    "receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+    "cmdline_sha256": "17d2a2b8a7b5bf3e673b195d4b8b421b40af37fe462bd8dab121e0bb82ed7054"
+  },
+  "http_calls": 1810,
+  "calibration_calls": 2,
+  "measured": 1808,
+  "exact_raw_response_arrays_lengths_hashes_context_and_receipts_verified": 1810,
+  "independently_reconstructed_measurement_HTTP_body_hashes_without_prompt_decoding": 1808,
+  "raw_reply_usage_fields": 0,
+  "generation_calls": 0,
+  "context_counts": {
+    "32768": 1810
+  },
+  "completion_budget": 4096,
+  "aggregates": {
+    "train": {
+      "n": 1414,
+      "min": 7401,
+      "max": 16595,
+      "median": 9125.0,
+      "p95_floor_index": 10967,
+      "p95_linear": 10968.4,
+      "p95_nearest_rank": 10971,
+      "above_8192": 1108,
+      "above_16384": 1
+    },
+    "validation": {
+      "n": 394,
+      "min": 7419,
+      "max": 16611,
+      "median": 8332.5,
+      "p95_floor_index": 10079,
+      "p95_linear": 10079.7,
+      "p95_nearest_rank": 10081,
+      "above_8192": 219,
+      "above_16384": 1
+    }
+  },
+  "all": {
+    "n": 1808,
+    "min": 7401,
+    "max": 16611,
+    "median": 8824.5,
+    "p95_floor_index": 10904,
+    "p95_linear": 10906.599999999999,
+    "p95_nearest_rank": 10908,
+    "above_8192": 1327,
+    "above_16384": 2
+  },
+  "full_budget_overflows": 0,
+  "raw_response_pin_map_sha256": "2eb5f5e2f506787aa9788f5f75d1f055c4f7e6ab0ca161c53ea11d40b1adaad7",
+  "upstream_request_pin_map_sha256": "29a40e8ef98c675c85c44f35eb9029b44507a8190d2649c099868bf9fee526d1",
+  "all1808_identity_fold_original_request_joins_match": true,
+  "all1813_child_output_members_match_actual_pins": true,
+  "all1820_regular_downloaded_members": true,
+  "request_prompt_string_decodes": 0,
+  "native_model_HTTP_calls_by_reviewer": 0,
+  "limits": [
+    "Lengths describe the supplied study inputs under this pinned chat-template/tokenizer service, not teacher correctness or target validity.",
+    "No client clipping occurs; short exact-ID calibration and observed returned arrays do not independently prove every arbitrary-long server truncation/default/schema effect.",
+    "No generation usage or model replies were produced; /tokenize count is independently checked against returned ID-array length.",
+    "p95_floor_index uses sorted[floor(.95*(n-1))]; linear and nearest-rank alternatives are included explicitly."
+  ],
+  "audit_code_sha256": "8cc388c7b6a0270ab8ccecb8abeb390f05aeb803e55645084cc05af3abbc769c",
+  "metadata_pins": {
+    "child-launch.json": "8fbab50e7e4e08677705681dfee0a6e0471224f7fd7b7bfdb6dc412583cc3022",
+    "child-result.json": "f1448f0511a3f8c75550218cd8573c93aa5118b618fd0e0340615621c3c17a4f",
+    "service-before.json": "4d8ecf64900ef6514ad99a21e028f908d5e74e092d69cbc813f09c16de25656a",
+    "measure.py": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+    "PINS.json": "bae166fbab5a7d725605a90cd01de2bd06caa4b9d9eb0384fc39849adeb484b1",
+    "MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "runtime-wrapper.py": "bd75f832ed90aa9c1d874de3dc852a3df78230a9347324831b2969de45339f58",
+    "out/full/LENGTHS.json": "5e506cde80981b7f2d8f1386a79dbd0b1021269168518fe3f71a200f1ac146b9"
+  },
+  "private_HF_backup": {
+    "revision": "1ff6cd603cc62f13c542a4666b691a56e393c178",
+    "prefix": "experiments/goal096/2026-11-12/clean-dev-full-length-6b2afb7e3c5f",
+    "local_receipt_sha256": "514422a2e04a6611a1e43abed06c704fea1d9c02731bb6fba67c282b81c86626"
+  },
+  "observed_local_analysis_exit_code": 0,
+  "root_p95_values_match_floor_index_definition": true
+}
