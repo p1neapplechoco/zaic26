@@ -85,7 +85,7 @@ class Grounder:
                 single_ok = hit == 1 and len(_fold(name)) >= 4
                 if cov >= 0.75 and (hit >= 2 or single_ok):
                     best[name] = max(best.get(name, (0.0, 0, 0.0)), (cov, hit, score))
-        ranked = sorted(best.items(), key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2]))[
+        ranked = sorted(best.items(), key=lambda kv: (-kv[1][0], -kv[1][1], -kv[1][2], kv[0]))[
             :top_k
         ]
         return [

@@ -675,5 +675,5 @@ class EntityMatcher:
             )
             if score >= min_score:
                 results.append((self.names[i], round(score, 4)))
-        results.sort(key=lambda r: (-r[1], -len(r[0])))
+        results.sort(key=lambda r: (-r[1], -len(r[0]), r[0]))
         return results[:top_k]
