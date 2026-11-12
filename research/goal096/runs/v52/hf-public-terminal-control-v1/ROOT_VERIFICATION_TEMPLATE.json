@@ -1,0 +1,26 @@
+{
+  "schema": "v52-public-terminal-stage-v1",
+  "status": "NOT_READY_REQUIRES_ACTUAL_ROOT_VERIFIED_TERMINAL_AND_SCORE",
+  "verified_utc": null,
+  "actual_terminal_audit_executed": false,
+  "automatic_independent_aggregates_match": false,
+  "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+  "snapshot_id": null,
+  "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "checker_sha256": "54c94294463df4c220b9510c8e4927f6832679828f651382151490f4784141e2",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "inputs": {
+    "checkpoint_archive": {"bytes": null, "sha256": null},
+    "checkpoint_receipt": {"bytes": null, "sha256": null},
+    "terminal_provenance": {"bytes": null, "sha256": null},
+    "automatic_evaluation": {"bytes": null, "sha256": null},
+    "automatic_metrics": {"bytes": null, "sha256": null},
+    "independent_summary": {"bytes": null, "sha256": null},
+    "independent_full_score": {"bytes": null, "sha256": null}
+  },
+  "aggregate": null,
+  "prior_best_public_PA": 0.931,
+  "candidate_promoted": false
+}

@@ -1,0 +1,95 @@
+{
+  "schema": "v52-public-terminal-stage-v1",
+  "status": "PASS_root_terminal_and_independent_official_score",
+  "verified_utc": "2026-11-12T00:34:49.059221+00:00",
+  "actual_terminal_audit_executed": true,
+  "automatic_independent_aggregates_match": true,
+  "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+  "snapshot_id": "edb21d17434948f68f7476efbef4688f",
+  "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+  "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
+  "checker_sha256": "54c94294463df4c220b9510c8e4927f6832679828f651382151490f4784141e2",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "inputs": {
+    "checkpoint_archive": {
+      "bytes": 4304904,
+      "sha256": "9cf138b36d2131e5c57b05f8cb11b3169c899c5fd6bbd32f4e962a598741db35"
+    },
+    "checkpoint_receipt": {
+      "bytes": 555,
+      "sha256": "64b6193dba21b02a85804efc116f49131939d4c6ec4f46145d5c99a13fe6213d"
+    },
+    "terminal_provenance": {
+      "bytes": 4240,
+      "sha256": "6d6fb87c3e528610c83edef600385f8742cc49c2f49cc26d0e166df37d8e4bdd"
+    },
+    "automatic_evaluation": {
+      "bytes": 4912,
+      "sha256": "6766e85c1f139127e07c6c1feca12043cba942e8f968b2bd0c10b04b1ac9de68"
+    },
+    "automatic_metrics": {
+      "bytes": 7288,
+      "sha256": "13bcd952eac9ef18f9c2d7d2b4557c3392a0a9dc7afcc7ba8b0552bca61abdfc"
+    },
+    "independent_summary": {
+      "bytes": 5105,
+      "sha256": "91fae0642dd7e66105d3853a311baf2a4906c1b4b100a9983201311915f7d20b"
+    },
+    "independent_full_score": {
+      "bytes": 457087,
+      "sha256": "8361d25111a54309c91c1d3df5f26c458d3c6f50178c6838adcc85332a0c2b65"
+    }
+  },
+  "aggregate": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 19,
+    "abstain": 34,
+    "PA": 0.928
+  },
+  "prior_best_public_PA": 0.931,
+  "candidate_promoted": false,
+  "all": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 19,
+    "abstain": 34,
+    "PA": 0.928
+  },
+  "selected_best_public": {
+    "candidate": "V45",
+    "PA": 0.931
+  },
+  "goal_PA": 0.96,
+  "goal_achieved": false,
+  "point_delta_vs_prior_best": -3,
+  "scope": "all",
+  "expected_questions": 1000,
+  "maximum_records_per_question": 1,
+  "source_payload_files": 223,
+  "production_files": 59,
+  "prepared_files": 56,
+  "source_input_files": 96,
+  "separately_fixed_questions": 1,
+  "raw_inventory_files": 97,
+  "optimizer_updates": 0,
+  "new_QA_rows": 0,
+  "original_R0_rows": 238,
+  "submission_sha256": "969e799cef8f464ee98842042aa005e3656e6430e9ccc73eee9847058096092b",
+  "independent_summary_sha256": "91fae0642dd7e66105d3853a311baf2a4906c1b4b100a9983201311915f7d20b",
+  "comparison_limits": "Observed difference is not causal: source/intent configuration, timing and batching differ. Both runs used32 workers/server capacity48; no model weights updated.",
+  "serving_configuration_comparison": {
+    "V45_workers": 32,
+    "V52_workers": 32,
+    "V45_server_capacity": 48,
+    "V52_server_capacity": 48,
+    "worker_count_differs": false
+  },
+  "receipt_revision": 2,
+  "corrects_prior_receipt": {
+    "sha256": "19d1f16a5a417f2b74f73b7334fe5a1191d6ba321bd57c9ffbd687115d04139c",
+    "issue": "Prior comparison note incorrectly included worker load among differing settings; both runs used32 workers/capacity48. Counts, source pins, scoring and selection unchanged.",
+    "prior_preserved_in_private_terminal_bundle": "fbcb96922fe95f1fce6358615889aa6af9716644"
+  }
+}

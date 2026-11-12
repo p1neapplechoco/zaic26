@@ -1,0 +1,1657 @@
+{
+  "scope": "manual classification of sealed residual traces; not production detectors or new answers",
+  "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+  "all": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 19,
+    "abstain": 34,
+    "PA": 0.928
+  },
+  "residual_questions": 53,
+  "wrong_primary_counts": {
+    "measure_or_operation": 6,
+    "output_shape_or_order": 2,
+    "unit_cohort_omitted": 1,
+    "month_omitted": 1,
+    "required_reason_qualifier_dropped": 1,
+    "display_label_discrepancy": 5,
+    "identity_scope_discrepancy_unreplayed": 3
+  },
+  "abstain_primary_counts": {
+    "source_unanswerable_not_certified": 11,
+    "literal_or_job_scope_resolution": 10,
+    "temporal_or_ordered_month_interpretation": 3,
+    "quantity_unit_semantics": 1,
+    "group_count_or_threshold": 3,
+    "ordered_bucket_output": 1,
+    "share_population_scope": 1,
+    "debt_scope_filter_or_required_period": 2,
+    "price_window_boundary_and_quorum": 1,
+    "planner_cutoff_only_in_other_samples": 1
+  },
+  "abstain_reference_types": {
+    "number": 15,
+    "percent": 6,
+    "unanswerable": 11,
+    "list": 2
+  },
+  "wrong_with_correct_saved_sample": 0,
+  "abstain_with_one_correct_saved_sample": [
+    {
+      "id": "q_1a312c2f71ac",
+      "sample_scores": [
+        1,
+        -1,
+        0
+      ],
+      "correct_sample_indices": [
+        0
+      ]
+    },
+    {
+      "id": "q_4d20e306e0bc",
+      "sample_scores": [
+        0,
+        1,
+        -1
+      ],
+      "correct_sample_indices": [
+        1
+      ]
+    },
+    {
+      "id": "q_4f77d67fdf9c",
+      "sample_scores": [
+        -1,
+        1,
+        -1
+      ],
+      "correct_sample_indices": [
+        1
+      ]
+    },
+    {
+      "id": "q_7ab1e13137e3",
+      "sample_scores": [
+        1,
+        -1,
+        -1
+      ],
+      "correct_sample_indices": [
+        0
+      ]
+    },
+    {
+      "id": "q_7d236c308111",
+      "sample_scores": [
+        1,
+        0,
+        -1
+      ],
+      "correct_sample_indices": [
+        0
+      ]
+    },
+    {
+      "id": "q_9eddae22a244",
+      "sample_scores": [
+        1,
+        0,
+        0
+      ],
+      "correct_sample_indices": [
+        0
+      ]
+    },
+    {
+      "id": "q_b01bee67cde2",
+      "sample_scores": [
+        0,
+        1,
+        0
+      ],
+      "correct_sample_indices": [
+        1
+      ]
+    },
+    {
+      "id": "q_b33016c0dd71",
+      "sample_scores": [
+        1,
+        0,
+        0
+      ],
+      "correct_sample_indices": [
+        0
+      ]
+    }
+  ],
+  "ordinary_vote_decisions_reproduced": 52,
+  "wrong_direct_source_plan_cases": 1,
+  "residual_advice_exposure": {
+    "wrong_exposed": 18,
+    "wrong_not_exposed": 1,
+    "abstain_exposed": 22,
+    "abstain_not_exposed": 12
+  },
+  "residual_cutoff_questions": [
+    {
+      "id": "q_014cdcc1da6e",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_052834325528",
+      "decision": "abstain",
+      "planner_cutoffs": 2
+    },
+    {
+      "id": "q_1a312c2f71ac",
+      "decision": "abstain",
+      "planner_cutoffs": 3
+    },
+    {
+      "id": "q_32733a8ce625",
+      "decision": "wrong",
+      "planner_cutoffs": 2
+    },
+    {
+      "id": "q_35b891c4eebe",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_3b20bc6d6427",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_4d20e306e0bc",
+      "decision": "abstain",
+      "planner_cutoffs": 3
+    },
+    {
+      "id": "q_62010007db00",
+      "decision": "abstain",
+      "planner_cutoffs": 3
+    },
+    {
+      "id": "q_78f694893432",
+      "decision": "wrong",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_7ab1e13137e3",
+      "decision": "abstain",
+      "planner_cutoffs": 2
+    },
+    {
+      "id": "q_7d236c308111",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_9eddae22a244",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_b01bee67cde2",
+      "decision": "abstain",
+      "planner_cutoffs": 3
+    },
+    {
+      "id": "q_b33016c0dd71",
+      "decision": "abstain",
+      "planner_cutoffs": 7
+    },
+    {
+      "id": "q_e2e4e0639619",
+      "decision": "abstain",
+      "planner_cutoffs": 1
+    },
+    {
+      "id": "q_f963e5fc774c",
+      "decision": "abstain",
+      "planner_cutoffs": 2
+    }
+  ],
+  "residual_planner_cutoffs": 34,
+  "saved_values_checks": {
+    "unrequested_item_table_sum_equals_scalar_reference": true,
+    "debt_bucket_values_in_requested_order_equal_list_reference": true
+  },
+  "cases": [
+    {
+      "id": "q_014cdcc1da6e",
+      "business_id": "dev_007",
+      "decision": "abstain",
+      "primary_mechanism": "temporal_or_ordered_month_interpretation",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        0,
+        -1,
+        0
+      ],
+      "sample_statuses": [
+        "intent_conflict",
+        "answered",
+        "intent_conflict"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_052834325528",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "temporal_or_ordered_month_interpretation",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "failed",
+        "failed"
+      ],
+      "planner_cutoffs": 2,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_0a9819711554",
+      "business_id": "dev_006",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "list",
+      "prediction_type": "list",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_1a312c2f71ac",
+      "business_id": "dev_004",
+      "decision": "abstain",
+      "primary_mechanism": "price_window_boundary_and_quorum",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        1,
+        -1,
+        0
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered",
+        "failed"
+      ],
+      "planner_cutoffs": 3,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "operation": "pct_change",
+        "period": {
+          "period": {
+            "kind": "last_n_days",
+            "n": 30
+          },
+          "vs": {
+            "kind": "last_n_days",
+            "n": 30
+          }
+        }
+      }
+    },
+    {
+      "id": "q_1bd68f25b288",
+      "business_id": "dev_005",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "failed",
+        "failed"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "order_time",
+          "decision": "unknown",
+          "reason": "raw_order_date_may_include_clock_values"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "grouping": "hour",
+        "measure": "order_count",
+        "period": {
+          "period": {
+            "kind": "all"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_1d7f8fb3a5df",
+      "business_id": "dev_013",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue",
+        "period": {
+          "period": {
+            "kind": "month",
+            "month": 8
+          },
+          "vs": {
+            "kind": "year",
+            "year": 2025
+          }
+        }
+      }
+    },
+    {
+      "id": "q_29efb04a938b",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "customer_gender",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_32733a8ce625",
+      "business_id": "dev_012",
+      "decision": "wrong",
+      "primary_mechanism": "identity_scope_discrepancy_unreplayed",
+      "reference_type": "string",
+      "prediction_type": "string",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 2,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_35b891c4eebe",
+      "business_id": "dev_012",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "failed",
+        "failed"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [
+        {
+          "fact": "staff_rating",
+          "decision": "unknown",
+          "reason": "documented_fact_or_mixed_content"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_393d0d4ee0e2",
+      "business_id": "dev_007",
+      "decision": "abstain",
+      "primary_mechanism": "quantity_unit_semantics",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        0,
+        -1,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "answered",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "period": {
+          "period": {
+            "kind": "yesterday"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_3b20bc6d6427",
+      "business_id": "dev_001",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "failed"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "period": {
+          "period": {
+            "from": "2025-09-01",
+            "kind": "range",
+            "to": "2025-10-01"
+          },
+          "vs": {
+            "from": "2025-08-01",
+            "kind": "range",
+            "to": "2025-09-01"
+          }
+        }
+      }
+    },
+    {
+      "id": "q_408c2137f088",
+      "business_id": "dev_014",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "gross_profit"
+      }
+    },
+    {
+      "id": "q_4d20e306e0bc",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "group_count_or_threshold",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        0,
+        1,
+        -1
+      ],
+      "sample_statuses": [
+        "failed",
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 3,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "stock",
+        "operation": "threshold",
+        "output": {
+          "output": "count",
+          "type": "number"
+        }
+      }
+    },
+    {
+      "id": "q_4e280a1755de",
+      "business_id": "dev_012",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "order_count"
+      }
+    },
+    {
+      "id": "q_4f77d67fdf9c",
+      "business_id": "dev_001",
+      "decision": "abstain",
+      "primary_mechanism": "group_count_or_threshold",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        -1,
+        1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_5160c511711f",
+      "business_id": "dev_008",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_56ffb6b638d7",
+      "business_id": "dev_008",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "period": {
+          "period": {
+            "from": "2026-04-15",
+            "kind": "range",
+            "to": "2026-05-14"
+          },
+          "vs": {
+            "from": "2026-03-16",
+            "kind": "range",
+            "to": "2026-04-14"
+          }
+        }
+      }
+    },
+    {
+      "id": "q_575157e63e1c",
+      "business_id": "dev_007",
+      "decision": "wrong",
+      "primary_mechanism": "display_label_discrepancy",
+      "reference_type": "list",
+      "prediction_type": "list",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_5971d8343cc7",
+      "business_id": "dev_008",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_59b28582f30e",
+      "business_id": "dev_003",
+      "decision": "wrong",
+      "primary_mechanism": "output_shape_or_order",
+      "reference_type": "list",
+      "prediction_type": "table",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "item_group",
+          "decision": "present",
+          "reason": "recorded_field_overrides_absence_claim"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "debt_left",
+        "period": {
+          "period": {
+            "date": "2025-07-06",
+            "kind": "until"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_60022421ae73",
+      "business_id": "dev_006",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "stock"
+      }
+    },
+    {
+      "id": "q_611bf24dd2f9",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "supplier_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_62010007db00",
+      "business_id": "dev_003",
+      "decision": "abstain",
+      "primary_mechanism": "temporal_or_ordered_month_interpretation",
+      "reference_type": "list",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "intent_conflict",
+        "failed"
+      ],
+      "planner_cutoffs": 3,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_67412073e116",
+      "business_id": "dev_008",
+      "decision": "wrong",
+      "primary_mechanism": "display_label_discrepancy",
+      "reference_type": "table",
+      "prediction_type": "table",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "debt_left",
+        "period": {
+          "period": {
+            "date": "2026-07-22",
+            "kind": "until"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_693e2a329c10",
+      "business_id": "dev_008",
+      "decision": "wrong",
+      "primary_mechanism": "display_label_discrepancy",
+      "reference_type": "list",
+      "prediction_type": "list",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "customer_pays",
+        "period": {
+          "period": {
+            "kind": "last_week"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_6e929cf36203",
+      "business_id": "dev_003",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "customer_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_77264ae59960",
+      "business_id": "dev_003",
+      "decision": "abstain",
+      "primary_mechanism": "debt_scope_filter_or_required_period",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_78f694893432",
+      "business_id": "dev_013",
+      "decision": "wrong",
+      "primary_mechanism": "output_shape_or_order",
+      "reference_type": "number",
+      "prediction_type": "table",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "grouping": "item",
+        "measure": "qty"
+      }
+    },
+    {
+      "id": "q_7ab1e13137e3",
+      "business_id": "dev_003",
+      "decision": "abstain",
+      "primary_mechanism": "ordered_bucket_output",
+      "reference_type": "list",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        1,
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 2,
+      "source_certificates": [
+        {
+          "fact": "item_group",
+          "decision": "present",
+          "reason": "recorded_field_overrides_absence_claim"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "grouping": "debt_age_bucket",
+        "measure": "debt_left",
+        "period": {
+          "period": {
+            "date": "2026-06-17",
+            "kind": "until"
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_7c6452fd1c4b",
+      "business_id": "dev_014",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "customer_address",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "grouping": "customer",
+        "measure": "customer_count"
+      }
+    },
+    {
+      "id": "q_7d236c308111",
+      "business_id": "dev_013",
+      "decision": "abstain",
+      "primary_mechanism": "share_population_scope",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        1,
+        0,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "failed",
+        "answered"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "operation": "share"
+      }
+    },
+    {
+      "id": "q_7de8d58e315c",
+      "business_id": "dev_012",
+      "decision": "wrong",
+      "primary_mechanism": "identity_scope_discrepancy_unreplayed",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "order_count"
+      }
+    },
+    {
+      "id": "q_9eddae22a244",
+      "business_id": "dev_004",
+      "decision": "abstain",
+      "primary_mechanism": "debt_scope_filter_or_required_period",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        1,
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "answered",
+        "unsupported",
+        "failed"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "order_count",
+        "operation": "threshold",
+        "output": {
+          "output": "scalar",
+          "type": "number"
+        }
+      }
+    },
+    {
+      "id": "q_9ee4a6de0ca1",
+      "business_id": "dev_011",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_a897b21c864d",
+      "business_id": "dev_003",
+      "decision": "wrong",
+      "primary_mechanism": "required_reason_qualifier_dropped",
+      "reference_type": "unanswerable",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "return_reason",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "order_count"
+      }
+    },
+    {
+      "id": "q_b01bee67cde2",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "group_count_or_threshold",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        0,
+        1,
+        0
+      ],
+      "sample_statuses": [
+        "intent_conflict",
+        "answered",
+        "intent_conflict"
+      ],
+      "planner_cutoffs": 3,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "stock",
+        "operation": "threshold"
+      }
+    },
+    {
+      "id": "q_b0bffe2031c5",
+      "business_id": "dev_008",
+      "decision": "wrong",
+      "primary_mechanism": "display_label_discrepancy",
+      "reference_type": "string",
+      "prediction_type": "string",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "order_count"
+      }
+    },
+    {
+      "id": "q_b33016c0dd71",
+      "business_id": "dev_014",
+      "decision": "abstain",
+      "primary_mechanism": "planner_cutoff_only_in_other_samples",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "no_agreement",
+      "sample_scores": [
+        1,
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "answered",
+        "failed",
+        "failed"
+      ],
+      "planner_cutoffs": 7,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "debt_left",
+        "operation": "aggregate",
+        "output": {
+          "output": "scalar",
+          "type": "number"
+        }
+      }
+    },
+    {
+      "id": "q_b38db1ef2bcc",
+      "business_id": "dev_008",
+      "decision": "wrong",
+      "primary_mechanism": "display_label_discrepancy",
+      "reference_type": "string",
+      "prediction_type": "string",
+      "final_reason": "source_plan",
+      "sample_scores": [],
+      "sample_statuses": [],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_b4171cc74531",
+      "business_id": "dev_003",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "import_qty"
+      }
+    },
+    {
+      "id": "q_b5e65648c9dc",
+      "business_id": "dev_003",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "cancellation_reason",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_b6d750b9ba50",
+      "business_id": "dev_012",
+      "decision": "wrong",
+      "primary_mechanism": "identity_scope_discrepancy_unreplayed",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "plate_count"
+      }
+    },
+    {
+      "id": "q_c38425d8aec8",
+      "business_id": "dev_012",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "period": {
+          "period": {
+            "kind": "month",
+            "month": 8
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_ce16270f4c20",
+      "business_id": "dev_003",
+      "decision": "wrong",
+      "primary_mechanism": "unit_cohort_omitted",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "period": {
+          "period": {
+            "kind": "last_n_days",
+            "n": 30
+          },
+          "vs": "previous"
+        }
+      }
+    },
+    {
+      "id": "q_cfa36137a14a",
+      "business_id": "dev_006",
+      "decision": "wrong",
+      "primary_mechanism": "month_omitted",
+      "reference_type": "percent",
+      "prediction_type": "percent",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "customer_group",
+          "decision": "present",
+          "reason": "recorded_field_overrides_absence_claim"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "period": {
+          "period": {
+            "kind": "all"
+          },
+          "vs": {
+            "kind": "all"
+          }
+        }
+      }
+    },
+    {
+      "id": "q_d27e2e7a44a6",
+      "business_id": "dev_010",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_d76d6563e547",
+      "business_id": "dev_006",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_dbb9f4aff4c3",
+      "business_id": "dev_013",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "voucher_total"
+      }
+    },
+    {
+      "id": "q_e2e4e0639619",
+      "business_id": "dev_007",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "failed"
+      ],
+      "planner_cutoffs": 1,
+      "source_certificates": [
+        {
+          "fact": "item_rating",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    },
+    {
+      "id": "q_f3a93a869037",
+      "business_id": "dev_012",
+      "decision": "wrong",
+      "primary_mechanism": "measure_or_operation",
+      "reference_type": "number",
+      "prediction_type": "number",
+      "final_reason": "agree",
+      "sample_scores": [
+        -1,
+        -1
+      ],
+      "sample_statuses": [
+        "answered",
+        "answered"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "commission"
+      }
+    },
+    {
+      "id": "q_f963e5fc774c",
+      "business_id": "dev_004",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "percent",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 2,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "qty",
+        "period": {
+          "period": {
+            "from": "2025-06-22",
+            "kind": "range",
+            "to": "2025-07-06"
+          },
+          "vs": {
+            "from": "2025-06-08",
+            "kind": "range",
+            "to": "2025-06-21"
+          }
+        }
+      }
+    },
+    {
+      "id": "q_f9c2f8a2a73e",
+      "business_id": "dev_008",
+      "decision": "abstain",
+      "primary_mechanism": "literal_or_job_scope_resolution",
+      "reference_type": "number",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [],
+      "advice_exposed_to_all_planner_samples": true,
+      "advice_field_values": {
+        "measure": "revenue"
+      }
+    },
+    {
+      "id": "q_fa1084dc1d3f",
+      "business_id": "dev_006",
+      "decision": "abstain",
+      "primary_mechanism": "source_unanswerable_not_certified",
+      "reference_type": "unanswerable",
+      "prediction_type": null,
+      "final_reason": "all_failed",
+      "sample_scores": [
+        0,
+        0
+      ],
+      "sample_statuses": [
+        "unsupported",
+        "unsupported"
+      ],
+      "planner_cutoffs": 0,
+      "source_certificates": [
+        {
+          "fact": "medical_suitability",
+          "decision": "unknown",
+          "reason": "opaque_or_free_text_columns"
+        }
+      ],
+      "advice_exposed_to_all_planner_samples": false,
+      "advice_field_values": {}
+    }
+  ],
+  "limitations": [
+    "No raw-source arithmetic, catalog lookup or native execution performed.",
+    "Three identity/scope numeric discrepancies remain un-replayed; not proof of a specific source merge.",
+    "Display discrepancies may involve accepted aliases unavailable in the local reference; grader unchanged.",
+    "Exactly quoted model interpretations are hypotheses, not semantic proof. Model-advice causality was not tested.",
+    "Correct saved minorities do not justify lowering the ordinary quorum."
+  ]
+}

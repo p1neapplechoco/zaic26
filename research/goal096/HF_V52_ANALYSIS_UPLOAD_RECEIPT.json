@@ -1,0 +1,116 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "479546b8a5b64637fbde61247982c43d716a0b9d",
+  "prefix": "experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/479546b8a5b64637fbde61247982c43d716a0b9d/experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/479546b8a5b64637fbde61247982c43d716a0b9d",
+  "files": {
+    "README.md": {
+      "bytes": 1437,
+      "sha256": "d1dea9667674914948f3ea26c3d122791b7a966d21e907cfd7e1868a901ff30b"
+    },
+    "analysis/V52_PUBLIC_EVALUATION.md": {
+      "bytes": 6085,
+      "sha256": "ca16377d02e029027f60201bd2fb482c1d1b2027f45b33c917e35c0b94a2b98a"
+    },
+    "facts/independent-official-summary.json": {
+      "bytes": 5105,
+      "sha256": "91fae0642dd7e66105d3853a311baf2a4906c1b4b100a9983201311915f7d20b"
+    },
+    "facts/root-verification-revision2.json": {
+      "bytes": 3588,
+      "sha256": "323e8882dbf28f5d0ccb3e227aa71c0db54fa3d06f3f15ac34692f8beb4c7718"
+    },
+    "lineage/HF_V52_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json": {
+      "bytes": 7338,
+      "sha256": "14011bfdccad79b006f89929433b452e37628205a0f5a7a8df14274c008671a5"
+    },
+    "public-comparison/COMPARISON.json": {
+      "bytes": 27348,
+      "sha256": "fcd1a4a0ad6ecbd3b3a01899373f4f6c476c2fbdd7a0b142804d6efb825f1733"
+    },
+    "public-comparison/REPORT.md": {
+      "bytes": 3301,
+      "sha256": "57938c36e07744cb2ac31a59f030681920d46c9f48f4d47a82944c4e78c3eeb8"
+    },
+    "public-comparison/VERIFICATION.json": {
+      "bytes": 4104,
+      "sha256": "5e2894c534116568d3d8b4b080dd0b3917aebf899caab1387b1bbb2d3a324b05"
+    },
+    "public-comparison/compare_scores.py": {
+      "bytes": 22069,
+      "sha256": "5932f21749d636c08582ed2ad32577de2147d2ead8b78281b50fc7c8fbd8e961"
+    },
+    "public-residual/CASES.private.tar.xz": {
+      "bytes": 113124,
+      "sha256": "df9719be6c59a6ce45bb61b6718a0f232f37608ccfacc0ab11233c23710bd89c"
+    },
+    "public-residual/MECHANISMS.json": {
+      "bytes": 40718,
+      "sha256": "c43eda7730b25ee4178f9b80560271429bc5ee019293b82e57d9e2dc5371c8c4"
+    },
+    "public-residual/REPORT.md": {
+      "bytes": 7125,
+      "sha256": "481fd98b2c75358d43e15323589f06874bf3c05664a5e0600f05b5e2a6f040c5"
+    },
+    "public-residual/VERIFICATION.json": {
+      "bytes": 3687,
+      "sha256": "b2fec0ab9b0a7ed210ecb9a1915729e48c164ecf80cb2410cc733e5ef5c3b2e5"
+    },
+    "public-residual/audit.py": {
+      "bytes": 11929,
+      "sha256": "8e78625a14e6090feb8e109adb1f28cb4dac16a7aed3995c179b23e345b931e0"
+    },
+    "public-telemetry/COST_COMPARISON.json": {
+      "bytes": 1689,
+      "sha256": "a0fee8a0f81309228bad963fb7f10fdf8e56d4dd5ca27bf08440f1094f915a43"
+    },
+    "public-telemetry/TELEMETRY.json": {
+      "bytes": 37563,
+      "sha256": "1545a1ab08a126e10b2abb44bb5086b1f060334c66d41e0ab92c9c1d52126e7d"
+    },
+    "public-telemetry/VERIFICATION.json": {
+      "bytes": 1920,
+      "sha256": "8c153dbf4e1c4d00cc2fb441bd5a9ff9327c060dd845f20d1d0c02f5d4a6c89e"
+    },
+    "public-telemetry/aggregate.py": {
+      "bytes": 15565,
+      "sha256": "1de4a837cb35eb38257f7a6409686dbcef3a18c9614da3056be88f34f800c618"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2824,
+      "sha256": "7776078ffd1efe8805d6771c5996293eaf0cdc7eeaf762c531522d10540a5e19"
+    }
+  },
+  "file_count": 19,
+  "bytes": 316519,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "full1000_verified_PA0.928_unselected_analysis_addendum",
+  "verified_results": {
+    "all": {
+      "n": 1000,
+      "correct": 947,
+      "wrong": 19,
+      "abstain": 34,
+      "PA": 0.928
+    },
+    "prior_best_PA": 0.931,
+    "V52_promoted": false,
+    "goal_achieved": false,
+    "improved_cases": 11,
+    "regressed_cases": 14,
+    "signed_point_delta": -3,
+    "advice_exposed_questions": 692,
+    "workers_both": 32,
+    "server_capacity_both": 48,
+    "receipt_revision": 2,
+    "optimizer_updates": 0,
+    "new_QA_rows": 0
+  },
+  "completed_utc": "2026-11-12T01:14:00.535794+00:00"
+}

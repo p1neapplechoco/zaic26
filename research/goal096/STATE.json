@@ -10,53 +10,53 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish frozen V52 full public1000; verify source and complete attempt ledger before independent unchanged official scoring; retain V45 selection until complete result.",
+  "next_evaluation": "Review two generic source fixes on exactV45 baseline (numeric span ownership and required reason dependency), then freeze/test a combined candidate before new accuracy claims; keep V45.931 selected. DEV24 bank tools are prepared but inference is gated.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V52_full_public1000_running_V45_selected0.931",
-  "updated_utc": "2026-11-11T23:56:23.935314+00:00",
+  "status": "V52_full_public0.928_verified_unselected_V45_best0.931",
+  "updated_utc": "2026-11-12T01:18:36.711553+00:00",
   "latest_verified_evaluation_checkpoint": {
-    "status": "checkpoint_verified",
+    "status": "terminal_backup_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
-    "completed_cases": 537,
+    "completed_cases": 1000,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "snapshot_id": "cb53b290c0f14504b4523a3f7eff018e",
-    "terminal_complete": false,
-    "process_exited": false,
-    "archive_sha256": "0fc3f8b850c0c8da544d33f0c2d7e1594169080138a084b34032552d25470eb2",
-    "archive_bytes": 2281464,
-    "verified_unix": 1794441367.2953126,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/cb53b290c0f14504b4523a3f7eff018e",
+    "snapshot_id": "edb21d17434948f68f7476efbef4688f",
+    "terminal_complete": true,
+    "process_exited": true,
+    "archive_sha256": "9cf138b36d2131e5c57b05f8cb11b3169c899c5fd6bbd32f4e962a598741db35",
+    "archive_bytes": 4304904,
+    "verified_unix": 1794443515.6994112,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/edb21d17434948f68f7476efbef4688f",
     "pruned_extract_ids": [
-      "89b21e56ea9b454ea5ccc2e963144799"
+      "78d9f7d339f14d398522e02da615891b"
     ],
-    "updated_unix": 1794441367.3150032
+    "updated_unix": 1794443515.7867117
   },
   "hf_checkpoint": {
-    "revision": "0fc131c598685f4979833a4c02cd5c533f9b921b",
-    "prefix": "experiments/goal096/2026-11-11/v52-public-live-b969d77468c8",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0fc131c598685f4979833a4c02cd5c533f9b921b/experiments/goal096/2026-11-11/v52-public-live-b969d77468c8",
-    "file_count": 42,
-    "bytes": 1834675,
-    "completed_utc": "2026-11-11T23:55:20.775136+00:00"
+    "revision": "479546b8a5b64637fbde61247982c43d716a0b9d",
+    "prefix": "experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/479546b8a5b64637fbde61247982c43d716a0b9d/experiments/goal096/2026-11-12/v52-public-analysis-7776078ffd1e",
+    "file_count": 19,
+    "bytes": 316519,
+    "completed_utc": "2026-11-12T01:14:00.535794+00:00"
   },
   "automatic_backup": {
-    "status": "checkpoint_verified",
+    "status": "terminal_backup_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
-    "completed_cases": 537,
+    "completed_cases": 1000,
     "total_cases": 1000,
     "consecutive_failures": 0,
-    "snapshot_id": "cb53b290c0f14504b4523a3f7eff018e",
-    "terminal_complete": false,
-    "process_exited": false,
-    "archive_sha256": "0fc3f8b850c0c8da544d33f0c2d7e1594169080138a084b34032552d25470eb2",
-    "archive_bytes": 2281464,
-    "verified_unix": 1794441367.2953126,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/cb53b290c0f14504b4523a3f7eff018e",
+    "snapshot_id": "edb21d17434948f68f7476efbef4688f",
+    "terminal_complete": true,
+    "process_exited": true,
+    "archive_sha256": "9cf138b36d2131e5c57b05f8cb11b3169c899c5fd6bbd32f4e962a598741db35",
+    "archive_bytes": 4304904,
+    "verified_unix": 1794443515.6994112,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/edb21d17434948f68f7476efbef4688f",
     "pruned_extract_ids": [
-      "89b21e56ea9b454ea5ccc2e963144799"
+      "78d9f7d339f14d398522e02da615891b"
     ],
-    "updated_unix": 1794441367.3150032
+    "updated_unix": 1794443515.7867117
   },
   "candidate": {
     "candidate": "V45",
@@ -1033,7 +1033,7 @@
     "total_generation_call_count": "see pinned terminal checkpoint telemetry"
   },
   "V52_candidate": {
-    "status": "full_public_inference_running_unpromoted",
+    "status": "full_public_verified_unselected",
     "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
     "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290",
     "archive_sha256": "2b01c58e3330dd8d8db70d9cfee2b71f056f649f99bb52473f4bd0cef902e916",
@@ -1152,13 +1152,69 @@
       "start_ticks": 3745098,
       "started_utc": "2026-11-11T23:27:47.064002+00:00",
       "expected_questions": 1000,
-      "PA": null,
-      "independent_score_pending": true,
+      "PA": 0.928,
+      "independent_score_pending": false,
       "prepared_reuse_proof_sha256": "2d7aeefa073b87e93cd52bb7a15056215b9dc884b2e0d91dfdef57700179b580",
       "HF_live_receipt": "research/goal096/HF_V52_PUBLIC_LIVE_UPLOAD_RECEIPT.json",
       "terminal_verifier_sha256": "54c94294463df4c220b9510c8e4927f6832679828f651382151490f4784141e2",
-      "terminal_verifier_controls": 40
+      "terminal_verifier_controls": 40,
+      "all": {
+        "n": 1000,
+        "correct": 947,
+        "wrong": 19,
+        "abstain": 34,
+        "PA": 0.928
+      },
+      "independent_summary_sha256": "91fae0642dd7e66105d3853a311baf2a4906c1b4b100a9983201311915f7d20b",
+      "submission_sha256": "969e799cef8f464ee98842042aa005e3656e6430e9ccc73eee9847058096092b",
+      "selected_as_best": false,
+      "goal_achieved": false,
+      "HF_terminal_receipt": "research/goal096/HF_V52_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json",
+      "root_verification": "research/goal096/V52_PUBLIC_VERIFICATION.json"
     },
     "HF_receipt": "research/goal096/HF_V52_DEV88_UPLOAD_RECEIPT.json"
+  },
+  "V52_result": {
+    "run_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "all": {
+      "n": 1000,
+      "correct": 947,
+      "wrong": 19,
+      "abstain": 34,
+      "PA": 0.928
+    },
+    "selected_as_best": false,
+    "goal_achieved": false,
+    "submission_sha256": "969e799cef8f464ee98842042aa005e3656e6430e9ccc73eee9847058096092b",
+    "point_delta_vs_V45": -3,
+    "source_freeze_sha256": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+    "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290"
+  },
+  "V53_work": {
+    "status": "isolated_source_fixes_under_review_no_native_evaluation",
+    "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "baseline_commit": "c2358eaa96d39c7723acf6dcb74417d764030196",
+    "numeric_spans": {
+      "commit": "eaed0bd3990d632dade0c8eaaf5029b0015538e5",
+      "branch": "work/goal096-v53-numeric-spans",
+      "focused_passed": 365,
+      "unpromoted": true
+    },
+    "qualifier_dependencies": {
+      "branch": "work/goal096-v53-qualifier-dependencies",
+      "status": "review_followup_in_progress",
+      "unpromoted": true
+    },
+    "DEV24": {
+      "questions_sha256": "346cba6313e55dee6c97ea148a9461eb0ee613731b3dc12d9ae8a2a1e11a97ae",
+      "bank_tools_sha256": "68a4a5e0315c63a1391bcb2e12cf201885043609b980d05ff4924dae5d33a9c1",
+      "focused_controls_passed": 57,
+      "native_preflight": false,
+      "model_calls": 0,
+      "critic_schema_review_pending": true
+    },
+    "new_public_PA_measured": false,
+    "optimizer_updates": 0,
+    "new_QA_rows": 0
   }
 }

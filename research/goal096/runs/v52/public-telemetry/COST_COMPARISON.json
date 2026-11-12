@@ -1,0 +1,50 @@
+{
+  "scope": "observed_historical_complete_public_runs_not_causal_benchmark",
+  "n": 1000,
+  "V45": {
+    "calls": 2140,
+    "cutoffs": 92,
+    "prompt_tokens": 26757635,
+    "completion_tokens": 1878512,
+    "reasoning_tokens_included_in_completion": 1770500,
+    "missing_completion_token_counts": 0,
+    "intent_rejections": 34,
+    "scope_rejections": 10,
+    "wall_s_this_invocation": 2891.133
+  },
+  "V52": {
+    "calls": 3093,
+    "cutoffs": 76,
+    "prompt_tokens": 31410511,
+    "completion_tokens": 1935410,
+    "reasoning_tokens_included_in_completion": 1718649,
+    "missing_completion_token_counts": 0,
+    "intent_rejections": 33,
+    "scope_rejections": 7,
+    "wall_s_this_invocation": 3797.699
+  },
+  "input_pins": {
+    "research/goal096/runs/v45/full-public-v45/metrics.json": {
+      "bytes": 7218,
+      "sha256": "dec3638343d14872b0afaf369ff7358c80ac60d6bc22ae2ff583fd577414b6fb"
+    },
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/metrics.json": {
+      "bytes": 7288,
+      "sha256": "13bcd952eac9ef18f9c2d7d2b4557c3392a0a9dc7afcc7ba8b0552bca61abdfc"
+    }
+  },
+  "differences": {
+    "calls": 953,
+    "cutoffs": -16,
+    "prompt_tokens": 4652876,
+    "completion_tokens": 56898,
+    "reasoning_tokens_included_in_completion": -51851,
+    "missing_completion_token_counts": 0,
+    "intent_rejections": -1,
+    "scope_rejections": -3,
+    "wall_s_this_invocation": 906.5660000000003
+  },
+  "same_workers": true,
+  "same_server_capacity": true,
+  "limitations": "Source/intent configuration, timing and batching differ; counter differences are descriptive. Reasoning is already included in completion and is never added again."
+}

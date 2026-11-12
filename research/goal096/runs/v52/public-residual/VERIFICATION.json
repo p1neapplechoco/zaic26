@@ -1,0 +1,49 @@
+{
+  "status": "PASS_offline_trace_audit",
+  "input_pins": {
+    "research/goal096/runs/v52/public-terminal-review/v2/terminal-provenance.json": "6d6fb87c3e528610c83edef600385f8742cc49c2f49cc26d0e166df37d8e4bdd",
+    "research/goal096/runs/v52/public-terminal-review/v2/independent-official-score.json": "8361d25111a54309c91c1d3df5f26c458d3c6f50178c6838adcc85332a0c2b65",
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/records.jsonl": "01e99181a2d82391ef8c761599d930d0185334b55d15b6f88e68711ad3d41c92",
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/records.run.json": "0a2a02dc02471d382e7203aa213aadaed1a41d024e8588de7ef5ba00d898fb10",
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/metrics.json": "13bcd952eac9ef18f9c2d7d2b4557c3392a0a9dc7afcc7ba8b0552bca61abdfc",
+    "research/goal096/runs/v52/public-terminal-review/v2/verified-terminal-files/source-freeze.json": "190732797ed6a6a6861dde4c443c23b11f61ad4e1e884f3ebbb4996795243df2",
+    "research/goal096/candidate-v52-test-fixed/src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "research/goal096/candidate-v52-test-fixed/src/plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4",
+    "research/goal096/candidate-v52-test-fixed/src/plan/schema.py": "4bc25983e61e4e29ecf0f52bcc4cc2732455e0e7168df648bd901124b2ee63b5",
+    "research/goal096/candidate-v52-test-fixed/src/plan/pipeline.py": "c65c3d0a18eccc5e69bccd76671453566686785c4dec7d908f9a3aa53822483f",
+    "research/goal096/candidate-v52-test-fixed/src/plan/semantic.py": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "research/goal096/candidate-v52-test-fixed/src/plan/source_facts.py": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+    "research/goal096/candidate-v52-test-fixed/src/plan/model_intent.py": "fdb05d2fc67ae8cfda35216050c5cc39ae32974cfc29c77f5c62b0fd27c70c98"
+  },
+  "residuals": 53,
+  "wrong": 19,
+  "abstain": 34,
+  "read_boundaries_this_reproduction": {
+    "independent_full_score_details_decoded": 1000,
+    "reference_answer_contents_inspected": 53,
+    "canonical_record_lines_read_opaque_or_selected": 1000,
+    "canonical_record_bodies_decoded": 53,
+    "official_question_lines_read_opaque_or_selected": 1000,
+    "official_question_bodies_decoded": 53,
+    "nonresidual_inference_bodies_decoded": 0,
+    "separate_original_owner_reference_opened": false
+  },
+  "exploratory_session_read_boundary": {
+    "official_question_JSON_rows_decoded_in_first_assembly": 1000,
+    "unique_question_contents_semantically_inspected": 53,
+    "unique_inference_record_bodies_decoded": 53,
+    "full_independent_score_details_decoded": 1000,
+    "unique_reference_answer_contents_inspected": 53,
+    "note": "Subsequent compact views re-read the same53 residuals. The final reproducible audit decodes only53 selected official question bodies; the initial exploratory assembler parsed all1000 question rows."
+  },
+  "source_files_rechecked": 7,
+  "vote_replays": 52,
+  "correct_saved_minority_questions": 8,
+  "manual_primary_classification_covers_exact_residual_ids": true,
+  "source_metric_production_files_changed": 0,
+  "model_network_remote_native_execution_calls": 0,
+  "new_aliases_or_QA_rows": 0,
+  "audit_sha256": "8e78625a14e6090feb8e109adb1f28cb4dac16a7aed3995c179b23e345b931e0",
+  "mechanisms_sha256": "c43eda7730b25ee4178f9b80560271429bc5ee019293b82e57d9e2dc5371c8c4"
+}

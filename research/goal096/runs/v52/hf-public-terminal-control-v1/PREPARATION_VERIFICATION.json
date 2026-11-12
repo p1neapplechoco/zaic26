@@ -1,0 +1,38 @@
+{
+  "status": "prepared_fictional_controls_PASS_actual_terminal_inputs_pending",
+  "verified_utc": "2026-11-12T00:08:49.247016+00:00",
+  "fictional_controls_passed": 28,
+  "bounded_independent_source_review": "PASS_no_remaining_blocker_after_manifest_and_copy_pin_fixes",
+  "files": {
+    "build_stage.py": {
+      "bytes": 23359,
+      "sha256": "091fa79aa6b46807e9719f4eb38300a728f56c9b44530ef231779020e75a97c9"
+    },
+    "self_check.py": {
+      "bytes": 6585,
+      "sha256": "3d334e331d0e0bfc08d5408ea149beaec9fc5e00a4d6148c0a42c9cb2b1437c1"
+    },
+    "README.md": {
+      "bytes": 3539,
+      "sha256": "008c2bf08440ac5d1ebeda93b5d3096c2e199404c0426c0074323b8d18e1187c"
+    },
+    "ROOT_VERIFICATION_TEMPLATE.json": {
+      "bytes": 1311,
+      "sha256": "840dd594dc9879547fe1782258fdd620f28eb409bb5715190ccb3879772f3414"
+    }
+  },
+  "actual_terminal_builder_executions": 0,
+  "actual_verifier_or_scorer_executions": 0,
+  "actual_terminal_inputs_read": false,
+  "terminal_stage_created": false,
+  "uploader_config_created": false,
+  "production_changes": 0,
+  "auth_network_remote_or_model_calls": 0,
+  "waiting_for_root": [
+    "actual terminal checkpoint",
+    "54c942 terminal-provenance PASS",
+    "safe official all1000 summary",
+    "opaque full official score file",
+    "completed root combined verification"
+  ]
+}
