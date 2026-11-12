@@ -1,0 +1,58 @@
+{
+  "candidate": "V53_R2_V45_numeric_entity_spans_and_qualifier_dependencies",
+  "config_changes": {},
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "model_advice_hour_guard_or_other_newer_changes_included": false,
+  "optimizer_updates": 0,
+  "original_v45_commit": "c2358eaa96d39c7723acf6dcb74417d764030196",
+  "overlay_pins": {
+    "src/plan/entity_spans.py": "ede6b28edbccbc966774edcf11940bda62a49b92cdc7abe65a6d75302d5bfb1d",
+    "src/plan/intent.py": "52ada805725db3fa12b5707bfdf55a876b1d019c80f8cfde991336a0a07441ea",
+    "src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "src/plan/scope.py": "2204ae6d6f534edd9152c5b0fc48d6249421cee1a58c9ecfa276840bd9b2a056",
+    "src/plan/source_facts.py": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430",
+    "tests/test_plan_numeric_entity_spans.py": "8ed00bd2f832eaccdd3d16a59b2088a886129d1405dcb8893a2773d05a90b543",
+    "tests/test_plan_reason_dependencies.py": "f2c4c03106dae29576c86e2b03882e023c9c574c68a7502434ce10a308690c73"
+  },
+  "parent_archive_sha256": "0fb6c08be765a5be060af95b05a742a348c399390553687e1b8dcb0fc9f26447",
+  "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "prior_failed_archive_sha256": "1a48d8392e5478118ebecafc4d99d87d5b62e01e93b0739327e5f605b9f16c1f",
+  "prior_failed_source_freeze_sha256": "233ff46c7b5ee49ddddfeda5d7a4a9242a7a86e46246e585a0a504c0ef70d63b",
+  "production_added": [
+    "src/plan/entity_spans.py"
+  ],
+  "production_modified": [
+    "src/plan/intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/scope.py",
+    "src/plan/source_facts.py"
+  ],
+  "public_accuracy_measured": false,
+  "reviewed_overlays": [
+    {
+      "commit": "3ba4ad4ea2e050079dabdd6914303d8e8fc95914",
+      "paths": [
+        "src/plan/intent.py",
+        "src/plan/scope.py",
+        "src/plan/entity_spans.py",
+        "tests/test_plan_numeric_entity_spans.py"
+      ],
+      "worktree": "outputs/worktrees/v53-numeric-spans"
+    },
+    {
+      "commit": "6112e61890502a1451c1050c79d01eef61c9bdf8",
+      "paths": [
+        "src/plan/pipeline.py",
+        "src/plan/source_facts.py",
+        "tests/test_plan_reason_dependencies.py"
+      ],
+      "worktree": "outputs/worktrees/v53-qualifier-dependencies"
+    }
+  ],
+  "revision": 2,
+  "selected_as_best": false,
+  "selected_best": "V45",
+  "semantic_version": 36
+}

@@ -1,0 +1,202 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "da49fcc508f800b2a73a953cc6e5e4117ad31349",
+  "prefix": "experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/da49fcc508f800b2a73a953cc6e5e4117ad31349/experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/da49fcc508f800b2a73a953cc6e5e4117ad31349",
+  "files": {
+    "README.md": {
+      "bytes": 1934,
+      "sha256": "a8082da348d4392014a87c9220a9bb2dafb3d0404258d3f3e19aea93e619d0a8"
+    },
+    "STAGING_SCOPE.json": {
+      "bytes": 80901,
+      "sha256": "76a963555e47eabf7e24a2f93f1bdf941ed3325695d9571f73990b66ff3c2917"
+    },
+    "bank/bank-terminal-v1.tar.gz": {
+      "bytes": 1176566,
+      "sha256": "326e0c79e0692b1a527661e9c4410e2065db20f4dd66fd6a4cd0feb7ec76bd6e"
+    },
+    "bank/terminal-export-metadata.tar.gz": {
+      "bytes": 750,
+      "sha256": "29c56d2f48d4d04fcd8e0a834641af1b06e0f82b9ebd53800c8e1367c1322ca6"
+    },
+    "bank/terminal-independent-verification.tar.gz": {
+      "bytes": 8081,
+      "sha256": "0947669f59292a0b043f749796e3bae300ae95766cddecd8f185eb1abff02fb3"
+    },
+    "control/SELECTION.json": {
+      "bytes": 50234,
+      "sha256": "b31ffb6c5828bc3e236572cc1e23d30c60a42e690cb9e56abd71737870a16656"
+    },
+    "control/build_stage.py": {
+      "bytes": 7537,
+      "sha256": "32f21f8e4bf22a30f3213eb271cf83a64cd1c8eefae07bee9b3b42e7b4039ef8"
+    },
+    "control/hf_upload_essentials.py": {
+      "bytes": 5024,
+      "sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+    },
+    "lineage/HF_NATIVE_TRAIN_CACHE_UPLOAD_RECEIPT.json": {
+      "bytes": 2116,
+      "sha256": "6687b298d4d23108daea986a89c685b642ef586597f184c4787eda0f6be12631"
+    },
+    "lineage/HF_V53_R1_FAILURE_UPLOAD_RECEIPT.json": {
+      "bytes": 6647,
+      "sha256": "09693b36b36d1d9ce66bc1607ad9972a8a5cfa01e91aa5e22d5a08dbfc4dd79a"
+    },
+    "lineage/UNSCORED_CHECK_ONLY.json": {
+      "bytes": 515,
+      "sha256": "3d8590ac91b01e6ec3c01a3d8aa71a09114f88f93ce0a8edc3764cc3c2c5a804"
+    },
+    "native/adapter-source-and-129-controls.tar.gz": {
+      "bytes": 37964,
+      "sha256": "d7f522b9b92d21708b2dff9d7774fb22e7981a3edde782e99f06f046e2b5d148"
+    },
+    "native/dev24-bank-v2.tar.gz": {
+      "bytes": 121102,
+      "sha256": "30f411208930e4e6b3a8c053e7ff085019681ffe0db11df3dac53601d79fbe04"
+    },
+    "native/seal-and-preflight.tar.gz": {
+      "bytes": 38301,
+      "sha256": "18033e7f80b9a3657ae85929ef8c077dbdcb4d28f0ec11ebabfe2afd1e847da2"
+    },
+    "qualifier/exclusion-fix.tar.gz": {
+      "bytes": 13757,
+      "sha256": "aeb7f7f9e54c2f514b7d7da19a808d92f610f3dc83ffd978cdb13148b90e5c58"
+    },
+    "recognition/design-and-independent-reviews.tar.gz": {
+      "bytes": 8470,
+      "sha256": "3fdf15f5cf1815bd374e023d791a25451a8f05789b1f15dcacdc1594b9873493"
+    },
+    "recognition/fictional-smoke-v1.tar.gz": {
+      "bytes": 22975,
+      "sha256": "3979c0471e28b703364266f67e26ea26c30637fc1f14feb1e54aaa837ff1c2ef"
+    },
+    "recognition/fictional-smoke-v2.tar.gz": {
+      "bytes": 27677,
+      "sha256": "50cd54d2910aa0b8f6f83fd0dd46f34bd1ee7886fcb84f1da6eab02664873cef"
+    },
+    "recognition/fictional-smoke-v3-negative.tar.gz": {
+      "bytes": 17222,
+      "sha256": "c94e8408ea338d3229e4171636c12dd28daeaf244fdd62b4ffa6bd497c887b97"
+    },
+    "recognition/schema-v2-source-and-controls.tar.gz": {
+      "bytes": 16614,
+      "sha256": "7d615976667be75cea504859f4820845d008c9f7e8354ed0535e4e27bb4d2305"
+    },
+    "release/curated-release.tar.gz": {
+      "bytes": 16510,
+      "sha256": "92b29e0cfba667af47f4b92cccb77754ab48291ede46c064dcca716114226569"
+    },
+    "score/official-DEV24-diagnostic-summary.tar.gz": {
+      "bytes": 3353,
+      "sha256": "9afe38fd72ace086ff1898c104c998ddd15f560ff78e33763f87cb0ede602146"
+    },
+    "source-gate/CPU-evidence.tar.gz": {
+      "bytes": 109670,
+      "sha256": "4b7ff67d5261b6b85df0b624838661ceb72de8bd07899c902f240bfeaef02dd1"
+    },
+    "source/candidate-v53-r2.tar.xz": {
+      "bytes": 548912,
+      "sha256": "0de31d04b8ff67919e1bf9f441d225c02eedd2a2d369df0496e595af97c1404c"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 3946,
+      "sha256": "c2b31c622b49492ec03fd6da20f8da849267ef88aff5f93f8e734283404f6339"
+    }
+  },
+  "file_count": 25,
+  "bytes": 2326778,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "V53_R2_CPU_PASS_DEV24_diagnostic_PA_0p5_no_fresh_public_score",
+  "verified_results": {
+    "DEV24_official_score": {
+      "all": {
+        "PA": 0.5,
+        "abstain": 0,
+        "correct": 18,
+        "n": 24,
+        "wrong": 6
+      },
+      "reference_answer_values_included": false,
+      "scope": "historically_enriched_diagnostic_DEV24_only",
+      "strata": {
+        "historical_error12": {
+          "PA": 0.0,
+          "abstain": 0,
+          "correct": 6,
+          "n": 12,
+          "wrong": 6
+        },
+        "metadata_selected_control12": {
+          "PA": 1.0,
+          "abstain": 0,
+          "correct": 12,
+          "n": 12,
+          "wrong": 0
+        }
+      }
+    },
+    "DEV24_terminal": {
+      "accuracy_measured": true,
+      "calls": 56,
+      "completion_basis": "Pinned terminal artifacts and final log marker; OS process exit code was not captured",
+      "cutoffs": 0,
+      "independent_verification": "passed",
+      "n": 24,
+      "process_exit_code_captured": false,
+      "reference_contents_read": false,
+      "statuses": {
+        "agree": 24
+      },
+      "wall_s": 311.288
+    },
+    "DEV_recognition_calls": 0,
+    "R2_focused_passed": 491,
+    "R2_full_CPU": {
+      "deselected": 1,
+      "failures": 0,
+      "passed": 3872,
+      "skipped": 13
+    },
+    "bank_verifier_fictional_controls_passed": 12,
+    "fictional_generation_calls_total": 22,
+    "fictional_smoke_v1": {
+      "calls": 2,
+      "quality_claim": false,
+      "structurally_valid": 2
+    },
+    "fictional_smoke_v2": {
+      "calls": 10,
+      "quality_claim": false,
+      "structurally_valid": 6
+    },
+    "fictional_smoke_v3": {
+      "DEV_questions_opened": 0,
+      "calls": 10,
+      "invalid_paths_despite_shared_schema": true,
+      "quality_claim": false,
+      "structurally_valid": 6
+    },
+    "fictional_smoke_v3_status": "complete_negative_runtime_investigation_pending",
+    "fresh_public_PA_measured": false,
+    "native_DEV24_preflight": "passed",
+    "native_TRAIN_contexts": 30,
+    "native_prepared_files": 120,
+    "new_QA_rows": 0,
+    "optimizer_updates": 0,
+    "population_or_causal_claim": false,
+    "promoted": false,
+    "selected_best_public": {
+      "PA": 0.931,
+      "candidate": "V45"
+    }
+  },
+  "completed_utc": "2026-11-12T03:24:06.686643+00:00"
+}

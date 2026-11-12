@@ -1,0 +1,31 @@
+{
+  "archive": "research/goal096/candidate-v53-structural-r2.tar.xz",
+  "archive_bytes": 548912,
+  "archive_members": 223,
+  "archive_sha256": "0de31d04b8ff67919e1bf9f441d225c02eedd2a2d369df0496e595af97c1404c",
+  "builder_sha256": "b8b41812065f7422e34d411bf20291976b9c4bfa7503ac597eadaf2fd7129f77",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "model_calls": 0,
+  "parent_archive_sha256": "0fb6c08be765a5be060af95b05a742a348c399390553687e1b8dcb0fc9f26447",
+  "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "payload_files": 222,
+  "production_changes": [
+    "src/plan/entity_spans.py",
+    "src/plan/intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/scope.py",
+    "src/plan/source_facts.py"
+  ],
+  "production_source_files": 59,
+  "public_accuracy_measured": false,
+  "reviewed_commits": [
+    "3ba4ad4ea2e050079dabdd6914303d8e8fc95914",
+    "6112e61890502a1451c1050c79d01eef61c9bdf8"
+  ],
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v53-structural-r2",
+  "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+  "source_parity_sha256": "870728b591276789cfc5a66213e4bf64d37a058a5b19a0529ca49c44aaf46603",
+  "status": "frozen_unpromoted_candidate_no_model_calls"
+}

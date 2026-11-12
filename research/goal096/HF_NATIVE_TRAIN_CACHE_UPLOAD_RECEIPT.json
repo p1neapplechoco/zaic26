@@ -1,0 +1,55 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "f83e5e41c1979e24c4a93fb941cb002371d84c3a",
+  "prefix": "experiments/goal096/2026-11-12/native-source-cache-08067c1d3c66",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/f83e5e41c1979e24c4a93fb941cb002371d84c3a/experiments/goal096/2026-11-12/native-source-cache-08067c1d3c66",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/f83e5e41c1979e24c4a93fb941cb002371d84c3a",
+  "files": {
+    "native-source-cache-v1.tar.gz": {
+      "sha256": "08067c1d3c6662fe24d3e66adeaf8a7fe9a700afb646a7585c629da2ce24732a",
+      "bytes": 262731159
+    },
+    "native-source-cache-v1.RECEIPT.json": {
+      "sha256": "cbad5e806dd04c1ac141ac834bacbb454e16b875ce13948e2a8f76e08c05f170",
+      "bytes": 45276
+    },
+    "PREPARATION_COMPATIBILITY.json": {
+      "sha256": "cbdd449346a5e2397a9b1206b4485d5ebe82eb0927cba35bdb1328cd88e8f3fd",
+      "bytes": 6146
+    },
+    "snapshot.py": {
+      "sha256": "69dcc63429a4b23956e8bb6b53d0be55ac43a7645ff62a393424bc1f05301d76",
+      "bytes": 11141
+    },
+    "README.md": {
+      "sha256": "39c46fab30e8c4e4e645b304acb7fc00ee3626261934a902c401c76fe53ad0f9",
+      "bytes": 361
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1001,
+      "sha256": "286b0872a80a0dc77fb08f821e278d0df4874df371db53561040dfcdcf2bd59a"
+    }
+  },
+  "file_count": 6,
+  "bytes": 262795084,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "source_only_native_cache_no_qa_or_inference",
+  "verified_results": {
+    "raw_files": 160,
+    "prepared_files": 120,
+    "archive_members": 284,
+    "archive_bytes": 262731159,
+    "preparation_model_calls": 0,
+    "snapshot_model_calls": 0,
+    "cache_version": 8,
+    "semantic_version": 36,
+    "new_QA_rows": 0,
+    "optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T03:00:02.125075+00:00"
+}

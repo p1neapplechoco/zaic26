@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Repair supported exclusion-remainder reason dependency using preserved baseline reproduction; build a fresh source capsule and pass full suite before native DEV24 inference. V45.931 remains selected.",
+  "next_evaluation": "Resolve research review decoder constraints with native fictional canaries before DEV reviewer calls; then test recognition/paired repair or broader source evaluation. No new full-public PA measured; keep V45.931 selected.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V53_revision1_full_suite_failed_reason_exclusion_dependency_fix_in_progress_V45_best0.931",
-  "updated_utc": "2026-11-12T02:20:52.431472+00:00",
+  "status": "V53_r2_full_CPU_and_native_DEV24_verified_18C6W_unpromoted_V45_public_best0.931",
+  "updated_utc": "2026-11-12T03:30:35.657799+00:00",
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
@@ -33,12 +33,12 @@
     "updated_unix": 1794443515.7867117
   },
   "hf_checkpoint": {
-    "revision": "4b09b4841f828137281e16ecaebb1ac004187782",
-    "prefix": "experiments/goal096/2026-11-12/v53-r1-source-failure-d1473981acc7",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/4b09b4841f828137281e16ecaebb1ac004187782/experiments/goal096/2026-11-12/v53-r1-source-failure-d1473981acc7",
-    "file_count": 35,
-    "bytes": 776526,
-    "completed_utc": "2026-11-12T02:19:57.968671+00:00"
+    "revision": "da49fcc508f800b2a73a953cc6e5e4117ad31349",
+    "prefix": "experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/da49fcc508f800b2a73a953cc6e5e4117ad31349/experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
+    "file_count": 25,
+    "bytes": 2326778,
+    "completed_utc": "2026-11-12T03:24:06.686643+00:00"
   },
   "automatic_backup": {
     "status": "terminal_backup_verified",
@@ -207,7 +207,7 @@
     "notebook_url": "https://sb-6b0399be641dc40f.sb.molab.run/",
     "auth_location": "session memory only; never persisted",
     "remote_root": "/marimo/goal096-v53-recovery",
-    "phase": "explicit_BF16_base_service_and_all30_native_TRAIN_contexts_ready",
+    "phase": "native_DEV24_complete_and_all30_TRAIN_source_contexts_backed_up_private_HF",
     "service_receipt": "research/goal096/runs/v53-recovery/base-service-v53.json",
     "service_receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
     "service_pid": 3089,
@@ -219,9 +219,13 @@
     "TRAIN_raw_sources_verified": 160,
     "TRAIN_raw_bytes": 193542163,
     "source_preparation_model_calls": 0,
-    "benchmark_generation_calls": 0,
+    "benchmark_generation_calls": 56,
     "selected_V45_download_restored": true,
-    "TRAIN_preparation_sha256": "59190ad7122d4c22770fcc534461af90fa188d287277e5354f909e0264700b6e"
+    "TRAIN_preparation_sha256": "59190ad7122d4c22770fcc534461af90fa188d287277e5354f909e0264700b6e",
+    "fictional_calibration_calls": 22,
+    "decoder_canary_requests": 2,
+    "decoder_canary_successful_generation_replies": 1,
+    "native_cache_HF_receipt": "research/goal096/HF_NATIVE_TRAIN_CACHE_UPLOAD_RECEIPT.json"
   },
   "latest_code_validation": {
     "candidate": "V50_SEM37_MTD_request_contract",
@@ -1200,7 +1204,7 @@
     "config_sha256": "2878fa5953c482ba17ceb5abd0822c6db037b4a78a5eaf7739a65dfd39544290"
   },
   "V53_work": {
-    "status": "revision1_full_suite_failed_reason_exclusion_case_no_native_inference",
+    "status": "revision2_full_CPU_and_native_DEV24_verified_not_public_promoted",
     "parent_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
     "baseline_commit": "c2358eaa96d39c7723acf6dcb74417d764030196",
     "numeric_spans": {
@@ -1212,19 +1216,51 @@
     },
     "qualifier_dependencies": {
       "branch": "work/goal096-v53-qualifier-dependencies",
-      "status": "163_focused_pass_independently_reviewed",
+      "status": "exclusion_dependency_fixed_peer_reviewed_and_full_suite_passed",
       "unpromoted": true,
-      "commit": "a1c344b8e81625ac4ab472428f10406a9a1b4b2c",
-      "pushed": true
+      "commit": "6112e61890502a1451c1050c79d01eef61c9bdf8",
+      "pushed": true,
+      "focused_passed": 382
     },
     "DEV24": {
       "questions_sha256": "346cba6313e55dee6c97ea148a9461eb0ee613731b3dc12d9ae8a2a1e11a97ae",
       "bank_tools_sha256": "68a4a5e0315c63a1391bcb2e12cf201885043609b980d05ff4924dae5d33a9c1",
       "focused_controls_passed": 57,
-      "native_preflight": false,
-      "model_calls": 0,
+      "native_preflight": true,
+      "model_calls": 56,
       "critic_schema_review_pending": true,
-      "recognition_design": "research/goal096/runs/v53-research/dev24-recognition-design/DESIGN.md"
+      "recognition_design": "research/goal096/runs/v53-research/dev24-recognition-design/DESIGN.md",
+      "status": "terminal_independently_verified_and_officially_scored",
+      "run_id": "db22d4ff7f98cd04e352e05fd3d88981b35602205831e0125c5384e5e43a2e2f",
+      "all": {
+        "n": 24,
+        "correct": 18,
+        "wrong": 6,
+        "abstain": 0,
+        "PA": 0.5
+      },
+      "strata": {
+        "historical_error12": {
+          "n": 12,
+          "correct": 6,
+          "wrong": 6,
+          "abstain": 0,
+          "PA": 0.0
+        },
+        "metadata_selected_control12": {
+          "n": 12,
+          "correct": 12,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        }
+      },
+      "population_accuracy_claim": false,
+      "public_PA_measured": false,
+      "recognition_review_calls": 0,
+      "replan_calls": 0,
+      "bank_terminal_archive_sha256": "326e0c79e0692b1a527661e9c4410e2065db20f4dd66fd6a4cd0feb7ec76bd6e",
+      "HF_receipt": "research/goal096/HF_V53_R2_DEV24_UPLOAD_RECEIPT.json"
     },
     "new_public_PA_measured": false,
     "optimizer_updates": 0,
@@ -1252,6 +1288,52 @@
     },
     "source_failure_receipt": "research/goal096/V53_R1_SOURCE_FAILURE.json",
     "revision1_HF_receipt": "research/goal096/HF_V53_R1_FAILURE_UPLOAD_RECEIPT.json",
-    "revision1_failure_reproduction": "ExactV45 onecasePASS1, combinedsourceFAIL1; exclusion of reason-qualified rows before remaining aggregate is a real dependency."
+    "revision1_failure_reproduction": "ExactV45 onecasePASS1, combinedsourceFAIL1; exclusion of reason-qualified rows before remaining aggregate is a real dependency.",
+    "revision2": {
+      "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+      "archive_sha256": "0de31d04b8ff67919e1bf9f441d225c02eedd2a2d369df0496e595af97c1404c",
+      "archive_bytes": 548912,
+      "payload_files": 222,
+      "production_files": 59,
+      "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+      "R0_rows": 238,
+      "focused_passed": 491,
+      "full_suite": {
+        "passed": 3872,
+        "skipped": 13,
+        "deselected": 1,
+        "failed": 0,
+        "errors": 0
+      },
+      "root_verification_sha256": "55e396b8f7139531f9c2c81f3ca43f1268727f01d73e8699c501623048ef03aa",
+      "public_PA_measured": false,
+      "unpromoted": true
+    },
+    "recognition_protocol": {
+      "production_enabled": false,
+      "DEV_review_calls": 0,
+      "fictional_v1": {
+        "calls": 2,
+        "valid": 2,
+        "semantic_note": "C missed planted count/revenue contradiction"
+      },
+      "fictional_v2": {
+        "calls": 10,
+        "valid": 6
+      },
+      "fictional_v3": {
+        "calls": 10,
+        "valid": 6
+      },
+      "native_canary": {
+        "requests": 2,
+        "enum": "schema_valid",
+        "pattern": "indeterminate_BadRequestError"
+      },
+      "offline_compiler_finding": "Untyped anyOf pattern branch compiled to unrestricted basic_any; explicit string types proposed, native verification pending. No blanket schema or thinking-causality claim.",
+      "schema_v3_sha256": "f0c1fb9fda163e288b242c6345a73f0cb5bd45fa80226d9b3acdffb6320831ff",
+      "new_QA_rows": 0,
+      "optimizer_updates": 0
+    }
   }
 }

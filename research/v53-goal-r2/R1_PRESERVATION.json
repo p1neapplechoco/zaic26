@@ -1,0 +1,10 @@
+{
+  "R1_archive_sha256": "1a48d8392e5478118ebecafc4d99d87d5b62e01e93b0739327e5f605b9f16c1f",
+  "R1_frozen_payloads": 222,
+  "R1_support_files": 63,
+  "R2_full_launch_sha256": "9e9bd99bcdfba69f60332474280837511d723ae606542da2f45cc57e141e50e2",
+  "protected_proof_files": 30,
+  "protection_hash_matches_launch": true,
+  "protection_manifest_sha256": "935350892667e1dd3f5a672fa0e3b69283ace2a61b0debefc1974a0fbfb297c1",
+  "status": "prior_failed_revision_unchanged_after_R2_full_suite"
+}

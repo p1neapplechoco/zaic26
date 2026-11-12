@@ -1,0 +1,303 @@
+{
+  "status": "post_terminal_DEV24_score_using_unchanged_official_evaluator",
+  "created_utc": "2026-11-12T03:14:47.324785+00:00",
+  "run_id": "db22d4ff7f98cd04e352e05fd3d88981b35602205831e0125c5384e5e43a2e2f",
+  "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+  "all": {
+    "n": 24,
+    "correct": 18,
+    "wrong": 6,
+    "abstain": 0,
+    "PA": 0.5
+  },
+  "strata": {
+    "historical_error12": {
+      "n": 12,
+      "correct": 6,
+      "wrong": 6,
+      "abstain": 0,
+      "PA": 0.0
+    },
+    "metadata_selected_control12": {
+      "n": 12,
+      "correct": 12,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    }
+  },
+  "by_business": {
+    "biz_105": {
+      "n": 2,
+      "correct": 2,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_106": {
+      "n": 1,
+      "correct": 0,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": -1.0
+    },
+    "biz_108": {
+      "n": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_109": {
+      "n": 3,
+      "correct": 1,
+      "wrong": 2,
+      "abstain": 0,
+      "PA": -0.333333
+    },
+    "biz_110": {
+      "n": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_111": {
+      "n": 4,
+      "correct": 3,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.5
+    },
+    "biz_114": {
+      "n": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_116": {
+      "n": 4,
+      "correct": 3,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.5
+    },
+    "biz_118": {
+      "n": 2,
+      "correct": 1,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.0
+    },
+    "biz_127": {
+      "n": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_130": {
+      "n": 4,
+      "correct": 4,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    }
+  },
+  "by_type": {
+    "list": {
+      "n": 2,
+      "correct": 2,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "number": {
+      "n": 18,
+      "correct": 13,
+      "wrong": 5,
+      "abstain": 0,
+      "PA": 0.444444
+    },
+    "percent": {
+      "n": 3,
+      "correct": 2,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.333333
+    },
+    "string": {
+      "n": 1,
+      "correct": 1,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    }
+  },
+  "score_details": [
+    {
+      "id": "q_06de33fa21cc",
+      "score": 1,
+      "reference_type": "string",
+      "prediction_type": "string"
+    },
+    {
+      "id": "q_06fad2e085de",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_1039f11f81d8",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_110238617caa",
+      "score": 1,
+      "reference_type": "percent",
+      "prediction_type": "percent"
+    },
+    {
+      "id": "q_116e55aef197",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_19ea6f41a869",
+      "score": 1,
+      "reference_type": "percent",
+      "prediction_type": "percent"
+    },
+    {
+      "id": "q_19fd4b015e4b",
+      "score": -1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_2615aa591115",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_28eade307fbe",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_4f3e9153b2b0",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_5e180397d4d2",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_6498fc77c501",
+      "score": 1,
+      "reference_type": "list",
+      "prediction_type": "list"
+    },
+    {
+      "id": "q_8923e2fd6815",
+      "score": -1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_8abb824689fc",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_8c70394c5dc1",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_9587f9b496c8",
+      "score": -1,
+      "reference_type": "number",
+      "prediction_type": "table"
+    },
+    {
+      "id": "q_9a4f10fb0f31",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_aae0b8869b67",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_b2ea104e22e6",
+      "score": -1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_bfacc66b0773",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_c94926eebb4c",
+      "score": 1,
+      "reference_type": "list",
+      "prediction_type": "list"
+    },
+    {
+      "id": "q_e51a6496ab23",
+      "score": -1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_ed5f36c5ec64",
+      "score": 1,
+      "reference_type": "number",
+      "prediction_type": "number"
+    },
+    {
+      "id": "q_f519b57113e1",
+      "score": -1,
+      "reference_type": "percent",
+      "prediction_type": "percent"
+    }
+  ],
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "reference_rows_header_inspected": 3000,
+  "reference_bodies_decoded": 24,
+  "unselected_reference_bodies_decoded": 0,
+  "questions_sha256": "346cba6313e55dee6c97ea148a9461eb0ee613731b3dc12d9ae8a2a1e11a97ae",
+  "terminal_verification_sha256": "a50432c1b7ebf32276471b67edddcf5c5ccc55517635108a2e32c8de91d13b1e",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "full_private_score_sha256": "4c664c736dce83bc6331852ed28c878e5b877e978394a158d89ff419dace8a17",
+  "inference_reference_access": false,
+  "optimizer_updates": 0,
+  "new_QA_rows": 0,
+  "public_PA_measured": false,
+  "population_accuracy_claim": false,
+  "comparison_limits": "Historically enriched DEV cohort; controls selected by metadata hash, not untouched holdout. HistoricalV45 results are not a matched fresh run.",
+  "selected_best_public": {
+    "candidate": "V45",
+    "PA": 0.931
+  }
+}

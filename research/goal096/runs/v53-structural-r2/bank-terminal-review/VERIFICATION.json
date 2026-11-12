@@ -1,0 +1,61 @@
+{
+  "accuracy_or_population_claim": false,
+  "actual_counts": {
+    "historical_transport_failures": 0,
+    "infrastructure_failure_questions": 0,
+    "maximum_records_per_question": 1,
+    "n": 24,
+    "records": 24,
+    "statuses": {
+      "agree": 24
+    }
+  },
+  "actual_telemetry": {
+    "call_errors": 0,
+    "calls": 56,
+    "completion_tokens": 42389,
+    "cutoffs": 0,
+    "missing_completion_token_counts": 0,
+    "missing_prompt_token_counts": 0,
+    "prompt_tokens": 510507
+  },
+  "binding_sha256": "778a6bbc5902644d80b74d3542deefc380ceac5a85012ff6e22780b62efbbfe4",
+  "clean_terminal_claim": true,
+  "completion_basis": "Pinned terminal artifacts and final log marker; OS process exit code was not captured",
+  "conditions": {
+    "all_terminal_noninfra": true,
+    "complete_token_counts": true,
+    "no_call_errors": true,
+    "no_historical_transport_failures": true,
+    "sample_token_accounting_complete": true
+  },
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "export_receipt_sha256": "427c6e6b3a7ff02c95e423085f133db01fe162ab06f6c8eebce899ebe795ba9d",
+  "guard_sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+  "labels_opened": false,
+  "network_native_model_calls": 0,
+  "process_exit_code": null,
+  "process_exit_code_captured": false,
+  "process_present_at_terminal_observation": false,
+  "question_rows_decoded": 24,
+  "run_id": "db22d4ff7f98cd04e352e05fd3d88981b35602205831e0125c5384e5e43a2e2f",
+  "runner_sha256": "4af8e86d7c6118345ee479d28a24ba2306b3a32fbe21a4510053cd3e919fc217",
+  "scoring_performed": false,
+  "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+  "status": "independently_verified_blind_DEV24_terminal",
+  "terminal_archive_bytes": 1176566,
+  "terminal_archive_sha256": "326e0c79e0692b1a527661e9c4410e2065db20f4dd66fd6a4cd0feb7ec76bd6e",
+  "terminal_files": {
+    "INFERENCE_COMPLETE.json": "ccb9e53a6462f7d3b56098d045ea82a943e1ae982f1676f4d5840c8f2145a85e",
+    "attempt-records.jsonl": "bfcc341389cc0272a9ab43ce3c3d76208aafd5a8c3e449f06790fa4dc9ce7c40",
+    "frozen-artifacts.after.json": "5b11647e4efe0ed040d2e114eac98d226b212a043acfa1d7db02dd6ca16f907d",
+    "frozen-artifacts.before.json": "713b7ff1e26b442642fdb7e130a9ab67c1e98f5f8a6e95cdf58cdfe01faea63a",
+    "records.jsonl": "8eb9f94dfa18eba2e1820af1a3225bd749958b9cab27d446aa1516bf0a0bd21c",
+    "records.run.json": "06b93ae27d0149eb951d12edc6aa61790a420010da4effeb2d42e7ede557db5f",
+    "runtime-after.json": "83f9b2e8d944a22641d51c34e889afb8f40c75f897830ce306b989b2b964360d",
+    "runtime-before.json": "cb4d0ebfe797905863f03c07f3498460f991e60db3e35b46ff60c86a121865d1"
+  },
+  "terminal_log_marker_observed": true,
+  "terminal_pins_sha256": "771d5a2f4c71db6474edf539c0b79f856da54f117ea0aba096c6ffb8d7098766",
+  "verifier_sha256": "3d393b15b03ffcca8a71c7d862e27032d7bcfbe5ae7ef1ec84d048d9e88df31d"
+}
