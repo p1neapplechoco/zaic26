@@ -23,7 +23,7 @@ from src.plan.readme import parse_readme
 from src.plan.compound_items import expand_compound_lines
 from src.plan.roles import ORDER_LEVEL, column_roles, complete_source_roles, norm, table_sheets, table_sources, uses_sales_ordinal_notes
 
-SEM_VERSION = 37
+SEM_VERSION = 36
 WALK_IN = {"khach le", "le", "kl", "khach vang lai"}
 MARKET = re.compile(r"\bsan\b|tmdt|thuong mai dien tu|shopee|lazada|tiktok|tiki|sendo")
 CONV_ORDER = re.compile(r"các dòng cùng \*\*([^*]+)\*\* là một đơn")
@@ -1362,9 +1362,6 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
     def top(sql):
         return [r[0] for r in con.execute(sql + " LIMIT 8").fetchall()]
 
-    counted_rows, dated_counted_rows = con.execute(
-        "SELECT count(*), count(d) FROM orders WHERE counted").fetchone()
-    counted_date_coverage = {"counted_rows": int(counted_rows), "dated_counted_rows": int(dated_counted_rows)}
     measures = {"revenue", "order_count", "avg_order_value"}
     if has_status:
         measures |= {"cancel_rate", "status_count"}
@@ -1454,7 +1451,6 @@ def make_profile(con, has_status: bool, has_customers: bool, no_items: bool, dat
             tv[field] = top("SELECT DISTINCT job_key FROM repair_jobs ORDER BY 1")
     iso = lambda x: x.isoformat() if x else None  # noqa: E731
     return {**auxiliary, "payments_recorded": payments_recorded, "capabilities": capabilities or {}, "measures": sorted(measures), "fields": fields, "date_range": [iso(data_min), iso(data_end)], "top_values": tv, "attribute_values": legal_values,
-            "counted_date_coverage": counted_date_coverage,
             "imports_unreadable": imports_unreadable, "stock_unreadable": stock_unreadable, "ticket_ledger": ticket_ledger,
             "deliveries_unreadable": deliveries_unreadable, "delivery_recorded": delivery_recorded,
             "size_basis": size_basis or ("catalogue" if "size" in fields else None)}

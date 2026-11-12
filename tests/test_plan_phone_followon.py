@@ -315,18 +315,17 @@ def test_core_surface_records_the_narrow_scalar_decoder_enhancement():
     assert fact_lists == 8
     # Each profile has two (schema, decoder, legacy, compact) groups and cards.
     # Compact docs intentionally changed in V9, V12 and V17. The serving decoder also
-    # compiles scalar string/date k=1. V47 only narrows reviewed per_day tool
-    # permissions; the independent whole-payload audit preserves all other content.
+    # compiles scalar string/date k=1. Semantic schemas/legacy/cards stay frozen.
     unchanged = [entry for index, entry in enumerate(payload) if index % 9 not in (1, 3, 5, 7)]
     encoded = json.dumps(unchanged, ensure_ascii=False, sort_keys=True).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "6156aa0ffe93c2f3b0c512b9544917d37192d43c0be175a80b9ef275079eab4a"
-    # Core snapshots include the reviewed argument restrictions. Compact prompts
+    assert hashlib.sha256(encoded).hexdigest() == "087b3bd63c438bf79309ebf25a30eaadad305842cc52d9b6d448cb5b81fb7607"
+    # Semantic schemas, legacy prompts and cards remain frozen. Compact prompts
     # intentionally include grouped-list and scalar/ordered-amount grain guidance.
     non_decoder = [entry for index, entry in enumerate(payload) if index % 9 not in (1, 5)]
     encoded = json.dumps(non_decoder, ensure_ascii=False, sort_keys=True).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "8aebd9ce32554ff21d9bbd065289f88ffd020aabe526a2f1408612a609a28dda"
+    assert hashlib.sha256(encoded).hexdigest() == "d25daaa4b079e4a30ad0fbab281e159ae67c99f895f20e8ddece2c5fa6c71d3c"
     decoders = [entry for index, entry in enumerate(payload) if index % 9 in (1, 5)]
     encoded = json.dumps(decoders, ensure_ascii=False, sort_keys=True).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "8e07a8084cdeb95c696115937b21850c64c1e247d5751c40f5d2d50a57c1f5ec"
+    assert hashlib.sha256(encoded).hexdigest() == "d8ef1ff9df06a48fae74a10ba25f1272fa72e3839793f31223e13313c6ef443d"
     encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True).encode()
-    assert hashlib.sha256(encoded).hexdigest() == "69c889ffd4392a927f867ca897154ba95bd239f1c7912ec64e17d55f8f9345cb"
+    assert hashlib.sha256(encoded).hexdigest() == "3454a074f10ffca8fea28ed87133ae8ec6d2c398c6b1a81b5418f11c9c444cf6"

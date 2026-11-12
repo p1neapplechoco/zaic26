@@ -237,7 +237,6 @@ def _j(x) -> str:
 
 def profile_for_surface(profile, *, fields=None, extended_tools=False):
     out = dict(profile)
-    out.pop("counted_date_coverage", None)  # Internal direct-plan evidence, not model context.
     out["measures"] = sorted(surface_measures(out.get("measures", []), profile, extended_tools))
     allowed = surface_fields(profile, extended_tools)
     if fields is not None:

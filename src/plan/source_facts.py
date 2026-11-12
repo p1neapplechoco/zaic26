@@ -4,6 +4,8 @@ FACTS = frozenset({"member_registration", "customer_address", "customer_gender",
                    "channel", "order_time", "customer_rating", "supplier_rating", "item_rating",
                    "medical_suitability"})
 RATING_FACTS = frozenset({"staff_rating", "customer_rating", "supplier_rating", "item_rating"})
+# No current query operation consumes these cause fields.
+REASON_FACTS = frozenset({"cancellation_reason", "return_reason"})
 
 import hashlib
 import math
@@ -164,7 +166,9 @@ def _question_span(question, fact, *, masked_question=None):
     standalone = bool(re.fullmatch(request, text))
     if not standalone and fact in {"customer_group", "item_group"}:
         noun = CUSTOMER_GROUP_NOUN if fact == "customer_group" else r"nhom(?: (?:hang|san pham|mat hang))?"
-        relative = r"(?:co|da|chua|duoc|mua|ban|chi tieu)\b|(?:tu|tren|duoi|it nhat|toi thieu|toi da)\s+\d"
+        relative = r"(?:co|da|chua|mua|ban|chi tieu)\b|(?:tu|tren|duoi|it nhat|toi thieu|toi da)\s+\d"
+        if re.search(r"\b" + noun + r"\s+(?:" + relative + r")", text):
+            return []
     if not standalone and fact == "order_time":
         if (re.search(r"\b(?:mat|keo dai|bao lau|giao|van chuyen|nhap|tra hang|tra lai)\b", text) or
                 not re.search(r"\b(?:ban|mua|dong khach|dat|don|hoa don)\b", text)):
@@ -191,9 +195,6 @@ def _question_span(question, fact, *, masked_question=None):
     if not pattern:
         return []
     matches = list(re.finditer(r"\b(?:" + pattern + r")", text))
-    if not standalone and fact in {"customer_group", "item_group"}:
-        # A derived cohort cannot erase a separate literal group requirement.
-        matches = [m for m in matches if not re.match(noun + r"\s+(?:" + relative + r")", text[m.start():])]
     if not standalone and fact in EXTRA_PREDICATES:
         scoped = _new_request_text(text, question)
         matches += list(re.finditer(r"\b(?:" + EXTRA_PREDICATES[fact] + r")", scoped))
@@ -221,6 +222,70 @@ def _question_span(question, fact, *, masked_question=None):
 def requested_source_facts(question):
     """Independently bound source requirements, never model-proposed absences."""
     return [fact for fact in sorted(FACTS) if _question_span(question, fact)]
+
+
+def _reason_request(question, fact, masked):
+    """Bind a closed request frame; a count word in a declaration is not proof."""
+    text = _text(masked)
+    if len(text) != len(question):
+        return []
+    text = _new_request_text(_request_text(text), question)
+    values = text
+    for quoted in re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question):
+        text = text[:quoted.start()] + ' ' * len(quoted.group()) + text[quoted.end():]
+    if re.search(r'\b(?:cot|truong|cum|chuoi|tieu de|nhac den|ghi chu|da co san|da duoc ghi)\b', text):
+        return []
+    from src.plan.intent import _question_semantics
+    period = _question_semantics(text)['fields']['period']
+    if period['state'] == 'known':
+        for evidence in period['evidence']:
+            if evidence.get('source') != 'question':
+                continue
+            start, end = evidence['start'], evidence['end']
+            preposition = re.search(r'\b(?:trong|vao)\s*$', text[:start])
+            start = preposition.start() if preposition else start
+            text = text[:start] + ' ' * (end - start) + text[end:]
+            values = values[:start] + ' ' * (end - start) + values[end:]
+    standalone = r'\s*(?:(?:cho biet|liet ke|what is|show) )?' + LABELS[fact] + r'(?: la gi)?[?.]?\s*'
+    population = r'(?:don(?: hang)?|hoa don|phieu|mon|thiet bi)(?: khach(?: hang)?)?(?: da)?(?: bi)?\s*'
+    nominal = r'(?:so(?: luong)?|tong so) '
+    frames = (r'\s*(?:co )?(?P<query>bao nhieu|may) ' + population,
+              r'\s*(?P<query>dem|tinh) (?:' + nominal + r')?' + population)
+    accented = {'may': {'mấy', 'may'}, 'dem': {'đếm', 'dem'}, 'tinh': {'tính', 'tinh'}}
+    spans = _question_span(question, fact, masked_question=text)
+    for span in spans:
+        left = text.rfind(',', 0, span['start']) + 1
+        right = text.find(',', span['end'])
+        right = len(text) if right < 0 else right
+        if re.fullmatch(standalone, text[left:right]):
+            return [span]
+        if not re.search(r'\bvi\s*$', _text(span['text'])):
+            continue
+        prefix, tail = text[left:span['start']], text[span['end']:right]
+        # Excluding reason-qualified rows owns the following remaining aggregate;
+        # an incidental/declarative exclusion does not prove this dependency.
+        exclusion = r'\s*khong xet (?:cac )?' + population
+        remaining = (r'\s*(?:tong\s+)?(?:doanh\s+thu|so(?:\s+luong)?\s+don(?:\s+hang)?)'
+                     r'\s+(?:cua\s+)?(?:cac\s+don(?:\s+hang)?\s+)?con\s+lai'
+                     r'\s+(?:la\s+)?bao\s+nhieu\s*[?.!]*\s*')
+        if (re.fullmatch(exclusion, prefix) and right < len(text)
+                and re.fullmatch(remaining, text[right + 1:])
+                and re.fullmatch(r'[\w\s-]*', tail)
+                and re.search(r'\w', values[span['end']:right])):
+            return [span]
+        ending = re.search(r'(?:\bla\s+)?\bbao nhieu\s*[?.!]*\s*$', tail)
+        match = next((m for frame in frames if (m := re.fullmatch(frame, prefix))), None)
+        if match is not None:
+            token = match['query']
+            original = question[left + match.start('query'):left + match.end('query')].lower()
+            if token in accented and original not in accented[token]:
+                continue
+        elif not (ending and re.fullmatch(r'\s*' + nominal + population, prefix)):
+            continue
+        value_end = span['end'] + ending.start() if ending else right
+        if re.search(r'\w', values[span['end']:value_end]) and re.fullmatch(r'[\w\s-]*[?.!]*\s*', tail):
+            return [span]
+    return []
 
 
 def _mask_source_identities(question, identities, fact):
@@ -525,7 +590,7 @@ def verify_source_fact(question, fact, *, db_path, readme_text, profile):
 
     if not isinstance(fact, str) or fact not in FACTS:
         return done("unknown", "unsupported_fact")
-    if fact in RATING_FACTS:
+    if fact in RATING_FACTS | REASON_FACTS:
         cert["question_matches"] = False
     cert["question_evidence"] = _question_span(question, fact)
     if not cert["question_evidence"]:
@@ -566,6 +631,12 @@ def verify_source_fact(question, fact, *, db_path, readme_text, profile):
             request = _rating_request(question, fact, masked, profile)
             if not request:
                 return done("unbound", "qualitative_request_not_independently_bound")
+            cert["question_matches"] = True
+            cert["request_evidence"] = request
+        elif fact in REASON_FACTS:
+            request = _reason_request(question, fact, masked)
+            if not request:
+                return done("unbound", "reason_request_not_independently_bound")
             cert["question_matches"] = True
             cert["request_evidence"] = request
         readme = parse_readme(readme_text)

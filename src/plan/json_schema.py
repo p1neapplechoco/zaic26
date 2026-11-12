@@ -27,8 +27,6 @@ CORE_MEASURE_ARGS.update({"status_count": frozenset({"sold_before", "per_day", "
     "avg_order_value": frozenset({"sold_before", "per_day", "min_orders"}),
     "debt_age": frozenset({"sold_before", "per_day", "agg"}),
     "unit_price": frozenset(), "delivery_batches": frozenset()})
-# Both surfaces obey the runtime measure/argument compatibility contract.
-CORE_MEASURE_ARGS = {m: args & schema.MEASURE_ARGS[m] for m, args in CORE_MEASURE_ARGS.items()}
 CORE_ARGS = {"status": {"type": "string", "enum": ["completed", "cancelled", "returned", "shipping"]},
     "base_unit": {"type": "string"}, "unit": {"type": "string"}, "sold_before": {"type": "boolean"},
     "per_day": {"type": "boolean"}, "min_orders": {"type": "integer", "minimum": 1},
