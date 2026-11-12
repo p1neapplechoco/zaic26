@@ -262,6 +262,17 @@ def _reason_request(question, fact, masked):
         if not re.search(r'\bvi\s*$', _text(span['text'])):
             continue
         prefix, tail = text[left:span['start']], text[span['end']:right]
+        # Excluding reason-qualified rows owns the following remaining aggregate;
+        # an incidental/declarative exclusion does not prove this dependency.
+        exclusion = r'\s*khong xet (?:cac )?' + population
+        remaining = (r'\s*(?:tong\s+)?(?:doanh\s+thu|so(?:\s+luong)?\s+don(?:\s+hang)?)'
+                     r'\s+(?:cua\s+)?(?:cac\s+don(?:\s+hang)?\s+)?con\s+lai'
+                     r'\s+(?:la\s+)?bao\s+nhieu\s*[?.!]*\s*')
+        if (re.fullmatch(exclusion, prefix) and right < len(text)
+                and re.fullmatch(remaining, text[right + 1:])
+                and re.fullmatch(r'[\w\s-]*', tail)
+                and re.search(r'\w', values[span['end']:right])):
+            return [span]
         ending = re.search(r'(?:\bla\s+)?\bbao nhieu\s*[?.!]*\s*$', tail)
         match = next((m for frame in frames if (m := re.fullmatch(frame, prefix))), None)
         if match is not None:

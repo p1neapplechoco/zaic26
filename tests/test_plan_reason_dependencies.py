@@ -187,3 +187,51 @@ def test_closed_count_request_frames_keep_their_reason_requirement(
 def test_incomplete_or_accent_conflicting_query_frames_stay_unbound(question):
     from src.plan.source_facts import _reason_request
     assert _reason_request(question, 'return_reason', question) == []
+
+
+@pytest.mark.parametrize('context', ['present', 'opaque', 'closed'])
+@pytest.mark.parametrize('fact,question', [
+    ('return_reason', 'Không xét các đơn trả hàng vì giao nhầm, tổng doanh thu còn lại là bao nhiêu?'),
+    ('cancellation_reason', 'Không xét các đơn hủy vì giao trễ, tổng doanh thu còn lại là bao nhiêu?'),
+])
+def test_excluded_reason_cohort_is_owned_by_remaining_revenue_request(
+        rating_pipe, FakeLLM, context, fact, question):
+    column = next(c for f, _, _, c in CAUSES if f == fact)
+    options = ({'extra': column} if context == 'present' else
+               {'opaque': True} if context == 'opaque' else {})
+    pipe = rating_pipe(FakeLLM([]), **options)
+    cert, = pipe._source_preflight({**Q, 'question': question})
+    assert cert['question_matches'] is True
+    assert cert['decision'] == {'present': 'present', 'opaque': 'unknown', 'closed': 'absent'}[context]
+    assert cert['request_evidence']
+
+
+@pytest.mark.parametrize('context', ['present', 'opaque', 'closed'])
+@pytest.mark.parametrize('question', [
+    'Không xét việc trả hàng vì giao nhầm, tổng doanh thu còn lại là bao nhiêu?',
+    'Đã không xét các đơn trả hàng vì giao nhầm, tổng doanh thu còn lại là bao nhiêu?',
+    'Không xét các đơn trả hàng vì giao nhầm, tổng doanh thu còn lại là 60.',
+    'Không xét các đơn trả hàng vì giao nhầm, tổng doanh thu là bao nhiêu?',
+    'Không xét các đơn trả hàng vì, tổng doanh thu còn lại là bao nhiêu?',
+    'Không xét các đơn trả hàng vì giao nhầm, doanh thu còn lại đã được ghi nhận.',
+    'Ghi chú: không xét các đơn trả hàng vì giao nhầm, tổng doanh thu còn lại là bao nhiêu?',
+    'Không xét các đơn trả hàng vì giao nhầm; tổng doanh thu còn lại là bao nhiêu?',
+])
+def test_incomplete_declarative_or_meta_exclusions_do_not_prove_a_dependency(
+        rating_pipe, FakeLLM, context, question):
+    options = ({'extra': CAUSES[0][3]} if context == 'present' else
+               {'opaque': True} if context == 'opaque' else {})
+    pipe = rating_pipe(FakeLLM([]), **options)
+    cert, = pipe._source_preflight({**Q, 'question': question})
+    assert cert['decision'] == 'unbound' and cert['question_matches'] is False
+
+
+@pytest.mark.parametrize('context', ['present', 'opaque'])
+@pytest.mark.parametrize('intent_checks', [False, True])
+def test_remaining_revenue_proxy_cannot_drop_a_bound_exclusion_reason(
+        rating_pipe, FakeLLM, context, intent_checks):
+    plan = {'type': 'number', 'measure': 'revenue', 'period': {'kind': 'this_month'}}
+    pipe = rating_pipe(FakeLLM([reply(plan)]), **({'extra': CAUSES[0][3]} if context == 'present' else {'opaque': True}))
+    q = {**Q, 'question': 'Không xét các đơn trả hàng vì giao nhầm, tổng doanh thu còn lại là bao nhiêu?'}
+    sample = pipe.run_sample(q, 0, configured(intent_checks=intent_checks))
+    assert sample['answer'] is None and sample['sql'] == []
