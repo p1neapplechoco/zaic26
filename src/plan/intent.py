@@ -84,10 +84,11 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     device_proof = _sold_device_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     debt_proof = _debt_snapshot_count_evidence(question, names, profile or {}, as_of) if isinstance(question, str) else None
     shift_proof = _shift_comparison_evidence(question, names, profile or {}, deterministic, shift_policy)
+    tet_proof = _tet_comparison_evidence(question, names, profile or {}, as_of, calendar)
     ranking_proof = _ranking_criterion_evidence(question, names, profile or {}, ranking_criteria)
     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
-               **(shift_proof or {}), **(ranking_proof or {})}
+               **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {})}
     if ordered_proof:
         result["ordered_clauses"], ordered_fields = ordered_proof
         trusted.update(ordered_fields)
@@ -105,6 +106,10 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         entry = contract["fields"].get(field)
         if not isinstance(entry, dict) or entry.get("state") != "known" or not _valid_value(field, entry.get("value")):
             continue
+        if field == "period" and "period" in entry["value"] and any(
+                isinstance(value, dict) and value.get("kind") == "tet"
+                for value in (entry["value"]["period"], entry["value"].get("vs"))):
+            continue  # A model span cannot manufacture the closed calendar proof.
         alternatives = entry.get("alternatives", [])
         if not isinstance(alternatives, list) or any(value != entry["value"] for value in alternatives):
             continue
@@ -149,6 +154,7 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         result["fields"][field].pop("sold_device_scope", None)
         result["fields"][field].pop("debt_snapshot_cutoff", None)
         result["fields"][field].pop("shift_scope", None)
+        result["fields"][field].pop("tet_comparison_scope", None)
         result["fields"][field].pop("ranking_scope", None)
         if field == "unit":
             result["fields"][field].pop("argument", None)
@@ -1213,6 +1219,67 @@ def _debt_snapshot_count_evidence(question, names, profile, as_of):
 
 
 
+def _tet_comparison_evidence(question, names, profile, as_of, calendar):
+    """Own one complete signed comparison of two named Tết calendar periods."""
+    if not isinstance(question, str) or as_of is None or calendar is None:
+        return None
+    text = strip_accents(question).lower()
+    if len(text) != len(question) or any(char in text for char in "\r\n;"):
+        return None
+    year = r"(?:nay|truoc|trc|[1-9]\d{3})"
+    request = re.fullmatch(
+        r"\s*(?:(?:tinh|cho biet)\s+)?(?:doanh thu|dthu)\s+"
+        rf"tet\s+nam\s+(?P<current>{year})\s+(?:so\s+(?:voi|vs)|vs)\s+"
+        rf"tet\s+nam\s+(?P<base>{year})\s+(?:thay doi|tang hay giam)\s+"
+        r"(?:bao nhieu|bnhiu|may)\s*(?:%|phan tram)\s*[?.!]?\s*", text)
+    if request is None:
+        return None
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    if (names is None or "revenue" not in (profile.get("measures") or ())
+            or "pct_change" not in profile.get("comparisons", ["pct_change"])
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources")
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= getattr(names, "pairs", {}).keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))):
+        return None
+    bindings = profile.get("source_bindings") or []
+    if not bindings or any(not isinstance(binding, dict) or not isinstance(binding.get("roles"), dict)
+            or not binding["roles"] or not binding.get("source_identities")
+            or any(not isinstance(identity, dict) or any(not isinstance(identity.get(key), str) or not identity[key]
+                for key in ("declared", "extracted", "identity", "transform")) for identity in binding["source_identities"])
+            for binding in bindings):
+        return None
+    sources = [(i, binding) for i, binding in enumerate(bindings)
+               if {"order_id", "ordered_at", "amount"} <= set(binding["roles"].values())]
+    if not sources:
+        return None
+    labels = {fold(_cn(label) if role == "customer" else label)
+              for role, pairs in names.pairs.items() for label, _ in pairs if isinstance(label, str) and label}
+    labels.update(fold(_cn(label)) for label in names.ckeys)
+    labels.update(fold(label) for label in (*names.pmc, *names.staff_aliases))
+    words = re.sub(r"[^\w\s]", " ", text)
+    if any(label and re.search(r"(?<!\w)" + r"\s+".join(map(re.escape, label.split())) + r"(?!\w)", words)
+           for label in labels):
+        return None
+    try:
+        today = periods._date(as_of)
+        pair = [{"kind": "tet", "year": int(token) if token.isdigit() else today.year - (token in {"truoc", "trc"})}
+                for token in (request["current"], request["base"])]
+        if any(start > end for start, end in (periods.resolve(value, today, calendar) for value in pair)):
+            return None
+    except (schema.PlanError, TypeError, ValueError, KeyError, AttributeError):
+        return None
+    proof = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    proof.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": identity}
+                 for i, binding in sources for identity in binding["source_identities"])
+    entry = lambda value: {"state": "known", "value": value, "evidence": deepcopy(proof)}
+    return {"measure": entry("revenue"), "period": entry({"period": pair[0], "vs": pair[1]}),
+            "grouping": entry(None), "operation": entry("pct_change"),
+            "output": entry({"type": "percent", "output": "scalar"}),
+            "predicates": {**entry([]), "tet_comparison_scope": True}}
+
+
 def _shift_comparison_evidence(question, names, profile, base, approved):
     """Prove one signed comparison of afternoon sales against morning sales."""
     if (approved is not True or not isinstance(question, str)
@@ -1649,6 +1716,10 @@ def source_plan(question, names, contract):
 
 def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None):
     result = _question_semantics(question, profile, names=names)
+    tet_comparison = _tet_comparison_evidence(question, names, profile, as_of, calendar)
+    if tet_comparison:
+        result["fields"].update(tet_comparison)
+        return result
     ordered = _ordered_month_evidence(question, names, profile, as_of)
     if ordered:
         result["ordered_clauses"], result["fields"] = ordered
@@ -1958,6 +2029,10 @@ def check_intent(plan, contract, *, as_of=None, calendar=None):
                 if entry.get("shift_scope") is True:
                     matches = (_shift_operand(actual, "afternoon")
                                and not any(leaf.get(key) for key in ("args", "having", "pick")))
+                    scope = {"exact": True}
+                elif entry.get("tet_comparison_scope") is True:
+                    matches = (not actual and not any(leaf.get(key) for key in ("args", "having", "pick"))
+                               and not set(leaf.get("compare") or {}) - {"kind", "vs"})
                     scope = {"exact": True}
                 elif entry.get("exact") is True:
                     equivalent = device_scope.get("equivalent_where") if device_scope else None
