@@ -1,0 +1,109 @@
+{
+  "status": "PASS_NARROW_SOURCE_REVIEW_AFTER_PROVENANCE_GATES_FIXED",
+  "reviewer": "/root/blind_dev24_semantics_a",
+  "inputs": {
+    "score_pair.py": {
+      "sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d",
+      "bytes": 23117
+    },
+    "test_score_pair.py": {
+      "sha256": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a",
+      "bytes": 17268
+    },
+    "final-green-r3.log": {
+      "sha256": "c44e59e17306a73dd1c59b70746b62ca0ba900b5e1f3f8adb39a0c0c6cfaddb9",
+      "bytes": 113
+    },
+    "official_evaluator": {
+      "path": "research/goal096/candidate-v56-grounding/src/evaluator.py",
+      "sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+      "bytes": 11206
+    },
+    "scoped_header_parser": {
+      "path": "research/goal096/runs/clean-dev-raw-teacher-pilot/json_spans.py",
+      "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+      "bytes": 1768
+    },
+    "unchanged_pair_deriver": {
+      "path": "research/goal096/runs/clean-dev-val394-paired-tools/derive.py",
+      "sha256": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+      "bytes": 8664
+    },
+    "unchanged_initial_parity_driver": {
+      "path": "research/goal096/runs/clean-dev-val394-tools/infer.py",
+      "sha256": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+      "bytes": 8114
+    }
+  },
+  "resolved_findings": [
+    {
+      "original_source_sha256": "bbe708942df1641b1a62aab154e104825a76376b3a799d65cbf5000ee846433d",
+      "issue": "Subsequently read critical metadata was not explicitly required to belong to reopened archive.",
+      "resolution": "CRITICAL_MEMBERS inclusion precedes arm_metadata reads; every required file is also reopened/hash-joined to actual force-downloaded archive and local extracted bytes."
+    },
+    {
+      "original_source_sha256": "bbe708942df1641b1a62aab154e104825a76376b3a799d65cbf5000ee846433d",
+      "issue": "Shared service/binding hash comparisons did not re-open model-card/runtime/final producer proof.",
+      "resolution": "Pinned unchanged native BINDING and explicit relocation map feed held b722 verify_proofs; modelcards/runtime/producer/final declared adapter hashes are verified and archived arms must match exact source rederivation. The service receipt also binds the original before-service model/adapter proof and all7 expected model hashes."
+    }
+  ],
+  "remaining_blocking_findings": [],
+  "checks": [
+    "Both private force-download receipts must close394 selected/394 completed/zero tail, actual terminal checkpoint, all critical local+archive bytes and dynamic regular-member inventory before reference loading.",
+    "Process/dispatch/terminal joins include child+parent birth identities, argv suffix/runtime/no retry, mode, result/stdout/stderr hashes and stable identical service across both arms. Native preflight/control schemas inspected; actual base preflight/inference identity/runID equality and workers16 match these predicates.",
+    "Source closure explicitly requires522unchanged hashes, correct source origins,0 blocked APIs,394 selected questions and0 training-question/reference decodes; source-only preflight0generation and inferenceSDKretries2.",
+    "Original frozen20d/config9ee/view7ec/capture14b/questions identity is equal across arms; binding/source rederivation permits only declared arm/alias/receipt/process substitutions.",
+    "Same CAPTURE14b ledger and unchanged infer9a0.initial_parity recompute saved initial hashes/seeds/schema/thinking/.6temperature/max4096; preserved inference_error records remain denominator members and cannot invent a parity claim.",
+    "Official evaluator957c99 and spans2ec are source-pinned read_bytes->compile, without reformatting numeric/string predictions. Reference0b5 is loaded only after both terminal/proof/journal/parity gates. Header projection decodes exactly394 selected TRAIN-reference bodies and3000 ID headers; outside bodies0.",
+    "Full394 unique IDs include all22 protected and exactly4businesses. C/W/A counts, PA=(C-W)/394, all9 transitions, changed grades and per-business counts are computed without status/grade filtering or teacher/rule modification.",
+    "Scoring output must be fresh/disjoint from declared input/proof directories; all protected files are rehashed before output creation.",
+    "Owner final14 purely fictional controls PASS0.199s source/log pins inspected. Reviewer did not rerun tests or evaluate actual records/reference values."
+  ],
+  "actual_metadata_anchors": [
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/PINS.json",
+      "sha256": "c4ba4ffbadaac837eda59fdae9284fc62927e697d3e9119ec1b9d8374bce00d9"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RUN.json",
+      "sha256": "09f5c731a680e1e856832f81594c5aa9571cff45fb9bf54869594cd6a8002f46"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RESULT.json",
+      "sha256": "019efff35d0e60f296ee4ab1932c8628e7ccce3662858fe43d57e63aa3798d40"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/control/preflight/terminal.json",
+      "sha256": "2c120c145bf6e7876c0c3cdd4125accefdb02904dc004f72b9be18b810507fb5"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/PINS.json",
+      "sha256": "53bd57937ea55c18fc04ce6aa47656af7c1242046672c88553db02e8dd0d3a8a"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RUN.json",
+      "sha256": "17d55914edef07b898873fd982e36be4959ee17af78e8a729e791fc498db5b51"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RESULT.json",
+      "sha256": "ad123f88125c49e1dbc5694ffbbe3b3abc4211083dc6d12dff975a5c4340ca29"
+    },
+    {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/control/preflight/terminal.json",
+      "sha256": "7e43a55ffaeb2907f3b781d3007f4ae096758267a892fce698fa61a7105cec42"
+    }
+  ],
+  "reviewer_calls": {
+    "actual_current_pair_record_or_reference_body_decodes": 0,
+    "actual_record_evaluation": 0,
+    "network_model_native_GPU_calls": 0,
+    "tests_rerun": 0,
+    "production_or_scorer_source_edits": 0,
+    "sealed57_whitelist_or_review_edits": 0
+  },
+  "limits": [
+    "This is a source review, not permission to score an incomplete arm. Root must supply both actual final private force-closed trees, original binding and its correctly pinned explicit relocation map.",
+    "Offline check hashes final declared adapter files and checks the original before-service base-model hash proof; it does not reload Torch state or independently reread the23.9GB base weight file.",
+    "No current paired C/W/A/PA or public result was calculated, inspected or claimed."
+  ]
+}

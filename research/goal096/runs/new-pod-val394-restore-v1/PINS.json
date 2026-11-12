@@ -1,0 +1,53 @@
+{
+  "status": "HELD_TWO_FICTIONAL_CONTROLS_PASS_NO_NATIVE_EXECUTION",
+  "files": {
+    "restore.py": {
+      "sha256": "7e9facfc09fee3e4a68bc1dc2750b1500899465978b9ca6a040a1a145956ff7c",
+      "bytes": 9159
+    },
+    "base_restore.py": {
+      "sha256": "99cb7fc06348ddeb7abd32e494e000c32be01ed55895da9910d50df2d6ed6404",
+      "bytes": 7237
+    },
+    "MANIFEST.json": {
+      "sha256": "e59307f8cf8c327d2a0a5715fd049dfd276b38a847a62a919161ea8a6c9b1726",
+      "bytes": 388252
+    },
+    "README.md": {
+      "sha256": "b6a6fb0c44fa3dab033546a37b78cb0f0abcb4d0e7a288a72058998c84a96b56",
+      "bytes": 3912
+    },
+    "test_restore.py": {
+      "sha256": "b312631a84c5dd99b80b029c399bdc36a9fe5f9bd1cb7d1a3bc7ffb767e9dd80",
+      "bytes": 1844
+    },
+    "controls.log": {
+      "sha256": "0d5f19ead2bf9676d74342ac6c647b4bf2294bed713605930a76f4b7d5b1c878",
+      "bytes": 100
+    },
+    "controls-red.log": {
+      "sha256": "bc7c90edcb0da1775a3d7cf4f3eb8b00abf7583f75988c7ec7a8c08e1a7bf88e",
+      "bytes": 1952
+    },
+    "build_manifest.py": {
+      "sha256": "8e29cd787955240781d724575a6aaca77a485676694b46e53de8c6cca5d6678e",
+      "bytes": 5235
+    }
+  },
+  "archive_member_counts": [
+    22,
+    1813,
+    17,
+    10
+  ],
+  "selected_member_counts": [
+    22,
+    1,
+    17,
+    10
+  ],
+  "preserved_source_cache_files": 411,
+  "raw_inventory": 161,
+  "SDK_unique_files": 9,
+  "SDK_evidence_pin_entries": 11
+}

@@ -1,0 +1,46 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+  "prefix": "experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/140b53d8ec7ab7c87d54ade9de6b8f4215de9da8/experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+  "files": {
+    "CHECKPOINT_ARCHIVE_RECEIPT.json": {
+      "bytes": 4875,
+      "sha256": "85290ad764fff49f041fd9446533621b02342c27c6eb2ce72f7c26407da629a5"
+    },
+    "TRAINING_BACKUP_SUMMARY.json": {
+      "bytes": 12938,
+      "sha256": "65411d4fd125f72ce330c54bd54b286bafd07b32b75a6f1befc2adc0a75ac845"
+    },
+    "reviewed25-four-update-checkpoints.tar.gz": {
+      "bytes": 204316602,
+      "sha256": "1e19abe62cf9e7916405433711930f92b036d8c0e341bff82a2582c22e3150f3"
+    },
+    "runtime-and-restoration-proofs.tar.gz": {
+      "bytes": 95284,
+      "sha256": "1a8ddc88178586d4e62b67987d4666a8adeae08737f01a495bb1237efb2a8039"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 767,
+      "sha256": "74d3eba7e5864c18beac94bfddc81f79a3aca06aa90864392230595a649ef637"
+    }
+  },
+  "file_count": 5,
+  "bytes": 204430466,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "TRAINED_4_STEPS_QUALITY_UNMEASURED_PAIRED394_PENDING",
+  "verified_results": {
+    "TRAIN_reference_evidence": 20,
+    "adapter_serving_verified": false,
+    "optimizer_steps": 4,
+    "raw_evidence": 5,
+    "teacher_contexts": 25
+  },
+  "completed_utc": "2026-11-12T16:59:40.504731+00:00"
+}

@@ -1,0 +1,57 @@
+{
+  "status": "PASS_NARROW_SOURCE_REVIEW_AFTER_TWO_PROVENANCE_FIXES",
+  "reviewer": "/root/v52_failed_mechanisms",
+  "inputs": {
+    "derive.py": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+    "test_derive.py": "9c83745187cdcb190be903551c0488e712738c8fe2e1829b8288b7f8d7a384a0",
+    "independent-final-green.log": "c4bbf891f602d211a15c2adca40067ee573f96de0b058d6dc726e14f8b27f647"
+  },
+  "resolved_findings": [
+    "Service argv[0] now requires the exact evaluation interpreter, tying the dedicated runtime receipt to the service launch.",
+    "Final training identity now requires43c model revision and exact reviewed worker_v2/raw-data hashes, preventing a different training producer/base from satisfying only dataset/source fields."
+  ],
+  "remaining_blocking_findings": [],
+  "independent_fictional_controls": {
+    "methods": 5,
+    "returncode": 0,
+    "duration_seconds": 0.098,
+    "fresh_temporary_and_bytecode_namespace": true
+  },
+  "AST_changed_definitions": {
+    "base:infer.py": [
+      "main"
+    ],
+    "base:runtime.py": [
+      "build_runtime"
+    ],
+    "base:controller.py": [
+      "accept_child",
+      "service"
+    ],
+    "base:serialization.py": [],
+    "adapter:infer.py": [
+      "main",
+      "run_context"
+    ],
+    "adapter:runtime.py": [
+      "build_runtime"
+    ],
+    "adapter:controller.py": [
+      "accept_child",
+      "service"
+    ],
+    "adapter:serialization.py": []
+  },
+  "preserved": [
+    "Full PlanPipeline.solve arguments,16workers,3samples,2repairs,seed/schema/prompt parity and SDK retries2.",
+    "Question/source/cache/readonly SQL/thread-local socket and prediction-equivalence fences.",
+    "Separate base/adapter output roots and run identities; matching per-arm preflight source hashes.",
+    "Actual pinned training/checkpoint/adapter hashes and model-card alias/parent relations before publication."
+  ],
+  "limits": [
+    "Actual pair binding, service observations, source-only preflight, inference and terminal receipts are still pending; this source review grants no readiness or quality claim.",
+    "SHA-pinned external receipts remain the trust inputs; source derivation is not an independent semantic or model-weight training audit."
+  ],
+  "reviewer_actual_model_native_GPU_label_question_answer_or_target_reads_calls": 0,
+  "production_or_helper_source_edits_by_reviewer": 0
+}

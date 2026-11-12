@@ -1,0 +1,40 @@
+{
+  "status": "PASS_READ_ONLY_SOURCE_REVIEW",
+  "scope": "B process/protection/initial-request parity and unchanged official metric path",
+  "inputs": {
+    "score_pair.py": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d",
+    "test_score_pair.py": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a",
+    "final-green-r3.log": "c44e59e17306a73dd1c59b70746b62ca0ba900b5e1f3f8adb39a0c0c6cfaddb9"
+  },
+  "findings": [],
+  "resolved_findings": [
+    "Archived actual child/parent launch, dispatch, preflight, result and stdout/stderr joins are mandatory before labels.",
+    "All522 source/raw/cache closure, source origins, blocked APIs and selected scope are mandatory before labels.",
+    "Every observable initial model sample must independently match full14b message/schema/settings/CRC seed through unchanged parent driver; inference failures remain in394 denominator.",
+    "Critical metadata is required inside reopened pinned archive."
+  ],
+  "source_checks": [
+    "All394 and22 protected validation identities remain; no quality filter.",
+    "Common source/config/view/capture/service and reviewed arm source derivation are gated before selected labels.",
+    "Grades use unchanged pinned957c score_single_prediction and fixed394 signed denominator.",
+    "Nine C/W/A transitions are bookkeeping only; answer match does not certify teacher semantics."
+  ],
+  "provided_control_receipt": {
+    "tests": 14,
+    "returncode": 0,
+    "seconds": 0.199,
+    "reviewer_reran": false
+  },
+  "separate_review": "A independently covers proof relocation/rederivation and before-service model/adapter proof chain; B inspected their integration and ordering.",
+  "reviewer_boundary": {
+    "actual_records_decoded": false,
+    "references_or_labels_opened": false,
+    "scorer_main_run": false,
+    "native_model_SDK_SQL_calls": 0,
+    "production_edits": 0
+  },
+  "limits": [
+    "Source review only; actual two terminal downloads and proof identities must pass at execution.",
+    "No actual scores or semantic teacher approval follow from this review."
+  ]
+}

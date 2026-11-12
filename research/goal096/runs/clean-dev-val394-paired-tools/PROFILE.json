@@ -1,0 +1,22 @@
+{
+  "status": "HISTORICAL_EXPECTATIONS_NOT_CURRENT_RUNTIME_PROOF",
+  "source": "research/goal096/runs/v54-native/bank-terminal-files/runtime-before.json",
+  "source_sha256": "e4288e7e3df82cea0dc90d46d1502445b72219709b60af78561cf4365ef0688e",
+  "packages": {
+    "vllm": "0.33.0",
+    "torch": "2.14.0",
+    "transformers": "5.20.2",
+    "xgrammar": "0.2.8",
+    "duckdb": "1.5.4",
+    "numpy": "2.4.6",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5",
+    "openai": "3.49.0"
+  },
+  "supplemental_historical_packages": {
+    "huggingface-hub": "1.33.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  },
+  "current_runtime_verified": false
+}

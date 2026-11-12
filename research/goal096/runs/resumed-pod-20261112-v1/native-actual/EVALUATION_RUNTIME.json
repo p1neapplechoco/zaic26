@@ -1,0 +1,17 @@
+{
+  "python_prefix": "/marimo/zaic26-evaluation-venv",
+  "python": "3.13.11",
+  "packages": {
+    "torch": "2.14.0",
+    "transformers": "5.20.2",
+    "vllm": "0.33.0",
+    "openai": "3.49.0",
+    "duckdb": "1.5.4",
+    "pandas": "3.1.1",
+    "numpy": "2.4.6",
+    "xgrammar": "0.2.8",
+    "huggingface_hub": "1.33.0",
+    "tokenizers": "0.23.3",
+    "safetensors": "0.8.0"
+  }
+}

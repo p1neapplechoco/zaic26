@@ -1,0 +1,24 @@
+{
+  "status": "PENDING_PAIRED_BACKUP_BINDING",
+  "uploader_path": null,
+  "arms": {
+    "base": {
+      "model_alias": "gemma-43c9d014b231-43c9d014b231",
+      "pins_sha256": null,
+      "preflight_sha256": null,
+      "run_sha256": null,
+      "run_id": null,
+      "launch_sha256": null,
+      "prefix": null
+    },
+    "adapter": {
+      "model_alias": "goal096-raw25-4step",
+      "pins_sha256": null,
+      "preflight_sha256": null,
+      "run_sha256": null,
+      "run_id": null,
+      "launch_sha256": null,
+      "prefix": null
+    }
+  }
+}

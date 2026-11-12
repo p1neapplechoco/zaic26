@@ -1,0 +1,32 @@
+{
+  "status": "PASS_NARROW_PER_ARM_BACKUP_DERIVATION_REVIEW",
+  "reviewer": "/root/v52_failed_mechanisms",
+  "inputs": {
+    "derive_backups.py": "4192b7d2814dc496179b810890d25b676a8f9a6e4c2f7bdfeacf01f53aa8bdfa",
+    "test_derive_backups.py": "ef59f918e40fd3bd596423ab749f6d3ecf20b0727b064aaf4785c963e61253e6",
+    "parent_checkpoint.py": "f55bd894e5bd91dd833625b6d8f03a6d71211d55ea32ef4ce284f171b7e39fa1",
+    "C_BACKUP_CONTROLS.log": "56f8a46a7e5d585eb1595bcad2b84322b0975d32e2c1d88e1043693f14f92652"
+  },
+  "blocking_findings": [],
+  "independent_fictional_controls": {
+    "methods": 7,
+    "returncode": 0,
+    "duration_seconds": 0.171,
+    "fresh_temp_and_bytecode_namespace": true
+  },
+  "checks": [
+    "Exact f55 parent source is required before literal-counted substitutions; unknown parent spans fail.",
+    "Per-arm BASE/CONTROL/private prefix and model alias are separated. Runtime metadata binds selected arm RUN/launch hashes,run_id,arm/model and all six common source/config/view/question-input identities.",
+    "Original PINS/preflight/source/tool hashes,394-question identities including22 protected IDs,launch/runtime denominator checks and static metadata stability remain.",
+    "Complete newline prefix,unique selected IDs,arm/question/run metadata,partial-tail exclusion,stable double-read prefix and tar-member reopening/hash verification remain.",
+    "Final success flag additionally requires the generic paired-arm terminal result and matching run_id/completed394; no score or reference access is introduced.",
+    "Unchanged845 private uploader pin/env credential scans/forced-download verification remain; first20/every50/final cadence and no-signal behavior are preserved.",
+    "The live selected arm can bind while the other arm remains unstarted; the unstarted arm cannot itself derive without its own required pins."
+  ],
+  "limits": [
+    "Review is source-only. Actual live binding,backup launch,private uploads and independent terminal verification remain root-owned.",
+    "A final archive preserves a terminated run; final_journal_complete and controller success remain separate from prefix durability and any quality score."
+  ],
+  "reviewer_native_model_network_uploader_actual_callback_or_label_calls": 0,
+  "source_edits_by_reviewer": 0
+}

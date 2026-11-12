@@ -1,0 +1,33 @@
+{
+  "status": "PASS_NARROW_CHECKPOINT_STAGING_SOURCE_REVIEW",
+  "reviewer": "/root/v52_failed_mechanisms",
+  "inputs": {
+    "stage.py": "f5a1c0fea5532ea6933a83d621c205b172e85b6a210882eeb40ccba65f0b7171",
+    "STAGING_INPUTS.json": "65f843d24a197bc8056a38dc3ed1ae9ca3925d22eeaf7fb3faa9214b81727660",
+    "archive_support.py": "ac09469c0354db3833811ed0762af61063974fab52b431a5f780a3d63604b21c",
+    "hf_upload_essentials.py": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c",
+    "test_stage.py": "ceaa7fb1a242b4aa1b53543b3539161f9f6abb606853e60782fdb94bb2cad1fb",
+    "C_REVIEW_CONTROL.log": "8955e8153630f7c3ea984eb5b08a559ce5980b2d143de565210c7a067b165a34"
+  },
+  "blocking_findings": [],
+  "checks": [
+    "Exact25 approved IDs,4complete8/8/8/1 groups,source/control identity,actual training rc0 and5raw/20TRAIN-reference evidence tiers are required.",
+    "Every checkpoint recursive inventory,all payload hashes,nested adapter inventory/identity andlatest commitment are checked; missing/extra/symlink/corrupt files fail.",
+    "Fresh fixed sibling output does not replace train-v1. Only four groups of adapter/state.pt files,actual runtime/restoration receipts and explicitly pinned tools are selected; no baseweights/rawQA/datasets/cache archive enters the payload.",
+    "Unchanged archive_support streams and reopens every member,compares member and input hashes before/after,and never loads optimizer/RNG serialization.",
+    "The separately invoked unchanged845 uploader retains env-only auth,private immutable-prefix enforcement,known credential scans for plain and archived members,and forced-download SHA verification.",
+    "CPU launch receipts are archived generically. The helper does not assert the wrapper PID is an independently observed CPU-worker PID; summary actual_child refers to the training worker."
+  ],
+  "independent_fictional_controls": {
+    "methods": 1,
+    "returncode": 0,
+    "duration_seconds": 0.016,
+    "fresh_temp_and_bytecode_namespace": true
+  },
+  "limits": [
+    "No actual native training/checkpoint file or state.pt was opened by reviewer. Actual staging/upload and all runtime receipts remain root-owned actions.",
+    "This is archival integrity review,not adapter quality or semantic teacher certification."
+  ],
+  "reviewer_native_GPU_Torch_model_network_credential_or_actual_target_calls_reads": 0,
+  "source_edits_by_reviewer": 0
+}

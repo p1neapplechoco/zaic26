@@ -1,0 +1,28 @@
+{
+  "pid": 23943,
+  "pgid": 23943,
+  "start_ticks": 249280,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-clean-dev-val394-pair-v1/base/infer.py",
+    "--mode",
+    "preflight",
+    "--runtime-sha256",
+    "a007479e3525f6b9638a1287450ce15b8b2165d413146d8784a5de09fbe3f93c"
+  ],
+  "started_utc": "2026-11-12T17:04:49.269053+00:00",
+  "parent": {
+    "pid": 23942,
+    "pgid": 23942,
+    "start_ticks": 249273
+  },
+  "service_before": {
+    "pid": 22072,
+    "pgid": 22072,
+    "start_ticks": 193212,
+    "receipt_sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031",
+    "argv_sha256": "5e2a7647d34e79e6ed185ac58150e7f308f8417117cf5db4cccf6db7034e876a"
+  }
+}

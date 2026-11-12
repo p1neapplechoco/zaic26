@@ -1,0 +1,36 @@
+{
+  "status": "HELD_STAGE_ONLY_ONE_FICTIONAL_CHECKPOINT_CONTROL_PASS",
+  "files": {
+    "stage.py": {
+      "sha256": "f5a1c0fea5532ea6933a83d621c205b172e85b6a210882eeb40ccba65f0b7171",
+      "bytes": 10408
+    },
+    "archive_support.py": {
+      "sha256": "ac09469c0354db3833811ed0762af61063974fab52b431a5f780a3d63604b21c",
+      "bytes": 8417
+    },
+    "STAGING_INPUTS.json": {
+      "sha256": "65f843d24a197bc8056a38dc3ed1ae9ca3925d22eeaf7fb3faa9214b81727660",
+      "bytes": 5442
+    },
+    "README.md": {
+      "sha256": "3fc92144fe86ae170fa97681ed3dd7420ed73ff07a70df9573fd8d61315c85b5",
+      "bytes": 3071
+    },
+    "test_stage.py": {
+      "sha256": "ceaa7fb1a242b4aa1b53543b3539161f9f6abb606853e60782fdb94bb2cad1fb",
+      "bytes": 2137
+    },
+    "control.log": {
+      "sha256": "0c1444824fd71eec878a61b61872df1e891b1aacd98843caec2dfe110aef03c8",
+      "bytes": 98
+    },
+    "control-red.log": {
+      "sha256": "96489f613546f20369cd9fc6eb9a604f20d9b32838ebb33cccf6af44cfb2b2eb",
+      "bytes": 999
+    }
+  },
+  "uploader_sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c",
+  "local_native_model_network_calls": 0,
+  "actual_checkpoint_read_by_author": false
+}

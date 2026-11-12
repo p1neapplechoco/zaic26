@@ -1,0 +1,46 @@
+{
+  "status": "PREFLIGHT_SOURCE_ONLY_PASS",
+  "run_id": "16a1463571403fe525082913cd39c35e2ca954baee75408040917731c515b8af",
+  "selected": 394,
+  "targets": 0,
+  "labels_or_references": false,
+  "training": false,
+  "ready": [
+    {
+      "business_id": "biz_112",
+      "semantic_status": "ok",
+      "name_index_ready": true
+    },
+    {
+      "business_id": "biz_113",
+      "semantic_status": "ok",
+      "name_index_ready": true
+    },
+    {
+      "business_id": "biz_127",
+      "semantic_status": "ok",
+      "name_index_ready": true
+    },
+    {
+      "business_id": "biz_130",
+      "semantic_status": "ok",
+      "name_index_ready": true
+    }
+  ],
+  "generation_calls": 0,
+  "protected_closure": {
+    "unchanged": true,
+    "before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "protected_files": 522,
+    "source_origins_verified": true,
+    "blocked_API_attempts": [],
+    "readonly_DB_queries": 96,
+    "question_payloads_decoded": 394,
+    "training_question_payloads_decoded": 0,
+    "reference_payloads_decoded": 0,
+    "preaudit_platform_metadata": "Linux-4.19.0-gvisor-x86_64-with-glibc2.41",
+    "SDK_max_retries": null
+  },
+  "finished_utc": "2026-11-12T17:04:52.784527+00:00"
+}

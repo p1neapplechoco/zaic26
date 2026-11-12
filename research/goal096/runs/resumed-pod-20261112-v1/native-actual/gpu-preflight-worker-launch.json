@@ -1,0 +1,26 @@
+{
+  "pid": 19081,
+  "pgid": 19081,
+  "start_ticks": 91233,
+  "args": [
+    "/marimo/zaic26-training-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-reviewed25-tools-v2/worker_v2.py",
+    "--raw-data-sha256",
+    "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+    "--controls",
+    "/marimo/goal096-resumed-20261112-v1/CONTROLS.json",
+    "--controls-sha256",
+    "296052482a25bca53cbe626203b10441ffc11fdd3f10ae1ea9f32826a3726d8e",
+    "--dataset",
+    "/marimo/goal096-restored-repo/research/goal096/runs/clean-train128-reviewed-export/targets-v1",
+    "--source-root",
+    "/marimo/zaic26-v56-grounding",
+    "--model-root",
+    "/marimo/goal096-models/gemma-43c9d014b231",
+    "--output",
+    "/marimo/goal096-resumed-20261112-v1/gpu-preflight-v1"
+  ],
+  "started_at": 1794501508.798226
+}

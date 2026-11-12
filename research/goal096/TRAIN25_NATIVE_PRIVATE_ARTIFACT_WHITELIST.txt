@@ -1,0 +1,4 @@
+research/goal096/runs/new-pod-restore-v1/MANIFEST.json
+research/goal096/runs/new-pod-val394-restore-v1/MANIFEST.json
+research/goal096/runs/new-pod-val394-restore-v1/val394-input-restore-tools-v1.tar.gz
+research/goal096/runs/reviewed25-native-checkpoint-tools/STAGING_INPUTS.json

@@ -1,0 +1,16 @@
+{
+  "status": "BOUND_PAIRED_ARM_TEMPLATE_PENDING_PREFLIGHT",
+  "native_base": "/marimo/goal096-clean-dev-val394-pair-v1/base",
+  "arm": "base",
+  "files": {
+    "infer.py": "7cbff067ab70d3a9f80ebe5fad2f69cc0e2769008b9552d291411980df0b788b",
+    "runtime.py": "a007479e3525f6b9638a1287450ce15b8b2165d413146d8784a5de09fbe3f93c",
+    "controller.py": "1bebfac32fd3ef2f2fac2ad30241456218e72d00c1deab9889f693a77bb3151c",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c"
+  },
+  "binding_sha256": "e5278a3953b11b95b54f649d186d1b5a6241f75cbd7d2246c21c83c074bc0849",
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "selected": 394,
+  "workers": 16,
+  "targets": 0
+}

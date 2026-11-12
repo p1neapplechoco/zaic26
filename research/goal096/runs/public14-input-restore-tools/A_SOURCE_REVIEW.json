@@ -1,0 +1,56 @@
+{
+  "status": "PASS_READ_ONLY_SOURCE_REVIEW_NO_BLOCKING_FINDING",
+  "reviewer": "/root/blind_dev24_semantics_a",
+  "scope": "One root-owned PUBLIC14 byte restoration into a separate source-only target; paired TRAIN inference remains running against different raw roots.",
+  "inputs": {
+    "worker.py": {
+      "sha256": "2e7d4990f25758fa2e4ae1d01a4b8109c0129fe3554c638056710f01be7ba45d",
+      "bytes": 7108
+    },
+    "canonicalize_zip.py": {
+      "sha256": "0842cfe8aa22d62976ffcbd3d97b81a3b8306b8a840489fbfa4589abcfb7d89b",
+      "bytes": 6361
+    },
+    "raw-input-freeze.json": {
+      "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+      "bytes": 10325
+    },
+    "PREPARATION.json": {
+      "sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0",
+      "bytes": 21779
+    },
+    "test_restore.py": {
+      "sha256": "aa2fb2c1196f99a1ce6141992a1e5d93265efdb4c35d1ea1e87238189958d8ee",
+      "bytes": 1860
+    },
+    "green.log": {
+      "sha256": "edb4e2159c923ea45a32656078835cdf531c3d7b414c670dd786978875cb0678",
+      "bytes": 101
+    }
+  },
+  "checks": [
+    "Pinned official ZIP URL plus exact64149714-byte size and46fb50f926ed1510b9f099a53918f45e304b256680452c93e74401b4a5442c52 SHA before canonicalizer.",
+    "Held0842 canonicalizer requires exact manifest97 canonical regular file names/hashes; rejects ambiguous/unknown names, traversal, special/symlink/encrypted ZIP entries; canonical extraction copies opaque bytes only.",
+    "Manifest15e public_test97 matches actual PREP92b raw inventory:96 source files plus questions.jsonl b33a;14 businesses and56 prepared artifacts. Questions copied/hashes and1000 binary newlines counted; no question JSON decode.",
+    "Guarded source path derives actual frozen root correctly from source-freeze.json parents[2];232payloads,59src,56prepared and6receipt/tool pins rehash before/after (294guardedfiles).",
+    "Staging is a unique sibling on TARGET filesystem. Entire staged97-file inventory/hash check occurs before target rename. Existing partial TARGET or symlink itself is preserved under a unique sibling name, then the complete tree is renamed into place. Target ancestors and staged/existing completed trees reject symlinks.",
+    "Existing exact complete target is reused without mutation; extras/symlinks prevent falsely treating a partial tree as complete.",
+    "No production source edits, source preparation, engine evaluation, model/inference/train calls, scorer/reference accesses or old service identity adoption.",
+    "Three owner fictional controls cover verified publication plus prior-root preservation, failure before moving a bad-stage target, and rejection of extras/symlinks. Actual green.log hash and3PASS0.003s inspected; reviewer did not rerun tests."
+  ],
+  "blocking_findings": [],
+  "limits": [
+    "Publication uses two individually atomic renames. A crash between them can leave TARGET temporarily absent while the prior root remains preserved and verified staging remains available; no concurrent PUBLIC reader is assumed.",
+    "Existing-complete branch verifies exact raw hashes and opaque1000 lines; it does not redownload the known official ZIP.",
+    "This is source-code/pin review only; root must record actual download/restore rc and before/after receipt. No inference quality or PUBLIC PA claim."
+  ],
+  "reviewer_calls": {
+    "native": 0,
+    "network": 0,
+    "model_or_GPU": 0,
+    "tests": 0,
+    "PUBLIC_question_or_reference_body_decodes": 0,
+    "production_source_edits": 0,
+    "sealed57_whitelist_or_review_edits": 0
+  }
+}

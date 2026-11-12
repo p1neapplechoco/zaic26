@@ -1,0 +1,17 @@
+{
+  "status": "REVIEWED_INACTIVE_PAIRED_BACKUP_REBIND_SEVEN_FICTIONAL_CONTROLS_PASS_ACTUAL_BINDINGS_PENDING",
+  "files": {
+    "derive_backups.py": "4192b7d2814dc496179b810890d25b676a8f9a6e4c2f7bdfeacf01f53aa8bdfa",
+    "test_derive_backups.py": "ef59f918e40fd3bd596423ab749f6d3ecf20b0727b064aaf4785c963e61253e6",
+    "backup-red.log": "dad20560347189dce9e8000446778e7c40fe2130fdce1d380f45052bcf8428c2",
+    "backup-green.log": "36023bcdc5f454aa634a752aba7fe3b0c9de99f28ed96a93221a45148ec0e46c",
+    "BACKUP_BINDING.pending.json": "dafbfb9a927bbbb575b211855049ec59e24afbdaf3d941705e06f20c6100297c",
+    "BACKUP_HANDOFF.md": "6647718fd8ecd45b1cd06888a5addcd6d6705199badef27adc4153e84527e5df"
+  },
+  "parent_checkpoint_sha256": "f55bd894e5bd91dd833625b6d8f03a6d71211d55ea32ef4ce284f171b7e39fa1",
+  "parent_paired_deriver_sha256": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+  "actual_PINS_RUN_preflight_launch_observations": 0,
+  "actual_derived_backup_outputs": 0,
+  "backup_or_uploader_native_network_model_calls": 0,
+  "peer_review_sha256": "845ffc79d581b18a0fa0550b7601d3310c8030aacdbe1955963762c7a3597317"
+}

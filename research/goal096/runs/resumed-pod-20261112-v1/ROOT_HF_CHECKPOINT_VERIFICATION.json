@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_PRIVATE_FRESH_DOWNLOAD_AND_ALL_MEMBER_HASH_CLOSURE_PASS",
+  "revision": "140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+  "prefix": "experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+  "private": true,
+  "files_freshly_downloaded": 5,
+  "archive_members": {
+    "reviewed25-four-update-checkpoints.tar.gz": 27,
+    "runtime-and-restoration-proofs.tar.gz": 47
+  },
+  "optimizer_steps": 4,
+  "teacher_contexts": 25,
+  "quality_measured": false,
+  "Torch_state_deserialized": false
+}

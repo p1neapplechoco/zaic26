@@ -1,0 +1,50 @@
+{
+  "status": "REVIEWED_SOURCE_ONLY_PUBLIC14_RAW_RESTORE_PACKET_FICTIONAL_CONTROLS_PASS_NATIVE_PENDING",
+  "files": {
+    "worker.py": {
+      "bytes": 7108,
+      "sha256": "2e7d4990f25758fa2e4ae1d01a4b8109c0129fe3554c638056710f01be7ba45d"
+    },
+    "canonicalize_zip.py": {
+      "bytes": 6361,
+      "sha256": "0842cfe8aa22d62976ffcbd3d97b81a3b8306b8a840489fbfa4589abcfb7d89b"
+    },
+    "raw-input-freeze.json": {
+      "bytes": 10325,
+      "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd"
+    },
+    "PREPARATION.json": {
+      "bytes": 21779,
+      "sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0"
+    },
+    "test_restore.py": {
+      "bytes": 1860,
+      "sha256": "aa2fb2c1196f99a1ce6141992a1e5d93265efdb4c35d1ea1e87238189958d8ee"
+    },
+    "red.log": {
+      "bytes": 3145,
+      "sha256": "89aad966638474828154ae17032103403f90de133679d61497b5758907a24b6e"
+    },
+    "green.log": {
+      "bytes": 101,
+      "sha256": "edb4e2159c923ea45a32656078835cdf531c3d7b414c670dd786978875cb0678"
+    },
+    "REPORT.json": {
+      "bytes": 4651,
+      "sha256": "6782b56b566222bf36107f88f3ed36f73cc6eb01052488ac0b6730d0d82a3b92"
+    },
+    "RESTORE_RECIPE.md": {
+      "bytes": 2900,
+      "sha256": "7b3dea90374ecfafe1c2a6fde0dfc8271acfef6d0988731d3870a090dfa2465c"
+    },
+    "public14-raw-restore-v1.tar.gz": {
+      "bytes": 14857,
+      "sha256": "800248a1b6e72f340710a2af6254418dd406107e0b2bb06a8db78a02efebcf70"
+    }
+  },
+  "archive_regular_members": 4,
+  "archive_reopened": true,
+  "fictional_tests": 3,
+  "actual_public_download_native_inference_scoring_calls": 0,
+  "peer_review_sha256": "c16467711a743d3ccdb28eae5645cca279c5e2c3dcedf940df1a0eea64a7b1a8"
+}

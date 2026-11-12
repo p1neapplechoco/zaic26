@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ROOT_FOCUSED_NEW_RESEARCH_TOOL_CHECKS",
+  "test_methods_passed": 34,
+  "failures": 0,
+  "checks": [
+    {
+      "path": "research/goal096/runs/new-pod-restore-v1/test_restore.py",
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.017s\n\nOK\n",
+      "source_sha256": "ce514984cf2f97bcc78b0aa214e9fa9e19a7a902bf0e9cd765f6559b7ded3d51"
+    },
+    {
+      "path": "research/goal096/runs/new-pod-val394-restore-v1/test_restore.py",
+      "returncode": 0,
+      "output": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.013s\n\nOK\n",
+      "source_sha256": "b312631a84c5dd99b80b029c399bdc36a9fe5f9bd1cb7d1a3bc7ffb767e9dd80"
+    },
+    {
+      "path": "research/goal096/runs/clean-dev-val394-paired-tools/test_derive.py",
+      "returncode": 0,
+      "output": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.099s\n\nOK\n",
+      "source_sha256": "9c83745187cdcb190be903551c0488e712738c8fe2e1829b8288b7f8d7a384a0"
+    },
+    {
+      "path": "research/goal096/runs/clean-dev-val394-paired-tools/test_derive_backups.py",
+      "returncode": 0,
+      "output": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.227s\n\nOK\n",
+      "source_sha256": "ef59f918e40fd3bd596423ab749f6d3ecf20b0727b064aaf4785c963e61253e6"
+    },
+    {
+      "path": "research/goal096/runs/reviewed25-native-checkpoint-tools/test_stage.py",
+      "returncode": 0,
+      "output": ".\n----------------------------------------------------------------------\nRan 1 test in 0.016s\n\nOK\n",
+      "source_sha256": "ceaa7fb1a242b4aa1b53543b3539161f9f6abb606853e60782fdb94bb2cad1fb"
+    },
+    {
+      "path": "research/goal096/runs/clean-dev-val394-paired-score-tools/test_score_pair.py",
+      "returncode": 0,
+      "output": "..............\n----------------------------------------------------------------------\nRan 14 tests in 0.286s\n\nOK\n",
+      "source_sha256": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a"
+    },
+    {
+      "path": "research/goal096/runs/public14-input-restore-tools/test_restore.py",
+      "returncode": 0,
+      "output": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.003s\n\nOK\n",
+      "source_sha256": "aa2fb2c1196f99a1ce6141992a1e5d93265efdb4c35d1ea1e87238189958d8ee"
+    }
+  ],
+  "actual_model_or_reference_calls": 0,
+  "production_src_modified": false
+}

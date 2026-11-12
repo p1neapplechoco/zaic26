@@ -1,0 +1,81 @@
+{
+  "status": "PREPARED_RAW_RESTORE_ONLY_PUBLIC_RUN_DECISION_PENDING",
+  "official_url": "https://dl-challenge.zalo.ai/2026/datamate_dkewxftdzo/public_test.zip",
+  "official_zip_sha256": "46fb50f926ed1510b9f099a53918f45e304b256680452c93e74401b4a5442c52",
+  "official_zip_bytes": 64149714,
+  "official_zip_sha_sources": [
+    "outputs/v6-public-official.zip opaque SHA",
+    "runs/v46/new-pod-status-latest.out historical canonicalization source_sha256"
+  ],
+  "raw_manifest_sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+  "raw_files": 97,
+  "business_files": 94,
+  "source_files_including_calendar_rulebook": 96,
+  "businesses": [
+    "dev_001",
+    "dev_002",
+    "dev_003",
+    "dev_004",
+    "dev_005",
+    "dev_006",
+    "dev_007",
+    "dev_008",
+    "dev_009",
+    "dev_010",
+    "dev_011",
+    "dev_012",
+    "dev_013",
+    "dev_014"
+  ],
+  "opaque_questions": {
+    "expected_lines": 1000,
+    "sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "decode_permitted_by_this_helper": false
+  },
+  "native_raw_target": "/marimo/zaic26-v6/data/public_test",
+  "native_cache": "/marimo/goal096-v56-public14-cold-v1",
+  "public_preparation_sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0",
+  "prepared_files": 56,
+  "cache_version": 8,
+  "semantic_version": 36,
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "source_payloads": 232,
+  "preparation_dependencies": 27,
+  "source_or_config_changed": false,
+  "restoration": {
+    "canonicalizer_sha256": "0842cfe8aa22d62976ffcbd3d97b81a3b8306b8a840489fbfa4589abcfb7d89b",
+    "canonicalizer_reused_unchanged": true,
+    "existing_complete_target": "verify/reuse without mutation",
+    "existing_partial_target": "stage97/hash all first, then rename old root to preserved-UTC-UUID and publish verified tree",
+    "existing_bad_ancestors": "fail closed; root preserves/fixes ancestor explicitly",
+    "native_control": "/marimo/goal096-public14-input-restore-v1",
+    "tool_stage": "/marimo/goal096-public14-input-restore-tools-v1",
+    "actual_native_run": false
+  },
+  "public_runner_checklist": [
+    "After paired review root chooses base/adapter and config/retrieval explicitly; this packet makes no selection or run authorization.",
+    "Reuse V56 frozen20d source/PUBLIC56 PREP92b/dependency2ad proof/readiness/train_guard/canonical generation tail; do not rebuild or relabel source caches.",
+    "Old sealed gate pins historical3089/212167 service, google repository root, one base model card and explicitly forbids LoRA flags. A current shared base+adapter/local-root service therefore needs a separately reviewed identity-only gate/alias/adapter proof update, or fresh base-only service; do not weaken checks or alias adapted weights as base.",
+    "Old full_public.py binds config29f and original R0-238. Clean paired study uses9ee/view115. Retaining29f/238 is the existing runner behavior; selecting9ee/115 requires explicit reviewed data/config binding and prompt-generation audit. No config/retrieval changes are made here.",
+    "Bind fresh runtime/service/model-card/PID/PGID/birth/argv/weight and optional group4adapter proof; never reuse old historical health0e690/SERVICE2833 as current observations.",
+    "Use a fresh PUBLIC OUT/root BINDING/package/run_id/supervisor/checkpoint prefix. Preserve old run journals and template partialroots.",
+    "Historical runner generation defaults n_samples3/repairs2/temperature.6/thinking4096,workers32/capacity48/infra retries2; root must deliberately retain or separately approve changes. No scheduling/bitwise invariance claim.",
+    "Byte-only restore can run without question decode; old --check-inputs eventually parses PUBLIC1000 inputs, so defer that command until root explicitly chooses the public run.",
+    "Require new native zero-generation readiness/source/raw/cache checks, immutable before/after pins and terminal private backup/independent closure before postterminal labels/scoring. No V58 mixing into one arm."
+  ],
+  "author_calls": {
+    "public_question_answer_reference_payload_decodes": 0,
+    "network": 0,
+    "native": 0,
+    "model": 0,
+    "inference": 0,
+    "scoring": 0,
+    "cache_preparation": 0,
+    "training": 0
+  },
+  "limits": [
+    "Future PUBLIC run remains gated on paired review/root choice.",
+    "Current-public raw presence/partialroot state is unobserved by author; worker handles verified or partial target without overwriting.",
+    "Three fictional filesystem controls verify publication boundaries, not a current official download or native restore."
+  ]
+}

@@ -1,0 +1,291 @@
+{
+  "status": "PROPOSED_EXACT_GIT_AND_PRIVATE_ARTIFACT_ALLOWLISTS_NO_STAGING_OR_COMMIT",
+  "git_files": 57,
+  "git_bytes_excluding_this_review": 165161,
+  "files": {
+    "research/goal096/HF_TRAIN25_NATIVE_CHECKPOINT_UPLOAD_RECEIPT.json": {
+      "bytes": 1927,
+      "sha256": "d586f9ed318b30559700d6f244bd5d6ec6462d836248c1a34a16cf519d1e3efd"
+    },
+    "research/goal096/TRAIN25_NATIVE_GIT_WHITELIST.txt": {
+      "bytes": 4176,
+      "sha256": "9092853a2d6c2562e47c74e77ff79465aaff0edede1e492e59bf39427be280f7"
+    },
+    "research/goal096/TRAIN25_NATIVE_PRIVATE_ARTIFACT_WHITELIST.txt": {
+      "bytes": 279,
+      "sha256": "e0757436f8934b56e8ea2ab9a4129d159dac0c7fd47ca345af1ed4d3aa54fb64"
+    },
+    "research/goal096/TRAIN25_NATIVE_RESULT.json": {
+      "bytes": 12871,
+      "sha256": "f701fb77db33fadf7e9cb6be8d1f8de5cc99d210ad9ec536b8b2bb2d6929624a"
+    },
+    "research/goal096/TRAIN25_NATIVE_RESULT.md": {
+      "bytes": 2355,
+      "sha256": "98592fcc1767220f79550f571fba698de6e987eb178b028335a373b627b3e081"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/BACKUP_BINDING.pending.json": {
+      "bytes": 548,
+      "sha256": "dafbfb9a927bbbb575b211855049ec59e24afbdaf3d941705e06f20c6100297c"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/BACKUP_HANDOFF.md": {
+      "bytes": 3349,
+      "sha256": "6647718fd8ecd45b1cd06888a5addcd6d6705199badef27adc4153e84527e5df"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/BACKUP_VERIFICATION.json": {
+      "bytes": 1135,
+      "sha256": "d01bf5b44f96fd6e439243fa215a1d431f7659025327eaac2cfd216727e56da3"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/BINDING.pending.json": {
+      "bytes": 731,
+      "sha256": "70e5ed001bb341166c6f26db1b923421724b7b471e9028ce2a1a07b16d9ca751"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/C_BACKUP_SOURCE_REVIEW.json": {
+      "bytes": 2285,
+      "sha256": "845ffc79d581b18a0fa0550b7601d3310c8030aacdbe1955963762c7a3597317"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/C_SOURCE_REVIEW.json": {
+      "bytes": 2372,
+      "sha256": "79cc8164025e414395227d9ebc498647774c9bf455000cf42ee8bf2971d158c5"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/C_SOURCE_REVIEW.md": {
+      "bytes": 894,
+      "sha256": "7b766b79edb584e36269ffba3194ae08314ea977e928d6a38d93aaffb982634d"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/HANDOFF.md": {
+      "bytes": 6730,
+      "sha256": "3f3a17d6d78d5109530ac3ce6dc9d62c74e07c4aebe4298b7e914971cde99077"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/PROFILE.json": {
+      "bytes": 650,
+      "sha256": "0dd72952b17253182505505d83db4cd1c9cefb859bc25e3cda53886b86416279"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/VERIFICATION.json": {
+      "bytes": 1614,
+      "sha256": "996b50fb7e6ca41d950996a44a05a1ebb29a29664bdf9ab7f16b416a6472d910"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/derive.py": {
+      "bytes": 8664,
+      "sha256": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/derive_backups.py": {
+      "bytes": 6821,
+      "sha256": "4192b7d2814dc496179b810890d25b676a8f9a6e4c2f7bdfeacf01f53aa8bdfa"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/test_derive.py": {
+      "bytes": 6398,
+      "sha256": "9c83745187cdcb190be903551c0488e712738c8fe2e1829b8288b7f8d7a384a0"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-tools/test_derive_backups.py": {
+      "bytes": 6012,
+      "sha256": "ef59f918e40fd3bd596423ab749f6d3ecf20b0727b064aaf4785c963e61253e6"
+    },
+    "research/goal096/runs/new-pod-restore-v1/PINS.json": {
+      "bytes": 1131,
+      "sha256": "470abbea9363a0c513085c503af2c82545ec9b5179b7e5ef51159e618f85cf9c"
+    },
+    "research/goal096/runs/new-pod-restore-v1/README.md": {
+      "bytes": 3877,
+      "sha256": "f7125a03f6268db7b975a971074f06fdbb50d7a0f63304703425f7a47ac67d2e"
+    },
+    "research/goal096/runs/new-pod-restore-v1/restore.py": {
+      "bytes": 7237,
+      "sha256": "99cb7fc06348ddeb7abd32e494e000c32be01ed55895da9910d50df2d6ed6404"
+    },
+    "research/goal096/runs/new-pod-restore-v1/test_restore.py": {
+      "bytes": 2570,
+      "sha256": "ce514984cf2f97bcc78b0aa214e9fa9e19a7a902bf0e9cd765f6559b7ded3d51"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/PINS.json": {
+      "bytes": 1418,
+      "sha256": "d50c0457afe0d08fdd8c7e8f12d9ee3bb001de39a9ccbe86d986e8176b7b54e6"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/README.md": {
+      "bytes": 3912,
+      "sha256": "b6a6fb0c44fa3dab033546a37b78cb0f0abcb4d0e7a288a72058998c84a96b56"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/base_restore.py": {
+      "bytes": 7237,
+      "sha256": "99cb7fc06348ddeb7abd32e494e000c32be01ed55895da9910d50df2d6ed6404"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/build_manifest.py": {
+      "bytes": 5235,
+      "sha256": "8e29cd787955240781d724575a6aaca77a485676694b46e53de8c6cca5d6678e"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/restore.py": {
+      "bytes": 9159,
+      "sha256": "7e9facfc09fee3e4a68bc1dc2750b1500899465978b9ca6a040a1a145956ff7c"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/test_restore.py": {
+      "bytes": 1844,
+      "sha256": "b312631a84c5dd99b80b029c399bdc36a9fe5f9bd1cb7d1a3bc7ffb767e9dd80"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/ROOT_HF_CHECKPOINT_VERIFICATION.json": {
+      "bytes": 525,
+      "sha256": "158d479c261edb8a1eea4be08d59f5c0a30728c9f29e41276f8c19ef0b57a7cf"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/EVALUATION_RUNTIME.json": {
+      "bytes": 380,
+      "sha256": "d7b62d7261cd57d423bc3dcd53e411b3508877f2739098d959990712a75c8a18"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/MODEL_CARDS.json": {
+      "bytes": 1534,
+      "sha256": "f89df8951cca72aea7db106e5d6ce822e86b83c1de5e142f72937d08fad11f9c"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/SERVING_CANARIES.json": {
+      "bytes": 3404,
+      "sha256": "1a030daf88e18b133913495ac7a302d298605fbecad7e2a5f990c2c5fc7b2d5f"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/SHARED_SERVICE.json": {
+      "bytes": 1384,
+      "sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/gpu-preflight-v1/GPU_PREFLIGHT.json": {
+      "bytes": 2062,
+      "sha256": "ed6093d6bc634e9ab5692d57ee9ce1897a27dd193d5f0dd435b072d577cb1fca"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/gpu-preflight-worker-launch.json": {
+      "bytes": 823,
+      "sha256": "fad6c40e4f119f6d8d4e5d1ae215859bf451b59a6e9d1ef60a5f7521738b6ed6"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/gpu-preflight-worker-terminal.json": {
+      "bytes": 88,
+      "sha256": "8d8d54e0d617497290e8d54a1cfd8bd781496ee9d5af3c98e48b97b3c0aeacbb"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-worker-launch.json": {
+      "bytes": 1028,
+      "sha256": "53ac70cb5f449c3c7d6ab475065be81ddfede7ed0c05a5fe95d23b12acabbe33"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-worker-terminal.json": {
+      "bytes": 88,
+      "sha256": "609de960052a74f573e989f30b705561a3986a03d719b943c5f509c6b80741df"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-early/cpu-v1/CPU_COMPAT.json": {
+      "bytes": 828,
+      "sha256": "2ec7bfd2649e40f5093d4b23f3ee8a6b8023dd990e6f425585edd4ac74e4a774"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/PINS.json": {
+      "bytes": 753,
+      "sha256": "53bd57937ea55c18fc04ce6aa47656af7c1242046672c88553db02e8dd0d3a8a"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/control/preflight/launch.json": {
+      "bytes": 740,
+      "sha256": "8964e7256a6356a5d897310046725a5a5cadcf619094deedc2f2844ec0c07053"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/control/preflight/terminal.json": {
+      "bytes": 1930,
+      "sha256": "7e43a55ffaeb2907f3b781d3007f4ae096758267a892fce698fa61a7105cec42"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RESULT.json": {
+      "bytes": 1323,
+      "sha256": "ad123f88125c49e1dbc5694ffbbe3b3abc4211083dc6d12dff975a5c4340ca29"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RUN.json": {
+      "bytes": 1229,
+      "sha256": "17d55914edef07b898873fd982e36be4959ee17af78e8a729e791fc498db5b51"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/PINS.json": {
+      "bytes": 747,
+      "sha256": "c4ba4ffbadaac837eda59fdae9284fc62927e697d3e9119ec1b9d8374bce00d9"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/control/preflight/launch.json": {
+      "bytes": 737,
+      "sha256": "ae18118280533a5da57e52c8f126bce32fa8dcc2dc4147d3a82f4bf293396abd"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/control/preflight/terminal.json": {
+      "bytes": 1927,
+      "sha256": "2c120c145bf6e7876c0c3cdd4125accefdb02904dc004f72b9be18b810507fb5"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RESULT.json": {
+      "bytes": 1323,
+      "sha256": "019efff35d0e60f296ee4ab1932c8628e7ccce3662858fe43d57e63aa3798d40"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RUN.json": {
+      "bytes": 1238,
+      "sha256": "09f5c731a680e1e856832f81594c5aa9571cff45fb9bf54869594cd6a8002f46"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/C_SOURCE_REVIEW.json": {
+      "bytes": 2404,
+      "sha256": "7e8749d006392fa280032c0cd3864e6f1fc4a3d36cb21f150f3351964a30222f"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/PINS.json": {
+      "bytes": 1202,
+      "sha256": "82b048c94cbde9673ba36d20abf2c31c0017549dedb2596c00e7fe1b054eefc7"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/README.md": {
+      "bytes": 3071,
+      "sha256": "3fc92144fe86ae170fa97681ed3dd7420ed73ff07a70df9573fd8d61315c85b5"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/archive_support.py": {
+      "bytes": 8417,
+      "sha256": "ac09469c0354db3833811ed0762af61063974fab52b431a5f780a3d63604b21c"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/stage.py": {
+      "bytes": 10408,
+      "sha256": "f5a1c0fea5532ea6933a83d621c205b172e85b6a210882eeb40ccba65f0b7171"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/test_stage.py": {
+      "bytes": 2137,
+      "sha256": "ceaa7fb1a242b4aa1b53543b3539161f9f6abb606853e60782fdb94bb2cad1fb"
+    }
+  },
+  "private_addendum_proposal": {
+    "status": "NOT_UPLOADED_ROOT_OWNS_TIMING_DO_NOT_RACE_ACTIVE_BASE_BACKUP_CAS",
+    "local_files": {
+      "research/goal096/runs/new-pod-restore-v1/MANIFEST.json": {
+        "bytes": 92051,
+        "sha256": "fcf65029d031be59bc353477433ac42f0e9b07ce92cb4825c7961809dd370595"
+      },
+      "research/goal096/runs/new-pod-val394-restore-v1/MANIFEST.json": {
+        "bytes": 388252,
+        "sha256": "e59307f8cf8c327d2a0a5715fd049dfd276b38a847a62a919161ea8a6c9b1726"
+      },
+      "research/goal096/runs/new-pod-val394-restore-v1/val394-input-restore-tools-v1.tar.gz": {
+        "bytes": 185334,
+        "sha256": "aeeda761bf945b20879c800afd5e045393d5743b4e33ed0c5195ac38bd6c19ca"
+      },
+      "research/goal096/runs/reviewed25-native-checkpoint-tools/STAGING_INPUTS.json": {
+        "bytes": 5442,
+        "sha256": "65f843d24a197bc8056a38dc3ed1ae9ca3925d22eeaf7fb3faa9214b81727660"
+      }
+    },
+    "bytes": 671079,
+    "purpose": "Preserve exact per-member restoration manifests and second restore packet/config. Actual model/checkpoint/data artifacts remain in their existing private HF revisions."
+  },
+  "excluded": [
+    "STATE.json and RESTORE_NEXT.md pending root review",
+    "all weights/optimizer/RNG binaries (already privateHF140b)",
+    "target/raw question/example/request/token arrays",
+    "all data/cache archives and unselected source bodies",
+    "all generated deployment/base64 scripts",
+    "logs/pyc and older intermediate feature/helper revisions",
+    "actual TRAINING_COMPLETE25ID body (restored from private checkpoint archive); thin published facts and SHA retained"
+  ],
+  "actual_claim_boundaries": {
+    "new_training_optimizer_steps": 4,
+    "new_training_contexts": 25,
+    "independent_raw_evidence": 5,
+    "TRAIN_reference_evidence": 20,
+    "CPU_recorded_PID17764_is_job_wrapper_actual_CPU_worker_PID_unrecorded": true,
+    "per_group_mean_losses_not_before_after_gain": true,
+    "both_actual_source_preflights_394_selected_522protected_0generation": true,
+    "fictional_serving_smokes": 2,
+    "paired_or_public_score_claimed": false,
+    "V45_selected_public_PA": 0.931,
+    "V48_20_update_pilot_is_distinct": true
+  },
+  "work_performed": "Actual small metadata/receipt SHA and consistency checks only; no tests rerun, labels/QA/target bodies, model/native/evaluation/training/network calls, production edits, STATE/RESTORE edit, staging, commit, push or private upload.",
+  "exact_top_upload_receipt_bytecopy": {
+    "from": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-backup-v1/HF_UPLOAD_RECEIPT.json",
+    "to": "research/goal096/HF_TRAIN25_NATIVE_CHECKPOINT_UPLOAD_RECEIPT.json",
+    "sha256": "d586f9ed318b30559700d6f244bd5d6ec6462d836248c1a34a16cf519d1e3efd",
+    "private_revision": "140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+    "files": 5,
+    "checkpoint_members": 27,
+    "proof_members": 47
+  },
+  "reviewed_helpers_current_sha256": {
+    "derive.py": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+    "derive_backups.py": "4192b7d2814dc496179b810890d25b676a8f9a6e4c2f7bdfeacf01f53aa8bdfa"
+  },
+  "unreviewed_scorer_or_pending_agent_code_included": false
+}

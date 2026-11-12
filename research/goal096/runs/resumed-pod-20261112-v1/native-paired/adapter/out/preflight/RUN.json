@@ -1,0 +1,29 @@
+{
+  "run_id": "bee0e1fb12e89ab458d06f4f9352e04856dc4e0bf01fcf364dd235b9c69040f7",
+  "identity": {
+    "model_alias": "goal096-raw25-4step",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "view_sha256": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68",
+    "manifest_sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "capture_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "questions_sha256": "355567232b5f1ead1ecfec378f27239200ba5bc2545550aa87a7bd0804fc2f0a",
+    "arm": "adapter",
+    "runtime_sha256": "4169d2bbf5aa6a1ed16e48e6a735da981e9022289d9567ce8ea32bc4b460cc5b",
+    "driver_sha256": "3690b3e3036e4fbac41863e510e4ffcc67a4e18115ec166a7129f2c3e407b7a6"
+  },
+  "mode": "preflight",
+  "universe": {
+    "selected": 394,
+    "businesses": [
+      "biz_112",
+      "biz_113",
+      "biz_127",
+      "biz_130"
+    ],
+    "protected_IDs": 22,
+    "ids_sha256": "355567232b5f1ead1ecfec378f27239200ba5bc2545550aa87a7bd0804fc2f0a"
+  },
+  "started_utc": "2026-11-12T17:04:55.556864+00:00",
+  "workers": 0
+}

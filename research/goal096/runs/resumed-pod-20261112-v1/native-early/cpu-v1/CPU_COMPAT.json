@@ -1,0 +1,24 @@
+{
+  "status": "RAW25_TINY_CPU_COMPAT_PASS",
+  "worker_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+  "raw_data_sha256": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+  "legacy_worker_sha256": "cb041dee9687be74e3edc4cdf0acad804c5e5ed4123fc001b22413c10e483d2e",
+  "runner_sha256": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+  "runtime": {
+    "python_prefix": "/marimo/zaic26-training-venv",
+    "python": "3.13.11",
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "finite_loss": true,
+  "nonzero_adapter_gradients": true,
+  "base_gradients": false,
+  "optimizer_steps": 0,
+  "pretrained_weights_loaded": false,
+  "GPU_used": false,
+  "tokenizer_calls": 0
+}

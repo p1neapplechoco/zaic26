@@ -1,0 +1,23 @@
+{
+  "status": "REVIEWED_SOURCE_ONLY_TEMPLATE_FIVE_FICTIONAL_CONTROLS_PASS_ACTUAL_BINDING_PENDING",
+  "files": {
+    "derive.py": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+    "test_derive.py": "9c83745187cdcb190be903551c0488e712738c8fe2e1829b8288b7f8d7a384a0",
+    "red.log": "da4b2051b58192c822241e6e309b78e3fa9ecdb0f063eb74d91ca4973c582d7f",
+    "green.log": "4fc6396c7f0d1fd67aa3c295328ffbe715c3f326198fe90a200ba2b472e736f8",
+    "interpreter-red.log": "8f1bfa953b5c0c7d349ea5f6cb889e827f9e6bfeabc879fd6aaa6f36fb624c68",
+    "interpreter-green.log": "e99d1f023643f2af19a0b71d74e5b6e0852d14d749cc58c4417b68b716c3fbea",
+    "producer-red.log": "0e9e8fa121f857270af4a262d6fae79c27f5132a5f3673b83dcbdd073a205fda",
+    "final-green.log": "a313f951d2777a35ddd6eb0a192117cc682272bfa2c24bba9792b87759556e4c",
+    "BINDING.pending.json": "70e5ed001bb341166c6f26db1b923421724b7b471e9028ce2a1a07b16d9ca751",
+    "HANDOFF.md": "3f3a17d6d78d5109530ac3ce6dc9d62c74e07c4aebe4298b7e914971cde99077",
+    "PROFILE.json": "0dd72952b17253182505505d83db4cd1c9cefb859bc25e3cda53886b86416279",
+    "REPORT.json": "532158c383998b6b0f7d356f0f3c7e6b348314ddcaf44a1d12da44f870fa938f"
+  },
+  "actual_process_or_service_observations": 0,
+  "native_HTTP_model_training_calls": 0,
+  "actual_bound_outputs_created": 0,
+  "preserved_v1_derive_sha256": "8c595aa67918b4f71278921ba9460a76cd6f559907ef18c7c2e211f063cd905e",
+  "preserved_interim_derive_sha256": "301637a40d210501278ddf3647122431ddfcc547232ba3637778c3a5b1fda6d3",
+  "peer_review_sha256": "79cc8164025e414395227d9ebc498647774c9bf455000cf42ee8bf2971d158c5"
+}

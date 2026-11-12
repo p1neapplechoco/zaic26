@@ -1,0 +1,63 @@
+{
+  "tested_teacher_ids": [
+    "q_b403f2ea71e5"
+  ],
+  "extreme_rows": [
+    {
+      "teacher_id": "q_b403f2ea71e5",
+      "tokens": 11446,
+      "target_tokens": 1452,
+      "finite_loss": true,
+      "nonzero_adapter_gradients": true,
+      "base_gradients": false
+    }
+  ],
+  "optimizer_steps": 0,
+  "finite_loss": true,
+  "nonzero_adapter_gradients": true,
+  "base_gradients": false,
+  "peak_allocated_bytes": 34116225536,
+  "peak_reserved_bytes": 36765171712,
+  "status": "RAW25_GPU_PREFLIGHT_PASS",
+  "experiment_id": "8305e772ca03cde7f2738078468c8215f482b6c661ca78a00a1dd3c8db6ef65e",
+  "identity": {
+    "controls_sha256": "296052482a25bca53cbe626203b10441ffc11fdd3f10ae1ea9f32826a3726d8e",
+    "train_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+    "manifest_sha256": "fef55ba4724fcb10afbceaa64d4ccac72afecb05acd93141c96210af4d2eaf6a",
+    "worker_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "raw_data_sha256": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067"
+  },
+  "runtime": {
+    "python_prefix": "/marimo/zaic26-training-venv",
+    "python": "3.13.11",
+    "packages": {
+      "torch": "2.14.0",
+      "transformers": "5.22.1",
+      "peft": "0.21.2",
+      "tokenizers": "0.23.3"
+    }
+  },
+  "gpu_uuid": "GPU-67bed61d-a663-1e57-d231-43042e4929a8",
+  "policy": {
+    "trainable_parameters": 5193728,
+    "adapted_modules": 88,
+    "base_frozen": true
+  },
+  "cohort_denominator": 128,
+  "accepted_train": 25,
+  "quarantined": 103,
+  "evidence_tiers": {
+    "independent_raw_recalculation": 5,
+    "semantic_source_binding_plus_TRAIN_reference": 20
+  },
+  "labels_used": true,
+  "frozen_inputs_unchanged": true,
+  "pretrained_weights_loaded": true,
+  "tokenizer_calls": 0,
+  "truncation": false,
+  "appended_terminal_tokens": 0,
+  "quality_measured": false,
+  "adapter_serving_verified": false
+}

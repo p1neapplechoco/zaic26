@@ -1,0 +1,19 @@
+{
+  "status": "PENDING_ACTUAL_PAIR_BINDING",
+  "pair_root": "/marimo/goal096-clean-dev-val394-pair-v1",
+  "base_alias": "gemma-43c9d014b231-43c9d014b231",
+  "adapter_alias": "goal096-raw25-4step",
+  "service_receipt": "/marimo/goal096-clean-dev-val394-pair-v1/service-launch.json",
+  "service_sha256": null,
+  "service_pid": null,
+  "service_start_ticks": null,
+  "runtime_receipt": "/marimo/goal096-clean-dev-val394-pair-v1/runtime.json",
+  "runtime_sha256": null,
+  "model_cards_receipt": "/marimo/goal096-clean-dev-val394-pair-v1/model-cards.json",
+  "model_cards_sha256": null,
+  "adapter_root": null,
+  "training_complete": null,
+  "training_complete_sha256": null,
+  "checkpoint_receipt": null,
+  "checkpoint_sha256": null
+}

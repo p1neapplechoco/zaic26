@@ -2044,10 +2044,10 @@
     "businesses_with_candidates": 13,
     "fixed_acquisition_denominator": 128,
     "targets_created": 25,
-    "optimizer_updates": 0,
+    "optimizer_updates": 4,
     "full_thought_review_required": true,
     "unreviewed_or_quarantined_remain_excluded": true,
-    "status": "actual_dataset_exported_independently_audited_not_trained",
+    "status": "trained_one_epoch_four_updates_paired_quality_pending",
     "accepted": 25,
     "quarantined": 103,
     "training_file_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
@@ -2055,15 +2055,16 @@
     "supervised_continuation_tokens": 9946,
     "longest_total": 11446,
     "longest_continuation": 1452,
-    "private_dataset_revision": "e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5"
+    "private_dataset_revision": "e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5",
+    "training_complete_sha256": "f1bf5454ce82d4b82d02d1db22d51bc8afc98aa66caa2374a18cebf4ff0d08e0",
+    "native_summary": "research/goal096/TRAIN25_NATIVE_RESULT.json"
   },
   "molab": {
-    "url": "https://sb-6b0399be641dc40f.sb.molab.run/",
-    "status": "HTTP410_sandbox_terminated_after_complete394_private_checkpoint",
-    "replacement_URL_requested": true,
+    "url": "https://sb-3bdc9fccc50c3538.sb.molab.run/",
+    "status": "connected_pilot_complete_base394_terminal_adapter394_active",
+    "replacement_URL_requested": false,
     "credentials_committed": false,
-    "last_authenticated_HTTP_status": 410,
-    "last_recheck_utc": "2026-11-12T14:30:13Z"
+    "connection_proof": "dedicated_help_cm_succeeded_and_ready_toast_sent"
   },
   "V58_calendar_count": {
     "commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
@@ -2112,7 +2113,8 @@
     "actual_native_CPU_or_GPU_preflight_performed": false,
     "new_optimizer_steps": 0,
     "local_runtime_satisfies_native_guard": false,
-    "summary": "research/goal096/TRAIN25_LAUNCH_AUDIT.json"
+    "summary": "research/goal096/TRAIN25_LAUNCH_AUDIT.json",
+    "historical_scope": "source-only audit before this native execution; current results are in current_pod_resume"
   },
   "MTD_request_guard_lineage": {
     "status": "reviewed_prior_guard_removed_by_baseline_reset_not_reimplemented",
@@ -2131,5 +2133,70 @@
     "file_count": 3,
     "bytes": 159429,
     "completed_utc": "2026-11-12T14:53:16.330653+00:00"
+  },
+  "current_pod_resume": {
+    "root": "/marimo/goal096-resumed-20261112-v1",
+    "model_root": "/marimo/goal096-models/gemma-43c9d014b231",
+    "all7_model_files_hash_verified": true,
+    "model_restore_receipt_sha256": "351eddab6e2cab334ffdd00c015ffd91655708907d6a5d063217e21147e7694f",
+    "CPU_compatibility_receipt_sha256": "2ec7bfd2649e40f5093d4b23f3ee8a6b8023dd990e6f425585edd4ac74e4a774",
+    "CPU_start_ticks": 62061,
+    "CPU_returncode": 0,
+    "CPU_GPU_used": false,
+    "CPU_optimizer_updates": 0,
+    "six_artifact_restore_report_sha256": "a9315faac0e12979bea59686b5c9c9ecbc7419b4204a911f42a9f7e54af8d8f2",
+    "phase": "base394_terminal_private_durable_adapter394_acquisition_active",
+    "quality_improvement_measured": false,
+    "CPU_job_wrapper_pid": 17764,
+    "CPU_worker_PID_separately_recorded": false,
+    "GPU_preflight_sha256": "ed6093d6bc634e9ab5692d57ee9ce1897a27dd193d5f0dd435b072d577cb1fca",
+    "GPU_actual_worker_pid": 19081,
+    "GPU_actual_start_ticks": 91233,
+    "GPU_actual_returncode": 0,
+    "GPU_peak_reserved_bytes": 36765171712,
+    "training_actual_worker_pid": 19866,
+    "training_actual_start_ticks": 111906,
+    "training_actual_returncode": 0,
+    "new_optimizer_updates": 4,
+    "final_checkpoint_sha256": "903f11f04aabf5206d17ebf08bbf1daa4a9422b21f2085c6974249ddc268c2f0",
+    "training_complete_sha256": "f1bf5454ce82d4b82d02d1db22d51bc8afc98aa66caa2374a18cebf4ff0d08e0",
+    "shared_service_receipt_sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031",
+    "shared_service_pid": 22072,
+    "shared_service_start_ticks": 193212,
+    "fictional_serving_smokes": 2,
+    "pair_root": "/marimo/goal096-clean-dev-val394-pair-v1",
+    "paired_source_preflights": {
+      "base": {
+        "status": "PREFLIGHT_SOURCE_ONLY_PASS",
+        "returncode": 0,
+        "generation_calls": 0,
+        "result_sha256": "019efff35d0e60f296ee4ab1932c8628e7ccce3662858fe43d57e63aa3798d40",
+        "pins_sha256": "c4ba4ffbadaac837eda59fdae9284fc62927e697d3e9119ec1b9d8374bce00d9"
+      },
+      "adapter": {
+        "status": "PREFLIGHT_SOURCE_ONLY_PASS",
+        "returncode": 0,
+        "generation_calls": 0,
+        "result_sha256": "ad123f88125c49e1dbc5694ffbbe3b3abc4211083dc6d12dff975a5c4340ca29",
+        "pins_sha256": "53bd57937ea55c18fc04ce6aa47656af7c1242046672c88553db02e8dd0d3a8a"
+      }
+    },
+    "base_all394_completed": true,
+    "base_infrastructure_errors": 0,
+    "base_records_sha256": "7af949dc9cdddf761d8de9c4aa136133d5362a39d6a102ad8dcbaeb3fa03e410",
+    "base_terminal_private_revision": "9c562f61801247f9b269003a61b9950b5cc95719",
+    "base_root_independent_terminal_closure": "pending"
+  },
+  "hf_reviewed25_native_checkpoints": {
+    "revision": "140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+    "prefix": "experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/140b53d8ec7ab7c87d54ade9de6b8f4215de9da8/experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+    "file_count": 5,
+    "bytes": 204430466,
+    "completed_utc": "2026-11-12T16:59:40.504731+00:00",
+    "root_independent_fresh_download_verified": true,
+    "checkpoint_members": 27,
+    "proof_members": 47,
+    "quality_measured": false
   }
 }

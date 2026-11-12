@@ -1,0 +1,100 @@
+{
+  "status": "ROOT_EXTENDED_CURATION_ACTUAL_NATIVE_PILOT_AND_REVIEWED_TOOLS",
+  "curator_review_sha256": "de6057120c5e753f383564182c574a338f89de6b29ee85d3a01c2f47f5dbed75",
+  "focused_test_verification_sha256": "2b4847898aa6cb0d165de609b95959ccefa7427c8f7cf51f411cb4b4325250dc",
+  "total_selected_paths": 79,
+  "additional_paths": {
+    "research/goal096/RESTORE_NEXT.md": {
+      "bytes": 5535,
+      "sha256": "327382ce50e0ffee136fe0eb44092da4ae1f184c3698b44c54a1878361e8c1dc"
+    },
+    "research/goal096/STATE.json": {
+      "bytes": 85286,
+      "sha256": "bece95e757564378a32629dcf589ba9911555261bce6f076115b847286f58e22"
+    },
+    "research/goal096/runs/clean-dev-raw-teacher-pilot/json_spans.py": {
+      "bytes": 1768,
+      "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/A_SOURCE_REVIEW.json": {
+      "bytes": 6994,
+      "sha256": "ff213a5268d8951c1ce978eb33afa144a935f327a459da0d736ec3284606b2c4"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/B_SOURCE_REVIEW.json": {
+      "bytes": 2093,
+      "sha256": "b97098814460dcc2e3ef6a45c553f24052b088db3d76b6f4bb12a7d05e66bd93"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/README.md": {
+      "bytes": 4675,
+      "sha256": "c6d09a0fcd0debc16f3acd8402673864b775973fb6dd5c266b5751e754b6e687"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/VERIFICATION.json": {
+      "bytes": 3269,
+      "sha256": "a53697bba1ababe5a7df66ee80ee86e4d4606334defab1f1c014ac72ae755fc3"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/score_pair.py": {
+      "bytes": 23117,
+      "sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/test_score_pair.py": {
+      "bytes": 17268,
+      "sha256": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a"
+    },
+    "research/goal096/runs/clean-dev-val394-tools/checkpoint.py": {
+      "bytes": 10753,
+      "sha256": "f55bd894e5bd91dd833625b6d8f03a6d71211d55ea32ef4ce284f171b7e39fa1"
+    },
+    "research/goal096/runs/public14-input-restore-tools/A_SOURCE_REVIEW.json": {
+      "bytes": 3591,
+      "sha256": "c16467711a743d3ccdb28eae5645cca279c5e2c3dcedf940df1a0eea64a7b1a8"
+    },
+    "research/goal096/runs/public14-input-restore-tools/PREPARATION.json": {
+      "bytes": 21779,
+      "sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0"
+    },
+    "research/goal096/runs/public14-input-restore-tools/REPORT.json": {
+      "bytes": 4651,
+      "sha256": "6782b56b566222bf36107f88f3ed36f73cc6eb01052488ac0b6730d0d82a3b92"
+    },
+    "research/goal096/runs/public14-input-restore-tools/RESTORE_RECIPE.md": {
+      "bytes": 2900,
+      "sha256": "7b3dea90374ecfafe1c2a6fde0dfc8271acfef6d0988731d3870a090dfa2465c"
+    },
+    "research/goal096/runs/public14-input-restore-tools/VERIFICATION.json": {
+      "bytes": 1727,
+      "sha256": "7ebad9b592b5ce0fd5058e83774bc40efebb24d5c17d8bd1e1782f6d361c459a"
+    },
+    "research/goal096/runs/public14-input-restore-tools/canonicalize_zip.py": {
+      "bytes": 6361,
+      "sha256": "0842cfe8aa22d62976ffcbd3d97b81a3b8306b8a840489fbfa4589abcfb7d89b"
+    },
+    "research/goal096/runs/public14-input-restore-tools/raw-input-freeze.json": {
+      "bytes": 10325,
+      "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd"
+    },
+    "research/goal096/runs/public14-input-restore-tools/test_restore.py": {
+      "bytes": 1860,
+      "sha256": "aa2fb2c1196f99a1ce6141992a1e5d93265efdb4c35d1ea1e87238189958d8ee"
+    },
+    "research/goal096/runs/public14-input-restore-tools/worker.py": {
+      "bytes": 7108,
+      "sha256": "2e7d4990f25758fa2e4ae1d01a4b8109c0129fe3554c638056710f01be7ba45d"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/ROOT_TEST_VERIFICATION.json": {
+      "bytes": 2575,
+      "sha256": "2b4847898aa6cb0d165de609b95959ccefa7427c8f7cf51f411cb4b4325250dc"
+    },
+    "research/goal096/runs/v53-recovery/TRAIN30_SOURCE_RECOVERY.json": {
+      "bytes": 9228,
+      "sha256": "127f4db61c4c1ca4b01d098fb0feb84a369c6d02399c1c6ee56b97c2b109b195"
+    }
+  },
+  "root_review_changes": [
+    "Include required f55 backup parent",
+    "Include small original source-restoration recipe",
+    "Include reviewed14-control paired scorer and3-control PUBLIC raw-only restorer",
+    "Update actual completed4-step and livepaired execution state"
+  ],
+  "no_production_or_grading_changes": true,
+  "private_manifest_addendum_not_yet_published": true
+}

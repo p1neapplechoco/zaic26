@@ -1,0 +1,83 @@
+{
+  "status": "FICTIONAL_CONTROLS_AND_TWO_INDEPENDENT_SOURCE_REVIEWS_PASS_ACTUAL_SCORING_NOT_RUN",
+  "revision": 3,
+  "tests": 14,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "command": ".venv/bin/python -B research/goal096/runs/clean-dev-val394-paired-score-tools/test_score_pair.py",
+  "python": "3.13.13",
+  "scope": {
+    "actual_prediction_or_question_bodies_read": 0,
+    "actual_reference_bodies_read": 0,
+    "actual_scoring_runs": 0,
+    "model_native_network_training_calls": 0,
+    "fictional_controls_only": true
+  },
+  "immutable_dependencies": {
+    "deriver_sha256": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+    "parent_driver_sha256": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+    "official_evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "scoped_reader_sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+  },
+  "inputs": {
+    "score_pair.py": {
+      "bytes": 23117,
+      "sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d"
+    },
+    "test_score_pair.py": {
+      "bytes": 17268,
+      "sha256": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a"
+    },
+    "README.md": {
+      "bytes": 4675,
+      "sha256": "c6d09a0fcd0debc16f3acd8402673864b775973fb6dd5c266b5751e754b6e687"
+    },
+    "peer-red.log": {
+      "bytes": 2940,
+      "sha256": "0e8af47265bba3edfd56820561ecd873060d09b2a0a568a2d41b1551594e455c"
+    },
+    "peer-green.log": {
+      "bytes": 111,
+      "sha256": "f539bafe9b524f529f0a5736c5320127480aba30961b3374d230faacc795449c"
+    },
+    "proofs-red.log": {
+      "bytes": 899,
+      "sha256": "f0f9545469f32efe70fbe14685d947650ff6a8d9acd9e9f7487aa0a389b38ce4"
+    },
+    "proofs-green.log": {
+      "bytes": 112,
+      "sha256": "d9e3175f4f1574345dc92cbe4f2800dde6dba95439b66a48e1f9dd57dc845be6"
+    },
+    "model-proof-red.log": {
+      "bytes": 1376,
+      "sha256": "bde962b11611da1aae8a8c59877fb2f8fb1357770e47271e21280ab1b5a2db8f"
+    },
+    "final-green-r3.log": {
+      "bytes": 113,
+      "sha256": "c44e59e17306a73dd1c59b70746b62ca0ba900b5e1f3f8adb39a0c0c6cfaddb9"
+    }
+  },
+  "actual_launch_gate": "Both exact root private force-download and all-member proofs plus original pair/producers and initial capture metadata must pass before selected labels open.",
+  "review": {
+    "A_SOURCE_REVIEW.json": {
+      "sha256": "ff213a5268d8951c1ce978eb33afa144a935f327a459da0d736ec3284606b2c4",
+      "verdict": "PASS_READ_ONLY_FINAL_HELD_SOURCE",
+      "tests_rerun_by_reviewer": false
+    },
+    "B_SOURCE_REVIEW.json": {
+      "sha256": "b97098814460dcc2e3ef6a45c553f24052b088db3d76b6f4bb12a7d05e66bd93",
+      "verdict": "PASS_READ_ONLY_FINAL_PROCESS_PARITY_PROTECTION",
+      "tests_rerun_by_reviewer": false
+    }
+  },
+  "quality_claim": null,
+  "actual_metadata_preparation": {
+    "mirror_files_opaque_hashed": 10,
+    "native_to_local_entries": 11,
+    "map_sha256": "3f9be49274d0db1039bc7a0c3622ab9d5719472fca3dd6532cb1a2429d8dd95a",
+    "original_binding_sha256": "e5278a3953b11b95b54f649d186d1b5a6241f75cbd7d2246c21c83c074bc0849",
+    "model_or_optimizer_state_deserialized": false,
+    "no_actual_arm_records_or_reference_bodies_opened": true
+  }
+}

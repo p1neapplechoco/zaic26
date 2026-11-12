@@ -1,0 +1,40 @@
+{
+  "status": "LOCAL_TWO_FICTIONAL_EXTRACTION_CONTROLS_PASS_NO_REMOTE_EXECUTION",
+  "files": {
+    "restore.py": {
+      "sha256": "99cb7fc06348ddeb7abd32e494e000c32be01ed55895da9910d50df2d6ed6404",
+      "bytes": 7237
+    },
+    "MANIFEST.json": {
+      "sha256": "fcf65029d031be59bc353477433ac42f0e9b07ce92cb4825c7961809dd370595",
+      "bytes": 92051
+    },
+    "test_restore.py": {
+      "sha256": "ce514984cf2f97bcc78b0aa214e9fa9e19a7a902bf0e9cd765f6559b7ded3d51",
+      "bytes": 2570
+    },
+    "controls.log": {
+      "sha256": "b70aaee4b98aed3c929b11d2edf077f243b297ed21e6fabbffb70bd38d82b0f9",
+      "bytes": 100
+    },
+    "controls-red.log": {
+      "sha256": "c2e052f2fe16d8dc16d1b4f5e1b201477348f9968316a096b89dfadedfd3bdf8",
+      "bytes": 1859
+    },
+    "README.md": {
+      "sha256": "f7125a03f6268db7b975a971074f06fdbb50d7a0f63304703425f7a47ac67d2e",
+      "bytes": 3877
+    }
+  },
+  "actual_archive_member_counts": [
+    233,
+    25,
+    145,
+    66,
+    26,
+    178
+  ],
+  "local_archive_hashes_verified": 5,
+  "cache_members_bound_from_actual_receipt_inventory": 178,
+  "local_network_model_native_calls": 0
+}

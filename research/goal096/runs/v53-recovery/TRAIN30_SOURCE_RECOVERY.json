@@ -1,0 +1,173 @@
+{
+  "status": "READONLY_recovery_recipe_identified_and_local_source_pins_verified_no_recovery_launched",
+  "official_archive": {
+    "url": "https://dl-challenge.zalo.ai/2026/datamate_dkewxftdzo/train.zip",
+    "sha256": "c1adbc654a301c30e4cf20b55d301381025f49db1162d88322b552d7472fea01",
+    "local_zip_found": false,
+    "availability_checked_this_task": false
+  },
+  "private_HF_assets": {
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "repo_type": "model",
+    "private": true,
+    "revision": "4fc88ac39316a46e047fef20995e5e880a1df768",
+    "prefix": "experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987",
+    "files": {
+      "raw30-manifest.json": {
+        "local": "research/goal096/runs/v50/train-prep-review/artifacts/raw30-manifest.json",
+        "repo_path": "experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/artifacts/raw30-manifest.json",
+        "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/resolve/4fc88ac39316a46e047fef20995e5e880a1df768/experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/artifacts/raw30-manifest.json",
+        "bytes": 26087,
+        "sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7"
+      },
+      "restore_train_sources.py": {
+        "local": "research/goal096/runs/v50/train-prep-review/artifacts/restore_train_sources.py",
+        "repo_path": "experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/artifacts/restore_train_sources.py",
+        "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/resolve/4fc88ac39316a46e047fef20995e5e880a1df768/experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/artifacts/restore_train_sources.py",
+        "bytes": 9644,
+        "sha256": "912a9810fccdc61f132b2946725d90de51ab0565aad2f3c6d764f27f2498d738"
+      },
+      "prepare_train.py": {
+        "local": "research/goal096/runs/v50/train-prep-review/prepare_train.py",
+        "repo_path": "experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/prepare_train.py",
+        "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/resolve/4fc88ac39316a46e047fef20995e5e880a1df768/experiments/goal096/2026-11-11/verified-v50-base-terminal-cfecb8cdd987/source-only-TRAIN-preparation/prepare_train.py",
+        "bytes": 9895,
+        "sha256": "132d005b00e80e80a6048646773d52b505573fae391e6ab0346f2664423937f5"
+      }
+    },
+    "total_helper_bytes": 45626,
+    "authentication": "Root-owned notebook HF_TOKEN; no credential appears in this handoff."
+  },
+  "manifest_validation": {
+    "actual_existing_DEV_loader_accepts_TRAIN30": true,
+    "DEV_loader_sha256": "b972854bceba66324788a03ec3bbdeff03d22d95544a4d4831906bf526f8b346",
+    "approved_TRAIN_loader_accepts_TRAIN30": true,
+    "TRAIN_loader_sha256": "912a9810fccdc61f132b2946725d90de51ab0565aad2f3c6d764f27f2498d738",
+    "format": 1,
+    "split": "train",
+    "businesses": 30,
+    "DEV_businesses": 20,
+    "HOLDOUT_raw_businesses": 10,
+    "files": 160,
+    "business_files": 158,
+    "calendar_rulebook_files": 2,
+    "selected_bytes": 193542163,
+    "maximum_member_bytes": 18591744,
+    "selected_limit_bytes": 268435456,
+    "member_limit_bytes": 1073741824,
+    "archive_limit_bytes": 1073741824,
+    "ZIP_expanded_limit_bytes": 4294967296,
+    "no_limit_or_parser_change_needed": true,
+    "use_TRAIN_derivative_reason": "Pins the official ZIP hash and correctly records selected HOLDOUT raw-source roles; the generic DEV loader would emit a misleading QA_or_holdout_payloads_opened counter."
+  },
+  "local_readonly_raw_check": {
+    "directory": "data/train",
+    "selected_files_hashed": 160,
+    "selected_bytes": 193542163,
+    "hash_or_size_mismatches": [],
+    "source_payloads_parsed": 0,
+    "QA_paths_selected": 0,
+    "original_answers_opened": false
+  },
+  "restore_argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-v53-recovery/train30-tools/restore_train_sources.py",
+    "--manifest",
+    "/marimo/goal096-v53-recovery/train30-tools/raw30-manifest.json",
+    "--manifest-sha256",
+    "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+    "--archive",
+    "/marimo/goal096-v53-recovery/official-train.zip",
+    "--destination",
+    "/marimo/goal096-v53-recovery/train30-raw",
+    "--download-official"
+  ],
+  "restore_prerequisites": [
+    "Parent recovery directory and train30-tools directory must already exist without symlink parents.",
+    "Download target, destination and preparation work/output must be fresh.",
+    "If an already verified official ZIP exists, omit --download-official and retain the exact SHA check; do not substitute public ZIP or a new subset ZIP."
+  ],
+  "cold_prepare_exact_selected_V45_argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-v53-recovery/train30-tools/prepare_train.py",
+    "prepare",
+    "--root",
+    "/marimo/zaic26-v45",
+    "--label",
+    "v45-goal",
+    "--freeze-sha256",
+    "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "--semantic-version",
+    "36",
+    "--split",
+    "/marimo/goal096-v53-recovery/train30-raw/data/train",
+    "--manifest",
+    "/marimo/goal096-v53-recovery/train30-tools/raw30-manifest.json",
+    "--manifest-sha256",
+    "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+    "--work",
+    "/marimo/goal096-v53-recovery/train30-semantic-v45-v1",
+    "--output",
+    "/marimo/goal096-v53-recovery/prepared-train30-v45.json"
+  ],
+  "cold_preparation_constraints": {
+    "DuckDB": "1.5.4",
+    "CACHE_VERSION": 8,
+    "SEM_VERSION": 36,
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "R0_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "questions_and_answers_absent_during_preparation": true,
+    "metadata_model_calls": 0,
+    "raw_source_inventory_exact_160": true,
+    "expected_ready_businesses": 30,
+    "expected_prepared_payload_files": 120,
+    "no_wal_or_tmp_files_for_readiness": true
+  },
+  "V52_semantic_compatibility": {
+    "V45_semantic_sha256": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "V52_semantic_sha256": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "meaning": "Exact semantic.py byte equality only; prepared-input/readiness and complete dependency checks still required.",
+    "prepare_helper_rejects_V52_model_config_2878": true,
+    "do_not_bypass_config_guard": true
+  },
+  "official_questions_separate": {
+    "local": "data/train/questions.jsonl",
+    "bytes": 504081,
+    "sha256": "b258ebd978a6d51b3b0b431b26926f958e56522beeb7da2984fea8333e21cec1",
+    "official_ZIP_member": "train/questions.jsonl",
+    "raw_restore_helper_opens_this_member": false,
+    "intended_role": "Question-only official metadata source for the frozen DEV24 adapter; no labels or teacher fields.",
+    "sequence": "Retain separately during cold preparation. Old pilot check_raw later expects raw160 + this separately pinned file (161 runtime files), so copy it only after coldprep completes if retaining that exact runtime shape."
+  },
+  "readiness": {
+    "helper_local": "research/goal096/frozen-v45/research/v45-goal/runner_readiness.py",
+    "helper_sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd",
+    "checks": [
+      "4 files per business: raw DuckDB/meta plus semantic DuckDB/semantic JSON.",
+      "Current CACHE8 raw fingerprint equals SEM36 fingerprint and current raw business directory/calendar.",
+      "Semantic status ok and orders/lines queries readable for all30.",
+      "preparation.json binds exact V45 source/config/rawmanifest/businesses, zero metadata calls/cards, unchanged120-file prepared map and canonical database paths."
+    ]
+  },
+  "historical_preparation": {
+    "local": "research/goal096/runs/v45/train-native-preparation/preparation.json",
+    "sha256": "ec0dd7a35255bf9a54b33d0d5ddbeb2cb518ea42b2427be9208978798e0c0d2b",
+    "businesses": 30,
+    "prepared_files": 120,
+    "fresh_recovery_must_not_assume_same_SHA": true,
+    "reason": "Preparation bridge includes absolute paths, source binding and prepared-file hashes. Pin the newly generated receipt after its native readiness checks; never relabel fresh bytes as ec0d."
+  },
+  "old_pilot_limitations": [
+    "V51/V52 pilot source/config/question-count/service/preparation constants belong to historical runs.",
+    "Old --preparation-sha256 requires literal ec0d and service d818; a new pod/receipt must use a separately derived, frozen adapter with its actual pins.",
+    "All30 native contexts are required by the existing guard even though DEV24 covers11 businesses.",
+    "No answer file belongs in the inference/raw runtime split."
+  ],
+  "model_GPU_network_remote_calls": 0,
+  "new_framework_or_major_code": false,
+  "source_parser_or_limit_changes": 0,
+  "numeric_packets_modified": false
+}

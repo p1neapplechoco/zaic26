@@ -1,0 +1,305 @@
+{
+  "status": "TRAIN25_NATIVE_FOUR_UPDATES_COMPLETE_QUALITY_UNMEASURED",
+  "curated_utc": "2026-11-12T17:15:48.048247+00:00",
+  "training": {
+    "actual_child": {
+      "pid": 19866,
+      "pgid": 19866,
+      "start_ticks": 111906,
+      "returncode": 0
+    },
+    "optimizer_steps": 4,
+    "accumulation_groups": [
+      8,
+      8,
+      8,
+      1
+    ],
+    "epochs": 1,
+    "training_contexts": 25,
+    "cohort_denominator": 128,
+    "quarantined": 103,
+    "completed_teacher_ids_unique": 25,
+    "evidence_tiers": {
+      "independent_raw_recalculation": 5,
+      "semantic_source_binding_plus_TRAIN_reference": 20
+    },
+    "labels_used": true,
+    "policy": {
+      "trainable_parameters": 5193728,
+      "adapted_modules": 88,
+      "base_frozen": true
+    },
+    "runtime": {
+      "python_prefix": "/marimo/zaic26-training-venv",
+      "python": "3.13.11",
+      "packages": {
+        "torch": "2.14.0",
+        "transformers": "5.22.1",
+        "peft": "0.21.2",
+        "tokenizers": "0.23.3"
+      }
+    },
+    "identity": {
+      "controls_sha256": "296052482a25bca53cbe626203b10441ffc11fdd3f10ae1ea9f32826a3726d8e",
+      "train_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+      "manifest_sha256": "fef55ba4724fcb10afbceaa64d4ccac72afecb05acd93141c96210af4d2eaf6a",
+      "worker_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+      "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+      "raw_data_sha256": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067"
+    },
+    "experiment_id": "8305e772ca03cde7f2738078468c8215f482b6c661ca78a00a1dd3c8db6ef65e",
+    "frozen_inputs_unchanged": true,
+    "tokenizer_calls": 0,
+    "truncation": false,
+    "appended_terminal_tokens": 0,
+    "loss_interpretation": "Group means use different examples; they are not a before/after quality comparison.",
+    "distinct_from_prior_V48_20_update_experiment": true
+  },
+  "prerequisites": {
+    "CPU": {
+      "status": "RAW25_TINY_CPU_COMPAT_PASS",
+      "optimizer_steps": 0,
+      "GPU_used": false,
+      "actual_CPU_worker_PID_recorded": false,
+      "recorded_wrapper_PID": 17764,
+      "PID_limit": "17764 is a job wrapper; the actual CPU worker PID was not separately recorded."
+    },
+    "GPU": {
+      "status": "RAW25_GPU_PREFLIGHT_PASS",
+      "optimizer_steps": 0,
+      "finite_loss": true,
+      "nonzero_adapter_gradients": true,
+      "base_gradients": false,
+      "peak_allocated_bytes": 34116225536,
+      "peak_reserved_bytes": 36765171712,
+      "gpu_uuid": "GPU-67bed61d-a663-1e57-d231-43042e4929a8"
+    }
+  },
+  "checkpoint": {
+    "native_final_adapter": "/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter",
+    "group4_checkpoint_sha256": "903f11f04aabf5206d17ebf08bbf1daa4a9422b21f2085c6974249ddc268c2f0",
+    "all_four_groups_retained": true,
+    "optimizer_RNG_states_preserved_opaque": true,
+    "Torch_state_deserialized_by_curator": false
+  },
+  "private_backup": {
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "revision": "140b53d8ec7ab7c87d54ade9de6b8f4215de9da8",
+    "prefix": "experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/140b53d8ec7ab7c87d54ade9de6b8f4215de9da8/experiments/goal096/2026-11-12/reviewed25-four-update-training-f1bf5454ce82",
+    "files": {
+      "CHECKPOINT_ARCHIVE_RECEIPT.json": {
+        "bytes": 4875,
+        "sha256": "85290ad764fff49f041fd9446533621b02342c27c6eb2ce72f7c26407da629a5"
+      },
+      "TRAINING_BACKUP_SUMMARY.json": {
+        "bytes": 12938,
+        "sha256": "65411d4fd125f72ce330c54bd54b286bafd07b32b75a6f1befc2adc0a75ac845"
+      },
+      "reviewed25-four-update-checkpoints.tar.gz": {
+        "bytes": 204316602,
+        "sha256": "1e19abe62cf9e7916405433711930f92b036d8c0e341bff82a2582c22e3150f3"
+      },
+      "runtime-and-restoration-proofs.tar.gz": {
+        "bytes": 95284,
+        "sha256": "1a8ddc88178586d4e62b67987d4666a8adeae08737f01a495bb1237efb2a8039"
+      },
+      "ARTIFACT_MANIFEST.json": {
+        "bytes": 767,
+        "sha256": "74d3eba7e5864c18beac94bfddc81f79a3aca06aa90864392230595a649ef637"
+      }
+    },
+    "file_count": 5,
+    "bytes": 204430466,
+    "archive_members": {
+      "reviewed25-four-update-checkpoints.tar.gz": 27,
+      "runtime-and-restoration-proofs.tar.gz": 47
+    },
+    "uploader_force_download_verified": true,
+    "independent_root_fresh_download_verified": true,
+    "upload_receipt_path": "research/goal096/HF_TRAIN25_NATIVE_CHECKPOINT_UPLOAD_RECEIPT.json",
+    "upload_receipt_sha256": "d586f9ed318b30559700d6f244bd5d6ec6462d836248c1a34a16cf519d1e3efd"
+  },
+  "serving": {
+    "shared_process": {
+      "pid": 22072,
+      "pgid": 22072,
+      "start_ticks": 193212
+    },
+    "base_alias": "gemma-43c9d014b231-43c9d014b231",
+    "adapter_alias": "goal096-raw25-4step",
+    "fictional_smoke_requests": 2,
+    "both_fictional_smokes_passed": true,
+    "validation_requests_in_smoke": 0,
+    "source_preflights": {
+      "base": {
+        "status": "PREFLIGHT_SOURCE_ONLY_PASS",
+        "returncode": 0,
+        "generation_calls": 0,
+        "selected": 394,
+        "protected_files": 522,
+        "protected_before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+        "protected_after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+        "unchanged": true,
+        "unselected_training_questions_decoded": 0,
+        "reference_payloads_decoded": 0,
+        "actual_process": {
+          "pid": 23943,
+          "pgid": 23943,
+          "start_ticks": 249280
+        }
+      },
+      "adapter": {
+        "status": "PREFLIGHT_SOURCE_ONLY_PASS",
+        "returncode": 0,
+        "generation_calls": 0,
+        "selected": 394,
+        "protected_files": 522,
+        "protected_before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+        "protected_after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+        "unchanged": true,
+        "unselected_training_questions_decoded": 0,
+        "reference_payloads_decoded": 0,
+        "actual_process": {
+          "pid": 23992,
+          "pgid": 23992,
+          "start_ticks": 249647
+        }
+      }
+    }
+  },
+  "quality": {
+    "new_paired_VAL394_score": null,
+    "new_public_score": null,
+    "paired_acquisition_in_progress_at_curation": true,
+    "selected_candidate": "V45",
+    "selected_verified_public_PA": 0.931,
+    "public_PA_goal": 0.96,
+    "goal_achieved": false
+  },
+  "evidence": {
+    "training_complete": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/train-v1/TRAINING_COMPLETE.json",
+      "sha256": "f1bf5454ce82d4b82d02d1db22d51bc8afc98aa66caa2374a18cebf4ff0d08e0",
+      "bytes": 2850
+    },
+    "training_launch": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-worker-launch.json",
+      "sha256": "53ac70cb5f449c3c7d6ab475065be81ddfede7ed0c05a5fe95d23b12acabbe33",
+      "bytes": 1028
+    },
+    "training_terminal": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-worker-terminal.json",
+      "sha256": "609de960052a74f573e989f30b705561a3986a03d719b943c5f509c6b80741df",
+      "bytes": 88
+    },
+    "gpu_preflight": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/gpu-preflight-v1/GPU_PREFLIGHT.json",
+      "sha256": "ed6093d6bc634e9ab5692d57ee9ce1897a27dd193d5f0dd435b072d577cb1fca",
+      "bytes": 2062
+    },
+    "cpu_compatibility": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-early/cpu-v1/CPU_COMPAT.json",
+      "sha256": "2ec7bfd2649e40f5093d4b23f3ee8a6b8023dd990e6f425585edd4ac74e4a774",
+      "bytes": 828
+    },
+    "latest": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/train-v1/training/latest.json",
+      "sha256": "61dcc2012b4e696ae3a76e6b1c0d692af41239d098a99d02b10825a157a4c758",
+      "bytes": 197
+    },
+    "group4_commit": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/train-v1/training/group-0004/checkpoint.json",
+      "sha256": "903f11f04aabf5206d17ebf08bbf1daa4a9422b21f2085c6974249ddc268c2f0",
+      "bytes": 1165
+    },
+    "private_upload": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/training-backup-v1/HF_UPLOAD_RECEIPT.json",
+      "sha256": "d586f9ed318b30559700d6f244bd5d6ec6462d836248c1a34a16cf519d1e3efd",
+      "bytes": 1927
+    },
+    "independent_download": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/ROOT_HF_CHECKPOINT_VERIFICATION.json",
+      "sha256": "158d479c261edb8a1eea4be08d59f5c0a30728c9f29e41276f8c19ef0b57a7cf",
+      "bytes": 525
+    },
+    "fictional_serving_smokes": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/SERVING_CANARIES.json",
+      "sha256": "1a030daf88e18b133913495ac7a302d298605fbecad7e2a5f990c2c5fc7b2d5f",
+      "bytes": 3404
+    },
+    "model_cards": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/MODEL_CARDS.json",
+      "sha256": "f89df8951cca72aea7db106e5d6ce822e86b83c1de5e142f72937d08fad11f9c",
+      "bytes": 1534
+    },
+    "shared_service": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/SHARED_SERVICE.json",
+      "sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031",
+      "bytes": 1384
+    },
+    "combined_source_preflights_terminal": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-actual/paired-source-preflights-terminal.json",
+      "sha256": "e2e44e9a7a277524a2c75fcddc6ee21f28dc55509ec7a50abf614a20d1617aa0",
+      "bytes": 87
+    },
+    "base_source_preflight_pins": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/PINS.json",
+      "sha256": "c4ba4ffbadaac837eda59fdae9284fc62927e697d3e9119ec1b9d8374bce00d9",
+      "bytes": 747
+    },
+    "base_source_preflight_run": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RUN.json",
+      "sha256": "09f5c731a680e1e856832f81594c5aa9571cff45fb9bf54869594cd6a8002f46",
+      "bytes": 1238
+    },
+    "base_source_preflight_result": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/out/preflight/RESULT.json",
+      "sha256": "019efff35d0e60f296ee4ab1932c8628e7ccce3662858fe43d57e63aa3798d40",
+      "bytes": 1323
+    },
+    "base_source_preflight_launch": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/control/preflight/launch.json",
+      "sha256": "ae18118280533a5da57e52c8f126bce32fa8dcc2dc4147d3a82f4bf293396abd",
+      "bytes": 737
+    },
+    "base_source_preflight_terminal": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/base/control/preflight/terminal.json",
+      "sha256": "2c120c145bf6e7876c0c3cdd4125accefdb02904dc004f72b9be18b810507fb5",
+      "bytes": 1927
+    },
+    "adapter_source_preflight_pins": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/PINS.json",
+      "sha256": "53bd57937ea55c18fc04ce6aa47656af7c1242046672c88553db02e8dd0d3a8a",
+      "bytes": 753
+    },
+    "adapter_source_preflight_run": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RUN.json",
+      "sha256": "17d55914edef07b898873fd982e36be4959ee17af78e8a729e791fc498db5b51",
+      "bytes": 1229
+    },
+    "adapter_source_preflight_result": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/out/preflight/RESULT.json",
+      "sha256": "ad123f88125c49e1dbc5694ffbbe3b3abc4211083dc6d12dff975a5c4340ca29",
+      "bytes": 1323
+    },
+    "adapter_source_preflight_launch": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/control/preflight/launch.json",
+      "sha256": "8964e7256a6356a5d897310046725a5a5cadcf619094deedc2f2844ec0c07053",
+      "bytes": 740
+    },
+    "adapter_source_preflight_terminal": {
+      "path": "research/goal096/runs/resumed-pod-20261112-v1/native-paired/adapter/control/preflight/terminal.json",
+      "sha256": "7e43a55ffaeb2907f3b781d3007f4ae096758267a892fce698fa61a7105cec42",
+      "bytes": 1930
+    },
+    "private_upload_top_level": {
+      "path": "research/goal096/HF_TRAIN25_NATIVE_CHECKPOINT_UPLOAD_RECEIPT.json",
+      "sha256": "d586f9ed318b30559700d6f244bd5d6ec6462d836248c1a34a16cf519d1e3efd",
+      "bytes": 1927
+    }
+  },
+  "curator_scope": "Read actual small metadata and opaque hashes only; no model/training/scoring, target/QA/reference decoding, STATE or RESTORE edit."
+}
