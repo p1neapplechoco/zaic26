@@ -1092,7 +1092,7 @@ def _debt_snapshot_count_evidence(question, names, profile, as_of):
     date_value = r"(?P<day>[0-9]{1,2})/(?P<month>[0-9]{1,2})/(?P<year>20[0-9]{2})"
     count = r"(?:bao nhieu|bnhiu|may)"
     customer = r"khach(?: hang)?"
-    positive = (r"(?:(?:con (?:cong )?no)(?: (?:voi )?(?:cua hang|tiem))?"
+    positive = (r"(?:(?:con (?:(?:cong|du) )?no)(?: (?:voi )?(?:cua hang|tiem))?"
                 r"|chua tra het no|no chua tra xong|(?:con )?thieu tien (?:tiem|cua hang))")
     frames = (
         rf"(?:(?:tiem|cua hang) )?(?:co |con )?{count} {customer} {positive}",
