@@ -2061,7 +2061,9 @@
     "url": "https://sb-6b0399be641dc40f.sb.molab.run/",
     "status": "HTTP410_sandbox_terminated_after_complete394_private_checkpoint",
     "replacement_URL_requested": true,
-    "credentials_committed": false
+    "credentials_committed": false,
+    "last_authenticated_HTTP_status": 410,
+    "last_recheck_utc": "2026-11-12T14:30:13Z"
   },
   "V58_calendar_count": {
     "commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
@@ -2070,7 +2072,19 @@
     "root_fresh_feature_tests_passed": 49,
     "status": "isolated_unpromoted_native_coverage_pending",
     "accuracy_measured": false,
-    "production_literal_question_ID_or_answer_lookup_added": false
+    "production_literal_question_ID_or_answer_lookup_added": false,
+    "local_full_CPU": {
+      "passed": 4046,
+      "skipped": 13,
+      "deselected": 1,
+      "errors": 0,
+      "failures": 0,
+      "runtime": "local_DuckDB2.0.0_not_Molab1.5.4",
+      "source_test_support_and_skip_inventory_unchanged": true,
+      "verification": "research/goal096/V58_LOCAL_CPU_VERIFICATION.json",
+      "actual_native_gate_passed": false,
+      "model_quality_measured": false
+    }
   },
   "hf_scored_BASE394_reviewed25_workflow": {
     "revision": "29996aa087a7abf67242f3d8ca0b66b13aecb5ed",
@@ -2079,5 +2093,43 @@
     "file_count": 4,
     "bytes": 160033,
     "completed_utc": "2026-11-12T14:13:28.814995+00:00"
+  },
+  "VAL394_failed_mechanisms": {
+    "status": "all23_nonpass_saved_traces_reviewed_no_new_evaluation",
+    "cases": 23,
+    "wrong_MTD_operand_or_prefix": 2,
+    "wrong_day_count_grain": 1,
+    "abstain_source_availability_or_date_gate": 15,
+    "abstain_other_mechanisms": 5,
+    "repaired_samples_preserving_original_question_and_asof": 39,
+    "absence_truth_recomputed": false,
+    "validation_derived_teachers_or_rules": 0,
+    "summary": "research/goal096/VAL394_FAILURE_DIAGNOSTIC.md",
+    "counts": "research/goal096/VAL394_FAILURE_DIAGNOSTIC.json"
+  },
+  "TRAIN25_launch_audit": {
+    "status": "no_new_actionable_source_blocker",
+    "actual_native_CPU_or_GPU_preflight_performed": false,
+    "new_optimizer_steps": 0,
+    "local_runtime_satisfies_native_guard": false,
+    "summary": "research/goal096/TRAIN25_LAUNCH_AUDIT.json"
+  },
+  "MTD_request_guard_lineage": {
+    "status": "reviewed_prior_guard_removed_by_baseline_reset_not_reimplemented",
+    "main_has_prior_corrected_helper": true,
+    "frozen20d_and_V58_have_helper": false,
+    "baseline_reset_commit": "c2358ea",
+    "prior_V50_public_PA": 0.922,
+    "prior_guard_isolated_benefit_proved": false,
+    "TRAIN17_lexical_gap": "anchored_request_prefix",
+    "summary": "research/goal096/TRAIN_MTD_GUARD_REUSE.md"
+  },
+  "hf_offline_regression_diagnostics": {
+    "revision": "c099c29bb6bdf6779a6ef60cbfb09ba9720bed02",
+    "prefix": "experiments/goal096/2026-11-12/offline-v58-diagnostics-eead76217d3d",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/c099c29bb6bdf6779a6ef60cbfb09ba9720bed02/experiments/goal096/2026-11-12/offline-v58-diagnostics-eead76217d3d",
+    "file_count": 3,
+    "bytes": 159429,
+    "completed_utc": "2026-11-12T14:53:16.330653+00:00"
   }
 }

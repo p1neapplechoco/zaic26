@@ -1,0 +1,62 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "c099c29bb6bdf6779a6ef60cbfb09ba9720bed02",
+  "prefix": "experiments/goal096/2026-11-12/offline-v58-diagnostics-eead76217d3d",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/c099c29bb6bdf6779a6ef60cbfb09ba9720bed02/experiments/goal096/2026-11-12/offline-v58-diagnostics-eead76217d3d",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/c099c29bb6bdf6779a6ef60cbfb09ba9720bed02",
+  "files": {
+    "SUMMARY.json": {
+      "bytes": 790,
+      "sha256": "27acf9c1e603d9b155aae51c42d4025a096058c2cc44548c9484f886fe5e4290"
+    },
+    "offline-evidence.tar.gz": {
+      "bytes": 158341,
+      "sha256": "3dadc9016e91361e7963b613674ed46d06c1f49ca14c63306588a6ff8e4fa4a4"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 298,
+      "sha256": "eead76217d3d0f94c78a4d99c651c4c068c005c5a233f41f67b25ebb28ee8a59"
+    }
+  },
+  "file_count": 3,
+  "bytes": 159429,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "OFFLINE_ONLY_NEW_GPU_PENDING_V45_REMAINS_SELECTED",
+  "verified_results": {
+    "status": "OFFLINE_REGRESSION_AND_SAVED_TRACE_DIAGNOSTICS_ONLY",
+    "V58_local": {
+      "passed": 4046,
+      "skipped": 13,
+      "deselected": 1,
+      "failures": 0,
+      "errors": 0,
+      "native_gate": false,
+      "quality_measured": false
+    },
+    "VAL394_saved_trace_cases_reviewed": 23,
+    "baseline_VAL394": {
+      "correct": 371,
+      "wrong": 3,
+      "abstain": 20,
+      "PA": 0.934010152284264
+    },
+    "all394_and22protected_retained": true,
+    "new_optimizer_updates": 0,
+    "selected_public": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "last_full_TRAIN3000_PA": 0.954,
+    "MTD_guard": "prior_V50_guard_removed_by_baseline_reset_not_reimplemented",
+    "molab_HTTP": 410,
+    "goal_achieved": false,
+    "archive_members": 51,
+    "parent_Git_commit": "4d676d02c8faf084d588fa5499a9df00526dcd3c"
+  },
+  "completed_utc": "2026-11-12T14:53:16.330653+00:00"
+}

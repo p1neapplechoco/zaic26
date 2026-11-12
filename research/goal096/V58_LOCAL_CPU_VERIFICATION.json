@@ -1,0 +1,69 @@
+{
+  "status": "PASS_LOCAL_OFFLINE_V58_FULL_CPU_GATE",
+  "commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "source_sha256": "847eb22aba89237390970c61bc7d7d67f8ad2b0a5a712c1d35cd0759837f9956",
+  "source_before_manifest_sha256": "87681cc7bce4193d65733ff26e812b281de69c7c42dd773a6773ffe4c406d123",
+  "source_after_manifest_sha256": "87681cc7bce4193d65733ff26e812b281de69c7c42dd773a6773ffe4c406d123",
+  "source_inventory_files": 59,
+  "source_tests_and_all63_support_files_unchanged": true,
+  "full": {
+    "selected_cases": 4059,
+    "passed": 4046,
+    "skipped": 13,
+    "deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "warnings": 234,
+    "pytest_duration_seconds": 940.3,
+    "supervisor_wall_seconds": 946.177503,
+    "returncode": 0
+  },
+  "exact_case_inventory": {
+    "baseline_cases": 4010,
+    "new_feature_cases": 49,
+    "all_original_case_ids_retained": true,
+    "only_expected_49_added": true,
+    "baseline_skip_cases_and_reasons_identical": true,
+    "expected_case_set_sha256": "2e146588916beb7a338b40740f5e9de4871409c0f8ce847192a5a441a4e2f91f"
+  },
+  "runtime": {
+    "python_executable": "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "python": "3.13.13 | packaged by Anaconda, Inc. | (main, Apr 14 2026, 06:19:41) [GCC 14.3.0]",
+    "python_prefix": "/home/pineapple/Desktop/projects/zaic26/.venv",
+    "packages": {
+      "pytest": "9.2.0",
+      "duckdb": "2.0.0",
+      "numpy": "2.5.4",
+      "pandas": "3.1.0",
+      "xgrammar": "0.2.8"
+    },
+    "cwd": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v58-calendar-day-count",
+    "native_comparison": "Local DuckDB2.0.0; Molab semantic preparation and native source runtime used1.5.4. No portability or native PASS inferred."
+  },
+  "evidence": {
+    "corrected-full-v2/full-launch.json": "c3896e69ce8d87ffaf69ad3aa2c5948ba91d0de6d8a3582ff2ad81389ae01b58",
+    "corrected-full-v2/full-result.json": "bdbbe18989d07ec327f43a4d95d9e8cfdb2f91f84b6c6a415be919b59da4d490",
+    "corrected-full-v2/full.log": "d1d821b82d66f0f57cb6ef7596fa5d7bf014dcb14295685700be6c1fd462d859",
+    "corrected-full-v2/full.xml": "7f69fe6bc549c806de89ae36b67bb1d81e53fd03966227d4f59da847c9307ff1",
+    "corrected-full-v2/SOURCE_BEFORE.json": "87681cc7bce4193d65733ff26e812b281de69c7c42dd773a6773ffe4c406d123",
+    "corrected-full-v2/SOURCE_AFTER.json": "87681cc7bce4193d65733ff26e812b281de69c7c42dd773a6773ffe4c406d123",
+    "TEST_SUPPORT.json": "d2148131833e95e088fec994ad829b1de7e39ec2abde4fbdfb72a7311a9e78cb",
+    "HARNESS_FAILURE.json": "b32202a61ea00fafcb7b1690ae7fc59a71a5ee3accc63e09bea9343a74af9e48",
+    "HARNESS_CORRECTION.json": "b48cc78a138024f03a1ef6b22057d71fe445157fceac18903fb3ac89fe734e26",
+    "first-error.log": "628dc11092f74949fa203639f5be23ff4f91d8ad53cc77fa0aca1ff0cd7c52e5",
+    "corrected-first-case.log": "fa112e3429536679dc2f62d9313df6e6026558b7881768ac24372524b9edc3ea"
+  },
+  "initial_attempt": {
+    "returncode": -15,
+    "complete_JUnit": false,
+    "reason": "Missing basetemp parent confirmed by first-case fixture failure; own process terminated; preserved unchanged. First case passes after parent mkdir.",
+    "tests_or_production_changed": false
+  },
+  "scope": {
+    "actual_Molab_GPU_external_model_or_dataset_experiments": 0,
+    "synthetic_unit_fixtures_and_loopback_HTTP_mocks": true,
+    "native_DuckDB1_5_4_gate": false,
+    "source_case_coverage_or_quality_measured": false,
+    "committed_or_promoted": false
+  }
+}

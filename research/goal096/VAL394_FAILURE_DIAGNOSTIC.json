@@ -1,0 +1,66 @@
+{
+  "status": "COMPLETE_BOUNDED_SAVED_TRACE_DIAGNOSTIC_NO_NEW_EVALUATION",
+  "entire_validation_denominator": 394,
+  "entire_protected_validation_IDs": 22,
+  "baseline": {
+    "correct": 371,
+    "wrong": 3,
+    "abstain": 20
+  },
+  "nonpass_cases_reviewed": 23,
+  "protected_nonpass_reviewed_without_exclusion": 2,
+  "runtime_nonpass_status_counts": {
+    "agree": 3,
+    "all_failed": 19,
+    "no_agreement": 1
+  },
+  "primary_mechanism_counts": {
+    "wrong_MTD_self_comparison": 1,
+    "source_availability_gate": 15,
+    "MTD_vote_disagreement": 1,
+    "unit_cohort_vs_conversion": 1,
+    "wrong_MTD_full_prior_month": 1,
+    "completion_limit_exhaustion": 1,
+    "wrong_day_group_output_grain": 1,
+    "qualitative_request_unproved_source_fact": 1,
+    "missing_lots_source_plus_cutoffs": 1
+  },
+  "source_availability_subtypes": {
+    "customer_identity": 6,
+    "debt_ledger": 1,
+    "stock": 3,
+    "imports": 1,
+    "executor_reported_period_outside_data": 4
+  },
+  "selected_model_samples": 50,
+  "selected_sample_terminal_statuses": {
+    "answered": 12,
+    "unsupported": 31,
+    "failed": 7
+  },
+  "cutoff_attempts_in23_cases": 17,
+  "cutoff_attempts_entire394_run_as_archived": 22,
+  "repaired_samples_checked": 39,
+  "saved_last_repair_messages_with_exact_original_question_and_asof": 39,
+  "proven_repair_prompt_question_replacement_cases": 0,
+  "source_fact_certificates": {
+    "none": 21,
+    "present_item_group_only": 2,
+    "absent": 0
+  },
+  "wrong_MTD_contracts_all_fields_unknown": 2,
+  "wrong_day_count_contract_month_known_output_operation_grouping_unknown": 1,
+  "reference_answer_bodies_read": 0,
+  "new_scoring_model_native_SQL_training_calls": 0,
+  "new_teachers_or_validation_derived_rules": 0,
+  "denominator_or_protected_filters_changed": false,
+  "scope": "Routes and plan/request obligation conflicts are diagnosed; source absence truth and numeric counterfactual correctness are not recomputed.",
+  "complete394_identity_set_reconciled": true,
+  "record_SHA_unchanged": "3daf890fd4d4207fd3caf93c3ace5428f013873e76bf9e8ccccd232a610fa809",
+  "provenance": {
+    "detailed_report_sha256": "14da95001cb2c3e38e3508d14062ee20db0b1445f2db7ee60ffa317d76a2a11e",
+    "seal_sha256": "a8f8c96785f7e7b2be7dfa78b23eeae16b1c286277f7b07715aa0f2badc145b4",
+    "root_review_sha256": "d084bcfb246a5e4afc333a28c37d8cc20205bb746afebd428e56123ab6f75571",
+    "raw_trace_backup_revision": "49f2730038be83dd1df311e64676e7717e654028"
+  }
+}

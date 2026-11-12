@@ -1,0 +1,75 @@
+{
+  "status": "BOUNDED_SOURCE_AUDIT_NO_NEW_ACTIONABLE_FINDING",
+  "source_report_sha256": "92c7bb65f9a06254592c67f807551db03f6249059689f13d804dfa8b9a79218e",
+  "committed_tool_bytes": {
+    "worker_v2.py": {
+      "HEAD_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+      "worktree_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+      "equal": true
+    },
+    "build_controls_v2.py": {
+      "HEAD_sha256": "56d39a00ed9c85c46843da5e8fc6394e7c7f371b1ed59457d70a5d0139bdc1b8",
+      "worktree_sha256": "56d39a00ed9c85c46843da5e8fc6394e7c7f371b1ed59457d70a5d0139bdc1b8",
+      "equal": true
+    },
+    "raw_data.py": {
+      "HEAD_sha256": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+      "worktree_sha256": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+      "equal": true
+    },
+    "HANDOFF-v2.md": {
+      "HEAD_sha256": "811a30f4caf5e2b19964694818c074375e11c874e92fcb563624ba0a4e15938d",
+      "worktree_sha256": "811a30f4caf5e2b19964694818c074375e11c874e92fcb563624ba0a4e15938d",
+      "equal": true
+    }
+  },
+  "actual_training_file_metadata": {
+    "manifest.json": {
+      "bytes": 1931,
+      "sha256": "fef55ba4724fcb10afbceaa64d4ccac72afecb05acd93141c96210af4d2eaf6a",
+      "decoded": true
+    },
+    "train.jsonl": {
+      "bytes": 3730915,
+      "sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+      "decoded": false
+    },
+    "quarantine.json": {
+      "bytes": 10406,
+      "sha256": "0e5441f08ec3126acdd6bda266f754109c63862044e8548c7a7512bedc1cd023",
+      "decoded": false
+    }
+  },
+  "checkpoint_witness": {
+    "script_sha256": "fc97317c3e0ea2e992cc76cc5b6c7b64e62c5120a124a9a2252416e925dcc160",
+    "log_sha256": "c115d8bb83f7bab54da690f6ad1f2b58ba78474449a6ecd2b42f81b43b156a88",
+    "status": "PASS_STDLIB_CHECKPOINT_PUBLICATION_WITNESS",
+    "real_torch_GPU_model_calls": 0
+  },
+  "local_metadata_only_runtime": {
+    "python_prefix": "/home/pineapple/Desktop/projects/zaic26/.venv",
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "peft": "0.21.2",
+    "satisfies_native_guard": false,
+    "package_imports": 0
+  },
+  "new_findings": [],
+  "limits": [
+    "Replacement pod/endpoint unavailable. Actual restored training environment, CPUcompat, model weight load and longest-row GPU forward/backward remain unmeasured and mandatory. No guard waived.",
+    "Historical native/API evidence is not current25 runtime readiness or a quality gain. LocalTorch2.15 and local prefix fail the held native guard; no local training proof attempted.",
+    "Checkpoint fixture tests publication orchestration with fake save components, not real PEFT serialization or GPU memory. No adapter serving/paired quality proof.",
+    "No real target arrays/questions/answers/reasoning, model weights, references or label bodies decoded; no network/model downloads/install/production edits/commits."
+  ],
+  "author_calls": {
+    "network": 0,
+    "model_or_torch_imports": 0,
+    "GPU": 0,
+    "training": 0,
+    "actual_target_rows_decoded": 0,
+    "production_edits": 0,
+    "commits": 0
+  },
+  "root_independent_checkpoint_witness_passed": true,
+  "optimizer_steps_for_current25_dataset": 0
+}
