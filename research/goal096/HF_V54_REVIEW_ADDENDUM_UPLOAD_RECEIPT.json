@@ -1,0 +1,104 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "5e624c7cc0465dcc6a60bf477c7878a0fd0b7138",
+  "prefix": "experiments/goal096/2026-11-12/v54-cpu-negative-critic-16a8ff3a96af",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5e624c7cc0465dcc6a60bf477c7878a0fd0b7138/experiments/goal096/2026-11-12/v54-cpu-negative-critic-16a8ff3a96af",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/5e624c7cc0465dcc6a60bf477c7878a0fd0b7138",
+  "files": {
+    "STAGING_SCOPE.json": {
+      "bytes": 43917,
+      "sha256": "6ad8a928f9c5538e7d8275da3387717f6d5a3eca41e7afc37f7f9f8d0516b4bc"
+    },
+    "analysis/historical-paired-no-causal-credit.tar.gz": {
+      "bytes": 15846,
+      "sha256": "e5ddb76b01b6fdd9622941b73c2d1c6bb7875f5c78d54cb1920750a942994a5b"
+    },
+    "control/build_stage.py": {
+      "bytes": 9179,
+      "sha256": "ed6d6d751688605435c6bb9cfd60bd6430beec0b453d0a2647da167022df8174"
+    },
+    "control/prior-stage-helpers.py": {
+      "bytes": 7537,
+      "sha256": "32f21f8e4bf22a30f3213eb271cf83a64cd1c8eefae07bee9b3b42e7b4039ef8"
+    },
+    "native/public-source-preparation.tar.gz": {
+      "bytes": 11321,
+      "sha256": "2df30b4c99fef0eb4f85489dbaf29d0a0153d14906141f7429ed964948a550c4"
+    },
+    "recognition/blind-judgments.tar.gz": {
+      "bytes": 62355,
+      "sha256": "e7134f29fd0e244b5806eeab68cda9fc7fdc0e8a9ddd056ec692dd931a0e088b"
+    },
+    "recognition/context-freeze.tar.gz": {
+      "bytes": 181743,
+      "sha256": "b915ccc79f4d169727b7d34b5b2d9226835f89ec76b2d0b7e8c9a79ea8410f25"
+    },
+    "recognition/decoder-diagnosis.tar.gz": {
+      "bytes": 6343,
+      "sha256": "d12dfccfbfe66acbcf31f34d50fa1472c836a8c3baee007b0e37348321dbe73f"
+    },
+    "recognition/fictional-calibration-v4.tar.gz": {
+      "bytes": 14538,
+      "sha256": "2fa8d68de8d6683f7a3c76ef96db0364050c4713a5d1b067db72a21eeb70412b"
+    },
+    "recognition/matched48-terminal.tar.gz": {
+      "bytes": 471581,
+      "sha256": "77df50757c643df4dbe4f3733512e7ec43fe24688bea9ba28707c8eea2d5547f"
+    },
+    "recognition/protocol-v4-source-controls.tar.gz": {
+      "bytes": 11493,
+      "sha256": "5acda0e2e33ae2337002fb7eae061e18ae13e6c5105838e4160fe1a0c1eafceb"
+    },
+    "recognition/sealed-analysis.tar.gz": {
+      "bytes": 24258,
+      "sha256": "a30608ad3c59116d085317ccd54a3ea9cfebfd3324ecd67dd1caaf230e0724ca"
+    },
+    "release/summary.tar.gz": {
+      "bytes": 22269,
+      "sha256": "ef2bb0eb328acdd4673cc27465213fa3237665de7336c341bddfe371626d25aa"
+    },
+    "v54/curated-metadata.tar.gz": {
+      "bytes": 17128,
+      "sha256": "d7a7d9f4ff1be0218ffcd55917ce19b74f90b24bee5291c81093edd0f3d4302b"
+    },
+    "v54/full-CPU-proof.tar.gz": {
+      "bytes": 102549,
+      "sha256": "80b9832a45a79833110059e5aab781a362b03ab81f08323a17a85990c5ce6088"
+    },
+    "v54/source-capsule.tar.xz": {
+      "bytes": 550580,
+      "sha256": "96f55aa589054009cdf7ae7d6d1bcf73d7c5cbae750f43772b833327a557d658"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2544,
+      "sha256": "16a8ff3a96afe26628f46897beff6da1c4e5112d609e8cbe57fa31acae8e03a7"
+    }
+  },
+  "file_count": 17,
+  "bytes": 1555181,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V54_CPU_PASS_no_native_PA_critic_disabled_V45_public0p931_selected",
+  "verified_results": {
+    "V54_native_accuracy_measured": false,
+    "critic_enabled": false,
+    "exceptional_private_named_file": "arm-only ORIGIN_MAP.private.json; validated metadata keys",
+    "model_network_auth_calls": 0,
+    "new_QA_rows": 0,
+    "optimizer_updates": 0,
+    "recognition_formal_gate_passed": true,
+    "recognition_requests": 48,
+    "reference_values_or_raw_business_rows_included": false,
+    "replan_calls": 0,
+    "selected_public": {
+      "PA": 0.931,
+      "candidate": "V45"
+    },
+    "status": "staged_no_upload"
+  },
+  "completed_utc": "2026-11-12T04:58:40.067617+00:00"
+}

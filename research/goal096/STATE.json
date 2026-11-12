@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Resolve research review decoder constraints with native fictional canaries before DEV reviewer calls; then test recognition/paired repair or broader source evaluation. No new full-public PA measured; keep V45.931 selected.",
+  "next_evaluation": "Seal and native-preflight V54 on frozen DEV24; keep V45 .931 selected. Develop source-bound unit and named-calendar fixes independently; fresh full-public evaluation still required.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V53_r2_full_CPU_and_native_DEV24_verified_18C6W_unpromoted_V45_public_best0.931",
-  "updated_utc": "2026-11-12T03:30:35.657799+00:00",
+  "status": "V54_full_CPU_PASS_native_DEV24_adapter_pending_V55_unit_and_calendar_in_isolated_development",
+  "updated_utc": "2026-11-12T04:55:14.003520+00:00",
   "latest_verified_evaluation_checkpoint": {
     "status": "terminal_backup_verified",
     "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
@@ -33,12 +33,12 @@
     "updated_unix": 1794443515.7867117
   },
   "hf_checkpoint": {
-    "revision": "da49fcc508f800b2a73a953cc6e5e4117ad31349",
-    "prefix": "experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/da49fcc508f800b2a73a953cc6e5e4117ad31349/experiments/goal096/2026-11-12/v53-r2-dev24-scored-essentials-c2b31c622b49",
-    "file_count": 25,
-    "bytes": 2326778,
-    "completed_utc": "2026-11-12T03:24:06.686643+00:00"
+    "revision": "5e624c7cc0465dcc6a60bf477c7878a0fd0b7138",
+    "prefix": "experiments/goal096/2026-11-12/v54-cpu-negative-critic-16a8ff3a96af",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5e624c7cc0465dcc6a60bf477c7878a0fd0b7138/experiments/goal096/2026-11-12/v54-cpu-negative-critic-16a8ff3a96af",
+    "file_count": 17,
+    "bytes": 1555181,
+    "completed_utc": "2026-11-12T04:58:40.067617+00:00"
   },
   "automatic_backup": {
     "status": "terminal_backup_verified",
@@ -1228,7 +1228,7 @@
       "focused_controls_passed": 57,
       "native_preflight": true,
       "model_calls": 56,
-      "critic_schema_review_pending": true,
+      "critic_schema_review_pending": false,
       "recognition_design": "research/goal096/runs/v53-research/dev24-recognition-design/DESIGN.md",
       "status": "terminal_independently_verified_and_officially_scored",
       "run_id": "db22d4ff7f98cd04e352e05fd3d88981b35602205831e0125c5384e5e43a2e2f",
@@ -1257,10 +1257,19 @@
       },
       "population_accuracy_claim": false,
       "public_PA_measured": false,
-      "recognition_review_calls": 0,
+      "recognition_review_calls": 48,
       "replan_calls": 0,
       "bank_terminal_archive_sha256": "326e0c79e0692b1a527661e9c4410e2065db20f4dd66fd6a4cd0feb7ec76bd6e",
-      "HF_receipt": "research/goal096/HF_V53_R2_DEV24_UPLOAD_RECEIPT.json"
+      "HF_receipt": "research/goal096/HF_V53_R2_DEV24_UPLOAD_RECEIPT.json",
+      "historical_paired_analysis": {
+        "same_initial_prompt_bindings": 24,
+        "paired_identical_messages_schemas_seeds": 51,
+        "changed_initial_plans": 17,
+        "unchanged_initial_plans": 34,
+        "six_corrected_historical_cases_observed_source_interventions": 0,
+        "causal_improvement_claim": false,
+        "limits": "workers32\u21924 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
+      }
     },
     "new_public_PA_measured": false,
     "optimizer_updates": 0,
@@ -1310,30 +1319,99 @@
       "unpromoted": true
     },
     "recognition_protocol": {
+      "status": "sealed_arm_blind_source_judgments_joined_no_replan",
+      "source_fault_inventory": 4,
+      "valid_blinded_requirements": 97,
+      "detections": {
+        "B": [
+          "e5a0a2b0023869bbd4b28a3e#F1"
+        ],
+        "C": [
+          "61a08c68f2045f763bee9016#F1"
+        ]
+      },
+      "incremental_C_faults": [
+        "61a08c68f2045f763bee9016#F1"
+      ],
+      "B_only_faults": [
+        "e5a0a2b0023869bbd4b28a3e#F1"
+      ],
+      "shared_faults": [],
+      "false_alarm_case_dependency_count": 1,
+      "C_verdict_claim_counts": {
+        "missed_conflict_claim": 1,
+        "false_alarm_claim": 1
+      },
+      "gate_passed": true,
+      "gate": "Atleast1CincrementalconfirmedfaultbeyondB; confirmedfalsealarms notoutnumberincrementalfaults",
+      "replan_calls": 0,
+      "official_numeric_references_used": false,
+      "population_or_public_gain_claim": false,
+      "limits": [
+        "Assistant/source judgments are not official answer gold.",
+        "Only prefrozen confirmed source faults count in the primary detection gate.",
+        "Requirement text can implicitly reveal candidate awareness despite metadata blinding.",
+        "Invalid replies contribute no trusted requirements; whole-reply rejection preserved."
+      ],
+      "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+      "matched_cases": 24,
+      "review_requests": 48,
+      "valid_replies": {
+        "question_only_B": 20,
+        "candidate_visible_C": 14
+      },
+      "invalid_replies": {
+        "B": 4,
+        "C": 10
+      },
+      "cutoffs": 0,
+      "critic_supported_conflict_flags": 0,
+      "critic_false_conflict_flags": 1,
       "production_enabled": false,
-      "DEV_review_calls": 0,
-      "fictional_v1": {
-        "calls": 2,
-        "valid": 2,
-        "semantic_note": "C missed planted count/revenue contradiction"
-      },
-      "fictional_v2": {
-        "calls": 10,
-        "valid": 6
-      },
-      "fictional_v3": {
-        "calls": 10,
-        "valid": 6
-      },
-      "native_canary": {
-        "requests": 2,
-        "enum": "schema_valid",
-        "pattern": "indeterminate_BadRequestError"
-      },
-      "offline_compiler_finding": "Untyped anyOf pattern branch compiled to unrestricted basic_any; explicit string types proposed, native verification pending. No blanket schema or thinking-causality claim.",
-      "schema_v3_sha256": "f0c1fb9fda163e288b242c6345a73f0cb5bd45fa80226d9b3acdffb6320831ff",
+      "decision": "Withhold critic deployment and paired replan: the weak extraction gate passed, but operational conflict verdicts did not establish utility.",
+      "causal_credit_for_DEV24_six_historical_improvements": "not_established; paired prompt/guard evidence showed no observed source intervention",
       "new_QA_rows": 0,
-      "optimizer_updates": 0
+      "optimizer_updates": 0,
+      "selected_public": {
+        "candidate": "V45",
+        "PA": 0.931
+      },
+      "fresh_public_PA_measured": false,
+      "evidence": {
+        "arm_blind_aggregate_sha256": "50ebd92038a7848ad7cb310406c2849c03183f6f5265b1bac1a9b168b59a3d45",
+        "matched_terminal_archive_sha256": "77df50757c643df4dbe4f3733512e7ec43fe24688bea9ba28707c8eea2d5547f",
+        "historical_paired_report": "research/goal096/runs/v53-structural-r2/historical-paired-analysis/REPORT.md"
+      }
     }
+  },
+  "V54_work": {
+    "source_freeze_sha256": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+    "reviewed_commit": "d72cb464178b545b8d077a1b51509bd1dba75208",
+    "full_CPU": {
+      "passed": 3917,
+      "skipped": 13,
+      "deselected": 1,
+      "failed": 0,
+      "errors": 0,
+      "returncode": 0
+    },
+    "full_verification_sha256": "692434e8b642e76114b03e6bcfcc9f7efd5c50822ebf279036b6b0e1bf9be9ae",
+    "native_evaluation_launched": false,
+    "public_PA_measured": false,
+    "selected": false,
+    "new_QA_rows": 0,
+    "optimizer_updates": 0
+  },
+  "native_public_recovery": {
+    "businesses": 14,
+    "source_files": 96,
+    "prepared_artifacts": 56,
+    "source": "V45_CACHE8_SEM36",
+    "preparation_receipt_sha256": "ed6bad6da0feb5225ebc68834d035d155f09681c084e8ed29ad04d4c08e685ee",
+    "publisher_revision": 2,
+    "data_rebuilt_on_receipt_recovery": false,
+    "model_calls": 0,
+    "question_payloads_decoded": 0,
+    "status": "complete"
   }
 }

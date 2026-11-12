@@ -1,0 +1,1 @@
+V54 curated source/build/CPU-gate metadata. Exact copies from the reviewed capsule; source archive and raw support files are excluded. See ../goal096/V54_SOURCE_FIXES.md and ../goal096/V54_FULL_SUITE_VERIFICATION.json. Native benchmark quality remains unmeasured; no promotion is claimed.

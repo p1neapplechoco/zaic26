@@ -1,0 +1,65 @@
+{
+  "status": "sealed_arm_blind_source_judgments_joined_no_replan",
+  "source_fault_inventory": 4,
+  "valid_blinded_requirements": 97,
+  "detections": {
+    "B": [
+      "e5a0a2b0023869bbd4b28a3e#F1"
+    ],
+    "C": [
+      "61a08c68f2045f763bee9016#F1"
+    ]
+  },
+  "incremental_C_faults": [
+    "61a08c68f2045f763bee9016#F1"
+  ],
+  "B_only_faults": [
+    "e5a0a2b0023869bbd4b28a3e#F1"
+  ],
+  "shared_faults": [],
+  "false_alarm_case_dependency_count": 1,
+  "C_verdict_claim_counts": {
+    "missed_conflict_claim": 1,
+    "false_alarm_claim": 1
+  },
+  "gate_passed": true,
+  "gate": "Atleast1CincrementalconfirmedfaultbeyondB; confirmedfalsealarms notoutnumberincrementalfaults",
+  "replan_calls": 0,
+  "official_numeric_references_used": false,
+  "population_or_public_gain_claim": false,
+  "limits": [
+    "Assistant/source judgments are not official answer gold.",
+    "Only prefrozen confirmed source faults count in the primary detection gate.",
+    "Requirement text can implicitly reveal candidate awareness despite metadata blinding.",
+    "Invalid replies contribute no trusted requirements; whole-reply rejection preserved."
+  ],
+  "source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+  "matched_cases": 24,
+  "review_requests": 48,
+  "valid_replies": {
+    "question_only_B": 20,
+    "candidate_visible_C": 14
+  },
+  "invalid_replies": {
+    "B": 4,
+    "C": 10
+  },
+  "cutoffs": 0,
+  "critic_supported_conflict_flags": 0,
+  "critic_false_conflict_flags": 1,
+  "production_enabled": false,
+  "decision": "Withhold critic deployment and paired replan: the weak extraction gate passed, but operational conflict verdicts did not establish utility.",
+  "causal_credit_for_DEV24_six_historical_improvements": "not_established; paired prompt/guard evidence showed no observed source intervention",
+  "new_QA_rows": 0,
+  "optimizer_updates": 0,
+  "selected_public": {
+    "candidate": "V45",
+    "PA": 0.931
+  },
+  "fresh_public_PA_measured": false,
+  "evidence": {
+    "arm_blind_aggregate_sha256": "50ebd92038a7848ad7cb310406c2849c03183f6f5265b1bac1a9b168b59a3d45",
+    "matched_terminal_archive_sha256": "77df50757c643df4dbe4f3733512e7ec43fe24688bea9ba28707c8eea2d5547f",
+    "historical_paired_report": "research/goal096/runs/v53-structural-r2/historical-paired-analysis/REPORT.md"
+  }
+}

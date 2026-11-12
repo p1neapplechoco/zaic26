@@ -1,0 +1,40 @@
+{
+  "archive": "research/goal096/candidate-v54-debt-alias.tar.xz",
+  "archive_bytes": 550580,
+  "archive_members": 224,
+  "archive_sha256": "96f55aa589054009cdf7ae7d6d1bcf73d7c5cbae750f43772b833327a557d658",
+  "builder_sha256": "ad3c48b9a59a218004ed37141346da9e12b0a6b1b7f286c48af027897307a703",
+  "cache_version": 8,
+  "changes_from_tested_parent": [
+    "src/plan/intent.py"
+  ],
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "model_calls": 0,
+  "original_archive_sha256": "0fb6c08be765a5be060af95b05a742a348c399390553687e1b8dcb0fc9f26447",
+  "original_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "other_parent_src_unchanged": 58,
+  "parent_archive_sha256": "0de31d04b8ff67919e1bf9f441d225c02eedd2a2d369df0496e595af97c1404c",
+  "parent_source_freeze_sha256": "607b8243bbbe4ed92d7d254b27f321f18e98d0050b0c03cf9d5062e81cb1229d",
+  "payload_files": 223,
+  "production_changes": [
+    "src/plan/entity_spans.py",
+    "src/plan/intent.py",
+    "src/plan/pipeline.py",
+    "src/plan/scope.py",
+    "src/plan/source_facts.py"
+  ],
+  "production_source_files": 59,
+  "public_accuracy_measured": false,
+  "reviewed_commits": [
+    "3ba4ad4ea2e050079dabdd6914303d8e8fc95914",
+    "6112e61890502a1451c1050c79d01eef61c9bdf8",
+    "d72cb464178b545b8d077a1b51509bd1dba75208"
+  ],
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v54-debt-alias",
+  "semantic_version": 36,
+  "source_freeze_sha256": "33d988ff43e6cb447891c101e15e7a3d6d4474f0e2bb8307a9061eb7f856fa25",
+  "source_parity_sha256": "fdbebb8983ee86534fd50cd2c83247df39cd69fa06dd7fa40541f076e399a540",
+  "status": "frozen_unpromoted_candidate_no_model_calls"
+}
