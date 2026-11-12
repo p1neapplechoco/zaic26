@@ -1,0 +1,22 @@
+{
+  "status": "FROZEN_INPUT_ONLY_COHORT_NO_GENERATION_OR_TEACHERS",
+  "cohort_sha256": "7585a363780b0a31d0baf7bcd1ef7893b4fb6888f43e6c157c53f67ab3725655",
+  "selected_contexts": 128,
+  "businesses": 16,
+  "per_business": 8,
+  "historical_generations_included_once": 1,
+  "maximum_new_forwards": 127,
+  "selection_uses_correctness_or_model_outcomes": false,
+  "tag_semantics_are_heuristics": true,
+  "actual_prompt_demo_metadata_rows": 256,
+  "actual_same_business_demonstrations": 0,
+  "exact_selected_contexts_also_in_demo_pool": 10,
+  "maximum_selected_prompt_tokens": 11092,
+  "requested_completion_tokens": 4096,
+  "selected_full_budget_fits16384": true,
+  "full1808_fits16384_claim": false,
+  "training_targets_created": 0,
+  "optimizer_updates": 0,
+  "original_source_verification_sha256": "c51c28b280d4e3af17b0e0f24cdd50ab866f08868e8c7f67bd8f187becb064bc",
+  "independent_reproduction_sha256": "d1e24df1fbb1da601f1ca399ba0a09ae7813157bd1cede0d0a977aaf78794bad"
+}

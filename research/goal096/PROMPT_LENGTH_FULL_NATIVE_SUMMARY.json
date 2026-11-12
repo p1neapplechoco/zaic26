@@ -53,5 +53,7 @@
       "above16384": 2,
       "prompt_plus_budget_overflows": 0
     }
-  }
+  },
+  "p95_definition": "sorted_values[floor(0.95 * (n - 1))]",
+  "independent_verification": "research/goal096/PROMPT_LENGTH_FULL_VERIFICATION.json"
 }

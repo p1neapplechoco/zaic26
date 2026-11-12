@@ -1,0 +1,57 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "694ad4a52c6bcc109bcb24f392de02095d3dd9c6",
+  "prefix": "experiments/goal096/2026-11-12/raw-one-attempt-preserved-d3be744b7694",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/694ad4a52c6bcc109bcb24f392de02095d3dd9c6/experiments/goal096/2026-11-12/raw-one-attempt-preserved-d3be744b7694",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/694ad4a52c6bcc109bcb24f392de02095d3dd9c6",
+  "files": {
+    "native-sdk-mock-v3.tar.gz": {
+      "bytes": 8377,
+      "sha256": "04119aff65104acf682ed685a1fa701b65165247d6722ea411b6ef22fd171e5d"
+    },
+    "native-sdk-setup-failures.tar.gz": {
+      "bytes": 5169,
+      "sha256": "cab09b93217da36cf1149119117eea270ee81ea9cdbd8ae97ed83e85beaa99ac"
+    },
+    "one-live-attempt-original-failure.tar.gz": {
+      "bytes": 101119,
+      "sha256": "baab7e62f5efc1c6e8281904134457602bd50b4d9250678bed4765440e1d6c94"
+    },
+    "raw-pilot-tools-v3.tar.gz": {
+      "bytes": 32024,
+      "sha256": "794b1867f066de184dcd0f60f553bbd0d9e154cc4e7d675b1d4d88b46891d7e6"
+    },
+    "reviewed-control-sidecars.tar.gz": {
+      "bytes": 8316,
+      "sha256": "ed299c600bcdcbe694a7d615e671ff77947c5c7370c27dba2a4ec9cac3d67340"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 782,
+      "sha256": "d3be744b769407dfc957fde00541c517df9bc567fcca771a3866f9d93cfebf1a"
+    }
+  },
+  "file_count": 6,
+  "bytes": 155787,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "One_generation_preserved_original_logger_failed_no_retry_or_teacher",
+  "verified_results": {
+    "original_actual_child_returncode": 1,
+    "error": "date_SQL_trace_JSON_serialization",
+    "actual_physical_generation_forwards": 1,
+    "raw_wire_and_SDK_premeasured_prompt_IDs_match": true,
+    "prompt_tokens": 9228,
+    "completion_tokens": 307,
+    "finish_reason": "stop",
+    "final_token_EOT106": true,
+    "protected522_before_after_unchanged": true,
+    "accepted_teachers": 0,
+    "targets": 0,
+    "optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T11:47:50.625238+00:00"
+}

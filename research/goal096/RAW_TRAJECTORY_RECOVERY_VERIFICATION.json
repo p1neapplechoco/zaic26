@@ -1,0 +1,37 @@
+{
+  "status": "OFFLINE_CACHED_RESPONSE_REEXECUTION_NOT_ORIGINAL_SAMPLE_OR_TEACHER",
+  "original_acquisition_returncode": 1,
+  "original_child_receipt_sha256": "6593d7bdd3105f9dc653e8308e48c09a86810a337a73e7161b2b0c68fd7fd955",
+  "original_physical_forward_count": 1,
+  "new_generation_calls": 0,
+  "new_generated_tokens": 0,
+  "quorum_contribution": 0,
+  "new_network_SDK_constructor_or_tokenizer_calls": 0,
+  "sample_status": "answered",
+  "replay_record_sha256": "47cf88e3cf5ae318bd29f528777b8a9c7ccf39fdd1e09bda6482eb08749d720e",
+  "serializer_sha256": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+  "original_prefix_comparison": {
+    "answer": {
+      "original_sha256": "864f4a99a0c2837646f806e45011197dfdd5fdb4552190d7d19502aac4f4f23f",
+      "replay_sha256": "864f4a99a0c2837646f806e45011197dfdd5fdb4552190d7d19502aac4f4f23f",
+      "matches": true
+    },
+    "plans": {
+      "original_sha256": "0ef2ab953008761f3cc0eb14da4fc1a7a17afb2b069a97de913b646ac1af508a",
+      "replay_sha256": "0ef2ab953008761f3cc0eb14da4fc1a7a17afb2b069a97de913b646ac1af508a",
+      "matches": true
+    }
+  },
+  "protected_before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+  "protected_after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+  "protected_files": 522,
+  "targets": 0,
+  "accepted_teacher": null,
+  "actual_replay_child_returncode": 0,
+  "actual_replay_child_pid": 38352,
+  "actual_replay_child_pgid": 38351,
+  "actual_replay_child_start_ticks": 3836846,
+  "original_failure_preserved": true,
+  "original_response_HF_revision": "694ad4a52c6bcc109bcb24f392de02095d3dd9c6",
+  "semantic_certification": false
+}

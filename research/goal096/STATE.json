@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Review isolated delivery/courtesy fixes and run source-only contract coverage before any further benchmark. Recover clean DEV prompts and exact teacher-output format before supervised training; no public/reference-derived targets.",
+  "next_evaluation": "Freeze TRAIN128 input-only cohort; collect at most127 new raw trajectories plus one saved historical response. Source-certify candidates before any optimizer updates, retain all394 validation contexts. V45 remains selected.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V56_full_public0p926_rejected_V45_0p931_best_goal0p96_unmet",
-  "updated_utc": "2026-11-12T11:02:54.235322+00:00",
+  "updated_utc": "2026-11-12T12:11:27.644317+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V56",
     "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
@@ -1893,13 +1893,74 @@
     "completed_utc": "2026-11-12T10:50:31.061354+00:00"
   },
   "prompt_length_full": {
-    "status": "native_complete_root_raw_artifact_closure_pending",
+    "status": "PASS_independent_all1810_tokenization_response_and_input_closure",
     "summary": "research/goal096/PROMPT_LENGTH_FULL_NATIVE_SUMMARY.json",
     "tokenization_HTTP_calls": 1810,
     "generation_calls": 0,
     "rows": 1808,
     "above8192": 1327,
     "above16384": 2,
-    "prompt_plus4096_overflow_context32768": 0
+    "prompt_plus4096_overflow_context32768": 0,
+    "verification": "research/goal096/PROMPT_LENGTH_FULL_VERIFICATION.json"
+  },
+  "hf_full_length_checkpoint": {
+    "revision": "1ff6cd603cc62f13c542a4666b691a56e393c178",
+    "prefix": "experiments/goal096/2026-11-12/clean-dev-full-length-6b2afb7e3c5f",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/1ff6cd603cc62f13c542a4666b691a56e393c178/experiments/goal096/2026-11-12/clean-dev-full-length-6b2afb7e3c5f",
+    "file_count": 4,
+    "bytes": 19088491,
+    "completed_utc": "2026-11-12T11:05:35.263492+00:00"
+  },
+  "raw_trajectory_recovery": {
+    "original_acquisition_returncode": 1,
+    "original_physical_forward_count": 1,
+    "new_generation_calls": 0,
+    "new_generated_tokens": 0,
+    "quorum_contribution": 0,
+    "actual_replay_child_returncode": 0,
+    "protected_files": 522,
+    "targets": 0,
+    "accepted_teacher": null,
+    "semantic_certification": false,
+    "verification": "research/goal096/RAW_TRAJECTORY_RECOVERY_VERIFICATION.json"
+  },
+  "hf_raw_recovery_checkpoint": {
+    "revision": "8cce3a48ff4351dbb2c02ba961af6ba9aad56e24",
+    "prefix": "experiments/goal096/2026-11-12/cached-response-recovery-c8547ee71a70",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/8cce3a48ff4351dbb2c02ba961af6ba9aad56e24/experiments/goal096/2026-11-12/cached-response-recovery-c8547ee71a70",
+    "file_count": 3,
+    "bytes": 25999,
+    "completed_utc": "2026-11-12T12:11:51.499658+00:00"
+  },
+  "TRAIN128_input_cohort": {
+    "status": "FROZEN_INPUT_ONLY_COHORT_NO_GENERATION_OR_TEACHERS",
+    "cohort_sha256": "7585a363780b0a31d0baf7bcd1ef7893b4fb6888f43e6c157c53f67ab3725655",
+    "selected_contexts": 128,
+    "businesses": 16,
+    "per_business": 8,
+    "historical_generations_included_once": 1,
+    "maximum_new_forwards": 127,
+    "selection_uses_correctness_or_model_outcomes": false,
+    "tag_semantics_are_heuristics": true,
+    "actual_prompt_demo_metadata_rows": 256,
+    "actual_same_business_demonstrations": 0,
+    "exact_selected_contexts_also_in_demo_pool": 10,
+    "maximum_selected_prompt_tokens": 11092,
+    "requested_completion_tokens": 4096,
+    "selected_full_budget_fits16384": true,
+    "full1808_fits16384_claim": false,
+    "training_targets_created": 0,
+    "optimizer_updates": 0,
+    "original_source_verification_sha256": "c51c28b280d4e3af17b0e0f24cdd50ab866f08868e8c7f67bd8f187becb064bc",
+    "independent_reproduction_sha256": "d1e24df1fbb1da601f1ca399ba0a09ae7813157bd1cede0d0a977aaf78794bad",
+    "verification": "research/goal096/TRAIN128_INPUT_COHORT_VERIFICATION.json"
+  },
+  "hf_TRAIN128_input_checkpoint": {
+    "revision": "f54016d957f8d3c09be8e6a4bb26cd48f2f222dc",
+    "prefix": "experiments/goal096/2026-11-12/train128-input-freeze-8f8cf100cc80",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/f54016d957f8d3c09be8e6a4bb26cd48f2f222dc/experiments/goal096/2026-11-12/train128-input-freeze-8f8cf100cc80",
+    "file_count": 4,
+    "bytes": 178693,
+    "completed_utc": "2026-11-12T12:17:22.800576+00:00"
   }
 }
