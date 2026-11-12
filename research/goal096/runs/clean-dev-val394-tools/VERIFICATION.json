@@ -1,0 +1,22 @@
+{
+  "status": "LOCAL_TEMPLATE_AND_FICTIONAL_CONTROLS_PASS_PENDING_NATIVE_PREFLIGHT",
+  "files": {
+    "PINS.json": "91118eaa5f38237d1a63d8386832eafcfc5877e9f67372576c45ec29c31aafa8",
+    "val394-tools-v1.tar.gz": "189f803e4c25cd3355662deb60520ca3418dcafa38553997ae2452287911db88",
+    "fictional-controls.xml": "2b8e158c3cd6a65301390286742ac0fab98d43a12ecc41b95d88c50f709dd3bd",
+    "fictional-controls.log": "169d01670fc92892c382365e9132427c190dc961f988c665a91bddc3907d20c6",
+    "test_infer.py": "27bb7124591f023a6b83e82879b09afac5f9e769cede76677a418b3a8b554f22",
+    "test_controller.py": "fe7d67c3a38419f1f0ac31b76d20a1f6c543564cfa872333909107bd79edab2a",
+    "test_runtime.py": "c2731368c3369e09c89d8c1e7687fe478886a9e6445e28f1ed848d185f7a4678"
+  },
+  "payload_reopened_regular_members": 5,
+  "fictional_tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "author_native_model_network_calls": 0,
+  "notes": [
+    "Driver/controller missing-behavior stubs failed before implementation; runtime controls added after C source implementation, no behavioral RED claim for runtime.",
+    "No full project test suite rerun: root explicitly requested only narrow fictional controls for research template.",
+    "No native preflight, inference, semantic certification, targets or training performed by authors."
+  ]
+}

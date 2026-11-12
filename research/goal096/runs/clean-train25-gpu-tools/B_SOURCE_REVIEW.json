@@ -1,0 +1,38 @@
+{
+  "status": "PASS_SOURCE_ONLY_NO_BLOCKING_FINDING",
+  "scope": "Independent read-only review of held raw25 worker/data gate and inherited loss/accumulation path; no actual data or model execution.",
+  "inputs": {
+    "worker.py": "19afb3b9e6f86c533f3655511f66e9b0b0f30b803c668838b2c882737849ea55",
+    "raw_data.py": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+    "legacy/gpu_worker/worker.py": "cb041dee9687be74e3edc4cdf0acad804c5e5ed4123fc001b22413c10e483d2e",
+    "legacy/pilot_runner/runner.py": "c3a8673e18f80c6fdd670c800d2095134c23ba9cbf9d2f57064642b8c75f5d3d",
+    "test_worker.py": "da6a56b3728b8842b3b8d04960562a71915c6bce3d63da1752d17735ec209d63",
+    "test_raw_data.py": "1602bdc53fd9e6d668de85f97a5b57df3a4c6a07378ce4a4f536e304a5a64e48",
+    "final-green.log": "8f031a75ad38896a0f096ea2231ce1a3b21d4552d40ed76f5b91f4023746bb9a",
+    "raw-channel-red.log": "aab476b45d88e3f495b032aef2dabb5f7102b377db3d5aa9aa0bb1a9f057374e"
+  },
+  "findings": [],
+  "checks": [
+    "Baseline gate requires pinned source20d/config9ee/view115 RUN, completed394 result, actual controllerrc0 and matching result hash, verified private durable archive and matching reopened RUN/result/controller/records members;394-line journal remains original.",
+    "Raw-data gate pins exact train/manifest/registry,25distinct TRAIN rows and128denominator/evidence tiers. AllP is retained and labels masked -100; allT including100/101channel boundaries and one terminal106 is supervised; no retokenization/truncation/addedEOS path.",
+    "Inherited masked_loss forwards complete input_ids and attention, selects causal logits at loss_positions-1 and cross-entropy against raw tokens at loss_positions. Prompt positions receive no direct loss; whole continuation remains contextualized by fullP.",
+    "Fresh output/no resume, directly compiled pinned source and fresh absent bytecode namespace; dedicated training venv required. ExplicitCPUcompat precedes realGPU, longest full sequence and longest continuation receive zero-step actualGPU finite-loss/adapter-gradient/base-frozen/memory preflight.",
+    "Training is opt-in after same experiment/runtime/GPU/extreme-row preflight receipt; old25-group accumulation code yields8/8/8/1 with actual group denominator, exactly4optimizersteps and25completed IDs. Adapter policy/model/source bytes remain pinned.",
+    "Supplied11-control log read and hashes checked; controls cover raw mask/channel/terminal/length failures, durable baseline/source pin, stale pyc, missing preflight and actual inherited final-group normalization. No reviewer rerun."
+  ],
+  "limits": [
+    "Actual new-pod runtime, restored model files, baseline/control paths, CPU compatibility and GPU preflight remain unbound launch gates; no native training readiness or quality claim.",
+    "No dataset rows/targets/token sequences from real examples, labels, question/answer bodies, weights or credentials were opened by this reviewer.",
+    "This reviews format and execution policy; it does not independently certify the25 selected targets, reasoning correctness, or generalization.20rows explicitly retain source-plus-TRAIN-reference evidence rather than independent numeric recalculation."
+  ],
+  "reviewer_calls": {
+    "tests": 0,
+    "native": 0,
+    "torch_or_SDK_imports": 0,
+    "GPU": 0,
+    "model": 0,
+    "network": 0,
+    "data_targets_opened": 0
+  },
+  "source_changes": 0
+}

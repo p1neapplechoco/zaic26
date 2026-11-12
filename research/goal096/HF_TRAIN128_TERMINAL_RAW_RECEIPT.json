@@ -1,0 +1,38 @@
+{
+  "status": "ROOT_TERMINAL_PRIVATE_CHECKPOINT_FORCE_DOWNLOAD_AND_MEMBER_VERIFIED",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "602eb8f52d6f45c2dbade88e9e35500e814c90af",
+  "prefix": "experiments/goal096/2026-11-12/clean-train128-raw/launch-41471-3958313/checkpoint-127-c17b3f77d7",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/602eb8f52d6f45c2dbade88e9e35500e814c90af/experiments/goal096/2026-11-12/clean-train128-raw/launch-41471-3958313/checkpoint-127-c17b3f77d7",
+  "files": {
+    "completed-contexts.tar.gz": {
+      "bytes": 12267786,
+      "sha256": "208cde17bdfc227508b886954445759bf16de483bd88f2a8174b964391db8e0f"
+    },
+    "CHECKPOINT.json": {
+      "bytes": 275027,
+      "sha256": "1f50ff279984a24c0d3d5d210fcb0a7a7dcf90ef23213f152c42b0eb3b40cd18"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 355,
+      "sha256": "c9e1506a7d1aa370baf05bb24eaffc531987122bb9488eb642da0e18f79c67b0"
+    }
+  },
+  "file_count": 3,
+  "bytes": 12543168,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "regular_archive_members_verified": 1793,
+  "completed_new_contexts": 127,
+  "historical_skipped": 1,
+  "selected_denominator": 128,
+  "actual_supervisor_returncode": 0,
+  "new_forward_count": 127,
+  "worker_failures": 0,
+  "source_snapshot522_unchanged": true,
+  "candidate_fresh_full_accuracy_measured": false,
+  "targets": 0,
+  "optimizer_updates": 0,
+  "completed_utc": "2026-11-12T13:03:28.348232+00:00"
+}

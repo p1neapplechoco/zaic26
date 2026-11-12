@@ -1,0 +1,72 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "29996aa087a7abf67242f3d8ca0b66b13aecb5ed",
+  "prefix": "experiments/goal096/2026-11-12/base394-reviewed25-pilot-tools-e2bfae921826",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/29996aa087a7abf67242f3d8ca0b66b13aecb5ed/experiments/goal096/2026-11-12/base394-reviewed25-pilot-tools-e2bfae921826",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/29996aa087a7abf67242f3d8ca0b66b13aecb5ed",
+  "files": {
+    "RESULT_SUMMARY.json": {
+      "bytes": 1010,
+      "sha256": "353a37d1bc74b6c24e83b4d5e376336f09dad87788d35285678c362945a65282"
+    },
+    "training-tools-v2.tar.gz": {
+      "bytes": 30975,
+      "sha256": "bc968845b8f7365296636c267e3340e130b7c0b02f7bd0e6b4ecd317a4807806"
+    },
+    "verified-results-code-and-audits.tar.gz": {
+      "bytes": 127580,
+      "sha256": "ce42ecffc19c53caa5d7846a7fb4bc647a4feb4b71fcfa4b8485453acfa37482"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 468,
+      "sha256": "e2bfae921826f20d929c08010ece2d030cb239356e1bd4097012ad5115b3d904"
+    }
+  },
+  "file_count": 4,
+  "bytes": 160033,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "BASE394_scored_only_no_finetuned_quality_or_steps",
+  "verified_results": {
+    "status": "OFFLINE_CODE_DATA_AND_BASELINE_READY_REPLACEMENT_GPU_PENDING",
+    "best_public": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "last_full_TRAIN3000_PA": 0.954,
+    "fresh_full_pipeline_VAL394": {
+      "n": 394,
+      "correct": 371,
+      "wrong": 3,
+      "abstain": 20,
+      "PA": 0.934010152284264
+    },
+    "TRAIN128_one_initial_sample_only": {
+      "correct": 116,
+      "wrong": 3,
+      "abstain": 9,
+      "population_metric": false
+    },
+    "actual_training_data": {
+      "accepted": 25,
+      "quarantined": 103,
+      "independent_raw_tier": 5,
+      "TRAIN_reference_tier": 20,
+      "supervised_tokens": 9946,
+      "masked_prompt_tokens": 221783
+    },
+    "actual_new_optimizer_updates": 0,
+    "GPU_preflight_performed": false,
+    "pilot_update_cap": 4,
+    "V58_isolated_commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+    "public_goal_achieved": false,
+    "data_HF_revision": "e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5",
+    "BASE394_HF_revision": "49f2730038be83dd1df311e64676e7717e654028",
+    "archive_members": 66
+  },
+  "completed_utc": "2026-11-12T14:13:28.814995+00:00"
+}

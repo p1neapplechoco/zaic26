@@ -1,0 +1,43 @@
+{
+  "status": "ROOT_SCORING_REPRODUCTION_AND_EXTRA_CODE_REVIEW_PASS",
+  "curator_whitelist_sha256": "5fd526d601dd439ceaadfd4245e8af6c7837a09cc0dd60488beb6a16eb44dc67",
+  "curator_paths": 60,
+  "additional_paths": [
+    "research/goal096/runs/clean-dev-val394-tools/score_terminal.py",
+    "research/goal096/runs/clean-dev-train128-collector/score_terminal.py",
+    "research/goal096/NEW_ESSENTIALS_ROOT_ADDENDUM.json"
+  ],
+  "VAL394_reproduced_exact_prior_result_and_details": true,
+  "VAL394_all": {
+    "n": 394,
+    "correct": 371,
+    "wrong": 3,
+    "abstain": 20,
+    "PA": 0.934010152284264
+  },
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "reference_unchanged": true,
+  "source_code_pins": {
+    "research/goal096/runs/clean-dev-val394-tools/score_terminal.py": "f32d9150b749106f835ffa13d3e997bc081e084d7d3a08eb748dcc421d9b16cd",
+    "research/goal096/runs/clean-dev-train128-collector/score_terminal.py": "ded95ec5606987a5114c4358202d960ece47ba3ae4782f9b156d964ccd9b0a3c"
+  },
+  "actual_fresh_GPU_control_tests": {
+    "worker": 7,
+    "raw_data": 6,
+    "failures": 0
+  },
+  "training_steps": 0,
+  "VAL394_BASE_RESULT_sha256_after_code_link": "85c053032af39d9b5c0b99230b68f73257330b49efd1c0d19027b9b2f6e29919",
+  "V58_remote_branch_verified_commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "root_post_review_document_updates": {
+    "research/goal096/RESTORE_NEXT.md": "Added completed private29996aa score/audit/tools checkpoint link",
+    "research/goal096/STATE.json": "Completed394/25dataset facts and final verified private receipt",
+    "research/goal096/VAL394_BASE_RESULT.json": "Linked saved exact-reproduction scorer and matching result"
+  },
+  "post_update_pins": {
+    "research/goal096/RESTORE_NEXT.md": "b69fa95741fc4a1c31fa9f7a298e72f8993e54dc40331c2472f13ca93be1df29",
+    "research/goal096/STATE.json": "947b008b715c32fb9c6f9aa12f3e82a07a4da0e7ad6a8d76dabe81e6b52a7e68",
+    "research/goal096/VAL394_BASE_RESULT.json": "85c053032af39d9b5c0b99230b68f73257330b49efd1c0d19027b9b2f6e29919"
+  },
+  "additional_final_receipt": "research/goal096/HF_BASE394_TEACHER25_TOOLS_UPLOAD_RECEIPT.json"
+}

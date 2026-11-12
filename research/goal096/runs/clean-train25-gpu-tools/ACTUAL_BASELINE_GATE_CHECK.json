@@ -1,0 +1,17 @@
+{
+  "status": "PASS_ACTUAL_LOCAL_BODYFREE_BASE394_DURABILITY_GATE_V2",
+  "worker_v2_sha256": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+  "local_gate_sha256": "00db57dfad681224a241e05e52147683077f7ed7ec4abef066adfdbdba8efd2a",
+  "result": {
+    "completed": 394,
+    "original_result_sha256": "f9cd28dccf5a7f9e78678e4d90512064b7faa35963f4e0aadfb5decca195200b",
+    "controller_sha256": "93e693991d9c8b465c6096cd6c5d1ae5f280f5c52ee261994f653a1ff78071c5",
+    "durable_archive_sha256": "291ba912f69521e41243e930bb387308d64ebfb491d769612b43bf34888188d2",
+    "HF_revision": "49f2730038be83dd1df311e64676e7717e654028",
+    "baseline_records_not_relabelled": true
+  },
+  "actual_code_executed": "stdlib metadata reads,archive SHA/member hashes,newline count only",
+  "actual_question_answer_reasoning_or_target_payloads_decoded": 0,
+  "actual_Torch_GPU_native_or_training_calls": 0,
+  "native_paths_CPU_GPU_controls_bound": false
+}

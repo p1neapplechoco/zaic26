@@ -1,0 +1,67 @@
+{
+  "status": "PASS_INDEPENDENT_ACTUAL25_EXPORTED_TOKEN_MASK_CONTEXT_PROVENANCE_CLOSURE",
+  "audit_code": "research/goal096/runs/clean-train128-reviewed-export/audit_actual.py",
+  "audit_code_sha256": "4bc57ef7528d35d230a7f3e17e2fc82ec30304bbb642c6d5917b080d3113e759",
+  "private_detailed_audit_sha256": "ec28e4ce4eb1ff66cdc6a36cfd713ed45afe358623c9aaa88402de7847948490",
+  "train_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+  "dataset_manifest_sha256": "fef55ba4724fcb10afbceaa64d4ccac72afecb05acd93141c96210af4d2eaf6a",
+  "accepted": 25,
+  "quarantined": 103,
+  "fixed_cohort": 128,
+  "evidence_tiers": {
+    "independent_raw_recalculation": 5,
+    "semantic_source_binding_plus_TRAIN_reference": 20
+  },
+  "overall_selection_used_TRAIN_reference": true,
+  "exact_P_plus_T_full_P_mask_full_T_supervision_verified": 25,
+  "original_terminal106_once_no_append": 25,
+  "truncation_or_retokenization": false,
+  "eligible_context_original_artifact_seed_usage_plan_content_proofs_verified": 25,
+  "original_input_pins_rehashed_unchanged": 322,
+  "nonzero_businesses": 13,
+  "accepted_per_business": {
+    "biz_102": 3,
+    "biz_103": 2,
+    "biz_105": 0,
+    "biz_106": 2,
+    "biz_107": 1,
+    "biz_108": 2,
+    "biz_109": 2,
+    "biz_110": 2,
+    "biz_111": 0,
+    "biz_114": 2,
+    "biz_116": 2,
+    "biz_117": 1,
+    "biz_118": 0,
+    "biz_125": 1,
+    "biz_126": 2,
+    "biz_128": 3
+  },
+  "P_length": {
+    "min": 7430,
+    "max": 10811,
+    "median": 9178,
+    "sum": 221783
+  },
+  "T_length": {
+    "min": 99,
+    "max": 1452,
+    "median": 217,
+    "sum": 9946
+  },
+  "total_length": {
+    "min": 7529,
+    "max": 11446,
+    "median": 9447,
+    "sum": 231729
+  },
+  "supervised_continuation_tokens": 9946,
+  "prompt_tokens_masked": 221783,
+  "all_begin100_single101_final106": true,
+  "EOS1_in_targets": 0,
+  "reference_or_record_answer_values_decoded_by_auditor": 0,
+  "training_steps": 0,
+  "quality_gain_measured": false,
+  "restoration_receipt": "research/goal096/HF_REVIEWED_TEACHER25_UPLOAD_RECEIPT.json",
+  "limit": "Mechanical closure and previously reviewed semantic tiers, not a fresh quality estimate; full token arrays/histograms and percase proofs remain private."
+}

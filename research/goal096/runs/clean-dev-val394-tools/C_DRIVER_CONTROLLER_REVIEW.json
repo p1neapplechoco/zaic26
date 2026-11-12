@@ -1,0 +1,24 @@
+{
+  "status": "PASS_NARROW_COMBINED_SOURCE_REVIEW_PENDING_NATIVE_PREFLIGHT",
+  "reviewer": "/root/v52_failed_mechanisms",
+  "files": {
+    "infer.py": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+    "runtime.py": "b832143ed458a8f2a735ac5fba2ce86377db38bd5c7e81dd9e57966c54ce8d82",
+    "controller.py": "436d4ef29544fc3e862282e6c41307333d22d6bd8ff286b854df72f9fb5829ff",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c"
+  },
+  "pins_sha256": "91118eaa5f38237d1a63d8386832eafcfc5877e9f67372576c45ec29c31aafa8",
+  "blocking_findings": [],
+  "review_scope": [
+    "infer.py calls unchanged solve(q,cfg,{},cfg.n_samples,cfg.temperature) once per fixed context in16workers, preserving394 denominator including failures; no retries/resampling at driver level.",
+    "Initial per-sample message/schema/thinking/budget/temperature/output-mode and CRC seed telemetry binds frozen fullCAPTURE metadata; source-only zero-sample paths remain explicit.",
+    "Controller pins unchanged service3089 birth212167 and tool package before/after, requires actual same-package rc0 preflight and records exact child process/birth/exit/stdout/stderr.",
+    "Runtime source was authored by reviewer, so this combined review is independent only for driver/controller, not an independent review of runtime.py."
+  ],
+  "tests_rerun_by_reviewer": false,
+  "native_SDK_DB_model_generation_reference_calls_by_reviewer": 0,
+  "limits": [
+    "Actual readiness, source/cache closure and wire behavior remain unmeasured until root native preflight/inference.",
+    "Production generation may use logical repairs and SDK retries2; network_calls counts physical attempts, not accepted teachers or semantic quality."
+  ]
+}

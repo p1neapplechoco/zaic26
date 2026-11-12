@@ -1,0 +1,24 @@
+{
+  "status": "ROOT_ATTESTED_EXTERNAL_MODEL_IDENTITY_PENDING_EXPORT_REVIEW",
+  "pipeline_source_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "source_preparation_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+  "collection_config_sha256": "2afa52b0f3af9adbd4007df41592d174bfcedd037a2c28976652270c5b0a645d",
+  "retrieval_view_sha256": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68",
+  "model_alias": "gemma-43c9d014b231-43c9d014b231",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "vocab_size": 262144,
+  "official_model_config_sha256": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+  "architecture": "Gemma4Unified",
+  "service_identity_receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+  "service": {
+    "pid": 3089,
+    "pgid": 3089,
+    "start_ticks": 212167,
+    "receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+    "cmdline_sha256": "17d2a2b8a7b5bf3e673b195d4b8b421b40af37fe462bd8dab121e0bb82ed7054"
+  },
+  "service_mode": "BF16,noLoRA",
+  "authority": "Root independently verified exact official HF config revision/text_config.vocab_size and unchanged service argv/process; supplied these scalars explicitly. This author made no HF/native/model call.",
+  "base_study_config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+  "config_note": "Exact acquired one-initial/no-repair PILOT config2afa; original study/captured-prompt baseconfig9ee retained separately."
+}

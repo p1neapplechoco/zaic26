@@ -1,0 +1,30 @@
+{
+  "status": "UNBOUND_NOT_AN_EXECUTION_RECEIPT",
+  "run": {
+    "path": null,
+    "sha256": null
+  },
+  "result": {
+    "path": null,
+    "sha256": null
+  },
+  "controller": {
+    "path": null,
+    "sha256": null
+  },
+  "hf_receipt": {
+    "path": null,
+    "sha256": null
+  },
+  "archive": {
+    "path": null,
+    "sha256": null,
+    "hf_member": null,
+    "members": {
+      "run": null,
+      "result": null,
+      "controller": null,
+      "records": null
+    }
+  }
+}

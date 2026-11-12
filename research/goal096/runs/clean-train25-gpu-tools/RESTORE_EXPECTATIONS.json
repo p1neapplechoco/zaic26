@@ -1,0 +1,36 @@
+{
+  "status": "RESTORE_EXPECTATIONS_NOT_ACTUAL_RUNTIME_PROOF",
+  "model_id": "google/gemma-4-12B-it",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "architecture": "Gemma4UnifiedForConditionalGeneration",
+  "model_files_sha256": {
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+    "generation_config.json": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e",
+    "processor_config.json": "6b938e76555b3e9946890770e1abcd442a4718f34041a58e8139dc8ad34545c9",
+    "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+    "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+    "model.safetensors": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d"
+  },
+  "model_safetensors_bytes": 23919549408,
+  "unsharded_unquantized": true,
+  "dataset_files_sha256": {
+    "manifest.json": "fef55ba4724fcb10afbceaa64d4ccac72afecb05acd93141c96210af4d2eaf6a",
+    "train.jsonl": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+    "quarantine.json": "0e5441f08ec3126acdd6bda266f754109c63862044e8548c7a7512bedc1cd023"
+  },
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "registry_sha256": "8f8111d7e2e22359ddb5741e744961dae01d40a83c791349ea09b1d45bd5c224",
+  "dedicated_training_prefix": "/marimo/zaic26-training-venv",
+  "supported_package_profile": {
+    "torch": "2.14.0",
+    "transformers": [
+      "5.20.2",
+      "5.22.1"
+    ],
+    "peft": "0.21.2",
+    "python_and_tokenizers": "exact actual versions bound by fresh CPU receipt"
+  },
+  "runtime_restoration_measured": false,
+  "CPU_GPU_preflight_and_training_done": false
+}

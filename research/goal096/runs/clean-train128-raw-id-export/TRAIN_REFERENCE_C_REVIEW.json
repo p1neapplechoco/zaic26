@@ -1,0 +1,17 @@
+{
+  "status": "PASS_NARROW_SOURCE_REVIEW_NOT_ACTUAL_TARGET_EXPORT",
+  "reviewer": "/root/v52_failed_mechanisms",
+  "strict_parent_sha256": "0a240a7a61e8c38a5050c1bdcc28be46268056b6c4a94fbf815a252582d51149",
+  "adapter_sha256": "6c532e3a9c122efc8554ddae04d6ab2e6487bda37ef51c0bc8ce1aa157ba1c5f",
+  "test_sha256": "c355185083f24f4193c2ac2f9ce36169d00faca041abcdd64095fd59cd942bfd",
+  "verification_sha256": "1da393074632430b043c151c76e66a8b671881c9011a89771b8ec140c4a2f321",
+  "blocking_findings": [],
+  "scope": [
+    "Reference-dependent tier requires externally fixed TRAIN-reference hash, same context/full thought and post-terminal typed-match attestations; labels_used=True explicitly retained.",
+    "Unknown evidence tiers and contradictory raw-independent claims fail closed. Original strict raw-independent branch remains separate.",
+    "Token/wire/SDK/record/provenance/writer validation remains inherited; this review does not attest source-proof or reference semantics."
+  ],
+  "tests_rerun_by_reviewer": false,
+  "actual_prompt_answer_reference_target_or_native_reads_calls": 0,
+  "remaining_trust_boundary": "Externally approved registry/certifier must establish full thought support, selected TRAIN scope and terminal-phase claims; a typed reference match alone does not establish these."
+}

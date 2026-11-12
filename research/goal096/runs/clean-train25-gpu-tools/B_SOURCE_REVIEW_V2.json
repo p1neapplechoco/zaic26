@@ -1,0 +1,38 @@
+{
+  "status": "PASS_NARROW_V2_SOURCE_DELTA_NO_BLOCKING_FINDING",
+  "inputs": {
+    "worker.py": "19afb3b9e6f86c533f3655511f66e9b0b0f30b803c668838b2c882737849ea55",
+    "worker_v2.py": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+    "raw_data.py": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067",
+    "build_controls.py": "ac8558518369cb776d9fbd1acc72ee91c84bb0a4f40001db69a7abeddf821b19",
+    "build_controls_v2.py": "56d39a00ed9c85c46843da5e8fc6394e7c7f371b1ed59457d70a5d0139bdc1b8",
+    "test_worker_v2.py": "586ab8d2bb6b4a7a02293610727332f38047aed1bcb28a1be146322d9a7b275d",
+    "WORKER_V2_DIFF.patch": "6ad88b5dadedebaa9eea300415a435fceba4fd0b3175e61e33b5eb7f0c662ae4",
+    "worker-v2-red.log": "aa2b33760662118a74ac2f945c4eff528a5355ab27fe1608159ccdb52d0ccd77",
+    "worker-v2-green.log": "0bb1c147d7d315c609964cf0dd084a80fdacb7d8be0969fe6b09c4ed53bb8af0",
+    "raw-v2-green.log": "535c663eaa6f6b8ecb8ba7ecea84c78a9889335224055486cf6aa66a6f48fbb8",
+    "V2_VERIFICATION.json": "6d080a92ae1d202732bbdf66babeb8bd84f6cae04c549d4c09ad6b43f2139557",
+    "ACTUAL_BASELINE_GATE_CHECK.json": "4c113b2beea745a66269de734ff17d9ea188baf8cb9317c87e5254b98aee7e54"
+  },
+  "preserved_prior_review_sha256": "f21b9a05d7a41ad640d74be8532aa44079f73be09f712f46384fc90fb7d63e87",
+  "scope": "Only worker_v2 durability receipt predicate/member inventory guard and build_controls_v2 worker filename/hash selection; prior raw format, causal loss, baseline source/rc0/member pins and training policy unchanged.",
+  "checks": [
+    "New verified_download branch accepts only exact private force-download status, repo_private true, completed=selected_denominator394 and partial_tail_bytes0; prior verified-upload branch retained.",
+    "Both receipt branches still bind archive bytes to receipt file hash, reopened regular safe unique archive inventory and exact original RUN/RESULT/controller/records SHA pins. New download branch additionally matches actual regular-member count.",
+    "Actual independently downloaded VAL394 packet contains25 regular members including out/inference/RUN.json, out/inference/RESULT.json, control/inference/terminal.json and out/inference/records.jsonl. Existing ROOT_DOWNLOAD_VERIFICATION protocol is therefore a valid additional durability proof, without relabelling originalrc0 or journal.",
+    "Control-builder delta only selects worker_v2.py and its matching CPUcompat/worker hash. FullP/wholeT, source20d, original dataset pins, raw channel policy, dedicated runtime, zero-step extreme-row GPU gate and exact4step policy unchanged.",
+    "Read supplied positive protocol RED1failure\u2192GREEN7worker controls and6raw controls; read actual-local opaque baseline gate report. Did not rerun controls or gate."
+  ],
+  "findings": [],
+  "limits": [
+    "This does not bind or approve the future new-pod runtime/controls/model restore/CPUcompat/GPU preflight; all remain launch gates.",
+    "No targets/dataset rows, labels, model weights, native/GPU/Torch/SDK or network calls were read/executed in this delta review."
+  ],
+  "reviewer_actions": {
+    "source_read_only": true,
+    "rerun_tests": 0,
+    "actual_gate_execution": 0,
+    "data_or_target_rows_opened": 0,
+    "native_GPU_model_network_calls": 0
+  }
+}

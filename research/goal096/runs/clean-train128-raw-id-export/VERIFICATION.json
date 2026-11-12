@@ -1,0 +1,38 @@
+{
+  "actual_data_targets_created": 0,
+  "actual_raw_acquisition_or_question_target_payloads_read": 0,
+  "contracts": [
+    "Exact raw P+T/fullpromptmask/wholeT/end106once",
+    "No truncation, retokenization or synthetic EOS",
+    "Typedarrays and premeasure/rawSDK/text/usage/finish parity",
+    "Externally pinned fullsource/model/revision/context/acquisition/certificate registry",
+    "Thought support and complete initial execution required",
+    "Unresolved source cases quarantine with fixed128 denominator and accepted perbusiness zeroes",
+    "Fresh protected output, no files on integrity failure",
+    "Original versus cached replay provenance preserved"
+  ],
+  "fictional_controls": {
+    "duration_seconds": 0.075,
+    "red": "Three incomplete-record subcases failed before the guard; additive SDK-message metadata produced one error before relevant-field parity fix",
+    "returncode": 0,
+    "tests": 12
+  },
+  "fictional_temporary_writer_tested": true,
+  "files": {
+    "README.md": "5a11ccd3f9e0e0774903557de2864674db0ef3718c17948ef5067186cb7c3c7e",
+    "exporter.py": "0a240a7a61e8c38a5050c1bdcc28be46268056b6c4a94fbf815a252582d51149",
+    "green.log": "3f6496b8361c5e11f01d3443c9e0870fea5f75eb8d93340aa2b1ca9576545cb1",
+    "red-record-and-SDK.log": "b9b142aba299887f099b3f7e0d961c1dfe0267a4f553655444b58dfaadfa7336",
+    "red.log": "e3579508f5d100a1b15a4912b43cdca05146b37613ccf3f7e9cf55a7e7f0793d",
+    "test_exporter.py": "2076d69c2f50648cb5ed4a21c35e62a5e22bc64b20ae3aeacca9426c3efc7e05"
+  },
+  "limits": [
+    "No registry semantic decisions minted; trusted semantic authority must be reviewed outside exporter",
+    "Sourceproof blobs hash-bound, not reexecuted",
+    "No real dataset export or training authorized by this implementation receipt"
+  ],
+  "model_SDK_tokenizer_native_GPU_network_engine_training_calls": 0,
+  "source_certificate_schema_only_sha256": "c1fb3387e1254eefa108d982ab387b6fb727c941fe554ccb015335cd231c1c3d",
+  "source_proof_schema_only_sha256": "23f29dd257df9ede54508dcd87524e04f854567c1fb5ed794dc7e3d600efb487",
+  "status": "PURE_EXPORTER_FICTIONAL_CONTROLS_PASS_REAL_EXPORT_NOT_RUN"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "OBSERVED_LOCAL_INDEPENDENT_AUDIT_RC0",
+  "audit_script_sha256": "4bc57ef7528d35d230a7f3e17e2fc82ec30304bbb642c6d5917b080d3113e759",
+  "report_sha256": "ec28e4ce4eb1ff66cdc6a36cfd713ed45afe358623c9aaa88402de7847948490",
+  "actual_log_sha256": "1586763699774fd4ad65c27d27f553c96276aaf24516b156fa8c21e279e73c7a",
+  "observed_exit_code": 0,
+  "train_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+  "record_answer_or_reference_values_decoded": 0,
+  "new_grading_or_semantic_judgments": 0,
+  "model_native_network_or_optimizer_calls": 0
+}

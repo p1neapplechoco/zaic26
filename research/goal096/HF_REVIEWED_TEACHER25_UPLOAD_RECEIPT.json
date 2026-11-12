@@ -1,0 +1,58 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5",
+  "prefix": "experiments/goal096/2026-11-12/reviewed-raw-teacher25-0b0222b44d3a",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5/experiments/goal096/2026-11-12/reviewed-raw-teacher25-0b0222b44d3a",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5",
+  "files": {
+    "DATASET_SUMMARY.json": {
+      "bytes": 1280,
+      "sha256": "c81c5369f9978db8f26bcbba09a95cfdeb3d846b58b0dbe90582be241d9bd8ad"
+    },
+    "reviewed-teacher25-and-proof-tools.tar.gz": {
+      "bytes": 486763,
+      "sha256": "951929490ee1864daaf8739f2a04ecd40cdadc1d0e846bacd70fcc31565ec795"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 325,
+      "sha256": "0b0222b44d3aa7ee88249ad46b4dd37487acb0e049ccd4b92aeb54bc29a4bb32"
+    }
+  },
+  "file_count": 3,
+  "bytes": 488368,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "Raw_ID_training_data_exported_no_optimizer_updates",
+  "verified_results": {
+    "status": "ACTUAL_RAW_ID_TRAINING_DATA_EXPORTED_NOT_TRAINED",
+    "accepted": 25,
+    "quarantined": 103,
+    "cohort": 128,
+    "independent_raw_tier": 5,
+    "semantic_source_binding_plus_TRAIN_reference": 20,
+    "overall_selection_used_TRAIN_reference": true,
+    "full_prompt_masked": true,
+    "whole_continuation_supervised": true,
+    "truncation": false,
+    "appended_terminal_tokens": 0,
+    "optimizer_updates": 0,
+    "raw_acquisition_HF_revision": "602eb8f52d6f45c2dbade88e9e35500e814c90af",
+    "train_sha256": "15506bc4c490cf63a61556f314cdcd727c01134b94ecb38b02f8f0077c6a2f25",
+    "model_identity": {
+      "collection_config_sha256": "2afa52b0f3af9adbd4007df41592d174bfcedd037a2c28976652270c5b0a645d",
+      "model_alias": "gemma-43c9d014b231-43c9d014b231",
+      "model_identity_receipt_sha256": "8c568955037f65c75306e02413749717b7c1415a9ad1d4532cdd140d9f16fb54",
+      "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "pipeline_source_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+      "retrieval_view_sha256": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68",
+      "source_preparation_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+      "vocab_size": 262144
+    },
+    "regular_archive_members": 145
+  },
+  "completed_utc": "2026-11-12T13:42:42.226114+00:00"
+}

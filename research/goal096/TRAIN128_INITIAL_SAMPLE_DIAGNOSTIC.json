@@ -1,0 +1,22 @@
+{
+  "status": "OFFLINE_TRAIN128_ONE_INITIAL_SAMPLE_DIAGNOSTIC_NOT_FULL_PIPELINE_OR_POPULATION_ACCURACY",
+  "all": {
+    "n": 128,
+    "correct": 116,
+    "wrong": 3,
+    "abstain": 9,
+    "PA": 0.8828125
+  },
+  "selected": 128,
+  "historical_observation_count": 1,
+  "max_new_generation_calls": 127,
+  "TRAIN3000_performance_estimate": false,
+  "teacher_acceptance_established": false,
+  "model_feedback_or_new_targets": 0,
+  "label_ID_headers_scanned": 3000,
+  "label_bodies_decoded": 128,
+  "label_bodies_outside_selected_decoded": 0,
+  "diagnostic_sha256": "2bf7ede845e5db3426ebeff6d8517f4219f6d8956610e17b648daba5200d14f1",
+  "terminal_checkpoint_revision": "602eb8f52d6f45c2dbade88e9e35500e814c90af",
+  "metric_warning": "One initial sample per case in syntax-enriched balanced cohort; not full pipeline or TRAIN3000 performance."
+}

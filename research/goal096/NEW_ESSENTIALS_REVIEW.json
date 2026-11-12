@@ -1,0 +1,39 @@
+{
+  "status": "EXACT_SMALL_CODE_PROOF_RESTORATION_ALLOWLIST_NO_STAGING_COMMIT",
+  "whitelist": "research/goal096/NEW_ESSENTIALS_GIT_WHITELIST.txt",
+  "whitelist_sha256": "5fd526d601dd439ceaadfd4245e8af6c7837a09cc0dd60488beb6a16eb44dc67",
+  "paths": 60,
+  "bytes_excluding_this_review": 371130,
+  "source_boundaries": {
+    "actual25_input_output_arrays": false,
+    "raw_prompt_question_SDK_or_reference_bodies": false,
+    "large_percase_or_source_pin_reports": false,
+    "logs_archives_weights_or_local_absolute_baseline_gate": false
+  },
+  "preserved_actual_facts": [
+    "TRAIN128 first-initial sample116C3W9A is not a full pipeline/population score.",
+    "Historical BASE394371C3W20A completed and was force-downloaded before oldpod410.",
+    "Actual25 targets20 honest TRAIN-reference tier plus5 raw tier; overall selection used TRAIN grades; zero optimizer steps.",
+    "GPU v2 has13 fictional controls and local opaque historical baseline-gate closure; native CPU/GPU/training unmeasured.",
+    "V58 is isolated commit0d0994f with focused483PASS; no fullgate/activation/quality claim."
+  ],
+  "private_artifacts": {
+    "reviewed25": "e9a0d8d1f59e248322b15a9afa97ed5ef8e94ce5",
+    "raw127_plus_historical_elsewhere": "602eb8f52d6f45c2dbade88e9e35500e814c90af",
+    "base394": "49f2730038be83dd1df311e64676e7717e654028",
+    "score_audit_training_tools_addendum": "root upload pending, do not assume durable"
+  },
+  "curator_native_model_network_or_training_calls": 0,
+  "curator_stage_commit_push_actions": 0,
+  "further_review": "GPU v2 independent delta source review PASS now sealed and included; no source changes or tests/native calls by curator.",
+  "all_paths_exist_unique_and_payload_exclusions_checked": true,
+  "critical_code_pins": {
+    "clean-train128-raw-id-export/exporter.py": "0a240a7a61e8c38a5050c1bdcc28be46268056b6c4a94fbf815a252582d51149",
+    "clean-train128-raw-id-export/exporter_train_reference.py": "6c532e3a9c122efc8554ddae04d6ab2e6487bda37ef51c0bc8ce1aa157ba1c5f",
+    "clean-train128-reviewed-export/prepare_export.py": "9530aa7e2d7516140d00d8323e88768531acdbceca98c3d18d4b8a005a7be06f",
+    "clean-train128-reviewed-export/audit_actual.py": "4bc57ef7528d35d230a7f3e17e2fc82ec30304bbb642c6d5917b080d3113e759",
+    "clean-train25-gpu-tools/worker_v2.py": "dec809b083954f3ea6a9a6f0a17d0457fd58bd11020298c9edeb3cadbc9a5a8d",
+    "clean-train25-gpu-tools/raw_data.py": "7647de0de37d084603b4c6b6e66714925653f6926a3feee46c70c87ccf279067"
+  },
+  "GPU_v2_independent_review_sha256": "082f06c4a2c0b003481ef65dcc54e2d57b3e751826ed7681ca899f6c6d42abe8"
+}

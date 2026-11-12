@@ -1,0 +1,44 @@
+{
+  "status": "PURE_CODE_AND_FICTIONAL_CONTROLS_PASS_ACTUAL_EXPORT_NOT_RUN",
+  "strict_parent_sha256": "0a240a7a61e8c38a5050c1bdcc28be46268056b6c4a94fbf815a252582d51149",
+  "files": {
+    "exporter.py": "0a240a7a61e8c38a5050c1bdcc28be46268056b6c4a94fbf815a252582d51149",
+    "exporter_train_reference.py": "6c532e3a9c122efc8554ddae04d6ab2e6487bda37ef51c0bc8ce1aa157ba1c5f",
+    "test_train_reference.py": "c355185083f24f4193c2ac2f9ce36169d00faca041abcdd64095fd59cd942bfd",
+    "TRAIN_REFERENCE.md": "6497e12e993da15d7c703ec86237e81d15d4a4e76b494af0298744b1c544b2d6",
+    "TRAIN_REFERENCE_DIFF.patch": "e17cf501f1cbf1ac921859749f342a30a1d5dec29222392ac624f5f6b31918ab",
+    "train-reference-red.log": "787d280a3056fdad7cf142fdefab5ebf048408fda49b32fe2e3073e2737a3231",
+    "train-reference-honesty-red.log": "dca7e82725aa526f8bd042fde6415fe6bed61e4c1399d4c8103fcca788ff1982",
+    "train-reference-green.log": "f38b8b17b07549e54649621bf6c346a586c14ead0a923a2952aba63bce542b0f",
+    "train-reference-inherited.log": "6e0330017bfaee78956b7d20766fa9f65ca3d928869dc1abb516cd5b6f9425f8"
+  },
+  "new_boundary_test_methods": 4,
+  "new_initial_RED_actual_exit_code": 1,
+  "new_initial_RED_failures": 9,
+  "honesty_boundary_RED_actual_exit_code": 1,
+  "honesty_boundary_RED_failures": 4,
+  "combined_old_module_and_new_adapter_controls": 16,
+  "combined_actual_exit_code": 0,
+  "inherited_controls_reexecuted_against_adapter": 12,
+  "inherited_adapter_actual_exit_code": 0,
+  "AST_unchanged_functions": [
+    "canonical",
+    "export_dataset",
+    "format_require",
+    "hex64",
+    "read_blob",
+    "require",
+    "sha",
+    "typed_ids",
+    "validate_provenance"
+  ],
+  "AST_changed_functions": [
+    "assemble_dataset",
+    "validate_case"
+  ],
+  "AST_new_function": "validate_certificate_evidence",
+  "scope": "Only alternate certificate evidence validation, explicit expected TRAIN-reference routing and honest output provenance/counts differ; raw-ID formatting/writer/provenance/eligibility logic retained.",
+  "actual_reference_prompt_target_or_native_model_network_reads_calls": 0,
+  "actual_targets": 0,
+  "optimizer_updates": 0
+}

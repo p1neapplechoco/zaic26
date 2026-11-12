@@ -1,0 +1,17 @@
+{
+  "status": "REVIEWED_SOURCE_ONLY_TEMPLATE_PENDING_NATIVE_PREFLIGHT",
+  "native_base": "/marimo/goal096-clean-dev-val394-base-v1",
+  "files": {
+    "infer.py": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+    "runtime.py": "b832143ed458a8f2a735ac5fba2ce86377db38bd5c7e81dd9e57966c54ce8d82",
+    "controller.py": "436d4ef29544fc3e862282e6c41307333d22d6bd8ff286b854df72f9fb5829ff",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c"
+  },
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+  "selected": 394,
+  "protected_validation_IDs": 22,
+  "workers": 16,
+  "native_calls_by_authors": 0,
+  "new_targets": 0
+}

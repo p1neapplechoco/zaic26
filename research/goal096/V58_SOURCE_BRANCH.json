@@ -1,0 +1,22 @@
+{
+  "status": "ISOLATED_FOCUSED_SOURCE_BRANCH_UNPROMOTED",
+  "branch": "work/goal096-v58-calendar-day-count",
+  "commit": "0d0994fce0409b05a5f512be476a0f775b40db9f",
+  "base_commit": "1b36b28ebdf471e543aad0f1996ba30f23f58246",
+  "base_frozen_source_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "changed_production_file": "src/plan/intent.py",
+  "intent_sha256": "847eb22aba89237390970c61bc7d7d67f8ad2b0a5a712c1d35cd0759837f9956",
+  "fictional_test_file": "tests/test_plan_calendar_day_count.py",
+  "test_sha256": "ea0fdc6896af2399ad65b696115e551ec83c9b16d386dbe4682aa0796e396978",
+  "focused_cases_passed": 483,
+  "new_fictional_cases": 49,
+  "other58_source_files_unchanged": true,
+  "preparation_dependencies_changed": 0,
+  "full_CPU_gate_run": false,
+  "actual_source_activation_measured": false,
+  "model_native_reference_calls_for_feature": 0,
+  "mix_into_one_training_validation_arm": false,
+  "quality_gain_claimed": false,
+  "source_receipt_sha256": "fe279bba7713fbb444c1a679bf185882fae97ae89f502ab1441d4fb206861e30",
+  "remote_branch_publication_verified_by_curator": false
+}

@@ -1,0 +1,38 @@
+{
+  "status": "PASS_INDEPENDENT_READ_ONLY_RUNTIME_AND_DRIVER_REVIEW_PREFLIGHT_PENDING",
+  "pins_sha256": "91118eaa5f38237d1a63d8386832eafcfc5877e9f67372576c45ec29c31aafa8",
+  "files": {
+    "infer.py": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+    "runtime.py": "b832143ed458a8f2a735ac5fba2ce86377db38bd5c7e81dd9e57966c54ce8d82",
+    "controller.py": "436d4ef29544fc3e862282e6c41307333d22d6bd8ff286b854df72f9fb5829ff",
+    "serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c"
+  },
+  "existing_fictional_controls": {
+    "tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "log_sha256": "169d01670fc92892c382365e9132427c190dc961f988c665a91bddc3907d20c6",
+    "XML_sha256": "2b8e158c3cd6a65301390286742ac0fab98d43a12ecc41b95d88c50f709dd3bd",
+    "reviewer_reruns": 0
+  },
+  "blocking_findings": [],
+  "reviewed_boundaries": [
+    "Exact1808 frozen question-only file header universe; decode394 selected VAL rows and retain22 protected validation IDs; all1414 training row bodies in that question-only file remain opaque. The separately pinned115-row TRAIN-only R0 demonstration view is intentionally loaded unchanged.",
+    "All232 source/120 cache/161 raw payloads rehashed before and after via pinned capture helper; fresh bytecode prefix and imported source origins rechecked.",
+    "Thread-local four-business raw/cache and readonly DuckDB gate; selected scoped chat POST only, physical HTTP retry attempts counted; no preflight SDK construction.",
+    "Real frozen PlanPipeline.solve, cfg3 samples/2 repairs/.6/thinking/4096, original CRC32 sample seeds and initial prompt/schema parity; source-only no-sample routes preserved.",
+    "Real vote._agree comparator closure retained; direct score_single_prediction and dataset evaluator entry blocked; no reference values are supplied.",
+    "Driver preserves all394 denominator, records errors without resampling, strict typed SQL-trace serializer and terminal actual-code checks.",
+    "Controller binds exact existing service PID/birth/argv, actual preflight rc0/current package, own child PID/PGID/birth/actualrc and source closure."
+  ],
+  "limits": [
+    "This is source/control review, not an actual native preflight or validation result.",
+    "Native preflight must succeed with zero network/generation before inference; root owns deployment/launch.",
+    "Production comparator use is prediction-to-prediction inside pinned vote._agree, not official-reference scoring."
+  ],
+  "reviewer_actual_native_model_network_calls": 0,
+  "reviewer_real_QA_reference_answer_bodies_read": 0,
+  "reviewer_test_runs": 0,
+  "targets": 0
+}

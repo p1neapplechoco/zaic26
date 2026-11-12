@@ -1,0 +1,57 @@
+{
+  "status": "FRESH_BASE_FULL_PIPELINE_VAL394_SCORED_AFTER_TERMINAL",
+  "all": {
+    "n": 394,
+    "correct": 371,
+    "wrong": 3,
+    "abstain": 20,
+    "PA": 0.934010152284264
+  },
+  "by_business": {
+    "biz_112": {
+      "n": 118,
+      "correct": 106,
+      "wrong": 1,
+      "abstain": 11,
+      "PA": 0.8898305084745762
+    },
+    "biz_113": {
+      "n": 40,
+      "correct": 40,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "biz_127": {
+      "n": 118,
+      "correct": 117,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.9915254237288136
+    },
+    "biz_130": {
+      "n": 118,
+      "correct": 108,
+      "wrong": 2,
+      "abstain": 8,
+      "PA": 0.8983050847457628
+    }
+  },
+  "actual_child_returncode": 0,
+  "protected522_unchanged": true,
+  "labels_scoped_to394_validation": true,
+  "label_bodies_outside_validation_decoded": 0,
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "run_id": "4499296cca598801dcfaa3b6cdde4d28e3460c0d7a44366c0a9c617c974cd456",
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+  "inference_result_sha256": "f9cd28dccf5a7f9e78678e4d90512064b7faa35963f4e0aadfb5decca195200b",
+  "records_sha256": "3daf890fd4d4207fd3caf93c3ace5428f013873e76bf9e8ccccd232a610fa809",
+  "new_training_steps": 0,
+  "public_or_full_TRAIN3000_accuracy": false,
+  "scope": "394 business-validation contexts, source20d/config9ee/view115; historically observed, no finetuned weights",
+  "scoring_sha256": "8e5abf0f5ee6bf7ef1b885a09654049772e52e927fe32ee3791c54391b720cce",
+  "scoring_code": "research/goal096/runs/clean-dev-val394-tools/score_terminal.py",
+  "scoring_code_sha256": "f32d9150b749106f835ffa13d3e997bc081e084d7d3a08eb748dcc421d9b16cd",
+  "reproduced_scoring_sha256": "581b1ef21f5f7ad105a9b3cfe73e82a3e0400d7d2c7d62076fdb11a0c2b02b72"
+}
