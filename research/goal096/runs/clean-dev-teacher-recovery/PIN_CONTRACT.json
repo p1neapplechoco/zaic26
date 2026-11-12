@@ -1,0 +1,117 @@
+{
+  "status": "design_only_capture_and_targets_not_run",
+  "source": {
+    "root": "/marimo/zaic26-v56-grounding",
+    "freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "archive_sha256": "9e1dc5c58e42c03d86679a590b0ec71fdf372c03f9d0f0ab29595449eb2f3afa",
+    "full_gate_sha256": "92d2ffabeb6317d0f13691e4bec666a0d7937717f8dfa0a776030b3e042be5a0",
+    "modules": {
+      "src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+      "src/plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+      "src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+      "src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b"
+    }
+  },
+  "cache": {
+    "work": "/marimo/goal096-v56-train30-cold-v1",
+    "receipt": "research/goal096/runs/v56-native-preparation-tools/TRAIN_PREPARATION.json",
+    "receipt_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+    "prepared_files": 120,
+    "prepared_file_map_sha256": "5720591dac5093d468e2032b21387c3d7b15b11ad68b87da1279fb765abd708a",
+    "cache_version": 8,
+    "semantic_version": 36,
+    "duckdb_version": "1.5.4",
+    "old_cache_adoption": false,
+    "raw_manifest_sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7"
+  },
+  "base_corpus": {
+    "path": "src/plan/examples.jsonl",
+    "sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "rows": 238,
+    "proposed_view": "Keep only16 train businesses and exact DEV contexts not matching either protected ID list; deny all copies of a protected context. Never overwrite baseR0.",
+    "derived_view_hash": null,
+    "derived_view_hash_required_before_capture": true
+  },
+  "split": {
+    "path": "research/goal096/runs/v45-dev-teacher-composition/SPLIT.json",
+    "sha256": "f45ccce41099e86927deebb5675013cc9a689e5076eb0ca26450552dcf26fbfc",
+    "frozen_official_splits_sha256": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "train_businesses": [
+      "biz_102",
+      "biz_103",
+      "biz_105",
+      "biz_106",
+      "biz_107",
+      "biz_108",
+      "biz_109",
+      "biz_110",
+      "biz_111",
+      "biz_114",
+      "biz_116",
+      "biz_117",
+      "biz_118",
+      "biz_125",
+      "biz_126",
+      "biz_128"
+    ],
+    "validation_businesses": [
+      "biz_112",
+      "biz_113",
+      "biz_127",
+      "biz_130"
+    ],
+    "universe_metadata_sha256": "f18fedc7b4f236788c45a13ca8a2fcbfc8964a10a8a1d73b0856c03afb0e8814",
+    "validation_original_all_questions": 394,
+    "training_original_all_questions": 1503,
+    "training_after_mandatory_protected_ID_exclusion": 1414,
+    "protected_lists": {
+      "eval94": {
+        "n": 94,
+        "path": "research/goal096/runs/paired94-regression-audit/terminal/questions.meta.json",
+        "sha256": "af861239ee1ec8fc64d4051275b7bc026220c61f040bffedbb56d68248666bd9",
+        "ID_set_sha256": "25067a51852c9e1e3740ad834bbdfff0b652b199d8931a11d76da64bec43853b"
+      },
+      "DEV24": {
+        "n": 24,
+        "path": "research/goal096/runs/v54-debt-alias-native-tools/sealed-v1/QUESTION_FREEZE.json",
+        "sha256": "42a88bdac0ae4f14d34393546a3f2ceef2e5c0fa57bde0eff0b29833b769c6fa",
+        "ID_set_sha256": "12b5e785e0c5627443367209fb060367c4cf6f974290ae6e1758c10a2f800961"
+      }
+    },
+    "context_duplicate_exclusion_audit_pending": true
+  },
+  "configuration": {
+    "base_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "proposed_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "intentional_changes": [
+      "allowed_example_businesses=train16",
+      "read-only filtered ExamplePool view; view is separately pinned"
+    ],
+    "new_study_identity_required": true
+  },
+  "model_tokenizer_reference": {
+    "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "tokenizer_expected_files": {
+      "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+      "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+      "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+      "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+    },
+    "local_reverification_required_before_any_token_count": true,
+    "served_alias_expected": "gemma-43c9d014b231-43c9d014b231"
+  },
+  "outputs_proposed_only": [
+    "complete universe and route/count ledger",
+    "captured original planner-path messages and full response_format schema",
+    "full request kwargs and exact message/schema/pool/source/cache/config hashes",
+    "untruncated token-length report once offline tokenizer parity is proved"
+  ],
+  "not_outputs": [
+    "assistant continuations",
+    "canonical teacher targets",
+    "accepted-teacher flags",
+    "predictions or numeric answers",
+    "training or model calls"
+  ],
+  "accepted_teacher_count": null
+}

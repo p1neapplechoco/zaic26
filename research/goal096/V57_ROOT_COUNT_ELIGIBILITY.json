@@ -1,0 +1,54 @@
+{
+  "status": "PASS_INDEPENDENT_EXECUTED_SOURCE_ONLY_ELIGIBILITY_METADATA",
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "rows": 1024,
+  "aggregates": {
+    "DEV24": {
+      "already_full_candidate": 0,
+      "candidate": 0,
+      "full": 0,
+      "local": 1,
+      "local_roles": {
+        "customer": 1
+      },
+      "n": 24,
+      "newly_partial": 0,
+      "omitted_scope": 1,
+      "partitions": {
+        "full=0,local=0,candidate=0": 23,
+        "full=0,local=1,candidate=0": 1
+      }
+    },
+    "PUBLIC1000": {
+      "already_full_candidate": 2,
+      "candidate": 3,
+      "full": 9,
+      "local": 10,
+      "local_roles": {
+        "customer": 5,
+        "day": 3,
+        "item": 2
+      },
+      "n": 1000,
+      "newly_partial": 1,
+      "omitted_scope": 1,
+      "partitions": {
+        "full=0,local=0,candidate=0": 990,
+        "full=0,local=1,candidate=1": 1,
+        "full=1,local=1,candidate=0": 7,
+        "full=1,local=1,candidate=1": 2
+      }
+    }
+  },
+  "actual_output_sha256": "37c0d53927444d37cc70f95e671a287e03ee44673d17a52c3cd8641f8898d54d",
+  "independent_verification_sha256": "fb7bdd512c29e590372fd625279eea9a2ba70c38f8987bc615521686a6555538",
+  "protected_snapshot": {
+    "after_sha256": "87d26ea8363b20a2365e96b2d51ba4de75d1bf3ac4b39eb629c3b182372296cd",
+    "before_sha256": "87d26ea8363b20a2365e96b2d51ba4de75d1bf3ac4b39eb629c3b182372296cd",
+    "checked_files": 677,
+    "unchanged": true
+  },
+  "production_contract_activated": false,
+  "accuracy_measured": false,
+  "limitation": "Heuristic research eligibility with omitted whole-request residue/period proof; not sound production known facts, answerability or quality. Snapshots and index-query restrictions verified from pinned worker/receipts; raw/native cache not replayed."
+}

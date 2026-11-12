@@ -1,0 +1,74 @@
+{
+  "status": "held_full_helper_actual_CAPTURE_bound_root_review_and_backup_before_native",
+  "files": {
+    "measure.py": {
+      "sha256": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+      "bytes": 10830
+    },
+    "test_measure.py": {
+      "sha256": "6bc43593155538f3d13386bd5eaa3531d3ccb668c2ee41269fd0a748d3af631e",
+      "bytes": 3578
+    },
+    "test_full_routing.py": {
+      "sha256": "fe9f79db6bbe4e94274667d38ac7b66bbe3d0ea74eb1d5f12eeb56a3a20a97cc",
+      "bytes": 2894
+    },
+    "DESIGN.md": {
+      "sha256": "d6eaabafa600bc14407d0950ccaded77b2419e4b695d4316c1453b8657b90421",
+      "bytes": 4063
+    },
+    "EXACT_DIFF.patch": {
+      "sha256": "40bc1662965220b1f09d03608b5e531bb50168bb9d7ec31c22440e08f7b6ab31",
+      "bytes": 8699
+    },
+    "CONTROLS.json": {
+      "sha256": "2751b175d6ebf829193e8cf6f750ce99faf9db493745565714eaea7e58bdb8c3",
+      "bytes": 675
+    },
+    "controls.log": {
+      "sha256": "dfda3b56a13749fce0dcf2921d170f8be57be48d31b8170607e47075eab24d94",
+      "bytes": 112
+    },
+    "full-red.log": {
+      "sha256": "8a4fc9a8cb68edb8e97ee49936086138228bf72e8fd5a9e78cdb63b80d7e0675",
+      "bytes": 3675
+    },
+    "fixtures/thinking-off.request.json": {
+      "sha256": "2a18a07b00e68a65d5ff74d2886074d15690f7dee1f61bf57abbe049619c189a",
+      "bytes": 740
+    },
+    "fixtures/thinking-off.response.json": {
+      "sha256": "86f90d4b5ae59abab59f4dc1eb539a9c77c2793acd30d610fa1a9487e4cf0526",
+      "bytes": 1064
+    },
+    "fixtures/thinking-on.request.json": {
+      "sha256": "6a67a8745ad572edeabe7a22a76b0c5c028c597c817fe93abb9f12d2fb308fc8",
+      "bytes": 739
+    },
+    "fixtures/thinking-on.response.json": {
+      "sha256": "8290b7c34a404a95bc8b6774c6dd1653b36abf365c5e120c99a4adb9c097baca",
+      "bytes": 1567
+    },
+    "MANIFEST.json": {
+      "sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+      "bytes": 785589
+    }
+  },
+  "actual_full_capture_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+  "native_source_capture": "/marimo/goal096-clean-dev-teacher-recovery-v1/out/full",
+  "native_base": "/marimo/goal096-clean-dev-prompt-length-full-v1",
+  "full_universe": 1808,
+  "training_universe": 1414,
+  "validation_universe": 394,
+  "actual_captured_routes": 1808,
+  "actual_nochat_routes": 0,
+  "maximum_measurement_calls": 1808,
+  "calibration_calls": 2,
+  "maximum_total_tokenization_HTTP_calls": 1810,
+  "generation_calls": 0,
+  "author_native_runs": 0,
+  "actual_launch": null,
+  "actual_exit": null,
+  "targets": 0,
+  "accepted_teachers": null
+}

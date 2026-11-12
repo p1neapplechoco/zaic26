@@ -1,0 +1,36 @@
+{
+  "status": "PASS_local_fictional_controls_native_capture_pending",
+  "prepare_tests": 6,
+  "capture_tests": 7,
+  "actual_test_exit_codes": [
+    0,
+    0
+  ],
+  "logs": {
+    "prepare-red.log": "6375a80877bafd1cdcfe40bb08609f753907e82385e1b45348d2c8b446286322",
+    "prepare-controls.log": "c6b9b1f09add0403cc07e90bfdf272129b1ddfa2f8f7675ea8218862f2516371",
+    "capture-red.log": "52cb6b65fff3f096605b11cfe8b615862dd107d28d3de56bbdf02a31a864a91b",
+    "capture-controls.log": "86c967a00f06ad033ecab8fdfd48f0dfe4f7c54ecd2a5af426df39e10af79aa8"
+  },
+  "code": {
+    "prepare_inputs.py": "6ee5cce83809accf99327bb78c8ce0323888254b4cd9c06b5a248c110753eef1",
+    "capture_inputs.py": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+    "test_prepare_inputs.py": "96d9296b58c9638ded489aa6a16f3f6ce24082b40d3258ef83d45639ff9caeb6",
+    "test_capture_inputs.py": "2a093dea3d6b51846b1fe123954bd571b487cea665877d5982134098f87e46ae",
+    "json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+  },
+  "executions": {
+    "local_frozen_input_view_construction": 1,
+    "local_fictional_tests": true,
+    "native_capture_worker": 0,
+    "HTTP_model_tokenizer_answer_executor_scorer_calls": 0,
+    "targets": 0
+  },
+  "boundary": {
+    "DEV_input_fields_only": 1897,
+    "HOLDOUT_bodies_opaque": 1103,
+    "PUBLIC_bodies": 0,
+    "saved_answer_plan_fields_decoded": 0
+  },
+  "frozen_inputs_provenance_sha256": "d91721a6af0f6fa94c458100b9d00c3605321767aea6be98f81d8e202a898208"
+}

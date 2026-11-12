@@ -1,0 +1,11 @@
+{
+  "status": "reviewable_design_only_no_recovery_or_target_execution",
+  "files": {
+    "DESIGN.md": "81f87788bd4a433ee5950bacff54397e71de53a7436941513f428e12c148940a",
+    "PIN_CONTRACT.json": "8507e053f5be6326c12f9bdbfb959521237dec6ecd32e913dccbf90134e9b62b",
+    "STUDY_CONFIG.proposed.json": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "UNIVERSES.json": "f18fedc7b4f236788c45a13ca8a2fcbfc8964a10a8a1d73b0856c03afb0e8814",
+    "ASSISTANT_FIELDS.json": "74b338f970e02690bdc1d2a3295b881ca6eff8c7cf448815d0838241cac7ccd4",
+    "PROVENANCE.json": "ba51494c7b0d6e5dc887a85bac0b96d200b3a254c5fa9ad5f2810b74712e27ea"
+  }
+}

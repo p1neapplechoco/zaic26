@@ -1,0 +1,45 @@
+{
+  "status": "saved_assistant_field_inventory_not_new_targets",
+  "counts": {
+    "model_samples": 3789,
+    "attempts": 4067,
+    "attempts_with_reasoning_token_count": 4067,
+    "clean_initial_model_samples_all_DEV_outcomes": 3541,
+    "clean_initial_with_exact_saved_initial_messages": 3541,
+    "stored_assistant_messages": 0,
+    "stored_assistant_with_channel_delimiters": 0
+  },
+  "message_roles": {
+    "system": 3789,
+    "user": 4025
+  },
+  "assistant_message_keys": [],
+  "raw_field_presence": {
+    "sample.raw_content": 0,
+    "sample.reasoning": 0,
+    "sample.reasoning_content": 0,
+    "sample.analysis": 0,
+    "sample.thought": 0,
+    "sample.assistant_content": 0,
+    "sample.target_json": 0,
+    "sample.target_continuation": 0,
+    "attempt.raw_content": 0,
+    "attempt.reasoning": 0,
+    "attempt.reasoning_content": 0,
+    "attempt.analysis": 0,
+    "attempt.thought": 0,
+    "attempt.assistant_content": 0
+  },
+  "read_boundary": {
+    "decoded_DEV_rows": 1897,
+    "opaque_HOLDOUT_rows": 1103
+  },
+  "source_client_static_fact": "LLMClient.chat returns stripped content, raw_content, reasoning separately; PlanPipeline retains plans and usage but does not persist raw_content/reasoning. V45/V56 llm.py byte hashes match.",
+  "current_pipeline_statement": "With config29 intent_checks true, repairs store original question plus diagnostic user feedback rather than earlier assistant text.",
+  "raw_reasoning_or_channel_text_recoverable_from_saved_trace": false,
+  "inputs": {
+    "records.jsonl": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+    "inventory.py": "4e4e3ea1b598bad5024380ed68e1a24c555359c549b508ced6b599b957e63092"
+  },
+  "new_targets_or_native_model_calls": 0
+}

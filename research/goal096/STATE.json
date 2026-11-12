@@ -13,7 +13,7 @@
   "next_evaluation": "Review isolated delivery/courtesy fixes and run source-only contract coverage before any further benchmark. Recover clean DEV prompts and exact teacher-output format before supervised training; no public/reference-derived targets.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V56_full_public0p926_rejected_V45_0p931_best_goal0p96_unmet",
-  "updated_utc": "2026-11-12T10:18:14.690002+00:00",
+  "updated_utc": "2026-11-12T11:02:54.235322+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V56",
     "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
@@ -1828,5 +1828,78 @@
     "file_count": 6,
     "bytes": 780477,
     "completed_utc": "2026-11-12T10:16:11.464797+00:00"
+  },
+  "V57_delivery_source_only": {
+    "verification": "research/goal096/V57_DELIVERY_ACTUAL_COVERAGE.json",
+    "feature_commit": "2ef2644fe05fcbe6ceec25cf6a0b36cab6d966dc",
+    "actual_questions": 1024,
+    "changed_contracts": 0,
+    "inference_eligible": false,
+    "accuracy_measured": false
+  },
+  "clean_teacher_input_capture": {
+    "pilot_verification": "research/goal096/TEACHER_INPUT_PILOT_VERIFICATION.json",
+    "source": "V56_20d",
+    "study_config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "training_contexts": 1414,
+    "validation_contexts": 394,
+    "derived_demonstrations": 115,
+    "pilot_captured": 4,
+    "pilot_model_HTTP_target_calls": 0,
+    "full_capture_status": "PASS_independent_all1808_opaque_request_closure",
+    "new_targets": 0,
+    "semantically_certified_teachers": 0,
+    "optimizer_updates": 0,
+    "full_native_returncode": 0,
+    "full_captured_requests": 1808,
+    "full_CAPTURE_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "full_verification": "research/goal096/TEACHER_INPUT_FULL_VERIFICATION.json"
+  },
+  "hf_input_diagnostic_checkpoint": {
+    "revision": "15ccfa8d2fb0d210efaf0dd9c9c681c14518b8ec",
+    "prefix": "experiments/goal096/2026-11-12/v57-input-pilot-delivery-count-016927a440c4",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/15ccfa8d2fb0d210efaf0dd9c9c681c14518b8ec/experiments/goal096/2026-11-12/v57-input-pilot-delivery-count-016927a440c4",
+    "file_count": 9,
+    "bytes": 1256047,
+    "completed_utc": "2026-11-12T10:33:31.229450+00:00"
+  },
+  "root_count_source_only": {
+    "verification": "research/goal096/V57_ROOT_COUNT_ELIGIBILITY.json",
+    "actual_questions": 1024,
+    "new_heuristic_PUBLIC_candidates": 1,
+    "new_heuristic_DEV_candidates": 0,
+    "production_contract_activated": false,
+    "accuracy_measured": false
+  },
+  "prompt_length_pilot": {
+    "tokenization_HTTP_calls": 6,
+    "generation_calls": 0,
+    "exact_26off_29on_canary_ID_parity": true,
+    "four_prompt_tokens": [
+      9228,
+      8840,
+      8081,
+      8300
+    ],
+    "all_four_prompt_plus4096_fit_context32768": true,
+    "full_universe_lengths_unmeasured": false
+  },
+  "hf_full_input_checkpoint": {
+    "revision": "f3c9f219a60eaa72a5b5ba73eb1be8bf13970d76",
+    "prefix": "experiments/goal096/2026-11-12/clean-dev-full-input-57f50eafce0f",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/f3c9f219a60eaa72a5b5ba73eb1be8bf13970d76/experiments/goal096/2026-11-12/clean-dev-full-input-57f50eafce0f",
+    "file_count": 6,
+    "bytes": 30390926,
+    "completed_utc": "2026-11-12T10:50:31.061354+00:00"
+  },
+  "prompt_length_full": {
+    "status": "native_complete_root_raw_artifact_closure_pending",
+    "summary": "research/goal096/PROMPT_LENGTH_FULL_NATIVE_SUMMARY.json",
+    "tokenization_HTTP_calls": 1810,
+    "generation_calls": 0,
+    "rows": 1808,
+    "above8192": 1327,
+    "above16384": 2,
+    "prompt_plus4096_overflow_context32768": 0
   }
 }

@@ -1,0 +1,10 @@
+{
+  "status": "PASS_eight_fictional_controls_only_native_pending",
+  "tests": 8,
+  "actual_exit_code": 0,
+  "script_sha256": "cbb472c17c091416c611cef7b7cd264df1a86ab0a8ab47a97a372d4fb1702b53",
+  "tests_sha256": "6bc43593155538f3d13386bd5eaa3531d3ccb668c2ee41269fd0a748d3af631e",
+  "green_log_sha256": "60bb849356ffbc091f601e17fc6ae0b2eb5e26d734d433da020c6e775efbf97f",
+  "red_missing_feature_log_sha256": "d59e645ae99ff5ed053fb0030b4c8680a7fd67471cdc87fe7fc0ab3849471a24",
+  "main_HTTP_tokenization_generation_or_ML_calls_by_author": 0
+}

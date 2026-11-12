@@ -1,0 +1,5 @@
+Independent read-only input-capture review PASS at worker43ce6dcd/test2a093dea/prepare6ee5cce8/CAPTURE_PINS34a486ac. The actual source run_sample→LLMClient.chat→recording create boundary stops with BaseException before any reply handling; stack, initial attempt, message/schema identity and full request retention are checked. Source/full/cold cache/index/IO/import/bytecode guards match the scoped input-only task.
+
+Bound metadata independently checked:1808unique identities,1414train+394validation; all4fixed pilot IDs are present,2perfold, training pilots eligible. The loop records no-chat rows and keeps the full denominator; captured-request completeness is reported separately and may be false. Reopened local receipts:6prepare+7capture fake controls, bothrc0; no reviewer rerun.
+
+No native/worker/model/network/engine calls or input body-file inspection by reviewer. This approves the dormant capture boundary only, not native completion, token lengths, semantic teachers or generation/solve reproducibility. Exact pins and limits are in CAPTURE_REVIEW_A.json.

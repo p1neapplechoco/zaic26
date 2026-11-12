@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_PILOT_METADATA_OPAQUE_REQUEST_CLOSURE",
+  "worker_sha256": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+  "metadata_pins": {
+    "pilot-launch.json": "518b77f8438f92a3cd51b1b04f826d63f8aa6260eb21900420cdef268fef4e52",
+    "pilot-result.json": "81bb45b1ef368f2af79d5821376fa074dd5673c7c006057a153ed5d374a5eee3",
+    "capture_inputs.py": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+    "pilot-controller.py": "5217f456deab49da2ec1a4c66302a1d7139c4111addfa69db95fe3d4480cb3bb",
+    "out/pilot/CAPTURE.json": "06c1c959d03dc5e66ef945b92df545dbc73babed6793b389c978e80e9caaf1af"
+  },
+  "root_curated_proof_sha256": "f416e828609688920339fdb9667871e052e86695ae1e03fd67e3920b9092fe2a",
+  "actual_process": {
+    "pid": 21280,
+    "pgid": 21279,
+    "start_ticks": 3240203,
+    "started_utc": "2026-11-12T10:29:51.561846+00:00"
+  },
+  "actual_returncode": 0,
+  "ledger": {
+    "exact_manifest_metadata_identity_matches": 1808,
+    "train": 1414,
+    "validation": 394,
+    "fixed_pilot_ids_accounted": 4,
+    "pilot_train": 2,
+    "pilot_validation": 2,
+    "captured_initial_transport": 4,
+    "no_chat_return": 0,
+    "outside_fixed_pilot": 1804,
+    "complete_selected_request_capture": true
+  },
+  "opaque_request_file_hashes": {
+    "requests/acae634be88db869441d58a95e2a23e35e687f5159fd9771f1534b2e0a4830d4.json": "7e4b9779f84fe1709aa09512acbc9ed4fbc711fe121c49d2a72db4ad9a126b86",
+    "requests/13999c22e1b6f7ff132860ee650e3eb14dac73646af3aad37e403ff79990a6f9.json": "43ad5437d1ce446c63cefae2029acd3342e9b486f912296a09b31db2db8caf46",
+    "requests/dc8388a7bd2dd9b5feccda13daa20533daa34d82ebaa6b9f5f3623b6b7813ecc.json": "706a6998e1b25ee5ce750a2cca6a1f8095848125bb3451bb1fd33cacc9ece92a",
+    "requests/9ea03fe9b7884f28e4efdaf2c27f11c87e2778d72a9cee11d6b756cf82f6271a.json": "301de0eeb7bfff934dd1fd28b1abc02dd941ee15022efaa146dfd657751b5756"
+  },
+  "exact_request_file_membership": true,
+  "initial_attempt_only": true,
+  "protected_snapshot": {
+    "before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "files": 522,
+    "unchanged": true
+  },
+  "source_index_queries_reported": 252,
+  "forbidden_API_attempts": [],
+  "HTTP_model_reply_answer_target_tokenizer_calls_reported": 0,
+  "semantic_certification": false,
+  "token_lengths_measured": false,
+  "limits": [
+    "Reviewer hashes request files opaquely and checks telemetry hash presence, but does not decode prompts/schema or independently recompute canonical message/schema hashes. Root curated proof separately attests that check.",
+    "Recorded522-file native snapshot claims match and the bound worker enforces hashes; reviewer did not rehash native cache/raw inputs again.",
+    "No semantic teacher/target, model output or token-length claim follows from input capture."
+  ],
+  "reviewer_activity": {
+    "native_worker_tests_model_network_engine_calls": 0,
+    "request_prompt_question_answer_reference_body_decodes": 0,
+    "input_mutations": 0
+  }
+}

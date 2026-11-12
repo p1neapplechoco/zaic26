@@ -1,0 +1,51 @@
+{
+  "status": "PASS_NARROW_READ_ONLY_FULL_TOKENIZE_ADAPTATION",
+  "script_sha256": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+  "test_pins": {
+    "test_measure.py": "6bc43593155538f3d13386bd5eaa3531d3ccb668c2ee41269fd0a748d3af631e",
+    "test_full_routing.py": "fe9f79db6bbe4e94274667d38ac7b66bbe3d0ea74eb1d5f12eeb56a3a20a97cc"
+  },
+  "controls": {
+    "tests": 13,
+    "actual_rc": 0,
+    "receipt_sha256": "2751b175d6ebf829193e8cf6f750ce99faf9db493745565714eaea7e58bdb8c3",
+    "log_sha256": "dfda3b56a13749fce0dcf2921d170f8be57be48d31b8170607e47075eab24d94",
+    "reviewer_rerun": false
+  },
+  "reviewed_parent_sha256": "cbb472c17c091416c611cef7b7cd264df1a86ab0a8ab47a97a372d4fb1702b53",
+  "exact_unchanged_helper_ASTs": [
+    "NoRedirect",
+    "read",
+    "require",
+    "sha",
+    "tokenize_body",
+    "validate_endpoint",
+    "validate_tokens"
+  ],
+  "changed_existing_helper_ASTs": [
+    "capture_inputs",
+    "main"
+  ],
+  "added_helper": "validate_full_routing",
+  "bound_full_capture_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+  "bound_identity_manifest_sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+  "reviewed_boundaries": [
+    "Exact1808 unique ID/business/fold/question-hash join,1414train/all394validation; no correctness mask. Unknown routes, drift, duplicates or false complete/count claims reject.",
+    "No-chat rows remain in denominator; only captured initial-transport routes are tokenized. Actual14b is externally bound, with43ce/source20d/config9ee8/view7ecb and immutable request hashes.",
+    "Inherited exact26/29 ID calibration precedes any measurement; at most1808+2HTTP calls, no generation/retry/truncation or model libraries.",
+    "Original upstream request bodies stay immutable; each actual tokenize payload has an HTTP receipt hash and exact reconstruction contract. Measurement prompt text is not duplicated into length artifacts; raw response arrays/count/context retained.",
+    "Fresh full-only BASE/out/full is separate from pilot; all source/fixture/capture/manifest pins rechecked afterward."
+  ],
+  "blocking_findings": [],
+  "limits": [
+    "Root must complete durable full-input backup and bind actual service/runtime/process proof before execution.",
+    "This review inspects no actual prompts or request bodies and performs no tokenizer/main/native/test calls.",
+    "Short calibration does not establish arbitrary-long server truncation policy or schema/template effects outside context_budget.",
+    "Token lengths and fit flags are not teacher acceptance, semantic certification or training eligibility."
+  ],
+  "reviewer_activity": {
+    "native_model_HTTP_generation_tests": 0,
+    "actual_capture_request_body_reads": 0,
+    "production_edits": 0
+  }
+}

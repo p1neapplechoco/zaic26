@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_FULL_METADATA_OPAQUE_REQUEST_CLOSURE",
+  "actual_process": {
+    "pid": 22414,
+    "pgid": 22413,
+    "start_ticks": 3276174
+  },
+  "actual_returncode": 0,
+  "input_pins": {
+    "capture": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "manifest": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "held_worker": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+    "launch": "cf390b7f938f0c2810111a8329d8d488e4cbb4619b515513b14d6bc1f34bac7c",
+    "result": "4548790d74290b715d72d23246d0de71c74b9d3b5c88fe8451b1f22ee66a619e"
+  },
+  "all_universe_identities": 1808,
+  "folds": {
+    "train": {
+      "captured_initial_transport": 1414
+    },
+    "validation": {
+      "captured_initial_transport": 394
+    }
+  },
+  "selected": 1808,
+  "route_counts": {
+    "captured_initial_transport": 1808
+  },
+  "captured": 1808,
+  "complete_selected_request_capture": true,
+  "exact_regular_request_inventory": true,
+  "protected_snapshot": {
+    "before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "files": 522,
+    "unchanged": true
+  },
+  "source_index_queries_reported": 1409,
+  "forbidden_API_attempts_reported": [],
+  "HTTP_model_reply_answer_target_tokenizer_calls_reported": 0,
+  "request_bodies_decoded_by_reviewer": 0,
+  "token_lengths_measured": false,
+  "semantic_certification": false,
+  "limits": [
+    "Request files hash-only; canonical message/schema hashes are present but not recomputed from prompt bodies.",
+    "Native522-file snapshot is receipt-checked, not rehashed natively by this analysis.",
+    "Input construction does not produce certified teachers, generated targets or model replies."
+  ],
+  "actual_archive_worker_sha256": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+  "actual_controller_sha256": "ab17bef2742fa47ea627a3899687f95772efdddb371e7997da1eb00969eb7df9",
+  "downloaded_regular_members": 1813,
+  "downloaded_raw_bytes": 813628374,
+  "private_HF_backup_receipt_sha256": "ad8616883b4a5c84a49b4bfcf5572922bede425d7b303188b03c7a46d1bf1ee5",
+  "first_full_captured_original_request_sha256": "7e4b9779f84fe1709aa09512acbc9ed4fbc711fe121c49d2a72db4ad9a126b86",
+  "full_detail_report_sha256": "68e8ea0bcd7ad9affc8b6055c8f27f3c29871df0050c50f38f8a708ee2ca5034",
+  "opaque_request_hash_count": 1808,
+  "new_targets": 0,
+  "accepted_teachers": 0,
+  "optimizer_updates": 0
+}

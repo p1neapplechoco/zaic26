@@ -1,0 +1,57 @@
+{
+  "completed_response_files": 1810,
+  "child": {
+    "pid": 25744,
+    "pgid": 25743,
+    "start_ticks": 3396943,
+    "returncode": 0,
+    "started_utc": "2026-11-12T10:55:58.959582+00:00",
+    "finished_utc": "2026-11-12T10:56:31.229435+00:00",
+    "service_before_after_unchanged": true
+  },
+  "stderr_tail": "",
+  "report": {
+    "status": "token_length_format_parity_only",
+    "script_sha256": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+    "tokenization_HTTP_calls_started": 1810,
+    "generation_calls": 0,
+    "exact_canary_ID_calibration": true,
+    "training_universe": 1414,
+    "validation_universe": 394,
+    "measurement_requests_planned": 1808,
+    "prompt_truncation": false,
+    "inputs_before_after_unchanged": true
+  },
+  "folds": {
+    "train": {
+      "n": 1414,
+      "min": 7401,
+      "max": 16595,
+      "median": 9125.0,
+      "p95": 10967,
+      "above8192": 1108,
+      "above16384": 1,
+      "prompt_plus_budget_overflows": 0
+    },
+    "validation": {
+      "n": 394,
+      "min": 7419,
+      "max": 16611,
+      "median": 8332.5,
+      "p95": 10079,
+      "above8192": 219,
+      "above16384": 1,
+      "prompt_plus_budget_overflows": 0
+    },
+    "all": {
+      "n": 1808,
+      "min": 7401,
+      "max": 16611,
+      "median": 8824.5,
+      "p95": 10904,
+      "above8192": 1327,
+      "above16384": 2,
+      "prompt_plus_budget_overflows": 0
+    }
+  }
+}

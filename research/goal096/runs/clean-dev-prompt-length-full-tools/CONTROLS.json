@@ -1,0 +1,14 @@
+{
+  "status": "PASS_13_local_fictional_controls_only",
+  "tests": 13,
+  "actual_exit_code": 0,
+  "script_sha256": "981ad0d7a9238dcf7ef7f567d70f4cec04faf32bd9b6259e6143b3b5999839ab",
+  "test_sha256": {
+    "test_measure.py": "6bc43593155538f3d13386bd5eaa3531d3ccb668c2ee41269fd0a748d3af631e",
+    "test_full_routing.py": "fe9f79db6bbe4e94274667d38ac7b66bbe3d0ea74eb1d5f12eeb56a3a20a97cc"
+  },
+  "inherited_eight_test_bytes_unchanged": true,
+  "log_sha256": "dfda3b56a13749fce0dcf2921d170f8be57be48d31b8170607e47075eab24d94",
+  "red_log_sha256": "8a4fc9a8cb68edb8e97ee49936086138228bf72e8fd5a9e78cdb63b80d7e0675",
+  "actual_main_native_HTTP_tokenization_generation_calls": 0
+}

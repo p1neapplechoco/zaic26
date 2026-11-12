@@ -1,0 +1,3 @@
+Narrow read-only /tokenize helper review PASS at cbb472c1/test6bc43593. Eight fake controls and actualrc0 log reopened; no reviewer rerun. Exact26/29 ID calibration precedes pilot HTTP. Full original messages/template kwargs, loopback/tokenize-only endpoint, no redirects/proxies/retries/generation, fixed fresh output and before-after input hashes are preserved. Missing token arrays/count-only calibration fails closed.
+
+This is token-length/format parity only. Root must bind service/process/runtime externally; short fixtures do not establish arbitrary-long truncation behavior or schema effects beyond the existing context_budget contract. No main/HTTP/native/model/test execution or actual prompt-body inspection by reviewer. Exact pins and limits are in REVIEW_A.json.

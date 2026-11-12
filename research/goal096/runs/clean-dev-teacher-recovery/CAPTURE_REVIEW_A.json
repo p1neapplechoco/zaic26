@@ -1,0 +1,55 @@
+{
+  "status": "PASS_INDEPENDENT_READ_ONLY_INPUT_CAPTURE_BOUNDARY_REVIEW",
+  "held_pins": {
+    "capture_inputs.py": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+    "test_capture_inputs.py": "2a093dea3d6b51846b1fe123954bd571b487cea665877d5982134098f87e46ae",
+    "prepare_inputs.py": "6ee5cce83809accf99327bb78c8ce0323888254b4cd9c06b5a248c110753eef1",
+    "CAPTURE_PINS.json": "34a486ac448bc2e37d7896e07d73783a9208428756b083b07a9f7775af4e712a"
+  },
+  "handoff_sha256": "be1263da946d0b9ea3d8f7e597f870bafe870e1b5308abb4acfb45cf3cf8a500",
+  "controls_sha256": "ae83d58337bc536b173bbbcff760183226272f7fd1546bb627ab3dc5daa03a25",
+  "controls": {
+    "prepare": 6,
+    "capture": 7,
+    "actual_rcs": [
+      0,
+      0
+    ],
+    "reviewer_rerun": false
+  },
+  "input_metadata_only": {
+    "manifest_sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "unique_manifest_rows": 1808,
+    "train": 1414,
+    "validation": 394,
+    "pilot_ids": 4,
+    "pilot_ids_unique_present_in_manifest": true,
+    "pilot_fold_counts": {
+      "train": 2,
+      "validation": 2
+    },
+    "training_pilot_eligible": true,
+    "question_example_body_files_opened_by_reviewer": false
+  },
+  "boundary_review": [
+    "Actual frozen PlanPipeline.run_sample reaches actual frozen LLMClient.chat and replaced chat.completions.create. RecordingTransport stores full JSON request then raises CaptureStop(BaseException) before response content/usage/answer logic; run_sample catches only Exception.",
+    "CaptureStop traceback must contain both real source filenames/functions; initial_metadata enforces exactly one attempt with sample0/index0/modeinitial and message/schema hashes match recorded request.",
+    "Actual OpenAI initialization/context_budget, socket/process, model-library imports, answer/coercion, engine/compiler and source-fact execution APIs are denied. Only normalization remains from evaluator.",
+    "Grounder.from_db and NameIndex.from_semantic have narrowly scoped read-only SQL/DESCRIBE index access to exact allowed V56 prepared DBs with enable_external_access=False; no query access outside those scopes.",
+    "Source20d/232payloads, full92d2, actual coldTRAIN64b8/120artifacts,27prepdeps,161raw inputs, config and frozen input/view pins enter before-after checks. Fresh source imports/nonexistent bytecode namespace and final module origin hashes prevent stale/foreign code.",
+    "Four fixed pilot IDs are all present and eligible in bound metadata. Loop retains every1808 denominator row; selected IDs receive captured_initial_transport or no_chat_return; no-chat statuses/error hashes are counted rather than removed. Outside-pilot and protected-context routes remain explicit.",
+    "Writes stay beneath fixed fresh BASE/out; source/cache/raw/proofs are disjoint and immutable. Raw TRAIN/HOLDOUT question bodies and source raw records remain opaque except hashing; only frozen allowed DEV inputs and train-only R0 view load."
+  ],
+  "blocking_findings": [],
+  "limits": [
+    "Native pilot not executed by reviewer; its actual route counts/source-cache checks/rc must be reviewed afterward.",
+    "complete_selected_request_capture is correctly false if any selected case does not chat; do not treat selected4 as four captured requests.",
+    "This is request construction only, not model output, new teacher target, token length, answer execution or semantic certification. Existing static R0 assistant demonstrations remain request context.",
+    "Direct run_sample sample0 uses its explicit call/default seed; this is not proof of full solve/voting-run request identity or cross-process repeatability."
+  ],
+  "reviewer_activity": {
+    "worker_or_tests_or_native_or_model_network_execution": 0,
+    "source_or_cache_mutation": 0,
+    "raw_question_answer_reference_or_target_bodies_read": 0
+  }
+}

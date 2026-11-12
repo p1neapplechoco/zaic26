@@ -1,0 +1,36 @@
+{
+  "status": "PASS_NARROW_READ_ONLY_TOKENIZE_HELPER_REVIEW",
+  "held_code_pins": {
+    "measure.py": "cbb472c17c091416c611cef7b7cd264df1a86ab0a8ab47a97a372d4fb1702b53",
+    "test_measure.py": "6bc43593155538f3d13386bd5eaa3531d3ccb668c2ee41269fd0a748d3af631e"
+  },
+  "controls_receipt_sha256": "ac6085ca098bc8d1e1c54a5cb471b816da405fe1579beb2b375a3967f7ae1e39",
+  "controls_log_sha256": "60bb849356ffbc091f601e17fc6ae0b2eb5e26d734d433da020c6e775efbf97f",
+  "controls": {
+    "tests": 8,
+    "actual_rc": 0,
+    "reviewer_rerun": false
+  },
+  "source_contract": "Frozen20d LLMClient.context_budget: unchanged messages/model, add_generation_prompt=True, add_special_tokens=False, original chat_template_kwargs.",
+  "reviewed_boundaries": [
+    "Only unambiguous loopback http /tokenize endpoint; no credentials/query/fragment/proxy/redirect/retry or generation endpoint.",
+    "Exactly two frozen fictional calibrations must match expected26/29 integer IDs element-for-element, count must equal array length, before any of the four real-pilot tokenization requests. Missing/count-only/empty/bool/reordered IDs fail closed.",
+    "Original message strings and full template kwargs are forwarded; unknown prompt-changing top-level options and conflicting template-kwargs layouts reject. Sampling/schema kwargs are omitted only according to the explicit existing context_budget contract.",
+    "Pilot receipt pins bind source/config/view/1808 denominator/four successful initial captures with2train2val and zero prior APIs; each original request hash checked before HTTP. No raw questions/answers/references/cache/source rows are read.",
+    "Fresh fixed separate calibration/pilot output preserves raw tokenize request/response bytes within2MiB bounds plus status/time/hash receipts, returned integer arrays and length/context flags. Client never slices/truncates messages or clamps completion budget.",
+    "Input pins rechecked afterward. Failed calibration or protocol raises and writes failed_closed; no alias/count-only fallback or teacher/semantic claim."
+  ],
+  "blocking_findings": [],
+  "limits": [
+    "Actual /tokenize tokens field availability must be established live; this review does not infer it from count support.",
+    "Short exact-ID calibration does not prove arbitrary-long server-side truncation behavior. Long results need installed serving/source assurance before claiming full-prompt length closure.",
+    "External root wrapper must bind actual service PID/birth/model/template/tokenizer and child/rc/streams; helper alone pins only alias and fixture parity.",
+    "Guided-schema or other serving effects outside the existing context_budget contract are not independently calibrated.",
+    "Over-limit responses are retained as a bounded prefix and fail; complete raw-response preservation applies only to successful under-limit replies."
+  ],
+  "reviewer_activity": {
+    "helper_main_tests_HTTP_native_model_generation_calls": 0,
+    "actual_capture_request_prompt_or_answer_bodies_read": 0,
+    "source_or_data_mutations": 0
+  }
+}

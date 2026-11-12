@@ -1,0 +1,61 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "f3c9f219a60eaa72a5b5ba73eb1be8bf13970d76",
+  "prefix": "experiments/goal096/2026-11-12/clean-dev-full-input-57f50eafce0f",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/f3c9f219a60eaa72a5b5ba73eb1be8bf13970d76/experiments/goal096/2026-11-12/clean-dev-full-input-57f50eafce0f",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/f3c9f219a60eaa72a5b5ba73eb1be8bf13970d76",
+  "files": {
+    "actual-tokenize-pilot.tar.gz": {
+      "bytes": 84740,
+      "sha256": "29bd9ad0828ce08b35951135c8e04cbabadd39f5841d23bfaa3720e96e379f35"
+    },
+    "full-input-actual.tar.gz": {
+      "bytes": 29966914,
+      "sha256": "fa903cf1d6d9fdf6923875292c4883d35fe1a6fa7cf969b5a96add3754e8bb75"
+    },
+    "input-capture-tools.tar.gz": {
+      "bytes": 292541,
+      "sha256": "d568d1a4ee7319577a96276d8e2414c31c07a4a0a4036c52bd963e2ff343b14b"
+    },
+    "reviewed-closure-sidecars.tar.gz": {
+      "bytes": 37164,
+      "sha256": "8759cff89db57ad7b6716a1c69bd629caa9481be7bf0c1adbe31b4b783670961"
+    },
+    "tokenize-pilot-tools.tar.gz": {
+      "bytes": 8797,
+      "sha256": "518810edc28687a280c35d80b035dc882e8225c17e1c79778b464f046452cd6e"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 770,
+      "sha256": "57f50eafce0fe9ff7d4924207aa4abe7b23ce16a7b14e8010e2de55bc5809b36"
+    }
+  },
+  "file_count": 6,
+  "bytes": 30390926,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "Complete_input_only_study_no_teachers_V45_public0p931_selected",
+  "verified_results": {
+    "actual_full_input_capture_rc": 0,
+    "captured_requests": 1808,
+    "training_contexts": 1414,
+    "validation_contexts": 394,
+    "source_raw_cache_522_before_after_unchanged": true,
+    "input_capture_model_HTTP_target_calls": 0,
+    "tokenization_pilot_HTTP_calls": 6,
+    "tokenization_pilot_generation_calls": 0,
+    "tokenization_pilot_prompt_tokens": [
+      9228,
+      8840,
+      8081,
+      8300
+    ],
+    "new_training_targets": 0,
+    "optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T10:50:31.061354+00:00"
+}

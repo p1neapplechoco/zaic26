@@ -1,0 +1,66 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "15ccfa8d2fb0d210efaf0dd9c9c681c14518b8ec",
+  "prefix": "experiments/goal096/2026-11-12/v57-input-pilot-delivery-count-016927a440c4",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/15ccfa8d2fb0d210efaf0dd9c9c681c14518b8ec/experiments/goal096/2026-11-12/v57-input-pilot-delivery-count-016927a440c4",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/15ccfa8d2fb0d210efaf0dd9c9c681c14518b8ec",
+  "files": {
+    "actual-count-eligibility.tar.gz": {
+      "bytes": 70640,
+      "sha256": "5b43cc0b3bc8d77a886d9f340930e743453922342beea34d0378503219d70c0d"
+    },
+    "actual-delivery-coverage.tar.gz": {
+      "bytes": 362997,
+      "sha256": "ed6333986c13a3398b782b252aaea496385cd43884f96a30b31230cfbcb7ca8d"
+    },
+    "actual-input-pilot.tar.gz": {
+      "bytes": 165449,
+      "sha256": "768b9c21b248b13d698f5cf59c5323d0de14be6afde8b6997b89ff940cfe1056"
+    },
+    "count-eligibility-tools.tar.gz": {
+      "bytes": 13266,
+      "sha256": "0c656b2b4359fba672322fd12415511ffe4918c75e23b1c72c091917a956655c"
+    },
+    "delivery-coverage-tools.tar.gz": {
+      "bytes": 49196,
+      "sha256": "b7bd5d3e45565cb81b199b382595bc9e6bcbc2ca6d052dd2f77ef6f3ff3d026f"
+    },
+    "delivery-source.tar.gz": {
+      "bytes": 284858,
+      "sha256": "d21faaab4dbd232e9d97377beb2801a39809e6ced55c2c81eaad2bcf092325b7"
+    },
+    "input-capture-tools.tar.gz": {
+      "bytes": 292541,
+      "sha256": "d568d1a4ee7319577a96276d8e2414c31c07a4a0a4036c52bd963e2ff343b14b"
+    },
+    "reviewed-sidecars.tar.gz": {
+      "bytes": 15881,
+      "sha256": "d2a84b3c0e1da09782e946872af9c2ea07669c1cad93b5933d5aa015fd294cc8"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1219,
+      "sha256": "016927a440c4a6fc70abf45aeb9073e7c7e9c946257d40dc13675dd1379822ca"
+    }
+  },
+  "file_count": 9,
+  "bytes": 1256047,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "Input_only_four_context_pilot_V45_public0p931_selected",
+  "verified_results": {
+    "native_input_pilot_rc": 0,
+    "captured_requests": 4,
+    "input_model_HTTP_reply_target_calls": 0,
+    "input_protected_files": 522,
+    "delivery_contract_changes": 0,
+    "source_only_questions": 1024,
+    "count_eligibility_is_heuristic_not_production_evidence": true,
+    "new_training_targets": 0,
+    "optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T10:33:31.229450+00:00"
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS_source_only_delivery_coverage_no_contract_changes",
+  "feature_commit": "2ef2644fe05fcbe6ceec25cf6a0b36cab6d966dc",
+  "datasets": {
+    "DEV24": 24,
+    "PUBLIC1000": 1000
+  },
+  "comparison": {
+    "status": "body_free_source_coverage_comparison",
+    "changed_contracts": 0,
+    "changed_fields": {},
+    "changed_contracts_by_dataset": {},
+    "changed": [],
+    "question_answer_evidence_bodies": false
+  },
+  "outputs": [
+    {
+      "source": "V56",
+      "feature_commit": null,
+      "parent_full_gate_applies": true,
+      "protected_snapshot": {
+        "before_sha256": "09cbe04410c936e73bb307db3416b96b2fec37589639b22eac5fde6af13e110a",
+        "after_sha256": "09cbe04410c936e73bb307db3416b96b2fec37589639b22eac5fde6af13e110a",
+        "checked_files": 738,
+        "unchanged": true
+      },
+      "models_answers_scores_references": 0,
+      "unselected_train_question_bodies_decoded": 0
+    },
+    {
+      "source": "DELIVERY",
+      "feature_commit": "2ef2644fe05fcbe6ceec25cf6a0b36cab6d966dc",
+      "parent_full_gate_applies": false,
+      "protected_snapshot": {
+        "before_sha256": "09cbe04410c936e73bb307db3416b96b2fec37589639b22eac5fde6af13e110a",
+        "after_sha256": "09cbe04410c936e73bb307db3416b96b2fec37589639b22eac5fde6af13e110a",
+        "checked_files": 738,
+        "unchanged": true
+      },
+      "models_answers_scores_references": 0,
+      "unselected_train_question_bodies_decoded": 0
+    }
+  ],
+  "inference_eligible": false,
+  "accuracy_measured": false,
+  "decision": "Keep isolated; no actual contract change and no full benchmark justified."
+}

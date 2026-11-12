@@ -1,0 +1,13 @@
+{
+  "status": "PASS_root_independent_native_input_pilot_closure",
+  "actual_rc": 0,
+  "CAPTURE_sha256": "06c1c959d03dc5e66ef945b92df545dbc73babed6793b389c978e80e9caaf1af",
+  "four_fixed_initial_requests_complete": true,
+  "all_1808_identities_preserved": true,
+  "actual_message_and_schema_hashes_match_initial_attempts": true,
+  "protected_files": 522,
+  "source_raw_cache_before_after_unchanged": true,
+  "HTTP_model_reply_answer_target_tokenizer_calls": 0,
+  "semantically_certified_teachers": 0,
+  "token_lengths_measured": false
+}

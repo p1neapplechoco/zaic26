@@ -1,0 +1,25 @@
+{
+  "status": "design_and_existing_metadata_audit_only",
+  "inputs": {
+    "research/goal096/runs/v45-dev-teacher-composition/SPLIT.json": "f45ccce41099e86927deebb5675013cc9a689e5076eb0ca26450552dcf26fbfc",
+    "research/goal096/runs/v45-dev-teacher-composition/PROVENANCE.json": "0735d4f919b53ffb19e4518b5c7566975de96d6ae87ec1c6efb54fe3431f3ac4",
+    "research/goal096/runs/v45-dev-teacher-inventory/PROVENANCE.json": "dd7e525ba602f982491be1e5fb5fc730c193cba8d29987cb32c88fd6cf4b52b7",
+    "research/goal096/runs/v45-dev-teacher-inventory/COUNTS.json": "8ccb29b5b62a63b66228848eed53fa275cd3be3bbc9d3f079e151646c95cd723",
+    "research/goal096/runs/v56-native-preparation-tools/TRAIN_PREPARATION.json": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+    "research/goal096/candidate-v56-grounding/research/v56-goal/source-freeze.json": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "research/goal096/candidate-v56-grounding/research/v56-goal/candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "research/goal096/candidate-v56-grounding/src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "research/goal096/candidate-v56-grounding/src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "research/goal096/candidate-v56-grounding/src/plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+    "research/goal096/candidate-v56-grounding/src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "research/goal096/finetuning/current-export/DATASET_MANIFEST.json": "0fd11fec657692d21953a60236f61b65ad7560f0c9c6ddb8b59457235992958c"
+  },
+  "validation_denominator": 394,
+  "original_train_universe": 1503,
+  "protected_excluded_train_universe": 1414,
+  "prompt_capture_runs": 0,
+  "target_exports": 0,
+  "model_training_native_SQL_calls": 0,
+  "HOLDOUT_PUBLIC_bodies_decoded": 0,
+  "accepted_teachers": null
+}

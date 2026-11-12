@@ -1,0 +1,30 @@
+{
+  "status": "held_input_only_pilot_tools_pending_independent_review_no_native_run",
+  "files": {
+    "IMPLEMENTATION_PLAN.md": "fd02a070e547f521dc3c103a09b200098bba5ca0d79be6064bde08b197eaaac2",
+    "prepare_inputs.py": "6ee5cce83809accf99327bb78c8ce0323888254b4cd9c06b5a248c110753eef1",
+    "capture_inputs.py": "43ce6dcd36fea4665d469215708377a360d441801dd3a2fbb2a12c2386bf780b",
+    "json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "test_prepare_inputs.py": "96d9296b58c9638ded489aa6a16f3f6ce24082b40d3258ef83d45639ff9caeb6",
+    "test_capture_inputs.py": "2a093dea3d6b51846b1fe123954bd571b487cea665877d5982134098f87e46ae",
+    "CAPTURE_HANDOFF.md": "be1263da946d0b9ea3d8f7e597f870bafe870e1b5308abb4acfb45cf3cf8a500",
+    "CAPTURE_CONTROLS.json": "ae83d58337bc536b173bbbcff760183226272f7fd1546bb627ab3dc5daa03a25",
+    "STUDY_CONFIG.proposed.json": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "PIN_CONTRACT.json": "8507e053f5be6326c12f9bdbfb959521237dec6ecd32e913dccbf90134e9b62b",
+    "frozen-inputs-v1/PROVENANCE.json": "d91721a6af0f6fa94c458100b9d00c3605321767aea6be98f81d8e202a898208",
+    "frozen-inputs-v1/MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "frozen-inputs-v1/questions.jsonl": "ad61a294b77e061c26c1541108674fe4b8bb78c872da1479df7b5c469c253b35",
+    "frozen-inputs-v1/examples.jsonl": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68"
+  },
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "full_gate_sha256": "92d2ffabeb6317d0f13691e4bec666a0d7937717f8dfa0a776030b3e042be5a0",
+  "native_TRAIN_preparation_sha256": "64b8050bda75872509a4bfc616eebeb3b47411a218a1a34f8e909f9a6a3324a6",
+  "training_universe": 1414,
+  "validation_universe": 394,
+  "pilot_train": 2,
+  "pilot_validation": 2,
+  "derived_R0_rows": 115,
+  "native_capture_runs": 0,
+  "targets": 0,
+  "accepted_teachers": null
+}
