@@ -1,0 +1,12 @@
+{
+  "status": "ROOT_PRIVATE_V61_CAPSULE_FORCE_DOWNLOAD_AND_ALL308_MEMBER_CLOSURE_PASS",
+  "revision": "3db6df431c1226e8dbac1961c9f71008705c2030",
+  "uploader_force_verified_files": 38,
+  "capsule_independently_forcedownloaded": true,
+  "regular_members": 308,
+  "manifest_member_hashes": 307,
+  "archive_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "actual_native_V61_full_or_preparation": false,
+  "new_public_score": null,
+  "partial_V60_completed": 403
+}

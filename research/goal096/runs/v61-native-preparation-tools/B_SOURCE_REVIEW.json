@@ -1,0 +1,64 @@
+{
+  "status": "PASS_INDEPENDENT_INACTIVE_V61_COLD_PREPARATION_SOURCE_REVIEW",
+  "blocking_findings": [],
+  "worker_sha256": "d121d8400f74d038e5fbe3662575350da02e5d931e5be2711f66863af88d4357",
+  "derive_sha256": "2914468b983494aff32f15b57263c4bc1110bf0f5e2528e9a78f96fabe878fae",
+  "proof_adapter_sha256": "1e9126a0d79737f2a7532758265dcd45e8c88a723de3acb33c306f4758a66ec8",
+  "pins_sha256": "480fb3d366a37b2c4d7192ff90c9870b70b168bd6bdfecbfd5972d3e3acec856",
+  "supplied_verification_sha256": "8ffd46483d7d9419c69452c31af31faa127ee0a215de52dc2b4732fc2688bf1c",
+  "source59_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "preparation_dependencies_sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+  "pinned_files_independently_rehashed": 14,
+  "exact_source_only_derivation_replay": [
+    "worker",
+    "controller",
+    "readiness"
+  ],
+  "supplied_fictional_controls": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "reviewer_rerun": false
+  },
+  "source_files": 59,
+  "preparation_dependencies": 27,
+  "changed_dependencies": [
+    "src/plan/delivery_quantity.py",
+    "src/plan/semantic.py"
+  ],
+  "CACHE_VERSION": 8,
+  "SEM_VERSION": 38,
+  "expected_raw_files": {
+    "train": 161,
+    "public": 97
+  },
+  "expected_businesses": {
+    "train": 30,
+    "public": 14
+  },
+  "expected_prepared_files": {
+    "train": 120,
+    "public": 56
+  },
+  "pending_binding_refuses_before_source_imports_raw_reads_or_WORK_creation": true,
+  "native_gate_consumption": "Root-verified pinned V61 full receipt; status PASS/strict integer rc0/source/nativeDuckDB1.5.4/0F-E/unchanged required.",
+  "guard_review": [
+    "SHA-only questions/answers/examples access; exact raw inventory excludes answers and extra files before content reads.",
+    "Same executed no-LLM prepare path; LLMClient construction forbidden and external connect/DNS denied; CPU UNIX IPC retained.",
+    "Fresh WORK must be absent; no adopt/resume; source fresh module namespace/bytecode prefix and exact DATA_VERSION8:38.",
+    "Readonly readiness requires SEM38/fingerprints/status; old36/37 rejected; prepared files rehashed before/after readiness/report.",
+    "Exact59 source/27dependencies/config/raw/archive/full/binding proofs rehashed after preparation.",
+    "SOURCE_REPORT projects table/row/role/check/error counts plus capability status/counts; no entity labels/top values/QA answers."
+  ],
+  "old_TRAIN64b_PUBLIC92b_relabel_or_adoption_allowed": false,
+  "native_full_gate": "NOT_RUN_PENDING",
+  "actual_preparation_receipts": 0,
+  "actual_models_native_SQL_preparation_tests_or_QA_ref_body_calls": 0,
+  "limits": [
+    "This signs off the inactive source-only template, not native readiness or a full/preparation outcome.",
+    "Root must restore source/raw/runtime paths on a fresh pod, verify native full proof, create a separately pinned binding and fresh bound staging copy before execution.",
+    "The network/body-read guards preserve the executed V56 scope; this is not a general sandbox for arbitrary untrusted code.",
+    "SOURCE_REPORT counts are inventory/capability metadata, not semantic teacher certification, answer correctness or quality gain."
+  ]
+}

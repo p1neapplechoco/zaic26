@@ -1,0 +1,142 @@
+{
+  "status": "PRIVATE_FIXED_HEAD_SEVEN_RECEIPTS_MAX_COMPLETED_SELECTED",
+  "head": "2e4f25ed611c82027ade56384167d548951b21fa",
+  "repo_private": true,
+  "owner_verified": true,
+  "receipts": [
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/0ec9138cd9fa9eee2d75/18eb4a9f070a4ec58027d5ed335c5f64/attempt-1/receipt.json",
+      "sha256": "b6d58c7d4aac05de2720f05096939cf9b70b01a1e0ae10ff377847262b9cff8d",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/18eb4a9f070a4ec58027d5ed335c5f64/checkpoint.tar.xz",
+        "bytes": 524636,
+        "completed_cases": 100,
+        "journal_prefix_sha256": "531c3345dca3e3fdeabc64df753189f3cacdcd722be54e7bba12862ea2981a8b",
+        "observed_cases": 100,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "0ec9138cd9fa9eee2d75da65055035a75e8bb51ae2b5df0efcddbc3ffb1efa24",
+        "process_exited": false,
+        "sha256": "b9439fd7ff9adec81230a65c9e6e44af8dc53d710ba8600d07c1c3a0288821bb",
+        "snapshot_id": "18eb4a9f070a4ec58027d5ed335c5f64",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/2e387562202c47c95fdc/22f2e5a794c24d9399e62efef0363439/attempt-1/receipt.json",
+      "sha256": "7a49d77c33da1339667cf4860cdac1fc63363f968d8c30352c90dfb9b696f62a",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/22f2e5a794c24d9399e62efef0363439/checkpoint.tar.xz",
+        "bytes": 986340,
+        "completed_cases": 227,
+        "journal_prefix_sha256": "97c40513bae16cdfebdd544300ea87d3deacba429bcc10dc13d54eeeb11ca4a6",
+        "observed_cases": 227,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "2e387562202c47c95fdcfb31d43f740666c3813ce2dc8e56afd01b9870c707b4",
+        "process_exited": false,
+        "sha256": "d86415457f84855829be8ad4c55986746d80133398e1945a71e652bf615ff30d",
+        "snapshot_id": "22f2e5a794c24d9399e62efef0363439",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/3c32e3c74c2c2152d42a/7930a96c90674f08b739f1c9f6a0d89a/attempt-1/receipt.json",
+      "sha256": "c130cfa1157a73fac88f8098ea8a0d74babf4fce9d856ed793b61a04548bb01f",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/7930a96c90674f08b739f1c9f6a0d89a/checkpoint.tar.xz",
+        "bytes": 1608028,
+        "completed_cases": 403,
+        "journal_prefix_sha256": "1313e94dcf550e55108f0359fa1ed5bde98eb8329b79afcce9b561cb76592399",
+        "observed_cases": 403,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "3c32e3c74c2c2152d42a9856cac23525e52b9da13aa77fc4de8a0cc7bfdb3fe8",
+        "process_exited": false,
+        "sha256": "77a8dd420cd3c0749b8a8c07d41b11b6dd93ea42dc2883ea13339449d7280f10",
+        "snapshot_id": "7930a96c90674f08b739f1c9f6a0d89a",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/4240a6872b9b2661eb9d/b4d5b1e9b2fd42e5927a513d4b157ae1/attempt-1/receipt.json",
+      "sha256": "16f53aa71682b5011a70b8d22260830d7c357980bfc824e6f18082fe6ea6dc6c",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/b4d5b1e9b2fd42e5927a513d4b157ae1/checkpoint.tar.xz",
+        "bytes": 762504,
+        "completed_cases": 164,
+        "journal_prefix_sha256": "703bbc7363d6e539983faed29b2944348486113e234a5fc68013f44910f4b013",
+        "observed_cases": 164,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "4240a6872b9b2661eb9dde9010ea9309a9a6741886b8f8eaadc74d2b0d12b0d7",
+        "process_exited": false,
+        "sha256": "e58906d3b4a950b79ae8f8dd1e6c50efa7a26b8864617d765ca52a646569f905",
+        "snapshot_id": "b4d5b1e9b2fd42e5927a513d4b157ae1",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/a00b47a555ac35041f04/2e837f4ffb48443cb2ecece9fa92d5fe/attempt-1/receipt.json",
+      "sha256": "af7dded8f3c9806c0a9d58e36667a2d508a88733b0d8576b566472d81ea8e286",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/2e837f4ffb48443cb2ecece9fa92d5fe/checkpoint.tar.xz",
+        "bytes": 1175408,
+        "completed_cases": 281,
+        "journal_prefix_sha256": "c22e8a99734012e56f73838a59da8f08e79ebb3be4e58d304f38bca80205fa95",
+        "observed_cases": 281,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "a00b47a555ac35041f04fc1f14a3779c45c53040ad731630fc42bc33cffc0102",
+        "process_exited": false,
+        "sha256": "191ebfcbf68ceac51d1c4bf705021ded99ec6765e1a490412381cfe47c615ae1",
+        "snapshot_id": "2e837f4ffb48443cb2ecece9fa92d5fe",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/daa09e2ca569f5aba13d/ef5138c851c2496ca93b297ddc180e28/attempt-1/receipt.json",
+      "sha256": "662edd6a2c7691ee8fe3cc7174bb6bf47d47c27655927b73ad2c7513a5fe19e7",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/ef5138c851c2496ca93b297ddc180e28/checkpoint.tar.xz",
+        "bytes": 1389488,
+        "completed_cases": 342,
+        "journal_prefix_sha256": "52768933ed2607d130e710244d9593ed5fce2382f3b5d560085fa4104ecdada5",
+        "observed_cases": 342,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "daa09e2ca569f5aba13db37a01b286607910791d5eeba966122c2a6015bf2928",
+        "process_exited": false,
+        "sha256": "e409fd047f856ee4a0e19dab0d8d6a71d09ab1ebbc17126d00b492c08fb5b8ee",
+        "snapshot_id": "ef5138c851c2496ca93b297ddc180e28",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    },
+    {
+      "path": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/fdc16a940bff5af4d92a/a20aed81e3c843d498ce6dec4c76c166/attempt-1/receipt.json",
+      "sha256": "5660448a6b0a6fbe0506c3402e550bb0207b1c28ca3d13f417afd8cdab4ee676",
+      "receipt": {
+        "archive": "/marimo/goal096-v60-public-v2/remote-checkpoints-v1/a20aed81e3c843d498ce6dec4c76c166/checkpoint.tar.xz",
+        "bytes": 317880,
+        "completed_cases": 41,
+        "journal_prefix_sha256": "401e6eb23fdcf438039c8d0ef8f6db216dfd7cc2f6c1cf9b41faf37b5bb37065",
+        "observed_cases": 41,
+        "pins_sha256": "11ba1c1186ad7fcf3de31cc16e71aae23b84547454038dc4ed8969a65331a513",
+        "prefix_id": "fdc16a940bff5af4d92a9fc0143271e7b9524fe78ffc5d56b8749a6ee6620cb2",
+        "process_exited": false,
+        "sha256": "f5e6af8a762ad850bff6d33d4e24619df6b68b48170526488c51c552aa4c26ca",
+        "snapshot_id": "a20aed81e3c843d498ce6dec4c76c166",
+        "study_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+        "terminal_complete": false,
+        "total_cases": 1000
+      }
+    }
+  ],
+  "selected_prefix": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/3c32e3c74c2c2152d42a/7930a96c90674f08b739f1c9f6a0d89a/attempt-1"
+}

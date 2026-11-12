@@ -1,0 +1,58 @@
+{
+  "status": "PASS_LOCAL_FICTIONAL_CONTROLS_INACTIVE_NATIVE_PREPARATION",
+  "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "native_execution": false,
+  "native_full_gate": "PENDING",
+  "actual_preparation_receipts_created": 0,
+  "model_calls": 0,
+  "question_payloads_decoded": 0,
+  "reference_files_opened": 0,
+  "cache_version": 8,
+  "semantic_version": 38,
+  "source_files_verified": 59,
+  "preparation_dependencies": 27,
+  "changed_preparation_dependencies": [
+    "src/plan/delivery_quantity.py",
+    "src/plan/semantic.py"
+  ],
+  "raw_expected": {
+    "train": {
+      "businesses": 30,
+      "raw_files_including_opaque_questions": 161,
+      "prepared_files": 120
+    },
+    "public": {
+      "businesses": 14,
+      "raw_files_including_opaque_questions": 97,
+      "prepared_files": 56
+    }
+  },
+  "test_counts": {
+    "tests": 24,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "command": ".venv/bin/python -B -m pytest -q research/goal096/runs/v61-native-preparation-tools/{test_worker.py,test_derive.py,test_proofs.py} --junitxml=research/goal096/runs/v61-native-preparation-tools/final-green.xml -o cache_dir=/tmp/v61-cold-prep-green-cache",
+  "test_evidence": {
+    "raw-controller-red.log": {
+      "bytes": 1743,
+      "sha256": "cf92a3fdddd951560e5fcba85c4b8f238b8a0aa6b259060c8fdd405316ae4bac"
+    },
+    "final-green.log": {
+      "bytes": 99,
+      "sha256": "afd1440db0328eabe78dc2c35e1c503c9af881d131aba990fd8dcba00e4d8467"
+    },
+    "final-green.xml": {
+      "bytes": 4403,
+      "sha256": "0aef62acda7bd2a4b257f3721bdd7fd57473a8e8e253c9d265c5835ce90a3db5"
+    }
+  },
+  "pins_sha256": "480fb3d366a37b2c4d7192ff90c9870b70b168bd6bdfecbfd5972d3e3acec856",
+  "limits": [
+    "No native full gate or actual preparation is attested.",
+    "Full gate consumption relies on root verified receipt; it does not rerun the CPU gate.",
+    "SOURCE_REPORT projects source capability/status statistics; it is not answer correctness or inferred eligibility.",
+    "No original semantic caches or receipts are adopted."
+  ]
+}

@@ -1,0 +1,7 @@
+Molab returned HTTP410 during V60 PUBLIC1000 evaluation. The last verified private snapshot preserves **403 completed cases;597 are unfinished**. There is no native terminal exit receipt or new full-public score. No owner reference was opened for partial scoring.
+
+The exact original run remains `db51ac120c94…`. Independent preservation verifies all5 private files and29 regular archive members,403 canonical records, original source/config/cache identity and the incomplete-run scoring barrier. A replacement notebook URL/token has been requested. New service execution must use a new run identity; the partial run cannot be relabeled across pods.
+
+V60 source,its4154-pass native gate and failed-attempt history are durable. V61 source is separately committed/pushed,with an offline4190-case capsule prepared; native validation and freshSEM38 preparation are still pending. V45 remains selected at publicPA0.931,last fullTRAINPA0.954. The0.96 goal is unmet.
+
+The [post-interruption restoration bundle](https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/3db6df431c1226e8dbac1961c9f71008705c2030/experiments/goal096/2026-11-12/post410-partial403-v61-staging-5dddd672fe9d) privately preserves38 essential source/metadata files and the reviewed V61 capsule. All files were downloaded and hash-verified by the uploader; root separately downloaded the capsule and verified all308 regular members. This is restoration evidence, not a native V61 pass or score.

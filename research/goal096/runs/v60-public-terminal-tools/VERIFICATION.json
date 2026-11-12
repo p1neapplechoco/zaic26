@@ -1,0 +1,64 @@
+{
+  "status": "PASS_FICTIONAL_CONTROLS_ONLY_PENDING_ACTUAL_TERMINAL_AND_ROOT_EXIT_CLEARANCE",
+  "worker_sha256": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2",
+  "test_sha256": "880e48cf66e9be120484f27497687cef3567d6b9c9f1afaa670ff6571de631e8",
+  "tests": 17,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "actual_test_process_returncode": 0,
+  "provenance": {
+    "terminal.py": {
+      "bytes": 15735,
+      "sha256": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2"
+    },
+    "test_terminal.py": {
+      "bytes": 7777,
+      "sha256": "880e48cf66e9be120484f27497687cef3567d6b9c9f1afaa670ff6571de631e8"
+    },
+    "green.xml": {
+      "bytes": 1918,
+      "sha256": "6822618226ec49f14a9ec2f789768ca2f324afcdf50e3b220f22819d805341e4"
+    },
+    "green.log": {
+      "bytes": 221,
+      "sha256": "959713eda9c95b671a4d948301d87c02e54726837fb6c37cfd26d6e26df517c6"
+    },
+    "red.log": {
+      "bytes": 27399,
+      "sha256": "1c60a99b9ac89d4badf15eecb5d7606ba55c64703dd00d179c8ac2094e0d8f10"
+    },
+    "first-green-harness.xml": {
+      "bytes": 3203,
+      "sha256": "84aab8ae11647c3a85f23bd4f08168d7c9cc0a8fff94b32de1534dbb15a8d097"
+    },
+    "first-green-harness.log": {
+      "bytes": 2981,
+      "sha256": "a4fdab12a6f1426f28ab6c2faf505e57371c0ad0d379064e44026f6390df0a8c"
+    },
+    "BINDING.pending.json": {
+      "bytes": 261,
+      "sha256": "4b9613816c4e79b6bd75f094ff50084fe141141bb2695405b6a00e5153da0bd7"
+    },
+    "HANDOFF.md": {
+      "bytes": 3931,
+      "sha256": "8b64be1b5ab56ff365923b72505cba891e00bd2c02943bd2f3a4515a38f30d12"
+    }
+  },
+  "run_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+  "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+  "terminal_binding_pending": true,
+  "current_public_body_files_opened": 0,
+  "reference_files_opened": 0,
+  "HF_calls": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "production_edits": 0,
+  "scoring_authorized": false,
+  "limits": [
+    "No current PUBLIC terminal receipt/revision/identity has been bound or downloaded.",
+    "Root must independently audit actual integer exit status and complete stdout/stderr evidence before scoring.",
+    "Fictional tests use inherited complete 1000-row synthetic archive; no actual benchmark bodies.",
+    "Initial RED was missing implementation; first GREEN harness path mismatch is preserved and corrected in the fictional fixture."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_LOCAL_STAGING_ONLY_NOT_NATIVE_FULL_GATE",
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "tools_pins_sha256": "5bf84b9dff4975ebadc0ce1c563ecfc6ede8d0e7529d8850b64143275f616c42",
+  "archive_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "archive_bytes": 1140322,
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "stage_verification_sha256": "2564580bf0d218cd527eb50e31c8ce80a4d0736d20e7fb592a6db386debc8d2e",
+  "collection_result_sha256": "cb53d487ca20ad2199d891da2f98d959e53d88d0b2ca972c0dfb74bb8a9a3cf0",
+  "collection_only_returncode": 0,
+  "actual_collected_unique_IDs": 4190,
+  "new_IDs_from_V60": 23,
+  "all_original4010_parent4167_day49_skip13_IDs_present": true,
+  "actual_full_test_skips_verified": false,
+  "fictional_guard_controls": {
+    "cases": 6,
+    "returncode": 0,
+    "final_log_sha256": "62cfbeb2911bb226088bfb0918eb4b05008ea70b20bce854ee2ca8a564bd37a5",
+    "initial_missing_guard_methods_RED_log_sha256": "5b7e6237672bcf7fd3ebdb02c36d04f3beeaba92b818c865f39de4329e1b8a61"
+  },
+  "original_V60_sealer_REVIEWED_source_RED": {
+    "returncode": 1,
+    "field": "src/plan/delivery_quantity.py",
+    "log_sha256": "619770b7583e6643ae6941c548dba64590520bba64e2e5e89aa7255fc0845754"
+  },
+  "full_worker_b045_byte_identical": true,
+  "original_V60_artifacts_unchanged": true,
+  "native_model_Tiny_full_suite_QA_or_source_evaluation_calls": 0,
+  "independent_peer_review": "requested_pending_urgent_V60_preservation",
+  "source_feature_worktree_clean": true,
+  "source_or_root_docs_commits_pushes_uploads": 0
+}

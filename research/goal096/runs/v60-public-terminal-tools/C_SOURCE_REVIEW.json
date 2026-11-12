@@ -1,0 +1,35 @@
+{
+  "status": "PASS_INDEPENDENT_READ_ONLY_TERMINAL_CLOSURE_AND_SCORER_SOURCE_REVIEW",
+  "reviewed": {
+    "terminal.py": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2",
+    "test_terminal.py": "880e48cf66e9be120484f27497687cef3567d6b9c9f1afaa670ff6571de631e8",
+    "green.xml": "6822618226ec49f14a9ec2f789768ca2f324afcdf50e3b220f22819d805341e4",
+    "green.log": "959713eda9c95b671a4d948301d87c02e54726837fb6c37cfd26d6e26df517c6",
+    "VERIFICATION.json": "7b9db597ab9b9f1b299a092d58039e9bd9f0205bf512ced44b7ff25795805328"
+  },
+  "controls_observed": {
+    "cases": 17,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "rerun_by_reviewer": false
+  },
+  "findings": [],
+  "checks": [
+    "Private exact-revision five-file download and complete33-member archive closure precede any score/reference path.",
+    "Native JSON is preserved; only explicit original native reads are mapped to verified archive bytes for core9b6 verification.",
+    "Complete archived launch object joins process and result, including commands/supervisor hashes/mode/time; actual integer0 and complete stdout/stderr evidence are mandatory.",
+    "Root authorization flag cannot replace the actual exit/log proof. Public1000/14 businesses/run/source5b/protected terminal identities remain fixed.",
+    "Official dd1 scorer and957 evaluator are compiled from verified bytes and compared without prediction repair or grading changes.",
+    "Score output contains aggregate/body-free metadata; no reference or prediction bodies are exported."
+  ],
+  "scope": {
+    "actual_PUBLIC_question_prediction_plan_reasoning_or_reference_bodies_read": 0,
+    "tests_rerun": 0,
+    "model_native_network_or_scoring_calls": 0
+  },
+  "limits": [
+    "Actual terminal binding/private force-download/member audit and separate actual native exit clearance remain pending.",
+    "Native source/cache/model closure is verified from archived native before/after metadata, not a live filesystem rehash."
+  ]
+}

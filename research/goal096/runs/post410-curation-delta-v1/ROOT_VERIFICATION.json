@@ -1,0 +1,20 @@
+{
+  "status": "ROOT_POST410_IMPORTANT_DELTA_VERIFIED",
+  "files": 60,
+  "bytes": 332956,
+  "known_credentials_and_token_patterns_absent": true,
+  "private_403_prediction_bodies_and_archives_excluded": true,
+  "new_fictional_controls_freshly_run": {
+    "terminal": 17,
+    "V61_seal": 6,
+    "V61_seal_subtests": 6,
+    "V61_preparation": 24
+  },
+  "actual_V61_native_or_preparation": false,
+  "durable_PUBLIC": 403,
+  "unfinished": 597,
+  "owner_reference_and_evaluator_unchanged": true,
+  "new_score": null,
+  "goal_met": false,
+  "delta_manifest_sha256": "ecad2d34d254cadad11c7a43d83595a06a057f55171ae235c5303d65c67298ca"
+}

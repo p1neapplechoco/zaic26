@@ -1,0 +1,41 @@
+{
+  "status": "PASS_OWNER_PRIVATE_FIXED_REVISION_TREE_BYTES_ALL_FIVE",
+  "head": "2e4f25ed611c82027ade56384167d548951b21fa",
+  "selected_prefix": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/3c32e3c74c2c2152d42a/7930a96c90674f08b739f1c9f6a0d89a/attempt-1",
+  "files": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "a64e846936f96f7cf0ea046a0454bf93f4fe64cf932a1d364bbf7b6f5788d96e",
+      "tree_digest": "009ca8e4fe557b2f5814bf19eddbf123d08ca8c7",
+      "tree_digest_kind": "GIT_BLOB_SHA1"
+    },
+    "archive-verification.json": {
+      "bytes": 379,
+      "sha256": "d6611b23ea920afff7d04f1b6d22c8be9776f8020af71ac94ea189e8f50a609a",
+      "tree_digest": "6133cfe2ea12d91ee75c2d54a07b46407ac7956d",
+      "tree_digest_kind": "GIT_BLOB_SHA1"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 1608028,
+      "sha256": "77a8dd420cd3c0749b8a8c07d41b11b6dd93ea42dc2883ea13339449d7280f10",
+      "tree_digest": "77a8dd420cd3c0749b8a8c07d41b11b6dd93ea42dc2883ea13339449d7280f10",
+      "tree_digest_kind": "LFS_SHA256"
+    },
+    "identity.json": {
+      "bytes": 5477,
+      "sha256": "f8f3c37f03264c9fd4638bd08473b5091c1220066eea58a4166169eb8fe01e16",
+      "tree_digest": "e75ad2d6cb8e3fc4b9a53e59ee6a83da63490b10",
+      "tree_digest_kind": "GIT_BLOB_SHA1"
+    },
+    "receipt.json": {
+      "bytes": 698,
+      "sha256": "c130cfa1157a73fac88f8098ea8a0d74babf4fce9d856ed793b61a04548bb01f",
+      "tree_digest": "6f68dd6ebd765b17fd89650d6c48e3fd54882d67",
+      "tree_digest_kind": "GIT_BLOB_SHA1"
+    }
+  },
+  "owner_verified": true,
+  "repo_private": true,
+  "helper_sha256": "70e742044d05ee46ab4f121d1659c5e52cf9b5669b59ac2eb7d6ffb29f7d03a7",
+  "question_prediction_reference_bodies_decoded": 0
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS_INDEPENDENT_V61_SEALER_AND_CAPSULE_SOURCE_REVIEW_ONLY",
+  "blocking_findings": [],
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "archive_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "archive_bytes": 1140322,
+  "safe_regular_members": 308,
+  "manifest_entries_rehashed": 307,
+  "payload_pins_rehashed": 301,
+  "source59_git_object_pins_rehashed": true,
+  "original232_and_parent300_payloads_retained": true,
+  "all_original_and_parent_nonSRC_bytes_unchanged": true,
+  "changed_source_from_V60": [
+    "src/plan/delivery_quantity.py",
+    "src/plan/semantic.py"
+  ],
+  "additional_test_sha256": {
+    "tests/test_plan_delivery_catalog_identity.py": "8516471aafcacab580297317aeb96989044f6c5cc24479cc59a7fdc0fa435327"
+  },
+  "support63_opaque_pins_verified": true,
+  "external_native_fixtures14_pins_unchanged": true,
+  "collected_IDs": 4190,
+  "parent4167_IDs_retained": true,
+  "baseline4010_IDs_retained": true,
+  "parent13_skip_IDs_and_reasons_byte_unchanged_not_executed": true,
+  "day_cases": 49,
+  "new_delivery_cases": 23,
+  "worker_b045_byte_identical": true,
+  "SEM_VERSION": 38,
+  "preparation_dependency_changes": 2,
+  "cold_preparation_required": true,
+  "native_full_gate": "NOT_RUN",
+  "model_native_SQL_scoring_or_test_calls": 0,
+  "actual_QA_or_reference_bodies_decoded": 0,
+  "provenance": {
+    "seal.py": "bcf931c63384bc714e8eadd01a4dcf7d591e2d9bfda95cc4df9016fa10836ebb",
+    "SOURCE_EXPECTATIONS.json": "775749a7ed71ca50353be8900068fd51003fdd89ff8adde4985d102d009710e2",
+    "run_full.py": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa",
+    "TOOLS_PINS.json": "5bf84b9dff4975ebadc0ce1c563ecfc6ede8d0e7529d8850b64143275f616c42",
+    "VERIFICATION.json": "f66f35528c97db995dfac56531e842e111ccfd3712138519d39d7fc26d348e6f",
+    "HANDOFF.md": "43c404e789cc83a7ed5217e37cf98003c6ddfc9295da15f844e3fe8268c603cd"
+  },
+  "review_helper_sha256": "fde9334f969a26514057a080a82b43854f69b44dd81797048f9e1729ff79f3cc",
+  "limits": [
+    "Review and collection establish source/package boundaries only; no native full-suite pass, skip outcomes, preparation readiness or benchmark gain.",
+    "The unchanged full worker requires restored offline fixtures/runtime and fresh output, exact4190 IDs/original13 skips/1 deselection/source-fixture parity after a future root-owned launch.",
+    "SEM38 changes2/27 preparation dependencies. Existing SEM36/37 receipts cannot be relabeled or reused as readiness."
+  ]
+}

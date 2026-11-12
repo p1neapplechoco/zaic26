@@ -1,0 +1,46 @@
+{
+  "seal.py": {
+    "bytes": 9612,
+    "sha256": "bcf931c63384bc714e8eadd01a4dcf7d591e2d9bfda95cc4df9016fa10836ebb"
+  },
+  "run_full.py": {
+    "bytes": 8334,
+    "sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa"
+  },
+  "capture_cases.py": {
+    "bytes": 756,
+    "sha256": "3c8c94e5fa6374dd4109445281fd4e284919204e1f8b438902610569be472cb7"
+  },
+  "restore_test_fixtures.py": {
+    "bytes": 2155,
+    "sha256": "11a60ad8c8f06b725054735a0ce55e573be4674c5aaccfb392421cb0dd96845e"
+  },
+  "SOURCE_EXPECTATIONS.json": {
+    "bytes": 6673,
+    "sha256": "775749a7ed71ca50353be8900068fd51003fdd89ff8adde4985d102d009710e2"
+  },
+  "FIXTURE_INPUTS.json": {
+    "bytes": 2454,
+    "sha256": "796a5d22f920513a222140dbb72b2350cda2f5ebedca2fed53652ec2a6f094aa"
+  },
+  "TEST_FIXTURE_RESTORE.json": {
+    "bytes": 4365,
+    "sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78"
+  },
+  "MARIMO_TEST_REQUIREMENTS.json": {
+    "bytes": 820,
+    "sha256": "5a8213d3b0d7342248e1701e7b80ab47f262c68d1ab5037e1817df6014bc65f7"
+  },
+  "test_seal.py": {
+    "bytes": 2848,
+    "sha256": "40583b123deeeee7d5fb0a7bd106f0a5a4528a6ac0520d4d48e230d9cf84deeb"
+  },
+  "verify_stage.py": {
+    "bytes": 6110,
+    "sha256": "173e6b0f1c201370efb3f82957ba75e6f116727a22a7980f67d3331d3baa4387"
+  },
+  "HANDOFF.md": {
+    "bytes": 3289,
+    "sha256": "43c404e789cc83a7ed5217e37cf98003c6ddfc9295da15f844e3fe8268c603cd"
+  }
+}

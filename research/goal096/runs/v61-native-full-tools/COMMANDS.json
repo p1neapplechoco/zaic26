@@ -1,0 +1,26 @@
+{
+  "status": "DORMANT_ROOT_ONLY_NO_NATIVE_DEPLOYMENT_OR_RUN",
+  "candidate": "V61",
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "native_root": "/marimo/goal096-v61-native-full-gate-v1",
+  "archive_local": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v61-native-full-packet-v1/capsule.tar.gz",
+  "archive_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "prerequisites": [
+    "Root confirms V60 benchmark terminal/closure and no competing inference before TinyCUDA",
+    "Root accepts exact sealer/source/archive review",
+    "Restore exact14 pinned fixtures and native dependencies; OUT/scratch fresh"
+  ],
+  "future_native_argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-v61-native-full-gate-v1/run_full.py"
+  ],
+  "future_native_cwd": "/marimo/goal096-v61-native-full-gate-v1",
+  "expected_selected_cases": 4190,
+  "expected_unchanged_skips": 13,
+  "expected_deselected": 1,
+  "actual_full_PID": null,
+  "actual_full_returncode": null,
+  "full_gate_status": "NOT_RUN"
+}

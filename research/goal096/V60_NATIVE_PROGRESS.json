@@ -1,6 +1,6 @@
 {
-  "status": "V60_FULL_NATIVE_PASS_PUBLIC1000_RUNNING_NO_NEW_QUALITY_RESULT",
-  "snapshot_utc": "2026-11-12T19:58:38.897461+00:00",
+  "status": "MOLAB_HTTP410_PUBLIC1000_INTERRUPTED_UNSCORED_PARTIAL_PRESERVED",
+  "snapshot_utc": "2026-11-12T20:18:17.786940+00:00",
   "V59": {
     "commit": "73e37023c53f37b24653bc9141d2eefffb92f3d7",
     "intent_sha256": "1dd61d4b563118d1f947bf16e594f8b9920fde27951118b228ebeb54146e7b0b",
@@ -155,7 +155,7 @@
         "bytes": 3987,
         "sha256": "3f7cde70e16e5953338cad22f7f0743e9ad94c06a09d279e399128942c4c2154"
       },
-      "status_at_snapshot": "actual_preflight_PASS_and_fresh_inference_running_at_verified_checkpoint",
+      "status_at_snapshot": "endpoint_HTTP410; last durable403 incomplete; native_exit_unknown",
       "fresh_preflight_or_inference_success_asserted": true,
       "run_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
       "process": {
@@ -233,5 +233,31 @@
     "staging_commits_pushes_uploads_tests_native_model_scoring_calls": 0,
     "source_or_QA_answer_bodies_read": false,
     "metadata_only": true
+  },
+  "interruption": {
+    "status": "MOLAB_HTTP410_PUBLIC1000_INTERRUPTED_UNSCORED_PARTIAL_PRESERVED",
+    "observed_utc": "2026-11-12T20:18:17.786940+00:00",
+    "endpoint": "https://sb-3bdc9fccc50c3538.sb.molab.run/",
+    "HTTP_status": 410,
+    "completed_durable": 403,
+    "unfinished": 597,
+    "run_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+    "inference_pid": 60288,
+    "inference_start_ticks": 1200281,
+    "actual_native_returncode": null,
+    "terminal": false,
+    "new_public_score": null,
+    "owner_reference_opened": false,
+    "independent_partial_proof": {
+      "path": "research/goal096/runs/v60-public-partial-preservation/B_PARTIAL_VERIFICATION.json",
+      "sha256": "9e1ee9562554bdc880be842dddd05a3a2da3ed875c1b2ac6826ed1aeb5688151"
+    },
+    "private_head": "2e4f25ed611c82027ade56384167d548951b21fa",
+    "regular_members": 29,
+    "cross_pod_run_identity_rewrite_or_mixing": false,
+    "replacement_runtime_requested": true,
+    "selected_baseline_public_PA": 0.931,
+    "last_full_TRAIN_PA": 0.954,
+    "goal_met": false
   }
 }

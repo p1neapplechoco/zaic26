@@ -1,0 +1,58 @@
+{
+  "BINDING.pending.json": {
+    "bytes": 401,
+    "sha256": "6761064c456914a8775ba7e4601119aecfc974b4ad20dc2f907281970b4f03a9"
+  },
+  "controller.py": {
+    "bytes": 2028,
+    "sha256": "eced40a68cac57c4e83f190f25eb9a97a2be58781a984197dcb73acd4b90824e"
+  },
+  "derive.py": {
+    "bytes": 4252,
+    "sha256": "2914468b983494aff32f15b57263c4bc1110bf0f5e2528e9a78f96fabe878fae"
+  },
+  "proof_adapter.py": {
+    "bytes": 3695,
+    "sha256": "1e9126a0d79737f2a7532758265dcd45e8c88a723de3acb33c306f4758a66ec8"
+  },
+  "proofs/PREPARATION_DEPENDENCIES.json": {
+    "bytes": 2611,
+    "sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893"
+  },
+  "proofs/PUBLIC_RAW.json": {
+    "bytes": 10325,
+    "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd"
+  },
+  "proofs/SOURCE_EXPECTED59.json": {
+    "bytes": 5645,
+    "sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d"
+  },
+  "proofs/TRAIN_RAW.json": {
+    "bytes": 26087,
+    "sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7"
+  },
+  "readiness-parent.py": {
+    "bytes": 4850,
+    "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd"
+  },
+  "readiness.py": {
+    "bytes": 4850,
+    "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+  },
+  "test_derive.py": {
+    "bytes": 4424,
+    "sha256": "5669e6100c1ceb8dfc7c257f62e35d75460e7c66d1f8e87dc0d17c4840581648"
+  },
+  "test_proofs.py": {
+    "bytes": 4508,
+    "sha256": "74a666d73a5ca31183241eab8a4d9ef58f556d3f7457a6dab8380748304ec90a"
+  },
+  "test_worker.py": {
+    "bytes": 2652,
+    "sha256": "883b84113eac7fe1dde55c70568faa2307af0d3d8f41a6e29f4c6791c8a3ee08"
+  },
+  "worker.py": {
+    "bytes": 12297,
+    "sha256": "d121d8400f74d038e5fbe3662575350da02e5d931e5be2711f66863af88d4357"
+  }
+}

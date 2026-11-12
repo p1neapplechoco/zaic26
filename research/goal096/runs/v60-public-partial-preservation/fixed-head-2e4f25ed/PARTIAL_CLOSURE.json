@@ -1,0 +1,222 @@
+{
+  "status": "PASS_PRIVATE_PARTIAL_PRESERVATION_AND_METADATA_ONLY_CLOSURE_NOT_TERMINAL",
+  "head": "2e4f25ed611c82027ade56384167d548951b21fa",
+  "repo_private": true,
+  "owner_verified": true,
+  "seven_receipts_force_downloaded": 7,
+  "selected_prefix": "experiments/goal096/2026-11-12/v60-public1000/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e/3c32e3c74c2c2152d42a/7930a96c90674f08b739f1c9f6a0d89a/attempt-1",
+  "run_id": "db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e",
+  "source_freeze_sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5",
+  "completed": 403,
+  "observed": 403,
+  "selected_denominator": 1000,
+  "businesses": 14,
+  "remaining": 597,
+  "terminal_complete": false,
+  "process_exited_at_snapshot": false,
+  "actual_native_exit_status": null,
+  "regular_members": 29,
+  "archived_trimmed_tail_bytes": 0,
+  "canonical_records": 403,
+  "journal_attempts": 403,
+  "retry_histogram": {
+    "1": 403
+  },
+  "statuses": {
+    "source_verified": 9,
+    "agree": 362,
+    "all_failed": 11,
+    "source_plan": 20,
+    "no_agreement": 1
+  },
+  "files": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "a64e846936f96f7cf0ea046a0454bf93f4fe64cf932a1d364bbf7b6f5788d96e"
+    },
+    "archive-verification.json": {
+      "bytes": 379,
+      "sha256": "d6611b23ea920afff7d04f1b6d22c8be9776f8020af71ac94ea189e8f50a609a"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 1608028,
+      "sha256": "77a8dd420cd3c0749b8a8c07d41b11b6dd93ea42dc2883ea13339449d7280f10"
+    },
+    "identity.json": {
+      "bytes": 5477,
+      "sha256": "f8f3c37f03264c9fd4638bd08473b5091c1220066eea58a4166169eb8fe01e16"
+    },
+    "receipt.json": {
+      "bytes": 698,
+      "sha256": "c130cfa1157a73fac88f8098ea8a0d74babf4fce9d856ed793b61a04548bb01f"
+    }
+  },
+  "member_pins": {
+    "BINDING.json": {
+      "bytes": 3264,
+      "sha256": "976aa4c236e8eba4060c504eec09958e7f669e1aad851cff0195189ed5c480b6"
+    },
+    "EVALUATION_RUNTIME.json": {
+      "bytes": 380,
+      "sha256": "d7b62d7261cd57d423bc3dcd53e411b3508877f2739098d959990712a75c8a18"
+    },
+    "FULL_GATE.json": {
+      "bytes": 2327,
+      "sha256": "2e8dbfb7ecfc28106a465a78c9530bd30daf0dfe4865f6350455ca4d0b0bf48f"
+    },
+    "MODEL_AND_ADAPTER_BEFORE_SERVICE.json": {
+      "bytes": 2309,
+      "sha256": "92e9ffb9555479d92ed0e5219a73ae11230c881de80592091dd3c2b789a10c5a"
+    },
+    "MODEL_CARDS.json": {
+      "bytes": 1534,
+      "sha256": "f89df8951cca72aea7db106e5d6ce822e86b83c1de5e142f72937d08fad11f9c"
+    },
+    "PREPARATION.json": {
+      "bytes": 21779,
+      "sha256": "92b8449c007ce425e62c760e3b7a9440b44fa27b64407116ba9a1f5dbd841cc0"
+    },
+    "PREPARATION_COMPATIBILITY.json": {
+      "bytes": 3082,
+      "sha256": "48079a590e70df021e3b02c908a66ca2d33fb4c07f1c6e9a24fff1ed8c9b74cd"
+    },
+    "SHARED_SERVICE.json": {
+      "bytes": 1384,
+      "sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031"
+    },
+    "attempt-records.jsonl": {
+      "bytes": 41763115,
+      "sha256": "1313e94dcf550e55108f0359fa1ed5bde98eb8329b79afcce9b561cb76592399"
+    },
+    "candidate-config.json": {
+      "bytes": 464,
+      "sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8"
+    },
+    "entry.py": {
+      "bytes": 21574,
+      "sha256": "8943b1768b4ecd2de4a2750c52a861269193d5c236bb531d665e8c8de909b1ce"
+    },
+    "examples.jsonl": {
+      "bytes": 67754,
+      "sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3"
+    },
+    "frozen-artifacts.before.json": {
+      "bytes": 114567,
+      "sha256": "ea185184ae270fc3974d8d6ee64341e6222aa86ce9af439a801c48e3983b5d46"
+    },
+    "full_public.py": {
+      "bytes": 16305,
+      "sha256": "bb21847dd15914a67da7654cebc8f9d997ffb9917a42889f6e20da3d72cc3a63"
+    },
+    "launch.json": {
+      "bytes": 801,
+      "sha256": "092fc93adb6fcfc4932fdd122de5b5bd9140d09ff2b78287f53fca7bf0c1e08c"
+    },
+    "manifest.json": {
+      "bytes": 3995,
+      "sha256": "3f251a8029112c1635ab730da0b1d264b99b3a1b23d384dd20e70b975ef78b4a"
+    },
+    "preflight-result.json": {
+      "bytes": 1092,
+      "sha256": "c5e9c9f579297faadae0aad9e28bd75594cb85c55cbbb6f523e8a45afa25c740"
+    },
+    "preflight.json": {
+      "bytes": 119442,
+      "sha256": "a30cb84267f3476f3ca1af2f63d4b1f0d34926b8319b6d748e48278639834217"
+    },
+    "public-runner-manifest.json": {
+      "bytes": 1177,
+      "sha256": "7ba803cbd104f9da1dd47b0fba2585cc582df98ac71c915b9bed7deb2b78d839"
+    },
+    "questions.jsonl": {
+      "bytes": 163342,
+      "sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832"
+    },
+    "raw-input-freeze.json": {
+      "bytes": 10325,
+      "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd"
+    },
+    "readonly_worker.py": {
+      "bytes": 14986,
+      "sha256": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945"
+    },
+    "records.jsonl": {
+      "bytes": 41763115,
+      "sha256": "ad221b619b34ec20c889d293fa2f3216fc90e074180a5b4a4295656cbf9deb2f"
+    },
+    "records.run.json": {
+      "bytes": 216911,
+      "sha256": "464e631864df410673ec5248de4e98703968cb630a0d5ce8eb670513d608795a"
+    },
+    "runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "d035f09b76131d042408547ed9662706f331d96404cbd4e316f5df5f484fcfcd"
+    },
+    "runtime-before.json": {
+      "bytes": 2719,
+      "sha256": "a13605864d7d0e25f8ea9415847f73e006398a61a9a42ca1cf5cce29efb3e409"
+    },
+    "source-freeze.json": {
+      "bytes": 5645,
+      "sha256": "5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5"
+    },
+    "supervisor-launch.json": {
+      "bytes": 331,
+      "sha256": "25b09031fa7a686c5e73cc92126206b513216c6de22a183d45d920ced07be5e7"
+    },
+    "train_guard.py": {
+      "bytes": 30144,
+      "sha256": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67"
+    }
+  },
+  "identity_sha256": "f8f3c37f03264c9fd4638bd08473b5091c1220066eea58a4166169eb8fe01e16",
+  "initial_process": {
+    "pid": 60288,
+    "pgid": 60287,
+    "start_ticks": 1200281,
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "-B",
+      "-I",
+      "/marimo/goal096-v60-public-v2/tools/full_public.py",
+      "--root",
+      "/marimo/goal096-v60-native-full-gate-v3/candidate",
+      "--split",
+      "/marimo/zaic26-v6/data/public_test",
+      "--work",
+      "/marimo/goal096-v56-public14-cold-v1",
+      "--out",
+      "/marimo/goal096-v60-public-v2/run-v1",
+      "--workers",
+      "32",
+      "--server-max-num-seqs",
+      "48",
+      "--infra-retries",
+      "2"
+    ],
+    "started_utc": "2026-11-12T19:43:19.277857+00:00",
+    "supervisor_sha256": "1fe82c67c24462bfa997de34dd6c84df740486e72bc51afd2391bb5d511b8bf9",
+    "commands_sha256": "73f6bed6598e974cdcbdbba230b40db81f27df711debd113f4f442530628bf68",
+    "mode": "inference"
+  },
+  "original_native_paths_preserved": true,
+  "reference_files_opened": 0,
+  "question_prediction_reasoning_semantic_decodes": 0,
+  "score_computed": false,
+  "scoring_authorized": false,
+  "full_performance_claim": false,
+  "submission_ready": false,
+  "cross_pod_resumption_authorized": false,
+  "provenance": {
+    "helper_sha256": "ce97cfe479a6751713ee75ebf7c57c37847463aa4b309becd81ccc1f4e043275",
+    "core_sha256": "9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9",
+    "span_sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+  },
+  "limits": [
+    "This is the maximum-completed durable checkpoint among exactly seven prefixes at the pinned head, not terminal inference.",
+    "The archived live before/after source/cache/raw check is retained; the expired pod cannot be rehashed.",
+    "Question/prediction/reasoning bodies remain opaque. Exact latest journal lines and scalar identity/status fields were checked; full official semantic validation and source arithmetic were not run.",
+    "Question text spans were compared as opaque JSON string bytes and saved question_hash metadata joined to the run manifest; no fresh decoded-question digest was calculated.",
+    "No owner reference opened; no performance score or completed submission; no mixed-pod resume."
+  ]
+}

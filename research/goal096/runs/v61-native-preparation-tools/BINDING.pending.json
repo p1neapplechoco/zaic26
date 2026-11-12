@@ -1,0 +1,15 @@
+{
+  "status": "PENDING_NATIVE_FULL_GATE_NOT_EXECUTABLE",
+  "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "cache_version": 8,
+  "semantic_version": 38,
+  "model_calls": 0,
+  "source_root": null,
+  "source_freeze_path": null,
+  "source_freeze_sha256": null,
+  "archive_path": null,
+  "archive_sha256": null,
+  "full_gate_path": null,
+  "full_gate_sha256": null,
+  "config_path": null
+}

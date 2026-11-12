@@ -1,0 +1,79 @@
+{
+  "status": "PASS_PARTIAL_PRESERVED_NOT_TERMINAL_NO_SCORING",
+  "head": "2e4f25ed611c82027ade56384167d548951b21fa",
+  "completed": 403,
+  "remaining": 597,
+  "regular_members": 29,
+  "canonical_records": 403,
+  "attempts": 403,
+  "repeat_question_attempts": 0,
+  "terminal_gate_rejects_partial": true,
+  "terminal_tool_sha256": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2",
+  "partial_closure_sha256": "67559bb3de187a953ed090e26698b906f8d58dd5a82f094e95889048511c8c5f",
+  "remote_tree_closure_sha256": "285b8dc3b5a693c7609287d203950bc06777b9df6d0aff82f767ebfd5d889490",
+  "receipt_selection_sha256": "a8728725742e8d3b7664fdc1ee77e059020c8270f3cb214c416c1970eeea5c3c",
+  "members_sha256": "5edbceb2cc027d0ce1b811c70b66211eed12ffd53c91360554b84764efcd875b",
+  "files": {
+    "preserve_partial.py": {
+      "bytes": 11969,
+      "sha256": "7d5b6905c9f8f495686d4aae8a678d6186209f6112ccf69df853711d88726397"
+    },
+    "verify_downloaded.py": {
+      "bytes": 1807,
+      "sha256": "24a0c172ada6b898dd5f81ca42bf9819e971b4a67014c6698a12406ec3a5c590"
+    },
+    "verify_downloaded_v2.py": {
+      "bytes": 2200,
+      "sha256": "ce97cfe479a6751713ee75ebf7c57c37847463aa4b309becd81ccc1f4e043275"
+    },
+    "verify_remote_tree.py": {
+      "bytes": 1803,
+      "sha256": "70e742044d05ee46ab4f121d1659c5e52cf9b5669b59ac2eb7d6ffb29f7d03a7"
+    },
+    "preserve.log": {
+      "bytes": 847,
+      "sha256": "7dcbd2ebec4eaf671abdf19f73ab520338ecba90c4a6f269d06616fd0458ff26"
+    },
+    "download-metadata-helper-failure.log": {
+      "bytes": 847,
+      "sha256": "7dcbd2ebec4eaf671abdf19f73ab520338ecba90c4a6f269d06616fd0458ff26"
+    },
+    "verify-downloaded.log": {
+      "bytes": 1101,
+      "sha256": "49bd8a3637001463611eb400e10170435d6b40d5c07d6d2205b75de9c97c418c"
+    },
+    "verify-downloaded-v2.log": {
+      "bytes": 514,
+      "sha256": "14afe45b85f3b40319b69d10b9df1bcc9a3de36cb7c94db7b827e4d6124dfbdd"
+    },
+    "remote-tree.log": {
+      "bytes": 80,
+      "sha256": "04562c9f6b80d189d268f43f3b65e2a0f18b5678f234518ab242058d56ec0995"
+    }
+  },
+  "failed_local_helper_boundaries": [
+    {
+      "stage": "initial revision lookup",
+      "effect": "Root text accidentally joined40hex head with timestamp20;42hex lookup returned404 before any data download.",
+      "preserved": "revision-1"
+    },
+    {
+      "stage": "first metadata-only continuation",
+      "effect": "Missing pure guard.digest object stopped before journal parser.",
+      "preserved": "download-metadata-helper-failure.log"
+    },
+    {
+      "stage": "first local continuation",
+      "effect": "Cutoff missed scalar history assignment;403 record objects mechanically JSON-parsed before missing strict_records stopped execution. No question/answer/reasoning was semantically inspected and no references/scoring occurred.",
+      "preserved": "verify-downloaded.log"
+    }
+  ],
+  "final_verifier_returncode": 0,
+  "final_verifier_scope": "metadata-only and opaque byte spans; full record semantics omitted",
+  "owner_reference_opened": false,
+  "score_computed": false,
+  "actual_native_returncode": null,
+  "terminal": false,
+  "full_performance_claim": false,
+  "cross_pod_resume_authorized": false
+}

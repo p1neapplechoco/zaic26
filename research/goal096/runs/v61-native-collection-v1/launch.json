@@ -1,0 +1,25 @@
+{
+  "pid": 1897716,
+  "pgid": 1897716,
+  "start_ticks": 35431891,
+  "argv": [
+    "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--collect-only",
+    "-c",
+    "pytest.ini",
+    "--rootdir",
+    ".",
+    "-p",
+    "capture_cases"
+  ],
+  "cwd": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v61-delivery-catalog-identity",
+  "started_utc": "2026-11-12T20:02:43.798436+00:00",
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_expectations_sha256": "775749a7ed71ca50353be8900068fd51003fdd89ff8adde4985d102d009710e2",
+  "capture_helper_sha256": "3c8c94e5fa6374dd4109445281fd4e284919204e1f8b438902610569be472cb7",
+  "collect_only": true
+}

@@ -1,0 +1,33 @@
+{
+  "status": "PASS_LOCAL_SEALED_V61_SOURCE_CAPSULE_NOT_NATIVE_FULL_GATE",
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "archive_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "archive_bytes": 1140322,
+  "regular_unique_safe_members": 308,
+  "manifest_entries_verified": 307,
+  "candidate_payload_files": 301,
+  "all_original232_paths_retained": true,
+  "original_nonSRC_payload_bytes_unchanged": true,
+  "all_parent300_paths_retained": true,
+  "parent_nonSRC_payload_bytes_unchanged": true,
+  "changed_source_files_from_V60": [
+    "src/plan/delivery_quantity.py",
+    "src/plan/semantic.py"
+  ],
+  "source59_commit_pins_verified": true,
+  "support_files_unchanged": 63,
+  "fixed_fixture_file_pins": 14,
+  "selected_collection_IDs": 4190,
+  "all_parent4167_IDs_preserved": true,
+  "all_baseline4010_IDs_preserved": true,
+  "inherited_day_IDs": 49,
+  "additional_IDs": 23,
+  "parent13_skip_IDs_present_not_executed": true,
+  "full_worker_byte_identical_b045": true,
+  "historical_V60_helper_and_capsule_hashes_unchanged": true,
+  "planned_native_root": "/marimo/goal096-v61-native-full-gate-v1",
+  "native_deployment_full_suite_model_or_source_evaluation_calls": 0,
+  "gate_status": "NOT_RUN_WAIT_V60_BENCHMARK_TERMINAL_AND_ROOT_REVIEW",
+  "validator_sha256": "173e6b0f1c201370efb3f82957ba75e6f116727a22a7980f67d3331d3baa4387"
+}

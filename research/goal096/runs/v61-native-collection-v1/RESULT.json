@@ -1,0 +1,15 @@
+{
+  "returncode": 0,
+  "commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_before_after_unchanged": true,
+  "model_or_test_body_executions": 0,
+  "launch_sha256": "1ce667c956532bd7c5b3e45658ab5232e6469f0da985de5734e140050a29ca0a",
+  "log_sha256": "5deeccacc445cf9409140fe1105bb0c827ea36f6edba75714b82c8dd0b739acb",
+  "selected_cases": 4190,
+  "new_cases_from_V60": 23,
+  "parent4167_IDs_retained": true,
+  "baseline4010_IDs_retained": true,
+  "inherited49_day_cases": true,
+  "parent13_skip_IDs_present_not_executed": true,
+  "collection_sha256": "761ccbbad146665f8cb5c53b55d32cb95ce680815788eccd6720d513211edab0"
+}

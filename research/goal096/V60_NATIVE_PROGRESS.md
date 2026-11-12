@@ -1,3 +1,5 @@
+Current runtime status: **HTTP410;403 completed cases privately preserved,597 unfinished,no new full-public score.** See [interruption record](V60_INTERRUPTION.md). Earlier running observations below remain historical.
+
 # V60 source and native gate progress
 
 V60 (`74bc840`) passes the fresh native gate: **4,154 passed,13 unchanged skips,1 deselected; exact4,167 selected IDs**. Actual pytest child1398/start984152 returned0. All300 source/test/support files and14 fixture files stayed unchanged; the59-file source freeze is `5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5`. [Independent closure](runs/v60-native-full-packet-v3/B_FULL_CLOSURE.json) binds the actual process, archived receipts and exact case/skip parity.
