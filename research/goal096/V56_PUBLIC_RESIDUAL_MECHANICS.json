@@ -1,0 +1,214 @@
+{
+  "status": "post_terminal_offline_mechanical_diagnostic",
+  "inputs": {
+    "V56_labels": "2dc3096591447d66f048bd979566933ee2aa79140b7301d78019666772d00e66",
+    "V45_scored": "7a17eb27fafe4a8a71374e162420d7eb0386c6a7c701327434389c456415de59",
+    "V56_records": "68eba156750232a93d800405ea12ff37d9a1494ff0370a8c982fad12ac98004b",
+    "V45_records": "68157301fd4aeec9eeb808a3830040339fbfd0396dc79acdfbef647d8b7db912"
+  },
+  "groups": {
+    "V45": {
+      "-1": {
+        "n": 17,
+        "statuses": {
+          "agree": 16,
+          "source_plan": 1
+        },
+        "initial_cutoffs_questions": 2,
+        "initial_cutoffs_attempts_or_samples": 3,
+        "any_cutoffs_questions": 2,
+        "any_cutoffs_attempts_or_samples": 4,
+        "final_cutoff_samples_questions": 0,
+        "final_cutoff_samples_attempts_or_samples": 0,
+        "final_unsupported_samples_questions": 0,
+        "final_unsupported_samples_attempts_or_samples": 0,
+        "errors": {
+          "the reply was cut off at the token limit; return one complete bare JSON object": 4,
+          "age_buckets needs 1..32 strictly increasing nonnegative integer edges starting at 0": 1
+        }
+      },
+      "0": {
+        "n": 35,
+        "statuses": {
+          "all_failed": 26,
+          "no_agreement": 9
+        },
+        "initial_cutoffs_questions": 9,
+        "initial_cutoffs_attempts_or_samples": 14,
+        "any_cutoffs_questions": 15,
+        "any_cutoffs_attempts_or_samples": 46,
+        "final_cutoff_samples_questions": 12,
+        "final_cutoff_samples_attempts_or_samples": 17,
+        "final_unsupported_samples_questions": 22,
+        "final_unsupported_samples_attempts_or_samples": 38,
+        "errors": {
+          "intent contradiction": 12,
+          "compare pct_vs needs scalar values": 1,
+          "shop does not record shift": 4,
+          "the reply was cut off at the token limit; return one complete bare JSON object": 46,
+          "executor unanswerable needs original-question source absence proof": 4,
+          "quantitative plan does not consume the original qualitative rating requirement": 10,
+          "source fact not proven absent": 6,
+          "qty args.unit target conversion is unproven": 3,
+          "scope contradiction": 5,
+          "price selector needs date or target_price, not both": 2,
+          "item not found": 14,
+          "share per group needs denom_where; compare.share is a within-group measure ratio requiring nonempty denominator filters; for the percentage of groups meeting having, omit compare and use type=percent with pick.output=share": 1,
+          "per_day with by is not supported": 1,
+          "stock base unit needs a recorded, consistent factor of 1 for every selected item": 1,
+          "status must be one of ['cancelled', 'completed', 'returned', 'shipping']": 1
+        }
+      },
+      "1": {
+        "n": 948,
+        "statuses": {
+          "source_verified": 19,
+          "agree": 884,
+          "source_plan": 45
+        },
+        "initial_cutoffs_questions": 14,
+        "initial_cutoffs_attempts_or_samples": 16,
+        "any_cutoffs_questions": 28,
+        "any_cutoffs_attempts_or_samples": 42,
+        "final_cutoff_samples_questions": 5,
+        "final_cutoff_samples_attempts_or_samples": 5,
+        "final_unsupported_samples_questions": 3,
+        "final_unsupported_samples_attempts_or_samples": 3,
+        "errors": {
+          "period from needs a valid ISO date": 17,
+          "the reply was cut off at the token limit; return one complete bare JSON object": 42,
+          "price selector needs date or target_price, not both": 6,
+          "executor unanswerable needs original-question source absence proof": 8,
+          "intent contradiction": 22,
+          "item not found": 7,
+          "scope contradiction": 5,
+          "shift must be morning or afternoon": 9,
+          "shop does not record payment_method": 4,
+          "answer does not fit type string": 4,
+          "no item has base unit 'chi\u1ebfc'": 4,
+          "per_day with by is not supported": 7,
+          "lot return timing unavailable for historical replay": 1,
+          "diff.other needs common unit and item scope": 5,
+          "period required": 3,
+          "qty args.unit target conversion is unproven": 2,
+          "age_buckets needs by debt_age_bucket": 1,
+          "no item has base unit 'c\u00e1i'": 4,
+          "customer_pays unsupported filters/grouping": 1
+        }
+      }
+    },
+    "V56": {
+      "-1": {
+        "n": 17,
+        "statuses": {
+          "agree": 16,
+          "source_plan": 1
+        },
+        "initial_cutoffs_questions": 2,
+        "initial_cutoffs_attempts_or_samples": 2,
+        "any_cutoffs_questions": 2,
+        "any_cutoffs_attempts_or_samples": 3,
+        "final_cutoff_samples_questions": 0,
+        "final_cutoff_samples_attempts_or_samples": 0,
+        "final_unsupported_samples_questions": 0,
+        "final_unsupported_samples_attempts_or_samples": 0,
+        "errors": {
+          "the reply was cut off at the token limit; return one complete bare JSON object": 3,
+          "pick share needs having": 1,
+          "per_day with by is not supported": 1,
+          "status must be one of ['cancelled', 'completed', 'returned', 'shipping']": 2
+        }
+      },
+      "0": {
+        "n": 40,
+        "statuses": {
+          "all_failed": 32,
+          "no_agreement": 8
+        },
+        "initial_cutoffs_questions": 9,
+        "initial_cutoffs_attempts_or_samples": 15,
+        "any_cutoffs_questions": 18,
+        "any_cutoffs_attempts_or_samples": 57,
+        "final_cutoff_samples_questions": 12,
+        "final_cutoff_samples_attempts_or_samples": 18,
+        "final_unsupported_samples_questions": 23,
+        "final_unsupported_samples_attempts_or_samples": 43,
+        "errors": {
+          "intent contradiction": 18,
+          "the reply was cut off at the token limit; return one complete bare JSON object": 57,
+          "price selector needs date or target_price, not both": 8,
+          "shop does not record shift": 3,
+          "answer does not fit type string": 6,
+          "quantitative plan does not consume the original source requirement": 8,
+          "qty args.unit target conversion is unproven": 5,
+          "item not found": 14,
+          "executor unanswerable needs original-question source absence proof": 6,
+          "scope contradiction": 3,
+          "shop does not record payment_method": 3,
+          "period required": 1,
+          "rx needs boolean values": 1,
+          "source fact not proven absent": 9,
+          "age_buckets needs by debt_age_bucket": 1,
+          "per_day with by is not supported": 1
+        }
+      },
+      "1": {
+        "n": 943,
+        "statuses": {
+          "source_verified": 18,
+          "agree": 880,
+          "source_plan": 45
+        },
+        "initial_cutoffs_questions": 20,
+        "initial_cutoffs_attempts_or_samples": 24,
+        "any_cutoffs_questions": 24,
+        "any_cutoffs_attempts_or_samples": 46,
+        "final_cutoff_samples_questions": 9,
+        "final_cutoff_samples_attempts_or_samples": 9,
+        "final_unsupported_samples_questions": 4,
+        "final_unsupported_samples_attempts_or_samples": 4,
+        "errors": {
+          "intent contradiction": 13,
+          "period from needs a valid ISO date": 21,
+          "the reply was cut off at the token limit; return one complete bare JSON object": 46,
+          "price selector needs date or target_price, not both": 6,
+          "period required": 2,
+          "item not found": 8,
+          "shift must be morning or afternoon": 7,
+          "shop does not record payment_method": 1,
+          "no item has base unit 'chi\u1ebfc'": 2,
+          "scope contradiction": 2,
+          "executor unanswerable needs original-question source absence proof": 4,
+          "diff.other needs common unit and item scope": 6,
+          "status must be one of ['cancelled', 'completed', 'returned', 'shipping']": 2,
+          "no item has base unit 'c\u00e1i'": 5,
+          "per_day with by is not supported": 2,
+          "period until has no previous": 1,
+          "no item has base unit '\u0110V'": 1,
+          "qty args.unit target conversion is unproven": 1,
+          "customer_pays unsupported filters/grouping": 3
+        }
+      }
+    }
+  },
+  "paired_label_transitions": {
+    "1->1": 939,
+    "-1->0": 3,
+    "0->0": 30,
+    "-1->-1": 12,
+    "1->0": 7,
+    "1->-1": 2,
+    "0->-1": 3,
+    "0->1": 2,
+    "-1->1": 2
+  },
+  "limits": [
+    "cutoff association does not establish causality or recoverability",
+    "generation/source/cache changes confound pairwise attribution"
+  ],
+  "model_SQL_or_source_execution": 0,
+  "reference_answer_values_in_output": false,
+  "question_bodies_in_output": false,
+  "full_body_free_diagnostic_sha256": "b5587f849723fc3e97acd4717e1128440585ddc3b21912be824c4b6830618298",
+  "independent_review_sha256": "accbc7eddc65ff48a7b969da1c6942c9f0c5a22c501d422432538d754efa9fd9"
+}

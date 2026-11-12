@@ -1,0 +1,56 @@
+{
+  "status": "PASS_source_only_courtesy_coverage_no_contract_changes",
+  "feature_commit": "4d297453903139240207e7a7618a82364ba563f5",
+  "parent_source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "parent_full_gate_sha256": "92d2ffabeb6317d0f13691e4bec666a0d7937717f8dfa0a776030b3e042be5a0",
+  "patch_full_gate_applies": false,
+  "inference_eligible": false,
+  "datasets": {
+    "DEV24": 24,
+    "PUBLIC1000": 1000
+  },
+  "comparison": {
+    "status": "body_free_source_coverage_comparison",
+    "changed_contracts": 0,
+    "changed_fields": {},
+    "changed_contracts_by_dataset": {},
+    "changed": [],
+    "question_answer_evidence_bodies": false
+  },
+  "outputs": [
+    {
+      "source": "V56",
+      "bytes": 4437810,
+      "sha256": "199df6e5f2ec762c0c26cb4ed3ff47e93419d15370ae13cd926248ba658505c3",
+      "protected_snapshot": {
+        "before_sha256": "a71029e2b78f8d9cbbc9476c1eccbca39ebefe73534abcf0fb8ab7d91d4151cb",
+        "after_sha256": "a71029e2b78f8d9cbbc9476c1eccbca39ebefe73534abcf0fb8ab7d91d4151cb",
+        "checked_files": 738,
+        "unchanged": true
+      },
+      "blocked_API_attempts": [],
+      "models_answers_scores_references": 0
+    },
+    {
+      "source": "COURTESY",
+      "bytes": 4498991,
+      "sha256": "02fe7495968cd70429ab9dd42c97128109721eb457cb8ba94f1ff15897cbdbbc",
+      "protected_snapshot": {
+        "before_sha256": "a71029e2b78f8d9cbbc9476c1eccbca39ebefe73534abcf0fb8ab7d91d4151cb",
+        "after_sha256": "a71029e2b78f8d9cbbc9476c1eccbca39ebefe73534abcf0fb8ab7d91d4151cb",
+        "checked_files": 738,
+        "unchanged": true
+      },
+      "blocked_API_attempts": [],
+      "models_answers_scores_references": 0
+    }
+  ],
+  "actual_archive": {
+    "bytes": 364017,
+    "sha256": "b50bab37a84f926ed999c55ae2d4071cd148b8d72df1491ed9e3c2b562d94788",
+    "members": 12,
+    "native_path": "/marimo/goal096-v57-courtesy-coverage/actual-source-coverage.tar.gz"
+  },
+  "accuracy_measured": false,
+  "decision": "Keep feature isolated; zero observed contract activation does not justify full benchmark or promotion."
+}

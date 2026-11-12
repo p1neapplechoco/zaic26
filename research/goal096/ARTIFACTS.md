@@ -1,5 +1,25 @@
 # Essential experiment artifacts
 
+Current checkpoint (2026-11-12): **V45 remains selected**, with public PA
+**0.931** and full TRAIN PA **0.954** (DEV1,897:0.954138;
+HOLDOUT1,103:0.953762). The latest completed candidate, V56, scored
+**0.926** on all1,000 public questions:943 correct,17 wrong,40 abstentions.
+It is rejected; the0.96 goal remains unmet. See
+[V56_PUBLIC_RESULT.json](V56_PUBLIC_RESULT.json),
+[V56_PUBLIC_VERIFICATION.json](V56_PUBLIC_VERIFICATION.json) and
+[STATE.json](STATE.json) for the current measured state.
+
+The full V56 terminal trace is preserved in private HF revision
+`33efbd9dc74df531993b36fbeedf0ab29ce671b6`; scored essentials are in
+`c37051183c037c3b8fbba9fc97832b4418c3cf98`. Exact paths, sizes and
+fresh-download SHA256 checks are recorded in
+[HF_V56_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json](HF_V56_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json)
+and [HF_V56_PUBLIC_SCORED_UPLOAD_RECEIPT.json](HF_V56_PUBLIC_SCORED_UPLOAD_RECEIPT.json).
+The native source/cache recovery bundle has its own
+[receipt](HF_V56_NATIVE_CACHE_UPLOAD_RECEIPT.json). No public evaluation
+answers enter retrieval or training. The entries below retain earlier checkpoint
+history; running/unmeasured statements there describe those earlier times.
+
 The selected measured baseline remains V45, public PA **0.931**. V46 is independently
 verified at **0.921** and is not selected. V48 is independently verified at **0.925** and is not selected. See `STATE.json` and the versioned verification files.
 

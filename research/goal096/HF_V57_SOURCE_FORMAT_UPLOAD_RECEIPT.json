@@ -1,0 +1,55 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "e5ffe14a8d3fae6aee81f0c00912f3d5dee666b4",
+  "prefix": "experiments/goal096/2026-11-12/v57-zero-coverage-format-369594b56c9c",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e5ffe14a8d3fae6aee81f0c00912f3d5dee666b4/experiments/goal096/2026-11-12/v57-zero-coverage-format-369594b56c9c",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/e5ffe14a8d3fae6aee81f0c00912f3d5dee666b4",
+  "files": {
+    "actual-courtesy-coverage.tar.gz": {
+      "bytes": 364017,
+      "sha256": "b50bab37a84f926ed999c55ae2d4071cd148b8d72df1491ed9e3c2b562d94788"
+    },
+    "actual-fictional-format.tar.gz": {
+      "bytes": 6294,
+      "sha256": "cd657eff833b30cfcdb4cbe9a6c73829f46ff18c5cf0b6d4c492186377a4fd7d"
+    },
+    "courtesy-coverage-tools.tar.gz": {
+      "bytes": 47776,
+      "sha256": "6ac639de38c9435ceed2fa1f8dc33937c9f9916a578a31f8386bcedabca6258b"
+    },
+    "courtesy-source.tar.gz": {
+      "bytes": 285482,
+      "sha256": "0d337bb1fd9d06fd4430c484c401a3a00ba1daca8910a00403ba240d741fe531"
+    },
+    "reviewed-source-format-essentials.tar.gz": {
+      "bytes": 76124,
+      "sha256": "85cfab4ed5016a0ba74bf5db15b2353a0a77e7a409c832926e169b7cf9ed727b"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 784,
+      "sha256": "369594b56c9c4a37967a5ae5a5944f92eda896e5befb038cb93d89e189f10021"
+    }
+  },
+  "file_count": 6,
+  "bytes": 780477,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V57_source_only_zero_activation_V45_public0p931_selected",
+  "verified_results": {
+    "source_only_questions": 1024,
+    "changed_contracts": 0,
+    "fictional_format_requests": 2,
+    "format_actual_returncode": 0,
+    "selected_best": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "new_training_targets": 0,
+    "optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T10:16:11.464797+00:00"
+}

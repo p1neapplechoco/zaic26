@@ -13,7 +13,7 @@
   "next_evaluation": "Review isolated delivery/courtesy fixes and run source-only contract coverage before any further benchmark. Recover clean DEV prompts and exact teacher-output format before supervised training; no public/reference-derived targets.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V56_full_public0p926_rejected_V45_0p931_best_goal0p96_unmet",
-  "updated_utc": "2026-11-12T09:35:07.766518+00:00",
+  "updated_utc": "2026-11-12T10:18:14.690002+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V56",
     "run_id": "063aa9004594788d30c4314a74f4619d6b9656dbe77fc8dbbcd48517037accd3",
@@ -1255,7 +1255,7 @@
         "unchanged_initial_plans": 34,
         "six_corrected_historical_cases_observed_source_interventions": 0,
         "causal_improvement_claim": false,
-        "limits": "workers32→4 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
+        "limits": "workers32\u21924 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
       }
     },
     "new_public_PA_measured": false,
@@ -1800,5 +1800,33 @@
     "independent_verification": "research/goal096/V56_PUBLIC_VERIFICATION.json",
     "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
     "leaderboard_upload_performed": false
+  },
+  "V57_courtesy_source_only": {
+    "verification": "research/goal096/V57_COURTESY_ACTUAL_COVERAGE.json",
+    "feature_commit": "4d297453903139240207e7a7618a82364ba563f5",
+    "actual_questions": 1024,
+    "changed_contracts": 0,
+    "accuracy_measured": false,
+    "selected": false,
+    "inference_eligible": false
+  },
+  "teacher_format_runtime": {
+    "verification": "research/goal096/TEACHER_FORMAT_RUNTIME_VERIFICATION.json",
+    "fictional_requests": 2,
+    "actual_child_returncode": 0,
+    "returned_token_arrays_match_usage": true,
+    "terminal_token_id": 106,
+    "terminal_token": "<turn|>",
+    "new_training_targets": 0,
+    "optimizer_updates": 0,
+    "training_readiness_established": false
+  },
+  "hf_source_format_checkpoint": {
+    "revision": "e5ffe14a8d3fae6aee81f0c00912f3d5dee666b4",
+    "prefix": "experiments/goal096/2026-11-12/v57-zero-coverage-format-369594b56c9c",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/e5ffe14a8d3fae6aee81f0c00912f3d5dee666b4/experiments/goal096/2026-11-12/v57-zero-coverage-format-369594b56c9c",
+    "file_count": 6,
+    "bytes": 780477,
+    "completed_utc": "2026-11-12T10:16:11.464797+00:00"
   }
 }

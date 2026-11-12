@@ -1,0 +1,95 @@
+{
+  "status": "PASS_two_fictional_runtime_token_capture_cases",
+  "created_utc": "2026-11-12T10:14:51.040274+00:00",
+  "script_sha256": "1dbdd1032fd01a97e42498b175e6f8619faa137f9d85f52a89925ba423a82d16",
+  "child": {
+    "pid": 18031,
+    "pgid": 18030,
+    "start_ticks": 3123558,
+    "returncode": 0
+  },
+  "unchanged_service": {
+    "pid": 3089,
+    "pgid": 3089,
+    "start_ticks": 212167,
+    "receipt_sha256": "2833b7b5b07defbe0600d5f911eab7178264249ec01d20cfe613f511a4afdbd0",
+    "cmdline_sha256": "17d2a2b8a7b5bf3e673b195d4b8b421b40af37fe462bd8dab121e0bb82ed7054"
+  },
+  "actual_archive_sha256": "cd657eff833b30cfcdb4cbe9a6c73829f46ff18c5cf0b6d4c492186377a4fd7d",
+  "mapping": {
+    "status": "pinned_cached_text_token_ID_mapping_only",
+    "metadata_manifest_sha256": "cc70861733165aa1b208d001a1b627fa20f82aab35f20593702c009641718167",
+    "files": {
+      "tokenizer.json": {
+        "sha256": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+        "bytes": 32157161,
+        "added_token_mapping": {
+          "<eos>": 1,
+          "<|channel>": 100,
+          "<channel|>": 101,
+          "<|turn>": 105,
+          "<turn|>": 106
+        }
+      },
+      "tokenizer_config.json": {
+        "sha256": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9",
+        "bytes": 3089,
+        "delimiter_names": {
+          "eoc_token": "<channel|>",
+          "eos_token": "<eos>",
+          "eot_token": "<turn|>",
+          "soc_token": "<|channel>",
+          "sot_token": "<|turn>"
+        }
+      },
+      "generation_config.json": {
+        "sha256": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e",
+        "bytes": 260,
+        "terminal_config": {
+          "bos_token_id": 2,
+          "eos_token_id": [
+            1,
+            106,
+            50
+          ],
+          "pad_token_id": 0
+        }
+      }
+    },
+    "ML_tokenizer_model_or_HTTP_calls": 0
+  },
+  "cases": [
+    {
+      "thinking": false,
+      "prompt_tokens": 26,
+      "completion_tokens": 8,
+      "finish_reason": "stop",
+      "terminal_token_id": 106,
+      "terminal_token": "<turn|>",
+      "reasoning_tokens": 0,
+      "generation_contains_thought_channel": false,
+      "arrays_match_reported_usage": true,
+      "content_matches_fictional_JSON": true
+    },
+    {
+      "thinking": true,
+      "prompt_tokens": 29,
+      "completion_tokens": 62,
+      "finish_reason": "stop",
+      "terminal_token_id": 106,
+      "terminal_token": "<turn|>",
+      "reasoning_tokens": 52,
+      "generation_contains_thought_channel": true,
+      "arrays_match_reported_usage": true,
+      "content_matches_fictional_JSON": true
+    }
+  ],
+  "new_business_QA_rows": 0,
+  "optimizer_updates": 0,
+  "accuracy_claim": false,
+  "limits": [
+    "Two short fictional nonstream requests only; long planner schemas/repairs/streaming untested",
+    "Returned token counts and pinned delimiter IDs verified; engine-wide token completeness not established",
+    "Semantic certification, clean complete prompts and explicit loss masks still required before teacher export"
+  ]
+}
