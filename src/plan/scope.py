@@ -6,6 +6,7 @@ from src.evaluator import normalize_string
 from src.plan.intent import PAYMENT_PAIR_METHODS, _period_identity, counter_revenue_share_month, plan_operation, walk_plans
 from src.plan.schema import PlanError
 from src.plan.semantic import fold
+from src.plan.entity_spans import entity_span_allowed
 
 
 def _text(value, *, accents=False):
@@ -33,6 +34,7 @@ def _matches(question, field, names):
     for (label,key),variants in labels.items():
         for m in re.finditer(r'(?<!\w)'+re.escape(label)+r'(?!\w)',text):
             if any(start<=m.start() and m.end()<=end for start,end in idioms):continue
+            if not entity_span_allowed(question,m.start(),m.end(),field=field,normalized=text):continue
             words=spelling[m.start():m.end()].split()
             if any(len(v)!=len(words) for v in variants):continue
             for i,word in enumerate(words):
@@ -226,8 +228,9 @@ def check_scope(plan, question, names, *, previous=None, deterministic_intent=No
     parts=[text[:cue.start()],text[cue.end():]] if cue else [text]
     if (plan.get('compare') or {}).get('kind')=='share' and len(parts)==2 and re.search(r'\btong\b',_text(parts[1])):
         for field in {'job','table','item'}:
-            expected=_mentions(parts[0],field,names)-_included(parts[0],field,names)
-            if not expected or _mentions(parts[1],field,names):continue
+            matches = _matches(question,field,names)
+            expected={key for start,end,key in matches if end<=cue.start()}-_included(question,field,names)
+            if not expected or any(start>=cue.end() for start,end,key in matches):continue
             root_ids={key for f,value,path in current if f==field and path.startswith('$.where[')
                       for key in _identities(field,value,names)}
             if not expected <= root_ids:

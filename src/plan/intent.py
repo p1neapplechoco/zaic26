@@ -10,6 +10,7 @@ from copy import deepcopy
 from src.plan import periods, schema
 from src.plan.semantic import fold
 from src.normalizer.vn_text import strip_accents
+from src.plan.entity_spans import entity_span_allowed
 
 FIELDS = ("measure", "entities", "period", "unit", "grouping", "operation", "output", "predicates", "comparison")
 ENTITY_ROLES = {"item", "item_group", "customer", "customer_group", "staff", "supplier", "channel", "table", "payment_method"}
@@ -1647,7 +1648,10 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
                 continue
             if role == "channel" and counter_aliases and fold(label) in counter_aliases and counter_month is None:
                 continue
-            for match in re.finditer(r"(?<!\w)" + re.escape(label) + r"(?!\w)", question, re.IGNORECASE):
+            edge = r"\d" if label.isdecimal() else r"\w"
+            for match in re.finditer(r"(?<!" + edge + r")" + re.escape(label) + r"(?!" + edge + r")", question, re.IGNORECASE):
+                if not entity_span_allowed(question, match.start(), match.end(), field=role):
+                    continue
                 entry = mentioned.setdefault((match.start(), match.end()), {"roles": set(), "keys": set()})
                 entry["roles"].add(role)
                 entry["keys"].add((role, key))
