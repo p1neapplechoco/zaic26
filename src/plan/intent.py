@@ -89,6 +89,8 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
                **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {})}
+    if deterministic["fields"]["output"].get("required_grouping") == "day":
+        trusted.setdefault("output", deterministic["fields"]["output"])
     if ordered_proof:
         result["ordered_clauses"], ordered_fields = ordered_proof
         trusted.update(ordered_fields)
@@ -150,6 +152,7 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         result["fields"][field] = deepcopy(entry)
         # Argument requirements are independent question facts, never imported annotations.
         result["fields"][field].pop("required_args", None)
+        result["fields"][field].pop("required_grouping", None)
         result["fields"][field].pop("exact", None)
         result["fields"][field].pop("sold_device_scope", None)
         result["fields"][field].pop("debt_snapshot_cutoff", None)
@@ -451,6 +454,11 @@ def _counted_group_output(question, text, profile, names, period_entry):
     if any(match.start() < q.end() and q.start() < match.end()
            for q in re.finditer(r'"[^"\n]*"|“[^”\n]*”|\'[^\'\n]*\'', question) for match in proof):
         return None
+    return _counted_group_source(question, text, profile, names, role, measure, raw_roles, proof)
+
+
+def _counted_group_source(question, text, profile, names, role, measure, raw_roles, proof):
+    """Existing complete source inventory and literal-identity proof, shared by root counts."""
     from src.plan.names import RAW
     from src.plan.semantic import _cn
     if names is None or not isinstance(getattr(names, "pairs", None), dict) \
@@ -492,6 +500,33 @@ def _counted_group_output(question, text, profile, names, period_entry):
                     for i, binding in sources for identity in binding["source_identities"]]
     return role, proof, source_proof
 
+
+
+def _root_calendar_day_count(question, text, profile, names, period_entry):
+    """Own a single root cardinal request; only its result grain is established."""
+    if len(question) != len(text) or period_entry.get("state") != "known" \
+            or period_entry.get("value", {}).get("kind") != "month":
+        return None
+    evidence = [e for e in period_entry.get("evidence", []) if e.get("source") == "question"]
+    if len(evidence) != 1:
+        return None
+    period = evidence[0]
+    # Reuse independently resolved temporal syntax and the existing sale predicate
+    # vocabulary; no arbitrary prefix, subordinate text or trailing residue is erased.
+    temporal = re.escape(text[period["start"]:period["end"]])
+    frame = re.fullmatch(
+        r"\s*co\s+(?:bao nhieu|may)\s+ngay\s+trong\s+" + temporal
+        + r"\s+(?:cua hang|tiem|shop)\s+ban(?: ra)?(?: duoc| dc)?\s+"
+          r"(?:tu|tren|hon|it nhat|lon hon)\s*([0-9]+(?:[.,][0-9]+)*)"
+          r"\s*(?:dong|vnd|d)(?:\s+tro len)?\s*[?.!]?\s*", text)
+    if not frame or not any(c in "123456789" for c in frame[1]):
+        return None
+    proof = _counted_group_source(question, text, profile, names, "day", "revenue", {"ordered_at"}, [frame])
+    if not proof:
+        return None
+    return {"state": "known", "value": {"type": "number", "output": "count"}, "required_grouping": "day",
+            "evidence": [{"source": "question", "start": frame.start(), "end": frame.end(),
+                          "text": question[frame.start():frame.end()]}] + proof[2]}
 
 
 def _question_semantics(question, profile=None, *, names=None):
@@ -673,6 +708,10 @@ def _question_semantics(question, profile=None, *, names=None):
                 if grouping["state"] == "unknown":
                     set_field("grouping", role, proof)
                     result["fields"]["grouping"]["evidence"].extend(source_proof)
+    if result["fields"]["output"]["state"] == "unknown":
+        root_count = _root_calendar_day_count(question, text, profile or {}, names, result["fields"]["period"])
+        if root_count:
+            result["fields"]["output"] = root_count
     return result
 
 
@@ -2124,6 +2163,8 @@ def check_intent(plan, contract, *, as_of=None, calendar=None):
                         matches = matches and set(arguments) == {argument}
             else:
                 matches = all(actual.get(k) == v for k, v in expected.items()) if field == "output" else actual == expected
+            if field == "output" and entry.get("required_grouping"):
+                matches = matches and leaf.get("by") == entry["required_grouping"]
             if field == "unit" and entry.get("unfiltered") and leaf.get("where"):
                 matches = False
             finding = {"field": field, "state": "match" if matches else "contradiction"}
