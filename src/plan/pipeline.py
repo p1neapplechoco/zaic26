@@ -24,7 +24,7 @@ from src.plan.rules import approved_ranking_criteria, enabled_comparisons, enabl
 from src.plan.schema import validate
 from src.plan.semantic import Semantic, load_semantic
 from src.plan.vote import decide
-from src.plan.source_facts import FACTS, RATING_FACTS, requested_source_facts, verify_source_fact
+from src.plan.source_facts import FACTS, RATING_FACTS, REASON_FACTS, requested_source_facts, verify_source_fact
 from src.plan.scope import check_scope
 
 REPAIRABLE = (ValueError, TypeError, KeyError, IndexError, ExecError)
@@ -297,19 +297,21 @@ class PlanPipeline:
                         raise ValueError('scope contradiction: '+json.dumps(scope,ensure_ascii=False))
                 if cfg.source_fact_checks:
                     certificates = self._source_preflight(q)
-                    required = [c for c in certificates if c.get("fact") in RATING_FACTS
+                    required = [c for c in certificates if c.get("fact") in RATING_FACTS | REASON_FACTS
                                 and c.get("question_matches") is True]
                     operations = [{"path": path, "measure": leaf["measure"]}
                                   for path, leaf in walk_plans(plan) if "measure" in leaf]
-                    # Current typed operations have no rating dependency. A raw
-                    # rating field cannot make an unrelated quantitative plan use it.
+                    # Raw presence cannot make a quantitative proxy consume a
+                    # required rating or reason that the query language cannot select.
                     if required and operations:
                         failure_stage = "source"
                         rec["source_fact_certificates"].extend(c for c in required if c not in rec["source_fact_certificates"])
                         finding = {"required_facts": sorted({c["fact"] for c in required}),
-                                   "selected_operations": operations, "decision": "missing_rating_dependency"}
+                                   "selected_operations": operations, "decision": (
+                                       "missing_rating_dependency" if all(c["fact"] in RATING_FACTS for c in required)
+                                       else "missing_reason_dependency")}
                         telemetry["source_requirement_findings"] = [finding]
-                        raise ExecError("quantitative plan does not consume the original qualitative rating requirement: "
+                        raise ExecError("quantitative plan does not consume the original source requirement: "
                                         + json.dumps(finding, ensure_ascii=False))
                 failure_stage = "execute"
                 try:
