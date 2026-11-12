@@ -95,7 +95,7 @@ def test_named_tet_baseline_is_neither_adjacent_days_nor_gregorian_year_shift(so
     'Giải thích "' + QUESTION + '".',
     QUESTION.rstrip("?") + " và số đơn tháng này?",
     "Doanh thu Tết so với Tết năm trước thay đổi bao nhiêu phần trăm?",
-    "check giumf " + QUESTION,
+    "Ghi chú " + QUESTION,
 ])
 def test_unclosed_negated_or_undeclared_wording_does_not_establish_tet_pair(source, validated, question):
     assert evidence(source, question, validated=validated)["fields"]["period"]["state"] == "unknown"

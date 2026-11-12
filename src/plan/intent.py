@@ -9,7 +9,7 @@ from copy import deepcopy
 
 from src.plan import periods, schema
 from src.plan.semantic import fold
-from src.normalizer.vn_text import strip_accents
+from src.normalizer.vn_text import nfc, strip_accents, telex_decode
 from src.plan.entity_spans import entity_span_allowed
 
 FIELDS = ("measure", "entities", "period", "unit", "grouping", "operation", "output", "predicates", "comparison")
@@ -85,6 +85,9 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     debt_proof = _debt_snapshot_count_evidence(question, names, profile or {}, as_of) if isinstance(question, str) else None
     shift_proof = _shift_comparison_evidence(question, names, profile or {}, deterministic, shift_policy)
     tet_proof = _tet_comparison_evidence(question, names, profile or {}, as_of, calendar)
+    if not tet_proof and deterministic["fields"]["period"]["state"] == "unknown":
+        courtesy = _courtesy_tet_period_evidence(question, names, profile or {}, as_of, calendar)
+        tet_proof = {"period": courtesy} if courtesy else None
     ranking_proof = _ranking_criterion_evidence(question, names, profile or {}, ranking_criteria)
     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
@@ -1280,6 +1283,81 @@ def _tet_comparison_evidence(question, names, profile, as_of, calendar):
             "predicates": {**entry([]), "tet_comparison_scope": True}}
 
 
+def _courtesy_tet_period_evidence(question, names, profile, as_of, calendar):
+    """A finite courtesy prefix can expose a closed body, but proves only its period."""
+    if not isinstance(question, str) or any(c in question for c in "\r\n;\"'`“”‘’«»"):
+        return None
+    lexemes = "check xem giúp giùm cho mình tôi em anh chị bạn nhờ shop ơi".split()
+    lexicon = {word: strip_accents(word) for word in lexemes}
+    lexicon.update({word: word for word in lexicon.values()})
+    recipient = r"(?:minh|toi|em|anh|chi|ban)"
+    address = r"(?:ban|shop|anh|chi|em)(?: oi)?"
+    benefit = rf"(?:(?:giup|gium)(?: (?:cho )?{recipient})?|cho {recipient})"
+    action = rf"(?:check|xem)(?: {benefit})?"
+    grammar = rf"(?:(?:{address} )?{action}|(?:{recipient} )?nho (?:{address} )?{action}|(?:{address} )?(?:giup|gium)(?: (?:cho )?{recipient})?|cho {recipient})"
+
+    def readings(prefix):
+        if not re.fullmatch(r"[\w \t]+", prefix):
+            return set()
+        phrases = {((), ())}
+        for raw in prefix.split():
+            word = nfc(raw).lower()
+            parts = {0: {()}}
+            for end in range(1, len(word) + 1):
+                parts[end] = set()
+                for start in range(max(0, end - 10), end):
+                    piece = word[start:end]
+                    # Explicit accents and decoded tones must name the courtesy lexeme.
+                    tokens = {lexicon[v] for v in (piece, telex_decode(piece)) if v in lexicon}
+                    parts[end].update(p + (token,) for p in parts[start] for token in tokens if len(p) < 8)
+            phrases = {(p + tail, decoded + ("".join(tail),)) for p, decoded in phrases
+                       for tail in parts[len(word)] if len(p + tail) <= 8}
+            if not phrases:
+                break
+        return {(" ".join(p), " ".join(decoded)) for p, decoded in phrases if re.fullmatch(grammar, " ".join(p))}
+
+    candidates = []
+    for gap in re.finditer(r"[ \t]+", question):
+        if gap.start() > 64:
+            break
+        prefix, body = question[:gap.start()], question[gap.end():]
+        for reading, decoded in readings(prefix):
+            proof = _tet_comparison_evidence(body, names, profile, as_of, calendar)
+            if proof:
+                candidates.append((gap.end(), reading, decoded, proof["period"]))
+    if len(candidates) != 1:
+        return None
+    start, reading, decoded, period = candidates[0]
+    from src.plan.names import NameIndex
+    from src.plan.scope import _matches
+    from src.plan.semantic import _cn
+    from src.plan.model_identity import model_key
+    pairs = [(_cn(label) if role == "customer" else label, key)
+             for role, values in names.pairs.items() for label, key in values if isinstance(label, str) and label]
+    pairs.extend((_cn(key), key) for key in names.ckeys)
+    pairs.extend((label, label) for label in (*names.pmc, *names.staff_aliases))
+    literals = NameIndex({"literal": pairs}, set(), set())
+    # Keep raw word joins as well as segmented readings; either can own a source name.
+    for view in (question, decoded + " " + question[start:], reading + " " + question[start:]):
+        if _matches(view, "literal", literals):
+            return None
+        for label, _ in names.pairs["model"]:
+            key = model_key(label)
+            if key and re.search(r"(?<!\w)" + r"[\W_]*".join(map(re.escape, key)) + r"(?!\w)", view.casefold()):
+                return None
+    period = deepcopy(period)
+    for span in period["evidence"]:
+        if span["source"] == "question":
+            span["start"] += start
+            span["end"] += start
+            span["text"] = question[span["start"]:span["end"]]
+    period["evidence"].extend([
+        {"source": "question", "start": 0, "end": start, "text": question[:start]},
+        {"source": "question", "start": 0, "end": len(question), "text": question},
+    ])
+    return period
+
+
 def _shift_comparison_evidence(question, names, profile, base, approved):
     """Prove one signed comparison of afternoon sales against morning sales."""
     if (approved is not True or not isinstance(question, str)
@@ -1720,6 +1798,10 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
     if tet_comparison:
         result["fields"].update(tet_comparison)
         return result
+    if result["fields"]["period"]["state"] == "unknown":
+        courtesy = _courtesy_tet_period_evidence(question, names, profile, as_of, calendar)
+        if courtesy:
+            result["fields"]["period"] = courtesy
     ordered = _ordered_month_evidence(question, names, profile, as_of)
     if ordered:
         result["ordered_clauses"], result["fields"] = ordered
