@@ -78,6 +78,8 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     result = unknown_contract(origin or (contract.get("origin", "model") if isinstance(contract, dict) else "model"))
     deterministic = _question_semantics(question, profile or {}, names=names) if isinstance(question, str) else unknown_contract()
     quantity_proof = _quantity_unit_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
+    if isinstance(question, str) and (not quantity_proof or quantity_proof["unit"]["state"] != "known"):
+        quantity_proof = _partial_quantity_unit_evidence(question, names, profile or {}, deterministic) or quantity_proof
     phone_proof = _phone_financial_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     device_proof = _sold_device_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     debt_proof = _debt_snapshot_count_evidence(question, names, profile or {}, as_of) if isinstance(question, str) else None
@@ -668,16 +670,8 @@ def _question_semantics(question, profile=None, *, names=None):
     return result
 
 
-def _quantity_unit_evidence(question, names, profile, base):
-    """One scalar native-unit cohort or explicit conversion, with no unexplained scope."""
-    text = strip_accents(question).lower()
-    cohort = re.search(r"\b(?:cong (?:moi|tat ca(?: cac)?) mat hang (?:tinh theo|co don vi co ban)"
-                       r"|tinh tat ca(?: cac)? mat hang ban theo)\b", text)
-    if not cohort and not re.search(r"\bquy doi sang don vi\b", text):
-        return None
-    unknown = {"unit": unknown_contract()["fields"]["unit"]} if cohort else None
-    if len(text) != len(question):
-        return unknown
+def _quantity_unit_source(question, names, profile, text):
+    """Share the existing complete unit-domain and literal-identity proof."""
     from src.plan.names import RAW
     domain = getattr(names, "quantity_unit_roles", None)
     if (names is None or not isinstance(getattr(names, "pairs", None), dict)
@@ -688,26 +682,26 @@ def _quantity_unit_evidence(question, names, profile, base):
             or profile.get("unmatched_declared_sources") or not isinstance(domain, dict)
             or domain.get("complete") is not True
             or any(not isinstance(domain.get(key), dict) for key in ("base", "native", "declared"))):
-        return unknown
+        return None
     if any(not isinstance(unit, str) or not unit or not isinstance(items, set) or not items
            or any(not isinstance(item, str) or not item for item in items)
            for key in ("base", "native", "declared") for unit, items in domain[key].items()):
-        return unknown
+        return None
     members = set().union(*domain["base"].values())
     native = set().union(*domain["native"].values())
     declared = set().union(*domain["declared"].values())
     if not members or sum(map(len, domain["base"].values())) != len(members) or native != members or declared - members:
-        return unknown
+        return None
     bindings = profile.get("source_bindings") or []
     if not isinstance(bindings, list) or any(not isinstance(b, dict) or not isinstance(b.get("roles"), dict)
                                            or not b["roles"] for b in bindings):
-        return unknown
+        return None
     catalogs = [(i, b) for i, b in enumerate(bindings)
                 if {"unit", "base_unit"} & set(b.get("roles", {}).values())
                 and {"item_id", "item_name"} & set(b.get("roles", {}).values())
                 and not {"order_id", "qty", "import_id"} & set(b.get("roles", {}).values())]
     if not catalogs or any(not b.get("source_identities") for b in bindings):
-        return unknown
+        return None
     # Literal names/codes/aliases use the same punctuation/accent treatment as lookup.
     from src.plan.semantic import _cn
     labels = {_cn(label) if role == "customer" else label for role, pairs in names.pairs.items()
@@ -718,14 +712,31 @@ def _quantity_unit_evidence(question, names, profile, base):
     for label in labels:
         literal = r"\s+".join(re.escape(word) for word in fold(label).split())
         if literal and re.search(r"(?<!\w)" + literal + r"(?!\w)", identity_text):
-            return unknown
+            return None
     from src.plan.model_identity import model_key
     model_text = question.casefold()
     if len(model_text) != len(question):
-        return unknown
+        return None
     if any(model_key(label) and re.search(r"(?<!\w)" + r"[\W_]*".join(re.escape(c) for c in model_key(label)) + r"(?!\w)", model_text)
            for label, _ in names.pairs["model"]):
+        return None
+    return domain, catalogs
+
+
+def _quantity_unit_evidence(question, names, profile, base):
+    """One scalar native-unit cohort or explicit conversion, with no unexplained scope."""
+    text = strip_accents(question).lower()
+    cohort = re.search(r"\b(?:cong (?:moi|tat ca(?: cac)?) mat hang (?:tinh theo|co don vi co ban)"
+                       r"|tinh tat ca(?: cac)? mat hang ban theo)\b", text)
+    if not cohort and not re.search(r"\bquy doi sang don vi\b", text):
+        return None
+    unknown = {"unit": unknown_contract()["fields"]["unit"]} if cohort else None
+    if len(text) != len(question) or cohort and re.search(r"\bmỗi\b", question.lower()):
         return unknown
+    source = _quantity_unit_source(question, names, profile, text)
+    if source is None:
+        return unknown
+    domain, catalogs = source
     period = base["fields"]["period"]
     masked = list(text)
     if period.get("state") == "known" and "period" not in period.get("value", {}):
@@ -769,6 +780,48 @@ def _quantity_unit_evidence(question, names, profile, base):
         result.update(measure=entry("qty"), grouping=entry(None), operation=entry("aggregate"),
                       output=entry({"type": "number", "output": "scalar"}), period=deepcopy(period))
     return result
+
+
+def _partial_quantity_unit_evidence(question, names, profile, base):
+    """Retain an explicit native-unit obligation without proving a whole plan."""
+    text = strip_accents(question).lower()
+    if (base["fields"]["unit"]["state"] == "known" or len(text) != len(question)
+            or re.search(r"[\"'`“”‘’]|\bmỗi\b", question.lower())):
+        return None
+    frame = (r"\bcong (?:moi|tat ca(?: cac)?) (?:mon|mat hang|san pham) "
+             r"(?P<explicit>tinh theo|co don vi co ban)")
+    if not re.search(frame + r"\b", text):
+        return None
+    source = _quantity_unit_source(question, names, profile, text)
+    if source is None:
+        return None
+    domain, catalogs = source
+    units = "|".join(re.escape(u) for u in sorted(domain["base"], key=len, reverse=True))
+    scopes = list(re.finditer(frame + r" (?P<unit>" + units + r")\b", text))
+    if len(scopes) != 1:
+        return None
+    scope = scopes[0]
+    outside = text[:scope.start()] + " " * (scope.end() - scope.start()) + text[scope.end():]
+    if (re.search(r"\b(?:khong|chua|chang|ko|dung|hoac|hay|va|so voi|lan luot|tuong ung|moi|tung|"
+                  r"doanh thu|tien|gia|loi nhuan|trung binh|binh quan|quy doi|khach|nhan vien|nhom|"
+                  r"size|ban qua|theo|don|nhap|ton kho|dong thoi|cum tu|trong cau|"
+                  r"giai thich|giai nghia|vi du)\b|%", outside)
+            or not re.search(r"\bban(?: ra)?(?: duoc| dc)?\b", outside)):
+        return None
+    counts = list(re.finditer(r"\b(?:so(?: luong)?|bao nhieu|bnhiu|may|bn) (" + units + r")\b", outside))
+    unit = scope["unit"]
+    if len(counts) != 1 or counts[0][1] != unit:
+        return None
+    if (scope["explicit"] != "co don vi co ban" and
+            (domain["native"].get(unit, set()) | domain["declared"].get(unit, set())) - domain["base"][unit]):
+        return None
+    i, binding = catalogs[0]
+    return {"unit": {"state": "known", "value": unit, "argument": "base_unit", "evidence": [
+        {"source": "question", "start": scope.start(), "end": scope.end(),
+         "text": question[scope.start():scope.end()]},
+        {"source": "semantic", "pointer": f"/source_bindings/{i}",
+         "source_id": binding["source_identities"][0]},
+    ]}}
 
 
 def _delivery_order_evidence(question, names, profile, as_of):
@@ -1605,6 +1658,8 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
         result["fields"].update(ranking)
         return result
     quantity_unit = _quantity_unit_evidence(question, names, profile, result)
+    if not quantity_unit or quantity_unit["unit"]["state"] != "known":
+        quantity_unit = _partial_quantity_unit_evidence(question, names, profile, result) or quantity_unit
     if quantity_unit:
         result["fields"].update(quantity_unit)
     delivery = _delivery_order_evidence(question, names, profile, as_of)
