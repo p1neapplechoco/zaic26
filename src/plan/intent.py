@@ -851,6 +851,13 @@ def _delivery_order_evidence(question, names, profile, as_of):
                     delivery_name = re.search(r"\b(?:giao|cho|van chuyen)\b.*\b(?:dot|luot)\b", literal)
                     if delivery_name or re.search(r"\b(?:khach(?: hang)?|mat hang|san pham|nhan vien|tho|nha cung cap|ban)\s*$", text[:m.start()]):
                         text = text[:m.start()] + " " * len(m[0]) + text[m.end():]
+    # Folding merges the preposition "cho" with transport "chở". Only the latter
+    # is a transport hint. Completed or quantified bare verbs stay ambiguous.
+    for match in list(re.finditer(r"\bcho\b", text)):
+        quantified = re.match(r"\s*(?:it nhat|tu|thanh|hon|dung|nhieu|toi da|duoi|khong qua|den|toi|\d+)\b"
+                              r"[^?.;\n]{0,80}\b(?:dot|luot)\b", text[match.end():])
+        if question[match.start():match.end()].casefold() != "chở" and not quantified and not re.search(r"\bda\s+(?:duoc\s+)?$", text[:match.start()]):
+            text = text[:match.start()] + " " * len(match[0]) + text[match.end():]
     base = _question_semantics(text, profile)["fields"]["measure"]
     hint = re.search(r"\b(?:giao|cho|van chuyen)\b[^?.;\n]{0,80}\b(?:dot|luot)\b", text)
     if not hint or base.get("value") != "order_count":
@@ -860,7 +867,9 @@ def _delivery_order_evidence(question, names, profile, as_of):
         return unknown
     if re.search(r"\b(?:bao nhieu|bnhiu|may|so(?: luong)?)\s+(?:dot|luot|lan)\b", text):
         return unknown
-    completed = list(re.finditer(r"\bda (?:duoc )?(?:giao|cho|van chuyen)\b", text))
+    completed = list(re.finditer(r"\bda (?:duoc )?(giao|cho|van chuyen)\b", text))
+    if any(m[1] == "cho" and question[m.start(1):m.end(1)].casefold() != "chở" for m in completed):
+        return unknown
     minimum = list(re.finditer(r"\b(it nhat|tu|thanh)\s+([1-9]\d{0,3})\s+(?:dot|luot)(?:\s+tro len)?\b", text))
     month = r"(?:thang\s*|th\s*|t\s*)(0?[1-9]|1[0-2])(?:\s*[/\-]\s*|\s+nam\s+)(20\d{2})(?![\w/\-])"
     cohorts = list(re.finditer(r"\b(?:don(?: hang)?|hoa don)\s+(?:dat|lap)\s+(" + month + r")", text))
