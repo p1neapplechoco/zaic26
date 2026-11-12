@@ -1648,7 +1648,8 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
                 continue
             if role == "channel" and counter_aliases and fold(label) in counter_aliases and counter_month is None:
                 continue
-            edge = r"\d" if label.isdecimal() else r"\w"
+            numeric = any(c.isdecimal() for c in label) and not any(c.isalpha() for c in label)
+            edge = r"\d" if numeric else r"\w"
             for match in re.finditer(r"(?<!" + edge + r")" + re.escape(label) + r"(?!" + edge + r")", question, re.IGNORECASE):
                 if not entity_span_allowed(question, match.start(), match.end(), field=role):
                     continue

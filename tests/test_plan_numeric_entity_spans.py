@@ -135,3 +135,40 @@ def test_table_noun_prefix_cannot_take_digits_from_a_longer_alphanumeric_item():
     proof = question_evidence(question, index, PROFILE)
     assert proof['fields']['entities']['value'] == [{'value': 'bàn7UP', 'role': 'item'}]
     assert check_scope(plan(), question, index, deterministic_intent=proof)
+
+
+@pytest.mark.parametrize('compound', ['7/29', '7.29'])
+@pytest.mark.parametrize('cue', ['bàn', 'bàn ', 'bàn "'])
+def test_numeric_table_fragment_cannot_stand_for_a_compound_identity(compound, cue):
+    ending = '"' if cue.endswith('"') else ''
+    question = f'Doanh thu {cue}{compound}{ending}?'
+    index = names(labels=('7', compound))
+    proof = question_evidence(question, index, PROFILE)
+    assert proof['fields']['entities']['value'] == [{'value': compound, 'role': 'table'}]
+    assert check_scope(plan(value='7'), question, index, deterministic_intent=proof)
+    assert not check_scope(plan(value=compound), question, index, deterministic_intent=proof)
+
+
+@pytest.mark.parametrize('question', [
+    'Doanh thu bàn7/29?', 'Doanh thu bàn 7/29?',
+    'Doanh thu bàn7.29?', 'Doanh thu bàn "7.29"?',
+])
+def test_unobserved_compound_does_not_allow_an_arbitrary_known_numeric_table(question):
+    index = names(labels=('7',))
+    proof = question_evidence(question, index, PROFILE)
+    assert proof['fields']['entities']['state'] == 'unknown'
+    assert check_scope(plan(), question, index, deterministic_intent=proof)
+    assert check_scope(plan(), question, index, previous={'type': 'number', 'measure': 'revenue'},
+                       deterministic_intent=proof)
+
+
+@pytest.mark.parametrize('question', [
+    'Doanh thu bàn7, tháng 7/2029?',
+    'Doanh thu bàn7 tháng 7/2029?',
+    'Doanh thu bàn 7 ngày 4/7/2029?',
+])
+def test_independent_date_does_not_turn_a_whole_numeric_table_into_a_fragment(question):
+    index = names(labels=('7',))
+    proof = question_evidence(question, index, PROFILE)
+    assert proof['fields']['entities']['value'] == [{'value': '7', 'role': 'table'}]
+    assert not check_scope(plan(), question, index, deterministic_intent=proof)

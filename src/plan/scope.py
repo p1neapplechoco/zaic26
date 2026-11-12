@@ -172,10 +172,11 @@ def check_scope(plan, question, names, *, previous=None, deterministic_intent=No
     fields={field for field,_,_ in current+old}|{'job'}
     allowed={field:_mentions(question,field,names) for field in fields}
     included={field:_included(question,field,names) for field in fields}
-    # A literal table noun without a bound identity leaves the identity
+    # A worded table noun without a bound identity leaves the identity
     # unknown (e.g. "bàn mười"). Accent-folded "bán" is not that noun.
-    unknown_table=not allowed.get('table') and bool(re.search(
-        r'(?<!\w)bàn(?!\w)',unicodedata.normalize('NFC',question).lower()))
+    table_text=unicodedata.normalize('NFC',question).lower()
+    unknown_table=(not allowed.get('table') and bool(re.search(r'(?<!\w)bàn(?!\w)',table_text))
+        and not re.search(r'(?<!\w)bàn(?:\s+số)?\s*["“\'`]?\s*\d',table_text))
     findings=[]
     def finding(field,value,path,reason):
         findings.append({'field':field,'state':'contradiction','actual':value,

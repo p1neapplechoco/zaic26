@@ -14,6 +14,7 @@ _STRUCTURAL_NUMBERS = tuple(re.compile(pattern) for pattern in (
     r"[<>≤≥=]\s*\d+(?:[.,]\d+)*",
 ))
 _QUOTED = re.compile(r'"([^"\n]*)"|“([^”\n]*)”|\'([^\'\n]*)\'|`([^`\n]*)`')
+_NUMERIC_COMPOUND = re.compile(r'(?<!\d)\d+(?:\s*[/.:\-]\s*\d+)+')
 
 
 def entity_span_allowed(question, start, end, *, field=None, normalized=None):
@@ -37,6 +38,9 @@ def entity_span_allowed(question, start, end, *, field=None, normalized=None):
         if not positions:
             return False
         start, end = positions[0], positions[-1] + 1
+    if any(match.start() <= start < end <= match.end() and (start, end) != match.span()
+           for match in _NUMERIC_COMPOUND.finditer(question)):
+        return False
     if end < len(question) and question[end].isalnum():
         return False
     prefix = unicodedata.normalize('NFC', question[:start]).lower()
