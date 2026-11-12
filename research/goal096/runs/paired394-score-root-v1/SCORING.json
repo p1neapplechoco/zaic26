@@ -1,0 +1,265 @@
+{
+  "status": "FRESH_PAIRED_FULL_PIPELINE_VAL394_SCORED_AFTER_BOTH_VERIFIED_TERMINALS",
+  "base": {
+    "n": 394,
+    "correct": 373,
+    "wrong": 2,
+    "abstain": 19,
+    "PA": 0.9416243654822335
+  },
+  "adapter": {
+    "n": 394,
+    "correct": 370,
+    "wrong": 3,
+    "abstain": 21,
+    "PA": 0.9314720812182741
+  },
+  "delta_PA": -0.010152284263959421,
+  "transitions": {
+    "C->C": 370,
+    "C->W": 2,
+    "C->A": 1,
+    "W->C": 0,
+    "W->W": 1,
+    "W->A": 1,
+    "A->C": 0,
+    "A->W": 0,
+    "A->A": 19
+  },
+  "by_business": {
+    "biz_112": {
+      "base": {
+        "n": 118,
+        "correct": 106,
+        "wrong": 1,
+        "abstain": 11,
+        "PA": 0.8898305084745762
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 106,
+        "wrong": 0,
+        "abstain": 12,
+        "PA": 0.8983050847457628
+      },
+      "delta_signed": 1,
+      "delta_PA": 0.008474576271186529
+    },
+    "biz_113": {
+      "base": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "adapter": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "delta_signed": 0,
+      "delta_PA": 0.0
+    },
+    "biz_127": {
+      "base": {
+        "n": 118,
+        "correct": 117,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.9915254237288136
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 117,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.9915254237288136
+      },
+      "delta_signed": 0,
+      "delta_PA": 0.0
+    },
+    "biz_130": {
+      "base": {
+        "n": 118,
+        "correct": 110,
+        "wrong": 1,
+        "abstain": 7,
+        "PA": 0.923728813559322
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 107,
+        "wrong": 3,
+        "abstain": 8,
+        "PA": 0.8813559322033898
+      },
+      "delta_signed": -5,
+      "delta_PA": -0.0423728813559322
+    }
+  },
+  "changed": [
+    {
+      "id": "q_2d6cd51e8c40",
+      "business_id": "biz_130",
+      "base_grade": 1,
+      "adapter_grade": -1
+    },
+    {
+      "id": "q_4cb3efa8bd01",
+      "business_id": "biz_130",
+      "base_grade": 1,
+      "adapter_grade": 0
+    },
+    {
+      "id": "q_6b4754b099c6",
+      "business_id": "biz_112",
+      "base_grade": -1,
+      "adapter_grade": 0
+    },
+    {
+      "id": "q_bfacc66b0773",
+      "business_id": "biz_130",
+      "base_grade": 1,
+      "adapter_grade": -1
+    }
+  ],
+  "reference_scope": {
+    "reference_headers": 3000,
+    "selected_reference_bodies": 394,
+    "outside_validation_reference_bodies": 0
+  },
+  "protected_validation_IDs": 22,
+  "excluded_contexts": 0,
+  "common_inputs": {
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "view_sha256": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68",
+    "manifest_sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "capture_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "questions_sha256": "355567232b5f1ead1ecfec378f27239200ba5bc2545550aa87a7bd0804fc2f0a"
+  },
+  "arms": {
+    "base": {
+      "run_id": "16a1463571403fe525082913cd39c35e2ca954baee75408040917731c515b8af",
+      "model_alias": "gemma-43c9d014b231-43c9d014b231",
+      "runtime_sha256": "a007479e3525f6b9638a1287450ce15b8b2165d413146d8784a5de09fbe3f93c",
+      "driver_sha256": "7cbff067ab70d3a9f80ebe5fad2f69cc0e2769008b9552d291411980df0b788b"
+    },
+    "adapter": {
+      "run_id": "bee0e1fb12e89ab458d06f4f9352e04856dc4e0bf01fcf364dd235b9c69040f7",
+      "model_alias": "goal096-raw25-4step",
+      "runtime_sha256": "4169d2bbf5aa6a1ed16e48e6a735da981e9022289d9567ce8ea32bc4b460cc5b",
+      "driver_sha256": "3690b3e3036e4fbac41863e510e4ffcc67a4e18115ec166a7129f2c3e407b7a6"
+    }
+  },
+  "initial_request_parity": {
+    "base": {
+      "model_contexts": 390,
+      "model_initial_requests": 789,
+      "source_paths_no_generation": 4,
+      "inference_errors_without_saved_initials": 0
+    },
+    "adapter": {
+      "model_contexts": 390,
+      "model_initial_requests": 786,
+      "source_paths_no_generation": 4,
+      "inference_errors_without_saved_initials": 0
+    }
+  },
+  "actual_pair_proofs": {
+    "service_sha256": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031",
+    "runtime_sha256": "d7b62d7261cd57d423bc3dcd53e411b3508877f2739098d959990712a75c8a18",
+    "training_complete_sha256": "f1bf5454ce82d4b82d02d1db22d51bc8afc98aa66caa2374a18cebf4ff0d08e0",
+    "checkpoint_sha256": "903f11f04aabf5206d17ebf08bbf1daa4a9422b21f2085c6974249ddc268c2f0",
+    "model_and_adapter_before_service_sha256": "92e9ffb9555479d92ed0e5219a73ae11230c881de80592091dd3c2b789a10c5a"
+  },
+  "pair_binding_sha256": "e5278a3953b11b95b54f649d186d1b5a6241f75cbd7d2246c21c83c074bc0849",
+  "evidence": {
+    "research/goal096/runs/paired394-terminal/base/ROOT_DOWNLOAD_VERIFICATION.json": "d331ad4b50a538fb05bb0cd884a2024f1f94e7361caf98e68b4060d48c11f9ab",
+    "research/goal096/runs/paired394-terminal/base/ARTIFACT_MANIFEST.json": "2edb8527edb15bb2fa4236cee6f787047a01c38ba4f7f172aadef34e4d629667",
+    "research/goal096/runs/paired394-terminal/base/CHECKPOINT.json": "833b152e0d24d1408fbc3c8ae67212ad1e81dccfeec783df3c3f4234b8e909bc",
+    "research/goal096/runs/paired394-terminal/base/val394-complete-prefix.tar.gz": "590f35376621c558ef3cb26ff7557cf2db8408443bcb4032072c331d76eb5bf9",
+    "research/goal096/runs/paired394-terminal/base/actual/PINS.json": "c4ba4ffbadaac837eda59fdae9284fc62927e697d3e9119ec1b9d8374bce00d9",
+    "research/goal096/runs/paired394-terminal/base/actual/control/inference/DISPATCH.json": "5a9c6df9b22622511307f0ea57e3d450521d2afc2eca4d4edfe824d3840dbb81",
+    "research/goal096/runs/paired394-terminal/base/actual/control/inference/launch.json": "b016372a72698bcab257f0e289bc8526c602368983560b14d88057e5317412d5",
+    "research/goal096/runs/paired394-terminal/base/actual/control/inference/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/base/actual/control/inference/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/base/actual/control/inference/terminal.json": "59da002adc3bce544302a67a2096bdda948578a3e14f06e3ae580cafdd5010d3",
+    "research/goal096/runs/paired394-terminal/base/actual/control/preflight/DISPATCH.json": "5fcb8f722f33410bd9cb5b511c9e13d6ce1a43902bfd052d2263572c227acbe6",
+    "research/goal096/runs/paired394-terminal/base/actual/control/preflight/launch.json": "ae18118280533a5da57e52c8f126bce32fa8dcc2dc4147d3a82f4bf293396abd",
+    "research/goal096/runs/paired394-terminal/base/actual/control/preflight/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/base/actual/control/preflight/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/base/actual/control/preflight/terminal.json": "2c120c145bf6e7876c0c3cdd4125accefdb02904dc004f72b9be18b810507fb5",
+    "research/goal096/runs/paired394-terminal/base/actual/controller.py": "1bebfac32fd3ef2f2fac2ad30241456218e72d00c1deab9889f693a77bb3151c",
+    "research/goal096/runs/paired394-terminal/base/actual/infer.py": "7cbff067ab70d3a9f80ebe5fad2f69cc0e2769008b9552d291411980df0b788b",
+    "research/goal096/runs/paired394-terminal/base/actual/out/inference/RESULT.json": "aef7e1a5f2279d5e2f50b3cd212f17c65fbe9edf10389aef3cbd62333b87dbaa",
+    "research/goal096/runs/paired394-terminal/base/actual/out/inference/RUN.json": "bd0d1461b66fad7ca82121436d8cc0209712b7741cb1b5ce6cab76366035fe55",
+    "research/goal096/runs/paired394-terminal/base/actual/out/inference/records.jsonl": "7af949dc9cdddf761d8de9c4aa136133d5362a39d6a102ad8dcbaeb3fa03e410",
+    "research/goal096/runs/paired394-terminal/base/actual/out/preflight/RESULT.json": "019efff35d0e60f296ee4ab1932c8628e7ccce3662858fe43d57e63aa3798d40",
+    "research/goal096/runs/paired394-terminal/base/actual/out/preflight/RUN.json": "09f5c731a680e1e856832f81594c5aa9571cff45fb9bf54869594cd6a8002f46",
+    "research/goal096/runs/paired394-terminal/base/actual/runtime.py": "a007479e3525f6b9638a1287450ce15b8b2165d413146d8784a5de09fbe3f93c",
+    "research/goal096/runs/paired394-terminal/base/actual/serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "research/goal096/runs/paired394-terminal/base/actual/source/MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "research/goal096/runs/paired394-terminal/base/actual/source/STUDY_CONFIG.json": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "research/goal096/runs/paired394-terminal/base/actual/source/checkpoint.py": "64fbf23b5682616ddce676ff75dd6a3df0f83a6926ca929f228d144da5e339e5",
+    "research/goal096/runs/paired394-terminal/base/actual/source/source-freeze.json": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "research/goal096/runs/paired394-terminal/adapter/ROOT_DOWNLOAD_VERIFICATION.json": "b7863c111d235eec4016e4252244688a89ef77366fb808335a347379ecc52d05",
+    "research/goal096/runs/paired394-terminal/adapter/ARTIFACT_MANIFEST.json": "b17322b398c457277b7f3be40b006f684e42ab8c928679a41cd1d766b89b6a74",
+    "research/goal096/runs/paired394-terminal/adapter/CHECKPOINT.json": "09445310fe8fa40a82a144f4a35fa1279baaa9809988386669ec73bba952ae0a",
+    "research/goal096/runs/paired394-terminal/adapter/val394-complete-prefix.tar.gz": "b3c49fe7a5d9a814df64d2b63ecf2bed2e33b1859b6b5326aba95360e3e877a2",
+    "research/goal096/runs/paired394-terminal/adapter/actual/PINS.json": "53bd57937ea55c18fc04ce6aa47656af7c1242046672c88553db02e8dd0d3a8a",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/inference/DISPATCH.json": "7b95e60d0e30ce76c8584c4d16b0eeccef8af359106510d4ea5312670b570bcb",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/inference/launch.json": "96d7dd93ea504af1d6799429aea1c8863a2294c0c7c8e743b9986d03f1f593a4",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/inference/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/inference/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/inference/terminal.json": "e52324ea22a0f54b00cdcc5eda5c35b65b34c234fb2e150df665330aa31f8192",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/preflight/DISPATCH.json": "2474131270a27140a25490b19ac15517fb7f3f7aac52d072682c10657836cbd1",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/preflight/launch.json": "8964e7256a6356a5d897310046725a5a5cadcf619094deedc2f2844ec0c07053",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/preflight/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/preflight/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/paired394-terminal/adapter/actual/control/preflight/terminal.json": "7e43a55ffaeb2907f3b781d3007f4ae096758267a892fce698fa61a7105cec42",
+    "research/goal096/runs/paired394-terminal/adapter/actual/controller.py": "eaaf0b8bd8ab5aff51adcbc0f2b00145cf811fd40b9a205d39c7aefec3c678f5",
+    "research/goal096/runs/paired394-terminal/adapter/actual/infer.py": "3690b3e3036e4fbac41863e510e4ffcc67a4e18115ec166a7129f2c3e407b7a6",
+    "research/goal096/runs/paired394-terminal/adapter/actual/out/inference/RESULT.json": "32bb96075fcc825e960d4ad0d6983ac70ef54bc0b22a9b1178d0dd05640b970f",
+    "research/goal096/runs/paired394-terminal/adapter/actual/out/inference/RUN.json": "0802a75a1d97bde9f78ce1c7d160c7009b9d97ea8b533f86de227d3b3acb5fc8",
+    "research/goal096/runs/paired394-terminal/adapter/actual/out/inference/records.jsonl": "cbe086563e608fdd302852e24c959c05d14d7d0d931fddf109c55d2df769ffc7",
+    "research/goal096/runs/paired394-terminal/adapter/actual/out/preflight/RESULT.json": "ad123f88125c49e1dbc5694ffbbe3b3abc4211083dc6d12dff975a5c4340ca29",
+    "research/goal096/runs/paired394-terminal/adapter/actual/out/preflight/RUN.json": "17d55914edef07b898873fd982e36be4959ee17af78e8a729e791fc498db5b51",
+    "research/goal096/runs/paired394-terminal/adapter/actual/runtime.py": "4169d2bbf5aa6a1ed16e48e6a735da981e9022289d9567ce8ea32bc4b460cc5b",
+    "research/goal096/runs/paired394-terminal/adapter/actual/serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "research/goal096/runs/paired394-terminal/adapter/actual/source/MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "research/goal096/runs/paired394-terminal/adapter/actual/source/STUDY_CONFIG.json": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "research/goal096/runs/paired394-terminal/adapter/actual/source/checkpoint.py": "5102d0a0081eff1258d614435d54a799b9c2f9c949fe32b04f42a8c4ba9ab0cb",
+    "research/goal096/runs/paired394-terminal/adapter/actual/source/source-freeze.json": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/pair/BINDING.json": "e5278a3953b11b95b54f649d186d1b5a6241f75cbd7d2246c21c83c074bc0849",
+    "research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/NATIVE_TO_LOCAL.json": "3f9be49274d0db1039bc7a0c3622ab9d5719472fca3dd6532cb1a2429d8dd95a",
+    "research/goal096/runs/clean-dev-val394-paired-tools/derive.py": "b7222f5388ab0a536933f9d8136318943794045ce74f3eed19f82181369cb59e",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/SHARED_SERVICE.json": "bef9822e35b5d099e53764026dffd231fa026c77db62527d3b06e71669b85031",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/EVALUATION_RUNTIME.json": "d7b62d7261cd57d423bc3dcd53e411b3508877f2739098d959990712a75c8a18",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/MODEL_CARDS.json": "f89df8951cca72aea7db106e5d6ce822e86b83c1de5e142f72937d08fad11f9c",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/TRAINING_COMPLETE.json": "f1bf5454ce82d4b82d02d1db22d51bc8afc98aa66caa2374a18cebf4ff0d08e0",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/checkpoint.json": "903f11f04aabf5206d17ebf08bbf1daa4a9422b21f2085c6974249ddc268c2f0",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter/README.md": "364e7d2b2307a558dbc6993f4386ff038bd13620d71ac0131eb4849529ce8ca1",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter/adapter_model.safetensors": "ae529a014e1f1ddaa52c5afec3a183d5c207f92b717666054ac790a16feb567c",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter/adapter_config.json": "497733299977af4faefe7b52bdea662ad4a790b984286b24197b079be06c2c17",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter/adapter_identity.json": "a80893bbd92542fbc473a84bbeae3837f314c8360deec4610437f07cd2a79e60",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261112-v1/pair-proof-mirror/marimo/goal096-resumed-20261112-v1/MODEL_AND_ADAPTER_BEFORE_SERVICE.json": "92e9ffb9555479d92ed0e5219a73ae11230c881de80592091dd3c2b789a10c5a",
+    "research/goal096/runs/clean-dev-val394-tools/infer.py": "9a0ac5d0fb09b41786236bad40fe02af2cde66d8acaf2ddccecef613da30df9b",
+    "research/goal096/runs/clean-dev-val394-tools/runtime.py": "b832143ed458a8f2a735ac5fba2ce86377db38bd5c7e81dd9e57966c54ce8d82",
+    "research/goal096/runs/clean-dev-val394-tools/controller.py": "436d4ef29544fc3e862282e6c41307333d22d6bd8ff286b854df72f9fb5829ff",
+    "research/goal096/runs/clean-dev-val394-tools/serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "research/goal096/runs/clean-dev-full-input-hf/actual-input-full/out/full/CAPTURE.json": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "research/goal096/candidate-v56-grounding/src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "research/goal096/runs/clean-dev-raw-teacher-pilot/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "data/train/answers.jsonl": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d"
+  },
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "parent_algorithm_source_sha256": "f32d9150b749106f835ffa13d3e997bc081e084d7d3a08eb748dcc421d9b16cd",
+  "scoring_code_sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d",
+  "new_generation_or_training_calls": 0,
+  "public_or_full_TRAIN_accuracy": false
+}

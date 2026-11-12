@@ -1,0 +1,15 @@
+{
+  "status": "ROOT_PRIVATE_FORCE_DOWNLOAD_AND_REGULAR_ARCHIVE_MEMBER_CLOSURE_PASS",
+  "revision": "673baeba43687f3407fd221df0ad5c4ed9c8201c",
+  "prefix": "experiments/goal096/2026-11-12/reviewed25-negative-paired394-ed2915ea1e54",
+  "private": true,
+  "owner_verified": true,
+  "files_freshly_downloaded": 27,
+  "bytes": 890866,
+  "archive_members": {
+    "research/goal096/runs/new-pod-val394-restore-v1/val394-input-restore-tools-v1.tar.gz": 9
+  },
+  "scored_adapter_rejected": true,
+  "answer_bodies_decoded": 0,
+  "model_or_training_calls": 0
+}

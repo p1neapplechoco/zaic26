@@ -1,0 +1,55 @@
+{
+  "object": "list",
+  "data": [
+    {
+      "id": "gemma-43c9d014b231-43c9d014b231",
+      "object": "model",
+      "created": 1794506484,
+      "owned_by": "vllm",
+      "root": "/marimo/goal096-models/gemma-43c9d014b231",
+      "parent": null,
+      "max_model_len": 32768,
+      "permission": [
+        {
+          "id": "modelperm-ad3c1ae3a7ddae5b",
+          "object": "model_permission",
+          "created": 1794506484,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    },
+    {
+      "id": "goal096-raw25-4step",
+      "object": "model",
+      "created": 1794506484,
+      "owned_by": "vllm",
+      "root": "/marimo/goal096-resumed-20261112-v1/train-v1/training/group-0004/adapter",
+      "parent": "gemma-43c9d014b231-43c9d014b231",
+      "max_model_len": null,
+      "permission": [
+        {
+          "id": "modelperm-a817da0abdc750cd",
+          "object": "model_permission",
+          "created": 1794506484,
+          "allow_create_engine": false,
+          "allow_sampling": true,
+          "allow_logprobs": true,
+          "allow_search_indices": false,
+          "allow_view": true,
+          "allow_fine_tuning": false,
+          "organization": "*",
+          "group": null,
+          "is_blocking": false
+        }
+      ]
+    }
+  ]
+}

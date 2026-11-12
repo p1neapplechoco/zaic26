@@ -1,0 +1,300 @@
+{
+  "status": "REJECTED_REVIEWED25_FOUR_UPDATE_ADAPTER_AFTER_FRESH_PAIRED_VAL394",
+  "curated_utc": "2026-11-12T18:19:18.870079+00:00",
+  "decision": {
+    "adapter_selected": false,
+    "reason": "Fresh matched VAL394 signed score decreased by four points with no newly correct cases.",
+    "selected_public_baseline": "V45",
+    "selected_public_PA": 0.931,
+    "public_PA_goal": 0.96,
+    "goal_achieved": false,
+    "adapter_public_evaluation_scheduled": false
+  },
+  "base": {
+    "n": 394,
+    "correct": 373,
+    "wrong": 2,
+    "abstain": 19,
+    "PA": 0.9416243654822335
+  },
+  "adapter": {
+    "n": 394,
+    "correct": 370,
+    "wrong": 3,
+    "abstain": 21,
+    "PA": 0.9314720812182741
+  },
+  "delta_signed": -4,
+  "delta_PA": -0.010152284263959421,
+  "delta_percentage_points": -1.0152284263959421,
+  "new_correct": 0,
+  "lost_correct": 3,
+  "transitions": {
+    "C->C": 370,
+    "C->W": 2,
+    "C->A": 1,
+    "W->C": 0,
+    "W->W": 1,
+    "W->A": 1,
+    "A->C": 0,
+    "A->W": 0,
+    "A->A": 19
+  },
+  "by_business": {
+    "biz_112": {
+      "base": {
+        "n": 118,
+        "correct": 106,
+        "wrong": 1,
+        "abstain": 11,
+        "PA": 0.8898305084745762
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 106,
+        "wrong": 0,
+        "abstain": 12,
+        "PA": 0.8983050847457628
+      },
+      "delta_signed": 1,
+      "delta_PA": 0.008474576271186529
+    },
+    "biz_113": {
+      "base": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "adapter": {
+        "n": 40,
+        "correct": 40,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "delta_signed": 0,
+      "delta_PA": 0.0
+    },
+    "biz_127": {
+      "base": {
+        "n": 118,
+        "correct": 117,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.9915254237288136
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 117,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.9915254237288136
+      },
+      "delta_signed": 0,
+      "delta_PA": 0.0
+    },
+    "biz_130": {
+      "base": {
+        "n": 118,
+        "correct": 110,
+        "wrong": 1,
+        "abstain": 7,
+        "PA": 0.923728813559322
+      },
+      "adapter": {
+        "n": 118,
+        "correct": 107,
+        "wrong": 3,
+        "abstain": 8,
+        "PA": 0.8813559322033898
+      },
+      "delta_signed": -5,
+      "delta_PA": -0.0423728813559322
+    }
+  },
+  "denominator": {
+    "contexts": 394,
+    "protected_validation_IDs": 22,
+    "businesses": 4,
+    "excluded": 0,
+    "infrastructure_errors_each_arm": 0
+  },
+  "common_inputs": {
+    "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "config_sha256": "9ee86dbaefe04aa7e8cc28765182afb18a6ad66e7b859564d7423c708a22479c",
+    "view_sha256": "7ecbff0d1ceedf26ac76414a5b186eca5d9a8fad1211f5e3ef0519ec829e2d68",
+    "manifest_sha256": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "capture_sha256": "14b818f28a0c33e874f80a8980cb4f3c12ca826dc42ff1531df2ee7269179f7d",
+    "questions_sha256": "355567232b5f1ead1ecfec378f27239200ba5bc2545550aa87a7bd0804fc2f0a"
+  },
+  "generation_settings": {
+    "n_samples": 3,
+    "max_repairs": 2,
+    "temperature": 0.6,
+    "thinking": true,
+    "max_tokens": 4096,
+    "SDK_max_retries": 2,
+    "workers": 16,
+    "initial_request_parity": "All available initial message/schema/settings/sample-seed metadata matched frozen fullCAPTURE14b.",
+    "model_aliases_intentionally_differ": true
+  },
+  "training": {
+    "contexts": 25,
+    "cohort_denominator": 128,
+    "quarantined": 103,
+    "independent_raw_evidence": 5,
+    "TRAIN_reference_dependent": 20,
+    "labels_used_for_overall_selection": true,
+    "optimizer_updates": 4,
+    "accumulation_groups": [
+      8,
+      8,
+      8,
+      1
+    ],
+    "prior_quality_unmeasured_receipt_preserved": {
+      "path": "research/goal096/TRAIN25_NATIVE_RESULT.json",
+      "bytes": 12871,
+      "sha256": "f701fb77db33fadf7e9cb6be8d1f8de5cc99d210ad9ec536b8b2bb2d6929624a"
+    }
+  },
+  "terminals": {
+    "base": {
+      "run_id": "16a1463571403fe525082913cd39c35e2ca954baee75408040917731c515b8af",
+      "HF": {
+        "repo_id": "pineapplechoco/zaic26-molab-outputs",
+        "private": true,
+        "revision": "9c562f61801247f9b269003a61b9950b5cc95719",
+        "prefix": "experiments/goal096/2026-11-12/reviewed25-paired394/base/launch-24043-264786/checkpoint-394-3a3296fa92",
+        "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/9c562f61801247f9b269003a61b9950b5cc95719/experiments/goal096/2026-11-12/reviewed25-paired394/base/launch-24043-264786/checkpoint-394-3a3296fa92"
+      },
+      "upload_receipt": {
+        "path": "research/goal096/runs/paired394-terminal/base/HF_UPLOAD_RECEIPT.json",
+        "bytes": 1737,
+        "sha256": "410191bfdd1e7df5636030d4558508fe52702137bd8c4cf6d62535379eb11d8f"
+      },
+      "independent_download": {
+        "path": "research/goal096/runs/paired394-terminal/base/ROOT_DOWNLOAD_VERIFICATION.json",
+        "bytes": 1107,
+        "sha256": "d331ad4b50a538fb05bb0cd884a2024f1f94e7361caf98e68b4060d48c11f9ab"
+      },
+      "reference_blind_terminal_closure": {
+        "path": "research/goal096/runs/paired394-terminal/base/B_TERMINAL_CLOSURE.json",
+        "bytes": 5477,
+        "sha256": "d4319197d1c5376c1d414a2204266fd34a6e50839fad78021a568d2cbf117d45"
+      },
+      "archive": {
+        "bytes": 7822750,
+        "sha256": "590f35376621c558ef3cb26ff7557cf2db8408443bcb4032072c331d76eb5bf9"
+      },
+      "regular_members": 24,
+      "actual_process": {
+        "pid": 24043,
+        "pgid": 24043,
+        "start_ticks": 264786
+      },
+      "actual_returncode": 0,
+      "infrastructure_errors": 0,
+      "initial_requests": 789,
+      "repair_requests": 75,
+      "length_cutoffs": 14,
+      "source_paths_no_generation": 4
+    },
+    "adapter": {
+      "run_id": "bee0e1fb12e89ab458d06f4f9352e04856dc4e0bf01fcf364dd235b9c69040f7",
+      "HF": {
+        "repo_id": "pineapplechoco/zaic26-molab-outputs",
+        "private": true,
+        "revision": "5733eb1d0aa2f6d9fdb6443b667436721c73d33e",
+        "prefix": "experiments/goal096/2026-11-12/reviewed25-paired394/adapter/launch-30989-418026/checkpoint-394-a6cb88ac12",
+        "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/5733eb1d0aa2f6d9fdb6443b667436721c73d33e/experiments/goal096/2026-11-12/reviewed25-paired394/adapter/launch-30989-418026/checkpoint-394-a6cb88ac12"
+      },
+      "upload_receipt": {
+        "path": "research/goal096/runs/paired394-terminal/adapter/HF_UPLOAD_RECEIPT.json",
+        "bytes": 1734,
+        "sha256": "cd6dc15f42e1a6e6af33dbfeeab4db6c995fbc15e2563ce89b64fb0568d5ddb6"
+      },
+      "independent_download": {
+        "path": "research/goal096/runs/paired394-terminal/adapter/ROOT_DOWNLOAD_VERIFICATION.json",
+        "bytes": 1113,
+        "sha256": "b7863c111d235eec4016e4252244688a89ef77366fb808335a347379ecc52d05"
+      },
+      "reference_blind_terminal_closure": {
+        "path": "research/goal096/runs/paired394-terminal/adapter/B_TERMINAL_CLOSURE.json",
+        "bytes": 5515,
+        "sha256": "4a233b17a14464174c4c4f7f15747cf11b998b78d42f6765fe5c7b5df29c19cd"
+      },
+      "archive": {
+        "bytes": 7782909,
+        "sha256": "b3c49fe7a5d9a814df64d2b63ecf2bed2e33b1859b6b5326aba95360e3e877a2"
+      },
+      "regular_members": 24,
+      "actual_process": {
+        "pid": 30989,
+        "pgid": 30989,
+        "start_ticks": 418026
+      },
+      "actual_returncode": 0,
+      "infrastructure_errors": 0,
+      "initial_requests": 786,
+      "repair_requests": 62,
+      "length_cutoffs": 9,
+      "source_paths_no_generation": 4
+    }
+  },
+  "score": {
+    "path": "research/goal096/runs/paired394-score-root-v1/SCORING.json",
+    "bytes": 18031,
+    "sha256": "ed2915ea1e547673506278c04f8794d2b63175ef498d3254b5d8cd03528f86b1"
+  },
+  "independent_official_rescore": {
+    "path": "research/goal096/runs/paired394-independent-rescore/INDEPENDENT_RESCORE.json",
+    "bytes": 3193,
+    "sha256": "9c34bb4998580bb73dd792f0ba96c382d41b74008329faefaea4898ee4c83083"
+  },
+  "official_evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "TRAIN_reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "reference_scope": {
+    "reference_headers": 3000,
+    "selected_reference_bodies": 394,
+    "outside_validation_reference_bodies": 0
+  },
+  "scorer_source": {
+    "path": "research/goal096/runs/clean-dev-val394-paired-score-tools/score_pair.py",
+    "bytes": 23117,
+    "sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d"
+  },
+  "independent_rescorer_source": {
+    "path": "research/goal096/runs/paired394-independent-rescore/rescore.py",
+    "bytes": 6185,
+    "sha256": "fc49391ecea3768f7ecebc75d95ebe5c0e4ce711292021aa6aa37aed70942486"
+  },
+  "pair_binding_sha256": "e5278a3953b11b95b54f649d186d1b5a6241f75cbd7d2246c21c83c074bc0849",
+  "post_pair_model_and_service": {
+    "path": "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_AND_ADAPTER_AFTER_PAIR.json",
+    "bytes": 691,
+    "sha256": "89b3e83fc93bf47cfdf7c7e2d724fc5f76fe8c069f77a7471dd7718a6f644c2e"
+  },
+  "post_pair_model_cards": {
+    "path": "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_CARDS_AFTER_PAIR.json",
+    "bytes": 1534,
+    "sha256": "9dee73cd5cc2786ab027a2a08e8608ebf16f614fce1cf7483f997840a19ad487"
+  },
+  "limits": [
+    "One fixed 25-example four-update pilot and one paired validation experiment; not evidence against every fine-tuning method.",
+    "This matched BASE result is distinct from historical BASE394 371C/3W/20A.",
+    "No current public score, full-TRAIN estimate, raw-source answer certification or general causal improvement is claimed.",
+    "No new targets, production changes, model calls or scoring calls were created while curating this metadata."
+  ],
+  "private_HF_scored_addendum_status": "UPLOADED_AND_ROOT_FORCE_DOWNLOAD_VERIFIED",
+  "private_HF_scored_addendum": {
+    "revision": "673baeba43687f3407fd221df0ad5c4ed9c8201c",
+    "prefix": "experiments/goal096/2026-11-12/reviewed25-negative-paired394-ed2915ea1e54",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/673baeba43687f3407fd221df0ad5c4ed9c8201c/experiments/goal096/2026-11-12/reviewed25-negative-paired394-ed2915ea1e54",
+    "file_count": 27,
+    "bytes": 890866,
+    "root_verification_sha256": "9e3116514b61ec36cabeb76b8bbf7e1043b79e39844f8f4a1286a6ee2d53d067"
+  }
+}

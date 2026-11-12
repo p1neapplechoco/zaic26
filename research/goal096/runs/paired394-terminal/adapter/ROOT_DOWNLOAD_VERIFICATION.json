@@ -1,0 +1,29 @@
+{
+  "status": "PASS_PRIVATE_FORCE_DOWNLOAD_AND_SAFE_REGULAR_MEMBER_CLOSURE",
+  "revision": "5733eb1d0aa2f6d9fdb6443b667436721c73d33e",
+  "prefix": "experiments/goal096/2026-11-12/reviewed25-paired394/adapter/launch-30989-418026/checkpoint-394-a6cb88ac12",
+  "repo_private": true,
+  "owner_verified": true,
+  "completed": 394,
+  "selected_denominator": 394,
+  "partial_tail_bytes": 0,
+  "regular_members": 24,
+  "files": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 347,
+      "sha256": "b17322b398c457277b7f3be40b006f684e42ab8c928679a41cd1d766b89b6a74"
+    },
+    "CHECKPOINT.json": {
+      "bytes": 13923,
+      "sha256": "09445310fe8fa40a82a144f4a35fa1279baaa9809988386669ec73bba952ae0a"
+    },
+    "val394-complete-prefix.tar.gz": {
+      "bytes": 7782909,
+      "sha256": "b3c49fe7a5d9a814df64d2b63ecf2bed2e33b1859b6b5326aba95360e3e877a2"
+    }
+  },
+  "arm": "adapter",
+  "run_id": "bee0e1fb12e89ab458d06f4f9352e04856dc4e0bf01fcf364dd235b9c69040f7",
+  "HF_UPLOAD_RECEIPT_sha256": "cd6dc15f42e1a6e6af33dbfeeab4db6c995fbc15e2563ce89b64fb0568d5ddb6",
+  "question_plan_answer_reasoning_semantic_decodes": 0
+}

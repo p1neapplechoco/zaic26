@@ -1,0 +1,146 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "673baeba43687f3407fd221df0ad5c4ed9c8201c",
+  "prefix": "experiments/goal096/2026-11-12/reviewed25-negative-paired394-ed2915ea1e54",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/673baeba43687f3407fd221df0ad5c4ed9c8201c/experiments/goal096/2026-11-12/reviewed25-negative-paired394-ed2915ea1e54",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/673baeba43687f3407fd221df0ad5c4ed9c8201c",
+  "files": {
+    "research/goal096/runs/new-pod-restore-v1/MANIFEST.json": {
+      "bytes": 92051,
+      "sha256": "fcf65029d031be59bc353477433ac42f0e9b07ce92cb4825c7961809dd370595"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/MANIFEST.json": {
+      "bytes": 388252,
+      "sha256": "e59307f8cf8c327d2a0a5715fd049dfd276b38a847a62a919161ea8a6c9b1726"
+    },
+    "research/goal096/runs/new-pod-val394-restore-v1/val394-input-restore-tools-v1.tar.gz": {
+      "bytes": 185334,
+      "sha256": "aeeda761bf945b20879c800afd5e045393d5743b4e33ed0c5195ac38bd6c19ca"
+    },
+    "research/goal096/runs/reviewed25-native-checkpoint-tools/STAGING_INPUTS.json": {
+      "bytes": 5442,
+      "sha256": "65f843d24a197bc8056a38dc3ed1ae9ca3925d22eeaf7fb3faa9214b81727660"
+    },
+    "research/goal096/runs/paired394-score-root-v1/SCORING.json": {
+      "bytes": 18031,
+      "sha256": "ed2915ea1e547673506278c04f8794d2b63175ef498d3254b5d8cd03528f86b1"
+    },
+    "research/goal096/runs/paired394-independent-rescore/INDEPENDENT_RESCORE.json": {
+      "bytes": 3193,
+      "sha256": "9c34bb4998580bb73dd792f0ba96c382d41b74008329faefaea4898ee4c83083"
+    },
+    "research/goal096/runs/paired394-independent-rescore/rescore.py": {
+      "bytes": 6185,
+      "sha256": "fc49391ecea3768f7ecebc75d95ebe5c0e4ce711292021aa6aa37aed70942486"
+    },
+    "research/goal096/runs/paired394-terminal/close_terminal.py": {
+      "bytes": 10177,
+      "sha256": "34bd331cf1007a331caf99d0dcad7ffb6e5762f1e65e43034037ea048882763f"
+    },
+    "research/goal096/runs/paired394-terminal/base/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 1737,
+      "sha256": "410191bfdd1e7df5636030d4558508fe52702137bd8c4cf6d62535379eb11d8f"
+    },
+    "research/goal096/runs/paired394-terminal/base/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 1107,
+      "sha256": "d331ad4b50a538fb05bb0cd884a2024f1f94e7361caf98e68b4060d48c11f9ab"
+    },
+    "research/goal096/runs/paired394-terminal/base/B_TERMINAL_CLOSURE.json": {
+      "bytes": 5477,
+      "sha256": "d4319197d1c5376c1d414a2204266fd34a6e50839fad78021a568d2cbf117d45"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 1734,
+      "sha256": "cd6dc15f42e1a6e6af33dbfeeab4db6c995fbc15e2563ce89b64fb0568d5ddb6"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 1113,
+      "sha256": "b7863c111d235eec4016e4252244688a89ef77366fb808335a347379ecc52d05"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/B_TERMINAL_CLOSURE.json": {
+      "bytes": 5515,
+      "sha256": "4a233b17a14464174c4c4f7f15747cf11b998b78d42f6765fe5c7b5df29c19cd"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_AND_ADAPTER_AFTER_PAIR.json": {
+      "bytes": 691,
+      "sha256": "89b3e83fc93bf47cfdf7c7e2d724fc5f76fe8c069f77a7471dd7718a6f644c2e"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_CARDS_AFTER_PAIR.json": {
+      "bytes": 1534,
+      "sha256": "9dee73cd5cc2786ab027a2a08e8608ebf16f614fce1cf7483f997840a19ad487"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/post-pair-verification-terminal.json": {
+      "bytes": 88,
+      "sha256": "d08abfd22fcbc60bffff4051ba188d30060840547cef34b7e8650eae5fc590f0"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/score_pair.py": {
+      "bytes": 23117,
+      "sha256": "33f7d4bb38f296ed621f4b6c4deae1754cc462b99bad5776a628a8d8372ff38d"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/VERIFICATION.json": {
+      "bytes": 3269,
+      "sha256": "a53697bba1ababe5a7df66ee80ee86e4d4606334defab1f1c014ac72ae755fc3"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/test_score_pair.py": {
+      "bytes": 17268,
+      "sha256": "02b9945911c4492385c022a83595d820e37e762c1c887d67fd271d067deab60a"
+    },
+    "research/goal096/runs/clean-dev-val394-paired-score-tools/README.md": {
+      "bytes": 4675,
+      "sha256": "c6d09a0fcd0debc16f3acd8402673864b775973fb6dd5c266b5751e754b6e687"
+    },
+    "research/goal096/TRAIN25_PAIRED394_RESULT.md": {
+      "bytes": 3126,
+      "sha256": "9158f857b2097547c1419747dbfde2737b4d9551c0d37aa5d3828a50542df14c"
+    },
+    "research/goal096/TRAIN25_PAIRED394_RESULT.json": {
+      "bytes": 10164,
+      "sha256": "84d6f712f4cb94c0bb87c5cfcadf81cc422280a62151780c66704de9208b8f7e"
+    },
+    "research/goal096/STATE.json": {
+      "bytes": 87535,
+      "sha256": "1dce3f3810c0de1003881f9b331b5c2580ee21a3d55d3b227a237eebe5588aa6"
+    },
+    "research/goal096/RESTORE_NEXT.md": {
+      "bytes": 6447,
+      "sha256": "806ecb3e0f6d8d175b39f4f10602ecf981e8d7553e0896f85295edefec67245f"
+    },
+    "research/goal096/TRAIN25_NATIVE_RESULT.md": {
+      "bytes": 2631,
+      "sha256": "b86531988e905d1a98ce23510cd18ec8a228e1605e1d72a93aaf6255e7503ae5"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 4973,
+      "sha256": "7b0acdc3fd185f5fb4497733d9777a187fd6a1575502236bde0f36951dcd71cf"
+    }
+  },
+  "file_count": 27,
+  "bytes": 890866,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "paired394_complete_independently_scored_adapter_rejected",
+  "verified_results": {
+    "base": {
+      "correct": 373,
+      "wrong": 2,
+      "abstain": 19,
+      "PA": 0.9416243654822335
+    },
+    "adapter": {
+      "correct": 370,
+      "wrong": 3,
+      "abstain": 21,
+      "PA": 0.9314720812182741
+    },
+    "delta_signed": -4,
+    "adapter_rejected": true,
+    "public_inference_on_adapter": false,
+    "selected_baseline_public_PA": 0.931,
+    "goal_met": false
+  },
+  "completed_utc": "2026-11-12T18:21:45.195335+00:00"
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PASS_INDEPENDENT_OFFICIAL_METRIC_RESCORE_MATCHES_ROOT",
+  "base": {
+    "n": 394,
+    "correct": 373,
+    "wrong": 2,
+    "abstain": 19,
+    "PA": 0.9416243654822335
+  },
+  "adapter": {
+    "n": 394,
+    "correct": 370,
+    "wrong": 3,
+    "abstain": 21,
+    "PA": 0.9314720812182741
+  },
+  "delta_signed": -4,
+  "delta_PA": -0.010152284263959421,
+  "transitions": {
+    "C->C": 370,
+    "C->W": 2,
+    "C->A": 1,
+    "W->C": 0,
+    "W->W": 1,
+    "W->A": 1,
+    "A->C": 0,
+    "A->W": 0,
+    "A->A": 19
+  },
+  "selected_denominator": 394,
+  "protected_validation_IDs": 22,
+  "excluded_contexts": 0,
+  "reference_scope": {
+    "headers_examined": 3000,
+    "selected_bodies_decoded": 394,
+    "outside_validation_bodies_decoded": 0
+  },
+  "method": "Independent direct957c score_single_prediction for each unchanged saved prediction; no scorer implementation imported/read/reused in this step. No prediction rewriting or normalization beyond official evaluator.",
+  "root_result_sha256": "ed2915ea1e547673506278c04f8794d2b63175ef498d3254b5d8cd03528f86b1",
+  "inputs": {
+    "/home/pineapple/Desktop/projects/zaic26/src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "/home/pineapple/Desktop/projects/zaic26/data/train/answers.jsonl": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/clean-dev-teacher-recovery/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-terminal/base/actual/source/MANIFEST.json": "ade3ea066a6c7f2473d477bdb90d40a2e6eae4d617c84919617c18858d56477c",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-score-root-v1/SCORING.json": "ed2915ea1e547673506278c04f8794d2b63175ef498d3254b5d8cd03528f86b1",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-terminal/base/ROOT_DOWNLOAD_VERIFICATION.json": "d331ad4b50a538fb05bb0cd884a2024f1f94e7361caf98e68b4060d48c11f9ab",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-terminal/base/actual/out/inference/records.jsonl": "7af949dc9cdddf761d8de9c4aa136133d5362a39d6a102ad8dcbaeb3fa03e410",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-terminal/adapter/ROOT_DOWNLOAD_VERIFICATION.json": "b7863c111d235eec4016e4252244688a89ef77366fb808335a347379ecc52d05",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/paired394-terminal/adapter/actual/out/inference/records.jsonl": "cbe086563e608fdd302852e24c959c05d14d7d0d931fddf109c55d2df769ffc7"
+  },
+  "script_sha256": "fc49391ecea3768f7ecebc75d95ebe5c0e4ce711292021aa6aa37aed70942486",
+  "bounds": {
+    "answer_bodies_exported": 0,
+    "question_plan_reasoning_bodies_decoded": 0,
+    "model_native_SQL_training_calls": 0,
+    "new_rules_or_training_examples": 0
+  },
+  "limits": [
+    "One frozen25-example four-update adapter and one paired394 experiment; not an estimate of all fine-tuning approaches.",
+    "Official answer match is a scoring result, not source-semantic teacher certification."
+  ]
+}

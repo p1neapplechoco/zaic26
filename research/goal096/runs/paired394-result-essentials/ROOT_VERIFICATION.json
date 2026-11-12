@@ -1,0 +1,98 @@
+{
+  "status": "ROOT_NEGATIVE_PAIRED_RESULT_CURRENT_FILES_VERIFIED",
+  "file_count": 21,
+  "bytes": 177185,
+  "files": {
+    "research/goal096/STATE.json": {
+      "bytes": 88485,
+      "sha256": "a32110f958cf9f851648ebf3a69f9a91b46385cb2de0047fa4f867f56a793081"
+    },
+    "research/goal096/RESTORE_NEXT.md": {
+      "bytes": 6864,
+      "sha256": "b72d0380128cc4740f7a7374c2c9c9dde2d7bcad42608096f1b6df0d0c91ffba"
+    },
+    "research/goal096/TRAIN25_NATIVE_RESULT.md": {
+      "bytes": 2631,
+      "sha256": "b86531988e905d1a98ce23510cd18ec8a228e1605e1d72a93aaf6255e7503ae5"
+    },
+    "research/goal096/TRAIN25_PAIRED394_RESULT.md": {
+      "bytes": 3464,
+      "sha256": "9935ef22e69be33c034505dfcc23bd937b90e191a55196e9bb598c55bbcb1563"
+    },
+    "research/goal096/TRAIN25_PAIRED394_RESULT.json": {
+      "bytes": 10645,
+      "sha256": "33d1645871ac04ac03404c5b9415aa9edfb4756d9a6724b696356ac93fe07ff5"
+    },
+    "research/goal096/runs/paired394-score-root-v1/SCORING.json": {
+      "bytes": 18031,
+      "sha256": "ed2915ea1e547673506278c04f8794d2b63175ef498d3254b5d8cd03528f86b1"
+    },
+    "research/goal096/runs/paired394-independent-rescore/INDEPENDENT_RESCORE.json": {
+      "bytes": 3193,
+      "sha256": "9c34bb4998580bb73dd792f0ba96c382d41b74008329faefaea4898ee4c83083"
+    },
+    "research/goal096/runs/paired394-independent-rescore/rescore.py": {
+      "bytes": 6185,
+      "sha256": "fc49391ecea3768f7ecebc75d95ebe5c0e4ce711292021aa6aa37aed70942486"
+    },
+    "research/goal096/runs/paired394-terminal/close_terminal.py": {
+      "bytes": 10177,
+      "sha256": "34bd331cf1007a331caf99d0dcad7ffb6e5762f1e65e43034037ea048882763f"
+    },
+    "research/goal096/runs/paired394-terminal/base/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 1737,
+      "sha256": "410191bfdd1e7df5636030d4558508fe52702137bd8c4cf6d62535379eb11d8f"
+    },
+    "research/goal096/runs/paired394-terminal/base/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 1107,
+      "sha256": "d331ad4b50a538fb05bb0cd884a2024f1f94e7361caf98e68b4060d48c11f9ab"
+    },
+    "research/goal096/runs/paired394-terminal/base/B_TERMINAL_CLOSURE.json": {
+      "bytes": 5477,
+      "sha256": "d4319197d1c5376c1d414a2204266fd34a6e50839fad78021a568d2cbf117d45"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 1734,
+      "sha256": "cd6dc15f42e1a6e6af33dbfeeab4db6c995fbc15e2563ce89b64fb0568d5ddb6"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 1113,
+      "sha256": "b7863c111d235eec4016e4252244688a89ef77366fb808335a347379ecc52d05"
+    },
+    "research/goal096/runs/paired394-terminal/adapter/B_TERMINAL_CLOSURE.json": {
+      "bytes": 5515,
+      "sha256": "4a233b17a14464174c4c4f7f15747cf11b998b78d42f6765fe5c7b5df29c19cd"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_AND_ADAPTER_AFTER_PAIR.json": {
+      "bytes": 691,
+      "sha256": "89b3e83fc93bf47cfdf7c7e2d724fc5f76fe8c069f77a7471dd7718a6f644c2e"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/MODEL_CARDS_AFTER_PAIR.json": {
+      "bytes": 1534,
+      "sha256": "9dee73cd5cc2786ab027a2a08e8608ebf16f614fce1cf7483f997840a19ad487"
+    },
+    "research/goal096/runs/resumed-pod-20261112-v1/native-after-pair/post-pair-verification-terminal.json": {
+      "bytes": 88,
+      "sha256": "d08abfd22fcbc60bffff4051ba188d30060840547cef34b7e8650eae5fc590f0"
+    },
+    "research/goal096/HF_TRAIN25_PAIRED394_SCORED_UPLOAD_RECEIPT.json": {
+      "bytes": 6422,
+      "sha256": "34816e5d31aec16356e27e9a0b59883ae895913b0064413c474d1640e08aba9c"
+    },
+    "research/goal096/runs/paired394-negative-private-v1/ROOT_HF_VERIFICATION.json": {
+      "bytes": 550,
+      "sha256": "9e3116514b61ec36cabeb76b8bbf7e1043b79e39844f8f4a1286a6ee2d53d067"
+    },
+    "research/goal096/V58_NATIVE_TRAIN128_COVERAGE.json": {
+      "bytes": 1542,
+      "sha256": "88e07111853edbc7bae71138075de40735b274e6604730b2993826be251b4f11"
+    }
+  },
+  "actual_metric_matches_independent_rescore": true,
+  "local_result_provenance_files_rehashed": 13,
+  "known_credentials_and_generic_token_patterns_absent": true,
+  "source_or_evaluator_changes": false,
+  "HF_all27_force_downloaded": true,
+  "full_production_tests_repeated": false,
+  "reason": "Metadata/source-execution artifacts only; actual reviewed scorer tests and independent actual rescore already complete."
+}

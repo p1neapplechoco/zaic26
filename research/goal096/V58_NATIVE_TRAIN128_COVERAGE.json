@@ -1,0 +1,44 @@
+{
+  "status": "TRAIN128_SOURCE_CONTRACT_COVERAGE_NO_INFERENCE",
+  "selected": 128,
+  "businesses": 16,
+  "counts": {
+    "root_count_active": 1,
+    "existing_count_output": 1,
+    "active_saved_parsed": 1,
+    "active_saved_unparsed": 0,
+    "active_saved_root_output_rejected": 1
+  },
+  "protected_snapshot": {
+    "before_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "after_sha256": "3ad34e5c50b72013750d66dd7e1f47561b06da0d799c1bc0cffddd2212ff1902",
+    "files": 522,
+    "unchanged": true
+  },
+  "source_packet_sha256": "5e6fb82d0ad3e8ffe0272224a472fe184667e6d846c22a2323a4cd23c2a9e9b7",
+  "coverage_sha256": "a1ebd6a63b4298b24d0a6b0500649215ac37476827f9007c707637f3649f7ebb",
+  "retry_launch": {
+    "pid": 42040,
+    "pgid": 42040,
+    "start_ticks": 719640,
+    "started_at": 1794507792.8685145,
+    "supervisor_pid": 42039
+  },
+  "retry_terminal": {
+    "returncode": 0,
+    "finished_at": 1794507800.7912612,
+    "actual_child_pid": 42040
+  },
+  "first_attempt": {
+    "returncode": 1,
+    "reason": "Exact cohort manifest was absent on new pod; restored immutable7585a363... bytes before unchanged worker retry.",
+    "source_or_assertion_changes": false
+  },
+  "deployment_compile_failure": {
+    "worker_started": false,
+    "reason": "Unsafe marker replacement corrupted encoded transfer; replaced by separate variable assignments; archived failed script.",
+    "original_packet_changed": false
+  },
+  "quality_measured": false,
+  "model_network_answer_engine_evaluator_reference_calls": 0
+}
