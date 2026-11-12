@@ -1,0 +1,67 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "7eebc005c51c08e0edc0c69f22c93972eb18fa30",
+  "prefix": "experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7eebc005c51c08e0edc0c69f22c93972eb18fa30/experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/7eebc005c51c08e0edc0c69f22c93972eb18fa30",
+  "files": {
+    "STAGING_SCOPE.json": {
+      "bytes": 14293,
+      "sha256": "346ff01a12f24ed48ad134a9b2307ca7ec5931dd1e661b0863c181a553a749d6"
+    },
+    "proof/native-source-deployment.tar.gz": {
+      "bytes": 1369,
+      "sha256": "7e28da9a79bfbe6ba7b42d81328c0d63b8886fbe801c331595d0bf6586928097"
+    },
+    "proof/source-only-contract-coverage.tar.gz": {
+      "bytes": 366956,
+      "sha256": "35afb0d9861dcc57abc18e505860d711ac19682a45a0b1af4f9067cce1f61183"
+    },
+    "proof/v56-full-gate.tar.gz": {
+      "bytes": 272981,
+      "sha256": "c202bfb5cb4f0de3b06a8555e02de4bc5a929e8162e8ffeb6097aee563d3de1e"
+    },
+    "release/current-results-and-audit.tar.gz": {
+      "bytes": 33907,
+      "sha256": "4d232ca4b672b0dc125182398601747b31e8a79dc8beaa8c66da72123229799f"
+    },
+    "source/candidate-v56-grounding.tar.xz": {
+      "bytes": 556256,
+      "sha256": "9e1dc5c58e42c03d86679a590b0ec71fdf372c03f9d0f0ab29595449eb2f3afa"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 954,
+      "sha256": "9067f15e8115db81b088102131d1da276a4be282340ba8f1d0789709a3069bd8"
+    }
+  },
+  "file_count": 7,
+  "bytes": 1246716,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V56_full_gate_passed_native_accuracy_pending_V45_selected",
+  "verified_results": {
+    "V56_full": {
+      "deselected": 1,
+      "duration_seconds": 947.274,
+      "errors": 0,
+      "failures": 0,
+      "passed": 3997,
+      "returncode": 0,
+      "selected_cases": 4010,
+      "skipped": 13
+    },
+    "V56_source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+    "actual_coverage_verification_sha256": "c56d416eccdcd90de7505993bc136e498d7d2abef9ddb7194759fc0b844eeac1",
+    "selected_best": {
+      "candidate": "V45",
+      "PA": 0.931
+    },
+    "new_QA_rows": 0,
+    "benchmark_optimizer_updates": 0
+  },
+  "completed_utc": "2026-11-12T07:24:43.599305+00:00"
+}

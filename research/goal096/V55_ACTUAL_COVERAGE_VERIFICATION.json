@@ -1,0 +1,173 @@
+{
+  "analyst_native_generation_model_network_or_evaluator_calls": 0,
+  "analyst_question_answer_or_reference_bodies_read": 0,
+  "blocked_API_attempts": 0,
+  "common_route_changes_ignoring_return_line": 2,
+  "datasets": {
+    "DEV24": {
+      "changes": [
+        {
+          "fields": [
+            "unit"
+          ],
+          "new_arguments": {
+            "unit": "base_unit"
+          },
+          "new_states": {
+            "unit": "known"
+          },
+          "old_states": {
+            "unit": "unknown"
+          },
+          "remaining_known_fields": []
+        },
+        {
+          "fields": [
+            "unit"
+          ],
+          "new_arguments": {
+            "unit": "base_unit"
+          },
+          "new_states": {
+            "unit": "known"
+          },
+          "old_states": {
+            "unit": "unknown"
+          },
+          "remaining_known_fields": []
+        }
+      ],
+      "field_signature_changed": 2,
+      "full_contract_hash_changed": 2,
+      "known_units_new": 2,
+      "known_units_old": 0,
+      "n": 24
+    },
+    "PUBLIC1000": {
+      "changes": [],
+      "field_signature_changed": 0,
+      "full_contract_hash_changed": 0,
+      "known_units_new": 30,
+      "known_units_old": 30,
+      "n": 1000
+    }
+  },
+  "expected_rows_per_source": 1024,
+  "input_identity": "31c9d85218a63e538b6ab0a20fec5e87b6de926e21840e1809a9b0de8787fc2a",
+  "input_pins": {
+    "research/goal096/candidate-v55-combined/tests/test_plan_partial_unit_obligation.py": {
+      "bytes": 7309,
+      "sha256": "6a7ce5394d1d6eb1712e4facdd082a2878bbc46f0a9424245c979dd000b22465"
+    },
+    "research/goal096/candidate-v55-combined/tests/test_plan_tet_comparison_intent.py": {
+      "bytes": 6017,
+      "sha256": "e5a120dd991be3c4f6ec5ac25b69938409dddcb90acf45ee9ced0f708031c6ad"
+    },
+    "research/goal096/runs/v55-contract-coverage-native/V54-v2.json": {
+      "bytes": 4085782,
+      "sha256": "15a080f5b32830a46745d98d70c2c0fbce0c62e10d60649f7777786de20a057b"
+    },
+    "research/goal096/runs/v55-contract-coverage-native/V55-v2.json": {
+      "bytes": 4437422,
+      "sha256": "c5bfbfedd7337d80304dd4e44618d3655ad1e3ac76ed48615ffb7a2ec95d4eda"
+    },
+    "research/goal096/runs/v55-contract-coverage-native/results-v2.out": {
+      "bytes": 465835,
+      "sha256": "dc2e6342d80e24eb98c2243686627749098df9e3d8a2d1583b62a1e87bd78b1d"
+    },
+    "research/goal096/runs/v55-contract-coverage-tools/v2/joined/V54-to-V55-v2.json": {
+      "bytes": 461,
+      "sha256": "9dafb35b18ed37e461c357c163139a2b25342c6b91d5537e5af1e4cde88dc18f"
+    },
+    "research/goal096/runs/v55-contract-coverage-tools/v2/probe.py": {
+      "bytes": 20464,
+      "sha256": "217311d65b25fc6e3c64c9fffede9035ebf2e2778ea40744818937abee089f40"
+    }
+  },
+  "interpretation": "Two DEV unit obligations are concrete source interventions; no PUBLIC signature delta or named-calendar/debt activation is measured. Intent-contract coverage is not end-to-end behavior or quality.",
+  "local_join": {
+    "output": "research/goal096/runs/v55-contract-coverage-tools/v2/joined/V54-to-V55-v2.json",
+    "returncode": 0,
+    "sha256": "9dafb35b18ed37e461c357c163139a2b25342c6b91d5537e5af1e4cde88dc18f"
+  },
+  "modeled_answers_scores_references": 0,
+  "native_return_codes": {
+    "V54": 0,
+    "V55": 0
+  },
+  "production_or_source_changes": 0,
+  "protected_snapshots": {
+    "V54": {
+      "after_sha256": "48d587a3b052aff2105be76018e68f3682a9bb0b541eb8e9d0b9d26ca1ceff97",
+      "before_sha256": "48d587a3b052aff2105be76018e68f3682a9bb0b541eb8e9d0b9d26ca1ceff97",
+      "checked_files": 668,
+      "unchanged": true
+    },
+    "V55": {
+      "after_sha256": "4a7e43f0e900d5af8c6222bc881ebe46c078b7d5509242cba6d2581f74b4befd",
+      "before_sha256": "4a7e43f0e900d5af8c6222bc881ebe46c078b7d5509242cba6d2581f74b4befd",
+      "checked_files": 673,
+      "unchanged": true
+    }
+  },
+  "quality_measured": false,
+  "question_or_evidence_bodies_in_native_outputs": false,
+  "return_routes": {
+    "V54": {
+      "DEV24": {
+        "_debt_snapshot_count_evidence": {
+          "NoneType": 24
+        },
+        "_partial_quantity_unit_evidence": {},
+        "_tet_comparison_evidence": {}
+      },
+      "PUBLIC1000": {
+        "_debt_snapshot_count_evidence": {
+          "NoneType": 969,
+          "dict": 7
+        },
+        "_partial_quantity_unit_evidence": {},
+        "_tet_comparison_evidence": {}
+      }
+    },
+    "V55": {
+      "DEV24": {
+        "_debt_snapshot_count_evidence": {
+          "NoneType": 24
+        },
+        "_partial_quantity_unit_evidence": {
+          "NoneType": 22,
+          "dict": 2
+        },
+        "_tet_comparison_evidence": {
+          "NoneType": 24
+        }
+      },
+      "PUBLIC1000": {
+        "_debt_snapshot_count_evidence": {
+          "NoneType": 969,
+          "dict": 7
+        },
+        "_partial_quantity_unit_evidence": {
+          "NoneType": 996
+        },
+        "_tet_comparison_evidence": {
+          "NoneType": 1000
+        }
+      }
+    }
+  },
+  "source_index_queries": {
+    "V54": 601,
+    "V55": 601
+  },
+  "status": "PASS_independent_body_free_source_contract_coverage_analysis",
+  "unselected_TRAIN_or_HOLDOUT_question_bodies_decoded": 0,
+  "v1": {
+    "V54_returncode": -15,
+    "V55_returncode": -15,
+    "preserved": true,
+    "status": "SIGTERM_for_trace_overhead_only_not_a_coverage_result"
+  },
+  "worker_sha256": "217311d65b25fc6e3c64c9fffede9035ebf2e2778ea40744818937abee089f40"
+}

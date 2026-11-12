@@ -1,0 +1,38 @@
+{
+  "accuracy_measured": false,
+  "archive": "research/goal096/candidate-v56-grounding.tar.xz",
+  "archive_bytes": 556256,
+  "archive_members": 233,
+  "archive_sha256": "9e1dc5c58e42c03d86679a590b0ec71fdf372c03f9d0f0ab29595449eb2f3afa",
+  "baseline_commit": "8d86ab8a9ece082b6e56ce4156f6b8fb6fdf58da",
+  "benchmark_model_network_native_calls": 0,
+  "builder_sha256": "9e443aec1f63fa20c6ecc4434c10349dc0e40d51db128bfd0f308a3a6a4760c4",
+  "cache_version": 8,
+  "combined_commit": "1da7cc35fa70a1bc5c11d48e6600c83c7f7b0703",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_rows": 238,
+  "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "fresh_cold_native_preparation_required": true,
+  "new_tests": [
+    "tests/test_grounding_determinism.py"
+  ],
+  "old_preparation_byte_compatibility_claim": false,
+  "parent_archive_sha256": "45d805d083cd993f4467a23d1c23159cf577c60542a7e5671f1e57a824ccf181",
+  "parent_source_freeze_sha256": "f7edec98859f9ac844631cf57fde6cc962b4e3ee00a2db7a15651936a377c9a9",
+  "payload_files": 232,
+  "production_changed_from_parent": [
+    "src/agent/grounding.py",
+    "src/normalizer/fuzzy_normalizer.py"
+  ],
+  "production_source_files": 59,
+  "reviewed_feature_commits": [
+    "9753df0ab1c61c1a17e4ce920e6b19a8a146daa1"
+  ],
+  "root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/candidate-v56-grounding",
+  "run_archive": "research/goal096/runs/v56-grounding/candidate-v56-grounding.tar.xz",
+  "run_source_freeze": "research/goal096/runs/v56-grounding/source-freeze.json",
+  "semantic_version": 36,
+  "source_freeze_sha256": "20d5393ae6f9fc8fa2b61f770abecd043dda36edf44a48e4ebeee2b217f26f8c",
+  "source_parity_sha256": "ca0022dcf871bb66191f597a5e2bdecc80d29cabed60fe88e5532fd09010dd2c",
+  "status": "frozen_unpromoted_V56_no_benchmark_model_calls"
+}

@@ -10,35 +10,30 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish source-only V54-to-V55 contract coverage audit; cold-prepare complete V56 source on new native TRAIN30/PUBLIC14 paths before fresh generation. V45 public0.931 remains selected.",
+  "next_evaluation": "Cold-prepare V56 TRAIN30 and PUBLIC14 in fresh native paths; run DEV24 paired mechanism bank first (two observed unit obligations). Public regeneration waits for actual V56 source/prompt intervention and runtime-control review.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V54_public0p926_rejected_V56_full_gate_passed_actual_contract_coverage_audit_pending",
-  "updated_utc": "2026-11-12T07:17:59.848049+00:00",
+  "status": "V45_public0p931_selected_V54_public0p926_rejected_V56_full_passed_cold_native_preparation_pending",
+  "updated_utc": "2026-11-12T07:33:02.003008+00:00",
   "latest_verified_evaluation_checkpoint": {
-    "status": "terminal_backup_verified",
-    "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "candidate": "V54",
+    "run_id": "9e205154ca0bb6060b4eb495e47e2ddb13af437530b785f517af47900c94a5d1",
     "completed_cases": 1000,
     "total_cases": 1000,
-    "consecutive_failures": 0,
-    "snapshot_id": "edb21d17434948f68f7476efbef4688f",
     "terminal_complete": true,
     "process_exited": true,
-    "archive_sha256": "9cf138b36d2131e5c57b05f8cb11b3169c899c5fd6bbd32f4e962a598741db35",
-    "archive_bytes": 4304904,
-    "verified_unix": 1794443515.6994112,
-    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/edb21d17434948f68f7476efbef4688f",
-    "pruned_extract_ids": [
-      "78d9f7d339f14d398522e02da615891b"
-    ],
-    "updated_unix": 1794443515.7867117
+    "actual_returncode": 0,
+    "independent_terminal_verification": "research/goal096/V54_PUBLIC_VERIFICATION.json",
+    "private_HF_receipt": "research/goal096/HF_V54_PUBLIC_TERMINAL_UPLOAD_RECEIPT.json",
+    "public_PA": 0.926,
+    "selected_as_best": false
   },
   "hf_checkpoint": {
-    "revision": "3d001584ce9090edb7d465f4778e7fe57d606591",
-    "prefix": "experiments/goal096/2026-11-12/v54-public-scored-2b4e746ac1ed",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/3d001584ce9090edb7d465f4778e7fe57d606591/experiments/goal096/2026-11-12/v54-public-scored-2b4e746ac1ed",
-    "file_count": 8,
-    "bytes": 165745,
-    "completed_utc": "2026-11-12T07:02:27.691138+00:00"
+    "revision": "7eebc005c51c08e0edc0c69f22c93972eb18fa30",
+    "prefix": "experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7eebc005c51c08e0edc0c69f22c93972eb18fa30/experiments/goal096/2026-11-12/v56-gate-and-coverage-9067f15e8115",
+    "file_count": 7,
+    "bytes": 1246716,
+    "completed_utc": "2026-11-12T07:24:43.599305+00:00"
   },
   "automatic_backup": {
     "status": "terminal_durable_1000",
@@ -222,18 +217,19 @@
     "native_cache_HF_receipt": "research/goal096/HF_NATIVE_TRAIN_CACHE_UPLOAD_RECEIPT.json"
   },
   "latest_code_validation": {
-    "candidate": "V50_SEM37_MTD_request_contract",
-    "source_files_verified": 58,
-    "test_files_verified": 128,
-    "fixture_files_verified": 1,
-    "passed": 4022,
-    "skipped": 8,
+    "candidate": "V56_grounding_determinism",
+    "source_files_verified": 59,
+    "source_payload_files_verified": 232,
+    "passed": 3997,
+    "skipped": 13,
     "deselected": 1,
     "failures": 0,
     "errors": 0,
-    "wall_seconds": 1368.07,
-    "code_commit": "e814e8d",
-    "verification": "research/goal096/V50_SOURCE_VERIFICATION.json"
+    "wall_seconds": 947.274,
+    "functional_commit": "1da7cc35fa70a1bc5c11d48e6600c83c7f7b0703",
+    "metadata_commit": "1b36b28",
+    "verification": "research/goal096/V56_FULL_SUITE_VERIFICATION.json",
+    "fresh_accuracy_measured": false
   },
   "synthetic_RAG_pilot": {
     "R0": {
@@ -1569,5 +1565,55 @@
     "same_prompt_comparable_initial_slots": 1725,
     "additional_debt_alias_activation_observed": false,
     "causal_gain_demonstrated": false
+  },
+  "V55_actual_contract_coverage": {
+    "paired_questions": 1024,
+    "DEV24_rows": 24,
+    "PUBLIC1000_rows": 1000,
+    "DEV24_changed_fields": {
+      "unit_unknown_to_known": 2
+    },
+    "PUBLIC1000_changed_contracts": 0,
+    "new_Tet_helper_successes": 0,
+    "debt_proof_successes_both_sources": 7,
+    "blocked_APIs": 0,
+    "model_answer_score_reference_calls": 0,
+    "unselected_TRAIN_or_HOLDOUT_bodies_decoded": 0,
+    "reference_or_question_bodies_emitted": false,
+    "accuracy_measured": false,
+    "report": "research/goal096/V55_ACTUAL_COVERAGE.md",
+    "verification_sha256": "c56d416eccdcd90de7505993bc136e498d7d2abef9ddb7194759fc0b844eeac1"
+  },
+  "V50_code_validation": {
+    "candidate": "V50_SEM37_MTD_request_contract",
+    "source_files_verified": 58,
+    "test_files_verified": 128,
+    "fixture_files_verified": 1,
+    "passed": 4022,
+    "skipped": 8,
+    "deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "wall_seconds": 1368.07,
+    "code_commit": "e814e8d",
+    "verification": "research/goal096/V50_SOURCE_VERIFICATION.json"
+  },
+  "V52_terminal_checkpoint": {
+    "status": "terminal_backup_verified",
+    "study_id": "76df6424fa8a845d669a971abf727507de324e1b80527cca82a664b2345b9535",
+    "completed_cases": 1000,
+    "total_cases": 1000,
+    "consecutive_failures": 0,
+    "snapshot_id": "edb21d17434948f68f7476efbef4688f",
+    "terminal_complete": true,
+    "process_exited": true,
+    "archive_sha256": "9cf138b36d2131e5c57b05f8cb11b3169c899c5fd6bbd32f4e962a598741db35",
+    "archive_bytes": 4304904,
+    "verified_unix": 1794443515.6994112,
+    "latest_checkpoint": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v52/public-backups-v1/checkpoints/edb21d17434948f68f7476efbef4688f",
+    "pruned_extract_ids": [
+      "78d9f7d339f14d398522e02da615891b"
+    ],
+    "updated_unix": 1794443515.7867117
   }
 }
