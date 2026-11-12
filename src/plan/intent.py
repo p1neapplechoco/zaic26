@@ -677,7 +677,13 @@ def _question_semantics(question, profile=None, *, names=None):
     if len(found) == 1 and not re.search(r"\b(?:so voi|nam truoc|nam sau)\b", text):
         set_field("period", found[0][1], [found[0][0]])
     elif len(found) == 2 and re.fullmatch(r"\s+so voi\s+", text[found[0][0].end():found[1][0].start()]):
-        set_field("period", {"period": found[0][1], "vs": found[1][1]}, [m for m, _ in found])
+        current, prior = found[0][1], found[1][1]
+        anchored = current.get("kind") == "month" and prior == {"kind": "last_month"}
+        # A bare prior month follows the requested month; another clause or an
+        # explicit execution-time frame does not establish that ownership.
+        ambiguous = re.search(r'''["“”‘’'`«»;\n]|[?.!](?=\s*\S)|\b(?:hien tai|thoi diem|ngay|hom|hnay|nay|dong thoi|sau do)\b''', text)
+        if not anchored or not ambiguous:
+            set_field("period", {"period": current, "vs": "previous" if anchored else prior}, [m for m, _ in found])
         diff = re.search(r"\bchenh lech bao nhieu\b", text)
         if diff and not re.search(r"\b(?:phan tram|%)", text):
             set_field("operation", "diff", [diff])
