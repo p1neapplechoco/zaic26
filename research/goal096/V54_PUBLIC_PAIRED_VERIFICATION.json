@@ -1,0 +1,157 @@
+{
+  "aggregate_count_assertions_passed": true,
+  "all_input_and_analysis_code_pins_unchanged_after_audit": true,
+  "analysis_corrections": [
+    "Initial request hashes use the first two saved messages; full lists retain repair turns.",
+    "Debt cutoff proof is under predicates, not measure.",
+    "Failure stage is a local variable and is not emitted; no stage claims are derived from missing telemetry."
+  ],
+  "best_remains": "V45_PA0.931",
+  "candidate_promoted": false,
+  "canonical_journal_raw_line_hash_multisets_equal_per_run": true,
+  "causal_quality_gain_claim": false,
+  "code_changes_to_production_QA_corpus_aliases_routing_or_grader": 0,
+  "exploratory_canonical_shape_record_JSON_decodes": 6,
+  "frozen_source_identity_and_text_helper_dependency_pins_verified": true,
+  "frozen_span_helper_sha256": "ede6b28edbccbc966774edcf11940bda62a49b92cdc7abe65a6d75302d5bfb1d",
+  "full_canonical_projection_passes_per_run": 6,
+  "full_canonical_record_JSON_decodes_across_repeated_passes": 12000,
+  "input_and_analysis_code_pins": {
+    "/tmp/v54-paired-final.py": {
+      "bytes": 8506,
+      "sha256": "0486923f6583299d4bfdeed939d5db22de0528d7180f390cb2cdf985349dbb06"
+    },
+    "/tmp/v54-paired-followup.py": {
+      "bytes": 4726,
+      "sha256": "902c4ca99f765aae2f1b0e8be1abde096c56bf79409ebdd332a56ea5dd45f22b"
+    },
+    "/tmp/v54-paired-source-audit.py": {
+      "bytes": 9076,
+      "sha256": "7a305a7afe0c91b389af8f7b0e33b113bee0072f5a820978939b51a4d6ca3437"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/agent/grounding.py": {
+      "bytes": 4593,
+      "sha256": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/normalizer/fuzzy_normalizer.py": {
+      "bytes": 26595,
+      "sha256": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/normalizer/vn_text.py": {
+      "bytes": 23500,
+      "sha256": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/plan/entity_spans.py": {
+      "bytes": 3199,
+      "sha256": "ede6b28edbccbc966774edcf11940bda62a49b92cdc7abe65a6d75302d5bfb1d"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/plan/intent.py": {
+      "bytes": 123701,
+      "sha256": "fa1b6290740a394459b5031d835443897602b29be626a1887aa0c2deee544122"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/plan/pipeline.py": {
+      "bytes": 30434,
+      "sha256": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16"
+    },
+    "research/goal096/candidate-v54-debt-alias/src/plan/source_facts.py": {
+      "bytes": 43355,
+      "sha256": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430"
+    },
+    "research/goal096/runs/v45/full-public-v45/attempt-records.jsonl": {
+      "bytes": 105938375,
+      "sha256": "65733b0d382f012fcfec3793e467b6930d660546529ff6d0b0ac0d2200202678"
+    },
+    "research/goal096/runs/v45/full-public-v45/frozen-artifacts.before.json": {
+      "bytes": 59327,
+      "sha256": "a08dd2a25dd371b87bddeb9a8e726b62dbf99a5bf8daa0785a4cb0624197a29f"
+    },
+    "research/goal096/runs/v45/full-public-v45/records.jsonl": {
+      "bytes": 105938375,
+      "sha256": "68157301fd4aeec9eeb808a3830040339fbfd0396dc79acdfbef647d8b7db912"
+    },
+    "research/goal096/runs/v45/full-public-v45/records.run.json": {
+      "bytes": 157854,
+      "sha256": "394460c3626776abe521fef9ca45a81d2bcd377be2e3bf2b00c910a09a9dcea2"
+    },
+    "research/goal096/runs/v54-public-native/verified-terminal-v1/attempt-records.jsonl": {
+      "bytes": 106016072,
+      "sha256": "8e4a82741d0147308982008632a859c6682189c2e7ff0015d5d8650fd6a797ab"
+    },
+    "research/goal096/runs/v54-public-native/verified-terminal-v1/frozen-artifacts.before.json": {
+      "bytes": 60804,
+      "sha256": "a23db5ea58edb3aa714133243bbb25a3f882f46305c7de05939928766b3484f3"
+    },
+    "research/goal096/runs/v54-public-native/verified-terminal-v1/records.jsonl": {
+      "bytes": 106016072,
+      "sha256": "900685301ba53eeaa6552bc65ed001d98d55e75437a28f32f95192a248c47e9b"
+    },
+    "research/goal096/runs/v54-public-native/verified-terminal-v1/records.run.json": {
+      "bytes": 161515,
+      "sha256": "09ab53b8a16ec6e49e6ddd0bab9d0f0621eada3cf2f63dbdb3f37fee0ad0a239"
+    },
+    "research/goal096/runs/v54-public-score/SUMMARY.json": {
+      "bytes": 135635,
+      "sha256": "8b1b3dddaa1e34ee12a8b6a87234cf41627c255128b1f985aa1b60d060ada886"
+    },
+    "research/goal096/runs/v54-public-score/V45_SCORE_METADATA.json": {
+      "bytes": 129663,
+      "sha256": "8d07d4bff7f729f524c1a62862af09d01724df12be0ac71b5033d9aa2e47b106"
+    }
+  },
+  "journal_JSON_decodes": 0,
+  "journal_checks": "Byte-line SHA256 multiset agreement against canonical records; no repeated body decode needed",
+  "limitations": [
+    "Single old versus new run, with no matched fresh V45 service baseline.",
+    "Old detailed service/package runtime observation unavailable.",
+    "Saved plan/answer equality does not establish raw arithmetic or semantic correctness.",
+    "One changed semantic JSON compared by its pin and recorded fingerprints only."
+  ],
+  "logical_DB_equivalence_claim": false,
+  "model_calls": 0,
+  "native_execution_calls": 0,
+  "network_calls": 0,
+  "new_canonical_rows": 1000,
+  "new_journal_rows": 1000,
+  "new_run_id": "9e205154ca0bb6060b4eb495e47e2ddb13af437530b785f517af47900c94a5d1",
+  "old_canonical_rows": 1000,
+  "old_journal_rows": 1000,
+  "one_record_per_question_in_both_journals": true,
+  "output_pins": {
+    "COUNTS.json": {
+      "bytes": 10812,
+      "sha256": "9c2a4f16b10f8d6b17a571efc0ed04eb32bfca89f329935917fa6922a3c88fd8"
+    },
+    "REPORT.md": {
+      "bytes": 6193,
+      "sha256": "5e1e698fdaaa4b181f5a1e3397db346ad36938d139ff5a7d2719309d55f7b44f"
+    }
+  },
+  "output_schema_body_free_assertion_passed": true,
+  "output_scope": "Exactly REPORT.md,COUNTS.json,VERIFICATION.json; aggregate metadata only; no case IDs or question/answer bodies",
+  "paired_question_hashes_and_official_manifest_order_equal": true,
+  "paired_score_metadata_counts": {
+    "new": {
+      "A": 38,
+      "C": 944,
+      "W": 18
+    },
+    "old": {
+      "A": 35,
+      "C": 948,
+      "W": 17
+    }
+  },
+  "pure_text_numeric_span_helper_checks_in_final_analysis": 31,
+  "raw_business_answer_calculations": 0,
+  "raw_databases_opened": 0,
+  "raw_public_questions_file_opened": false,
+  "references_or_private_score_files_opened": 0,
+  "score_delta_PA": -0.005,
+  "score_delta_units": -5,
+  "scorer_or_evaluator_calls_or_imports": 0,
+  "selected_old_run_id": "e370cafce662ecef575d143a4dea5386b03f82ea3e2baaa51a7714b288036cec",
+  "source_metadata_comparison": "Recorded frozen-before fingerprints and prepared-file pins; unavailable cache JSON content not inferred",
+  "status": "PASS_readonly_paired_source_intervention_audit_complete",
+  "unique_paired_questions": 1000,
+  "unique_saved_contexts_decoded": 1000
+}

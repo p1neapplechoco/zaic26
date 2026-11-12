@@ -1,0 +1,456 @@
+{
+  "overview": {
+    "question_comparison": {
+      "qhash_same": 1000,
+      "status_same": 985,
+      "prediction_hash_same": 984,
+      "intent_same": 972,
+      "certs_same": 996,
+      "candidate_raw_hash_same": 977,
+      "source_plan_hash_same": 993,
+      "questions_with_shared_executed_plan": 891
+    },
+    "field_changes": {
+      "entities": 28,
+      "operation": 1,
+      "output": 1,
+      "predicates": 1,
+      "unit": 1,
+      "period": 1,
+      "comparison": 1,
+      "grouping": 1,
+      "measure": 1
+    },
+    "certificate_changes": {
+      "cancellation_reason": 2,
+      "return_reason": 2
+    },
+    "slots": {
+      "shared": 1886,
+      "paired_initial_calls": 1886,
+      "message_hash_same": 1785,
+      "schema_hash_same": 1886,
+      "seed_same": 1886,
+      "thinking_same": 1886,
+      "temperature_same": 1886,
+      "requested_max_tokens_same": 1886,
+      "output_mode_same": 1886,
+      "RAG_selection_same": 1886,
+      "RAG_audit_same": 1886,
+      "both_initial_parsed": 1824,
+      "initial_parsed_same": 1607,
+      "same_prompt_both_initial_parsed": 1725,
+      "same_prompt_initial_parsed_same": 1522,
+      "both_final_executed": 1785,
+      "same_final_executed_plan": 1618,
+      "same_final_executed_plan_answer_same": 1618,
+      "cross_slot_same_Q_unique_executed_plan": 919,
+      "cross_slot_answer_sets_same": 919
+    },
+    "components": [
+      {
+        "changed_sections": [],
+        "slots": 1785
+      },
+      {
+        "changed_sections": [
+          "Established intent evidence"
+        ],
+        "slots": 55
+      },
+      {
+        "changed_sections": [
+          "Name candidates"
+        ],
+        "slots": 46
+      }
+    ],
+    "transition": [
+      {
+        "old": -1,
+        "new": -1,
+        "n": 14
+      },
+      {
+        "old": -1,
+        "new": 1,
+        "n": 3
+      },
+      {
+        "old": 0,
+        "new": -1,
+        "n": 4
+      },
+      {
+        "old": 0,
+        "new": 0,
+        "n": 30
+      },
+      {
+        "old": 0,
+        "new": 1,
+        "n": 1
+      },
+      {
+        "old": 1,
+        "new": 0,
+        "n": 8
+      },
+      {
+        "old": 1,
+        "new": 1,
+        "n": 940
+      }
+    ],
+    "routes": {
+      "old:source_verified": 19,
+      "new:source_verified": 18,
+      "old:agree": 900,
+      "new:agree": 898,
+      "old:all_failed": 26,
+      "new:all_failed": 29,
+      "old:source_plan": 46,
+      "new:source_plan": 46,
+      "old:no_agreement": 9,
+      "old:requirement:missing_rating_dependency": 10,
+      "new:requirement:missing_rating_dependency": 9,
+      "new:no_agreement": 9,
+      "new:requirement:missing_reason_dependency": 1
+    },
+    "collection_sizes": {
+      "intent_changed": 28,
+      "changed_prompt_components": 101,
+      "prediction_changed": 16,
+      "score_changed": 16,
+      "source_plan_seen": 46,
+      "certs_changed": 4,
+      "requirement_guard_seen": 5
+    }
+  },
+  "numeric_span_intervention": {
+    "questions_with_removed_numeric_bindings": 27,
+    "removed_binding_occurrences": 29,
+    "literal_span_checks": 31,
+    "literal_span_rejections": 31,
+    "all_27_questions_explained_by_frozen_text_helper": true,
+    "observed_table_scope_rejections_old": 0,
+    "observed_table_scope_rejections_new": 0
+  },
+  "debt_alias_activation": {
+    "old_questions_with_closed_cutoff_marker": 7,
+    "new_questions_with_closed_cutoff_marker": 7,
+    "marker_changed_questions": 0
+  },
+  "reason_certificate_changes": [
+    {
+      "fact": "cancellation_reason",
+      "old_decision": "absent",
+      "new_decision": "absent",
+      "old_question_matches": null,
+      "new_question_matches": true,
+      "old_score": 1,
+      "new_score": 1,
+      "old_status": "source_verified",
+      "new_status": "source_verified"
+    },
+    {
+      "fact": "return_reason",
+      "old_decision": "unknown",
+      "new_decision": "unknown",
+      "old_question_matches": null,
+      "new_question_matches": true,
+      "old_score": 0,
+      "new_score": 0,
+      "old_status": "all_failed",
+      "new_status": "all_failed"
+    },
+    {
+      "fact": "cancellation_reason",
+      "old_decision": "unknown",
+      "new_decision": "unbound",
+      "old_question_matches": null,
+      "new_question_matches": false,
+      "old_score": 0,
+      "new_score": 0,
+      "old_status": "all_failed",
+      "new_status": "all_failed"
+    },
+    {
+      "fact": "return_reason",
+      "old_decision": "absent",
+      "new_decision": "unbound",
+      "old_question_matches": null,
+      "new_question_matches": false,
+      "old_score": 1,
+      "new_score": 0,
+      "old_status": "source_verified",
+      "new_status": "all_failed"
+    }
+  ],
+  "candidate_grounding": {
+    "changed_questions": 23,
+    "same_membership_scores_order_only": 10,
+    "membership_changed": 13,
+    "recorded_fuzzy_score_sequence_same": 23,
+    "common_candidate_scores_same": 23,
+    "prediction_same": 23,
+    "score_same": 23
+  },
+  "matched_guard_paths": {
+    "same_validated_plan_same_slot_attempt": 1639,
+    "same_plan_and_previous_validated_plan": 1634,
+    "new_scope_rejection_same_plan_previous": 0,
+    "old_answered_new_scope_rejected_same_plan_previous": 0,
+    "new_requirement_rejection_same_plan_previous": 0
+  },
+  "guard_events": {
+    "new_intent_unit_events": 15,
+    "old_intent_period_events": 11,
+    "new_intent_period_events": 6,
+    "old_intent_measure_events": 5,
+    "new_intent_measure_events": 5,
+    "old_intent_unit_events": 13,
+    "old_scope_size_events": 2,
+    "new_scope_size_events": 2,
+    "old_missing_rating_dependency_events": 10,
+    "new_missing_rating_dependency_events": 9,
+    "old_scope_item_events": 5,
+    "new_scope_item_group_events": 3,
+    "old_scope_job_events": 4,
+    "new_scope_job_events": 5,
+    "old_intent_ordered_clauses_events": 3,
+    "new_intent_ordered_clauses_events": 5,
+    "old_intent_output_events": 2,
+    "new_intent_output_events": 6,
+    "new_missing_reason_dependency_events": 1,
+    "new_scope_item_events": 4
+  },
+  "guard_question_counts": {
+    "old_scope_questions": 6,
+    "new_scope_questions": 7,
+    "old_missing_rating_dependency_questions": 4,
+    "new_missing_rating_dependency_questions": 4,
+    "new_missing_reason_dependency_questions": 1
+  },
+  "source_plan_observations": {
+    "old_direct_routes": 46,
+    "new_direct_routes": 46,
+    "both_direct_routes": 46,
+    "same_plan": 46,
+    "same_saved_answer": 46,
+    "same_full_trace": 39
+  },
+  "initial_change_partitions": [
+    {
+      "group": [
+        "none_of_these_initial_changes"
+      ],
+      "n": 946,
+      "score_transitions": [
+        {
+          "old": -1,
+          "new": -1,
+          "n": 13
+        },
+        {
+          "old": -1,
+          "new": 1,
+          "n": 2
+        },
+        {
+          "old": 0,
+          "new": -1,
+          "n": 4
+        },
+        {
+          "old": 0,
+          "new": 0,
+          "n": 23
+        },
+        {
+          "old": 0,
+          "new": 1,
+          "n": 1
+        },
+        {
+          "old": 1,
+          "new": 0,
+          "n": 7
+        },
+        {
+          "old": 1,
+          "new": 1,
+          "n": 896
+        }
+      ],
+      "score_units_delta": -6,
+      "predictions_changed": 14
+    },
+    {
+      "group": [
+        "numeric_intent"
+      ],
+      "n": 27,
+      "score_transitions": [
+        {
+          "old": -1,
+          "new": -1,
+          "n": 1
+        },
+        {
+          "old": -1,
+          "new": 1,
+          "n": 1
+        },
+        {
+          "old": 0,
+          "new": 0,
+          "n": 1
+        },
+        {
+          "old": 1,
+          "new": 1,
+          "n": 24
+        }
+      ],
+      "score_units_delta": 2,
+      "predictions_changed": 1
+    },
+    {
+      "group": [
+        "candidate_grounding"
+      ],
+      "n": 23,
+      "score_transitions": [
+        {
+          "old": 0,
+          "new": 0,
+          "n": 4
+        },
+        {
+          "old": 1,
+          "new": 1,
+          "n": 19
+        }
+      ],
+      "score_units_delta": 0,
+      "predictions_changed": 0
+    },
+    {
+      "group": [
+        "reason_certificate"
+      ],
+      "n": 4,
+      "score_transitions": [
+        {
+          "old": 0,
+          "new": 0,
+          "n": 2
+        },
+        {
+          "old": 1,
+          "new": 0,
+          "n": 1
+        },
+        {
+          "old": 1,
+          "new": 1,
+          "n": 1
+        }
+      ],
+      "score_units_delta": -1,
+      "predictions_changed": 1
+    }
+  ],
+  "input_metadata": {
+    "config_equal": true,
+    "R0_equal": true,
+    "question_order_equal": true,
+    "business_ids_equal": true,
+    "model_identity_equal_excluding_endpoint": true,
+    "old_workers": 32,
+    "new_workers": 32,
+    "old_capacity": 48,
+    "new_capacity": 48,
+    "raw96_relative_hashes_equal": true,
+    "raw96_files": 96,
+    "fingerprints_equal": true,
+    "fingerprint_businesses": 14,
+    "old_detailed_service_runtime_recorded": false,
+    "new_detailed_service_runtime_recorded": true
+  },
+  "prepared_file_hashes": {
+    "raw_metadata_JSON": {
+      "n": 14,
+      "same_sha256": 14
+    },
+    "semantic_metadata_JSON": {
+      "n": 14,
+      "same_sha256": 13
+    },
+    "raw_DuckDB": {
+      "n": 14,
+      "same_sha256": 0
+    },
+    "semantic_DuckDB": {
+      "n": 14,
+      "same_sha256": 0
+    }
+  },
+  "initial_message_hash_verification": {
+    "basis": "First two saved messages; later user repair turns are stored in the same sample message list",
+    "old_initial_samples": 1910,
+    "old_first_two_hash_matches": 1910,
+    "new_initial_samples": 1911,
+    "new_first_two_hash_matches": 1911,
+    "old_samples_with_saved_repair_turn": 166,
+    "new_samples_with_saved_repair_turn": 181
+  },
+  "generation_calls": {
+    "old": {
+      "initial": 1910,
+      "total": 2140,
+      "repair": 230
+    },
+    "new": {
+      "initial": 1911,
+      "total": 2156,
+      "repair": 245
+    },
+    "failure_stage_log_available": false
+  },
+  "primary_metric": {
+    "old": {
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931,
+      "selected_as_best": true
+    },
+    "new": {
+      "correct": 944,
+      "wrong": 18,
+      "abstain": 38,
+      "PA": 0.926,
+      "selected_as_best": false
+    },
+    "difference_PA": -0.005,
+    "paired_score_changes": 16,
+    "paired_prediction_hash_changes": 16
+  },
+  "causal_scope": "Observed input/route strata and saved outputs; no matched fresh V45 baseline, no causal gain estimate",
+  "source_byte_inventory": {
+    "old_production_files": 58,
+    "new_production_files": 59,
+    "unchanged_production_files": 54,
+    "modified": [
+      "src/plan/intent.py",
+      "src/plan/pipeline.py",
+      "src/plan/scope.py",
+      "src/plan/source_facts.py"
+    ],
+    "added": [
+      "src/plan/entity_spans.py"
+    ]
+  }
+}
