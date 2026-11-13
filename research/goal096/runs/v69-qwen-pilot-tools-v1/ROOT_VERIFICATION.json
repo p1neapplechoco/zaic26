@@ -1,0 +1,12 @@
+{
+  "status": "PASS_ROOT_COMBINED_FOCUSED_PREPARATION_AND_RUNNER_TESTS_UNBOUND",
+  "focused_passed": 32,
+  "driver_sha256": "1ae241331f0ac4bca71f84d4e7222cab66029218a51e27ed7be996e98cc55a16",
+  "proofs_sha256": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d",
+  "native_actions": 0,
+  "model_generation_calls": 0,
+  "benchmark_question_values_decoded": 0,
+  "reference_files_opened": 0,
+  "source_FULL_preparation_compatibility_bound": false,
+  "root_junit_sha256": "4fbfde98dd9817371cc79b21044186d61101cfca69fcae8a9c6514b0781a4cfd"
+}

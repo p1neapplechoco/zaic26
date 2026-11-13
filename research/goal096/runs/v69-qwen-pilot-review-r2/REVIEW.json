@@ -1,0 +1,60 @@
+{
+  "author_pins_metadata_drift": {
+    "ROOT_VERIFICATION.json": {
+      "actual": {
+        "bytes": 554,
+        "sha256": "c1c32077a883eec09ea1f0aff47bcc27bab6a424f2da4bd87718a13faa707762"
+      },
+      "pinned": {
+        "bytes": 535,
+        "sha256": "ca7a4d187a1cca60dece363690d1dc8b0586e52878b5fbc05b1bd28793a2fe1f"
+      }
+    }
+  },
+  "author_pins_sha256_at_review": "f8fe72e451e05abb38eedb8c75c82600280f4171af75e1343a8c342145639811",
+  "checks": {
+    "author_file_pins_reopened": 24,
+    "exact_qwen_checkpoint_and_sealed_provenance_guards_retained": true,
+    "fictional_controls_passed": 29,
+    "final_runtime_and_protected_closure_before_success": true,
+    "fresh_v69_preparation_or_explicit_exact_original_reuse_only": true,
+    "independent_controls": 4,
+    "owner_controls": 25,
+    "proofs_before_selected_question_decode": true,
+    "retained_native_source_cases_skip_fixture_owned_exit_guards": true,
+    "template_actual_FULL_PREP_compatibility_hashes_null": true
+  },
+  "fixed_findings": [
+    "All-error compatibility observations refuse; require an error-free stopped schema-valid reply and observed reasoning.",
+    "All16 phase records join four frozen bank case identities and exact effective-request hashes including messages/schema/seed/budget.",
+    "Tokenizer input plus reserved output4096 must fit context32768."
+  ],
+  "held": {
+    "config.json": "e651b52e9513a964db87c602cf896ab9707f83ff45f734eeab778632505329b9",
+    "driver.py": "1ae241331f0ac4bca71f84d4e7222cab66029218a51e27ed7be996e98cc55a16",
+    "proofs.py": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d",
+    "test_proofs.py": "28fb5763c2b2eb7f08f9bfe79b6fb3932f79351e5ae2b672f7ab19fe86ec2a25"
+  },
+  "limits": [
+    "No actual V69 FULL/preparation/service/compatibility binding exists and no native execution validated.",
+    "Future native producer must use documented effective-request hash formula and retain all16 outcomes before QA.",
+    "Comparison with saved Gemma differs by model/BI/source/budget/replacement runtime; descriptive only.",
+    "No actual question/reference/raw metadata/model files opened, no native/API/HF/network or production edits."
+  ],
+  "metadata_drift_disposition": "Root-owned receipt refreshed after author seal; reported for pin refresh. All source/test/config/helper pins exact; no source blocker.",
+  "no_remaining_source_blocker": true,
+  "preserved_red_evidence": [
+    "BOUNDARY_RED.xml",
+    "BOUNDARY_RED_VALID_BASELINE.xml",
+    "../v69-qwen-pilot-tools-v1/COMPAT_RED.xml",
+    "../v69-qwen-pilot-tools-v1/REQUEST_RED.xml"
+  ],
+  "status": "PASS_SOURCE_AND_FICTIONAL_CONTROLS_UNBOUND",
+  "unchanged_helpers": [
+    "controller.py",
+    "parent_driver.py",
+    "json_spans.py",
+    "runner_readiness.py",
+    "train_guard.py"
+  ]
+}

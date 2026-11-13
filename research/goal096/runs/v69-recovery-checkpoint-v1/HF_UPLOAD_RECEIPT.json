@@ -1,0 +1,77 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "ce4a3b5090c2e8b171a724f1a240d8bddaa6b91b",
+  "prefix": "experiments/goal096/2026-11-13/v69-reviewed-recovery-and-evaluation-tools",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/ce4a3b5090c2e8b171a724f1a240d8bddaa6b91b/experiments/goal096/2026-11-13/v69-reviewed-recovery-and-evaluation-tools",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/ce4a3b5090c2e8b171a724f1a240d8bddaa6b91b",
+  "files": {
+    "recovery-tools.tar.gz": {
+      "bytes": 68675,
+      "sha256": "5feee5837d1d19566c56e5851cd8796a8da1e6f588e61dd6d047337b4b3dc4f1"
+    },
+    "RECOVERY_MAP.json": {
+      "bytes": 12828,
+      "sha256": "33fa781d5982d7120ad9f9a7d55bc192deccca39eada5b605b2bacaf07c273aa"
+    },
+    "RAW_INPUT_BACKUP_RECEIPT.json": {
+      "bytes": 1844,
+      "sha256": "d78bc9d121453fba3e27f48cb6843b5c7f22a1e171a57fcd065724ba6b394003"
+    },
+    "RAW_INPUT_ROOT_REOPEN.json": {
+      "bytes": 976,
+      "sha256": "c4364c45c275272cb67f5c5e23d4779ec9245caaee526b2f16ac51b2e33be6e5"
+    },
+    "SOURCE_V69_BACKUP_RECEIPT.json": {
+      "bytes": 3402,
+      "sha256": "f1d59b9c50badd9cdb9188e1d594d68394da5764d6aa9b420bb8de07b49d4f0c"
+    },
+    "PREPARATION_REVIEW.json": {
+      "bytes": 1839,
+      "sha256": "fd387c30e043b1c471b75ff80bc6289bc179fcfde6eecdc9a65db469bf511cb2"
+    },
+    "PILOT_REVIEW.json": {
+      "bytes": 2798,
+      "sha256": "6051a8571954aa663579e63edae769707b5842bcff5812ee670b45fd473f882a"
+    },
+    "ROOT_TOOL_VERIFICATION.json": {
+      "bytes": 554,
+      "sha256": "c1c32077a883eec09ea1f0aff47bcc27bab6a424f2da4bd87718a13faa707762"
+    },
+    "V69_PROGRESS.md": {
+      "bytes": 2766,
+      "sha256": "b0a4df857dc4cfd14916452a07aa1040c5220578d8d3d3c1da4ad5e530edb144"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1314,
+      "sha256": "0c6f2365bee9828a19afc1e9587e8175313cffe26eb0294ad31a9e515b0ae58e"
+    }
+  },
+  "file_count": 10,
+  "bytes": 96996,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "PREPARED_TOOLS_ONLY_UNBOUND_NATIVE_VALIDATION_WAITING_NEW_MOLAB",
+  "verified_results": {
+    "raw_TRAIN_verified_files": 161,
+    "raw_PUBLIC_verified_files": 97,
+    "private_raw_revision": "6402b9c765f2af2af25747b56c74aad71daca7e7",
+    "source_V69_commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+    "root_combined_focused_passed": 32,
+    "pilot_peer_controls_passed": 29,
+    "preparation_peer_controls_passed": 10,
+    "new_native_actions": 0,
+    "new_model_generation_calls": 0,
+    "new_Qwen_DEV_rows": 0,
+    "actual_FULL_bound": false,
+    "actual_preparation_bound": false,
+    "actual_compatibility_bound": false,
+    "quality_measured": false,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T21:40:07.638112+00:00"
+}

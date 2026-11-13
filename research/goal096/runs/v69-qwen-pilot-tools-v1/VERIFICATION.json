@@ -1,0 +1,27 @@
+{
+  "RED_note": "Missing new proof/driver artifacts fail before implementation, including fixture setup failures; preserved as reported.",
+  "RED_receipts": [
+    "RED.xml",
+    "PREP_RED.xml",
+    "COMPAT_RED.xml",
+    "REQUEST_RED.xml"
+  ],
+  "actual_FULL_sha256": null,
+  "actual_QA_bodies_decoded": 0,
+  "actual_compatibility_receipt_sha256": null,
+  "actual_preparation_sha256": null,
+  "combined_passed": 27,
+  "config_sha256": "e651b52e9513a964db87c602cf896ab9707f83ff45f734eeab778632505329b9",
+  "current_peer_boundary_passed": 2,
+  "driver_sha256": "1ae241331f0ac4bca71f84d4e7222cab66029218a51e27ed7be996e98cc55a16",
+  "focused_passed": 25,
+  "minimum_wire_evidence": "At least one stopped/schema-valid/error-free JSON reply plus observed reasoning; partial cutoff outcomes allowed.",
+  "model_API_calls": 0,
+  "native_actions": 0,
+  "parent_driver_sha256": "a014d485df93b81c1d7e8ba70bfcd01fdea2827787aa9349e8c592b5e66e609d",
+  "preferred_preparation_mode": "fresh_v69",
+  "proof_checks_sha256": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d",
+  "quality_measured": false,
+  "status": "SOURCE_FICTIONAL_PASS_UNBOUND_NATIVE_NOT_RUN",
+  "unchanged_controller_parent_and_three_helpers": true
+}

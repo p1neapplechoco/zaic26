@@ -1,0 +1,200 @@
+{
+  "Qwen13_public_downloader": {
+    "all_runtime_asset_bytes": 19329302904,
+    "asset_manifest": "research/goal096/runs/qwen35-preparation-tools-v1/ASSETS.json",
+    "asset_manifest_sha256": "bb1a49207b4e7b65bcad9fc3ef13a1ff1fd780d57b7770115ae8b3e49cfddb55",
+    "canonical_root": "/marimo/goal096-models/qwen35-c20223623576",
+    "explicit_public_token": false,
+    "full_shard_file_bytes": 19306310880,
+    "git_commit_with_both": "d16f340e8f8bdf1c1d91f61726d925548c6e4e33",
+    "model_loading_or_serving": false,
+    "note": "Fresh/identical-owned-prefix resume only. Reverify all13 bytes; prior manifest72f alone does not establish weights exist on replacement. New service/provenance/PID/birth bindings required.",
+    "repo": "Qwen/Qwen3.5-9B",
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "runtime_files": 13,
+    "total_parameters_including_vision_MTP": 9653104368,
+    "worker": "research/goal096/runs/qwen35-preparation-tools-v1/worker.py",
+    "worker_sha256": "575e566dd0d1c75a976b5c96b7fdff86f31212a124778fb3fdc2a57c24a96ca4"
+  },
+  "bootstrap_existing": {
+    "evaluation_python": "/marimo/zaic26-evaluation-venv/bin/python",
+    "limit": "Existing inference bootstrap leaf plus exact historical native-test install argv; neither is a recovered virtualenv/full environment snapshot. Root must verify replacement package/CUDA environment, DuckDB1.5.4/native prerequisites and vLLM0.33 serving install. Current native environment proof records only six package versions. No exact venv/wheel snapshot identified.",
+    "native_test_environment_receipt": {
+      "additional_uv_install_argv": [
+        "uv",
+        "pip",
+        "install",
+        "--python",
+        "/marimo/zaic26-evaluation-venv/bin/python",
+        "pytest==9.2.0",
+        "marimo==0.25.2",
+        "jedi==0.20.1",
+        "markdown==3.11.2",
+        "pymdown-extensions==11.0.2",
+        "tomlkit==0.15.2",
+        "loro==1.17.1",
+        "docutils==0.23",
+        "itsdangerous==2.2.0",
+        "narwhals==2.28.0"
+      ],
+      "bounded_verification": "After root-owned runtime/bootstrap and approved package installation, query installed versions for the exact ten listed distributions plus retained native gate prerequisites, record actual Python/DuckDB/CUDA/vLLM versions, and run the unchanged capsule. Do not infer a full environment snapshot from six recorded package versions.",
+      "new_installer_created": false,
+      "path": "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/goal096-resumed-20261113-v1/test-environment-launch.json",
+      "sha256": "6a4d29f79e24c640924bf8d4d9fcc2809ada4195fc4cabaf8f182a25952058d0",
+      "status": "EXISTING_HISTORICAL_LAUNCH_RECEIPT_NOT_CURRENT_REPLACEMENT_ENVIRONMENT_PROOF"
+    },
+    "private_filename": "experiments/goal096/2026-11-11/frozen-v46-e3e45cb89a3d/recovery/runtime_worker.py",
+    "private_revision": "fe796d70b785ba330238599833dcf8e5f56a7902",
+    "receipt": "research/goal096/HF_V46_SOURCE_UPLOAD_RECEIPT.json",
+    "runtime_tool": "research/goal096/runs/runtime-r2-native-root/runtime_worker.py",
+    "sha256": "fa14ee3b85540a06fc189ed252b83ad57d58fa7e5a30936a1ad2777626195008"
+  },
+  "existing_raw_fallback": {
+    "TRAIN_raw160_private": {
+      "all160_hashes_equal_current_c293_raw_map": true,
+      "bytes": 262731159,
+      "filename": "experiments/goal096/2026-11-12/native-source-cache-08067c1d3c66/native-source-cache-v1.tar.gz",
+      "manifest_sha256": "cbad5e806dd04c1ac141ac834bacbb454e16b875ce13948e2a8f76e08c05f170",
+      "member_manifest": "research/goal096/runs/v53-recovery/native-source-cache-v1.RECEIPT.json",
+      "question_file_included": false,
+      "revision": "f83e5e41c1979e24c4a93fb941cb002371d84c3a",
+      "select_only": "raw/ 160 regular members; do not adopt prepared/ SEM36 cache",
+      "sha256": "08067c1d3c6662fe24d3e66adeaf8a7fe9a700afb646a7585c629da2ce24732a"
+    },
+    "approved_combined_raw_tool": {
+      "handoff": "research/goal096/runs/runtime-r2-native-root/data-tools/HANDOFF.md",
+      "historical_roots": "Commands bind resumed-20261113-v2/raw canonical paths; root must review fresh-root placement before running.",
+      "path": "research/goal096/runs/runtime-r2-native-root/data-tools/restore_raw_worker.py",
+      "pins": "research/goal096/runs/runtime-r2-native-root/data-tools/PAYLOAD_PINS.json",
+      "seven_file_packet_sha256": "7777a6531edb986ce7f27719e6c76e5e2e8948ea06f1e43b0736503b2bc80f02",
+      "sha256": "d96e62b668cb71109f59cf227dfaa1fa925812b467f5ff7024900cf38b7cbaf3",
+      "uses": "Exact official ZIPs, unchanged canonicalizer0842/TRAINrestorer912a; PUBLIC97 incl opaque questions, TRAIN160 plus opaque original question member. No answers opened."
+    },
+    "official_archive_fallbacks": {
+      "PUBLIC": {
+        "bytes": 64149714,
+        "raw97_manifest_sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+        "sha256": "46fb50f926ed1510b9f099a53918f45e304b256680452c93e74401b4a5442c52",
+        "url": "https://dl-challenge.zalo.ai/2026/datamate_dkewxftdzo/public_test.zip"
+      },
+      "TRAIN": {
+        "bytes": 128118095,
+        "opaque_questions_sha256": "b258ebd978a6d51b3b0b431b26926f958e56522beeb7da2984fea8333e21cec1",
+        "raw160_manifest_sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+        "sha256": "c1adbc654a301c30e4cf20b55d301381025f49db1162d88322b552d7472fea01",
+        "url": "https://dl-challenge.zalo.ai/2026/datamate_dkewxftdzo/train.zip"
+      }
+    }
+  },
+  "native_blocker": "Replacement URL/pod missing after HTTP410. V69 actual native/full/preparation/service gates not performed.",
+  "native_fixture14": {
+    "assets": "10 tiny-Qwen2 files at edca82771e1fad8f0b7ce110ffe770c682043fec +4 Gemma tokenizer/config files at43c9d014b231474fa7212dbb48a762566c2b255d; exact14size/SHA map in manifest",
+    "destination": "/marimo/goal096-native-cpu-fixtures-v1/hub",
+    "expected_manifest_in_V69_capsule_sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78",
+    "fixture_bytes_not_downloaded_or_rehashed_by_this_audit": true,
+    "input_manifest": "research/goal096/runs/v61-native-full-tools/FIXTURE_INPUTS.json",
+    "manifest_sha256": "796a5d22f920513a222140dbb72b2350cda2f5ebedca2fed53652ec2a6f094aa",
+    "private_prefix": "experiments/goal096/2026-11-12/post410-partial403-v61-staging-5dddd672fe9d/runs/v61-native-full-tools",
+    "private_tool_revision": "3db6df431c1226e8dbac1961c9f71008705c2030",
+    "receipt": "research/goal096/HF_POST410_SOURCE_RECOVERY_UPLOAD_RECEIPT.json",
+    "restore_tool": "research/goal096/runs/v61-native-full-tools/restore_test_fixtures.py",
+    "restore_tool_sha256": "11a60ad8c8f06b725054735a0ce55e573be4674c5aaccfb392421cb0dd96845e"
+  },
+  "preparation_required": {
+    "current_c293_120_database_backup_verified": false,
+    "evidence": "Current proof bundles bind c293 prepared hashes but do not include DB bytes. V56 private e6297 old120 only30/120 hashes equal c293; oldPUBLIC56 only14/56 equal. f83 cache isSEM36. Do not relabel/adopt these as current c293 or freshV69.",
+    "existing_identity_adapter_parent": "research/goal096/runs/v66-native-preparation-tools/worker.py",
+    "no_new_preparation_or_reuse_claim_made": true,
+    "parent_worker_sha256": "b2bb2b060e82580c3224198975f47c20679d68b326cf3af80e3518b60c769fc6",
+    "recommendation": "FRESH_V69_AFTER_ACTUAL_NEW_V69_FULL_PASS",
+    "required_new_binding": "ActualV69 source8d416/fullhash, fresh roots, raw258 manifest, source27deps, CACHE8/SEM38 and zero question/reference decode/model calls; actual30ready/120 files before new pilot. PUBLIC14/56 needed only for later public work.",
+    "reviewed_inactive_V69_derivative": {
+      "controller": "research/goal096/runs/v69-preparation-tools-v1/controller.py",
+      "controller_sha256": "ea900f197a57622768be9b3893aff9a79ed1607750686f61e091332404f9aac8",
+      "fictional_controls_passed": 10,
+      "peer_review": "research/goal096/runs/v69-preparation-review-r2/REVIEW.json",
+      "peer_review_sha256": "fd387c30e043b1c471b75ff80bc6289bc179fcfde6eecdc9a65db469bf511cb2",
+      "readiness_sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366",
+      "status": "SOURCE_REVIEWED_UNBOUND_ACTUAL_NEW_FULL_REQUIRED",
+      "worker": "research/goal096/runs/v69-preparation-tools-v1/worker.py",
+      "worker_sha256": "d1d1c102149766be59d8d56bd5406fb9581f390aac6d87a66b5371841e9607eb"
+    }
+  },
+  "private_repo": "pineapplechoco/zaic26-molab-outputs",
+  "raw258_preferred": {
+    "PUBLIC97": {
+      "bytes": 109361117,
+      "destination": "/marimo/zaic26-v6/data/public_test",
+      "pins": "current V66 PUBLIC PREPARATION raw_inputs_sha256",
+      "present": 97
+    },
+    "TRAIN161": {
+      "bytes": 194046244,
+      "destination": "/marimo/goal096-v53-recovery/train30-raw/data/train",
+      "pins": "current V66 TRAIN PREPARATION c293 raw_inputs_sha256",
+      "present": 161
+    },
+    "all258_hashes_equal_current_preparation_raw_maps": true,
+    "answers_or_reference_selected": 0,
+    "files": {
+      "ARTIFACT_MANIFEST.json": {
+        "bytes": 449,
+        "sha256": "9abdaba6646c8083c81ce704ed2449a7d2ebe691dcb535f2371ecfd482c40a89"
+      },
+      "RAW_INPUT_MANIFEST.json": {
+        "bytes": 29672,
+        "sha256": "2740b09a76fbe0877ccb5b13f23e605386e1d0b5ebbea6fdea40be08fd6b5390"
+      },
+      "public-raw.tar.gz": {
+        "bytes": 66930348,
+        "sha256": "fef7f5beec96bf37ccb7ff8399a685493fbe915eefdd4c7239636a28132351ac"
+      },
+      "train-raw.tar.gz": {
+        "bytes": 131965810,
+        "sha256": "5fa71bbbff5e6824d33737d9c985eda463da29b3548017cd84fd5c4975b48f48"
+      }
+    },
+    "local_metadata": "research/goal096/runs/v69-recovery-map-v1/LOCAL_RAW_AVAILABILITY.json",
+    "local_metadata_sha256": "e02c54f85e13b62ef1242d0c48f4d82075c8c11619a5f4ef296d8dd68871764b",
+    "missing_or_mismatched": 0,
+    "note": "PRIMARY route removes official-ZIP dependency. Both archives contain flat dataset-relative names beginning calendar.csv; preserve all names/bytes under canonical split roots, including opaque questions. Root owns safe fresh extraction against the exact manifest. This audit read only metadata and did not open either raw archive.",
+    "private_prefix": "experiments/goal096/2026-11-13/exact-raw-inputs-train161-public97",
+    "private_revision": "6402b9c765f2af2af25747b56c74aad71daca7e7",
+    "question_values_decoded": 0,
+    "raw_manifest": "research/goal096/runs/v69-raw-input-backup-v1/stage/RAW_INPUT_MANIFEST.json",
+    "raw_manifest_sha256": "2740b09a76fbe0877ccb5b13f23e605386e1d0b5ebbea6fdea40be08fd6b5390",
+    "root_download_receipt": "research/goal096/runs/v69-raw-input-backup-v1/ROOT_DOWNLOAD_REOPEN.json",
+    "root_download_receipt_sha256": "c4364c45c275272cb67f5c5e23d4779ec9245caaee526b2f16ac51b2e33be6e5",
+    "root_independent_exit0_session": 76575,
+    "status": "ROOT_SECOND_DOWNLOAD_AND_ALL258_SAFE_MEMBER_HASHES_VERIFIED"
+  },
+  "remaining_gates": [
+    "Replacement live URL/runtime required.",
+    "Root-owned fresh safe extraction of verified private raw258 against RAW_INPUT_MANIFEST; no official ZIP required.",
+    "Actual V69 full4521 gate and fresh source-only preparation pending.",
+    "Fresh Qwen13 +known provenance/serviceBI0/sampler0 identity; fictional budget2048/repeatability and source-only preflight before DEV.",
+    "V69 pilot binding/protocol must use new FULL/PREP/confige651; olda014 source328/FULL915/PREPc293 is not executable unchanged.",
+    "No QwenDEV/labels or quality score exists. SelectedV45 .931PUBLIC/.954fullTRAIN unchanged."
+  ],
+  "scope": "Metadata/receipt/tool-byte hashes only; no raw question/reference/model payloads decoded, no downloads/network/native execution.",
+  "source69": {
+    "bytes": 1186809,
+    "commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+    "filename": "experiments/goal096/2026-11-13/v69-reviewed-thinking-budget-native-ready/source-capsule.tar.gz",
+    "future_expected_only": {
+      "deselected": 1,
+      "passed": 4508,
+      "selected": 4521,
+      "skipped": 13
+    },
+    "raw_benchmark_inputs_needed_for_native_unit_gate": false,
+    "receipt": "research/goal096/runs/v69-reviewed-source-hf-v1/HF_UPLOAD_RECEIPT.json",
+    "revision": "b7dd5b235f935ad2c7041f345161e7b5cfe146d6",
+    "root_second_download": "research/goal096/runs/v69-reviewed-source-hf-v1/ROOT_DOWNLOAD_REOPEN.json",
+    "sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b",
+    "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+    "worker_in_capsule": "run_full.py",
+    "worker_sha256": "ef3e9c63115c2d7dd163b849629567622076119c22ef33bc0ec6e6438ed91e81"
+  },
+  "status": "READ_ONLY_EXISTING_RECOVERY_MAP_RAW258_PRIVATE_PRIMARY_VERIFIED_FRESH_V69_PREP_REQUIRED"
+}

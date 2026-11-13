@@ -1,0 +1,41 @@
+{
+  "cohort": "/marimo/goal096-v69-qwen-dev160-v1/COHORT.json",
+  "comparison_scope": "descriptive_model_serving_source_reasoning_budget_comparison",
+  "compatibility": {
+    "bank": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/bank.json",
+    "bank_sha256": null,
+    "launch": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/ROOT_LAUNCH.json",
+    "launch_sha256": null,
+    "poll": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/ROOT_POLL.json",
+    "poll_sha256": null,
+    "receipt": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/RESULT.json",
+    "receipt_sha256": null,
+    "records": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/records.json",
+    "records_sha256": null,
+    "worker": "/marimo/goal096-v69-qwen-dev160-v1/compatibility/worker.py",
+    "worker_sha256": null
+  },
+  "config": "/marimo/goal096-v69-qwen-dev160-v1/tools/config.json",
+  "expected_serving_environment": {
+    "VLLM_BATCH_INVARIANT": "0",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0"
+  },
+  "family": "qwen35",
+  "full_gate": "/marimo/goal096-v69-native-full-gate-v1/out/FULL_GATE.json",
+  "full_sha256": null,
+  "model_proof": "/marimo/goal096-v69-qwen-dev160-v1/proofs/QWEN_MODEL_MANIFEST.json",
+  "model_provenance_files": {},
+  "model_root": "/marimo/goal096-models/qwen35-c20223623576",
+  "native_root": "/marimo/goal096-v69-qwen-dev160-v1",
+  "preparation": "/marimo/goal096-v69-train30-cold-v1/PREPARATION.json",
+  "preparation_mode": "fresh_v69",
+  "preparation_sha256": null,
+  "protected_files": {},
+  "protocol": "/marimo/goal096-v69-qwen-dev160-v1/PROTOCOL.json",
+  "service": "/marimo/goal096-serving-v69-qwen-bi0-v1/SERVICE_READY.json",
+  "source_map": "/marimo/goal096-v69-native-full-gate-v1/SOURCE_FREEZE.json",
+  "source_root": "/marimo/goal096-v69-native-full-gate-v1/candidate",
+  "split": "/marimo/goal096-v53-recovery/train30-raw/data/train",
+  "status": "UNBOUND_PREPARED_ONLY_NOT_AUTHORIZING_INFERENCE",
+  "work": "/marimo/goal096-v69-train30-cold-v1"
+}

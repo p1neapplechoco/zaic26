@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish local V69 optional reasoning-budget checks and native capsule. On a replacement Molab pod, validate the exact source natively and freeze a Qwen9B BI0/budget2048 candidate evaluation on the same ungraded DEV160. No Qwen DEV generation or new quality gain yet.",
+  "next_evaluation": "On a replacement Molab endpoint: restore exact raw258 and reviewed environment/fixtures, run the exact V69 native gate, fresh source preparation and direct budgeted-client compatibility; bind and run Qwen DEV160, then score only complete durable outputs. No new accuracy claim yet.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V69_SOURCE_PUSHED_LOCAL_PASS_NATIVE_WAITING_REPLACEMENT_V45_SELECTED",
-  "updated_utc": "2026-11-13T20:54:38.989176+00:00",
+  "status": "V69_OFFLINE_TOOLS_COMPLETE_NATIVE_AND_EVALUATION_WAITING_REPLACEMENT_MOLAB_V45_SELECTED",
+  "updated_utc": "2026-11-13T22:01:41.492872+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V64",
     "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
@@ -3751,5 +3751,46 @@
       "all_files_root_independently_downloaded": true
     },
     "native_capsule_sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b"
+  },
+  "runtime_raw_recovery_backup": {
+    "revision": "6402b9c765f2af2af25747b56c74aad71daca7e7",
+    "prefix": "experiments/goal096/2026-11-13/exact-raw-inputs-train161-public97",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/6402b9c765f2af2af25747b56c74aad71daca7e7/experiments/goal096/2026-11-13/exact-raw-inputs-train161-public97",
+    "file_count": 4,
+    "archive_members": {
+      "train": 161,
+      "public": 97
+    },
+    "all_raw258_hashes_independently_reopened": true,
+    "question_values_decoded": 0,
+    "reference_files_included": 0,
+    "prepared_database_files_included": 0,
+    "fresh_V69_preparation_required_on_replacement": true
+  },
+  "v69_prepared_recovery_tools": {
+    "status": "REVIEWED_UNBOUND_NO_NATIVE_EXECUTION",
+    "HF_revision": "ce4a3b5090c2e8b171a724f1a240d8bddaa6b91b",
+    "HF_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/ce4a3b5090c2e8b171a724f1a240d8bddaa6b91b/experiments/goal096/2026-11-13/v69-reviewed-recovery-and-evaluation-tools",
+    "HF_files": 10,
+    "root_verified_tool_members": 33,
+    "source_preparation_peer_controls_passed": 10,
+    "pilot_peer_controls_passed": 29,
+    "root_combined_focused_passed": 32,
+    "actual_FULL_sha256": null,
+    "actual_preparation_sha256": null,
+    "actual_compatibility_sha256": null,
+    "Qwen_DEV_generated": 0,
+    "quality_measured": false,
+    "direct_compatibility_producer": {
+      "revision": "d1cdd74631c06891a1c30c3e05ad74ab8ab93b06",
+      "prefix": "experiments/goal096/2026-11-13/v69-direct-budgeted-compatibility-producer",
+      "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/d1cdd74631c06891a1c30c3e05ad74ab8ab93b06/experiments/goal096/2026-11-13/v69-direct-budgeted-compatibility-producer",
+      "file_count": 8,
+      "root_all_files_reopened": true,
+      "producer_peer_passed": 5,
+      "root_combined_focused_passed": 35,
+      "actual_metadata_bound": false,
+      "actual_live_calls": 0
+    }
   }
 }

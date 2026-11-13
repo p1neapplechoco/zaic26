@@ -1,0 +1,46 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_PRODUCER_CHECKPOINT_REOPEN",
+  "revision": "d1cdd74631c06891a1c30c3e05ad74ab8ab93b06",
+  "files": {
+    "compatibility-producer.tar.gz": {
+      "bytes": 29241,
+      "sha256": "c5b0999f9f41a54b767e80ae41d54e200854209f72e41d51944d1d39ea1291ed"
+    },
+    "ROOT_VERIFICATION.json": {
+      "bytes": 448,
+      "sha256": "f2f6466fda1a74084afad96695723fc5a315dfcfa1bb6a79fd913c659a5e8cd1"
+    },
+    "PRODUCER_REVIEW.json": {
+      "bytes": 1922,
+      "sha256": "8610c76f62d067c88319a3f2bb7ebd01d9c4abfd160fa0e30ccf2ceb9d78332a"
+    },
+    "PRODUCER_PINS.json": {
+      "bytes": 1381,
+      "sha256": "f56c89f0d66ae38f28416d284329b3c0cdd209160343fef8cb9c992de1105fe8"
+    },
+    "PREVIOUS_RECOVERY_TOOLS_RECEIPT.json": {
+      "bytes": 3095,
+      "sha256": "4d21a1e57bf4cdda4678e0c199a4ec9bf8c15ebe7b317624ee63862c88e15aaa"
+    },
+    "RAW258_BACKUP_RECEIPT.json": {
+      "bytes": 1844,
+      "sha256": "d78bc9d121453fba3e27f48cb6843b5c7f22a1e171a57fcd065724ba6b394003"
+    },
+    "SOURCE_V69_BACKUP_RECEIPT.json": {
+      "bytes": 3402,
+      "sha256": "f1d59b9c50badd9cdb9188e1d594d68394da5764d6aa9b420bb8de07b49d4f0c"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1048,
+      "sha256": "770ad11f874ec51b1edeb19ab3f35b717157a254c49f8ad7804b879060657ecc"
+    }
+  },
+  "file_count": 8,
+  "tool_members": 9,
+  "all_tool_hashes_verified": true,
+  "root_focused_passed": 35,
+  "actual_native_actions": 0,
+  "actual_model_API_calls": 0,
+  "actual_benchmark_question_values_decoded": 0,
+  "actual_inference_binding_complete": false
+}

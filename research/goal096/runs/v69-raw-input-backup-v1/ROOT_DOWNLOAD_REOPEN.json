@@ -1,0 +1,32 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_RAW_INPUT_ARCHIVE_REOPEN",
+  "revision": "6402b9c765f2af2af25747b56c74aad71daca7e7",
+  "files": {
+    "train-raw.tar.gz": {
+      "bytes": 131965810,
+      "sha256": "5fa71bbbff5e6824d33737d9c985eda463da29b3548017cd84fd5c4975b48f48"
+    },
+    "public-raw.tar.gz": {
+      "bytes": 66930348,
+      "sha256": "fef7f5beec96bf37ccb7ff8399a685493fbe915eefdd4c7239636a28132351ac"
+    },
+    "RAW_INPUT_MANIFEST.json": {
+      "bytes": 29672,
+      "sha256": "2740b09a76fbe0877ccb5b13f23e605386e1d0b5ebbea6fdea40be08fd6b5390"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 449,
+      "sha256": "9abdaba6646c8083c81ce704ed2449a7d2ebe691dcb535f2371ecfd482c40a89"
+    }
+  },
+  "file_count": 4,
+  "archive_member_counts": {
+    "train": 161,
+    "public": 97
+  },
+  "all258_raw_member_hashes_verified": true,
+  "question_values_decoded": 0,
+  "reference_files_opened": 0,
+  "prepared_database_files_included": 0,
+  "model_calls": 0
+}

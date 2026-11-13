@@ -1,0 +1,33 @@
+{
+  "actual_QA_or_reference_values_read": false,
+  "actual_native_or_preparation_or_model_calls": 0,
+  "binding_status": "No actual binding; actual newV69FULL does not yet exist on replacement.",
+  "blockers": [],
+  "checked": [
+    "FixedV69source8d416/commit4d3065/archive087 and exact4521/4508/13/1 actualFULL-attestation identity checks before imports.",
+    "Source60 completeinventory/bytes, unchanged27dependencyproof4e722 and config29f pins retained.",
+    "New source-only work roots v69-public14/train30 are fixed and existingwork is refused by unchangedmain; no adoption or resume.",
+    "Controller consumes externallysupplied64hex SHA; bothworker/controller requireCLI pin and refuse mismatch before child/openedoutputs.",
+    "Original preparation/noquestion/source-report/source-snapshot/presnapshot functions exactparentAST; no model/preparation authority added."
+  ],
+  "combined_passed": 10,
+  "controller_sha256": "ea900f197a57622768be9b3893aff9a79ed1607750686f61e091332404f9aac8",
+  "fresh_peer_passed": 3,
+  "owner_passed": 7,
+  "parent_worker_sha256": "b2bb2b060e82580c3224198975f47c20679d68b326cf3af80e3518b60c769fc6",
+  "reviewer_production_edits": false,
+  "root_prebind_obligation": "Root must reopen actual full XML/source/fixture/childexit proof and supply new immutable private BINDING with its externalSHA, source/raw/dependency proof files and fresh roots. Inherited worker consumes rootpinned full attestation; it does not replace that rootclosure.",
+  "status": "PASS_SOURCE_AND_FICTIONAL_FRESH_PREPARATION_ADAPTER_UNBOUND",
+  "unchanged_parent_function_ASTs": [
+    "require",
+    "sha",
+    "dump",
+    "state",
+    "no_question_bodies",
+    "snapshot",
+    "prepared_snapshot",
+    "source_report",
+    "main"
+  ],
+  "worker_sha256": "d1d1c102149766be59d8d56bd5406fb9581f390aac6d87a66b5371841e9607eb"
+}

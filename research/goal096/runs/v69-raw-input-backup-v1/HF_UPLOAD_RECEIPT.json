@@ -1,0 +1,46 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "6402b9c765f2af2af25747b56c74aad71daca7e7",
+  "prefix": "experiments/goal096/2026-11-13/exact-raw-inputs-train161-public97",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/6402b9c765f2af2af25747b56c74aad71daca7e7/experiments/goal096/2026-11-13/exact-raw-inputs-train161-public97",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/6402b9c765f2af2af25747b56c74aad71daca7e7",
+  "files": {
+    "train-raw.tar.gz": {
+      "bytes": 131965810,
+      "sha256": "5fa71bbbff5e6824d33737d9c985eda463da29b3548017cd84fd5c4975b48f48"
+    },
+    "public-raw.tar.gz": {
+      "bytes": 66930348,
+      "sha256": "fef7f5beec96bf37ccb7ff8399a685493fbe915eefdd4c7239636a28132351ac"
+    },
+    "RAW_INPUT_MANIFEST.json": {
+      "bytes": 29672,
+      "sha256": "2740b09a76fbe0877ccb5b13f23e605386e1d0b5ebbea6fdea40be08fd6b5390"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 449,
+      "sha256": "9abdaba6646c8083c81ce704ed2449a7d2ebe691dcb535f2371ecfd482c40a89"
+    }
+  },
+  "file_count": 4,
+  "bytes": 198926279,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "RAW_INPUT_BACKUP_ONLY_NO_PREPARATION_OR_INFERENCE",
+  "verified_results": {
+    "TRAIN_raw_files": 161,
+    "PUBLIC_raw_files": 97,
+    "raw_bytes": 303407361,
+    "question_values_decoded": 0,
+    "reference_files_opened": 0,
+    "model_calls": 0,
+    "prepared_database_files_included": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T21:13:29.116263+00:00"
+}

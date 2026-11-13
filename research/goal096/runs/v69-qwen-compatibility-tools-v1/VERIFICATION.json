@@ -1,0 +1,13 @@
+{
+  "actual_benchmark_bodies_read": 0,
+  "actual_native_model_calls": 0,
+  "bank_sha256": "137b916ca8415ebda17cc4da17385342407a5a6409bb44871b10541a138c8a16",
+  "contract_byte_exact_738b": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d",
+  "guard_byte_exact": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d",
+  "initial_missing_worker_RED": 3,
+  "metadata_actual_service_sha256": null,
+  "owner_controls_passed": 3,
+  "quality_measured": false,
+  "status": "SOURCE_FAKE_CLIENT_PASS_UNBOUND",
+  "worker_sha256": "e3794124a69f0a94407e330232f2fbe314e05618b5bd0e98cdd71d5a89a45ce0"
+}

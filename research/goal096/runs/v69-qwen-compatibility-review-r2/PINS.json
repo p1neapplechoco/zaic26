@@ -1,0 +1,17 @@
+{
+  "files": {
+    "FINAL.xml": {
+      "bytes": 1074,
+      "sha256": "72de14265e9ef57b3393d607844e27a93170c16d230cc9367ffe0bee01903db6"
+    },
+    "REVIEW.json": {
+      "bytes": 1922,
+      "sha256": "8610c76f62d067c88319a3f2bb7ebd01d9c4abfd160fa0e30ccf2ceb9d78332a"
+    },
+    "test_contract.py": {
+      "bytes": 1876,
+      "sha256": "95ea5fd14d0b8ccc9a8780f3b1ee4b5b9b15484133f4b4523395dfeef01aa7e4"
+    }
+  },
+  "status": "PASS_SOURCE_FAKE_CLIENT_UNBOUND"
+}

@@ -1,0 +1,9 @@
+{
+  "config": "/marimo/goal096-v69-qwen-dev160-v1/tools/config.json",
+  "model_proof": "/marimo/goal096-v69-qwen-dev160-v1/proofs/QWEN_MODEL_MANIFEST.json",
+  "service": "/marimo/goal096-serving-v69-qwen-bi0-v1/SERVICE_READY.json",
+  "service_sha256": null,
+  "source_map": "/marimo/goal096-v69-native-full-gate-v1/SOURCE_FREEZE.json",
+  "source_root": "/marimo/goal096-v69-native-full-gate-v1/candidate",
+  "status": "UNBOUND_PREPARED_ONLY"
+}

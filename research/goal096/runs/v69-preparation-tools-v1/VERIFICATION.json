@@ -1,0 +1,27 @@
+{
+  "parent_worker_sha256": "8c82dc0807c60f51edf363c28529d97bb5947504e77ee7e75ec21c3448a853a9",
+  "worker_sha256": "d1d1c102149766be59d8d56bd5406fb9581f390aac6d87a66b5371841e9607eb",
+  "scope": "V69 identities, exact new native counts/commit/archive, unbound SHA supplied only at launch; source preparation and source audit functions retained",
+  "native_preparation_performed": false,
+  "model_calls": 0,
+  "controller_sha256": "ea900f197a57622768be9b3893aff9a79ed1607750686f61e091332404f9aac8",
+  "unchanged_preparation_and_source_audit_functions": [
+    "require",
+    "sha",
+    "dump",
+    "state",
+    "no_question_bodies",
+    "snapshot",
+    "prepared_snapshot",
+    "source_report",
+    "main"
+  ],
+  "focused_passed": 7,
+  "source_binding_RED_failures": 1,
+  "controller_missing_pin_mutation_refused_before_launch": true,
+  "model_generation_calls": 0,
+  "benchmark_question_values_decoded": 0,
+  "reference_files_opened": 0,
+  "binding_template_is_unbound": true,
+  "source_prep_peer_review_sha256": "fd387c30e043b1c471b75ff80bc6289bc179fcfde6eecdc9a65db469bf511cb2"
+}

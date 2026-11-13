@@ -1,0 +1,22 @@
+{
+  "train": {
+    "root": "data/train",
+    "expected": 161,
+    "present": 161,
+    "missing": [],
+    "mismatched": [],
+    "total_present_bytes": 194046244,
+    "question_values_decoded": 0,
+    "reference_files_opened": 0
+  },
+  "public": {
+    "root": "data/public_test",
+    "expected": 97,
+    "present": 97,
+    "missing": [],
+    "mismatched": [],
+    "total_present_bytes": 109361117,
+    "question_values_decoded": 0,
+    "reference_files_opened": 0
+  }
+}

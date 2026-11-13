@@ -1,0 +1,7 @@
+{
+  "parent_worker_sha256": "8c82dc0807c60f51edf363c28529d97bb5947504e77ee7e75ec21c3448a853a9",
+  "worker_sha256": "d1d1c102149766be59d8d56bd5406fb9581f390aac6d87a66b5371841e9607eb",
+  "scope": "V69 identities, exact new native counts/commit/archive, unbound SHA supplied only at launch; source preparation and source audit functions retained",
+  "native_preparation_performed": false,
+  "model_calls": 0
+}

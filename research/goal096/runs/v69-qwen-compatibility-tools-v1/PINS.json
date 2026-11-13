@@ -1,0 +1,45 @@
+{
+  "files": {
+    "GREEN.xml": {
+      "bytes": 740,
+      "sha256": "91f63f24b2126881d7fdc6eb8385ddeaf3fc19ea0b02ea44036c2bd43deb4b65"
+    },
+    "HANDOFF.md": {
+      "bytes": 2617,
+      "sha256": "9ba7304a01deaf004c8f3f2a1269f64a847a6067a554c51192aed42d8761c54d"
+    },
+    "METADATA.template.json": {
+      "bytes": 444,
+      "sha256": "002117db9ef5117d6cdcf00be025b134aae2edd62088b6e50344d42b714714fa"
+    },
+    "RED.xml": {
+      "bytes": 4238,
+      "sha256": "784df4b2238d7ddaed73b75e6604c408e0b878515f687016a715d1f1662b63aa"
+    },
+    "VERIFICATION.json": {
+      "bytes": 617,
+      "sha256": "f3ebc7e7d668cfa1f68ee34b3cdf4a5070bc18712140185026fd18b6f31e8ea7"
+    },
+    "bank.json": {
+      "bytes": 285693,
+      "sha256": "137b916ca8415ebda17cc4da17385342407a5a6409bb44871b10541a138c8a16"
+    },
+    "contract.py": {
+      "bytes": 11643,
+      "sha256": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d"
+    },
+    "test_worker.py": {
+      "bytes": 3179,
+      "sha256": "173c4b06c825b25a563f99610c55585fe7d4e9dbe8842a14931d1a5a070d05b4"
+    },
+    "train_guard.py": {
+      "bytes": 30144,
+      "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+    },
+    "worker.py": {
+      "bytes": 8363,
+      "sha256": "e3794124a69f0a94407e330232f2fbe314e05618b5bd0e98cdd71d5a89a45ce0"
+    }
+  },
+  "status": "HOLD_UNBOUND"
+}

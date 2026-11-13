@@ -1,0 +1,15 @@
+{
+  "status": "UNBOUND_V69_COLD_PREPARATION_NATIVE_FULL_REQUIRED",
+  "source_commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+  "source_root": "/marimo/goal096-v69-native-full-gate-v1/candidate",
+  "source_freeze_path": "/marimo/goal096-v69-native-full-gate-v1/SOURCE_FREEZE.json",
+  "source_freeze_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "archive_path": "/marimo/goal096-v69-native-full-gate-v1/capsule.tar.gz",
+  "archive_sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b",
+  "full_gate_path": "/marimo/goal096-v69-native-full-gate-v1/out/FULL_GATE.json",
+  "full_gate_sha256": null,
+  "config_path": "/marimo/goal096-v69-native-full-gate-v1/candidate/research/v45-goal/candidate-config.json",
+  "cache_version": 8,
+  "semantic_version": 38,
+  "model_calls": 0
+}

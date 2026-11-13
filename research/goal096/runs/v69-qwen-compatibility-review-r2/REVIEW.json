@@ -1,0 +1,35 @@
+{
+  "author_pins_sha256": "f56c89f0d66ae38f28416d284329b3c0cdd209160343fef8cb9c992de1105fe8",
+  "checks": {
+    "all16_attempts_errors_and_raw_replies_saved_before_parse": true,
+    "author_file_pins_exact": 10,
+    "case_phase_effective_request_hashes_match_contract738b": true,
+    "controls_passed": 5,
+    "direct_pinned_V69_LLMClient_budget2048": true,
+    "fixed_loopback_endpoint_only": true,
+    "four_fictional_bank_schemas_valid": true,
+    "generated_fake_outcomes_accepted_by_existing_proof_contract": true,
+    "independent_controls": 2,
+    "legacy_contract_and_guard_byte_exact": true,
+    "no_benchmark_dataset_or_solver_access": true,
+    "owner_controls": 3,
+    "pre_generation_context_output_reservation": true,
+    "unbound_metadata_refuses_before_runtime_setup": true
+  },
+  "held": {
+    "METADATA.template.json": "002117db9ef5117d6cdcf00be025b134aae2edd62088b6e50344d42b714714fa",
+    "bank.json": "137b916ca8415ebda17cc4da17385342407a5a6409bb44871b10541a138c8a16",
+    "contract.py": "738b58b37810bd46a7eee273e791ae83a4d07d89b8a94d3d1e13afe1d04dd27d",
+    "test_worker.py": "173c4b06c825b25a563f99610c55585fe7d4e9dbe8842a14931d1a5a070d05b4",
+    "train_guard.py": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d",
+    "worker.py": "e3794124a69f0a94407e330232f2fbe314e05618b5bd0e98cdd71d5a89a45ce0"
+  },
+  "limits": [
+    "No actual metadata/service/native compatibility execution or model calls performed.",
+    "Root must own real source/service/model binding and actual launch/poll/exit receipts; this producer does not certify its own process exit.",
+    "Four fictional cases and observed repeats establish bounded compatibility only, not semantic quality, batch invariance or engine-batch overlap.",
+    "SDK retries explicitly zero; counts represent recorded logical client attempts."
+  ],
+  "remaining_source_blockers": [],
+  "status": "PASS_SOURCE_FAKE_CLIENT_UNBOUND"
+}
