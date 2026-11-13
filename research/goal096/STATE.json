@@ -10,20 +10,23 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Close current fresh V64 PUBLIC1000 run with actual native exit and private terminal checkpoint; independently grade all1000 with unchanged owner reference and scorer. Keep V45 selected until complete measured evidence. V65 grouping-only work is isolated and unmeasured.",
+  "next_evaluation": "Run the preregistered three-arm DEV160 pilot after binding review; preserve complete actual-exit artifacts for all arms before unchanged TRAIN grading. No automatic promotion from this small pilot.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V64_PUBLIC1000_RUNNING_BATCH_INVARIANT1_V45_PUBLIC_0.931_SELECTED",
-  "updated_utc": "2026-11-13T15:28:35.203990+00:00",
+  "status": "V66_FROZEN_DEV160_THREE_ARM_INFERENCE_RUNNING_V45_SELECTED",
+  "updated_utc": "2026-11-13T17:27:49.379853+00:00",
   "latest_verified_evaluation_checkpoint": {
-    "candidate": "V62",
-    "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
+    "candidate": "V64",
+    "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
     "completed_cases": 1000,
     "total_cases": 1000,
     "terminal_complete": true,
     "actual_returncode": 0,
-    "public_PA": 0.92,
+    "public_PA": 0.928,
+    "correct": 945,
+    "wrong": 17,
+    "abstain": 38,
     "selected_as_best": false,
-    "independent_score_sha256": "ddc19ffdfe75ce5d152830b79d62a17786bfea87d956a216d138d7f84a560699"
+    "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
   },
   "hf_checkpoint": {
     "candidate": "V64",
@@ -2982,6 +2985,22 @@
       "cutoff_only_cases": 3,
       "quorum_abstentions_with_a_correct_saved_answer": 4,
       "limits": "Saved traces and owner-reference grading do not establish raw-source truth; failure-triggered inspection misses most accepted-wrong paths."
+    },
+    "persistent_source_plan_raw_audit": {
+      "status": "RAW_COUNTS_RECONCILED_REFERENCE_IDENTITY_UNRESOLVED",
+      "raw_sales_workbooks": 2,
+      "raw_rows_with_order_ids": 152739,
+      "unique_order_ids": 40154,
+      "conflicting_nonblank_identity_status_or_date_fields": 0,
+      "orders_with_display_spelling_variants": 4820,
+      "raw_counts_match_saved_SQL": true,
+      "unique_winner_matches_prediction": true,
+      "owner_reference_observed_identity_matches": 0,
+      "official_aliases_available": false,
+      "reference_or_grader_changed": false,
+      "offline_PA_adjusted": false,
+      "audit_sha256": "dc792da40e68f4ef2f31392ce41209c9d2542ac6465b23eb0adbc09eab52ed58",
+      "directory": "research/goal096/runs/v64-persistent-source-plan-raw-audit-r2"
     }
   },
   "historical_hf_checkpoint_before_v64": {
@@ -3061,14 +3080,24 @@
     "native_full_independent_closure_sha256": "6da0e6c6980c330a714dd0d80ae989132b6dee56ced04d08666419f51b28db4e"
   },
   "declared_source_inspection_work": {
-    "status": "DESIGN_ROOT_REVIEWED_SOURCE_ONLY_IMPLEMENTATION_IN_ISOLATED_WORKTREE",
+    "status": "COMMITTED_PUSHED_REVIEWED_NATIVE_FULL_AND_SOURCE_PREFLIGHT_PASS",
     "parent": "f38111a8dea3b70853bda7c033abf356ee832e42",
     "branch": "work/goal096-declared-source-inspection",
     "default_enabled": false,
     "design_sha256": "dd712a6da440a16698e9312d649ce3c7d9e09b32497b49ddf833c7dcc342127e",
     "builder_check_sha256": "25cf792cae972d1350c9201bd4d996609552c4aaef3bedcbca83506285eb29bb",
     "measured_benefit": null,
-    "actual_data_or_model_access_by_implementer": false
+    "actual_data_or_model_access_by_implementer": false,
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "owner_passed": 68,
+    "neighbor_passed_including_owner": 600,
+    "parent_selected_ids_retained": 4407,
+    "selected_ids_collected": 4475,
+    "root_owner_and_collection_reopened": true,
+    "native_full_gate_measured": true,
+    "commit_pending": false,
+    "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+    "independent_review_passed": 81
   },
   "hf_V64_scored_essentials": {
     "status": "uploaded_and_download_verified",
@@ -3082,7 +3111,7 @@
     "root_independent_download": "research/goal096/runs/v64-final-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
   },
   "source_repair_DEV160_pilot": {
-    "status": "PREREGISTERED_UNLAUNCHED",
+    "status": "FROZEN_THREE_ARM_INFERENCE_RUNNING_UNSCORED",
     "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
     "questions": 160,
     "DEV_businesses": 20,
@@ -3090,8 +3119,30 @@
     "question_asof_JSON_values_decoded_for_selection": 0,
     "reference_files_opened_for_selection": 0,
     "same_source_arms": "repair_context=true with source inspection off/on",
-    "model_calls": 0,
-    "implementation_and_native_gates_pending": true
+    "model_calls": null,
+    "implementation_and_native_gates_pending": false,
+    "driver_fictional_tests_passed": 36,
+    "driver_status": "D795_REVIEWED_NATIVE_PREFLIGHT_PASS",
+    "shared_control_thinking_false_arm_preregistered": true,
+    "binding_sha256": "2e9bd94c93846df8d1490a3aef3faba56e6e2ccfb67347bc29ee2236d4478104",
+    "native_preflight_actual_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "selected_per_arm": 160,
+    "ready_businesses_per_arm": 20,
+    "preflight_generation_calls": 0,
+    "protected_unchanged": true,
+    "native_controller_pid": 44334,
+    "native_controller_birth": 2890268,
+    "started_utc": "2026-11-13T17:26:46.158683+00:00",
+    "first_child_pid": 44335,
+    "first_child_birth": 2890274,
+    "first_arm": "repair_context_only",
+    "binding_review": "PASS_NO_CONCRETE_BLOCKER",
+    "service_review": "PASS_NO_CONCRETE_BLOCKER",
+    "generation_calls": null
   },
   "hf_V65_native_and_V64_diagnostic": {
     "status": "uploaded_and_download_verified",
@@ -3103,5 +3154,74 @@
     "completed_utc": "2026-11-13T15:27:10.869161+00:00",
     "receipt": "research/goal096/runs/v65-full-diagnostic-essentials-r2/HF_UPLOAD_RECEIPT.json",
     "root_independent_download": "research/goal096/runs/v65-full-diagnostic-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
+  },
+  "V66_native_full": {
+    "status": "PASS_NATIVE_FULL_CPU_GATE",
+    "native_root": "/marimo/goal096-v66-native-full-gate-v1",
+    "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "capsule_sha256": "23a12bc6dbb8c491574636c3375aab0d671aa70b2515f5e14cf33c792d517e54",
+    "outer_pid": 47062,
+    "outer_birth": 2569408,
+    "pytest_child_pid": 47063,
+    "pytest_child_birth": 2569441,
+    "started_utc": "2026-11-13T16:33:17.833055+00:00",
+    "selected": 4475,
+    "expected_passed_if_gate_passes": 4462,
+    "expected_original_skips": 13,
+    "expected_deselected": 1,
+    "actual_result": {
+      "passed": 4462,
+      "skipped": 13,
+      "deselected": 1,
+      "selected": 4475,
+      "failures": 0,
+      "errors": 0,
+      "actual_child_returncode": 0,
+      "actual_outer_returncode": 0
+    },
+    "quality_measured": false,
+    "full_gate_sha256": "a2f117f2ba9a72ce243474227d5e1208c1c17302612d322a9dcfdd804a04c129",
+    "finished_utc": "2026-11-13T16:47:48.837316+00:00",
+    "root_reopen": "research/goal096/runs/v66-native-full-packet-v1/ROOT_NATIVE_REOPEN.json"
+  },
+  "V66_fresh_preparation": {
+    "status": "PUBLIC14_TRAIN30_ACTUAL_EXIT_ZERO_SOURCE_ONLY",
+    "public_businesses": 14,
+    "train_businesses": 30,
+    "public_prepared_files": 56,
+    "train_prepared_files": 120,
+    "public_preparation_sha256": "147a2009e22c5e32df5458eb419d1c8a6a3fffafa9d1a880d583ee299feac0b6",
+    "train_preparation_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+    "all_actual_returncodes": 0,
+    "model_calls": 0,
+    "question_payloads_decoded": 0,
+    "reference_files_opened": 0,
+    "old_cache_adopted": false,
+    "cache_version": 8,
+    "semantic_version": 38,
+    "independent_closure": "research/goal096/runs/v66-native-cold-closure-r2/VERIFICATION.json"
+  },
+  "hf_V66_reviewed_source": {
+    "status": "uploaded_and_download_verified",
+    "revision": "dee234e12440fec47dcff9fbf0fded4bdd9aa838",
+    "prefix": "experiments/goal096/2026-11-13/v66-reviewed-source-c578-native-running",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/dee234e12440fec47dcff9fbf0fded4bdd9aa838/experiments/goal096/2026-11-13/v66-reviewed-source-c578-native-running",
+    "file_count": 13,
+    "bytes": 1249487,
+    "completed_utc": "2026-11-13T16:42:26.885767+00:00",
+    "receipt": "research/goal096/runs/v66-source-and-tools-essentials-r2/HF_UPLOAD_RECEIPT.json",
+    "root_independent_download": "research/goal096/runs/v66-source-and-tools-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
+  },
+  "hf_V66_native_and_DEV160_preflight": {
+    "status": "uploaded_and_download_verified",
+    "revision": "ec4f4e9b9ecef6817eb865ecd96ee9ddfb1137e7",
+    "prefix": "experiments/goal096/2026-11-13/v66-native-full-cold-and-dev160-preflight",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/ec4f4e9b9ecef6817eb865ecd96ee9ddfb1137e7/experiments/goal096/2026-11-13/v66-native-full-cold-and-dev160-preflight",
+    "file_count": 11,
+    "bytes": 526506,
+    "completed_utc": "2026-11-13T17:23:14.217763+00:00",
+    "receipt": "research/goal096/runs/v66-native-and-dev160-ready-hf-v1/HF_UPLOAD_RECEIPT.json",
+    "root_independent_download": "research/goal096/runs/v66-native-and-dev160-ready-hf-v1/ROOT_INDEPENDENT_DOWNLOAD.json"
   }
 }

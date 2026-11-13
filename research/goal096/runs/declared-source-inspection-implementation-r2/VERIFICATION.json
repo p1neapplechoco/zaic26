@@ -1,0 +1,280 @@
+{
+  "all60_source_Git_objects_equal_held_manifest": true,
+  "authorized_Git_remote_operations": [
+    "push",
+    "ls-remote"
+  ],
+  "changed_parent_source_files": [
+    "src/agent/llm.py",
+    "src/plan/pipeline.py",
+    "src/plan/prompt.py"
+  ],
+  "exact_six_files_committed": true,
+  "external_network_calls_excluding_authorized_git_publication": 0,
+  "file_pins": {
+    "src/agent/llm.py": "d5379b8247ac10e8a86c467a8bcf6d3ad2d7b4842cd97304dc05ec5e53fbea80",
+    "src/plan/pipeline.py": "2315702be65852e26a059d56d97b89756c620c7199d4a6df2a534e8567c782e9",
+    "src/plan/prompt.py": "0723db536d1c60fd707a8fb5b1285245ac89f06a6e54ca914b49da5d93bc1196",
+    "src/plan/source_inspection.py": "1cacf506a1a84834c9636ad5e9bb46822d6685457f2d48f2a0976b18a75b37bb",
+    "tests/test_plan_source_inspection.py": "c7405e0df3752385941ff9c0e14e834cad7085e2458ea23522d768b94b4e8cbc",
+    "tests/test_plan_source_repair.py": "bb609d21d95b664a2573be276a75088070310e298805fec64c3582058ddc1eff"
+  },
+  "full_native_gate_claimed": false,
+  "genuine_RED_receipts": [
+    "config-counter-red-final.xml",
+    "reader-red-final.xml",
+    "reader-boundary-red.xml",
+    "reader-nonregular-red.xml",
+    "integration-red-final.xml",
+    "context-boundary-red.xml",
+    "relative-binding-red.xml",
+    "final-byte-boundary-red.xml",
+    "live-inventory-red.xml"
+  ],
+  "git_diff_check": true,
+  "measured_benefit": null,
+  "native_model_HF_or_actual_question_reference_calls": 0,
+  "neighbors_final_including_owner": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 600
+  },
+  "new_cases": 68,
+  "new_source_files": [
+    "src/plan/source_inspection.py"
+  ],
+  "original_deselected": 1,
+  "original_native_skip_IDs_retained_not_executed": 13,
+  "owner_final": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 68
+  },
+  "parent_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "parent_selected_retained": 4407,
+  "parent_test_files_byte_identical": 140,
+  "peer_review": {
+    "all60_Git_source_objects_peer_verified": true,
+    "all_six_file_pins_equal": true,
+    "blockers": [],
+    "fresh_checks": {
+      "independent": 13,
+      "owner": 68,
+      "total": 81
+    },
+    "native_or_quality_claim": false,
+    "pins_sha256": "5809efa4cd6e7c6a40137484cb3d6518a68886eb145d7184e91f2c42f9d71293",
+    "report_sha256": "dcac7c7856f7ee7f7ae8baee57943144a8d15cc5cbbee0aafd44e27848b40280",
+    "review_path": "research/goal096/runs/declared-source-inspection-review-r2/REVIEW.json",
+    "review_sha256": "b1fd6e0b2f77d659eefa477858fd776c46f61061cc83e2e2baecfd962c76002d",
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+    "status": "PASS_FINAL_INDEPENDENT_SOURCE_REVIEW_REOPEN"
+  },
+  "preparation_dependencies_byte_identical": 27,
+  "remote_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "selected": 4475,
+  "separate_environment_or_fixture_receipts": [
+    "config-counter-environment-error.xml",
+    "integration-fixture-error.xml",
+    "neighbors-command-error.xml",
+    "sdk-fixture-error.xml"
+  ],
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "source_files": 60,
+  "status": "COMMITTED_PUSHED_PEER_SOURCE_ONLY_PASS_NATIVE_PENDING",
+  "unchanged_parent_source_files": 56,
+  "unsupported_workbook_SQLite_PDF_bodies_opened": 0,
+  "worktree_clean": true,
+  "xml_receipts": {
+    "baseline.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 100
+    },
+    "config-counter-environment-error.xml": {
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    },
+    "config-counter-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 53
+    },
+    "config-counter-red-final.xml": {
+      "errors": 0,
+      "failures": 17,
+      "skipped": 0,
+      "tests": 17
+    },
+    "config-counter-red.xml": {
+      "errors": 0,
+      "failures": 12,
+      "skipped": 0,
+      "tests": 12
+    },
+    "context-boundary-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 65
+    },
+    "context-boundary-red.xml": {
+      "errors": 0,
+      "failures": 3,
+      "skipped": 0,
+      "tests": 3
+    },
+    "final-byte-boundary-red.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "integration-fixture-error.xml": {
+      "errors": 0,
+      "failures": 11,
+      "skipped": 0,
+      "tests": 28
+    },
+    "integration-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 62
+    },
+    "integration-red-final.xml": {
+      "errors": 0,
+      "failures": 11,
+      "skipped": 0,
+      "tests": 28
+    },
+    "live-inventory-red.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "neighbors-command-error.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 0
+    },
+    "neighbors-final.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 597
+    },
+    "neighbors-held-r2.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 599
+    },
+    "neighbors-held-r3.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 600
+    },
+    "neighbors-held.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 598
+    },
+    "neighbors.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 597
+    },
+    "owner-held-r3.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 68
+    },
+    "owner-held.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 67
+    },
+    "reader-boundary-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 51
+    },
+    "reader-boundary-red.xml": {
+      "errors": 0,
+      "failures": 6,
+      "skipped": 0,
+      "tests": 33
+    },
+    "reader-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 27
+    },
+    "reader-nonregular-red.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "reader-red-final.xml": {
+      "errors": 0,
+      "failures": 27,
+      "skipped": 0,
+      "tests": 27
+    },
+    "reader-red.xml": {
+      "errors": 0,
+      "failures": 27,
+      "skipped": 0,
+      "tests": 27
+    },
+    "relative-binding-red.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    },
+    "root-owner-final.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 67
+    },
+    "root-owner.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 66
+    },
+    "sdk-counter-compat.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 13
+    },
+    "sdk-fixture-error.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 13
+    }
+  }
+}

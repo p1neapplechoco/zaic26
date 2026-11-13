@@ -1,0 +1,21 @@
+{
+  "status": "PASS_ROOT_ACTUAL_NATIVE_FULL_REOPEN",
+  "FULL_GATE_sha256": "a2f117f2ba9a72ce243474227d5e1208c1c17302612d322a9dcfdd804a04c129",
+  "selected": 4475,
+  "passed": 4462,
+  "skipped": 13,
+  "deselected": 1,
+  "failures": 0,
+  "errors": 0,
+  "payloads_unchanged": 308,
+  "fixtures_unchanged": 14,
+  "safe_members": 19,
+  "actual_child_pid": 47063,
+  "actual_child_birth": 2569441,
+  "actual_child_returncode": 0,
+  "actual_outer_pid": 47062,
+  "actual_outer_birth": 2569408,
+  "actual_outer_Popen_poll": 0,
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "quality_measured": false
+}

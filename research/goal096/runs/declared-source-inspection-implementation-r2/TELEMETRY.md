@@ -1,0 +1,12 @@
+With `repair_source_inspection=false`, the solve record has no new inspection field. With it enabled, `record.source_inspection` summarizes the one question-owned allowance.
+
+- `status`: unused/unbound/refused/empty/observed. `spent` indicates the allowance was consumed, including a refused or empty collection. `origin` identifies the sample/attempt/stage/canonical candidate hash.
+- `eligible_failures`, `collection_attempts`, `attached_batches`: distinguish eligible existing failures, the at-most-one collection attempt and actual repair-message attachment. `observed` alone is a valid collected batch; it need not be attached if byte/token packing later omits it.
+- `unsupported_formats`: closed suffix classes such as `.xlsx`, `.xls`, `.sqlite`, `.pdf` or `other`, counted only from declared inventory metadata. Unsupported bodies are not read. `limitations` separately records invalid UTF-8/CSV or unsupported limits. Neither is absence evidence.
+- `selection`: literal or bounded preview. A preview/no-hit result remains partial and cannot establish absence. `source_files_read`, `source_read_operations`, `source_bytes_read` and `records_scanned` expose work done; source bytes/operations are counted even if later verification refuses the batch. Metadata JSON reads have their separate fixed cap.
+- `inventory_sha256`, `source_sha256`, `citation_sha256`, `payload_sha256`, `payload_bytes`: bind available source/citation/payload evidence. Early refusal can leave later fields absent. No source text is in this telemetry; the bounded approved message is retained by ordinary existing trace logging.
+- `token_counter_calls`, `token_counter_time_s`, `added_tokens`: report actual counter calls (maximum two) and added template tokens. There are no extra generation attempts, seed changes or output-budget reductions.
+
+The originating attempt also has `attempt.source_inspection`: eligible plus unbound/foreign_binding/already_spent/refused/empty/observed/payload_omitted/counter_failed/counter_invalid/token_limit/attached status, token call/time counts and added tokens. Later attempts cannot revive the earlier batch. Schema/intent/cutoff/terminal failures are not eligible collection events.
+
+These are activation/resource/provenance diagnostics, not source-fact certificates, answer scores or an accuracy claim. Field presence is sparse for unused/unbound/refused states; consumers should read status before optional details.

@@ -1,0 +1,18 @@
+{
+  "status": "LOCAL36_FICTIONAL_MAIN_AND_CONTROL_PASS_REVIEW_HOLD_NATIVE_UNBOUND",
+  "tests_passed": 36,
+  "genuine_initial_missing_driver_failures": 14,
+  "genuine_boolean_boundary_failures": 3,
+  "source60_frozen": false,
+  "native_full_gate_for_source60_measured": false,
+  "actual_source_model_native_HF_or_question_body_actions": 0,
+  "source_quality_claimed": false,
+  "limits": [
+    "The driver main has not executed against a real bound source60/preparation/service. It requires independent review and actual source-only native preflight before generation.",
+    "Same held journal/readiness/span helper bytes; train guard MODEL_ROOT is set only to the fixed local deployment path. No helper source was rewritten.",
+    "No whole-question infrastructure retry/resume; any infrastructure result leaves an arm unclosed. Actual child exit plus complete durable terminal closure remains necessary before grading."
+  ],
+  "main_path_preparation_and_final_status_findings_fixed": true,
+  "quality_measured": false,
+  "native_driver_measured": false
+}

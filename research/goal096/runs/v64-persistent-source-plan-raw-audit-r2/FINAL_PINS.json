@@ -1,0 +1,30 @@
+{
+  "REPORT.md": {
+    "bytes": 2456,
+    "sha256": "1a08cb662da8a7ab44499300c4baae33fa890fcce2f5aea29b264fd31bd80b7a"
+  },
+  "VERIFICATION.json": {
+    "bytes": 554,
+    "sha256": "5dfc1b2d70c66e1c45cceb46ef4233d69edaed7f94a8eea68e5cd30ea3ec682b"
+  },
+  "RAW_HEADER_DIAGNOSTIC.json": {
+    "bytes": 671,
+    "sha256": "96fdda7e6d0f7048bd37bf50c83ab64a9eab9e55db350f136e1c2fed5ef5a8f4"
+  },
+  "RAW_AUDIT_v2.json": {
+    "bytes": 3188,
+    "sha256": "dc792da40e68f4ef2f31392ce41209c9d2542ac6465b23eb0adbc09eab52ed58"
+  },
+  "root-header-diagnostic-v1.py": {
+    "bytes": 5877,
+    "sha256": "459526e4d583ec5f509362181f2b3ff61f537edd8530693c4663d4947ad5be51"
+  },
+  "root-raw-complete-v2.py": {
+    "bytes": 8629,
+    "sha256": "08f0632b9ed0e916212ee4efac32bfa84efb7e5c27ae55766dc78a0486886e16"
+  },
+  "RAW_PARTIAL.json": {
+    "bytes": 1634,
+    "sha256": "ff468583c00268b64d46c81d8588f0e440f7b38dc49d6284607f3be4bdf81974"
+  }
+}

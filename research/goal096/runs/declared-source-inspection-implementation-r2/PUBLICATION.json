@@ -1,0 +1,23 @@
+{
+  "all60_source_Git_objects_equal_held_manifest": true,
+  "all_six_file_Git_objects_equal_held_pins": true,
+  "branch": "work/goal096-declared-source-inspection",
+  "commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "files": [
+    "src/agent/llm.py",
+    "src/plan/pipeline.py",
+    "src/plan/prompt.py",
+    "src/plan/source_inspection.py",
+    "tests/test_plan_source_inspection.py",
+    "tests/test_plan_source_repair.py"
+  ],
+  "ls_remote_returncode": 0,
+  "parent": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "push_returncode": 0,
+  "remote": "origin",
+  "remote_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "remote_ref": "refs/heads/work/goal096-declared-source-inspection",
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "status": "EXACT_SIX_FILES_PUSHED_REMOTE_VERIFIED",
+  "worktree_clean": true
+}

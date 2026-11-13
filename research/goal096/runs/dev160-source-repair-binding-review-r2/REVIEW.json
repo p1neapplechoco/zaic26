@@ -1,0 +1,103 @@
+{
+  "status": "PASS_CONCRETE_BINDING_AND_ACTUAL_SOURCE_ONLY_PREFLIGHT_REOPEN",
+  "binding_sha256": "2e9bd94c93846df8d1490a3aef3faba56e6e2ccfb67347bc29ee2236d4478104",
+  "driver_sha256": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c",
+  "controller_sha256": "71e146c2c268be16c823057f3b61ab803f1a17cfaa0ac62ee06ca7b58d92dabc",
+  "builder_sha256": "3fdbbc211d76fdcaa46b575b8bc16b5ab7d1759ef95984037ab15554c4f1701f",
+  "mapping": {
+    "protected_entries": 36,
+    "direct_local_file_hashes": 30,
+    "model_metadata_entries_joined_via_startup_and_native_snapshots": 6,
+    "all_mapping_pins_exact": true,
+    "reviewed_driver_and_three_helpers_exact": true,
+    "staged_archive_safe_unique_regular_members": 9,
+    "frozen_protocols_and_three_configs_exact": true,
+    "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
+    "cohort_size": 160,
+    "DEV_businesses": 20,
+    "per_business": 8,
+    "only_registered_factor_differences": true
+  },
+  "joins": {
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+    "full_gate_sha256": "a2f117f2ba9a72ce243474227d5e1208c1c17302612d322a9dcfdd804a04c129",
+    "native_full_counts": {
+      "selected": 4475,
+      "passed": 4462,
+      "skipped": 13,
+      "deselected": 1,
+      "failures": 0,
+      "errors": 0
+    },
+    "preparation_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+    "raw_input_hashes": 161,
+    "prepared_file_hashes": 120,
+    "preparation_dependencies": 27,
+    "prepared_businesses": 30,
+    "source_FULL_capsule_worker_report_raw_dependency_work_paths_joined": true,
+    "cold_child_and_owned_controller_actual_exit_zero": true,
+    "service_ready_sha256": "f4bccf9be3638fa84d2473622f920186dd074c3f4521422c078104f4a8af17bf",
+    "service_peer_verification_sha256": "67b3271158de425d3c171278c3a1c5f2ad565b85245a6f5d6d5260a891b4dd50"
+  },
+  "preflight": {
+    "mirror_sha256": "c410160438407b5f9abd49a25f69dcd2ed3aff946ecdf5a7e2f249d236e6ed71",
+    "mirror_bytes": 167476,
+    "safe_unique_regular_members": 45,
+    "all_member_bytes_reopened": true,
+    "controller_pid": 43026,
+    "controller_birth": 2856385,
+    "controller_actual_returncode": 0,
+    "children": [
+      {
+        "arm": "repair_context_only",
+        "pid": 43027,
+        "pgid": 43026,
+        "start_ticks": 2856392,
+        "returncode": 0,
+        "result_sha256": "7bf7dabdd8290eaf54557bae550619f6d889b5cbc447cadfe34c5e3574bb9658"
+      },
+      {
+        "arm": "repair_context_and_source_inspection",
+        "pid": 43089,
+        "pgid": 43026,
+        "start_ticks": 2856920,
+        "returncode": 0,
+        "result_sha256": "5140f859f643eb3b6b69bbf0a1676e933fa19f766d3278bfded2615e83ab6cd1"
+      },
+      {
+        "arm": "repair_context_no_thinking",
+        "pid": 43155,
+        "pgid": 43026,
+        "start_ticks": 2857456,
+        "returncode": 0,
+        "result_sha256": "d80a63e15fe7341642550cfa5843006cd03848adc9125920e7ca984367aba2b6"
+      }
+    ],
+    "selected_per_arm": 160,
+    "ready_businesses_per_arm": 20,
+    "generation_calls": 0,
+    "source_before_after_and_cross_arm_equal": true,
+    "source_files": 60,
+    "prepared_files": 120,
+    "fixed_hashes_per_snapshot": 38,
+    "raw_source_hashes_per_snapshot": 93,
+    "all_protected_pins_in_actual_snapshots": true,
+    "context_fingerprints_raw_semantic_equal": true,
+    "opaque_question_file_hashes_equal_across_arms": true,
+    "ordered_header_ID_business_pairs_equal_original_cohort": true,
+    "question_bodies_decoded_by_reviewer": 0,
+    "unselected_values_decoded_by_native_selector": 0
+  },
+  "coverage_limits": [
+    "The full model weights file is not rehashed by each driver snapshot. Its startup seven-file attestation is protected; six model metadata files are also checked in all native snapshots. Stable owned-service policy remains required.",
+    "This review reopens stored local receipts, hashes and header identities. It does not query a live process/model/service or prove future inference success.",
+    "Three actual exit0/full160 terminal closures with runtime/protected-input equality and a durable checkpoint remain required before TRAIN labels may be decoded."
+  ],
+  "reviewer_actions": {
+    "actual_native_API_model_HF_network_calls": 0,
+    "reference_files_opened": 0,
+    "source_edits": 0,
+    "question_body_JSON_decodes": 0
+  }
+}

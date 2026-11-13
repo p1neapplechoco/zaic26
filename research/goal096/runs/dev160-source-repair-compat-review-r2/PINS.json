@@ -1,0 +1,16 @@
+{
+  "AFTER_FIX.log": "3efc219b4a7c964f30786f5ddd9f61369bfa66d6d5ac4533e92fcd62ee7366e2",
+  "AFTER_FIX.xml": "77f53bf04d6bd00675e31e701396dddca558754678562e729be79048f8f0fb1f",
+  "CONFIG_COMPAT.json": "719d49477130e762f831483ec3d261cecc21c89a9b535f6ae4ce80df935984da",
+  "INDEPENDENT.log": "9fcfbb658cae80aa5d32866b84cca2beccc5759ca87d067e9f1e3d5fb0ad5507",
+  "INDEPENDENT.xml": "0f61ed971d0de9ac9e6797d53055d72b87c4e696b4f644155cbb6d8c38831b96",
+  "REPORT.md": "401ea2485ed98a04fa8ee2e60c74c5376e2ba7142282c5b5c702a0917ed53453",
+  "REPORT_AFTER_FIX.md": "621a7d37a1bc168401cf41c2f8a915ccb6f3a2c3ef0aa02348f31c807053002b",
+  "REVIEW.json": "b0a0602143c16273c3bacf774dc03832c3e7abaca052378a8f659d8cdd7cc3f9",
+  "REVIEW_AFTER_FIX.json": "6e5f3c9d7ff16547fd929281e815472e454f0da911d78cabe9badca93bd5ce60",
+  "driver-reviewed.py.txt": "f57b026304c52665e6f1ec70de5dd425ba4d0baef6cf45278f34d1f083d240dd",
+  "pre-canonical-fixture/FIXTURE.py.txt": "051b4ba08a77cba62f7e3266493ace5afea0eb77602d2b59e68f359cfc62a55a",
+  "pre-canonical-fixture/INDEPENDENT.log": "a86f79d1c82cb5143fc3712bafba4c179079ec9c4d538f01bf228aad6184ac7f",
+  "pre-canonical-fixture/INDEPENDENT.xml": "eb29a532dd10a74225fcbef7176963dfcf5ee1d8fd28063d9b7cdddedf3fb265",
+  "test_compatibility.py": "0d626a7b053bba195f1bd9496df0a031483f5df5d47d5e1129553a2154d7df8b"
+}

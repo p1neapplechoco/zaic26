@@ -1,0 +1,14 @@
+{
+  "status": "PASS_ROOT_NATIVE_PREFLIGHT_REOPEN",
+  "mirror": {
+    "bytes": 167476,
+    "sha256": "c410160438407b5f9abd49a25f69dcd2ed3aff946ecdf5a7e2f249d236e6ed71",
+    "members": 45,
+    "preflight_owned_exit": 0
+  },
+  "arms": 3,
+  "selected_per_arm": 160,
+  "ready_businesses": 20,
+  "all_actual_exits": 0,
+  "generation_calls": 0
+}

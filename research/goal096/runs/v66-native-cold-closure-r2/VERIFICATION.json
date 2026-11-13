@@ -1,0 +1,61 @@
+{
+  "all31_local_mirror_files_pinned": true,
+  "archive_sha256": "23a12bc6dbb8c491574636c3375aab0d671aa70b2515f5e14cf33c792d517e54",
+  "binding_sha256": "2bacbaf92dcadc186dfc55205df92563448733b94f37d7849588ada7fa9a021b",
+  "cache_version": 8,
+  "cold_receipt_files": 26,
+  "controller": {
+    "birth": 2738286,
+    "pid": 35699,
+    "returncode": 0
+  },
+  "controller_sha256": "dcae3606d70902cd6b7e6a2ac6eddac42abf9fb4826156d6b980b4ac9b956909",
+  "datasets": {
+    "public": {
+      "birth": 2738294,
+      "businesses": 14,
+      "finished_utc": "2026-11-13T17:06:59.020821+00:00",
+      "model_calls": 0,
+      "pgid": 35699,
+      "pid": 35702,
+      "preparation_sha256": "147a2009e22c5e32df5458eb419d1c8a6a3fffafa9d1a880d583ee299feac0b6",
+      "prepared_files": 56,
+      "question_payloads_decoded": 0,
+      "raw_files": 97,
+      "reference_files_opened": 0,
+      "returncode": 0,
+      "source_report_sha256": "66f00b6ec41ab6d4ba760a9436da0ebf8a5e3933c47a94efe89c008901c317ab"
+    },
+    "train": {
+      "birth": 2738294,
+      "businesses": 30,
+      "finished_utc": "2026-11-13T17:11:20.089288+00:00",
+      "model_calls": 0,
+      "pgid": 35699,
+      "pid": 35703,
+      "preparation_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+      "prepared_files": 120,
+      "question_payloads_decoded": 0,
+      "raw_files": 161,
+      "reference_files_opened": 0,
+      "returncode": 0,
+      "source_report_sha256": "0e909ffe625e0bce200df779bd98833c351342d92ea39b577430c241d9d09ada"
+    }
+  },
+  "dependencies_unchanged": 27,
+  "extra_service_files": 5,
+  "full_gate_sha256": "a2f117f2ba9a72ce243474227d5e1208c1c17302612d322a9dcfdd804a04c129",
+  "limits": [
+    "Live raw/prepared data were not copied or opened locally; their exact maps and unchanged flags are verified through pinned worker receipts and real exit attestations.",
+    "Five additional service-proof files are hashed only and do not contribute to the cold preparation claim."
+  ],
+  "model_quality_measured": false,
+  "native_DB_model_HF_network_or_QA_body_actions_by_reviewer": 0,
+  "semantic_version": 38,
+  "service_health_reviewed": false,
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "source_Git_objects": 60,
+  "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "status": "PASS_INDEPENDENT_LOCAL_ACTUAL_COLD_RECEIPT_REOPEN",
+  "worker_sha256": "8c82dc0807c60f51edf363c28529d97bb5947504e77ee7e75ec21c3448a853a9"
+}

@@ -1,0 +1,25 @@
+{
+  "actual_process_API_weights_QA_reference_native_HF_network_actions_by_reviewer": 0,
+  "argv_model_alias_revision_dtype_capacity_match": true,
+  "batch_invariant_env": "1",
+  "binding_sha256": "2e9bd94c93846df8d1490a3aef3faba56e6e2ccfb67347bc29ee2236d4478104",
+  "birth": 2694178,
+  "blockers": [],
+  "builder_sha256": "3fdbbc211d76fdcaa46b575b8bc16b5ab7d1759ef95984037ab15554c4f1701f",
+  "checked_protected_service_model_pins": 11,
+  "limits": [
+    "This checks supplied metadata joins, not a live process/API/weight-file observation.",
+    "The overall source/preparation/protocol and all36 mapping checks are owned by the main peer review."
+  ],
+  "model_card_root_alias_parent_context_match": true,
+  "model_proof_files": 7,
+  "model_proof_sha256": "a00b3ada43390b9948460cfe5e8ae2a36596a9f3d6572ba26ce3decceb1aa2d1",
+  "nonweight_model_pins": 6,
+  "pid": 34374,
+  "recorded_generation_calls": 0,
+  "service_files": 5,
+  "start_ready_shared_fields_equal": true,
+  "status": "PASS_SOURCE_ONLY_SERVICE_MODEL_SEMANTIC_JOINS",
+  "tokenization_RPCs": 2,
+  "tokenizer_transport_counts_fit_context": true
+}

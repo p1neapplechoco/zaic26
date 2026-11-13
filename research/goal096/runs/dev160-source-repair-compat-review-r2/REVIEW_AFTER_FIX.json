@@ -1,0 +1,22 @@
+{
+  "actual_data_SQL_native_model_HF_or_network_actions": 0,
+  "closed_findings": [
+    "failed_or_reused_preparation_claims",
+    "prepared_bytes_drift",
+    "shared_final_service_success_status"
+  ],
+  "driver_sha256": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c",
+  "fixture_sha256": "0d626a7b053bba195f1bd9496df0a031483f5df5d47d5e1129553a2154d7df8b",
+  "fresh_controls": {
+    "errors": 0,
+    "failures": 0,
+    "skipped": 0,
+    "tests": 4
+  },
+  "peer_pins_sha256": "3d5180012bc63e29240572e74775fcbdd9ec9dcc4903294007dd109c5f300569",
+  "peer_review_sha256": "ea243e6a2b12f6d914a7a9f4837104ed3f7805fbb3a5f8096377ba8444a98474",
+  "quality_claimed": false,
+  "real_main_runtime_validated": false,
+  "source_or_driver_edits_by_reviewer": 0,
+  "status": "PASS_PREPARATION_AND_FINAL_STATUS_COMPATIBILITY_FIXES_SOURCE_ONLY"
+}

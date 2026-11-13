@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ROOT_ACTUAL_COLD_RECEIPT_AND_EXIT_REOPEN",
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "public_preparation_sha256": "147a2009e22c5e32df5458eb419d1c8a6a3fffafa9d1a880d583ee299feac0b6",
+  "train_preparation_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+  "prepared_artifacts": {
+    "public": 56,
+    "train": 120
+  },
+  "all_child_and_outer_returncodes": 0,
+  "model_calls": 0,
+  "question_payloads_decoded": 0,
+  "old_cache_adopted": false,
+  "mirror_members": 31,
+  "quality_measured": false
+}

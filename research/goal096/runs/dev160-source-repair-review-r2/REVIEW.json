@@ -1,0 +1,66 @@
+{
+  "status": "PASS_SOURCE_AND_FICTIONAL_MAIN_REVIEW_UNBOUND",
+  "driver_sha256": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c",
+  "original_driver_sha256": "f57b026304c52665e6f1ec70de5dd425ba4d0baef6cf45278f34d1f083d240dd",
+  "tool_pins_sha256": "ea67776c0dcd7048c426851989b313056f9f4a507f17fcdf1c696a543cf78166",
+  "tool_verification_sha256": "940cadfa11c7a15c699538cbc9bc169aeee0b438bc528b6bbbb2b59ccf494371",
+  "tool_pin_entries_reopened": 6,
+  "tests": {
+    "original": 18,
+    "peer_preflight": 4,
+    "independent_main": 14,
+    "passed": 36,
+    "failed": 0,
+    "errors": 0,
+    "junit_sha256": "df74decf5a74358a13982c582b0e8d18727641809f735fd8045237522b291962",
+    "independent_main_source_sha256": "773818666855ad9760501105b9e118f776c07c3325a3a339097eb9e6754fa110",
+    "peer_fixture_sha256": "0d626a7b053bba195f1bd9496df0a031483f5df5d47d5e1129553a2154d7df8b"
+  },
+  "original_red_evidence": {
+    "main_before_fix": {
+      "passed": 7,
+      "failed": 2,
+      "junit_sha256": "ba069a9aa444e4b2afc7d3ef12df8812873fa3643f9b73a841728d020b2972b2",
+      "exact_test_source_sha256": "74f4c08c68bd448d56d92ddfa04dc5d633558e7050cab85b2e126a7d5e65e404"
+    },
+    "baseline_pins_sha256": "57e8e7e5f6bbd59f0fccee836faa2f432f1a503173f110bb4fc59c6c95e4b41d"
+  },
+  "resolved_findings": [
+    {
+      "mechanism": "preparation_provenance",
+      "result": "PASS",
+      "evidence": "Cold/success/no-adoption/no-generation/no-QA counters, source/FULL identity, 27 dependency entries, raw161 hashes/inventory including rulebook, versions/config and 30 work-path maps are checked before production imports."
+    },
+    {
+      "mechanism": "prepared_receipt_byte_join",
+      "result": "PASS",
+      "evidence": "All live120 prepared file hashes must exactly equal the pinned cold receipt; changed prepared bytes cannot become an accepted initial baseline."
+    },
+    {
+      "mechanism": "final_service_failure_status",
+      "result": "PASS",
+      "evidence": "Final protected-input and service checks now run inside failure handling before RESULT serialization; changed process returns and process exceptions persist failure in preflight and inference."
+    }
+  ],
+  "metrics": {
+    "recorded_generation_attempts": "Saved pipeline attempt entries; SDK wire retries are not measured.",
+    "token_usage": "Known nonnegative integer subtotals; missing/invalid prompt/completion counts remain explicit; usage_complete is false when any are absent/invalid.",
+    "inspection": "Saved eligible/collection/attachment/counter/added-token totals match fictional records."
+  },
+  "review_boundaries": {
+    "actual_question_reference_or_raw_source_reads": 0,
+    "actual_SQL_queries": 0,
+    "native_calls": 0,
+    "model_calls": 0,
+    "HF_calls": 0,
+    "network_calls": 0,
+    "production_or_driver_edits": 0,
+    "real_cohort_file_opened": false,
+    "native_main_validated": false
+  },
+  "limits": [
+    "The actual service, model files/API, database readiness and production-import boundaries were stubbed in fictional main tests. The held strict ledger validator executed unchanged.",
+    "The worker remains unbound and unlaunched by this reviewer. Root must supply reviewed actual source/FULL/cold-preparation/service bindings and perform a source-only native preflight.",
+    "Actual child exit0 plus complete durable160 terminal joins remain necessary before grading. No accuracy or serving-performance conclusion is made."
+  ]
+}

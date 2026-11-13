@@ -1,0 +1,97 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "ec4f4e9b9ecef6817eb865ecd96ee9ddfb1137e7",
+  "prefix": "experiments/goal096/2026-11-13/v66-native-full-cold-and-dev160-preflight",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/ec4f4e9b9ecef6817eb865ecd96ee9ddfb1137e7/experiments/goal096/2026-11-13/v66-native-full-cold-and-dev160-preflight",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/ec4f4e9b9ecef6817eb865ecd96ee9ddfb1137e7",
+  "files": {
+    "DEV160_PREFLIGHT_ROOT_REOPEN.json": {
+      "bytes": 339,
+      "sha256": "564ebcc48af00b4992647052a71e2b4edf2b975ce8bd8293b7178aba9c26a5eb"
+    },
+    "DRIVER_COMPAT_REVIEW.json": {
+      "bytes": 848,
+      "sha256": "6e5f3c9d7ff16547fd929281e815472e454f0da911d78cabe9badca93bd5ce60"
+    },
+    "DRIVER_INDEPENDENT_REVIEW.json": {
+      "bytes": 3460,
+      "sha256": "ea243e6a2b12f6d914a7a9f4837104ed3f7805fbb3a5f8096377ba8444a98474"
+    },
+    "NATIVE_COLD_ROOT_REOPEN.json": {
+      "bytes": 593,
+      "sha256": "ea3d02c17e1024dda2a8cf64333acb8a82d3cde737c389b06f7e6cf12357662f"
+    },
+    "NATIVE_FULL_INDEPENDENT_VERIFICATION.json": {
+      "bytes": 1365,
+      "sha256": "b443df08052a716f02c75dd02c07d5fb933e039ae4045313b016cd00fe86c5c0"
+    },
+    "NATIVE_FULL_ROOT_REOPEN.json": {
+      "bytes": 635,
+      "sha256": "f07a61875867d58334d8cf612c4b590eaa66740a6448d9cb468613bd44db5a7b"
+    },
+    "STATUS.json": {
+      "bytes": 1020,
+      "sha256": "7db45b2321f901f012570377d36d50943cad67b49b3449d89f724f8cb47a3dd3"
+    },
+    "dev160-preflight-and-tools.tar.gz": {
+      "bytes": 167476,
+      "sha256": "c410160438407b5f9abd49a25f69dcd2ed3aff946ecdf5a7e2f249d236e6ed71"
+    },
+    "native-cold-actual.tar.gz": {
+      "bytes": 59759,
+      "sha256": "3975de01c1b76d03c55673dca2449356bd7296001d83bfa28a64d0b6bd89973f"
+    },
+    "native-full-actual.tar.gz": {
+      "bytes": 289468,
+      "sha256": "8a74ee93da99b11cdaea18daf06ab105f4e045b85aed5604ce8b7ecb5a265bb8"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1543,
+      "sha256": "2e76989fc00d688f4d7380c7416a9e2b159970028c288a1284254a983a459fcb"
+    }
+  },
+  "file_count": 11,
+  "bytes": 526506,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V66_NATIVE_FULL_AND_FRESH_PREPARATION_PASS_DEV160_PREFLIGHT_COMPLETE_UNSCORED",
+  "verified_results": {
+    "status": "V66_NATIVE_FULL_AND_FRESH_PREPARATION_PASS_DEV160_PREFLIGHT_COMPLETE_UNSCORED",
+    "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "native_full": {
+      "passed": 4462,
+      "skipped": 13,
+      "deselected": 1,
+      "selected": 4475,
+      "actual_child_returncode": 0,
+      "actual_outer_returncode": 0
+    },
+    "fresh_preparation": {
+      "public_businesses": 14,
+      "train_businesses": 30,
+      "public_artifacts": 56,
+      "train_artifacts": 120,
+      "all_actual_returncodes": 0,
+      "model_calls": 0,
+      "question_payloads_decoded": 0
+    },
+    "DEV160": {
+      "selected": 160,
+      "businesses": 20,
+      "arms": 3,
+      "actual_preflight_returncodes": 0,
+      "generation_calls": 0,
+      "binding_sha256": "2e9bd94c93846df8d1490a3aef3faba56e6e2ccfb67347bc29ee2236d4478104"
+    },
+    "accuracy_measured": false,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "production_model_updates": 0
+  },
+  "completed_utc": "2026-11-13T17:23:14.217763+00:00"
+}

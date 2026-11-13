@@ -1,0 +1,42 @@
+{
+  "EXTERNAL_IMPORT_ERROR.xml": {
+    "sha256": "30d9d1c8a487e434c268e8078d63d5e3b13f022047e37af02099dc7f2b10a177",
+    "bytes": 1159
+  },
+  "INDEPENDENT_FINAL.xml": {
+    "sha256": "84eddeafb9f6ba9b7f699b0c79525ec2e67d4a6ebc404deaa5b00481fb8c2a65",
+    "bytes": 1823
+  },
+  "INDEPENDENT_R2.xml": {
+    "sha256": "072e23aee2c7db99f2923a4f1d20a93caecd784634aa68137fa41c9b2c0fd2af",
+    "bytes": 1706
+  },
+  "OWNER_FINAL.xml": {
+    "sha256": "c5e61acf53668bf6f859648aa15f62ba6c14a133947449ef66f7e15f00441b9f",
+    "bytes": 10067
+  },
+  "OWNER_R2.xml": {
+    "sha256": "9c24743f7e84a027d91f0d84faca64f04733f869e1e37b4a651878f167fcb00a",
+    "bytes": 9909
+  },
+  "REPORT.md": {
+    "sha256": "dcac7c7856f7ee7f7ae8baee57943144a8d15cc5cbbee0aafd44e27848b40280",
+    "bytes": 2478
+  },
+  "REVIEW.json": {
+    "sha256": "b1fd6e0b2f77d659eefa477858fd776c46f61061cc83e2e2baecfd962c76002d",
+    "bytes": 2388
+  },
+  "SOURCE_SCOPE.json": {
+    "sha256": "a393002c4930b4a4c94b0ee4b79d68d224554a548d689787ccbe307d5c5598db",
+    "bytes": 1510
+  },
+  "test_independent.py": {
+    "sha256": "c0b7e8fd3aa935bfd209e6f9d687fa130dc2c574d793c715cde7ac3d2bff07f1",
+    "bytes": 7314
+  },
+  "verify_scope.py": {
+    "sha256": "f34ae500152b4178ad19746def181484e3879aeddcb2ae659254dceba41bf9ce",
+    "bytes": 3878
+  }
+}

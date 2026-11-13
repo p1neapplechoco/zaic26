@@ -1,0 +1,59 @@
+{
+  "status": "PASS_SOURCE_AND_FICTIONAL_REVIEW",
+  "blockers": [],
+  "source_commit": "b10c0837dd5fbe55ea13ef131de138d7e4d83344",
+  "parent_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "Git_source_objects_verified": 60,
+  "fresh_checks": {
+    "owner": 68,
+    "independent": 13,
+    "total": 81
+  },
+  "scope": {
+    "PASS": true,
+    "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+    "file_pins": {
+      "src/agent/llm.py": "d5379b8247ac10e8a86c467a8bcf6d3ad2d7b4842cd97304dc05ec5e53fbea80",
+      "src/plan/pipeline.py": "2315702be65852e26a059d56d97b89756c620c7199d4a6df2a534e8567c782e9",
+      "src/plan/prompt.py": "0723db536d1c60fd707a8fb5b1285245ac89f06a6e54ca914b49da5d93bc1196",
+      "src/plan/source_inspection.py": "1cacf506a1a84834c9636ad5e9bb46822d6685457f2d48f2a0976b18a75b37bb",
+      "tests/test_plan_source_inspection.py": "c7405e0df3752385941ff9c0e14e834cad7085e2458ea23522d768b94b4e8cbc",
+      "tests/test_plan_source_repair.py": "bb609d21d95b664a2573be276a75088070310e298805fec64c3582058ddc1eff"
+    },
+    "changed_parent_source": [
+      "src/agent/llm.py",
+      "src/plan/pipeline.py",
+      "src/plan/prompt.py"
+    ],
+    "unchanged_parent_source_files": 56,
+    "parent_tests_byte_identical": 140,
+    "preparation_dependencies_unchanged": 27,
+    "AST_changed_methods_only": {
+      "src/agent/llm.py": [
+        "LLMClient.context_budget"
+      ],
+      "src/plan/prompt.py": [
+        "repair_context_message"
+      ],
+      "src/plan/pipeline.py": [
+        "PlanConfig.__post_init__",
+        "PlanPipeline.run_sample",
+        "PlanPipeline.solve",
+        "_bounded_source_message"
+      ]
+    },
+    "selected_case_ids": 4475,
+    "V65_parent_case_ids_retained": 4407,
+    "new_owner_case_ids": 68,
+    "owner_receipt_files_reopened": 98,
+    "production_edits": 0,
+    "actual_data_model_native_HF_network_calls": 0
+  },
+  "resolved_finding": "Incremental bounded live inventory enumeration; first unexpected/duplicate entry refuses without full materialization.",
+  "native_or_quality_validation_claimed": false,
+  "pilot_driver_review": "SEPARATE_PENDING",
+  "actual_QA_reference_model_native_HF_network_actions": 0,
+  "production_edits": 0,
+  "benchmark_case_information_shared_with_implementer": false
+}
