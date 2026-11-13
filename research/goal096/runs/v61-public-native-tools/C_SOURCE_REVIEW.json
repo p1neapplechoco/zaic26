@@ -1,0 +1,61 @@
+{
+  "status": "PASS_INDEPENDENT_INACTIVE_V61_PUBLIC_AND_BACKUP_SOURCE_REVIEW",
+  "blocking_findings": [],
+  "source_only": true,
+  "inputs": {
+    "v61-public-native-tools/entry.py": "ba70ffb90bf66cec0a92a16b28e06030a29344aa88401eaad5168ae2de5361d2",
+    "v61-public-native-tools/derive.py": "5dffbce6808829602c8541f351492ea463e3723d6b5b87b5ecdbe98d75f1ad42",
+    "v61-public-native-tools/identity.py": "c0f83a91ca6628deb63ffeb999f9c03cd43bfde9defd22ff1c7cf7e9007a0b96",
+    "v61-public-native-tools/full_public.py": "f5ab2cf01f7ffb6fe4f6e48407b5ac6e2b6bb34962b384c7e3cf86c5cc3f045e",
+    "v61-public-native-tools/train_guard.py": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d",
+    "v61-public-native-tools/runner_readiness.py": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366",
+    "v61-public-native-tools/readonly_worker.py": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945",
+    "v61-public-native-tools/test_identity.py": "75294d45c7be4635468f165787e9855c93c10175e6551dadf154a6dde9cc84c6",
+    "v61-public-native-tools/focused.log": "b7824082f4e03e40775dd2e73eba6ef0a00553f2604dc87bcb0900e0eb81dfe2",
+    "v61-public-native-tools/focused.xml": "4cec5604144860b4aca58c975dc627e8c33fcd7086ef7cbc24723d89a29397ad",
+    "v61-public-backup-tools/core.py": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2",
+    "v61-public-backup-tools/derive.py": "88583732db82d73e2ca508d44a697384568f36160a48096dbc334f4580575fc1",
+    "v61-public-backup-tools/watch.py": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da",
+    "v61-public-backup-tools/hf_upload_essentials.py": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c",
+    "v61-public-backup-tools/test_identity.py": "b59d3111d1020ad0e48bf889e9218bb49980ade20651c90e45d892de61e6cf5c"
+  },
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "preparation_dependencies_sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+  "cache_version": 8,
+  "semantic_version": 38,
+  "expected_full_cases": 4190,
+  "expected_public_cases": 1000,
+  "expected_businesses": 14,
+  "expected_raw_files": 97,
+  "expected_prepared_files": 56,
+  "supplied_controls": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "reviewer_rerun": false
+  },
+  "independent_ast_checks": {
+    "public_generation_and_journal_tail_unchanged": true,
+    "entry_functions_and_classes_unchanged": 16,
+    "strict_guard_functions_unchanged": 28,
+    "backup_prefix_capture_archive_functions_unchanged": 13,
+    "backup_journal_terminal_tail_unchanged": true,
+    "watcher_and_uploader_byte_identical": true
+  },
+  "reviewed_boundaries": [
+    "Source348a/config29f/R0-238/questions/raw identity fixed; actual full/preparation/service pins remain pending.",
+    "Fresh same-source/archive/full/deps27 CACHE8SEM38 cold receipt required; old36/37/adopted contexts refused.",
+    "Exact native full4190/4177/13/1/strict rc0 and actual six evidence hashes plus source/test/support closure required.",
+    "New one-card local base-only service policy; exact43c seven-file model proof/status/root/revision/selected_adapter:false required.",
+    "Original raw/prepared/business/thread/loopback/readonly/reference/credential/scoring fences and build_identity scope unchanged.",
+    "Backup preserves early20/every50/final complete-prefix/reopened archive/private uploader/no-signal/same-live-service resume semantics.",
+    "Pinned binding four-root/source join remains before any backup writable setup."
+  ],
+  "limits": [
+    "Inactive source signoff only; no native full/preparation/service/preflight/run identity or terminal is attested.",
+    "No actual public question/reference/answer bodies opened, no models/native/network/uploads or scoring invoked.",
+    "Fresh runtime and base-only service identity differ from historical shared-service runs; this is not a bitwise or causal control.",
+    "Exact installed SDK source-file gate was not added; unchanged explicit legacy HTTPX/client retry checks and root runtime restoration audit remain required."
+  ]
+}

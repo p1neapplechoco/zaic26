@@ -1,0 +1,59 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "201e37e04d421f864f55c2354f829e2867a6e957",
+  "prefix": "experiments/goal096/2026-11-13/v61-native-full-1190-41655",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/201e37e04d421f864f55c2354f829e2867a6e957/experiments/goal096/2026-11-13/v61-native-full-1190-41655",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/201e37e04d421f864f55c2354f829e2867a6e957",
+  "files": {
+    "native-full-proof.tar.gz": {
+      "bytes": 289770,
+      "sha256": "c9a3a9a8f5d8de560727f55d7862c553e2e504b8bac78eb2814682dbf14b905c"
+    },
+    "INDEPENDENT_CLOSURE.json": {
+      "bytes": 4264,
+      "sha256": "f36cb62e443d4c19f20140123a7b6b6ca9b8b28d0273f8849ac65fd683fb9e16"
+    },
+    "DOWNLOAD.json": {
+      "bytes": 133,
+      "sha256": "5f7bb227206d42e855cb0722a94550bf957d67ca5aa6ff543818c9964ea93fb7"
+    },
+    "LINEAGE.json": {
+      "bytes": 754,
+      "sha256": "fe7c818d2496bec7753a754ed4dc79f0a9e89d8fc1da4c94082e8744e9696626"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 622,
+      "sha256": "c447a03dc66132b846cb4af2f2978f91e5d29105436a3818b09843b1f5959175"
+    }
+  },
+  "file_count": 5,
+  "bytes": 295543,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "NATIVE_FULL_PASS_COLD_PREPARATION_RUNNING_INFERENCE_NOT_STARTED",
+  "verified_results": {
+    "candidate": "V61",
+    "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+    "source59_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+    "capsule_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+    "capsule_private_revision": "3db6df431c1226e8dbac1961c9f71008705c2030",
+    "full_gate_sha256": "2b4c664f170cf7c14bba8a618d1b755b08b22c65f2cf9ae95f9c03bd667ea5a6",
+    "actual_pytest_pid": 1190,
+    "actual_pytest_birth": 41655,
+    "selected_cases": 4190,
+    "passed": 4177,
+    "skipped": 13,
+    "deselected": 1,
+    "returncode": 0,
+    "source_test_support_files_unchanged": 301,
+    "fixture_files_unchanged": 14,
+    "selected_baseline": "V45",
+    "selected_public_PA": 0.931,
+    "new_public_PA": null
+  },
+  "completed_utc": "2026-11-13T01:58:47.606881+00:00"
+}

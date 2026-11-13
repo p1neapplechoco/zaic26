@@ -1,0 +1,18 @@
+{
+  "status": "ROOT_CURATED_V61_SOURCE_RECOVERY_METADATA_VERIFIED",
+  "files": 44,
+  "curated40_pins_match": true,
+  "known_credentials_absent": true,
+  "Python_JSON_parsed": true,
+  "focused_native_tests_passed": 21,
+  "focused_backup_tests_passed": 7,
+  "native_full_test_evidence": "4177 passed;13 unchanged skips;1 deselected;actual rc0;independently closed",
+  "fresh_public_score": null,
+  "selected_baseline": "V45 publicPA0.931 unchanged",
+  "private_native_full_revision": "201e37e04d421f864f55c2354f829e2867a6e957",
+  "private_encoded_binder_revision": "9e34aa7db5572cc1e70844350465ebe8b71e6132",
+  "limits": [
+    "Live inference continues;no new public score or goal-completion claim.",
+    "The native full gate includes the original Tiny synthetic CUDA training regression; selected Gemma weights remain unchanged."
+  ]
+}

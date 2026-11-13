@@ -1,0 +1,14 @@
+{
+  "status": "PENDING_V61_ACTUAL_PUBLIC_PREFLIGHT_AND_PROCESS_IDENTITY",
+  "source_experiment": "V61",
+  "expected_questions": 1000,
+  "selected_model": "gemma-43c9d014b231-43c9d014b231",
+  "run_id": null,
+  "pid": null,
+  "pgid": null,
+  "start_ticks": null,
+  "argv": null,
+  "metadata": {},
+  "immutable": {},
+  "private_prefix": null
+}

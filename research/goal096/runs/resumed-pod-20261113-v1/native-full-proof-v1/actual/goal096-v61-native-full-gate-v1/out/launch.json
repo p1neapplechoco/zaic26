@@ -1,0 +1,27 @@
+{
+  "pid": 1190,
+  "pgid": 1190,
+  "proc_start_ticks": 41655,
+  "supervisor": {
+    "pid": 1189,
+    "pgid": 1189,
+    "proc_start_ticks": 41630
+  },
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "--basetemp",
+    "/marimo/goal096-v61-native-full-gate-v1/scratch/pytest-tmp",
+    "--junitxml",
+    "/marimo/goal096-v61-native-full-gate-v1/out/full.xml",
+    "-o",
+    "cache_dir=/marimo/goal096-v61-native-full-gate-v1/scratch/pytest-cache"
+  ],
+  "cwd": "/marimo/goal096-v61-native-full-gate-v1/candidate",
+  "started_utc": "2026-11-13T01:40:31.567845+00:00",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "capsule_inventory_sha256": "5603a1730265e323dfc48adbee32f6f50dcc56e88ab8e71296e6b3f28fe2b910"
+}

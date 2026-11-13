@@ -1,0 +1,17 @@
+{
+  "status": "PASS_FICTIONAL_IDENTITY_DERIVATION_ONLY_PENDING_ACTUAL_BINDINGS",
+  "combined_verification_sha256": "cfefe6a07dd7ff447b27f33c38a4f1a1fc69cd57c2e1020d03fc56ef041cd18b",
+  "pins_sha256": "96b084f0250c2ef02c03bd4db580b8e68be009855d3485ea08e01fb401ce5a8b",
+  "identity_pending": true,
+  "watcher_uploader_unchanged": true,
+  "remote_actions": 0,
+  "independent_review": "PASS_C_SOURCE_REVIEW",
+  "C_SOURCE_REVIEW_sha256": "fed7bee62fe66e349507fed9013002ac6fbaa37455acf1e70dd6f4db9e2c9d30",
+  "launcher_sha256": "9c2ecc0e56e9a87fdd1080959d69def6e6e4dff3efef1ab5e7bf9eceba009b6f",
+  "launcher_deriver_sha256": "50bcf613f46511768d4e8e0ae5d61aac07f8eac8954421eec62a73548f2986d7",
+  "launcher_exact_parent_body_rebind_verified": true,
+  "launcher_embedded_safe_regular_members": 3,
+  "actual_RUN_or_process_binding_pending": true,
+  "launcher_execution_by_author": false,
+  "launcher_peer_review": "requested_C_pending"
+}

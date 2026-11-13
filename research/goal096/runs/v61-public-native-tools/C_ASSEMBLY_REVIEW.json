@@ -1,0 +1,27 @@
+{
+  "status": "PASS_INDEPENDENT_V61_THIN_ASSEMBLY_SOURCE_REVIEW",
+  "blocking_findings": [],
+  "finalizer_sha256": "7ece3e3f49a92c3b88d079ae9dd44594911c2880c915553c25f128e11f934a04",
+  "backup_binder_sha256": "9c2ecc0e56e9a87fdd1080959d69def6e6e4dff3efef1ab5e7bf9eceba009b6f",
+  "backup_binder_deriver_sha256": "50bcf613f46511768d4e8e0ae5d61aac07f8eac8954421eec62a73548f2986d7",
+  "held_core_review_sha256": "fed7bee62fe66e349507fed9013002ac6fbaa37455acf1e70dd6f4db9e2c9d30",
+  "embedded_archive": {
+    "sha256": "5f7e12c521f3324db1a23f24ed5c082e1ab331efa82e64c582f70d50ed391e95",
+    "regular_unique_members": 3,
+    "all_member_bytes_match_reviewed_source": true
+  },
+  "exact_parent_binder_body_plus_declared8_substitutions": true,
+  "review": [
+    "Finalizer reads ten fixed metadata JSONs, checks held source pins/full/cold/base-only identities and writes fresh local assembly only; actual native preflight remains mandatory.",
+    "Binding uses exact source348a/config29f/R0/public1000/deps27 and fresh receipt pins; proof JSON bytes are copied unchanged.",
+    "Supervisor changes only native ROOT after exact parent source hash check; argv retains workers32/cap48/infra2 and same generation settings.",
+    "Backup binder rebuilds identity from executed BINDING/RUN/process, pins23metadata/26immutable inputs, uses fresh helper root/private run prefix and unchanged reviewed watcher/core/uploader.",
+    "No generation restart, inference mutation, process signal, scoring or reference interface added.",
+    "Encoded deployment body is excluded from the Git whitelist; the small source deriver and metadata are sufficient to reconstruct it."
+  ],
+  "actual_native_model_reference_or_answer_body_calls_by_reviewer": 0,
+  "limits": [
+    "Source-only review; root owns actual preflight, live run, watchdog and private durability evidence.",
+    "Finalizer is not a replacement for runtime/full-evidence verification: native entry independently verifies underlying full/native/input proofs."
+  ]
+}

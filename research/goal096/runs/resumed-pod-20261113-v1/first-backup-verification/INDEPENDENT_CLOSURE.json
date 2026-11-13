@@ -1,0 +1,69 @@
+{
+  "status": "PASS_PRIVATE_FORCE_DOWNLOADED_LIVE38_CHECKPOINT_CLOSURE_NOT_TERMINAL",
+  "repo": "pineapplechoco/zaic26-molab-outputs",
+  "repo_private": true,
+  "authenticated_owner": "pineapplechoco",
+  "revision": "eb6b91c01d896eddf698c4b6054293ab05128170",
+  "prefix": "experiments/goal096/2026-11-13/v61-public1000/ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e/ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e/330cf2d8dd0d5b6ebc5f/5ad7c9a77952431bb51f752e3cc1a8f8/attempt-1",
+  "force_downloaded_files": 5,
+  "files": {
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 865,
+      "sha256": "22cd14d8b16564938a623f3e91445126f47bd7176bfee4fde85079464113e35a"
+    },
+    "archive-verification.json": {
+      "bytes": 376,
+      "sha256": "a97a13783a4281bef7d514959289aa1bb1802f3a7539f3aa8d06e3102272a977"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 310472,
+      "sha256": "2f4f7f31f238e0c383239b6d2851061dc51f2e972dbf12f1436018c9cc96db15"
+    },
+    "identity.json": {
+      "bytes": 5439,
+      "sha256": "41c70644d98272167617fcda62ad3604bc10375c35d48ac9037d887a65e6f505"
+    },
+    "receipt.json": {
+      "bytes": 695,
+      "sha256": "7ad834aa06bdb81c96d7dfdb9ce1bfdd5228f90644d8bc451b8f765147756ba5"
+    }
+  },
+  "archive": {
+    "safe_regular_unique_members": 29,
+    "all28_member_manifest_pins_rehashed": true,
+    "all26_immutable_pins_rehashed": true,
+    "member_pin_map_sha256": "7a9b590edf9134c12d1fa9d78f10329f1cb05eebff755c31c8d5a45f8850605c",
+    "expanded_bytes": 8466576
+  },
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "preparation_sha256": "39b63273cb5ad1756931e60ce2bca02be24a639885bc10874db2cc0269de25af",
+  "service_sha256": "26f2c831b6676296d69badc701866f7037c63962058d3ac09ed00e0e57d7b799",
+  "process_at_checkpoint": {
+    "pid": 55309,
+    "pgid": 55308,
+    "start_ticks": 191804,
+    "exited": false
+  },
+  "structural_records": {
+    "whole_journal_lines": 38,
+    "canonical_records": 38,
+    "unique_selected_original_IDs": 38,
+    "original1000_order_and_opaque_question_spans_match": true,
+    "canonical_equals_exact_latest_whole_journal_lines": true,
+    "data_version": "8:38",
+    "trimmed_tail_bytes": 0
+  },
+  "terminal_complete": false,
+  "actual_native_exit_status": null,
+  "score_computed": false,
+  "owner_reference_opened": false,
+  "question_answer_prediction_reasoning_values_decoded_or_semantically_inspected": false,
+  "native_model_or_upload_calls": 0,
+  "limits": [
+    "HF is independently force-downloaded at the exact private revision. Process alive/source-cache parity are archived snapshot claims,not current native reinspection.",
+    "Opaque JSON spans and scalar identity headers were checked; no prediction correctness,engine arithmetic or official semantic grading occurred.",
+    "This is38/1000 durable progress,not a completed run,submission or public quality score.",
+    "An initial RepoFile.type filter failed before downloads; file detection was corrected to the installed API shape. No data or inference attempt was replayed."
+  ]
+}

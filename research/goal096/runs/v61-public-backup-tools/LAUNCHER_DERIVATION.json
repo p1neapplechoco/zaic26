@@ -1,0 +1,13 @@
+{
+  "archive_sha256": "5f7e12c521f3324db1a23f24ed5c082e1ab331efa82e64c582f70d50ed391e95",
+  "archive_bytes": 11946,
+  "files": {
+    "core.py": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2",
+    "watch.py": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da",
+    "hf_upload_essentials.py": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+  },
+  "parent_sha256": "e26db9b62d2c5c15f71492c55bb4cbd9ae6a2dfbe61bf1c840ee7c1776be8538",
+  "native_execution": false,
+  "actual_RUN_process_binding_pending": true,
+  "metadata_manifest_path": "/marimo/goal096-v61-public-v1/DERIVATION.json"
+}

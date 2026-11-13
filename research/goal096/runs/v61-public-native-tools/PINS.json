@@ -1,0 +1,46 @@
+{
+  "derive.py": {
+    "bytes": 5221,
+    "sha256": "5dffbce6808829602c8541f351492ea463e3723d6b5b87b5ecdbe98d75f1ad42"
+  },
+  "identity.py": {
+    "bytes": 3678,
+    "sha256": "c0f83a91ca6628deb63ffeb999f9c03cd43bfde9defd22ff1c7cf7e9007a0b96"
+  },
+  "entry.py": {
+    "bytes": 22730,
+    "sha256": "ba70ffb90bf66cec0a92a16b28e06030a29344aa88401eaad5168ae2de5361d2"
+  },
+  "full_public.py": {
+    "bytes": 16220,
+    "sha256": "f5ab2cf01f7ffb6fe4f6e48407b5ac6e2b6bb34962b384c7e3cf86c5cc3f045e"
+  },
+  "train_guard.py": {
+    "bytes": 30144,
+    "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+  },
+  "runner_readiness.py": {
+    "bytes": 4850,
+    "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+  },
+  "readonly_worker.py": {
+    "bytes": 14986,
+    "sha256": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945"
+  },
+  "test_identity.py": {
+    "bytes": 8198,
+    "sha256": "75294d45c7be4635468f165787e9855c93c10175e6551dadf154a6dde9cc84c6"
+  },
+  "BINDING.pending.json": {
+    "bytes": 971,
+    "sha256": "e37bf9d0f9537ef5f4ecb3cc7eff27742cdfafcefe51df599cc45d10d3b9196e"
+  },
+  "HANDOFF.md": {
+    "bytes": 4931,
+    "sha256": "55d71031c5ea75095915064d5929b8f606799a09bfb7b465b70195e317809866"
+  },
+  "finalize.py": {
+    "bytes": 5339,
+    "sha256": "7ece3e3f49a92c3b88d079ae9dd44594911c2880c915553c25f128e11f934a04"
+  }
+}

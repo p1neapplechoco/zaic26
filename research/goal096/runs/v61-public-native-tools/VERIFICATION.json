@@ -1,0 +1,77 @@
+{
+  "status": "PASS_FICTIONAL_IDENTITY_DERIVATION_ONLY_PENDING_ACTUAL_BINDINGS",
+  "source_experiment": "V61",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "preparation_dependencies_sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+  "CACHE_VERSION": 8,
+  "SEM_VERSION": 38,
+  "native_pins_sha256": "be7443b1d0fd6fccba06c4ad6cafeb0d54a35d7ded42103347cd1c533e8f466f",
+  "backup_pins_sha256": "1149ba2f16c7a5ba8b1ce1fb8bcbbfd81c5eb430e19003b6de257b21128c8e72",
+  "parents": {
+    "entry8943": "8943b1768b4ecd2de4a2750c52a861269193d5c236bb531d665e8c8de909b1ce",
+    "driver0a895": "0a8953b4bd5b3ef5ec0a7009c9dfe646191b46402b5d2766d523b7351e705a18",
+    "guard377": "37771a8566bade4910d1964a6aebc624c37521c0bf41bc6e6e255f4525d4fc67",
+    "backup9b6": "9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9",
+    "model_expectations06d": "06dbe2e11b785c8e5060685c57b3b1b19ad0d2f416cba5793316e3444f009f9c"
+  },
+  "entry_changed_parent_definitions": [
+    "binding_shape",
+    "check_binding",
+    "check_full",
+    "check_service",
+    "runtime_observation"
+  ],
+  "entry_replaced_identity_function": "check_compatibility replaced by check_preparation",
+  "entry_added_model_identity": "check_model exact7filename/hash plus status/revision/root/selected_adapter_false",
+  "backup_changed_parent_definitions": [
+    "configure",
+    "validate"
+  ],
+  "generation_tail_AST_unchanged": true,
+  "journal_guard_functions_classes_AST_unchanged": true,
+  "journal_DATA_VERSION": "8:38",
+  "readonly_helper_source_byte_unchanged": true,
+  "backup13_archive_functions_AST_unchanged": true,
+  "backup_actual_inputs_AST_unchanged": true,
+  "backup_journal_terminal_tail_AST_unchanged": true,
+  "watcher_and_uploader_byte_identical": true,
+  "source_only_derivations_reproduced": true,
+  "tests": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "actual_returncode": 0,
+    "log_sha256": "b7824082f4e03e40775dd2e73eba6ef0a00553f2604dc87bcb0900e0eb81dfe2",
+    "xml_sha256": "4cec5604144860b4aca58c975dc627e8c33fcd7086ef7cbc24723d89a29397ad"
+  },
+  "RED_evidence": {
+    "native12behavioral_failures_sha256": "1ff1e34c6dada2e1ddc4b598e2f5ed6159391379990ac491237578a9a4a14150",
+    "backup6behavioral_failures_sha256": "ede05042866c07c453077af783ca32c27261fcbd8d801cd86761b334028d7ec3",
+    "model_proof_missing_gate_RED_sha256": "239ef1d3cf314fbb11ec8142bfa982c5886f103f607a160faa99321096a86b4d"
+  },
+  "required_actual_native_selected_cases": 4190,
+  "service_policy": "one pinned43c base card; no LoRA/adapter flags or weights",
+  "proof_slots": 10,
+  "backup_metadata_files": 23,
+  "live_archive_members": 29,
+  "terminal_archive_members": 33,
+  "actual_binding_created": false,
+  "actual_preparation_receipt_claimed": false,
+  "actual_service_observed": false,
+  "native_model_HTTP_HF_or_remote_actions": 0,
+  "real_question_prediction_or_owner_reference_bodies_opened": 0,
+  "production_source_edits": 0,
+  "independent_review": "PASS_C_SOURCE_REVIEW",
+  "limits": [
+    "Root must close actual full4190, fresh SEM38 cold prep and ready base-only service, then bind fresh copies.",
+    "Serving identity changes from two cards/LoRA enabled to one base card without adapters; no bitwise or causal comparison claim.",
+    "V60 partial403 remains separate/incomplete and is not resumed.",
+    "No labels/scoring/training or benchmark quality claim."
+  ],
+  "C_SOURCE_REVIEW_sha256": "fed7bee62fe66e349507fed9013002ac6fbaa37455acf1e70dd6f4db9e2c9d30",
+  "local_finalize_sha256": "7ece3e3f49a92c3b88d079ae9dd44594911c2880c915553c25f128e11f934a04",
+  "local_finalize_launches_process": false,
+  "missing_metadata_assembly_guard_passed": true,
+  "local_finalize_addition_review": "requested_C_pending"
+}

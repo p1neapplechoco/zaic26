@@ -1,0 +1,20 @@
+{
+  "candidate": "V61",
+  "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source59_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "capsule_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+  "capsule_private_revision": "3db6df431c1226e8dbac1961c9f71008705c2030",
+  "full_gate_sha256": "2b4c664f170cf7c14bba8a618d1b755b08b22c65f2cf9ae95f9c03bd667ea5a6",
+  "actual_pytest_pid": 1190,
+  "actual_pytest_birth": 41655,
+  "selected_cases": 4190,
+  "passed": 4177,
+  "skipped": 13,
+  "deselected": 1,
+  "returncode": 0,
+  "source_test_support_files_unchanged": 301,
+  "fixture_files_unchanged": 14,
+  "selected_baseline": "V45",
+  "selected_public_PA": 0.931,
+  "new_public_PA": null
+}

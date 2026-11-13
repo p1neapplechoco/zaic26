@@ -1,0 +1,96 @@
+{
+  "status": "PASS_INDEPENDENT_ACTUAL_V61_NATIVE_FULL_PROOF_CLOSURE",
+  "candidate_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "native_to_local_prefix": {
+    "/marimo/": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/"
+  },
+  "archive": {
+    "sha256": "c9a3a9a8f5d8de560727f55d7862c553e2e504b8bac78eb2814682dbf14b905c",
+    "bytes": 289770,
+    "safe_regular_unique_members": 30,
+    "all30_mirror_bytes_rehashed": true
+  },
+  "FULL_GATE_sha256": "2b4c664f170cf7c14bba8a618d1b755b08b22c65f2cf9ae95f9c03bd667ea5a6",
+  "evidence_native_to_actual": {
+    "launch.json": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/launch.json",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/launch.json",
+      "sha256": "8ff4f9bc3ba30619eaaf059668d290fd015a9f45a78d1ea19a0145c3f9a559c2"
+    },
+    "result.json": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/result.json",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/result.json",
+      "sha256": "73140c797d578aa81c53b5b40469a17b48224d1fe047eb4df405000d26c64de5"
+    },
+    "full.log": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/full.log",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/full.log",
+      "sha256": "610578774b971baabd9ae636097c3ee95ccb2aa289ffbf9698cbe2eac34b4abc"
+    },
+    "full.xml": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/full.xml",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/full.xml",
+      "sha256": "e0a638b4fce9bc39575b438109d83ba914865d51278e1ca5ae11bfd24b6f2fe6"
+    },
+    "SOURCE_BEFORE.json": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/SOURCE_BEFORE.json",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/SOURCE_BEFORE.json",
+      "sha256": "e29592c05f151bdf7790a753a58d9fcb868b4e1422c0597167393965d734ff6e"
+    },
+    "SOURCE_AFTER.json": {
+      "native": "/marimo/goal096-v61-native-full-gate-v1/out/SOURCE_AFTER.json",
+      "local": "actual/goal096-v61-native-full-gate-v1/out/SOURCE_AFTER.json",
+      "sha256": "e29592c05f151bdf7790a753a58d9fcb868b4e1422c0597167393965d734ff6e"
+    }
+  },
+  "actual_process": {
+    "pytest_pid": 1190,
+    "pytest_pgid": 1190,
+    "pytest_start_ticks": 41655,
+    "pytest_returncode": 0,
+    "outer_pid": 1189,
+    "outer_start_ticks": 41630,
+    "outer_returncode": 0
+  },
+  "JUnit": {
+    "selected": 4190,
+    "passed": 4177,
+    "skipped": 13,
+    "deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "exact_frozen4190_IDs": true,
+    "all_original4010_and_parent4167_IDs_preserved": true,
+    "exact_parent13_skip_IDs_and_reasons": true,
+    "day49_and_new23_IDs_preserved": true
+  },
+  "bytes": {
+    "source_test_support_before_after_equal_to_capsule_spec": 301,
+    "source_freeze_files": 59,
+    "fixture_expected_before_after_hashes_equal": 14,
+    "fresh_fixture_restore_inventory_matches": true,
+    "local_capsule_sha256": "5dddd672fe9d3f5718e7591864b87d0499dec882ff8fa14d54e3a62b3ffe5be5",
+    "local_capsule_safe_members": 308,
+    "local_capsule_manifest_entries_rehashed": 307,
+    "worker_sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa"
+  },
+  "runtime": {
+    "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+    "executable": "/marimo/zaic26-evaluation-venv/bin/python",
+    "packages": {
+      "pytest": "9.2.0",
+      "duckdb": "1.5.4",
+      "numpy": "2.4.6",
+      "pandas": "3.1.1",
+      "xgrammar": "0.2.8",
+      "openai": "3.49.0"
+    }
+  },
+  "limits": [
+    "Archived native process/returncode/JUnit/parity receipts joined to downloaded bytes and reviewed local capsule; no live filesystem or process reinspection.",
+    "Native fixture binaries are attested by exact before/after hashes and fresh restore inventory; this local mirror contains their metadata only.",
+    "Historical CPU label includes unchanged Tiny CUDA synthetic regression. This closure makes no benchmark quality,activation or selected-Gemma training claim.",
+    "No rerun,native/model/network/engine/scoring/QA/reference body calls or reads by this reviewer."
+  ]
+}

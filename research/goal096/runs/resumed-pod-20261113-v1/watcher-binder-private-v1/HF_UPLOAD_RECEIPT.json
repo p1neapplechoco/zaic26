@@ -1,0 +1,37 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "9e34aa7db5572cc1e70844350465ebe8b71e6132",
+  "prefix": "experiments/goal096/2026-11-13/v61-watcher-binder-source-9c2ecc0e",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/9e34aa7db5572cc1e70844350465ebe8b71e6132/experiments/goal096/2026-11-13/v61-watcher-binder-source-9c2ecc0e",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/9e34aa7db5572cc1e70844350465ebe8b71e6132",
+  "files": {
+    "v60-public-backup-tools/deploy-bind-watch-native-root.py": {
+      "bytes": 22973,
+      "sha256": "e26db9b62d2c5c15f71492c55bb4cbd9ae6a2dfbe61bf1c840ee7c1776be8538"
+    },
+    "v61-public-backup-tools/deploy-bind-watch-native-root.py": {
+      "bytes": 19990,
+      "sha256": "9c2ecc0e56e9a87fdd1080959d69def6e6e4dff3efef1ab5e7bf9eceba009b6f"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 427,
+      "sha256": "35958e05bb2037c98a0c76f067a24d565e3e9f43887fb88eefe1bd7e0e998b43"
+    }
+  },
+  "file_count": 3,
+  "bytes": 43390,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "LIVE_INFERENCE_CONTINUES_SEPARATE_WATCHER_CHECKPOINTS",
+  "verified_results": {
+    "source_only": true,
+    "actual_quality_measured": false,
+    "old_binder_sha256": "e26db9b62d2c5c15f71492c55bb4cbd9ae6a2dfbe61bf1c840ee7c1776be8538",
+    "v61_binder_sha256": "9c2ecc0e56e9a87fdd1080959d69def6e6e4dff3efef1ab5e7bf9eceba009b6f"
+  },
+  "completed_utc": "2026-11-13T02:22:48.303414+00:00"
+}

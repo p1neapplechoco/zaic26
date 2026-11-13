@@ -1,0 +1,184 @@
+{
+  "status": "CURATED_SOURCE_AND_BODY_FREE_METADATA_ALLOWLIST_NOT_STAGED",
+  "files": {
+    "research/goal096/runs/v61-public-native-tools/derive.py": {
+      "bytes": 5221,
+      "sha256": "5dffbce6808829602c8541f351492ea463e3723d6b5b87b5ecdbe98d75f1ad42"
+    },
+    "research/goal096/runs/v61-public-native-tools/identity.py": {
+      "bytes": 3678,
+      "sha256": "c0f83a91ca6628deb63ffeb999f9c03cd43bfde9defd22ff1c7cf7e9007a0b96"
+    },
+    "research/goal096/runs/v61-public-native-tools/entry.py": {
+      "bytes": 22730,
+      "sha256": "ba70ffb90bf66cec0a92a16b28e06030a29344aa88401eaad5168ae2de5361d2"
+    },
+    "research/goal096/runs/v61-public-native-tools/full_public.py": {
+      "bytes": 16220,
+      "sha256": "f5ab2cf01f7ffb6fe4f6e48407b5ac6e2b6bb34962b384c7e3cf86c5cc3f045e"
+    },
+    "research/goal096/runs/v61-public-native-tools/train_guard.py": {
+      "bytes": 30144,
+      "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+    },
+    "research/goal096/runs/v61-public-native-tools/runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+    },
+    "research/goal096/runs/v61-public-native-tools/readonly_worker.py": {
+      "bytes": 14986,
+      "sha256": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945"
+    },
+    "research/goal096/runs/v61-public-native-tools/test_identity.py": {
+      "bytes": 8198,
+      "sha256": "75294d45c7be4635468f165787e9855c93c10175e6551dadf154a6dde9cc84c6"
+    },
+    "research/goal096/runs/v61-public-native-tools/BINDING.pending.json": {
+      "bytes": 971,
+      "sha256": "e37bf9d0f9537ef5f4ecb3cc7eff27742cdfafcefe51df599cc45d10d3b9196e"
+    },
+    "research/goal096/runs/v61-public-native-tools/HANDOFF.md": {
+      "bytes": 4931,
+      "sha256": "55d71031c5ea75095915064d5929b8f606799a09bfb7b465b70195e317809866"
+    },
+    "research/goal096/runs/v61-public-native-tools/PINS.json": {
+      "bytes": 1399,
+      "sha256": "be7443b1d0fd6fccba06c4ad6cafeb0d54a35d7ded42103347cd1c533e8f466f"
+    },
+    "research/goal096/runs/v61-public-native-tools/VERIFICATION.json": {
+      "bytes": 3798,
+      "sha256": "cfefe6a07dd7ff447b27f33c38a4f1a1fc69cd57c2e1020d03fc56ef041cd18b"
+    },
+    "research/goal096/runs/v61-public-native-tools/finalize.py": {
+      "bytes": 5339,
+      "sha256": "7ece3e3f49a92c3b88d079ae9dd44594911c2880c915553c25f128e11f934a04"
+    },
+    "research/goal096/runs/v61-public-native-tools/C_SOURCE_REVIEW.json": {
+      "bytes": 4162,
+      "sha256": "fed7bee62fe66e349507fed9013002ac6fbaa37455acf1e70dd6f4db9e2c9d30"
+    },
+    "research/goal096/runs/v61-public-native-tools/C_ASSEMBLY_REVIEW.json": {
+      "bytes": 2005,
+      "sha256": "d306439137538d9b06db11ca8a506682eda519fecc8e138cf9a290be883aa35c"
+    },
+    "research/goal096/runs/v61-public-backup-tools/derive.py": {
+      "bytes": 4041,
+      "sha256": "88583732db82d73e2ca508d44a697384568f36160a48096dbc334f4580575fc1"
+    },
+    "research/goal096/runs/v61-public-backup-tools/core.py": {
+      "bytes": 25554,
+      "sha256": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2"
+    },
+    "research/goal096/runs/v61-public-backup-tools/watch.py": {
+      "bytes": 7431,
+      "sha256": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da"
+    },
+    "research/goal096/runs/v61-public-backup-tools/hf_upload_essentials.py": {
+      "bytes": 5024,
+      "sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+    },
+    "research/goal096/runs/v61-public-backup-tools/test_identity.py": {
+      "bytes": 3874,
+      "sha256": "b59d3111d1020ad0e48bf889e9218bb49980ade20651c90e45d892de61e6cf5c"
+    },
+    "research/goal096/runs/v61-public-backup-tools/IDENTITY.pending.json": {
+      "bytes": 341,
+      "sha256": "dfbddcc5093291ada9f335b004b46eebfaa21e693acd7116f2cf0ff678ac15c1"
+    },
+    "research/goal096/runs/v61-public-backup-tools/HANDOFF.md": {
+      "bytes": 2805,
+      "sha256": "af9b14b194fd506b476324a41c5f44f072ff7eaed6c1de97c15f553c7fae1380"
+    },
+    "research/goal096/runs/v61-public-backup-tools/PINS.json": {
+      "bytes": 1301,
+      "sha256": "96b084f0250c2ef02c03bd4db580b8e68be009855d3485ea08e01fb401ce5a8b"
+    },
+    "research/goal096/runs/v61-public-backup-tools/VERIFICATION.json": {
+      "bytes": 928,
+      "sha256": "a858be5bf4bb8be141c128b394148eea9a1ddeb2ced93ce82bb1dbb49741d392"
+    },
+    "research/goal096/runs/v61-public-backup-tools/derive_launcher.py": {
+      "bytes": 2384,
+      "sha256": "50bcf613f46511768d4e8e0ae5d61aac07f8eac8954421eec62a73548f2986d7"
+    },
+    "research/goal096/runs/v61-public-backup-tools/LAUNCHER_DERIVATION.json": {
+      "bytes": 639,
+      "sha256": "a61b914ed99cca93b2b04a9d6f71d142515fc08237e8eaeb809e2d2dfb8f1b81"
+    },
+    "research/goal096/runs/v59-public-native-tools/bound-v60-v2/supervise.py": {
+      "bytes": 2508,
+      "sha256": "1fe82c67c24462bfa997de34dd6c84df740486e72bc51afd2391bb5d511b8bf9"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/start_base_service.py": {
+      "bytes": 2693,
+      "sha256": "2d8e723d07192d6dc59c7130c036106115ae06b479dee803161cfdb3dd9b126c"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/data_supervisor_v2.py": {
+      "bytes": 2436,
+      "sha256": "4605ecb3258234422b1a4db541e3ee2792cf441c470d49826d7047767943a695"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/INDEPENDENT_CLOSURE.json": {
+      "bytes": 4264,
+      "sha256": "f36cb62e443d4c19f20140123a7b6b6ca9b8b28d0273f8849ac65fd683fb9e16"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/DOWNLOAD.json": {
+      "bytes": 133,
+      "sha256": "5f7bb227206d42e855cb0722a94550bf957d67ca5aa6ff543818c9964ea93fb7"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/goal096-v61-native-full-gate-v1/out/FULL_GATE.json": {
+      "bytes": 2327,
+      "sha256": "2b4c664f170cf7c14bba8a618d1b755b08b22c65f2cf9ae95f9c03bd667ea5a6"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/goal096-v61-native-full-gate-v1/out/result.json": {
+      "bytes": 674,
+      "sha256": "73140c797d578aa81c53b5b40469a17b48224d1fe047eb4df405000d26c64de5"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/goal096-v61-native-full-gate-v1/out/launch.json": {
+      "bytes": 817,
+      "sha256": "8ff4f9bc3ba30619eaaf059668d290fd015a9f45a78d1ea19a0145c3f9a559c2"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-proof-v1/actual/goal096-v61-native-full-gate-v1/out/environment.json": {
+      "bytes": 290,
+      "sha256": "ed06e7381c39e9407b68726b5630b4f4256d1602628cae4c1dc656887c981177"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-private-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 2463,
+      "sha256": "5f043237700d4824467a3b193340e6429bfd9694dbe5f1929b6e4ca9d8e7f643"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/native-full-private-v1/stage/LINEAGE.json": {
+      "bytes": 754,
+      "sha256": "fe7c818d2496bec7753a754ed4dc79f0a9e89d8fc1da4c94082e8744e9696626"
+    },
+    "research/goal096/STATE.json": {
+      "bytes": 102527,
+      "sha256": "ca93cbe5670f8b54043d920286ec08017e0abd96030aaa8c5f52ad12f25fd210"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/first-backup-verification/INDEPENDENT_CLOSURE.json": {
+      "bytes": 3175,
+      "sha256": "21e0b85e34aeaa53cfd51899fca5c464062f8d2be338884f22563d2eea4ba29d"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/PROGRESS.json": {
+      "bytes": 3726,
+      "sha256": "c2c2ef64e06a73c83116675183cf7f787c70029389b8673287f6109d97d91e38"
+    }
+  },
+  "file_count": 40,
+  "bytes": 311741,
+  "excluded": [
+    "binary archives",
+    "base64 deployment/bootstrap bodies including both old/new encoded watcher launchers",
+    "case XML and logs",
+    "raw QA and predictions/journals/submissions",
+    "model/adapter weights",
+    "raw datasets/caches/manifests",
+    "bound generated deployment trees"
+  ],
+  "root_state_is_mutable_current_truth": true,
+  "no_git_stage_commit_upload_or_remote_action": true,
+  "private_only_rebuild_dependency": {
+    "path": "research/goal096/runs/v60-public-backup-tools/deploy-bind-watch-native-root.py",
+    "sha256": "e26db9b62d2c5c15f71492c55bb4cbd9ae6a2dfbe61bf1c840ee7c1776be8538",
+    "publication": "No verified private URI located; preserve exact encoded parent privately in next essential backup. Do not claim already published."
+  },
+  "root_state_and_progress_are_mutable_current_truth": true
+}

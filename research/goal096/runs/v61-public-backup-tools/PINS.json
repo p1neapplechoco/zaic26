@@ -1,0 +1,42 @@
+{
+  "derive.py": {
+    "bytes": 4041,
+    "sha256": "88583732db82d73e2ca508d44a697384568f36160a48096dbc334f4580575fc1"
+  },
+  "core.py": {
+    "bytes": 25554,
+    "sha256": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2"
+  },
+  "watch.py": {
+    "bytes": 7431,
+    "sha256": "56aec82486ed346968fa841eb4a217b4482e2818f258291a05d6ac6d401213da"
+  },
+  "hf_upload_essentials.py": {
+    "bytes": 5024,
+    "sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c"
+  },
+  "test_identity.py": {
+    "bytes": 3874,
+    "sha256": "b59d3111d1020ad0e48bf889e9218bb49980ade20651c90e45d892de61e6cf5c"
+  },
+  "IDENTITY.pending.json": {
+    "bytes": 341,
+    "sha256": "dfbddcc5093291ada9f335b004b46eebfaa21e693acd7116f2cf0ff678ac15c1"
+  },
+  "HANDOFF.md": {
+    "bytes": 2805,
+    "sha256": "af9b14b194fd506b476324a41c5f44f072ff7eaed6c1de97c15f553c7fae1380"
+  },
+  "derive_launcher.py": {
+    "bytes": 2384,
+    "sha256": "50bcf613f46511768d4e8e0ae5d61aac07f8eac8954421eec62a73548f2986d7"
+  },
+  "deploy-bind-watch-native-root.py": {
+    "bytes": 19990,
+    "sha256": "9c2ecc0e56e9a87fdd1080959d69def6e6e4dff3efef1ab5e7bf9eceba009b6f"
+  },
+  "LAUNCHER_DERIVATION.json": {
+    "bytes": 639,
+    "sha256": "a61b914ed99cca93b2b04a9d6f71d142515fc08237e8eaeb809e2d2dfb8f1b81"
+  }
+}
