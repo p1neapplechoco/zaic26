@@ -1,0 +1,14 @@
+{
+  "status": "ROOT_NATIVE_V62_PREFLIGHT_ACCEPTED",
+  "actual_returncode": 0,
+  "pid": 10165,
+  "birth": 988776,
+  "n": 1000,
+  "businesses": 14,
+  "model_network_calls": 0,
+  "identity_hash_probe_no_generation": true,
+  "stdout_sha256": "4d962b0f9857708a1200ead69bd1f835cd7c96ffd494958387dbe2a1f1040da7",
+  "supervisor_sha256": "ab0fa3d9d4e8ac12b91908dbf6711ff639c5419b8c85afb606b0c823dd863031",
+  "commands_sha256": "951959c8b850eefd37af9a5b073e246f71f5b70bbe5d58f1fa876672e32dd7b1",
+  "fresh_inference_started": false
+}

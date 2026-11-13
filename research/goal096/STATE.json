@@ -10,7 +10,7 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish independent V61 rescore/source diagnostics and private score preservation; next source candidate addresses two preregistered TRAIN mechanisms (noisy count nouns and ordered channel operands) in isolated worktree. No public-answer lookup or grader changes; V45 remains selected.",
+  "next_evaluation": "V62 full native tests and fresh TRAIN/PUBLIC cold preparation passed; public preflight passed1000/14 with zero generation. Verify four preregistered TRAIN source routes, then launch fresh public1000. V45 remains selected; V62 accuracy unmeasured.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V61_PUBLIC1000_INDEPENDENTLY_SCORED_0.930_UNSELECTED_V45_0.931_SELECTED_V62_SOURCE_FIXES_IN_PROGRESS",
   "updated_utc": "2026-11-13T03:13:00.872686+00:00",
@@ -1262,7 +1262,7 @@
         "unchanged_initial_plans": 34,
         "six_corrected_historical_cases_observed_source_interventions": 0,
         "causal_improvement_claim": false,
-        "limits": "workers32\u21924 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
+        "limits": "workers32→4 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
       }
     },
     "new_public_PA_measured": false,
@@ -2654,5 +2654,113 @@
     "file_count": 32,
     "bytes": 172489,
     "all_files_redownloaded_and_sha256_verified": true
+  },
+  "V62_count_channel": {
+    "source_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+    "source_branch": "work/goal096-v62-count-channel",
+    "source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+    "capsule_sha256": "d445be4e442095184a4115c487ab8715fee42ef4353a4254ade3a06f1a75aa28",
+    "changed_production_files": [
+      "src/plan/intent.py"
+    ],
+    "new_test_file": "tests/test_plan_count_channel.py",
+    "new_cases": 66,
+    "PUBLIC_HOLDOUT_wording_used_for_source_implementation": false,
+    "model_weight_updates": 0,
+    "selected": false,
+    "fresh_accuracy_measured": false
+  },
+  "V62_native_full": {
+    "status": "PASS_NATIVE_FULL_INDEPENDENTLY_CLOSED",
+    "full_gate_sha256": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+    "pytest_pid": 18637,
+    "pytest_birth": 839068,
+    "actual_returncode": 0,
+    "selected_cases": 4256,
+    "passed": 4243,
+    "skipped": 13,
+    "deselected": 1,
+    "original_tests_skips_support_preserved": true,
+    "source_test_support_unchanged": 302,
+    "fixtures_unchanged": 14,
+    "private_HF_revision": "3fd083135795df5f60e7c7412e59f49628bde384",
+    "private_HF_prefix": "experiments/goal096/2026-11-13/v62-native-full-18637-839068",
+    "all_private_files_download_verified": true
+  },
+  "V62_current_preparation": {
+    "status": "PASS_BOTH_NATIVE_COLD_PREPARATIONS",
+    "controller_pid": 4289,
+    "controller_birth": 915319,
+    "public_pid": 4292,
+    "train_pid": 4293,
+    "children_birth": 915324,
+    "actual_returncodes": [
+      0,
+      0
+    ],
+    "public_receipt_sha256": "ae88e62eb319b1c705f26de38f480de77738e4de96a1a63eaa2f3341b9dff54e",
+    "train_receipt_sha256": "c0eaf35901f2a6e195c504a4515b39e585e97fccdb62f10b5170df8781ff2552",
+    "CACHE_VERSION": 8,
+    "SEM_VERSION": 38,
+    "fresh_public_files": 56,
+    "fresh_train_files": 120,
+    "model_calls": 0,
+    "old_cache_adopted": false,
+    "TRAIN_accuracy_measured": false
+  },
+  "V62_public_preflight": {
+    "status": "ROOT_NATIVE_V62_PREFLIGHT_ACCEPTED",
+    "actual_returncode": 0,
+    "pid": 10165,
+    "birth": 988776,
+    "n": 1000,
+    "businesses": 14,
+    "model_network_calls": 0,
+    "identity_hash_probe_no_generation": true,
+    "stdout_sha256": "4d962b0f9857708a1200ead69bd1f835cd7c96ffd494958387dbe2a1f1040da7",
+    "supervisor_sha256": "ab0fa3d9d4e8ac12b91908dbf6711ff639c5419b8c85afb606b0c823dd863031",
+    "commands_sha256": "951959c8b850eefd37af9a5b073e246f71f5b70bbe5d58f1fa876672e32dd7b1",
+    "fresh_inference_started": false
+  },
+  "V62_TRAIN_mechanism_replay": {
+    "status": "FOUR_PREREGISTERED_TRAIN_DEV_CASES_SOURCE_PLAN_CORRECT",
+    "selected": 4,
+    "correct": 4,
+    "wrong": 0,
+    "abstain": 0,
+    "all_source_plan_activated": true,
+    "actual_pid": 12616,
+    "actual_birth": 1043105,
+    "actual_returncode": 0,
+    "model_calls": 0,
+    "native_reference_scoring_calls": 0,
+    "protected_files": 605,
+    "source_raw_cache_tools_before_after_unchanged": true,
+    "source_result_sha256": "52bc3cd387d071b56b990d8e2ff57d7eb11a5c03787dbd369fb2123ce714d390",
+    "local_TRAIN_reference_comparison": "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/LOCAL_TRAIN_COMPARISON.json",
+    "full_TRAIN_accuracy_measured": false,
+    "PUBLIC_accuracy_measured": false,
+    "independent_comparison": "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/INDEPENDENT_TRAIN_COMPARISON.json",
+    "independent_score_agrees": true
+  },
+  "V62_public_run": {
+    "status": "FRESH_FULL_PUBLIC1000_NATIVE_RUNNING",
+    "native_base": "/marimo/goal096-v62-public-v1",
+    "supervisor_pid": 13463,
+    "supervisor_birth": 1052165,
+    "actual_child_pid": 13464,
+    "actual_child_birth": 1052170,
+    "actual_native_returncode": null,
+    "started_utc": "2026-11-13T04:28:56.711852+00:00",
+    "source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+    "binding_sha256": "704fdf96c07e2bc13e39e0f5d2662e1efffdfb8d811dc73fb937199d420dbb43",
+    "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
+    "new_public_score": null,
+    "selected_as_best": false,
+    "reference_opened_for_current_run": false,
+    "old_journals_mixed": false,
+    "watcher_pid": 13681,
+    "watcher_birth": 1062233,
+    "watcher_identity_sha256": "c92bd3b5635d6ce4cc665093dbe3ce204c6730220dc4c3b89bec0eaccb034925"
   }
 }

@@ -1,0 +1,41 @@
+{
+  "status": "FOUR_PREREGISTERED_TRAIN_DEV_SOURCE_ROUTES_LOCAL_GRADED",
+  "selected": 4,
+  "correct": 4,
+  "wrong": 0,
+  "abstain": 0,
+  "rows": [
+    {
+      "id": "q_4f3e9153b2b0",
+      "business_id": "biz_114",
+      "activation": "SOURCE_PLAN_ACTIVATED",
+      "score": 1
+    },
+    {
+      "id": "q_8923e2fd6815",
+      "business_id": "biz_111",
+      "activation": "SOURCE_PLAN_ACTIVATED",
+      "score": 1
+    },
+    {
+      "id": "q_b2ea104e22e6",
+      "business_id": "biz_116",
+      "activation": "SOURCE_PLAN_ACTIVATED",
+      "score": 1
+    },
+    {
+      "id": "q_c94926eebb4c",
+      "business_id": "biz_111",
+      "activation": "SOURCE_PLAN_ACTIVATED",
+      "score": 1
+    }
+  ],
+  "actual_native_returncode": 0,
+  "worker_result_sha256": "52bc3cd387d071b56b990d8e2ff57d7eb11a5c03787dbd369fb2123ce714d390",
+  "TRAIN_reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "TRAIN_reference_selected_bodies_decoded": 4,
+  "reference_decoded_only_after_actual_native_exit": true,
+  "full_TRAIN_accuracy_measured": false,
+  "PUBLIC_accuracy_measured": false,
+  "model_calls": 0
+}

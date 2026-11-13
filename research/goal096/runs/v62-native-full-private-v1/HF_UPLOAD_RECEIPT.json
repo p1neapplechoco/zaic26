@@ -1,0 +1,69 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "3fd083135795df5f60e7c7412e59f49628bde384",
+  "prefix": "experiments/goal096/2026-11-13/v62-native-full-18637-839068",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/3fd083135795df5f60e7c7412e59f49628bde384/experiments/goal096/2026-11-13/v62-native-full-18637-839068",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/3fd083135795df5f60e7c7412e59f49628bde384",
+  "files": {
+    "DOWNLOAD.json": {
+      "bytes": 133,
+      "sha256": "cef1f21bc85fae428a1b666965c478beac4cb2473b84be2dcf7920f56635a2dd"
+    },
+    "INDEPENDENT_CLOSURE.json": {
+      "bytes": 5342,
+      "sha256": "67e752a66a5e0c19a6aa3bfb2d3d05101580fb9a4528eba2956835abf13509ff"
+    },
+    "LINEAGE.json": {
+      "bytes": 1249,
+      "sha256": "37dee53fb6878b5d8eff0ea4233cba8094262f613bbd5a791bac5822807113a4"
+    },
+    "native-full-proof.tar.gz": {
+      "bytes": 277866,
+      "sha256": "fc153acfc737f80025b08977d17d3df1e40c04f5f7221a2a351e155c3b1a750d"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 630,
+      "sha256": "c20216206d2f0374851df1920289f4e3b087dbee89b841d540b518918b6cc5f5"
+    }
+  },
+  "file_count": 5,
+  "bytes": 285220,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "ACTUAL_NATIVE_FULL_PASS_V62_PUBLIC_NOT_MEASURED",
+  "verified_results": {
+    "candidate": "V62",
+    "source_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+    "source59_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+    "capsule_sha256": "d445be4e442095184a4115c487ab8715fee42ef4353a4254ade3a06f1a75aa28",
+    "full_gate_sha256": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+    "native_proof_archive_sha256": "fc153acfc737f80025b08977d17d3df1e40c04f5f7221a2a351e155c3b1a750d",
+    "native_proof_archive_regular_members": 21,
+    "actual_pytest_pid": 18637,
+    "actual_pytest_birth": 839068,
+    "actual_outer_pid": 18636,
+    "actual_outer_birth": 839043,
+    "actual_outer_returncode": 0,
+    "selected_cases": 4256,
+    "passed": 4243,
+    "skipped": 13,
+    "deselected": 1,
+    "returncode": 0,
+    "source_test_support_files_unchanged": 302,
+    "fixture_files_unchanged": 14,
+    "all_parent4190_case_ids_retained": true,
+    "new_case_ids": 66,
+    "selected_baseline": "V45",
+    "selected_public_PA": 0.931,
+    "V61_public_PA_historical": 0.93,
+    "V62_public_PA": null,
+    "quality_claim": "native regression pass only; no V62 benchmark score",
+    "historical_running_checkpoint_preserved": true,
+    "independent_closure_sha256": "67e752a66a5e0c19a6aa3bfb2d3d05101580fb9a4528eba2956835abf13509ff"
+  },
+  "completed_utc": "2026-11-13T04:20:31.728430+00:00"
+}

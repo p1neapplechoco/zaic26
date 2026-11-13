@@ -1,0 +1,67 @@
+{
+  "status": "PASS_INDEPENDENT_OFFLINE_ACTUAL_V62_PUBLIC_PREFLIGHT",
+  "candidate_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+  "capsule_sha256": "d445be4e442095184a4115c487ab8715fee42ef4353a4254ade3a06f1a75aa28",
+  "full_gate_sha256": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+  "preparation_sha256": "ae88e62eb319b1c705f26de38f480de77738e4de96a1a63eaa2f3341b9dff54e",
+  "service_sha256": "26f2c831b6676296d69badc701866f7037c63962058d3ac09ed00e0e57d7b799",
+  "binding_sha256": "704fdf96c07e2bc13e39e0f5d2662e1efffdfb8d811dc73fb937199d420dbb43",
+  "bound_derivation_all_filepins_verified": true,
+  "native_proof_metadata_matches_bound10_files": true,
+  "bound_runner_exact_reviewed_template_plus_binding_and2default_paths": true,
+  "actual_preflight": {
+    "pid": 10165,
+    "pgid": 10164,
+    "birth_ticks": 988776,
+    "returncode": 0,
+    "outer_pid": 10164,
+    "outer_birth_ticks": 988771,
+    "process_result_argv_commands_supervisor_stdout_stderr_hashes_join": true,
+    "questions": 1000,
+    "businesses": 14,
+    "workers": 32,
+    "server_cap": 48,
+    "model_transport_calls": 0,
+    "identity_hash_probe_no_generation": true
+  },
+  "prepared_closure": {
+    "fresh_cold": true,
+    "old_cache_adopted": false,
+    "SEM": 38,
+    "CACHE": 8,
+    "dependency_pins": 27,
+    "raw_input_pins": 97,
+    "prepared_artifact_pins": 56,
+    "databases_and_readiness": 14,
+    "source59_matches_held": true,
+    "raw_and_semantic_context_fingerprints_match": true,
+    "observed_entry_protected_pins": 328,
+    "observed_fixed_pins": 21
+  },
+  "service_continuity": {
+    "pid": 50340,
+    "pgid": 50340,
+    "birth_ticks": 111091,
+    "argv_sha256": "e1d8661f2d00dfa712b9496fc373be1d9d372ff5ade7efc4611d2793efed86ac",
+    "base_only": true,
+    "exact43c_revision": true,
+    "no_adapter_or_quantization_flags": true
+  },
+  "inputs": {
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/ROOT_PREFLIGHT.json": "df45129c6911a89e90e8c3aec6458a5f90fe2a73e6d48e03424bf9f91fff81be",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/preflight-process.json": "b96ed9f1d87dd7178f99c4f6dce8e6985cf7eff03a84b138d0050b8fab535198",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/preflight-result.json": "0074d346a9c5c865b539d215fcc584b9a8109ab5cbd28893c589914a9be60b4b",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/preflight-supervisor-launch.json": "c1361767a4e0ccc6c385a00feff19c98cec4d703afef79a84fc389b880bc10a5",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/preflight.stdout": "4d962b0f9857708a1200ead69bd1f835cd7c96ffd494958387dbe2a1f1040da7",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-preflight-v1/preflight.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/v62-public-native-tools/bound-v62-v1/BINDING.json": "704fdf96c07e2bc13e39e0f5d2662e1efffdfb8d811dc73fb937199d420dbb43",
+    "research/goal096/runs/v62-public-native-tools/bound-v62-v1/DERIVATION.json": "aae028af1c8d49c376ac6c9cfd9c3b226119ad746bde2e73be3c56fd1485d506",
+    "research/goal096/runs/v62-public-native-tools/bound-v62-v1/DEPLOY_COMMANDS.json": "951959c8b850eefd37af9a5b073e246f71f5b70bbe5d58f1fa876672e32dd7b1"
+  },
+  "limits": [
+    "Saved local native metadata and pinned source control flow reviewed; no fresh native process, raw-cache/model-file rehash, HTTP observation, tests, inference, or reference access by reviewer.",
+    "Successful source-only preflight does not establish inference completion or quality; full inference remains a separate root gate."
+  ],
+  "new_test_model_native_reference_upload_calls": 0
+}

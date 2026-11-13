@@ -1,0 +1,7 @@
+V62 adds only closed count and ordered-channel request proofs in `src/plan/intent.py`, from the preregistered TRAIN-only mechanisms. Original question spans, source names, accented grammar ownership, date ownership, grain and operation boundaries stay explicit. Existing tools execute exact scalar counts or two scalar revenue items in requested order. Fictional real-pipeline tests verify wrong-money repair and direct source-plan recovery; no prompt, model, vote, engine, grader or cache policy changed.
+
+Commit `e1dc3ef81c8dbb7c220838749816b982f284cef3` on `work/goal096-v62-count-channel` changes only intent and the new66-case test module. Parent136 test files and58 other source files remain byte-identical. Exact V61 prep dependency map4e722 has0/27 changed modules; CACHE8/SEM38 stay unchanged.
+
+Final local focused338 tests pass; independent43 adversarial assertions pass. The990-test neighbor pass belongs to the earlier revision before the later conservative raw/overlap vetoes, as separately pinned. Initial missing rulebook/calendar fixture failures and each genuine behavioral RED are preserved. Final collection retains all4190 parent IDs and adds66, for4256 selected plus the original1 slow deselection. The original13 runtime skip identities are for root's fresh native full gate to verify.
+
+The branch is local and clean. Native full testing, cold preparation and any complete benchmark are pending root. No PUBLIC/HOLDOUT case bodies, model/native/HF calls, production-main edits or quality-gain claims entered this implementation.

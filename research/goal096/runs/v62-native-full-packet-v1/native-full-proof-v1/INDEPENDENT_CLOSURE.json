@@ -1,0 +1,81 @@
+{
+  "status": "PASS_INDEPENDENT_OFFLINE_ACTUAL_NATIVE_FULL_CLOSURE",
+  "candidate": "V62",
+  "candidate_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+  "held_capsule_sha256": "d445be4e442095184a4115c487ab8715fee42ef4353a4254ade3a06f1a75aa28",
+  "proof_archive_sha256": "fc153acfc737f80025b08977d17d3df1e40c04f5f7221a2a351e155c3b1a750d",
+  "full_gate_sha256": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+  "safe_regular_unique_archive_members_and_mirror_bytes_verified": 21,
+  "native_to_mirror": {
+    "/marimo/goal096-v62-native-full-gate-v1/out/SOURCE_BEFORE.json": "actual/goal096-v62-native-full-gate-v1/out/SOURCE_BEFORE.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/FIXTURES_BEFORE.json": "actual/goal096-v62-native-full-gate-v1/out/FIXTURES_BEFORE.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/environment.json": "actual/goal096-v62-native-full-gate-v1/out/environment.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/full.log": "actual/goal096-v62-native-full-gate-v1/out/full.log",
+    "/marimo/goal096-v62-native-full-gate-v1/out/launch.json": "actual/goal096-v62-native-full-gate-v1/out/launch.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/full.xml": "actual/goal096-v62-native-full-gate-v1/out/full.xml",
+    "/marimo/goal096-v62-native-full-gate-v1/out/SOURCE_AFTER.json": "actual/goal096-v62-native-full-gate-v1/out/SOURCE_AFTER.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/FIXTURES_AFTER.json": "actual/goal096-v62-native-full-gate-v1/out/FIXTURES_AFTER.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/result.json": "actual/goal096-v62-native-full-gate-v1/out/result.json",
+    "/marimo/goal096-v62-native-full-gate-v1/out/FULL_GATE.json": "actual/goal096-v62-native-full-gate-v1/out/FULL_GATE.json",
+    "/marimo/goal096-v62-native-full-gate-v1/SOURCE_FREEZE.json": "actual/goal096-v62-native-full-gate-v1/SOURCE_FREEZE.json",
+    "/marimo/goal096-v62-native-full-gate-v1/GATE_INPUTS.json": "actual/goal096-v62-native-full-gate-v1/GATE_INPUTS.json",
+    "/marimo/goal096-v62-native-full-gate-v1/PACKAGE_MANIFEST.json": "actual/goal096-v62-native-full-gate-v1/PACKAGE_MANIFEST.json",
+    "/marimo/goal096-v62-native-full-gate-v1/EXPECTED_CASES.json": "actual/goal096-v62-native-full-gate-v1/EXPECTED_CASES.json",
+    "/marimo/goal096-v62-native-full-gate-v1/BASELINE_CASES.json": "actual/goal096-v62-native-full-gate-v1/BASELINE_CASES.json",
+    "/marimo/goal096-v62-native-full-gate-v1/TEST_FIXTURE_RESTORE.json": "actual/goal096-v62-native-full-gate-v1/TEST_FIXTURE_RESTORE.json",
+    "/marimo/goal096-v62-native-full-gate-v1/run_full.py": "actual/goal096-v62-native-full-gate-v1/run_full.py",
+    "/marimo/goal096-v62-native-full-gate-v1/ROOT_LAUNCH.json": "actual/goal096-v62-native-full-gate-v1/ROOT_LAUNCH.json",
+    "/marimo/goal096-v62-native-full-gate-v1/ROOT_TERMINAL.json": "actual/goal096-v62-native-full-gate-v1/ROOT_TERMINAL.json",
+    "/marimo/goal096-v62-native-full-gate-v1/supervisor.log": "actual/goal096-v62-native-full-gate-v1/supervisor.log",
+    "/marimo/goal096-native-cpu-fixtures-v1/RESTORE.json": "actual/goal096-native-cpu-fixtures-v1/RESTORE.json"
+  },
+  "six_evidence_pins_verified": {
+    "launch.json": "370db6c3960fd7be28ea2460e269fbd75dba8322b2cbf3e74e980bd6342c369d",
+    "result.json": "3e9abd30e66afa00c216241e8a84560ec507a747f5200e220f6bbd71162faa19",
+    "full.log": "d5238b90edffc13cb022113b232ceac1cdf76570659a598167c65a94216c3781",
+    "full.xml": "a5108db6a45075c50c1533d178fabe924f5951992944685a063b5a276fa8a4f9",
+    "SOURCE_BEFORE.json": "94491df33445e151727c93d99837f41c0d21be03298585b44eb7e3f31a220d34",
+    "SOURCE_AFTER.json": "94491df33445e151727c93d99837f41c0d21be03298585b44eb7e3f31a220d34"
+  },
+  "JUnit": {
+    "selected": 4256,
+    "passed": 4243,
+    "skipped": 13,
+    "failures": 0,
+    "errors": 0,
+    "deselected": 1,
+    "exact_expected_IDs": true,
+    "all_parent4190_IDs": true,
+    "new_count_channel_IDs": 66,
+    "original4010_IDs": true,
+    "day49_IDs": true,
+    "original13_skip_IDs_and_reasons": true
+  },
+  "source_and_fixture_closure": {
+    "payload302_before_after_equal_held_capsule": true,
+    "source59_all_Git_objects_equal": true,
+    "fixed14_fixture_before_after_and_fresh_restore_filepins_equal": true,
+    "worker_b045_unchanged": true
+  },
+  "fixture_receipt_metadata_note": "Fresh RESTORE differs from frozen TEST_FIXTURE_RESTORE only in finished_at; both original JSON byte streams preserved, all14 file inventories/pins and other receipt fields identical.",
+  "actual_pytest": {
+    "pid": 18637,
+    "pgid": 18637,
+    "birth_ticks": 839068,
+    "returncode": 0
+  },
+  "actual_outer": {
+    "pid": 18636,
+    "pgid": 18636,
+    "birth_ticks": 839043,
+    "actual_returncode": 0,
+    "ROOT_LAUNCH_ROOT_TERMINAL_identity_join": true,
+    "supervisor_stdout_matches_FULL_GATE": true
+  },
+  "limits": [
+    "Archived native evidence and local held/Git bytes independently verified; no live native filesystem reinspection or test rerun.",
+    "Existing synthetic Tiny CUDA training regression belongs to the full suite; this gate makes no benchmark Gemma training/generation or quality claim."
+  ],
+  "model_native_reference_HF_or_test_calls_by_reviewer": 0
+}

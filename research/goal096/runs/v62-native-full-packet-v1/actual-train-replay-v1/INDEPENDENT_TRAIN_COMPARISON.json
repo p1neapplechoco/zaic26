@@ -1,0 +1,90 @@
+{
+  "status": "PASS_INDEPENDENT_ACTUAL_TRAIN4_CLOSURE_AND_OFFICIAL_LABEL_COMPARISON",
+  "all": {
+    "n": 4,
+    "correct": 4,
+    "wrong": 0,
+    "abstain": 0,
+    "PA": 1.0
+  },
+  "selected_denominator": 4,
+  "excluded_ids": [],
+  "per_case_score": {
+    "q_4f3e9153b2b0": 1,
+    "q_8923e2fd6815": 1,
+    "q_b2ea104e22e6": 1,
+    "q_c94926eebb4c": 1
+  },
+  "native_process": {
+    "pid": 12616,
+    "pgid": 12616,
+    "start_ticks": 1043105
+  },
+  "native_returncode": 0,
+  "source_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+  "full_gate_sha256": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+  "fresh_TRAIN_PREPARATION_sha256": "c0eaf35901f2a6e195c504a4515b39e585e97fccdb62f10b5170df8781ff2552",
+  "tools_sha256": "401b4e3f5a902739a5a8d7c8d7dc8aef80510708abe454329229a440c945a86f",
+  "replay_RESULT_sha256": "52bc3cd387d071b56b990d8e2ff57d7eb11a5c03787dbd369fb2123ce714d390",
+  "closure": {
+    "actual_downloaded_files": 7,
+    "exact_deployment_regular_members": 16,
+    "held_tools": 8,
+    "proofs": 6,
+    "protected_native_files_unchanged": 605,
+    "model_selection_attempts": 0,
+    "model_network_reference_scoring_calls_during_native_replay": 0
+  },
+  "reference_scope": {
+    "headers_examined": 3000,
+    "selected_TRAIN_label_bodies_decoded": 4,
+    "unselected_TRAIN_VAL_PUBLIC_HOLDOUT_label_bodies_decoded": 0,
+    "question_bodies_decoded_by_reviewer": 0
+  },
+  "inputs": {
+    "research/goal096/runs/v62-native-full-packet-v1/TRAIN_REPLAY_DOWNLOAD.json": "1f1c08fe7182f250b35e5ad9697775ab8c60cd7963bdbdd39dc9b466276a31b6",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/BINDING.json": "1457446c1559ba49d9c50fe0ac94ebbb2a63010a915190dc67bee3b35e60313e",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/ROOT_LAUNCH.json": "78536098154c58c81fdaa21486551289ef6122f7e89ebc70dfc50866d789e54d",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/ROOT_RESULT.json": "fd94d8fcd30b2e4ddf3824f4fa68f3c46b3f9bcd856a783266fb8def8bd78fa4",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/TOOLS.json": "401b4e3f5a902739a5a8d7c8d7dc8aef80510708abe454329229a440c945a86f",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/out-v1/RESULT.json": "52bc3cd387d071b56b990d8e2ff57d7eb11a5c03787dbd369fb2123ce714d390",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/SELECTORS.json": "d45086c95ca5f566671e5b09d002129636910566bd2561aba757d2911ad5f356",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/entry.py": "72336910f95a920c518758ee458096fcbbaec297b2d46ed9ba73259ab133c397",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/guards.py": "217311d65b25fc6e3c64c9fffede9035ebf2e2778ea40744818937abee089f40",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/readonly_worker.py": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/test_worker.py": "cc4d852d3bc6d0c493827829a5e178976c0fb96e9e449c5cda16bae77ee1235e",
+    "research/goal096/runs/v62-train-mechanism-replay-tools/worker.py": "2e0b9a0376fa325cf9a7a4fc3df8558024f9c0117a7fd69adb5fbc2f3734504d",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/SELECTORS.json": "d45086c95ca5f566671e5b09d002129636910566bd2561aba757d2911ad5f356",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/entry.py": "72336910f95a920c518758ee458096fcbbaec297b2d46ed9ba73259ab133c397",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/guards.py": "217311d65b25fc6e3c64c9fffede9035ebf2e2778ea40744818937abee089f40",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/readonly_worker.py": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/serialization.py": "c2e416d59966f19330ab6faf78844b62189241a4818da66bedaee7359cf2c62c",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/test_worker.py": "cc4d852d3bc6d0c493827829a5e178976c0fb96e9e449c5cda16bae77ee1235e",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/worker.py": "2e0b9a0376fa325cf9a7a4fc3df8558024f9c0117a7fd69adb5fbc2f3734504d",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/SOURCE59.json": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/FULL_GATE.json": "88f79379aedd867f8c3b45e02279e2168d60923e2742c6e147bae140a67dcf4b",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/PREPARATION.json": "c0eaf35901f2a6e195c504a4515b39e585e97fccdb62f10b5170df8781ff2552",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/TRAIN_RAW.json": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+    "research/goal096/runs/v62-native-full-packet-v1/train-replay-bound-v1/proofs/PREPARATION_DEPENDENCIES.json": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+    "research/goal096/runs/v62-native-full-packet-v1/deploy-train-replay.py": "ab3dfe9b1b4cda41a4cdc34208c3ee294047aaf6e735169157827ab1c9adb686",
+    "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "data/train/answers.jsonl": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d"
+  },
+  "bounds": {
+    "native_model_HF_network_SQL_training_calls_by_reviewer": 0,
+    "answer_or_question_bodies_exported": 0,
+    "grader_alias_QA_changes": 0
+  },
+  "limits": [
+    "Four preregistered mechanism cases, not a sampled TRAIN/public accuracy estimate or causal experiment.",
+    "Official TRAIN label match confirms these saved answers only; it is not independent raw-source semantic certification.",
+    "Native605-file closure is independently joined to held worker/proofs/results; no live pod filesystem or SQL was re-executed locally."
+  ]
+}

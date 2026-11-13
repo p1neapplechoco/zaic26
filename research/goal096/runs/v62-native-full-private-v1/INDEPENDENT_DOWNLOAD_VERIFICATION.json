@@ -1,0 +1,48 @@
+{
+  "status": "PASS_INDEPENDENT_PRIVATE_HF_FORCE_DOWNLOAD_CLOSURE",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "owner_verified": "pineapplechoco",
+  "revision": "3fd083135795df5f60e7c7412e59f49628bde384",
+  "prefix": "experiments/goal096/2026-11-13/v62-native-full-18637-839068",
+  "exact_remote_prefix_inventory": [
+    "ARTIFACT_MANIFEST.json",
+    "DOWNLOAD.json",
+    "INDEPENDENT_CLOSURE.json",
+    "LINEAGE.json",
+    "native-full-proof.tar.gz"
+  ],
+  "all5_force_downloads_match_stage_and_manifest": true,
+  "files": {
+    "DOWNLOAD.json": {
+      "bytes": 133,
+      "sha256": "cef1f21bc85fae428a1b666965c478beac4cb2473b84be2dcf7920f56635a2dd"
+    },
+    "INDEPENDENT_CLOSURE.json": {
+      "bytes": 5342,
+      "sha256": "67e752a66a5e0c19a6aa3bfb2d3d05101580fb9a4528eba2956835abf13509ff"
+    },
+    "LINEAGE.json": {
+      "bytes": 1249,
+      "sha256": "37dee53fb6878b5d8eff0ea4233cba8094262f613bbd5a791bac5822807113a4"
+    },
+    "native-full-proof.tar.gz": {
+      "bytes": 277866,
+      "sha256": "fc153acfc737f80025b08977d17d3df1e40c04f5f7221a2a351e155c3b1a750d"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 630,
+      "sha256": "c20216206d2f0374851df1920289f4e3b087dbee89b841d540b518918b6cc5f5"
+    }
+  },
+  "file_count": 5,
+  "bytes": 285220,
+  "native_proof_archive21regular_members_reopened": true,
+  "upload_actual_returncode": 0,
+  "uploader_sha256": "845caa157484c5c7ec27476fd4de3776625b293a17121c4e591dcf5567e2d83c",
+  "HF_UPLOAD_RECEIPT_sha256": "8145553e85b20dbf42eaf55336bb620c114dfbbe6fe6112a701474c27513c0e5",
+  "historical_running_checkpoint": "untouched; upload used new prefix, no overwrite",
+  "quality_claim": false,
+  "native_model_source_or_reference_calls": 0
+}
