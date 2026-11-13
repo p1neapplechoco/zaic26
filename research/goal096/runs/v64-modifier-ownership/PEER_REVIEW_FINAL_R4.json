@@ -1,0 +1,79 @@
+{
+  "status": "PASS_SOURCE_ONLY_FINAL_R4",
+  "verdict": "Ship the reviewed withholding-only source patch; no remaining blocking finding in this scope.",
+  "findings": [],
+  "held_source": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v64-modifier-ownership",
+  "base_commit": "235797b1ae2353f86b43ba9d6d2c64ff6bd72f0c",
+  "source_intent_sha256": "2e5f5c296f26b0469a7676ad1cfad37b163312654460fe5ce550882bc40ba18f",
+  "source_test_sha256": "e3d63b5d10a8e0148af8e5f459a4a0cc54ffc63003741ab7275d70aecee67354",
+  "final_change_from_R3": "Quoted source-name exemption requires the exact modifier operand span (left, right), rather than any containing span.",
+  "independent_checks": {
+    "matrix": 34,
+    "model_and_deterministic_revalidation": 8,
+    "source_name_overlap": 3,
+    "whole_name_ownership": 12,
+    "closing_quote_boundary": 6,
+    "total": 63,
+    "failures": 0
+  },
+  "compatibility": {
+    "new_known_certificates_in_matrix": 0,
+    "new_source_plan_routes_in_matrix": 0,
+    "changed_fields": 13,
+    "all_changes_known_to_unknown": true,
+    "original_evidence_offsets_exact": true,
+    "preserved": [
+      "canonical quarter",
+      "canonical explicit month",
+      "canonical bare month",
+      "canonical total revenue",
+      "canonical average remains unknown",
+      "independent explicit month beside quarter-like source name",
+      "detached note with independent revenue",
+      "exact observed quoted modifier-like name"
+    ],
+    "negative_ownership_boundaries": [
+      "partial Bình label",
+      "partial Thu label",
+      "bare quarter-like name plus numeric date",
+      "unquoted observed whole average-like name",
+      "quoted unobserved average-like phrase",
+      "source name extending beyond closing quote"
+    ]
+  },
+  "review_scope": [
+    "src/plan/intent.py diff and surrounding semantics",
+    "NameIndex source inventory and resolution",
+    "existing Telex decoder and lexicon reading boundary",
+    "entity span filtering",
+    "question_evidence and validate_evidence",
+    "PlanPipeline._intent deterministic/model consumers",
+    "source_plan routes",
+    "owner regression file"
+  ],
+  "diff_check": "PASS",
+  "prior_R1_R2_R3_evidence_preserved": true,
+  "reviewer_production_edits": 0,
+  "actual_TRAIN_PUBLIC_HOLDOUT_or_reference_body_reads": 0,
+  "native_calls": 0,
+  "database_calls": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "not_checked": "Native-context activation, model behavior and arithmetic are outside this source-only review.",
+  "pins": {
+    "PRESERVED_EVIDENCE_FINAL_R4.json": "0de19bf571a95dc768cd3dee5fe021259ab444f240a14cff9f3d92c876c01858",
+    "R4_DIFF.patch": "8333d40523388db65232381214f97dc05c554d49184e61a9a852a0a3d434c365",
+    "CANDIDATE_FINAL_R4.json": "1f98011308e3bb79a64538be9810b6d1914a566bb0df9d48a91b294758da5ea4",
+    "COMPARISON_FINAL_R4.json": "4911044c8a7102b757f48d6b7085a400edb7026828f1d770015f2eb81e7c181c",
+    "VALIDATION_FINAL_R4.json": "842ed8847dfee1e4623cbc64c2cacbb052e7ebe3e09c823d34646061e3e2ac84",
+    "NAME_OVERLAP_FINAL_R4.json": "a1dbe603139d2851aac10238411731c87200aaf35136dfd82fc603fa4620be0d",
+    "FULL_NAME_FINAL_R4.json": "37d15e09c01a89277f865c1f5fac22f06419b97fa20e2f67702bdf76e39e6b3d",
+    "QUOTED_BOUNDARY_FINAL_R4.json": "d02efeeddafad004d4926d95e3d3c27c2e28edfeee160b0bbe92f41b7f6b7866",
+    "probe.py": "d98d608a40dff95fc03cc2fb4fbea226fe64bc695dbf7e023a232321fb6c5759",
+    "compare.py": "4b363b96f40ebd34e0feff2315c70e89880ce4e006ed6b00467469145dd9b509",
+    "validate_probe.py": "1988441899e00b2897dac9f3d0065d4a799391d50f58ed9fcbed7f00097f32dd",
+    "name_overlap_probe.py": "1136d1821b67215aae0aaf3d8bd98deea7e1f4e2c81145ffd86f30d51ec87604",
+    "full_name_probe.py": "668f7c6489792b3a06c5495830b94c7963ca7556d4c655f4a7b97808efaab79f",
+    "quoted_boundary_probe.py": "8de7e60c6fba0d6b61274c76adc81502920660dfca26adf39275def5f22c1d6e"
+  }
+}

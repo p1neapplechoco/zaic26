@@ -1,0 +1,60 @@
+{
+  "JUnit": {
+    "all_parent4323_IDs": true,
+    "day49_IDs": true,
+    "deselected": 1,
+    "errors": 0,
+    "exact_expected_IDs": true,
+    "failures": 0,
+    "new_modifier_IDs": 31,
+    "original13_skip_IDs_and_reasons": true,
+    "original4010_IDs": true,
+    "passed": 4341,
+    "selected": 4354,
+    "skipped": 13
+  },
+  "actual_outer": {
+    "ROOT_LAUNCH_and_child_supervisor_identity_join": true,
+    "birth_ticks": 862106,
+    "pgid": 26889,
+    "pid": 26889,
+    "poll_source": "Root observation and mirrored ACTUAL_MIRROR.json; no separate ROOT_TERMINAL in this19-file mirror",
+    "root_owned_Popen_poll": 0
+  },
+  "actual_pytest": {
+    "birth_ticks": 862132,
+    "finished_utc": "2026-11-13T11:59:57.586384+00:00",
+    "pgid": 26890,
+    "pid": 26890,
+    "returncode": 0,
+    "started_utc": "2026-11-13T11:48:44.738539+00:00"
+  },
+  "candidate": "V64",
+  "candidate_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "full_gate_sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2",
+  "held_capsule_regular_members_verified": 311,
+  "held_capsule_sha256": "ed0cbf2a3a05f41a4627dde2c9a6283b680b6621ae077b02b55d70f34b608bea",
+  "limits": [
+    "Archived native evidence and local held/Git bytes independently verified; no live native filesystem inspection or test rerun.",
+    "Full-suite synthetic Tiny CUDA training regression is distinct from benchmark model generation or quality."
+  ],
+  "model_native_reference_HF_or_test_calls_by_reviewer": 0,
+  "proof_archive_sha256": "cef3b128baafaaa6120c9deec967f9e1813ac88f148a69ab9f3ac3f5a6dba470",
+  "safe_regular_unique_mirror_members_verified": 19,
+  "six_evidence_pins_verified": {
+    "SOURCE_AFTER.json": "1d3d4b34723910c2b5581630bd568b4b19b34330eba1f1761b8ee56f6ecb72a5",
+    "SOURCE_BEFORE.json": "1d3d4b34723910c2b5581630bd568b4b19b34330eba1f1761b8ee56f6ecb72a5",
+    "full.log": "f32b65c968a2cf2f59e879bd3c012ec41e032629bc56fd7869871e1200b3f3be",
+    "full.xml": "156e3cc9ef3f4a6847ca207b371f9e9bd966a2b72c1d53a8dadb35469a52653c",
+    "launch.json": "0ca7a8ac9326f0324ff81aad059aba99a4b55d553ee0175796a41456168c5a48",
+    "result.json": "e04e287b499239f3a9836fea1490eec9b9cadbe4ad77c2e0a3d7b1197ed8e07b"
+  },
+  "source_and_fixture_closure": {
+    "fixed14_fixture_before_after_equal_held_receipt": true,
+    "payload304_before_after_equal_held_capsule": true,
+    "source59_all_Git_objects_equal": true,
+    "worker_b045_unchanged": true
+  },
+  "source_freeze_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+  "status": "PASS_INDEPENDENT_OFFLINE_ACTUAL_NATIVE_FULL_CLOSURE"
+}

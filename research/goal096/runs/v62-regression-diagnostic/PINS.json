@@ -1,0 +1,13 @@
+{
+  "status": "PASS_INDEPENDENT_SCORE_AND_OBSERVATIONAL_DIAGNOSTIC",
+  "files": {
+    "research/goal096/runs/v62-public-terminal-tools/outputs/independent-score-v1/INDEPENDENT_SCORE.json": "ddc19ffdfe75ce5d152830b79d62a17786bfea87d956a216d138d7f84a560699",
+    "research/goal096/runs/v62-regression-diagnostic/PLAN.md": "370328982eb060f8d51b801b67aa0549839d4110685a4c5bdbb6c08c15ce0aef",
+    "research/goal096/runs/v62-regression-diagnostic/COMPARISON.json": "32b689ebdaa4949398a9508a2e454ce1649f5a631755c359678e895b127941d4",
+    "research/goal096/runs/v62-regression-diagnostic/DIAGNOSIS.md": "b9f49e3531a8d2a035d9987a0ece7b201840782413742368087ead53055c9b18"
+  },
+  "production_edits": 0,
+  "native_calls": 0,
+  "model_calls": 0,
+  "network_calls": 0
+}

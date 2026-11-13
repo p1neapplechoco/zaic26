@@ -1,0 +1,96 @@
+{
+  "PUBLIC": {
+    "PA": 0.92,
+    "abstain": 44,
+    "correct": 938,
+    "n": 1000,
+    "wrong": 18
+  },
+  "V62_selected": false,
+  "actual_native_child": {
+    "actual_returncode": 0,
+    "pid": 13464,
+    "start_ticks": 1052170
+  },
+  "candidate": "V62",
+  "evidence_sha256": {
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/INDEPENDENT_TRAIN_COMPARISON.json": "1d0bb77261cfd2e6ba73f5fdb5f0e6f56269925d7b7722656b6aee76f636a302",
+    "research/goal096/runs/v62-native-full-packet-v1/actual-train-replay-v1/LOCAL_TRAIN_COMPARISON.json": "efe74ca9f65dda7a622b3efaf7cb7234fc0c231a285a1a2eca27c8fc02ecc09f",
+    "research/goal096/runs/v62-public-terminal-tools/outputs/independent-score-v1/INDEPENDENT_SCORE.json": "ddc19ffdfe75ce5d152830b79d62a17786bfea87d956a216d138d7f84a560699",
+    "research/goal096/runs/v62-public-terminal-tools/outputs/score-v1.json": "3628a43cd9d6c3de00a4332f028150be2de697602047f6dfeeadfeba716e872f",
+    "research/goal096/runs/v62-public-terminal-tools/outputs/terminal-v1/ROOT_DOWNLOAD_VERIFICATION.json": "b0fea6256d9fa37def3191369c2d47e69db67201a3744fe305297d71e634358d",
+    "research/goal096/runs/v62-regression-diagnostic/COMPARISON.json": "32b689ebdaa4949398a9508a2e454ce1649f5a631755c359678e895b127941d4",
+    "research/goal096/runs/v62-regression-diagnostic/DIAGNOSIS.md": "b9f49e3531a8d2a035d9987a0ece7b201840782413742368087ead53055c9b18",
+    "research/goal096/runs/v62-regression-diagnostic/PINS.json": "99bd0666f643de519b45820929a23cbc0ec60d0ca8d40045fd0c29585020604d"
+  },
+  "goal_PUBLIC_PA": 0.96,
+  "goal_achieved": false,
+  "limits": [
+    "Owner checked PUBLIC reference; official alias sets unavailable.",
+    "Raw completions and intermediate repair bodies are not fully retained; request equality concerns saved messages, controls, hashes and plan/finish telemetry.",
+    "One stochastic pair does not identify a kernel/scheduling cause or estimate expected mean score difference.",
+    "Cold DuckDB byte differences do not establish different logical contexts.",
+    "The original four TRAIN source checks are not a fresh full TRAIN benchmark.",
+    "No new native, model, HF, network, grading or reference-body action occurred for this writeup."
+  ],
+  "original_TRAIN_source_checks": {
+    "abstain": 0,
+    "correct": 4,
+    "model_calls": 0,
+    "new_full_TRAIN_score": false,
+    "selected": 4,
+    "source_plan_routes": 4,
+    "wrong": 0
+  },
+  "paired_V61_V62_diagnostic": {
+    "V61_PUBLIC": {
+      "PA": 0.93,
+      "abstain": 36,
+      "correct": 947,
+      "n": 1000,
+      "wrong": 17
+    },
+    "changed_predictions": 23,
+    "changed_source_or_contract_veto_effect_observed": false,
+    "different_contracts": 0,
+    "different_prepared_DuckDB_bytes": 28,
+    "equal_context_fingerprints": 14,
+    "equal_initial_request_different_plan_hash": 223,
+    "equal_plan_sequences_different_final_answers": 0,
+    "equal_raw_source_input_pins": 96,
+    "equal_request_both_nonnull_different_plan_hash": 209,
+    "equal_request_different_finish_reason": 58,
+    "equal_request_different_plan_hash": 291,
+    "finding": "Different saved generated plans under equal recorded initial inputs; no changed PUBLIC contract or deterministic source-plan activation observed.",
+    "identical_saved_initial_messages_controls_seeds_schema": 1890,
+    "identical_saved_request_attempts": 2021,
+    "improvements": 8,
+    "matched_attempt_slots": 2043,
+    "regressions": 15,
+    "repair_message_hash_differences": 22,
+    "same_deterministic_source_routes_plans_answers": 46,
+    "scope": "Single observational pair; no causal or expected-mean claim.",
+    "shared_initial_slots": 1890
+  },
+  "population": {
+    "businesses": 14,
+    "evaluated": 1000,
+    "excluded_ids": 0,
+    "missing_predictions": 0
+  },
+  "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
+  "selected": {
+    "PUBLIC_PA": 0.931,
+    "candidate": "V45",
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "source59_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+  "source_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "status": "COMPLETE_INDEPENDENTLY_CONFIRMED_PUBLIC_RESULT_NOT_SELECTED",
+  "terminal_durability": {
+    "force_download_verified_files": 5,
+    "private_prefix": "experiments/goal096/2026-11-13/v62-public1000/3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12/3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12/02e3e1336f64fa12b7e8/c8b581f55246424c97e03eef17be14fb/attempt-1",
+    "private_revision": "a07a921a622de497df6d174f2caebc3f34441007",
+    "safe_regular_archive_members": 33
+  }
+}

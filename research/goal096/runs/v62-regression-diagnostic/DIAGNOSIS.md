@@ -1,0 +1,9 @@
+V62 independently scores .920 (938 correct, 18 wrong, 44 abstain), compared with V61 .930 (947 correct, 17 wrong, 36 abstain). There are 15 score regressions and 8 improvements across 23 changed predictions.
+
+All 1,000 saved contracts are identical. The same 46 deterministic source plans activate and retain identical plans and final answers. Six intermediate SQL traces differ only in row order, with identical SQL, parameters and row multisets. No newly active contract veto or source-plan route appears in this PUBLIC run.
+
+All 1,890 shared initial sample slots have exactly equal saved system/user messages, generation controls, seeds and schema hashes. Of 2,043 matched attempt slots, 2,021 have identical request telemetry; the other 22 differ only in repair-message hashes. Identical requests have 291 different saved plan hashes (209 with a non-null plan in both runs), including 223 initial requests, and 58 different finish reasons. All 15 score regressions retain identical first-generation messages and contracts.
+
+Both runs use cold preparation without adopting an old cache. All 96 raw source-input pins and all 14 context fingerprints match. Twenty-eight of 56 prepared files differ in bytes, all DuckDB files; these byte differences do not establish different logical contexts. Equal saved sample plan sequences never produce different final answers. Model/tokenizer artifacts, runtime, configuration and the archived shared service observation match.
+
+The evidence points to different generated plans under equal recorded inputs. A single stochastic pair does not establish the serving-kernel or scheduling cause, nor the expected mean score difference. Intermediate repair text and raw model completions are not fully retained; request hashes and saved output telemetry are the available evidence. No question or answer literals appear here. No new native, model or network calls occurred, and no production source or prompts changed.

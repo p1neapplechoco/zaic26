@@ -1,0 +1,67 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "a27c9afe746d5949e3c7cd4a188b896eec56115d",
+  "prefix": "experiments/goal096/2026-11-13/v62-public1000-score-3ebdab0af92f",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/a27c9afe746d5949e3c7cd4a188b896eec56115d/experiments/goal096/2026-11-13/v62-public1000-score-3ebdab0af92f",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/a27c9afe746d5949e3c7cd4a188b896eec56115d",
+  "files": {
+    "COMPARISON.json": {
+      "bytes": 24620,
+      "sha256": "32b689ebdaa4949398a9508a2e454ce1649f5a631755c359678e895b127941d4"
+    },
+    "DIAGNOSIS.md": {
+      "bytes": 1954,
+      "sha256": "b9f49e3531a8d2a035d9987a0ece7b201840782413742368087ead53055c9b18"
+    },
+    "INDEPENDENT_SCORE.json": {
+      "bytes": 32334,
+      "sha256": "ddc19ffdfe75ce5d152830b79d62a17786bfea87d956a216d138d7f84a560699"
+    },
+    "V62_RESULT.json": {
+      "bytes": 4646,
+      "sha256": "2a3c37d53659d8edb16a582159f638628550645576856162a7e9c49bae893dce"
+    },
+    "V62_RESULT.md": {
+      "bytes": 2127,
+      "sha256": "db48c800fb60e820e9dac05d5ba32a8620a892d71d280af6577d49d189bca776"
+    },
+    "score-v1.json": {
+      "bytes": 4848,
+      "sha256": "3628a43cd9d6c3de00a4332f028150be2de697602047f6dfeeadfeba716e872f"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 938,
+      "sha256": "6adf73c2fd5cdfaebb58f8c9c074237442d604027d48ea35de748b8bb09c1ede"
+    }
+  },
+  "file_count": 7,
+  "bytes": 71467,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "COMPLETE_PUBLIC1000_TERMINAL_SCORED_NOT_SELECTED",
+  "verified_results": {
+    "PUBLIC": {
+      "PA": 0.92,
+      "abstain": 44,
+      "correct": 938,
+      "n": 1000,
+      "wrong": 18
+    },
+    "candidate": "V62",
+    "diagnostic_sha256": "32b689ebdaa4949398a9508a2e454ce1649f5a631755c359678e895b127941d4",
+    "independent_score_sha256": "ddc19ffdfe75ce5d152830b79d62a17786bfea87d956a216d138d7f84a560699",
+    "new_full_TRAIN_score": false,
+    "original_TRAIN_source_checks": {
+      "correct": 4,
+      "selected": 4
+    },
+    "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
+    "selected": "V45",
+    "selected_PUBLIC_PA": 0.931
+  },
+  "completed_utc": "2026-11-13T12:23:37.714991+00:00"
+}

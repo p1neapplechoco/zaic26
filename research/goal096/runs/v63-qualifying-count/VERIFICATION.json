@@ -1,0 +1,63 @@
+{
+  "CACHE_VERSION": 8,
+  "SEM_VERSION": 38,
+  "actual_GPU_model_HF_native_or_public_holdout_body_actions": 0,
+  "branch": "work/goal096-v63-qualifying-count",
+  "changed_definitions": [
+    "_counted_group_output"
+  ],
+  "changed_preparation_dependencies": 0,
+  "changed_source_files": [
+    "src/plan/intent.py"
+  ],
+  "collection_sha256": "2613c693a0e7612aeb552924e2a428abddcb845b43ef4a54f63e62e6dbc9a41f",
+  "deselected": 1,
+  "file_pins": {
+    "src/plan/intent.py": "dd28c722642d9b9eeb3849d30195a2bee1c4d2896ae3716486352d54baf2c123",
+    "tests/test_plan_qualifying_day_symbols.py": "3b8be096f3649ce2e286237bf946837d3a21022d3dacaaa8e6cf855883e2a27d"
+  },
+  "fixture_support": {
+    "copied_or_verified_opaque_pinned_support_files": 63,
+    "question_answer_or_model_weight_copies": 0
+  },
+  "git_push_and_remote_verification_authorized": true,
+  "native_full_gate": "PENDING_ROOT",
+  "new_cases": 67,
+  "parent_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "parent_test_files_byte_identical": 137,
+  "peer_fictional_tests": 42,
+  "peer_review_sha256": "3a35c72abf32afcf3bcf030b2b5a7449459890558589e906661b1c70f12b8bae",
+  "preparation_dependencies": 27,
+  "preparation_dependencies_sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+  "quality_gain_claimed": false,
+  "remote_branch": "refs/heads/work/goal096-v63-qualifying-count",
+  "remote_commit": "235797b1ae2353f86b43ba9d6d2c64ff6bd72f0c",
+  "remote_output_sha256": "ed379f0f24af751f468676302a024b13dc37b53fdd1e5852bf12905c3b8219b8",
+  "remote_verified": true,
+  "retained_parent_cases": 4256,
+  "selected_cases": 4323,
+  "source59_sha256": "ab4242967dca526a3418e53b5655e96b963bdba8169f5a58d8ec943af7718669",
+  "source_commit": "235797b1ae2353f86b43ba9d6d2c64ff6bd72f0c",
+  "status": "COMMITTED_AND_PEER_REVIEWED_LOCAL_FEATURE_NATIVE_PENDING",
+  "test_runs": {
+    "green-final": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 209
+    },
+    "neighbors": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 733
+    },
+    "red-final": {
+      "errors": 0,
+      "failures": 21,
+      "skipped": 0,
+      "tests": 209
+    }
+  },
+  "worktree_clean": true
+}

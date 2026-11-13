@@ -1,0 +1,94 @@
+{
+  "status": "COMPLETE_BOUNDED_SAVED_TRACE_DIAGNOSIS_NO_REPLAY",
+  "historical_run_id": "5575ab8e3888e596242a0f4e879c288d23e0bd5ac7a0135e75e2b41b0a48b266",
+  "input_pins": {
+    "records.jsonl": "bd336eec550b0cf1230fb368c6e8cd58584e309f4a081557373bd65d5ba49546",
+    "scored.jsonl": "8f55ec32ae30428c2e3815e92cdeb63277893739e80d43921dffed1e02644846",
+    "independent-score.json": "45a3c2df539fdcc8e76075b657fa93cbaa4585690951e4603d5c3bbc38a57088",
+    "terminal-pins.json": "67e225c37f31c1bb2577d88700b7c906d6a15377f89f6e17449af09cf411032a",
+    "records.run.json": "a7940e3bd874dc733aee0b16027bfa64f7f91273daecf8e0fcd1ec4f5e6faa2c"
+  },
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "split_sha256": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+  "read_scope": {
+    "scored_headers": 3000,
+    "selected_scored_rows_decoded": 63,
+    "inference_headers": 3000,
+    "selected_inference_bodies_decoded": 63,
+    "reference_headers": 3000,
+    "selected_reference_bodies_decoded": 63,
+    "prior_collateral_inference_body_decoded_for_key_names_only": {
+      "id": "q_001883280e83",
+      "business_id": "biz_128",
+      "fold": "DEV"
+    },
+    "public_bodies": 0,
+    "raw_business_source_files_opened": 0,
+    "model_calls": 0,
+    "network_calls": 0
+  },
+  "scope_notes": [
+    "One unselected DEV biz_128 inference body was decoded only to inspect field names before selection; its content was neither inspected nor used.",
+    "The successful audit and profile projection decode only the selected63 unique inference/reference bodies; intermediate local harness errors repeated some selected reads.",
+    "Independent-score.json metadata was initially decoded in full; its detail rows contain identity/type/grade/retrieval metadata only, no question/reference/prediction bodies.",
+    "The47 official-UA labels do not independently prove absence in raw sources. No raw business arithmetic or fresh engine execution was performed."
+  ],
+  "current_static_commit": "e1dc3ef81c8dbb7c220838749816b982f284cef3",
+  "current_source_freeze_sha256": "764e124dd64b29014b4b6cb1779e3602afe6cc409ff0eb5bffe339ac4d4dba28",
+  "static_source_pins": {
+    "src/evaluator.py": {
+      "V45": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+      "V62": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77"
+    },
+    "src/plan/pipeline.py": {
+      "V45": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+      "V62": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16"
+    },
+    "src/plan/source_facts.py": {
+      "V45": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+      "V62": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430"
+    },
+    "src/plan/engine.py": {
+      "V45": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+      "V62": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3"
+    },
+    "src/plan/intent.py": {
+      "V45": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+      "V62": "037c6a7633fce12e81e2082ceecff3d42c1a436f53368cdd753efd3da547cd3f"
+    },
+    "src/plan/periods.py": {
+      "V45": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+      "V62": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f"
+    },
+    "src/plan/tool_contracts.py": {
+      "V45": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e",
+      "V62": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e"
+    },
+    "src/plan/semantic.py": {
+      "V45": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+      "V62": "efb29b20c5e36e7d9c3352153e5c9a15759bb0ca748725f098d4729096126268"
+    },
+    "src/plan/prompt.py": {
+      "V45": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+      "V62": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b"
+    },
+    "src/plan/dsl.md": {
+      "V45": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28",
+      "V62": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28"
+    }
+  },
+  "output_pins": {
+    "audit.py": "5f493da3c4e36612d7d95ae6b03665e720eb97ed15abce219fcfcb44335007c9",
+    "profile_projection.py": "69e84f22d1a1873d0d6b30f2bafe62266b3084eb2a8d6b984747efad4cd2a376",
+    "summarize.py": "92780762e9f37c3f55d489c5f5f53864f5c0140cd91fe32379cf946848ebc5fa",
+    "COUNTS.json": "5f4e22509d2548d77d1602d588bc4e7a45e549dfd8c24f241772aa6d57581601",
+    "MECHANISMS.json": "10a18196388062125d9671c077c70e94a60fa1c69df5b4e62f48fe8fddbc8b41",
+    "REPORT.md": "a5ce90199f5123e4a44624cee1cead2bca8598e3166225e1329feac0ff5dd024"
+  },
+  "model_calls": 0,
+  "network_calls": 0,
+  "native_calls": 0,
+  "production_edits": 0,
+  "new_tests": 0,
+  "fresh_accuracy_measured": false
+}

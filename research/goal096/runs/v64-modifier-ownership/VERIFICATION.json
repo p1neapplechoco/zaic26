@@ -1,0 +1,68 @@
+{
+  "CACHE_VERSION": 8,
+  "PUBLIC_HOLDOUT_or_new_reference_bodies_read": 0,
+  "SEM_VERSION": 38,
+  "actual_native_model_HF_GPU_or_evaluation_actions": 0,
+  "branch": "work/goal096-v64-modifier-ownership",
+  "changed_source_files": [
+    "src/plan/intent.py"
+  ],
+  "collection_sha256": "342f757e2f6ba8043dea04ba586dc2064636ca0e0e577ce40db35d121bc150e0",
+  "commit_changed_files": [
+    "src/plan/intent.py",
+    "tests/test_plan_modifier_ownership.py"
+  ],
+  "deselected": 1,
+  "file_pins": {
+    "src/plan/intent.py": "2e5f5c296f26b0469a7676ad1cfad37b163312654460fe5ce550882bc40ba18f",
+    "tests/test_plan_modifier_ownership.py": "e3d63b5d10a8e0148af8e5f459a4a0cc54ffc63003741ab7275d70aecee67354"
+  },
+  "limit": "Local fictional guards and collection only; full native/runtime and actual-context/evaluation correctness remain for root.",
+  "native_full_gate": "PENDING_ROOT",
+  "new_cases": 31,
+  "nodeids_sha256": "69146f99e0ecf0c1daff8423cbd505784c344613f0b9463f1853cf8092a2d9d9",
+  "parent_commit": "235797b1ae2353f86b43ba9d6d2c64ff6bd72f0c",
+  "parent_test_files_byte_identical": 138,
+  "peer_checks": 63,
+  "peer_failures": 0,
+  "peer_review_sha256": "26912eb3fb3ba5b79673b0aa44f6ad3d572c6287c7e69969ca828d54179b164e",
+  "quality_gain_claimed": false,
+  "remote_branch": "refs/heads/work/goal096-v64-modifier-ownership",
+  "remote_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "remote_output_sha256": "5fd0894a2dd1319d9af3971072bcae247ea036f36f9bc1db1d0cb1c5753264a8",
+  "remote_verified": true,
+  "retained_parent_cases": 4323,
+  "selected_cases": 4354,
+  "source59_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+  "source_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "source_files": 59,
+  "status": "COMMITTED_PUSHED_PEER_REVIEWED_LOCAL_SOURCE_NATIVE_PENDING",
+  "test_runs": {
+    "neighbors": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 764
+    },
+    "owner-green": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 31
+    },
+    "quoted-boundary-red": {
+      "errors": 0,
+      "failures": 3,
+      "skipped": 0,
+      "tests": 3
+    },
+    "system-python-environment-error": {
+      "errors": 1,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 1
+    }
+  },
+  "unchanged_source_files": 58,
+  "worktree_clean": true
+}

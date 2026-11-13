@@ -1,0 +1,100 @@
+{
+  "selected_DEV_abstentions": 63,
+  "official_reference_types": {
+    "unanswerable": 47,
+    "percent": 5,
+    "date": 1,
+    "number": 10
+  },
+  "official_UA_reference_count": 47,
+  "answerable_reference_count": 16,
+  "primary_mechanisms": {
+    "attribute_absence_not_certified": 7,
+    "cutoff_before_missing_dependency": 1,
+    "calendar_relative_window_planning_gap": 1,
+    "engine_ua_rejected_missing_original_proof": 39,
+    "temporal_plan_schema_mismatch": 1,
+    "unit_argument_role_and_cohort": 4,
+    "correct_saved_minority_no_quorum": 4,
+    "overclaimed_deterministic_contract": 2,
+    "spurious_entity_in_tool_arguments": 1,
+    "detected_output_grain_not_repaired": 1,
+    "planner_misses_existing_tool_composition": 1,
+    "historical_state_replay_limitation": 1
+  },
+  "UA_requested_concepts": {
+    "customer_address": 2,
+    "customer_identity": 7,
+    "temporal_coverage": 13,
+    "staff_rating": 3,
+    "stock": 10,
+    "imports": 3,
+    "lots": 3,
+    "debt": 4,
+    "customer_group": 1,
+    "customer_gender": 1
+  },
+  "answerable_mechanisms": {
+    "calendar_relative_window_planning_gap": 1,
+    "temporal_plan_schema_mismatch": 1,
+    "unit_argument_role_and_cohort": 4,
+    "correct_saved_minority_no_quorum": 4,
+    "overclaimed_deterministic_contract": 2,
+    "spurious_entity_in_tool_arguments": 1,
+    "detected_output_grain_not_repaired": 1,
+    "planner_misses_existing_tool_composition": 1,
+    "historical_state_replay_limitation": 1
+  },
+  "statuses": {
+    "all_failed": 58,
+    "no_agreement": 5
+  },
+  "sample_statuses": {
+    "unsupported": 100,
+    "failed": 16,
+    "answered": 9,
+    "intent_conflict": 6
+  },
+  "correct_saved_sample_cases": 4,
+  "correct_saved_samples": 4,
+  "wrong_saved_answered_samples": 5,
+  "no_agreement_with_correct_minority": 4,
+  "no_agreement_without_correct_sample": 1,
+  "cutoff_attempts": 29,
+  "all_attempts": 271,
+  "cases_with_any_cutoff": 14,
+  "samples_terminal_length": 5,
+  "range_subset": {
+    "n": 13,
+    "official_UA_refs": 13,
+    "original_period_known": 12,
+    "original_measure_known": 3,
+    "original_operation_known": 0,
+    "original_comparison_known": 0,
+    "failure_operands": {
+      "predecessor_comparison": 2,
+      "root_scalar_or_ranking": 9,
+      "same_period_share": 2
+    }
+  },
+  "repair_samples": {
+    "samples_2plus_parsed_plans": 107,
+    "samples_repaired_to_unsupported": 88,
+    "samples_repeated_identical_plan": 14,
+    "samples_changed_pick": 1,
+    "samples_changed_where": 2,
+    "samples_changed_compare": 3,
+    "samples_changed_measure": 1,
+    "samples_changed_args": 2
+  },
+  "repair_cases": {
+    "cases_2plus_parsed_plans": 56,
+    "cases_repaired_to_unsupported": 50,
+    "cases_repeated_identical_plan": 11,
+    "cases_changed_pick": 1,
+    "cases_changed_where": 1,
+    "cases_changed_compare": 2,
+    "cases_changed_measure": 1,
+    "cases_changed_args": 1
+  }
+}

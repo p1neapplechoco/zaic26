@@ -1,0 +1,100 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "08fb52649e6e4ea591f4dff028e3e0b7343531c7",
+  "prefix": "experiments/goal096/2026-11-13/v64-cold-public14-train30-12983-1013124",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/08fb52649e6e4ea591f4dff028e3e0b7343531c7/experiments/goal096/2026-11-13/v64-cold-public14-train30-12983-1013124",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/08fb52649e6e4ea591f4dff028e3e0b7343531c7",
+  "files": {
+    "INDEPENDENT_COLD_CLOSURE.json": {
+      "bytes": 5789,
+      "sha256": "c98ad559540ad94fb1d15e58bc7f614ecbd978f67d10c3ec8db73e812b121c7f"
+    },
+    "public-PREPARATION.json": {
+      "bytes": 21873,
+      "sha256": "37bb1f9f5d65931802d8118093ac790d5dd4d5697b4ce349827f5bf6cbd65475"
+    },
+    "public-SOURCE_REPORT.json": {
+      "bytes": 43130,
+      "sha256": "66f00b6ec41ab6d4ba760a9436da0ebf8a5e3933c47a94efe89c008901c317ab"
+    },
+    "train-PREPARATION.json": {
+      "bytes": 37532,
+      "sha256": "d6cbd82954ea1906e27822eed87b60e216bf04ebbe056ee283cccbb3dc1833c9"
+    },
+    "train-SOURCE_REPORT.json": {
+      "bytes": 89598,
+      "sha256": "0e909ffe625e0bce200df779bd98833c351342d92ea39b577430c241d9d09ada"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1015,
+      "sha256": "9b0d13a952e8b5c553378e2633f2cdaa5c2f3fa3e4386ea0f395123b559c4314"
+    }
+  },
+  "file_count": 6,
+  "bytes": 198937,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "COLD_SOURCE_PREPARATION_COMPLETED_NO_INFERENCE",
+  "verified_results": {
+    "benchmark_accuracy_measured": false,
+    "candidate": "V64",
+    "cold_closure_sha256": "c98ad559540ad94fb1d15e58bc7f614ecbd978f67d10c3ec8db73e812b121c7f",
+    "controller": {
+      "birth_ticks": 1013124,
+      "both_child_exits_and_controller_log_join": true,
+      "pgid": 12983,
+      "pid": 12983,
+      "poll_source": "Root observation and ACTUAL_COLD_MIRROR.json; no separate controller terminal receipt in mirror",
+      "root_owned_Popen_poll": 0
+    },
+    "datasets": {
+      "public": {
+        "actual_returncode": 0,
+        "all_readiness_paths_exact": true,
+        "birth_ticks": 1013130,
+        "businesses": 14,
+        "count_only_source_report_shape_verified": true,
+        "finished_utc": "2026-11-13T12:18:47.799240+00:00",
+        "fresh_work": "/marimo/goal096-v64-public14-cold-v1",
+        "no_model_cards_or_question_decoding": true,
+        "pgid": 12983,
+        "pid": 12986,
+        "preparation_sha256": "37bb1f9f5d65931802d8118093ac790d5dd4d5697b4ce349827f5bf6cbd65475",
+        "prepared_files": 56,
+        "raw_files": 97,
+        "source_raw_proof_before_after_receipt_flags": true,
+        "source_report_sha256": "66f00b6ec41ab6d4ba760a9436da0ebf8a5e3933c47a94efe89c008901c317ab",
+        "started_utc": "2026-11-13T12:13:54.722887+00:00"
+      },
+      "train": {
+        "actual_returncode": 0,
+        "all_readiness_paths_exact": true,
+        "birth_ticks": 1013130,
+        "businesses": 30,
+        "count_only_source_report_shape_verified": true,
+        "finished_utc": "2026-11-13T12:22:50.083686+00:00",
+        "fresh_work": "/marimo/goal096-v64-train30-cold-v1",
+        "no_model_cards_or_question_decoding": true,
+        "pgid": 12983,
+        "pid": 12987,
+        "preparation_sha256": "d6cbd82954ea1906e27822eed87b60e216bf04ebbe056ee283cccbb3dc1833c9",
+        "prepared_files": 120,
+        "raw_files": 161,
+        "source_raw_proof_before_after_receipt_flags": true,
+        "source_report_sha256": "0e909ffe625e0bce200df779bd98833c351342d92ea39b577430c241d9d09ada",
+        "started_utc": "2026-11-13T12:13:54.722779+00:00"
+      }
+    },
+    "full_gate_sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2",
+    "model_calls": 0,
+    "question_payloads_decoded": 0,
+    "reference_files_opened": 0,
+    "source59_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+    "source_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854"
+  },
+  "completed_utc": "2026-11-13T12:31:37.221393+00:00"
+}

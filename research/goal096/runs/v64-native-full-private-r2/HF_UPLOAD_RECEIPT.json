@@ -1,0 +1,60 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "93fefb62ebc3a0299dc47b1d98266f9541720513",
+  "prefix": "experiments/goal096/2026-11-13/v64-native-full-26890-862132",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/93fefb62ebc3a0299dc47b1d98266f9541720513/experiments/goal096/2026-11-13/v64-native-full-26890-862132",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/93fefb62ebc3a0299dc47b1d98266f9541720513",
+  "files": {
+    "native-full-proof.tar.gz": {
+      "bytes": 285549,
+      "sha256": "f8561ec6692ee088da28cfcc20fc3ab8fdc40e4a30a04997d3548671dcb68de3"
+    },
+    "INDEPENDENT_CLOSURE.json": {
+      "bytes": 2602,
+      "sha256": "0bcb86da38a72aae0a08b22d42b90dae497816a17a786645210b75255e05372c"
+    },
+    "ACTUAL_MIRROR.json": {
+      "bytes": 158,
+      "sha256": "619f9b10482dad8359fe3f4a73bca6a5582a5888fb50b3e380ed27273ae0389d"
+    },
+    "COLD_BINDING_VERIFICATION.json": {
+      "bytes": 1781,
+      "sha256": "31edf4af46b17ae62c23e2aebddd3d713f7d6defa6219cb982678cda413b6f4d"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 601,
+      "sha256": "801560627eea88d1df9726c1299a68178cd75b299d60255ede90ea6f9db143fe"
+    }
+  },
+  "file_count": 5,
+  "bytes": 290691,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "ACTUAL_NATIVE_FULL_PASS_V64_PUBLIC_NOT_YET_MEASURED",
+  "verified_results": {
+    "candidate": "V64",
+    "source_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+    "source59_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+    "full_gate_sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2",
+    "selected_cases": 4354,
+    "passed": 4341,
+    "skipped": 13,
+    "deselected": 1,
+    "actual_child_pid": 26890,
+    "actual_child_birth": 862132,
+    "actual_outer_pid": 26889,
+    "actual_outer_poll": 0,
+    "actual_returncode": 0,
+    "source_payloads_unchanged": 304,
+    "fixture_files_unchanged": 14,
+    "independent_closure_sha256": "0bcb86da38a72aae0a08b22d42b90dae497816a17a786645210b75255e05372c",
+    "selected_PUBLIC_PA": 0.931,
+    "latest_unselected_V62_PUBLIC_PA": 0.92,
+    "new_V64_accuracy_measured": false
+  },
+  "completed_utc": "2026-11-13T12:14:38.189480+00:00"
+}
