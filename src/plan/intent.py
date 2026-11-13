@@ -88,8 +88,9 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     mtd_proof = _mtd_comparison_evidence(question, names, profile or {}, deterministic, calendar, as_of) if isinstance(question, str) else None
     ranking_proof = _ranking_criterion_evidence(question, names, profile or {}, ranking_criteria)
     ordered_proof = _ordered_month_evidence(question, names, profile or {}, as_of)
+    count_proof = _closed_order_count_evidence(question, names, profile or {}, deterministic)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
-               **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {}), **(mtd_proof or {})}
+               **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {}), **(mtd_proof or {}), **(count_proof or {})}
     if deterministic["fields"]["output"].get("required_grouping") == "day":
         trusted.setdefault("output", deterministic["fields"]["output"])
     if ordered_proof:
@@ -100,6 +101,10 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
         if payment_pair:
             result["ordered_payment_plan"], payment_fields = payment_pair
             trusted.update(payment_fields)
+        channel_pair = _ordered_channel_revenue(question, names, profile or {}, deterministic)
+        if channel_pair:
+            result["ordered_channel_plan"], result["ordered_clauses"], channel_fields = channel_pair
+            trusted.update(channel_fields)
     result["fields"].update(trusted)
     if not isinstance(contract, dict) or not isinstance(contract.get("fields"), dict):
         return result
@@ -334,6 +339,102 @@ def _colloquial_order_count_spans(question, text, profile, names):
                 for match in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", model_text)):
             return None
     return matches
+
+
+def _closed_order_sources(names, profile, measure, field=None):
+    from src.plan.names import RAW
+    if (names is None or measure not in (profile.get("measures") or ()) or profile.get("source_errors")
+            or profile.get("unmatched_declared_sources")
+            or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= getattr(names, "pairs", {}).keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))):
+        return []
+    bindings = profile.get("source_bindings") or []
+    if any(not isinstance(b, dict) or not isinstance(b.get("roles"), dict) or not b.get("source_identities")
+           or any(not isinstance(s, dict) or any(not isinstance(s.get(k), str) or not s[k]
+                  for k in ("declared", "extracted", "identity", "transform")) for s in b["source_identities"])
+           for b in bindings):
+        return []
+    required = {"order_id", "ordered_at"} | ({field} if field else set())
+    return [(i, b) for i, b in enumerate(bindings) if required <= set(b["roles"].values())
+            and (measure != "revenue" or {"amount", "order_total", "order_gross"} & set(b["roles"].values()))]
+
+
+def _request_identity_collision(question, names, excluded=None):
+    from src.plan.names import NameIndex
+    from src.plan.semantic import _cn
+    from src.plan.scope import _matches
+    from src.plan.model_identity import model_key
+    literals = [(_cn(label) if role == "customer" else label, key)
+                for role, pairs in names.pairs.items() if role != excluded
+                for label, key in pairs if isinstance(label, str) and label]
+    literals.extend((_cn(key), key) for key in names.ckeys)
+    literals.extend((label, label) for values in (names.pmc, names.staff_aliases) for label in values)
+    if _matches(question, "literal", NameIndex({"literal": literals}, set(), set())):
+        return True
+    text = strip_accents(question).lower()
+    return any(key and re.search(r"(?<!\w)" + r"[\W_]*".join(map(re.escape, key)) + r"(?!\w)", text)
+               for label, _ in names.pairs["model"] if (key := model_key(label)))
+
+
+def _closed_order_count_evidence(question, names, profile, base):
+    """One scalar count; decode only count/time tokens and retain original quotes."""
+    from src.normalizer.vn_text import LEXICON, telex_decode
+    if not isinstance(question, str):
+        return None
+    sources = _closed_order_sources(names, profile, "order_count")
+    text = strip_accents(question).lower()
+    if (not sources or len(text) != len(question) or any(c in question for c in "\r\n;\"'“”‘’`")
+            or re.search(r"\b(?:đừng|chớ)\b", question.lower())):
+        return None
+    period = deepcopy(base["fields"]["period"])
+    spans = period["evidence"] if period["state"] == "known" and "period" not in period["value"] else []
+    aliases = [(m, LEXICON[m[0]][0]) for m in re.finditer(r"\b\w+\b", text)
+               if m[0] in LEXICON and len(LEXICON[m[0]]) == 1 and LEXICON[m[0]][0] in {"hôm qua", "hôm nay"}]
+    if len(spans) + len(aliases) != 1:
+        return None
+    canonical = question
+    if aliases:
+        match, reading = aliases[0]
+        spans = [{"source": "question", "start": match.start(), "end": match.end(), "text": question[match.start():match.end()]}]
+        period = {"state": "known", "value": {"kind": "yesterday" if reading == "hôm qua" else "today"}, "evidence": spans}
+        canonical = question[:match.start()] + reading + question[match.end():]
+    span, = spans
+    remaining = " ".join((text[:span["start"]] + " " + text[span["end"]:]).split()).strip(" ,")
+    raw = " ".join((question[:span["start"]] + " " + question[span["end"]:]).lower().split()).strip(" ,")
+    # Folding may locate the grammar, but an explicitly different accented word
+    # cannot own a count/command token (for example, a night is not a request to count).
+    spellings = {"so": "số", "don": "đơn", "co": "có", "tinh": "tính", "dem": "đếm", "biet": "biết",
+                 "tong": "tổng", "cong": "cộng", "nhieu": "nhiêu", "may": "mấy", "la": "là"}
+    if any(word != strip_accents(word) and word != spellings.get(strip_accents(word))
+           for word in re.findall(r"\b\w+\b", raw)):
+        return None
+    words = re.findall(r"\b[a-z]+\b", remaining)
+    choices = lambda values: "(?:" + "|".join(map(re.escape, sorted(values, key=lambda v: (-len(v), v)))) + ")"
+    counts = {"so", "bao nhieu", "bnhiu", "may", "nhieu"} | {w for w in words if telex_decode(w) == "số"}
+    nouns = {"bill", "don"} | {w for w in words if telex_decode(w) == "đơn"}
+    exists = {"co"} | {w for w in words if telex_decode(w) == "có"}
+    match = re.fullmatch(r"(?:(?P<command>tinh|dem|cho biet) )?(?:" + choices(exists) + r" )?"
+        r"(?:(?:tong(?: cong)?) )?(?P<count>" + choices(counts) + r") (?P<noun>" + choices(nouns) + r")"
+        r"(?: (?P<ask>(?:la )?(?:bao nhieu|bnhiu|bn|nhieu)))?\s*[?.!]?", remaining)
+    if not match or not (match["noun"] == "bill" or match["noun"] != "don" or match["count"] not in {"so", "bao nhieu", "bnhiu", "may", "nhieu"}):
+        return None
+    if match["count"] == "nhieu" and "nhiêu" not in question.lower() and not match["ask"]:
+        return None
+    if not (match["command"] or match["ask"] or match["count"] in {"bao nhieu", "bnhiu", "may", "nhieu"}):
+        return None
+    for word in words:
+        reading = telex_decode(word)
+        if reading in {"số", "đơn", "có"}:
+            canonical = re.sub(r"(?<!\w)" + re.escape(word) + r"(?!\w)", reading, canonical, flags=re.I)
+    if _request_identity_collision(question, names) or _request_identity_collision(canonical, names):
+        return None
+    proof = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    proof.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": s}
+                 for i, b in sources for s in b["source_identities"])
+    entry = lambda value: {"state": "known", "value": value, "evidence": proof}
+    return {"measure": entry("order_count"), "period": period, "grouping": entry(None), "operation": entry("aggregate"),
+            "output": entry({"type": "number", "output": "scalar"}), "predicates": {**entry([]), "exact": True}}
 
 
 def _relative_month_spans(question, text, profile, names):
@@ -1605,6 +1706,81 @@ def _ordered_payment_revenue(question, names, profile, base):
     return plan, {**fields, "period": period}
 
 
+def _ordered_channel_revenue(question, names, profile, base):
+    """A closed two-channel amount request; source keys own each child filter."""
+    if not isinstance(question, str):
+        return None
+    sources = _closed_order_sources(names, profile, "revenue", "channel")
+    text = strip_accents(question).lower()
+    if (len(sources) != 1 or "channel" not in (profile.get("fields") or ()) or len(text) != len(question)
+            or any(c in question for c in "\r\n;\"'“”‘’`") or re.search(r"\b(?:đừng|chớ)\b", question.lower())):
+        return None
+    period = base["fields"]["period"]
+    if period["state"] == "unknown" and (cue := re.search(r"\blan luot\b", text)):
+        masked = question[:cue.start()] + " " * len(cue[0]) + question[cue.end():]
+        period = _question_semantics(masked, profile, names=names)["fields"]["period"]
+    if period["state"] != "known" or "period" in period["value"] or len(period["evidence"]) != 1:
+        return None
+    span, = period["evidence"]
+    recorded = names.pairs["channel"]
+    # A period token inside an observed channel name cannot supply a date while
+    # the remainder of that name supplies a shorter channel operand.
+    if any(m.start() < span["end"] and span["start"] < m.end()
+           for label, _ in recorded if isinstance(label, str) and fold(label)
+           for m in re.finditer(r"(?<!\w)" + r"[\W_]+".join(map(re.escape, fold(label).split())) + r"(?!\w)", text)):
+        return None
+    request = " ".join((text[:span["start"]] + " " + text[span["end"]:]).split()).strip(" ,:")
+    raw = " ".join((question[:span["start"]] + " " + question[span["end"]:]).lower().split()).strip(" ,:")
+    labels = {fold(label) for label, _ in recorded if isinstance(label, str) and label}
+    if "phone" in labels:
+        labels.add("dien thoai")
+    if getattr(names, "counter_channel", None) is not None:
+        labels.update({"tai quay", "quay"})
+    if not labels:
+        return None
+    label = "(?:" + "|".join(re.escape(v) for v in sorted(labels, key=lambda v: (-len(v), v))) + ")"
+    channel = r"(?:(?:cac |nhung )?don(?: hang)? ban )?(?:(?:qua|tai|kenh) )?{label}"
+    match = re.fullmatch(r"(?:so )?(?:doanh thu|dthu) " + channel.format(label="(?P<first>" + label + ")")
+        + r" (?:va|voi) (?:(?:doanh thu|dthu) )?" + channel.format(label="(?P<second>" + label + ")")
+        + r"\s*[, :]?\s*(?P<cue>moi ben|moi loai|lan luot|tung ben) (?:la )?(?:bao nhieu|bnhiu|bn)(?: nhi| vay| nha)?[?.!]?", request)
+    if not match:
+        return None
+    grammar = raw
+    for part in ("second", "first"):
+        start, end = match.span(part)
+        grammar = grammar[:start] + " " * (end - start) + grammar[end:]
+    spellings = {"cac": "các", "nhung": "những", "don": "đơn", "hang": "hàng", "ban": "bán", "tai": "tại",
+                 "kenh": "kênh", "va": "và", "voi": "với", "moi": "mỗi", "ben": "bên", "loai": "loại",
+                 "lan": "lần", "luot": "lượt", "tung": "từng", "la": "là", "nhieu": "nhiêu", "nhi": "nhỉ", "vay": "vậy"}
+    if any(word != strip_accents(word) and word != spellings.get(strip_accents(word))
+           for word in re.findall(r"\b\w+\b", grammar)):
+        return None
+    keys = []
+    for value in (match["first"], match["second"]):
+        hits = {key for label, key in recorded if fold(label) == value}
+        if value == "dien thoai":
+            hits.update(key for label, key in recorded if fold(label) == "phone")
+        if value in {"tai quay", "quay"} and getattr(names, "counter_channel", None) is not None:
+            hits.add(names.counter_channel)
+        if len(hits) != 1:
+            return None
+        keys.append(next(iter(hits)))
+    if keys[0] == keys[1] or _request_identity_collision(question + " " + " ".join(keys), names, "channel"):
+        return None
+    proof = [{"source": "question", "start": 0, "end": len(question), "text": question}]
+    proof.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": s}
+                 for i, b in sources for s in b["source_identities"])
+    entry = lambda value: {"state": "known", "value": value, "evidence": proof}
+    items = [{"type": "number", "measure": "revenue", "period": deepcopy(period["value"]),
+              "where": [{"field": "channel", "value": key}]} for key in keys]
+    fields = {"measure": entry("revenue"), "period": period, "grouping": entry(None),
+              "operation": entry("ordered_items"), "output": entry({"type": "list", "output": "items"})}
+    clauses = {"origin": "deterministic", "evidence": proof, "items": [{"fields": {
+        **fields, "operation": entry("aggregate"), "output": entry({"type": "number", "output": "scalar"}),
+        "predicates": {**entry(item["where"]), "exact": True}}} for item in items]}
+    return {"type": "list", "items": items}, clauses, fields
+
+
 def counter_revenue_share_month(question):
     """One positive monthly counter-sales share of the shop's revenue."""
     if any(char in question for char in "\r\n"):
@@ -1800,7 +1976,7 @@ def source_plan(question, names, contract):
     if contract["fields"]["predicates"].get("mtd_comparison"):
         # A request proof does not certify complete source projection.
         return None
-    if payment_plan := contract.get("ordered_payment_plan"):
+    if payment_plan := contract.get("ordered_channel_plan") or contract.get("ordered_payment_plan"):
         return payment_plan
     fields = contract["fields"]
     predicates = fields["predicates"]
@@ -1868,6 +2044,15 @@ def question_evidence(question, names, profile, *, as_of=None, calendar=None, sh
     ordered = _ordered_month_evidence(question, names, profile, as_of)
     if ordered:
         result["ordered_clauses"], result["fields"] = ordered
+        return result
+    count = _closed_order_count_evidence(question, names, profile, result)
+    if count:
+        result["fields"].update(count)
+        return result
+    channel_pair = _ordered_channel_revenue(question, names, profile, result)
+    if channel_pair:
+        result["ordered_channel_plan"], result["ordered_clauses"], fields = channel_pair
+        result["fields"].update(fields)
         return result
     ranking = _ranking_criterion_evidence(question, names, profile, ranking_criteria)
     if ranking:
