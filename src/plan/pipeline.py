@@ -50,6 +50,7 @@ class PlanConfig:
     value_hints: bool = False
     allowed_example_businesses: tuple[str, ...] | None = None
     repair_context: bool = False
+    repair_source_inspection: bool = False
 
     def __post_init__(self):
         for field, choices in (("cutoff_recovery", {"legacy", "short", "larger"}),
@@ -61,6 +62,10 @@ class PlanConfig:
             raise ValueError("max_repairs must be between zero and two")
         if type(self.repair_context) is not bool:
             raise ValueError("repair_context must be a boolean")
+        if type(self.repair_source_inspection) is not bool or self.repair_source_inspection and (
+                self.repair_context is not True or self.intent_checks is not True or self.source_fact_checks is not True
+                or self.intent_source != "deterministic" or type(self.max_repairs) is not int or self.max_repairs < 1):
+            raise ValueError("repair_source_inspection requires scoped repair, deterministic intent/source checks and a repair")
         if self.allowed_example_businesses is not None:
             if not isinstance(self.allowed_example_businesses, (tuple, list)) or not all(
                     isinstance(b, str) for b in self.allowed_example_businesses):
@@ -87,6 +92,37 @@ def _attempt(index, mode, messages, thinking, max_tokens, temperature, structure
 def _usage(attempt, reply):
     for field in ("finish_reason", "prompt_tokens", "completion_tokens", "reasoning_tokens", "latency_s", "request_id"):
         attempt[field] = reply.get(field)
+
+
+def _bounded_source_message(llm, base, legacy, proposed, max_tokens, thinking, detail):
+    """Use existing transport only; an unavailable counter leaves repair unchanged."""
+    if proposed == legacy:
+        detail['status'] = 'payload_omitted'
+        return legacy
+    counts = []; started = time.monotonic()
+    try:
+        for message in (legacy, proposed):
+            detail['token_counter_calls'] += 1
+            value = llm.context_budget(base + [message], max_tokens, thinking=thinking, request_timeout=2.0)
+            if not isinstance(value, dict) or any(type(value.get(k)) is not int for k in ('input_tokens', 'max_model_len', 'max_tokens')) \
+                    or value['input_tokens'] < 0 or value['max_model_len'] <= 0:
+                detail['status'] = 'counter_invalid'
+                return legacy
+            counts.append(value)
+        before, after = counts
+        added = after['input_tokens'] - before['input_tokens']
+        if before['max_model_len'] != after['max_model_len']:
+            detail['status'] = 'counter_invalid'
+        elif not 0 <= added <= 512 or any(v['max_tokens'] != max_tokens or v['input_tokens'] + max_tokens > v['max_model_len'] for v in counts):
+            detail['status'] = 'token_limit'
+        else:
+            detail.update(status='attached', added_tokens=added)
+            return proposed
+    except Exception:
+        detail['status'] = 'counter_failed'
+    finally:
+        detail['counter_time_s'] = round(time.monotonic() - started, 6)
+    return legacy
 
 
 class PlanPipeline:
@@ -160,7 +196,7 @@ class PlanPipeline:
             return unknown_contract("model"), telemetry
 
     def run_sample(self, q: dict, i: int, cfg: PlanConfig, candidates: list[dict] | None = None,
-                   *, intent=None) -> dict:
+                   *, intent=None, source_inspection=None) -> dict:
         seed = zlib.crc32(f"{q['id']}|{i}".encode())
         rec = {"i": i, "seed": seed, "status": "failed", "answer": None, "plans": [], "errors": [], "sql": [],
                "messages": [], "llm_time_s": 0.0, "completion_tokens": 0, "attempts": [], "intent_findings": [],
@@ -372,8 +408,32 @@ class PlanPipeline:
                     telemetry["value_hint"] = hint
                 error=_err(e) + ("\n" + hint if hint else "")
                 if feedback_enabled:
-                    messages = base_messages + [repair_context_message(repair_errors, last_parsed_plan,
-                        candidate_attempt=last_parsed_attempt, structured_output=cfg.structured_output)]
+                    message = repair_context_message(repair_errors, last_parsed_plan,
+                        candidate_attempt=last_parsed_attempt, structured_output=cfg.structured_output)
+                    if cfg.repair_source_inspection and failure_stage in {'scope', 'source', 'execute'} and diagnostic['candidate_sha256']:
+                        detail = {'eligible': True, 'status': 'unbound', 'token_counter_calls': 0, 'added_tokens': 0, 'counter_time_s': 0.0}
+                        telemetry['source_inspection'] = detail
+                        if source_inspection is not None:
+                            from src.plan.source_inspection import QuestionInspection
+                            biz = q['business_id']; db = self.db_paths.get(biz)
+                            bound = isinstance(source_inspection, QuestionInspection) and db is not None and source_inspection.bound_to(q,
+                                business_root=self.split_dir/'data'/biz, db_meta_path=Path(db).with_suffix('.meta.json'),
+                                semantic_meta_path=self.sem_dir/(biz+'.semantic.json'))
+                            if not bound:
+                                detail['status'] = 'foreign_binding'
+                                source_inspection = None
+                        if source_inspection is not None:
+                            spent = source_inspection.report['spent']
+                            origin = {"sample_index": i, "attempt_index": attempt, "stage": failure_stage,
+                                      "candidate_sha256": diagnostic['candidate_sha256']}
+                            batch = source_inspection.collect(q, deterministic_intent=deterministic_intent, origin=origin)
+                            detail['status'] = 'already_spent' if spent else source_inspection.report['status']
+                            if batch is not None:
+                                proposed = repair_context_message(repair_errors, last_parsed_plan,
+                                    candidate_attempt=last_parsed_attempt, structured_output=cfg.structured_output,
+                                    source_observations=batch, question=q, sample_index=i)
+                                message = _bounded_source_message(self.llm, base_messages, message, proposed, max_tokens, thinking, detail)
+                    messages = base_messages + [message]
                 elif cfg.intent_checks:
                     # Earlier failed model text is not evidence for a new scope.
                     messages=base_messages+[repair_message(error,structured_output=cfg.structured_output,
@@ -450,6 +510,16 @@ class PlanPipeline:
 
     def solve(self, q: dict, cfg: PlanConfig, enc: dict, n_samples: int, temperature2: float) -> dict:
         t0 = time.time()
+        inspection = None
+        if cfg.repair_source_inspection and q.get('business_id') in self.db_paths:
+            from src.plan.source_inspection import QuestionInspection
+            biz = q['business_id']
+            try:
+                inspection = QuestionInspection(q, business_root=self.split_dir/'data'/biz,
+                    db_meta_path=Path(self.db_paths[biz]).with_suffix('.meta.json'),
+                    semantic_meta_path=self.sem_dir/(biz+'.semantic.json'))
+            except Exception:
+                pass
         certificates = self._source_preflight(q) if cfg.source_fact_checks else []
         intent, extraction, cands, samples, direct = None, None, [], [], None
         if any(c.get("decision") == "absent" for c in certificates):
@@ -463,7 +533,10 @@ class PlanPipeline:
             else:
                 cands = self.candidates(q)
                 for i in range(n_samples):
-                    samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
+                    if cfg.repair_source_inspection:
+                        samples.append(self.run_sample(q, i, cfg, cands, intent=intent, source_inspection=inspection))
+                    else:
+                        samples.append(self.run_sample(q, i, cfg, cands, intent=intent))
                     if cfg.early_stop and n_samples == 3 and len(samples) == 2:
                         # With no answer yet, one remaining sample cannot meet the two-answer quorum.
                         if not any(s.get("answer") is not None for s in samples) or \
@@ -478,6 +551,16 @@ class PlanPipeline:
             "enc_min_conf": 1.0,
             "zero_answer": bool(pred and pred["type"] in ("number", "percent") and pred["answer"] == 0),
         }
+        inspection_report = {}
+        if cfg.repair_source_inspection:
+            details = [a['source_inspection'] for s in samples for a in s['attempts'] if 'source_inspection' in a]
+            inspection_report = {'source_inspection': {
+                **(inspection.report if inspection is not None else {'spent': False, 'status': 'unbound'}),
+                'eligible_failures': len(details), 'collection_attempts': int(inspection is not None and inspection.report['spent']),
+                'attached_batches': sum(d['status'] == 'attached' for d in details),
+                'token_counter_calls': sum(d['token_counter_calls'] for d in details),
+                'token_counter_time_s': round(sum(d['counter_time_s'] for d in details), 6),
+                'added_tokens': sum(d['added_tokens'] for d in details)}}
         return {
             "id": q["id"],
             "business_id": q["business_id"],
@@ -497,4 +580,5 @@ class PlanPipeline:
             "source_fact_certificates": certificates,
             **({"source_plan": direct} if direct is not None else {}),
             "latency_s": round(time.time() - t0, 2),
+            **inspection_report,
         }

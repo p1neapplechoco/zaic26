@@ -77,7 +77,8 @@ class LLMClient:
             "request_id": getattr(resp, "id", None),
         }
 
-    def context_budget(self, messages: List[Dict], max_tokens: int, thinking: bool = False) -> Dict:
+    def context_budget(self, messages: List[Dict], max_tokens: int, thinking: bool = False, *,
+                       request_timeout: Optional[float] = None) -> Dict:
         """Count the served chat template, including the generation prefix, without inference."""
         from urllib.parse import urlsplit, urlunsplit
 
@@ -85,11 +86,18 @@ class LLMClient:
         # vLLM serves /tokenize alongside /v1, including deployments under a URL prefix.
         prefix = base.path.rstrip("/").removesuffix("/v1")
         endpoint = urlunsplit((base.scheme, base.netloc, prefix + "/tokenize", "", ""))
-        result = self.client.post(endpoint, cast_to=dict, body={
+        counter = self.client
+        if request_timeout is not None:
+            if type(request_timeout) not in (int, float) or request_timeout != 2:
+                raise ValueError("invalid tokenizer timeout")
+            counter = counter.with_options(timeout=2.0, max_retries=0)
+        result = counter.post(endpoint, cast_to=dict, body={
             "model": self.model, "messages": messages, "add_generation_prompt": True,
             "add_special_tokens": False, "chat_template_kwargs": {"enable_thinking": thinking},
         })
         count, context = result["count"], result["max_model_len"]
+        if request_timeout is not None and (type(count) is not int or type(context) is not int):
+            raise ValueError("invalid tokenizer context budget")
         if not isinstance(count, int) or not isinstance(context, int) or count < 0 or context <= 0:
             raise ValueError("invalid tokenizer context budget")
         return {"input_tokens": count, "max_model_len": context,
