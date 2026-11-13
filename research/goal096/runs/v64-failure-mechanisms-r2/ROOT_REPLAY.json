@@ -1,0 +1,15 @@
+{
+  "status": "PASS_ROOT_OFFLINE_DIAGNOSTIC_STRUCTURAL_REPLAY",
+  "actual_returncode": 0,
+  "code_sha256": "b06c2dc947562a91c842f0179c06cf50adfaabded7a4302582976d39c11b6807",
+  "author_MECHANISMS_sha256": "dd677aa9babe57e99d6153deaf02c9b96c55d1bd7d83c07fe7aaa3480b9a4a72",
+  "root_MECHANISMS_sha256": "e21c8229333844ee1b49d4812a711d026a0de7864e0dbfff64fb60ede3e8e92f",
+  "all_parsed_values_equal": true,
+  "canonical_json_sha256": "ae5fc6588aa45a26b197ed8a6c1dd59da6ebaf40c8d494de4233c12968b20ea3",
+  "byte_equality": false,
+  "limits": [
+    "Initial byte-equality assertion failed because Counter dictionaries were serialized in different insertion order; every parsed value and input pin is equal. No diagnostic or production code was changed and no extra execution was run."
+  ],
+  "question_and_message_fields_decoded": 0,
+  "native_model_HF_network_calls": 0
+}

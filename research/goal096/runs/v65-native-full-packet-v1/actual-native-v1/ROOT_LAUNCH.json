@@ -1,0 +1,12 @@
+{
+  "pid": 47718,
+  "pgid": 47718,
+  "start_ticks": 1971857,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-v65-native-full-gate-v1/run_full.py"
+  ],
+  "worker_sha256": "b045518603af0d7aca6fb9f147d4fdb07e0a138f7e037bf85884cbb25ba8e5aa",
+  "parent_service_actual_exit": 0
+}

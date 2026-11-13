@@ -1,0 +1,26 @@
+{
+  "MECHANISMS.json": {
+    "sha256": "dd677aa9babe57e99d6153deaf02c9b96c55d1bd7d83c07fe7aaa3480b9a4a72",
+    "bytes": 30781
+  },
+  "MECHANISMS_R1.json": {
+    "sha256": "b020ce1b772bd48a11724c106b83f831e67e65a4e6fc215e444d10fee2ae477b",
+    "bytes": 18730
+  },
+  "REPORT.md": {
+    "sha256": "236cdaa7c03549300fb8c782a787a1803514e1091542329842fb21f191ac2dd1",
+    "bytes": 4765
+  },
+  "VERIFICATION.json": {
+    "sha256": "2d1e420c7375e7fea638d63e9b6313fd7137bd9dc72cc9d26b207d6fecbb2878",
+    "bytes": 1010
+  },
+  "diagnostic.py": {
+    "sha256": "b06c2dc947562a91c842f0179c06cf50adfaabded7a4302582976d39c11b6807",
+    "bytes": 12455
+  },
+  "diagnostic_R1.py": {
+    "sha256": "8155bbd71b2543fea8f01f52834bb1611448662283a1c181cac6d316c7a26ec4",
+    "bytes": 11253
+  }
+}

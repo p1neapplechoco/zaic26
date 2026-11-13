@@ -1,0 +1,19 @@
+{
+  "status": "PREREGISTERED_UNLAUNCHED_SHARED_CONTROL_THINKING_ABLATION",
+  "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
+  "primary_protocol_sha256": "1031223948fb72c31419657cc01c6eb2e01f4dddf26d68c064db3241d8f2ee2a",
+  "shared_control": "repair_context_only arm of PROTOCOL.json; all160fresh outcomes reused as one common control, no new baseline rerun",
+  "candidate_arm": {
+    "id": "repair_context_no_thinking",
+    "repair_context": true,
+    "repair_source_inspection": false,
+    "thinking": false
+  },
+  "only_changed_factor": "thinking boolean; all other source/model/prompt/retrieval/seed/schema/generationcount/max_tokens4096/repair settings match common control",
+  "motivation": "V64 recorded1,832,851reasoning tokens of1,943,864completion tokens; test whether reasoning is necessary for validated DSL selection with engine arithmetic. Saved cutoff evidence does not establish a larger-budget remedy.",
+  "scoring": "Same exact160cohort denominator and unchangedTRAINreference/evaluator, after all actual complete durable arm terminals; report paired outcomes and compute/latency costs. No automatic quality or causal claim from historicalV64.",
+  "quality_decision": "No selection from latency alone. Any accuracy improvement must survive broader freshDEV and fullPUBLIC1000 validation; otherwise retain existing selected baseline.",
+  "generations_at_preregistration": 0,
+  "new_question_or_reference_values_read_for_this_design": 0,
+  "optimizer_updates_planned": 0
+}

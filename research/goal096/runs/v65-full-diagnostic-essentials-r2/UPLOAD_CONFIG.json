@@ -1,0 +1,25 @@
+{
+  "stage": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v65-full-diagnostic-essentials-r2/stage-v2",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "prefix": "experiments/goal096/2026-11-13/v65-native-full-and-v64-mechanisms-dev160-protocol",
+  "manifest_sha256": "97ea71a1ecb0ddc7eec10154475fbfb335433e22c328cf197370319d7b9d811f",
+  "commit_message": "Save independently closed V65 native gate and bounded next experiment protocol",
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V65_NATIVE_FULL_INDEPENDENT_PASS_ZERO_DEV_CONTRACT_GAIN_NO_NEW_V65_ACCURACY",
+  "verified_results": {
+    "V65_native_full": {
+      "passed": 4394,
+      "skipped": 13,
+      "deselected": 1,
+      "selected": 4407,
+      "returncode": 0
+    },
+    "DEV_contracts": 1897,
+    "DEV_contracts_changed": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "latest_unselected_V64_PUBLIC_PA": 0.928,
+    "DEV160_generation_calls": 0,
+    "production_model_updates": 0
+  }
+}

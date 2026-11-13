@@ -1,0 +1,79 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "7e799d8d5453b029e80acd9144344b753bacdc4b",
+  "prefix": "experiments/goal096/2026-11-13/v65-native-full-and-v64-mechanisms-dev160-protocol",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7e799d8d5453b029e80acd9144344b753bacdc4b/experiments/goal096/2026-11-13/v65-native-full-and-v64-mechanisms-dev160-protocol",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/7e799d8d5453b029e80acd9144344b753bacdc4b",
+  "files": {
+    "DEV160-COHORT.json": {
+      "bytes": 41419,
+      "sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9"
+    },
+    "DEV160-PROTOCOL.json": {
+      "bytes": 2562,
+      "sha256": "1031223948fb72c31419657cc01c6eb2e01f4dddf26d68c064db3241d8f2ee2a"
+    },
+    "DEV160-THINKING_ABLATION.json": {
+      "bytes": 1526,
+      "sha256": "4ae6deff835add4d29ab9966a9ffee98b84052c6ef6ccfd38620d657f73e0694"
+    },
+    "RESULT.md": {
+      "bytes": 1077,
+      "sha256": "e1597cde89d1f3cb42d5ec09f61cfb39caaa1da1dfb23a8b400fce310524bb9b"
+    },
+    "V64-failed-mechanism-diagnostic.tar.gz": {
+      "bytes": 12528,
+      "sha256": "74456666571a4e545d147ef3f57b04968d247f05f7bf6f57c96ed8201701af30"
+    },
+    "V65-CLOSURE.md": {
+      "bytes": 1258,
+      "sha256": "38ff642f5a69827c03eb6bb44e18e5b073467a3e7a45a8b6cc1441a945f4d010"
+    },
+    "V65-PINS.json": {
+      "bytes": 371,
+      "sha256": "3ca8e833b910d1936f4a01a135c0711636cb3539100bb1ae1dc3973d1847a9ff"
+    },
+    "V65-REVIEW.json": {
+      "bytes": 3369,
+      "sha256": "6da0e6c6980c330a714dd0d80ae989132b6dee56ced04d08666419f51b28db4e"
+    },
+    "V65-audit.py": {
+      "bytes": 9121,
+      "sha256": "bcadfd1895ffc694958dc383fc39486566a2e062ed964eed57a679cc670afd4b"
+    },
+    "V65-native-full-evidence.tar.gz": {
+      "bytes": 285931,
+      "sha256": "788bb9eb5a66583df3b3d1332490c546a28b400c64f812c5f9ec55ca97641abe"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1501,
+      "sha256": "97ea71a1ecb0ddc7eec10154475fbfb335433e22c328cf197370319d7b9d811f"
+    }
+  },
+  "file_count": 11,
+  "bytes": 360663,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V65_NATIVE_FULL_INDEPENDENT_PASS_ZERO_DEV_CONTRACT_GAIN_NO_NEW_V65_ACCURACY",
+  "verified_results": {
+    "V65_native_full": {
+      "passed": 4394,
+      "skipped": 13,
+      "deselected": 1,
+      "selected": 4407,
+      "returncode": 0
+    },
+    "DEV_contracts": 1897,
+    "DEV_contracts_changed": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "latest_unselected_V64_PUBLIC_PA": 0.928,
+    "DEV160_generation_calls": 0,
+    "production_model_updates": 0
+  },
+  "completed_utc": "2026-11-13T15:27:10.869161+00:00"
+}

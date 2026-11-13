@@ -13,7 +13,7 @@
   "next_evaluation": "Close current fresh V64 PUBLIC1000 run with actual native exit and private terminal checkpoint; independently grade all1000 with unchanged owner reference and scorer. Keep V45 selected until complete measured evidence. V65 grouping-only work is isolated and unmeasured.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V64_PUBLIC1000_RUNNING_BATCH_INVARIANT1_V45_PUBLIC_0.931_SELECTED",
-  "updated_utc": "2026-11-13T15:01:39.575116+00:00",
+  "updated_utc": "2026-11-13T15:28:35.203990+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V62",
     "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
@@ -2970,7 +2970,19 @@
     "root_score_sha256": "c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc",
     "submission_sha256": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e",
     "fresh_full_TRAIN_measured": false,
-    "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
+    "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5",
+    "aggregate_diagnostic": {
+      "status": "FROZEN_AGGREGATE_SAVED_TRACE_DIAGNOSTIC_ROOT_REPLAY_MATCHES",
+      "directory": "research/goal096/runs/v64-failure-mechanisms-r2",
+      "wrong_accepted": 17,
+      "wrong_agreements": 16,
+      "wrong_source_plan": 1,
+      "all_failed": 33,
+      "no_agreement": 5,
+      "cutoff_only_cases": 3,
+      "quorum_abstentions_with_a_correct_saved_answer": 4,
+      "limits": "Saved traces and owner-reference grading do not establish raw-source truth; failure-triggered inspection misses most accepted-wrong paths."
+    }
   },
   "historical_hf_checkpoint_before_v64": {
     "revision": "c37051183c037c3b8fbba9fc97832b4418c3cf98",
@@ -2993,7 +3005,7 @@
     "cross_pod_resume_supported": false
   },
   "V65_work": {
-    "status": "SOURCE_REVIEWED_DEV_CONTRACT_ZERO_CHANGE_NATIVE_FULL_RUNNING",
+    "status": "NATIVE_FULL_PASS_DEV_CONTRACT_ZERO_CHANGE_UNSELECTED",
     "source_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
     "branch": "work/goal096-v65-workday-grouping",
     "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
@@ -3006,7 +3018,7 @@
     "independent_review_sha256": "a902695a6d0d75f02140bec0b099131dec4050678b0047522444e4d2ccd8fb8d",
     "selected_cases_collected": 4407,
     "parent_cases_retained": 4354,
-    "native_full_gate_measured": false,
+    "native_full_gate_measured": true,
     "fresh_accuracy_measured": false,
     "model_updates": 0,
     "unresolved": "Grouping does not reject staff-group counting or establish an answer format.",
@@ -3036,7 +3048,17 @@
     "native_full_actual_outer_birth": 1971857,
     "native_full_actual_child_pid": 47719,
     "native_full_actual_child_birth": 1971891,
-    "native_full_started_utc": "2026-11-13T14:53:42.337181+00:00"
+    "native_full_started_utc": "2026-11-13T14:53:42.337181+00:00",
+    "native_full_passed": 4394,
+    "native_full_skipped": 13,
+    "native_full_deselected": 1,
+    "native_full_selected": 4407,
+    "native_full_actual_child_returncode": 0,
+    "native_full_actual_outer_poll": 0,
+    "native_full_finished_utc": "2026-11-13T15:07:01.981431+00:00",
+    "native_full_receipt_sha256": "1593d7efba3ac131380a393c664c5f93e2816eb67f33ca223046245a6ebf02a0",
+    "native_full_independent_closure_pending": false,
+    "native_full_independent_closure_sha256": "6da0e6c6980c330a714dd0d80ae989132b6dee56ced04d08666419f51b28db4e"
   },
   "declared_source_inspection_work": {
     "status": "DESIGN_ROOT_REVIEWED_SOURCE_ONLY_IMPLEMENTATION_IN_ISOLATED_WORKTREE",
@@ -3058,5 +3080,28 @@
     "completed_utc": "2026-11-13T15:00:02.521923+00:00",
     "receipt": "research/goal096/runs/v64-final-essentials-r2/HF_UPLOAD_RECEIPT.json",
     "root_independent_download": "research/goal096/runs/v64-final-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
+  },
+  "source_repair_DEV160_pilot": {
+    "status": "PREREGISTERED_UNLAUNCHED",
+    "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
+    "questions": 160,
+    "DEV_businesses": 20,
+    "selected_per_business": 8,
+    "question_asof_JSON_values_decoded_for_selection": 0,
+    "reference_files_opened_for_selection": 0,
+    "same_source_arms": "repair_context=true with source inspection off/on",
+    "model_calls": 0,
+    "implementation_and_native_gates_pending": true
+  },
+  "hf_V65_native_and_V64_diagnostic": {
+    "status": "uploaded_and_download_verified",
+    "revision": "7e799d8d5453b029e80acd9144344b753bacdc4b",
+    "prefix": "experiments/goal096/2026-11-13/v65-native-full-and-v64-mechanisms-dev160-protocol",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/7e799d8d5453b029e80acd9144344b753bacdc4b/experiments/goal096/2026-11-13/v65-native-full-and-v64-mechanisms-dev160-protocol",
+    "file_count": 11,
+    "bytes": 360663,
+    "completed_utc": "2026-11-13T15:27:10.869161+00:00",
+    "receipt": "research/goal096/runs/v65-full-diagnostic-essentials-r2/HF_UPLOAD_RECEIPT.json",
+    "root_independent_download": "research/goal096/runs/v65-full-diagnostic-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
   }
 }

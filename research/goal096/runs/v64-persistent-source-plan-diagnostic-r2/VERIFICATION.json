@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_LEVEL_MECHANISM_IDENTIFIED_RAW_CORRECTNESS_UNRESOLVED",
+  "route": "rulebook-approved customer status_count ranking",
+  "relevant_contract_fields_known": [
+    "measure",
+    "period",
+    "grouping",
+    "operation",
+    "output",
+    "predicates"
+  ],
+  "unknown_fields_irrelevant_to_this_route": [
+    "entities",
+    "unit",
+    "comparison"
+  ],
+  "existing_fictional_tests_passed": 15,
+  "TRAIN_motivation_provenance_reestablished": false,
+  "generic_preexisting_fixture_commit": "9378f4b665d08e85cd83dd8e43ac4162f6b7fee3",
+  "source_pins": {
+    "src/plan/intent.py": "2e5f5c296f26b0469a7676ad1cfad37b163312654460fe5ce550882bc40ba18f",
+    "src/plan/rules.py": "b3db6cc3ef19b32a795a3e63c1fcc404d95a8b5199c1c1c46948abde63a35c68",
+    "src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "src/plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "tests/test_plan_goal096_rankings.py": "74ab56a475786405d10940a422708d39399e09474d0d9f10961f9f109ef5cece"
+  },
+  "actual_question_answer_literals_emitted": false,
+  "new_raw_source_SQL_or_model_native_HF_network_calls": 0,
+  "production_or_test_changes": 0,
+  "PUBLIC_specific_fix_proposed": false,
+  "blind_implementer_received_case_information": false
+}

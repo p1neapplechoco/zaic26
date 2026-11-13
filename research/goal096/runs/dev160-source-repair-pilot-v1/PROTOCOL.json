@@ -1,0 +1,55 @@
+{
+  "status": "PREREGISTERED_UNLAUNCHED_PAIRED_DEV_PILOT",
+  "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
+  "cohort_size": 160,
+  "arms": [
+    {
+      "id": "repair_context_only",
+      "repair_context": true,
+      "repair_source_inspection": false
+    },
+    {
+      "id": "repair_context_and_source_inspection",
+      "repair_context": true,
+      "repair_source_inspection": true
+    }
+  ],
+  "shared": {
+    "source": "same exact independently reviewed source-inspection candidate; not yet frozen",
+    "fresh_source_preparation_required": true,
+    "intent_checks": true,
+    "intent_source": "deterministic",
+    "source_fact_checks": true,
+    "n_samples": 3,
+    "max_repairs": 2,
+    "max_tokens": 4096,
+    "temperature": 0.6,
+    "thinking": true,
+    "structured_output": true,
+    "cutoff_recovery": "legacy",
+    "corpus": "original R0-238; unchanged leave-business-out filters",
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "serving": "same stable batch-invariant service, sequential arms, matched original ID-derived sample seeds"
+  },
+  "gates": [
+    "Complete reviewed fictional RED/GREEN controls; exact source freeze and native full gate",
+    "Same fresh DEV source preparation bound to source/dependencies/raw inputs",
+    "Full160 terminal actualexit0 and durable no-exclusion closure for each arm before scores",
+    "Original TRAIN reference decoded only after complete matched terminals; all160 remain denominator"
+  ],
+  "metrics": [
+    "PA=(correct-wrong)/160",
+    "paired signed-point delta and per-case direction counts",
+    "wrong/abstain counts",
+    "eligible inspection origins, reads, unsupported-format/nohit/refusal counts, usable batches attached, added token counts",
+    "model calls, cutoffs, prompt/completion tokens and walltime"
+  ],
+  "decision": [
+    "No automatic promotion from this targeted small pilot; no winner claim from historical V45 alone",
+    "Zero attached observations means plumbing-only activation failure, not a quality test of source evidence",
+    "Any gain requires fresh broader DEV assessment and full PUBLIC1000 before candidate selection",
+    "No PUBLIC rows used for this cohort or source implementation; no optimizer update planned"
+  ],
+  "cohort_selection_JSON_decodes_question_or_reference_bodies": false,
+  "selection_limit": "Whole original question-file bytes were hashed and JSON spans scanned; only ID/business header values were JSON decoded. Question/as-of values stayed opaque; no reference was opened."
+}

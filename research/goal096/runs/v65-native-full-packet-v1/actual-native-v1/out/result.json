@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "returncode": 0,
+  "pid": 47719,
+  "proc_start_ticks": 1971891,
+  "started_utc": "2026-11-13T14:53:42.337181+00:00",
+  "finished_utc": "2026-11-13T15:07:01.981431+00:00",
+  "source_freeze_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+  "selected_cases": 4407,
+  "passed": 4394,
+  "skipped": 13,
+  "failures": 0,
+  "errors": 0,
+  "deselected": 1,
+  "source_before_after_unchanged": true,
+  "original_4010_case_ids_preserved": true,
+  "exact_13_skip_ids_and_reasons_preserved": true,
+  "exact_candidate_case_ids_preserved": true,
+  "test_fixtures_before_after_unchanged": true,
+  "failed_cases": [],
+  "error_cases": []
+}

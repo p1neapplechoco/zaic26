@@ -1,0 +1,14 @@
+{
+  "FICTIONAL.xml": {
+    "sha256": "41192c68ce5c04e4c1d7cb5786c5122f0ac7619613255809f43c26e18e826716",
+    "bytes": 3172
+  },
+  "REPORT.md": {
+    "sha256": "1a392fb446fc9a0c2ca9668347985f9f2c4f6f1ddc844a13b8c97ca24db511ad",
+    "bytes": 2863
+  },
+  "VERIFICATION.json": {
+    "sha256": "c75f396b46c87d04359f2a774376b31e015f1f947da0dc59346a56ca7c1cd3e7",
+    "bytes": 1404
+  }
+}

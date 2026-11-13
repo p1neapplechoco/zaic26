@@ -46,7 +46,19 @@
     "root_download_receipt_sha256": "95d13b6649d025b2f8c018d431965a15ae81cb4ff6f5964e4dd7104e3e6213e0"
   },
   "initial_binding_failure": "Wrong watcher configuration hash was rejected by unchanged closure helper; preserved failed attempt, corrected receipt-pinned identity, fresh terminal-v2 pass, no archive change or gate bypass.",
-  "aggregate_failed_mechanism_diagnostic": "PENDING_SEPARATE_REPORT",
+  "aggregate_failed_mechanism_diagnostic": {
+    "status": "FROZEN_AGGREGATE_SAVED_TRACE_REPORT",
+    "report": "runs/v64-failure-mechanisms-r2/REPORT.md",
+    "report_sha256": "236cdaa7c03549300fb8c782a787a1803514e1091542329842fb21f191ac2dd1",
+    "mechanisms_sha256": "dd677aa9babe57e99d6153deaf02c9b96c55d1bd7d83c07fe7aaa3480b9a4a72",
+    "all_failed": 33,
+    "strict_cutoff_only": 3,
+    "no_agreement": 5,
+    "no_agreement_with_correct_saved_answer": 4,
+    "wrong_model_agreement": 16,
+    "wrong_direct_source_plan": 1,
+    "limit": "Most wrong cases lack a repair failure; raw-source truth, alias validity and causal effects remain unproved."
+  },
   "independent_grading_native_model_HF_network_calls": 0,
   "production_or_grader_changes": 0,
   "leaderboard_submission": false

@@ -1,0 +1,827 @@
+{
+  "status": "AGGREGATE_ONLY_SAVED_TRACE_DIAGNOSTIC",
+  "versions": {
+    "V45": {
+      "score": {
+        "n": 1000,
+        "correct": 948,
+        "wrong": 17,
+        "abstain": 35,
+        "PA": 0.931
+      },
+      "all_routes": {
+        "source_verified": 19,
+        "agree": 900,
+        "all_failed": 26,
+        "source_plan": 46,
+        "no_agreement": 9
+      },
+      "failed": {
+        "wrong": {
+          "n": 17,
+          "routes": {
+            "agree": 16,
+            "source_plan": 1
+          },
+          "by_terminal_route": {
+            "agree": {
+              "cases": 16,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 14,
+                "parse_failure": 1,
+                "mixed_evidenced_failure_families": 1
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 2,
+                "unclassified_saved_error": 1
+              },
+              "cases_with_cutoff": 2,
+              "sample_statuses": {
+                "answered": 36
+              },
+              "reference_types": {
+                "number": 10,
+                "list": 4,
+                "table": 1,
+                "string": 1
+              }
+            },
+            "source_plan": {
+              "cases": 1,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 1
+              },
+              "overlapping_case_error_evidence": {},
+              "cases_with_cutoff": 0,
+              "sample_statuses": {},
+              "reference_types": {
+                "string": 1
+              }
+            }
+          },
+          "reference_types": {
+            "number": 10,
+            "list": 4,
+            "table": 1,
+            "string": 2
+          },
+          "sample_terminal_statuses": {
+            "answered": 36
+          },
+          "terminal_finish_reasons": {
+            "stop": 36
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "no_saved_error_cause": 15,
+            "parse_failure": 1,
+            "mixed_evidenced_failure_families": 1
+          },
+          "overlapping_case_error_evidence": {
+            "parse_failure": 2,
+            "unclassified_saved_error": 1
+          },
+          "cases_with_any_cutoff": 2,
+          "cutoff_attempts": 4,
+          "saved_attempts": 41,
+          "wrong_final_type_comparison": {
+            "same_type": 15,
+            "different_type": 2
+          },
+          "wrong_initial_plan_observations": {
+            "initial_parsed_plans_differ": 7,
+            "cases_with_any_repair_error": 2,
+            "cases_with_all_attempt0_stopped": 14,
+            "all_initial_parsed_plans_equal": 9,
+            "no_model_samples_direct_route": 1
+          },
+          "no_agreement": {},
+          "contradicted_intent_fields_occurrences": {},
+          "certificate_decision_reason_occurrences": {
+            "('present', 'recorded_field_overrides_absence_claim')": 1
+          },
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {
+            "58e9329bfb4b6972544c396bc32e361931b15c19aed0366628067c9fdde1e6ce": 1
+          }
+        },
+        "abstain": {
+          "n": 35,
+          "routes": {
+            "all_failed": 26,
+            "no_agreement": 9
+          },
+          "by_terminal_route": {
+            "all_failed": {
+              "cases": 26,
+              "exclusive_saved_trace_taxonomy": {
+                "intent_validation": 1,
+                "mixed_evidenced_failure_families": 9,
+                "parse_failure": 1,
+                "model_unsupported_without_saved_validation_error": 3,
+                "availability_UA_rejected_without_original_absence_proof": 1,
+                "scope_validation": 2,
+                "literal_identity_resolution": 5,
+                "unclassified_saved_error": 1,
+                "cutoff_only_no_parsed_plan": 1,
+                "attribute_absence_not_certified": 2
+              },
+              "overlapping_case_error_evidence": {
+                "intent_validation": 4,
+                "parse_failure": 8,
+                "unclassified_saved_error": 7,
+                "attribute_absence_not_certified": 3,
+                "literal_identity_resolution": 8,
+                "availability_UA_rejected_without_original_absence_proof": 1,
+                "scope_validation": 2,
+                "unit_or_conversion_contract": 1
+              },
+              "cases_with_cutoff": 8,
+              "sample_statuses": {
+                "intent_conflict": 2,
+                "failed": 12,
+                "unsupported": 38
+              },
+              "reference_types": {
+                "percent": 4,
+                "unanswerable": 12,
+                "number": 9,
+                "list": 1
+              }
+            },
+            "no_agreement": {
+              "cases": 9,
+              "exclusive_saved_trace_taxonomy": {
+                "mixed_evidenced_failure_families": 3,
+                "parse_failure": 4,
+                "schema_or_tool_contract_validation": 1,
+                "no_saved_error_cause": 1
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 7,
+                "availability_UA_rejected_without_original_absence_proof": 1,
+                "unit_or_conversion_contract": 1,
+                "scope_validation": 1,
+                "schema_or_tool_contract_validation": 2,
+                "unclassified_saved_error": 1
+              },
+              "cases_with_cutoff": 7,
+              "sample_statuses": {
+                "answered": 16,
+                "failed": 11
+              },
+              "reference_types": {
+                "string": 1,
+                "number": 7,
+                "percent": 1
+              }
+            }
+          },
+          "reference_types": {
+            "percent": 5,
+            "unanswerable": 12,
+            "string": 1,
+            "number": 16,
+            "list": 1
+          },
+          "sample_terminal_statuses": {
+            "intent_conflict": 2,
+            "failed": 23,
+            "unsupported": 38,
+            "answered": 16
+          },
+          "terminal_finish_reasons": {
+            "stop": 62,
+            "length": 17
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "intent_validation": 1,
+            "mixed_evidenced_failure_families": 12,
+            "parse_failure": 5,
+            "model_unsupported_without_saved_validation_error": 3,
+            "availability_UA_rejected_without_original_absence_proof": 1,
+            "scope_validation": 2,
+            "literal_identity_resolution": 5,
+            "unclassified_saved_error": 1,
+            "cutoff_only_no_parsed_plan": 1,
+            "attribute_absence_not_certified": 2,
+            "schema_or_tool_contract_validation": 1,
+            "no_saved_error_cause": 1
+          },
+          "overlapping_case_error_evidence": {
+            "intent_validation": 4,
+            "parse_failure": 15,
+            "unclassified_saved_error": 8,
+            "availability_UA_rejected_without_original_absence_proof": 2,
+            "attribute_absence_not_certified": 3,
+            "unit_or_conversion_contract": 2,
+            "scope_validation": 3,
+            "literal_identity_resolution": 8,
+            "schema_or_tool_contract_validation": 2
+          },
+          "cases_with_any_cutoff": 15,
+          "cutoff_attempts": 46,
+          "saved_attempts": 165,
+          "wrong_final_type_comparison": {},
+          "wrong_initial_plan_observations": {},
+          "no_agreement": {
+            "cases": 9,
+            "accepted_answers": 16,
+            "correct_saved_answers": 7,
+            "cases_with_correct_saved_answer": 7,
+            "cases_without_correct_saved_answer": 2
+          },
+          "contradicted_intent_fields_occurrences": {
+            "period": 8,
+            "ordered_clauses": 3,
+            "output": 1
+          },
+          "certificate_decision_reason_occurrences": {
+            "('unknown', 'raw_order_date_may_include_clock_values')": 1,
+            "('unknown', 'opaque_or_free_text_columns')": 19,
+            "('unknown', 'documented_fact_or_mixed_content')": 4,
+            "('present', 'recorded_field_overrides_absence_claim')": 1
+          },
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {
+            "325866f3c120b8e1e0d247f2f414b7fd675db9e4e2612b7da68453c133e4c0ea": 1,
+            "7defb34b3c639d58c00ac4d93b367fc73ff4b863e8e9ff5dd587bcc6e75c1360": 4,
+            "4999b911cc1ea35d46994dc97b93bebdfb1cdb56e120066dd5d0f5133d136b7a": 3,
+            "c7ae0eed97d831f471c1dfa88197b9101dea856bd62b1eaae45664f9b267be5e": 2,
+            "daba7e1561d6187c6eed04d47dde273a01d591c250f14a266e25b9897891cc6c": 1,
+            "7da183c6c651deb645eff228d6909aeb06a1558a885963ebb6f9db32ddd8c3c4": 2,
+            "936e7a5de9c6ab84f8be83ab36ebc5df8afe4c70dd5800b250a0957a1c2e28d2": 2,
+            "6ac054b51b34c018ac0cadeb0a93373e659f3c364d0b7b8375bda9bf7620865c": 2,
+            "3ffc435640b0a78e34c7e53149bc0a764e847edc2a8128e514fee1f2d4db48b7": 1
+          }
+        }
+      }
+    },
+    "V62": {
+      "score": {
+        "n": 1000,
+        "correct": 938,
+        "wrong": 18,
+        "abstain": 44,
+        "PA": 0.92
+      },
+      "all_routes": {
+        "source_verified": 18,
+        "agree": 892,
+        "all_failed": 29,
+        "source_plan": 46,
+        "no_agreement": 15
+      },
+      "failed": {
+        "wrong": {
+          "n": 18,
+          "routes": {
+            "agree": 17,
+            "source_plan": 1
+          },
+          "by_terminal_route": {
+            "agree": {
+              "cases": 17,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 14,
+                "parse_failure": 1,
+                "mixed_evidenced_failure_families": 1,
+                "unit_or_conversion_contract": 1
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 1,
+                "schema_or_tool_contract_validation": 1,
+                "scope_validation": 1,
+                "unit_or_conversion_contract": 1
+              },
+              "cases_with_cutoff": 1,
+              "sample_statuses": {
+                "answered": 37
+              },
+              "reference_types": {
+                "number": 10,
+                "list": 3,
+                "string": 3,
+                "table": 1
+              }
+            },
+            "source_plan": {
+              "cases": 1,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 1
+              },
+              "overlapping_case_error_evidence": {},
+              "cases_with_cutoff": 0,
+              "sample_statuses": {},
+              "reference_types": {
+                "string": 1
+              }
+            }
+          },
+          "reference_types": {
+            "number": 10,
+            "list": 3,
+            "string": 4,
+            "table": 1
+          },
+          "sample_terminal_statuses": {
+            "answered": 37
+          },
+          "terminal_finish_reasons": {
+            "stop": 37
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "no_saved_error_cause": 15,
+            "parse_failure": 1,
+            "mixed_evidenced_failure_families": 1,
+            "unit_or_conversion_contract": 1
+          },
+          "overlapping_case_error_evidence": {
+            "parse_failure": 1,
+            "schema_or_tool_contract_validation": 1,
+            "scope_validation": 1,
+            "unit_or_conversion_contract": 1
+          },
+          "cases_with_any_cutoff": 1,
+          "cutoff_attempts": 1,
+          "saved_attempts": 42,
+          "wrong_final_type_comparison": {
+            "same_type": 17,
+            "different_type": 1
+          },
+          "wrong_initial_plan_observations": {
+            "all_initial_parsed_plans_equal": 10,
+            "cases_with_any_repair_error": 3,
+            "cases_with_all_attempt0_stopped": 16,
+            "initial_parsed_plans_differ": 7,
+            "no_model_samples_direct_route": 1
+          },
+          "no_agreement": {},
+          "contradicted_intent_fields_occurrences": {},
+          "certificate_decision_reason_occurrences": {},
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {}
+        },
+        "abstain": {
+          "n": 44,
+          "routes": {
+            "all_failed": 29,
+            "no_agreement": 15
+          },
+          "by_terminal_route": {
+            "all_failed": {
+              "cases": 29,
+              "exclusive_saved_trace_taxonomy": {
+                "mixed_evidenced_failure_families": 7,
+                "unclassified_saved_error": 1,
+                "model_unsupported_without_saved_validation_error": 3,
+                "required_attribute_dependency": 3,
+                "availability_UA_rejected_without_original_absence_proof": 2,
+                "cutoff_only_no_parsed_plan": 2,
+                "scope_validation": 2,
+                "literal_identity_resolution": 5,
+                "intent_validation": 1,
+                "attribute_absence_not_certified": 3
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 7,
+                "intent_validation": 4,
+                "unclassified_saved_error": 5,
+                "required_attribute_dependency": 4,
+                "literal_identity_resolution": 8,
+                "availability_UA_rejected_without_original_absence_proof": 2,
+                "scope_validation": 2,
+                "attribute_absence_not_certified": 3
+              },
+              "cases_with_cutoff": 7,
+              "sample_statuses": {
+                "intent_conflict": 5,
+                "failed": 11,
+                "unsupported": 42
+              },
+              "reference_types": {
+                "number": 12,
+                "percent": 4,
+                "unanswerable": 12,
+                "list": 1
+              }
+            },
+            "no_agreement": {
+              "cases": 15,
+              "exclusive_saved_trace_taxonomy": {
+                "schema_or_tool_contract_validation": 1,
+                "mixed_evidenced_failure_families": 8,
+                "no_saved_error_cause": 2,
+                "parse_failure": 4
+              },
+              "overlapping_case_error_evidence": {
+                "schema_or_tool_contract_validation": 4,
+                "parse_failure": 10,
+                "unit_or_conversion_contract": 3,
+                "scope_validation": 4,
+                "literal_identity_resolution": 1,
+                "unclassified_saved_error": 3,
+                "intent_validation": 2
+              },
+              "cases_with_cutoff": 10,
+              "sample_statuses": {
+                "failed": 14,
+                "answered": 23,
+                "unsupported": 4,
+                "scope_conflict": 3,
+                "intent_conflict": 1
+              },
+              "reference_types": {
+                "number": 13,
+                "percent": 1,
+                "unanswerable": 1
+              }
+            }
+          },
+          "reference_types": {
+            "number": 25,
+            "percent": 5,
+            "unanswerable": 13,
+            "list": 1
+          },
+          "sample_terminal_statuses": {
+            "intent_conflict": 6,
+            "failed": 25,
+            "unsupported": 46,
+            "answered": 23,
+            "scope_conflict": 3
+          },
+          "terminal_finish_reasons": {
+            "stop": 84,
+            "length": 19
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "mixed_evidenced_failure_families": 15,
+            "unclassified_saved_error": 1,
+            "model_unsupported_without_saved_validation_error": 3,
+            "schema_or_tool_contract_validation": 1,
+            "required_attribute_dependency": 3,
+            "availability_UA_rejected_without_original_absence_proof": 2,
+            "cutoff_only_no_parsed_plan": 2,
+            "scope_validation": 2,
+            "no_saved_error_cause": 2,
+            "literal_identity_resolution": 5,
+            "intent_validation": 1,
+            "parse_failure": 4,
+            "attribute_absence_not_certified": 3
+          },
+          "overlapping_case_error_evidence": {
+            "parse_failure": 17,
+            "intent_validation": 6,
+            "unclassified_saved_error": 8,
+            "schema_or_tool_contract_validation": 4,
+            "required_attribute_dependency": 4,
+            "unit_or_conversion_contract": 3,
+            "scope_validation": 6,
+            "literal_identity_resolution": 9,
+            "availability_UA_rejected_without_original_absence_proof": 2,
+            "attribute_absence_not_certified": 3
+          },
+          "cases_with_any_cutoff": 17,
+          "cutoff_attempts": 57,
+          "saved_attempts": 227,
+          "wrong_final_type_comparison": {},
+          "wrong_initial_plan_observations": {},
+          "no_agreement": {
+            "cases": 15,
+            "accepted_answers": 23,
+            "correct_saved_answers": 13,
+            "cases_with_correct_saved_answer": 13,
+            "cases_without_correct_saved_answer": 2
+          },
+          "contradicted_intent_fields_occurrences": {
+            "period": 12,
+            "ordered_clauses": 6,
+            "output": 3,
+            "unit": 3
+          },
+          "certificate_decision_reason_occurrences": {
+            "('unknown', 'raw_order_date_may_include_clock_values')": 1,
+            "('unknown', 'opaque_or_free_text_columns')": 17,
+            "('unknown', 'documented_fact_or_mixed_content')": 3,
+            "('unbound', 'reason_request_not_independently_bound')": 4
+          },
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {
+            "7defb34b3c639d58c00ac4d93b367fc73ff4b863e8e9ff5dd587bcc6e75c1360": 5,
+            "325866f3c120b8e1e0d247f2f414b7fd675db9e4e2612b7da68453c133e4c0ea": 1,
+            "c7ae0eed97d831f471c1dfa88197b9101dea856bd62b1eaae45664f9b267be5e": 4,
+            "44e364b13d3558c9bafed50305f622f6c9a7bae85d19ccc004689dbc6dde9d23": 5,
+            "4303e3b1f2fbf57b42b72da319b2c978d9ec6036dd54889440fce67777e45964": 1,
+            "2b7db9b2679496ad0173672f5f57502fbaf39f29c94e64fd525277c34453be04": 3
+          }
+        }
+      }
+    },
+    "V64": {
+      "score": {
+        "n": 1000,
+        "correct": 945,
+        "wrong": 17,
+        "abstain": 38,
+        "PA": 0.928
+      },
+      "all_routes": {
+        "source_verified": 18,
+        "agree": 898,
+        "all_failed": 33,
+        "source_plan": 46,
+        "no_agreement": 5
+      },
+      "failed": {
+        "wrong": {
+          "n": 17,
+          "routes": {
+            "agree": 16,
+            "source_plan": 1
+          },
+          "by_terminal_route": {
+            "agree": {
+              "cases": 16,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 15,
+                "parse_failure": 1
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 1
+              },
+              "cases_with_cutoff": 1,
+              "sample_statuses": {
+                "answered": 33,
+                "failed": 1
+              },
+              "reference_types": {
+                "number": 8,
+                "list": 3,
+                "string": 2,
+                "table": 1,
+                "percent": 2
+              }
+            },
+            "source_plan": {
+              "cases": 1,
+              "exclusive_saved_trace_taxonomy": {
+                "no_saved_error_cause": 1
+              },
+              "overlapping_case_error_evidence": {},
+              "cases_with_cutoff": 0,
+              "sample_statuses": {},
+              "reference_types": {
+                "string": 1
+              }
+            }
+          },
+          "reference_types": {
+            "number": 8,
+            "list": 3,
+            "string": 3,
+            "table": 1,
+            "percent": 2
+          },
+          "sample_terminal_statuses": {
+            "answered": 33,
+            "failed": 1
+          },
+          "terminal_finish_reasons": {
+            "stop": 33,
+            "length": 1
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "no_saved_error_cause": 16,
+            "parse_failure": 1
+          },
+          "overlapping_case_error_evidence": {
+            "parse_failure": 1
+          },
+          "cases_with_any_cutoff": 1,
+          "cutoff_attempts": 4,
+          "saved_attempts": 37,
+          "wrong_final_type_comparison": {
+            "same_type": 16,
+            "different_type": 1
+          },
+          "wrong_initial_plan_observations": {
+            "all_initial_parsed_plans_equal": 10,
+            "cases_with_any_repair_error": 1,
+            "cases_with_all_attempt0_stopped": 15,
+            "initial_parsed_plans_differ": 5,
+            "missing_initial_parsed_plan": 1,
+            "no_model_samples_direct_route": 1
+          },
+          "no_agreement": {},
+          "contradicted_intent_fields_occurrences": {},
+          "certificate_decision_reason_occurrences": {},
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {}
+        },
+        "abstain": {
+          "n": 38,
+          "routes": {
+            "all_failed": 33,
+            "no_agreement": 5
+          },
+          "by_terminal_route": {
+            "all_failed": {
+              "cases": 33,
+              "exclusive_saved_trace_taxonomy": {
+                "intent_validation": 2,
+                "unclassified_saved_error": 1,
+                "model_unsupported_without_saved_validation_error": 2,
+                "schema_or_tool_contract_validation": 1,
+                "mixed_evidenced_failure_families": 8,
+                "availability_UA_rejected_without_original_absence_proof": 2,
+                "cutoff_only_no_parsed_plan": 3,
+                "scope_validation": 2,
+                "literal_identity_resolution": 5,
+                "required_attribute_dependency": 3,
+                "attribute_absence_not_certified": 3,
+                "parse_failure": 1
+              },
+              "overlapping_case_error_evidence": {
+                "intent_validation": 4,
+                "unclassified_saved_error": 5,
+                "schema_or_tool_contract_validation": 2,
+                "required_attribute_dependency": 5,
+                "attribute_absence_not_certified": 5,
+                "parse_failure": 10,
+                "literal_identity_resolution": 8,
+                "availability_UA_rejected_without_original_absence_proof": 2,
+                "unit_or_conversion_contract": 1,
+                "scope_validation": 3
+              },
+              "cases_with_cutoff": 10,
+              "sample_statuses": {
+                "intent_conflict": 5,
+                "failed": 20,
+                "unsupported": 40,
+                "scope_conflict": 1
+              },
+              "reference_types": {
+                "number": 15,
+                "percent": 4,
+                "unanswerable": 13,
+                "list": 1
+              }
+            },
+            "no_agreement": {
+              "cases": 5,
+              "exclusive_saved_trace_taxonomy": {
+                "mixed_evidenced_failure_families": 4,
+                "parse_failure": 1
+              },
+              "overlapping_case_error_evidence": {
+                "parse_failure": 4,
+                "unit_or_conversion_contract": 2,
+                "unclassified_saved_error": 3,
+                "schema_or_tool_contract_validation": 3,
+                "intent_validation": 1,
+                "scope_validation": 1
+              },
+              "cases_with_cutoff": 4,
+              "sample_statuses": {
+                "failed": 6,
+                "answered": 6,
+                "unsupported": 1,
+                "scope_conflict": 2
+              },
+              "reference_types": {
+                "number": 5
+              }
+            }
+          },
+          "reference_types": {
+            "number": 20,
+            "percent": 4,
+            "unanswerable": 13,
+            "list": 1
+          },
+          "sample_terminal_statuses": {
+            "intent_conflict": 5,
+            "failed": 26,
+            "unsupported": 41,
+            "answered": 6,
+            "scope_conflict": 3
+          },
+          "terminal_finish_reasons": {
+            "stop": 64,
+            "length": 17
+          },
+          "exclusive_saved_trace_taxonomy": {
+            "intent_validation": 2,
+            "unclassified_saved_error": 1,
+            "model_unsupported_without_saved_validation_error": 2,
+            "schema_or_tool_contract_validation": 1,
+            "mixed_evidenced_failure_families": 12,
+            "availability_UA_rejected_without_original_absence_proof": 2,
+            "cutoff_only_no_parsed_plan": 3,
+            "scope_validation": 2,
+            "literal_identity_resolution": 5,
+            "required_attribute_dependency": 3,
+            "attribute_absence_not_certified": 3,
+            "parse_failure": 2
+          },
+          "overlapping_case_error_evidence": {
+            "intent_validation": 5,
+            "unclassified_saved_error": 8,
+            "schema_or_tool_contract_validation": 5,
+            "required_attribute_dependency": 5,
+            "attribute_absence_not_certified": 5,
+            "parse_failure": 14,
+            "unit_or_conversion_contract": 3,
+            "literal_identity_resolution": 8,
+            "availability_UA_rejected_without_original_absence_proof": 2,
+            "scope_validation": 4
+          },
+          "cases_with_any_cutoff": 14,
+          "cutoff_attempts": 47,
+          "saved_attempts": 190,
+          "wrong_final_type_comparison": {},
+          "wrong_initial_plan_observations": {},
+          "no_agreement": {
+            "cases": 5,
+            "accepted_answers": 6,
+            "correct_saved_answers": 4,
+            "cases_with_correct_saved_answer": 4,
+            "cases_without_correct_saved_answer": 1
+          },
+          "contradicted_intent_fields_occurrences": {
+            "period": 12,
+            "ordered_clauses": 4,
+            "output": 1,
+            "unit": 2
+          },
+          "certificate_decision_reason_occurrences": {
+            "('unknown', 'raw_order_date_may_include_clock_values')": 1,
+            "('unknown', 'opaque_or_free_text_columns')": 20,
+            "('unknown', 'documented_fact_or_mixed_content')": 4,
+            "('unbound', 'reason_request_not_independently_bound')": 5
+          },
+          "samples_missing_attempt_telemetry": 0,
+          "unclassified_error_hash_occurrences": {
+            "7defb34b3c639d58c00ac4d93b367fc73ff4b863e8e9ff5dd587bcc6e75c1360": 6,
+            "9b6f138ef28d0ce78858fffb6b58637ee6bda8e8aa11d4350af4a3729f9b9567": 1,
+            "c7ae0eed97d831f471c1dfa88197b9101dea856bd62b1eaae45664f9b267be5e": 4,
+            "44e364b13d3558c9bafed50305f622f6c9a7bae85d19ccc004689dbc6dde9d23": 1,
+            "4303e3b1f2fbf57b42b72da319b2c978d9ec6036dd54889440fce67777e45964": 1,
+            "c5f99472599ce8df6b991344913b2a264a2471ef95525150904e0f7151c41666": 1,
+            "325866f3c120b8e1e0d247f2f414b7fd675db9e4e2612b7da68453c133e4c0ea": 2
+          }
+        }
+      }
+    }
+  },
+  "outcome_transitions": {
+    "V45_to_V64": {
+      "correct_to_correct": 940,
+      "wrong_to_abstain": 1,
+      "abstain_to_abstain": 31,
+      "wrong_to_wrong": 13,
+      "correct_to_abstain": 6,
+      "abstain_to_wrong": 2,
+      "wrong_to_correct": 3,
+      "correct_to_wrong": 2,
+      "abstain_to_correct": 2
+    },
+    "V62_to_V64": {
+      "correct_to_correct": 936,
+      "abstain_to_abstain": 37,
+      "wrong_to_wrong": 14,
+      "wrong_to_abstain": 1,
+      "abstain_to_correct": 6,
+      "abstain_to_wrong": 1,
+      "correct_to_wrong": 2,
+      "wrong_to_correct": 3
+    }
+  },
+  "persistent_same_direct_source_plan_wrong_answer": {
+    "cases": 1,
+    "same_case_and_prediction_hash_all_three": true
+  },
+  "input_pins": {
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v45/full-public-v45/records.jsonl": "68157301fd4aeec9eeb808a3830040339fbfd0396dc79acdfbef647d8b7db912",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v45/full-public-v45/submission.jsonl": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v62-public-terminal-tools/outputs/terminal-v1/actual/records.jsonl": "be2f8496baf4651632e4657c4b065785080510bf1ae3cb37c053369794feded5",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v62-public-terminal-tools/outputs/terminal-v1/actual/submission.jsonl": "092347fe51035071c91a17c4980a82a4724d715bab6d94cccbcb0116c45e8e26",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/records.jsonl": "ffce3130a76d24efd89ecbb6da57324e5d1d30acf4a16dd01ac50d2adb29924b",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/submission.jsonl": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e",
+    "/home/pineapple/Desktop/projects/zaic26/scripts/score_public.py": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+    "/home/pineapple/Desktop/projects/zaic26/src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "/home/pineapple/Desktop/projects/zaic26/submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3"
+  },
+  "protected_before_after_unchanged": true,
+  "question_and_message_fields_decoded": 0,
+  "row_question_answer_or_reference_literals_emitted": false,
+  "production_or_grader_changes": 0,
+  "native_model_HF_network_calls": 0,
+  "limits": [
+    "Error-family counters are overlapping observed trace evidence, not raw-source or causal proofs.",
+    "Same-type accepted wrong answers have unresolved semantic/arithmetic/alias causes without question/raw-source review.",
+    "Historical versions use their saved telemetry; absent traces remain unknown.",
+    "Combined source and serving changes prevent source-only causal attribution."
+  ]
+}

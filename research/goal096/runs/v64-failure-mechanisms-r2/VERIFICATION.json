@@ -1,0 +1,42 @@
+{
+  "status": "FROZEN_AGGREGATE_DIAGNOSTIC",
+  "version_metrics": {
+    "V45": {
+      "n": 1000,
+      "correct": 948,
+      "wrong": 17,
+      "abstain": 35,
+      "PA": 0.931
+    },
+    "V62": {
+      "n": 1000,
+      "correct": 938,
+      "wrong": 18,
+      "abstain": 44,
+      "PA": 0.92
+    },
+    "V64": {
+      "n": 1000,
+      "correct": 945,
+      "wrong": 17,
+      "abstain": 38,
+      "PA": 0.928
+    }
+  },
+  "metrics_sha256": "d74bb8df48fd971068b029c4839538271e51a15e8a2a4c29ea8ac3d41a2ba77b",
+  "full_run_recorded_calls": 2140,
+  "full_run_cutoffs": 97,
+  "cutoffs_by_final_score": {
+    "correct": 46,
+    "wrong": 4,
+    "abstain": 47
+  },
+  "failed_records": 55,
+  "no_case_question_answer_or_reference_literals_emitted": true,
+  "original_question_message_fields_decoded": 0,
+  "protected_before_after_unchanged": true,
+  "no_new_raw_source_absence_or_quality_proof": true,
+  "blind_implementation_separate": true,
+  "production_or_grader_edits": 0,
+  "native_model_HF_network_calls": 0
+}
