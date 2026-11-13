@@ -1,0 +1,11 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_PREFIX_DOWNLOAD",
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "completed_cases": 90,
+  "private": true,
+  "revision": "0e6a8addd4f06988b2ebc238ed504a3513722d2b",
+  "files_verified": 5,
+  "all_uploaded_bytes_equal": true,
+  "terminal_complete": false,
+  "observed_utc": "2026-11-13T13:00:29.300333+00:00"
+}

@@ -1,0 +1,67 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "1f55569357914458704d44fc2c1658425db7f8e9",
+  "prefix": "experiments/goal096/2026-11-13/serving-repro-r2-original32-batch-prefix-checkpoint1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/1f55569357914458704d44fc2c1658425db7f8e9/experiments/goal096/2026-11-13/serving-repro-r2-original32-batch-prefix-checkpoint1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/1f55569357914458704d44fc2c1658425db7f8e9",
+  "files": {
+    "native-canary-checkpoint.tar.gz": {
+      "bytes": 46968,
+      "sha256": "e09860c5905fd39c4cb9905fab82dd4b545c667c20af4315c60191025873d764"
+    },
+    "worker.py": {
+      "bytes": 20163,
+      "sha256": "41fd4974324113b399c0f24442f86ea3942696def7b42de09bf8b3ab3139b1fb"
+    },
+    "fixtures.json": {
+      "bytes": 125110,
+      "sha256": "9340d6b7a84ce53eb7ccd267c38f55a7dcc4987cda107931ce95266990c03559"
+    },
+    "request-bank.jsonl": {
+      "bytes": 224113,
+      "sha256": "a85a7735ce5273ae0c08badb6e8e2e826f51db44ff3e524c4702e884a030f7e6"
+    },
+    "BANK_RUNTIME.json": {
+      "bytes": 659,
+      "sha256": "2b255476f3091e40f8035fb7c3f06fe7903b3f06a8791f2b4926b8c4b78e42d1"
+    },
+    "PROTOCOL.md": {
+      "bytes": 10148,
+      "sha256": "61c4fb99095176be6afdceddc49bf0e5d5969cbfc54f44b39e8687ba28190811"
+    },
+    "test_worker.py": {
+      "bytes": 5922,
+      "sha256": "6b7ede4231d01671473092e4255f052053d856ee3f04613f4885fa678e305407"
+    },
+    "VERIFICATION.json": {
+      "bytes": 894,
+      "sha256": "b1a84b159dc3b860a1907c302f7fcf3629a54d795cc4c440f44ce67c4bd4a9e2"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1123,
+      "sha256": "248a71cd3846834d437e21921e08ac5a267f1eefd0d735cfad8363ed7cbfe81d"
+    }
+  },
+  "file_count": 9,
+  "bytes": 435100,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "ORIGINAL32_COMPLETE_BATCH_PREFIX_RUNNING_UNGRADED",
+  "verified_results": {
+    "status": "ORIGINAL32_COMPLETE_BATCH_PREFIX_RUNNING_UNGRADED",
+    "original_actual_poll": 0,
+    "batch_actual_poll": null,
+    "batch_records_at_observation": 8,
+    "batch_pid": 18277,
+    "observed_utc": "2026-11-13T12:41:39.066396+00:00",
+    "accuracy_claimed": false,
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "request_bank_sha256": "a85a7735ce5273ae0c08badb6e8e2e826f51db44ff3e524c4702e884a030f7e6",
+    "quality_or_policy_claim": false
+  },
+  "completed_utc": "2026-11-13T12:42:19.892511+00:00"
+}

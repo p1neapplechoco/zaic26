@@ -1,0 +1,24 @@
+{
+  "pid": 22590,
+  "pgid": 22590,
+  "start_ticks": 1264500,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-v64-public-backup-tools-v1/watch.py",
+    "--identity",
+    "/marimo/goal096-v64-public-backup-tools-v1/IDENTITY.json",
+    "--identity-sha256",
+    "ddde246bc920777ba87f7dbdfcdf7e36ec50097b8d3b6b4ec93d50b553f0dd78",
+    "--core-sha256",
+    "837304345776a88d82bcd42b0962e53f7ae3f3155269d887bf14bd2a8f8fa53e",
+    "--control",
+    "/marimo/goal096-v64-public-v1/checkpoint-control-v1",
+    "--prefix",
+    "experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+    "--interval",
+    "15"
+  ],
+  "identity_sha256": "ddde246bc920777ba87f7dbdfcdf7e36ec50097b8d3b6b4ec93d50b553f0dd78",
+  "started_at": 1794574548.4233387
+}

@@ -1,0 +1,38 @@
+{
+  "DESIGN.md": {
+    "bytes": 7293,
+    "sha256": "255828cd0987cd1f98046ee0a2b6e17a8bdb6334eacab0b309bae7df93c84256"
+  },
+  "FICTIONAL_EXECUTION.json": {
+    "bytes": 4780,
+    "sha256": "d1113ed16ec7c780e837209efacc3d07059df00501ac795a30d7d32b7ac09f2d"
+  },
+  "FICTIONAL_EXECUTION_R2.json": {
+    "bytes": 5354,
+    "sha256": "189cf3c447a3e67abcb1a72850de950d82dc3ce00fd6d275f60110d64240a794"
+  },
+  "OBSERVATIONS.json": {
+    "bytes": 11469,
+    "sha256": "c2a529803922c98f90e7b060059a1e021d5be8c33c24a534f4af3a2e17f45daa"
+  },
+  "OBSERVATIONS_R2.json": {
+    "bytes": 12882,
+    "sha256": "0383d5f335d09e4ac8514ffe4e6a213e8a1e146c83723405b76e711a5d540de4"
+  },
+  "VERIFICATION.json": {
+    "bytes": 2941,
+    "sha256": "83de1563c4b22cd41af9630616c98f4623e02f11f633874f7197dfc1382a7b56"
+  },
+  "existing-controls.txt": {
+    "bytes": 99,
+    "sha256": "0d03c26519fb98f4ccf0e9c91837c2764c4f9ed9e9ccf4344b508ecfdb5d2832"
+  },
+  "fixture_execution.py": {
+    "bytes": 2727,
+    "sha256": "7ee2aa16b98258a1213abab0c49f950c417cb02f8027bd628555ba001cf4bb3f"
+  },
+  "probe.py": {
+    "bytes": 3446,
+    "sha256": "1792d3134a3eb18cdd39f1caa297b04d2fa589215c01d04217de27e385f42a44"
+  }
+}
