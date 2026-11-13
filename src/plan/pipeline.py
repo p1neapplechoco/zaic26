@@ -51,8 +51,13 @@ class PlanConfig:
     allowed_example_businesses: tuple[str, ...] | None = None
     repair_context: bool = False
     repair_source_inspection: bool = False
+    thinking_token_budget: int | None = None
 
     def __post_init__(self):
+        if self.thinking_token_budget is not None and (
+                type(self.thinking_token_budget) is not int or self.thinking_token_budget < 0 or self.thinking is not True
+                or type(self.max_tokens) is not int or self.thinking_token_budget >= self.max_tokens):
+            raise ValueError("thinking_token_budget requires thinking=True and an integer between zero and max_tokens-1")
         for field, choices in (("cutoff_recovery", {"legacy", "short", "larger"}),
                                ("retrieval", {"lexical", "intent"}), ("intent_source", {"deterministic", "model"}),
                                ("tool_docs", {"legacy", "compact"})):
@@ -246,9 +251,15 @@ class PlanPipeline:
                               "context_budget": budget, "cutoff_recovery": cfg.cutoff_recovery})
             rec["attempts"].append(telemetry)
             kwargs = dict(temperature=cfg.temperature, max_tokens=max_tokens, thinking=thinking, seed=seed)
+            if cfg.thinking_token_budget is not None:
+                telemetry["thinking_token_budget"] = cfg.thinking_token_budget if thinking else None
             if response_format is not None:
                 kwargs["response_format"] = response_format
             try:
+                if cfg.thinking_token_budget is not None and thinking:
+                    if cfg.thinking_token_budget >= max_tokens:
+                        raise ValueError("thinking_token_budget must be less than effective max_tokens")
+                    kwargs["thinking_token_budget"] = cfg.thinking_token_budget
                 reply = self.llm.chat(messages, **kwargs)
             except Exception as e:
                 telemetry["call_error"] = f"{type(e).__name__}: {e}"

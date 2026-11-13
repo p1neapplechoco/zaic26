@@ -35,6 +35,7 @@ class LLMClient:
         seed: Optional[int] = None,
         stop: Optional[List[str]] = None,
         response_format: Optional[Dict] = None,
+        thinking_token_budget: Optional[int] = None,
     ) -> Dict:
         extra = {
             "chat_template_kwargs": {"enable_thinking": thinking},
@@ -43,6 +44,11 @@ class LLMClient:
         if thinking:
             # The gemma4 reasoning parser needs the channel delimiters, which are special tokens.
             extra["skip_special_tokens"] = False
+        if thinking_token_budget is not None:
+            if (type(thinking_token_budget) is not int or thinking_token_budget < 0 or thinking is not True
+                    or type(max_tokens) is not int or thinking_token_budget >= max_tokens):
+                raise ValueError("thinking_token_budget requires thinking=True and an integer between zero and max_tokens-1")
+            extra["thinking_token_budget"] = thinking_token_budget
         options = {"response_format": response_format} if response_format is not None else {}
         t0 = time.time()
         resp = self.client.chat.completions.create(
