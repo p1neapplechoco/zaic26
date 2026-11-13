@@ -91,6 +91,9 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     count_proof = _closed_order_count_evidence(question, names, profile or {}, deterministic)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
                **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {}), **(mtd_proof or {}), **(count_proof or {})}
+    workdays = _workday_staff_grouping(question, names, profile or {}, deterministic) if isinstance(question, str) else None
+    if workdays is not None:
+        trusted["grouping"] = workdays
     for field in _decoded_modifier_vetoes(question, names, profile or {}) if isinstance(question, str) else ():
         trusted[field] = unknown_contract()["fields"][field]
     if deterministic["fields"]["output"].get("required_grouping") == "day":
@@ -725,6 +728,67 @@ def _decoded_modifier_vetoes(question, names, profile):
     return vetoes
 
 
+def _workday_staff_grouping(question, names, profile, base):
+    """Prove only the staff association of one explicit per-staff workdays ask."""
+    text = strip_accents(question).lower()
+    count = r"(?:bao nhieu|bnhiu|may|so (?:luong )?|tong (?:cong )?(?:so )?)"
+    heads = list(re.finditer(r"\b(?:" + count + r"\s*ngay (?:lam viec|di lam)|lam (?:viec )?" + count + r"\s*ngay)\b", text))
+    sep = r'''[ \t"'“”‘’`«»]+'''
+    cues = list(re.finditer(r"\bcua" + sep + "tung" + sep + "(?:tho|nhan" + sep + r"vien)\b", text))
+    if not heads or not cues:
+        return None
+    unknown = unknown_contract()["fields"]["grouping"]
+    if len(text) != len(question):
+        return unknown
+    grouping = base["fields"]["grouping"]
+    quotes = list(re.finditer(r'''"[^"\n]*"|“[^”\n]*”|'[^'\n]*'|‘[^’\n]*’|`[^`\n]*`|«[^»\n]*»''', question))
+    independent = grouping["state"] == "known" and all(
+        e["source"] != "question" or all(e["end"] <= span.start() or span.end() <= e["start"] for span in heads + cues)
+        for e in grouping["evidence"])
+    if independent and all(any(q.start() <= span.start() and span.end() <= q.end() for q in quotes) for span in heads + cues):
+        return deepcopy(grouping)
+    if len(heads) != 1 or len(cues) != 1:
+        return unknown
+    head, cue = heads[0], cues[0]
+    quoted = any(q.start() < span.end() and span.start() < q.end() for q in quotes for span in (head, cue))
+    collisions = _modifier_name_spans(question, names, profile, head.start(), cue.end()) \
+        if isinstance(getattr(names, "pairs", None), dict) else None
+    note = re.search(r"(?:^|[?.!;\n])[^?.!;\n]*\b(?:cum|ghi chu|chu thich|tieu de|nhac den|noi den|giai thich|luu y)\b[^?.!;\n]*$", text[:head.start()])
+    # A quoted/source-owned operand or note cannot erase another grouping proof.
+    if independent and (quoted or collisions or note):
+        return deepcopy(grouping)
+    measure = base["fields"]["measure"]
+    if measure["state"] != "known" or measure["value"] != "active_days" or len(measure["evidence"]) != 1 \
+            or (measure["evidence"][0].get("start"), measure["evidence"][0].get("end")) != head.span() \
+            or not re.fullmatch(r"[ \t]+", text[head.end():cue.start()]) or quoted or note \
+            or not re.fullmatch(r"cua[ \t]+tung[ \t]+(?:tho|nhan[ \t]+vien)", cue[0]):
+        return unknown
+    if not isinstance(getattr(names, "pairs", None), dict) or "staff" not in (profile.get("fields") or ()):
+        return unknown
+    sources = _closed_order_sources(names, profile, "active_days", "staff")
+    if not sources:
+        return unknown
+    if collisions is None or collisions:
+        return unknown
+    remaining, original = list(text), list(question)
+    spans = [(head.start(), cue.end())]
+    for field in ("period", "output"):
+        if base["fields"][field]["state"] == "known":
+            spans.extend((e["start"], e["end"]) for e in base["fields"][field]["evidence"] if e["source"] == "question")
+    for start, end in spans:
+        remaining[start:end] = " " * (end - start); original[start:end] = " " * (end - start)
+    if not re.fullmatch(r"\s*(?:(?:cho biet|tinh|dem)\s*)?(?:co\s*)?(?:trong\s*)?[,\s]*(?:la bao nhieu)?\s*[?.!]?\s*", "".join(remaining)):
+        return unknown
+    spellings = {strip_accents(w): w for w in "bao nhiêu bnhiu mấy số lượng tổng cộng ngày làm việc đi của từng thợ nhân viên cho biết tính đếm trong có là".split()}
+    words = re.findall(r"[^\W\d_]+", (question[head.start():cue.end()] + " " + "".join(original)).lower())
+    if any(word not in {strip_accents(word), spellings.get(strip_accents(word))} for word in words):
+        return unknown
+    proof = [{"source": "question", "start": head.start(), "end": cue.end(), "text": question[head.start():cue.end()]}]
+    proof.extend({"source": "semantic", "pointer": f"/source_bindings/{i}", "source_id": s}
+                 for i, binding in sources for s in binding["source_identities"])
+    return {"state": "known", "value": "staff", "evidence": proof}
+
+
 def _question_semantics(question, profile=None, *, names=None):
     """Small explicit language contracts; ambiguity leaves each field unknown.
 
@@ -916,6 +980,9 @@ def _question_semantics(question, profile=None, *, names=None):
             result["fields"]["output"] = root_count
     for field in _decoded_modifier_vetoes(question, names, profile or {}):
         result["fields"][field] = unknown_contract()["fields"][field]
+    workdays = _workday_staff_grouping(question, names, profile or {}, result)
+    if workdays is not None:
+        result["fields"]["grouping"] = workdays
     return result
 
 
