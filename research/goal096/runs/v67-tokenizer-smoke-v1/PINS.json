@@ -1,0 +1,23 @@
+{
+  "files": {
+    "research/goal096/runs/v67-capacity-tools-v1/probe.py": {
+      "bytes": 11885,
+      "sha256": "b1c4647237a0420188024b0dfc2b8317d1c92ee182cb77f493fb39e2ab84707d"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/HANDOFF.md": {
+      "bytes": 3578,
+      "sha256": "f1f62abde81b1c6155ec6631285fcc4c994359295ead02888d27a52adae5b14f"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/VERIFICATION.json": {
+      "bytes": 434,
+      "sha256": "dcbbcc3a1b1dc3851330d25bcb0caf363d95dd9aa4e7df302f961c009e122130"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/smoke.py": {
+      "bytes": 8058,
+      "sha256": "a7c63a2d4e94d95f5d6e9f08378bfb6c249eaa83e6a9668baea9f81fcbb3df4b"
+    }
+  },
+  "new_full_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+  "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "status": "SOURCE_HOLD_NOT_EXECUTED"
+}

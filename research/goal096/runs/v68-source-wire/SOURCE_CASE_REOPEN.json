@@ -1,0 +1,14 @@
+{
+  "all_parent_case_ids_retained": true,
+  "deselected": 1,
+  "new_cases": 12,
+  "new_test_modules": [
+    "tests/test_plan_source_wire.py"
+  ],
+  "parent_cases": 4485,
+  "parent_source_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "selected_cases": 4497,
+  "source_files": 60,
+  "unchanged_other_source_files": 59,
+  "unchanged_parent_test_files": 143
+}

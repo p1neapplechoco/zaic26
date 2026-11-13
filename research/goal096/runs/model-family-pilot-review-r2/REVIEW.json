@@ -1,0 +1,48 @@
+{
+  "actual_binding_created": false,
+  "actual_data_or_labels_opened": false,
+  "actual_native_process_or_API_validated": false,
+  "blockers": [],
+  "fictional_checks": {
+    "errors": 0,
+    "failures": 0,
+    "independent": 3,
+    "owner": 24,
+    "total": 45,
+    "unchanged_parent": 18
+  },
+  "held": {
+    "config.json": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a",
+    "controller.py": "7af9e9f45dbf852f63d23f5662a32477e43f2859e0ef7bf70cb29089391e5046",
+    "driver.py": "10cc04d9d8b67afb695d3ab51f98aa817fa2427dd9b395b52a15d74d39f32079",
+    "json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "parent_driver.py": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c",
+    "runner_readiness.py": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366",
+    "test_driver.py": "06b675c1bb932b382f9135402eb96a2a0d5644d4b017b4bed05e9001a99c9ae8",
+    "train_guard.py": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+  },
+  "independent_controls": [
+    "unprotected checkpoint asset refuses real main before production setup",
+    "Qwen vision/MTP omission refuses full eligibility",
+    "boolean preflight exit cannot admit inference"
+  ],
+  "limits": [
+    "Root must review each actual binding/service and observe owned controller+child actual integer exits.",
+    "Both full160 families plus durable checkpoint must close before selected-only labels.",
+    "Source/mock PASS establishes no accuracy, runtime fit, throughput or model-family quality gain."
+  ],
+  "model_or_weight_accessed": false,
+  "network_calls": 0,
+  "production_edits": false,
+  "reviewed_boundaries": [
+    "same27 dependencies and live161raw/120prepared old cache proof; no new preparation claim",
+    "strict fixed model roots/aliases/revisions, full7/13 named asset hashes and <=15B total checkpoint proof",
+    "fresh Qwen exact approved provenance layout protected and joined to actual run identity before generation; Gemma extras refused",
+    "unchanged actual PID/birth/argv/model-card/runtime functions; only three family globals rebound",
+    "shared source/cohort/config/raw/prepared maps frozen; family runtime intentionally differs and closes unchanged within family",
+    "reference isolated; selected-only strict row-hash header selection; full160 ledger and abstentions retained",
+    "actual-wait controller same-binding successful preflight admission; boolean exit refused",
+    "final protected/process closure sets FAILED before result publication"
+  ],
+  "status": "PASS_SOURCE_AND_FICTIONAL_ONLY"
+}

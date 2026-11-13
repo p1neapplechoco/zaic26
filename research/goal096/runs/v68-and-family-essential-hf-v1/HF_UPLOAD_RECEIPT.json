@@ -1,0 +1,118 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "da40d0f9263572e2db16c01d5d5a7db98a8c0c66",
+  "prefix": "experiments/goal096/2026-11-13/v68-source-and-model-family-ready",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/da40d0f9263572e2db16c01d5d5a7db98a8c0c66/experiments/goal096/2026-11-13/v68-source-and-model-family-ready",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/da40d0f9263572e2db16c01d5d5a7db98a8c0c66",
+  "files": {
+    "V68_SOURCE_PUBLICATION.json": {
+      "bytes": 939,
+      "sha256": "b937534e76650bca228533c5cff97f9105d32fe497ec5067e4d8e07fddce1824"
+    },
+    "V68_SOURCE_REVIEW.json": {
+      "bytes": 1447,
+      "sha256": "78f9f0df4077d7874c286481515fd9005f2f77e65c979c1fd7880e8a723d6c2c"
+    },
+    "V68_PACKET_BUILD.json": {
+      "bytes": 39546,
+      "sha256": "b8719b6bf8b70aba42aeb1c13758d7a6c4f39c93f42918bca58ed1b423bd0a43"
+    },
+    "V68_PACKET_VERIFICATION.json": {
+      "bytes": 1405,
+      "sha256": "31edab52be42085f38afcab2d64419b74236067d1c5c69aa29151a205f21a26c"
+    },
+    "V68_PACKET_HANDOFF.md": {
+      "bytes": 2857,
+      "sha256": "d1baa172b664adff67870946c902f982b780b980977be8239cde1e9e577ccd34"
+    },
+    "V68_PACKET_REVIEW.json": {
+      "bytes": 923,
+      "sha256": "3081f06e1119220bbc9b9eda8a22a18f02a94597a0261047ae11b76295562084"
+    },
+    "FAMILY_PROTOCOL.json": {
+      "bytes": 2789,
+      "sha256": "e0a5af04a7c7a18e8659f3e82a27cfa352941388b7bd6a1ff7d8f1f168c1614c"
+    },
+    "FAMILY_COHORT.json": {
+      "bytes": 42344,
+      "sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9"
+    },
+    "FAMILY_DRIVER_REVIEW.json": {
+      "bytes": 2604,
+      "sha256": "ff91e34aa399e3c2870dca0c6eb89aee5308eb9a2fe0bb4267469807b03b2b07"
+    },
+    "GEMMA_BINDING_REVIEW.json": {
+      "bytes": 922,
+      "sha256": "5437d8034fac8c6dc4cde21201428a1f26400c21a4b7ec160ec325bab478e3b4"
+    },
+    "GEMMA_TERMINAL_HF_RECEIPT.json": {
+      "bytes": 1618,
+      "sha256": "98d181dfaa7001550ea20db532afca0e4d50d93cfa23cde9de17c9a6c726ca0b"
+    },
+    "GEMMA_TERMINAL_ROOT_REOPEN.json": {
+      "bytes": 732,
+      "sha256": "5fbeb6bf95123bebee162620a5db1ce753604623b01ab57e66a6312500dc6f4d"
+    },
+    "QWEN_PREPARATION_REVIEW.json": {
+      "bytes": 799,
+      "sha256": "8e746b2c1fccb86326eccba636eb3ae847ea6a06d1457bf07ce5dc019f802e81"
+    },
+    "QWEN_PARAMETER_LAYOUT_PROOF.json": {
+      "bytes": 3067,
+      "sha256": "a4260379419275bb0e4c8e994d3d2cbfd9314547d76aee1908cfa993f3e06e86"
+    },
+    "GEMMA_PARAMETER_PROOF.json": {
+      "bytes": 636,
+      "sha256": "2864fc7f1209d842614210c12c358cb84de01917e82b14378ed4d27e14c8e4fb"
+    },
+    "V67_TOKENIZER_RESULT.json": {
+      "bytes": 1044,
+      "sha256": "dbdde1f6da92c94f12e0a0c8f8013e4eb1252f61adcadb759e58050cb7939738"
+    },
+    "V68_TOKENIZER_PREVIEW_RESULT.json": {
+      "bytes": 1331,
+      "sha256": "6a7972ce53c0113757dad7b2647e0e5a94ce6d2ba3ddcffefe33d4cb34d2b9ee"
+    },
+    "QWEN_MODEL_MANIFEST.json": {
+      "bytes": 3912,
+      "sha256": "72f420c3f459cb6b170bdec154e793bffb3e9b491a60ac66fae6072d8f393f18"
+    },
+    "QWEN_ASSETS_DOWNLOAD_RESULT.json": {
+      "bytes": 521,
+      "sha256": "0b282fad9a5dc67a1bcdb562e645b7cc38ad0b72a48bda5aa4b5c2aa01094c29"
+    },
+    "v68-native-source-capsule.tar.gz": {
+      "bytes": 1184282,
+      "sha256": "952bdf0bb60217b0edf07e867ecca755a866f8956949d5a11855816c86375ca3"
+    },
+    "runner-and-preparation-tools.tar.gz": {
+      "bytes": 32044,
+      "sha256": "122c48b6af987a7bfb889df219e49e214148f5afb5a196d422c49fc81db68535"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 3117,
+      "sha256": "ce8955a0371d6691506209adbf14ad5b23de0d34f78d40850938e5d154f5dc3b"
+    }
+  },
+  "file_count": 22,
+  "bytes": 1328879,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V68_PRE_NATIVE_PREVIEW_PASS_GEMMA160_UNSCORED_QWEN_BI1_STARTUP_FAILED",
+  "verified_results": {
+    "synthetic_wire_attachments": 44,
+    "maximum_added_tokens": 329,
+    "wire_budget": 512,
+    "Gemma_completed": 160,
+    "Qwen_completed": 0,
+    "Qwen_first_startup_returncode": 1,
+    "reference_files_opened": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T20:21:53.675208+00:00"
+}

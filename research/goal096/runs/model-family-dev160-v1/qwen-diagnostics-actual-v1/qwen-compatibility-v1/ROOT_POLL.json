@@ -1,0 +1,8 @@
+{
+  "status": "ACTUAL_OWNED_FICTIONAL_CANARY_EXIT_FAILED",
+  "pid": 34674,
+  "start_ticks": 3976415,
+  "returncode": 1,
+  "root_launch_sha256": "c88537bd661383a3a36bd160c150d4a1fb171e287c62b8605632c6bf03b3864f",
+  "observed_utc": "2026-11-13T20:38:30.200022+00:00"
+}

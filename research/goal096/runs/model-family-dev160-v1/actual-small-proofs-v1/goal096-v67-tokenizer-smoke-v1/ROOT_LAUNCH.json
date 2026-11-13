@@ -1,0 +1,31 @@
+{
+  "pid": 62563,
+  "pgid": 62563,
+  "start_ticks": 3589870,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-v67-tokenizer-smoke-v1/smoke.py",
+    "--capacity-helper",
+    "/marimo/goal096-v67-capacity-control-v1/probe.py",
+    "--source-root",
+    "/marimo/goal096-v67-native-full-gate-v1/candidate",
+    "--source-map",
+    "/marimo/goal096-v67-native-full-gate-v1/SOURCE_FREEZE.json",
+    "--new-full",
+    "/marimo/goal096-v67-native-full-gate-v1/out/FULL_GATE.json",
+    "--new-full-sha256",
+    "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+    "--dependencies",
+    "/marimo/goal096-v66-preparation-control-v1/proofs/PREPARATION_DEPENDENCIES.json",
+    "--public-preparation",
+    "/marimo/goal096-v66-public14-cold-v1/PREPARATION.json",
+    "--train-preparation",
+    "/marimo/goal096-v66-train30-cold-v1/PREPARATION.json",
+    "--out",
+    "/marimo/goal096-v67-tokenizer-smoke-v1/RESULT.json"
+  ],
+  "smoke_sha256": "356b0eebda50252b4152310877dc160e94c204fc2793023c156a55298ce3f7bf",
+  "started_utc": "2026-11-13T19:23:22.125431+00:00"
+}

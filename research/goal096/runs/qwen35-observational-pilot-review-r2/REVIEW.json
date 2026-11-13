@@ -1,0 +1,34 @@
+{
+  "actual_proc_or_native_calls": 0,
+  "actual_question_or_reference_reads": 0,
+  "blockers": [],
+  "comparison_scope": "joint model and serving policy observational; no pure model attribution",
+  "controller_sha256": "7af9e9f45dbf852f63d23f5662a32477e43f2859e0ef7bf70cb29089391e5046",
+  "driver_sha256": "a014d485df93b81c1d7e8ba70bfcd01fdea2827787aa9349e8c592b5e66e609d",
+  "independent_controls": 3,
+  "independent_negatives": [
+    "original guard refusal precedes environment read",
+    "worker environment cannot substitute serving PID environment",
+    "old Gemma native root cannot activate new scope"
+  ],
+  "limits": [
+    "Metadata/mock review only; actual new binding, process/API behavior and full160 closure remain root gates.",
+    "Original family controls execute reviewed parent10cc, not a native validation of this new main."
+  ],
+  "model_calls": 0,
+  "new_binding_only": "qwen35/isolate root/observational scope/actual BI0+sampler0 environment",
+  "new_owner_controls": 7,
+  "original_family_controls": 24,
+  "original_runtime_guard_remains_authoritative": true,
+  "production_edits": false,
+  "receipt_note": "Fresh peer owner XML was moved immediately from author directory to this review directory; source files unchanged.",
+  "reviewed_runtime_points": [
+    "initial service identity then actual PID environ",
+    "each original runtime observation plus whitelist map",
+    "final service process then actual environment equality; failure status before result publication"
+  ],
+  "status": "PASS_SOURCE_AND_FICTIONAL_ONLY",
+  "test_sha256": "0c9c09dc005f3fcd0f5bc244821b45c8eb5347b01468fc5f02fc3db7fca29ce6",
+  "total_passed": 34,
+  "unchanged_helpers_parent_config": true
+}

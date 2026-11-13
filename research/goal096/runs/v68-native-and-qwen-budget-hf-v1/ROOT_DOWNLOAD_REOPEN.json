@@ -1,0 +1,72 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_CHECKPOINT_DOWNLOAD",
+  "revision": "9a896cd8b9c9a445c640596e0b1f4d45b8a7a9e0",
+  "file_count": 16,
+  "files": {
+    "V68_NATIVE_PROOF.tar.gz": {
+      "bytes": 287488,
+      "sha256": "f2c56eeeca3fdc7aaa58b789cfdb2acb0902c38a2ab3d6546e0f48633bcc0bba"
+    },
+    "V68_ROOT_REOPEN.json": {
+      "bytes": 526,
+      "sha256": "492e4e93fad2d9f98ed9b72c54f5e00ef934bd5a77126777d7dc37cca53ae4f0"
+    },
+    "V68_FULL_GATE.json": {
+      "bytes": 2359,
+      "sha256": "a0cfd947168d396447ee7efe8d784ed20422f349e8fe7119b4915454b26641e4"
+    },
+    "V68_PYTEST_RESULT.json": {
+      "bytes": 677,
+      "sha256": "a63c5d05d6d9ef92d901be08144a0110d5d9eaf40783ad39f1d3b585cedadc25"
+    },
+    "V68_ROOT_POLL.json": {
+      "bytes": 121,
+      "sha256": "314ea367b9e7712f8a945691a2add1336d1fd1ba9dd5a2dbc1d6dfc7db5af8a2"
+    },
+    "QWEN_FICTIONAL_DIAGNOSTIC_PROOF.tar.gz": {
+      "bytes": 59776,
+      "sha256": "3230f9e30cef576547950eac1af3e78aaee41feaab6a10cc4eee7ece1a4133c5"
+    },
+    "QWEN_DIAGNOSTIC_ROOT_MIRROR.json": {
+      "bytes": 3509,
+      "sha256": "ee846985a4fe2d3f43b3590c98a69390b2e87698a0efc55bfed25b51be7844f8"
+    },
+    "QWEN_UNBUDGETED_RESULT.json": {
+      "bytes": 920,
+      "sha256": "612a10dbe9a090d4d0f853d3a70275c21384ea8b57ae493ec9eaff02a8526b09"
+    },
+    "QWEN_BUDGET2048_RESULT.json": {
+      "bytes": 1099,
+      "sha256": "be9c89c1d804dd3cebe6a63224f576b29c8f4cadc0f9c7f42d65d17a8392184f"
+    },
+    "QWEN_FAILED_CANARY_COUNT_CORRECTION.json": {
+      "bytes": 755,
+      "sha256": "29363876a726f1addef83db097884c4650ccd479403683e7258cd5683fd669dd"
+    },
+    "QWEN_BI1_START_FAILURE.json": {
+      "bytes": 294,
+      "sha256": "a71b039cf4af8ff48e4aeaeaa8546be321ffa19f6443bba5c46dd60726f276b5"
+    },
+    "QWEN_BI0_READY.json": {
+      "bytes": 1435,
+      "sha256": "f4a79ee9502772e365e8f579ce24920057a1d60a4dbd41a6c0e03fa4ff9c0075"
+    },
+    "QWEN_OBSERVATIONAL_PROTOCOL_UNEXECUTED.json": {
+      "bytes": 3942,
+      "sha256": "77c6c1ab38e318de617eb4ac3798c100abf1c3fcc8fba418ec758ced0820f243"
+    },
+    "QWEN_BI0_RUNNER_REVIEW.json": {
+      "bytes": 1701,
+      "sha256": "ec4a3c471398a2f7edc04d558274a12625be46bc3a99355a6448faee3d5e996e"
+    },
+    "QWEN_BI0_RUNNER_PINS.json": {
+      "bytes": 2083,
+      "sha256": "f8523fb24b04e651751261b40462dc5821186f16dd934aa6fa39a2499c427600"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 2238,
+      "sha256": "7b52ae301d2e45c7378a0c08a567147a98ce92be92dbd9e94ef3bf85e7d9a0ae"
+    }
+  },
+  "reference_files_opened": 0
+}

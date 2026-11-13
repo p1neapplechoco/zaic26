@@ -1,0 +1,18 @@
+{
+  "base_sha256": "570366e986c7ba293c02df6ca90d24d4b560bd23e985252fc2d34bd9db7deba1",
+  "commit_push_pending_root_fresh_native_status": false,
+  "existing_V67_fields_retained": true,
+  "existing_keys_preserved_except": [
+    "status",
+    "updated_utc",
+    "V67_metadata_fix.status"
+  ],
+  "new_top_level_keys": [
+    "V68_source_wire",
+    "model_family_DEV160",
+    "hf_V68_and_family_essentials"
+  ],
+  "result_sha256": "4b579f7f1aef82202ef9fab698e6326a5de4253722a08be75731797b7aa80727",
+  "root_fresh_status_and_commit_authorization_utc": "2026-11-13T20:40:00+00:00",
+  "selected_and_full_TRAIN_records_unchanged": true
+}

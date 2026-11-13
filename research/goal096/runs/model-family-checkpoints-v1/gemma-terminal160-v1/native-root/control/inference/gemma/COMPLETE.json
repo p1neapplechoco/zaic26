@@ -1,0 +1,7 @@
+{
+  "status": "ACTUAL_FAMILY_CHILD_EXIT_ZERO",
+  "family": "gemma",
+  "mode": "inference",
+  "result_sha256": "e121046bb03a41594a3f1e5cc31b4746b07c40c0d41ab6b68d3f817be78f59c6",
+  "finished_utc": "2026-11-13T20:15:34.545255+00:00"
+}

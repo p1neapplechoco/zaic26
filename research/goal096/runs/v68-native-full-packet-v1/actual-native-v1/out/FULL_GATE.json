@@ -1,0 +1,52 @@
+{
+  "status": "PASS_NATIVE_FULL_CPU_GATE",
+  "candidate_name": "V68-compact-source-observation-wire",
+  "source_freeze_sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+  "returncode": 0,
+  "native_duckdb_version": "1.5.4",
+  "selected_cases": 4497,
+  "passed": 4484,
+  "skipped": 13,
+  "failures": 0,
+  "errors": 0,
+  "deselected": 1,
+  "source_before_after_unchanged": true,
+  "original_4010_case_ids_preserved": true,
+  "exact_13_skip_ids_and_reasons_preserved": true,
+  "new_skips_or_assertion_edits": 0,
+  "evidence": {
+    "launch.json": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/launch.json",
+      "sha256": "89db9105b606c0760cc1186c2da0f8a1bd7590e09a4fbdfd239f7bae3535157f"
+    },
+    "result.json": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/result.json",
+      "sha256": "a63c5d05d6d9ef92d901be08144a0110d5d9eaf40783ad39f1d3b585cedadc25"
+    },
+    "full.log": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/full.log",
+      "sha256": "9dc202ac73af266eecbfcff98db81f300d4252dce563b9aae075e91969857302"
+    },
+    "full.xml": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/full.xml",
+      "sha256": "e22a93e61d42aae11f56ec9fc27e39530433e58b7c587300445cdd84ae548bdd"
+    },
+    "SOURCE_BEFORE.json": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/SOURCE_BEFORE.json",
+      "sha256": "32c350d6352fd57ffdddcb78653f0c78ce9772b161e4e758dc5d1077018b0c0b"
+    },
+    "SOURCE_AFTER.json": {
+      "path": "/marimo/goal096-v68-native-full-gate-v1/out/SOURCE_AFTER.json",
+      "sha256": "32c350d6352fd57ffdddcb78653f0c78ce9772b161e4e758dc5d1077018b0c0b"
+    }
+  },
+  "candidate_commit": "c86e7f798f9efa9908b4ff3621127f2a521d67de",
+  "capsule_inventory_sha256": "e61b3b2a2aab6a0e76769879b8d12defa0a0ff3ae4a9b8efdefd3b88682ca7ee",
+  "original_tests_and_support_unchanged": true,
+  "baseline_cases_sha256": "5bf584f34cfa08acc2c598a33929d3e85a165e336a4acd4b60ba0e7bc9a97f3d",
+  "worker_sha256": "ef3e9c63115c2d7dd163b849629567622076119c22ef33bc0ec6e6438ed91e81",
+  "exact_candidate_case_ids_preserved": true,
+  "expected_cases_sha256": "81acce025bebb1de41fb2d3a0adbd256f080b30404c99be9a59eecddad983d69",
+  "test_fixture_restore_sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78",
+  "test_fixtures_before_after_unchanged": true
+}

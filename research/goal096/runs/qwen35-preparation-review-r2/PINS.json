@@ -1,0 +1,8 @@
+{
+  "research/goal096/runs/qwen35-preparation-review-r2/GREEN.xml": "837323db34594e82ae3cd39450a705c6aa62f1ab7fd5820efac5760941dd982c",
+  "research/goal096/runs/qwen35-preparation-review-r2/REVIEW.json": "8e746b2c1fccb86326eccba636eb3ae847ea6a06d1457bf07ce5dc019f802e81",
+  "research/goal096/runs/qwen35-preparation-review-r2/test_independent.py": "2961249a555d7a915105241f80b2ccc4e8e1a73c08a32f07547552392f1325d3",
+  "research/goal096/runs/qwen35-preparation-tools-v1/ASSETS.json": "bb1a49207b4e7b65bcad9fc3ef13a1ff1fd780d57b7770115ae8b3e49cfddb55",
+  "research/goal096/runs/qwen35-preparation-tools-v1/test_worker.py": "e58dce133491380c8fa32ea3a8b5b6fbf6d74979442ac85887103587d88de838",
+  "research/goal096/runs/qwen35-preparation-tools-v1/worker.py": "575e566dd0d1c75a976b5c96b7fdff86f31212a124778fb3fdc2a57c24a96ca4"
+}

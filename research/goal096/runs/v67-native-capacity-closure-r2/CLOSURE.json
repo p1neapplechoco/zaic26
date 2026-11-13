@@ -1,0 +1,89 @@
+{
+  "status": "PASS_INDEPENDENT_STORED_NATIVE_AND_DIAGNOSTIC_CAPACITY_CLOSURE",
+  "native": {
+    "members": 19,
+    "full_gate_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+    "selected": 4485,
+    "passed": 4472,
+    "skipped": 13,
+    "deselected": 1,
+    "failures": 0,
+    "errors": 0,
+    "child": {
+      "pid": 353,
+      "birth": 3328414,
+      "returncode": 0
+    },
+    "owned_outer": {
+      "pid": 352,
+      "birth": 3328388,
+      "returncode": 0
+    },
+    "finished_utc": "2026-11-13T18:52:27.383806+00:00",
+    "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+    "source_and14fixtures_before_after_equal": true,
+    "all6_evidence_hashes_exact": true,
+    "all_case_ids_and_original_skip_reasons_exact": true,
+    "private_native_revision": "84069d316334e01f128ab7c89b73f7bbbb6f72ce",
+    "seven_private_file_receipt_pins_reopened": true
+  },
+  "capacity": {
+    "members": 6,
+    "result_sha256": "08a7e783aef4e7eabe0823e14af961d70a808ae4674ae23a9ba835af67cee7ab",
+    "owned_process": {
+      "pid": 54896,
+      "birth": 3460617,
+      "returncode": 0
+    },
+    "datasets": {
+      "public": {
+        "businesses": 14,
+        "valid_partial_diagnostic_payloads": 14,
+        "actual_repair_attachments": 0,
+        "above_old_semantic_cap": 13,
+        "metadata_bytes_read": 81140152,
+        "metadata_bytes_maximum": 16739000,
+        "source_bytes_read": 7597138,
+        "unsupported_formats": {
+          ".sqlite": 1,
+          ".xlsx": 69
+        },
+        "limitations": {
+          "unsupported_limit": 4
+        }
+      },
+      "train": {
+        "businesses": 30,
+        "valid_partial_diagnostic_payloads": 30,
+        "actual_repair_attachments": 0,
+        "above_old_semantic_cap": 26,
+        "metadata_bytes_read": 211799814,
+        "metadata_bytes_maximum": 22690542,
+        "source_bytes_read": 8058056,
+        "unsupported_formats": {
+          ".sqlite": 1,
+          ".xlsx": 107
+        },
+        "limitations": {
+          "unsupported_limit": 8
+        }
+      }
+    },
+    "total_valid_diagnostic_payloads": 44,
+    "attached_to_actual_repair": 0,
+    "new_preparation_performed": false,
+    "cache_reuse_by_exact27_dependency_proof": true,
+    "old_raw_and_prepared_maps_join_receipts": true,
+    "generation_calls": 0,
+    "tokenizer_RPCs": 0,
+    "SQL_answer_queries": 0,
+    "question_values_decoded": 0,
+    "quality_measured": false
+  },
+  "limits": [
+    "Capacity counts valid partial previews under fictional no-entity questions; actual repair attachment and answer quality are unmeasured.",
+    "Old caches were explicitly reused by unchanged dependencies; this is not a fresh V67 preparation receipt.",
+    "Counter type/bound/population/two-read invariants and receipt-map hashes were checked; raw cache bodies were not reopened locally.",
+    "No native/model/SQL/HF/network call, benchmark question/reference decode or production edit occurred in this review."
+  ]
+}

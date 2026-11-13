@@ -1,0 +1,166 @@
+{
+  "SQL_answer_queries": 0,
+  "cache_reuse_by_exact_dependency_proof": true,
+  "datasets": {
+    "public": {
+      "SQL_answer_queries": 0,
+      "attached_to_actual_repair": 0,
+      "businesses": 14,
+      "cache_maps_before_after_equal": true,
+      "cache_reuse_by_exact_dependency_proof": true,
+      "collection_available": 14,
+      "collection_statuses": {
+        "observed": 14
+      },
+      "counters": {
+        "metadata_bytes_read": {
+          "known": 14,
+          "maximum": 16739000,
+          "total": 81140152
+        },
+        "metadata_files_read": {
+          "known": 14,
+          "maximum": 2,
+          "total": 28
+        },
+        "metadata_read_operations": {
+          "known": 14,
+          "maximum": 4,
+          "total": 56
+        },
+        "records_scanned": {
+          "known": 14,
+          "maximum": 2068,
+          "total": 2870
+        },
+        "source_bytes_read": {
+          "known": 14,
+          "maximum": 3899550,
+          "total": 7597138
+        },
+        "source_files_read": {
+          "known": 14,
+          "maximum": 4,
+          "total": 21
+        },
+        "source_read_operations": {
+          "known": 14,
+          "maximum": 8,
+          "total": 42
+        }
+      },
+      "dependency_count": 27,
+      "generation_calls": 0,
+      "integrity_audit_cache_bytes_hashed": 570034546,
+      "limitations": {
+        "unsupported_limit": 4
+      },
+      "new_preparation_performed": false,
+      "old_preparation_receipt_sha256": "147a2009e22c5e32df5458eb419d1c8a6a3fffafa9d1a880d583ee299feac0b6",
+      "payload_valid": 14,
+      "prepared_map_sha256": "06af2e603a0e1323904716f433956c821b4199f4bd4644c2e0f7116cc8229731",
+      "quality_measured": false,
+      "question_payloads_decoded": 0,
+      "raw_map_sha256": "04bd170105091350361b290ab98e2384251c15976033d2b8c5ef42ab70110cfb",
+      "refusal_reasons": {},
+      "semantic_metadata_above_old_cap": 13,
+      "status": "SOURCE_ONLY_FICTIONAL_CAPACITY_REUSE_AUDIT_COMPLETE",
+      "tokenizer_RPCs": 0,
+      "unsupported_formats": {
+        ".sqlite": 1,
+        ".xlsx": 69
+      },
+      "wall_s": 0.983253
+    },
+    "train": {
+      "SQL_answer_queries": 0,
+      "attached_to_actual_repair": 0,
+      "businesses": 30,
+      "cache_maps_before_after_equal": true,
+      "cache_reuse_by_exact_dependency_proof": true,
+      "collection_available": 30,
+      "collection_statuses": {
+        "observed": 30
+      },
+      "counters": {
+        "metadata_bytes_read": {
+          "known": 30,
+          "maximum": 22690542,
+          "total": 211799814
+        },
+        "metadata_files_read": {
+          "known": 30,
+          "maximum": 2,
+          "total": 60
+        },
+        "metadata_read_operations": {
+          "known": 30,
+          "maximum": 4,
+          "total": 120
+        },
+        "records_scanned": {
+          "known": 30,
+          "maximum": 2113,
+          "total": 6110
+        },
+        "source_bytes_read": {
+          "known": 30,
+          "maximum": 4163100,
+          "total": 8058056
+        },
+        "source_files_read": {
+          "known": 30,
+          "maximum": 4,
+          "total": 39
+        },
+        "source_read_operations": {
+          "known": 30,
+          "maximum": 8,
+          "total": 78
+        }
+      },
+      "dependency_count": 27,
+      "generation_calls": 0,
+      "integrity_audit_cache_bytes_hashed": 1142956366,
+      "limitations": {
+        "unsupported_limit": 8
+      },
+      "new_preparation_performed": false,
+      "old_preparation_receipt_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+      "payload_valid": 30,
+      "prepared_map_sha256": "d2c028aa0323f0afad9e588290abcba449fcade47da4b20eb12dbc2140f2fd0a",
+      "quality_measured": false,
+      "question_payloads_decoded": 0,
+      "raw_map_sha256": "90a01f8a787ceb4623ea65cced9996c586c1d89684627fb849e42f75fefc41a3",
+      "refusal_reasons": {},
+      "semantic_metadata_above_old_cap": 26,
+      "status": "SOURCE_ONLY_FICTIONAL_CAPACITY_REUSE_AUDIT_COMPLETE",
+      "tokenizer_RPCs": 0,
+      "unsupported_formats": {
+        ".sqlite": 1,
+        ".xlsx": 107
+      },
+      "wall_s": 2.010504
+    }
+  },
+  "final_cross_dataset_cache_bytes_hashed": 856495456,
+  "generation_calls": 0,
+  "limits": {
+    "metadata_reads": 34078720,
+    "payload": 2048,
+    "raw_metadata": 262144,
+    "semantic_metadata": 16777216,
+    "source_reads": 16777216
+  },
+  "new_full_gate_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+  "new_preparation_performed": false,
+  "quality_measured": false,
+  "retained_identity_field_counts": {
+    "raw": 2,
+    "semantic": 4
+  },
+  "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "source_commit": "6a84411abf9ae6b0522894c52bc1e0a28f4ae041",
+  "status": "SOURCE_ONLY_V67_CAPACITY_AUDIT_COMPLETE",
+  "tokenizer_RPCs": 0
+}

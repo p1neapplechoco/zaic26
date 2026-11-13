@@ -1,0 +1,8 @@
+{
+  "status": "ACTUAL_OWNED_FICTIONAL_DIAGNOSTIC_EXIT_ZERO",
+  "pid": 52852,
+  "start_ticks": 4000371,
+  "returncode": 0,
+  "root_launch_sha256": "f7086a57606a00147a606ef51afce96cb46f0567d8a14164abd53207b1fd09b3",
+  "observed_utc": "2026-11-13T20:38:30.201319+00:00"
+}

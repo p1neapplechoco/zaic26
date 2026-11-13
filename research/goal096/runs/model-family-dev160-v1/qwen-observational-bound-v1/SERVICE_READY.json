@@ -1,0 +1,51 @@
+{
+  "status": "ROOT_VERIFIED_QWEN_BI0_SERVICE_BEFORE_FICTIONAL_COMPATIBILITY",
+  "pid": 17390,
+  "pgid": 17390,
+  "start_ticks": 3944412,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-m",
+    "vllm.entrypoints.cli.main",
+    "serve",
+    "/marimo/goal096-models/qwen35-c20223623576",
+    "--served-model-name",
+    "qwen35-9b-c2022362",
+    "--revision",
+    "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "--tokenizer-revision",
+    "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "--port",
+    "8000",
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--max-num-seqs",
+    "48",
+    "--enable-prefix-caching",
+    "--reasoning-parser",
+    "qwen3",
+    "--language-model-only",
+    "--dtype",
+    "bfloat16"
+  ],
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "mode": "default_batch_dependent",
+  "batch_invariant_env": "0",
+  "pythonhashseed_env": "",
+  "environment_controls": {
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0"
+  },
+  "model_proof_sha256": "aedef1c23a92674e8975a5d9d6e92e6215fbe4a078a78ee004b3f9440b294eab",
+  "started_utc": "2026-11-13T20:22:27.543357+00:00",
+  "observed_utc": "2026-11-13T20:27:47.567874+00:00",
+  "generation_calls": 0,
+  "actual_serving_environment": {
+    "VLLM_BATCH_INVARIANT": "0",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0"
+  }
+}

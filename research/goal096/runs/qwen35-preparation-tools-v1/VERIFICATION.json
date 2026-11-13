@@ -1,0 +1,62 @@
+{
+  "actual_worker_executed": false,
+  "generation_calls": 0,
+  "independent_review": {
+    "actual_model_network_or_native_run": false,
+    "fictional_tests": 9,
+    "receipt": "research/goal096/runs/qwen35-preparation-review-r2/REVIEW.json",
+    "sha256": "8e746b2c1fccb86326eccba636eb3ae847ea6a06d1457bf07ce5dc019f802e81",
+    "status": "PASS"
+  },
+  "labels_read": false,
+  "model_assets_downloaded": false,
+  "model_loaded": false,
+  "model_root": "/marimo/goal096-models/qwen35-c20223623576",
+  "model_served": false,
+  "network_validation": "metadata-only public HfApi(token=False); no transfer validation",
+  "production_source_changed": false,
+  "public_metadata_read": true,
+  "repo": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "root_owns_actual_process_and_exit": true,
+  "runtime_asset_bytes": 19329302904,
+  "runtime_file_count": 13,
+  "shard_file_bytes": 19306310880,
+  "status": "PASS_LOCAL_FICTIONAL_ONLY",
+  "syntax_parse": "PASS",
+  "tensor_data_bytes": 19306216416,
+  "tests": {
+    "BOUNDARY_RED.xml": {
+      "errors": "0",
+      "failures": "2",
+      "hostname": "dih",
+      "name": "pytest",
+      "skipped": "0",
+      "tests": "2",
+      "time": "0.075",
+      "timestamp": "2026-11-14T02:23:41.538996+07:00"
+    },
+    "GREEN_HELD.xml": {
+      "errors": "0",
+      "failures": "0",
+      "hostname": "dih",
+      "name": "pytest",
+      "skipped": "0",
+      "tests": "7",
+      "time": "0.063",
+      "timestamp": "2026-11-14T02:27:36.559092+07:00"
+    },
+    "RED.xml": {
+      "errors": "5",
+      "failures": "0",
+      "hostname": "dih",
+      "name": "pytest",
+      "skipped": "0",
+      "tests": "5",
+      "time": "0.075",
+      "timestamp": "2026-11-14T02:19:13.633990+07:00"
+    }
+  },
+  "total_parameters": 9653104368,
+  "worker_lines": 119
+}

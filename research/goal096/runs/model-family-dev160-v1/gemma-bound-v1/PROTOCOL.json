@@ -1,0 +1,59 @@
+{
+  "status": "PREREGISTERED_MODEL_FAMILY_DEV160_BEFORE_GENERATION",
+  "cohort_sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9",
+  "selected": 160,
+  "DEV_businesses": 20,
+  "selected_per_business": 8,
+  "previous160_excluded": true,
+  "selection_question_values_decoded": 0,
+  "selection_reference_files_opened": 0,
+  "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "full_gate_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+  "model_families": {
+    "gemma": {
+      "repo": "google/gemma-4-12B-it",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "total_checkpoint_parameters": 11959730224
+    },
+    "qwen35": {
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "total_checkpoint_parameters": 9653104368
+    }
+  },
+  "shared_config_sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a",
+  "sampler": {
+    "temperature": 0.6,
+    "top_k": 64,
+    "top_p": 0.95,
+    "thinking": true,
+    "n_samples": 3,
+    "max_repairs": 2,
+    "max_tokens": 4096,
+    "workers": 32,
+    "early_stop": true
+  },
+  "serving": {
+    "dtype": "bfloat16",
+    "max_model_len": 32768,
+    "max_num_seqs": 48,
+    "batch_invariant": "1",
+    "parser": "declared model-family parser",
+    "gpu": "same single97GB research GPU; final2x5090 fit/speed unmeasured"
+  },
+  "source_inspection": false,
+  "repair_context": true,
+  "examples": "original unchanged R0-238 with original leave-business-out filtering",
+  "cache_reuse": "Explicit exact27-dependency CACHE8/SEM38 V66 reuse with original C578/a2f/c293 lineage and before/after raw/prepared hashes; no fresh V67 preparation claim",
+  "before_DEV": "Each family requires exact source/model/service/parameter proof, source-only preflight and actual child wait0. Qwen additionally passes fictional schema/thinking/tokenizer/repeatability compatibility first.",
+  "before_reference": "Both fresh160-row journals/submissions and unchanged protected/runtime closure, actual owned+child exit0 and durable checkpoint before any selected reference decoding.",
+  "infrastructure": "No whole-question retry/resume/exclusion/row replacement. A failed family remains incomplete; no score until complete.",
+  "metrics": [
+    "PA=(correct-wrong)/160 and C/W/A",
+    "paired signed transitions and business/type results",
+    "cutoffs, attempts, known prompt/completion/reasoning usage and missing fields",
+    "wall time, model setup, memory and compatibility limitations"
+  ],
+  "selection": "No automatic promotion from small DEV; require broader DEV/generalization assessment and full PUBLIC1000. V45 remains selected at PUBLIC.931/fullTRAIN.954.",
+  "optimizer_updates": 0
+}

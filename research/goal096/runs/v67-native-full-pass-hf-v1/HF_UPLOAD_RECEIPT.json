@@ -1,0 +1,61 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "84069d316334e01f128ab7c89b73f7bbbb6f72ce",
+  "prefix": "experiments/goal096/2026-11-13/v67-native-full-pass",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/84069d316334e01f128ab7c89b73f7bbbb6f72ce/experiments/goal096/2026-11-13/v67-native-full-pass",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/84069d316334e01f128ab7c89b73f7bbbb6f72ce",
+  "files": {
+    "native-proof.tar.gz": {
+      "bytes": 286785,
+      "sha256": "e95e088b1ac8351ca56d36a06e1f1391060e6d5bce5b5474218b48bc2b8f40eb"
+    },
+    "ROOT_NATIVE_REOPEN.json": {
+      "bytes": 526,
+      "sha256": "429e68a22d3f878b8bd918601fd80710f29c9291643a9bd6be2b72627d8bdae5"
+    },
+    "FULL_GATE.json": {
+      "bytes": 2353,
+      "sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c"
+    },
+    "PACKET_REVIEW.json": {
+      "bytes": 1551,
+      "sha256": "59e405d9fc56e5bb153f56d78e62b3ad83fb7f4043aadf3c550b9afd212b23f0"
+    },
+    "SOURCE_REVIEW.json": {
+      "bytes": 2769,
+      "sha256": "7dd47282cb729f91b8434dfd6520c195190e3ecbf08fab73267167a5988ee114"
+    },
+    "PUBLICATION.json": {
+      "bytes": 1106,
+      "sha256": "b4b074b09d53202bb48e4c22c6daab10c981019e44961d48c96bb1d1596a70cd"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 855,
+      "sha256": "056c2ccd48b92c8e73b8ede7330deefeb1fa8a681bda42f7a273c443198cd73e"
+    }
+  },
+  "file_count": 7,
+  "bytes": 295945,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V67_NATIVE_FULL_PASS_ACTIVATION_AND_QUALITY_PENDING",
+  "verified_results": {
+    "passed": 4472,
+    "skipped": 13,
+    "deselected": 1,
+    "selected": 4485,
+    "actual_outer_returncode": 0,
+    "actual_child_returncode": 0,
+    "source_and_fixtures_unchanged": true,
+    "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+    "full_gate_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+    "quality_measured": false,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T18:57:44.246517+00:00"
+}

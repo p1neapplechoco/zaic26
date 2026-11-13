@@ -1,0 +1,7 @@
+{
+  "status": "ACTUAL_OWNED_PROCESS_EXIT_ZERO",
+  "pid": 65140,
+  "returncode": 0,
+  "root_launch_sha256": "2bacdf25037c42a395896f0d5c5bd804dff646f889b7f89821fe8e1d5bd2fc2e",
+  "observed_utc": "2026-11-13T20:15:31.857403+00:00"
+}

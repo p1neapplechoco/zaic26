@@ -1,0 +1,33 @@
+{
+  "all4485_parent_case_ids_retained": true,
+  "author_focused_xml_reopened": {
+    "errors": 0,
+    "failures": 0,
+    "tests": 90
+  },
+  "blockers": [],
+  "claims": [
+    "Only model-wire projection changes; full SourceObservationBatch payload validation and private bytes remain authoritative.",
+    "Original question/latest-origin checks and unchanged 512-token/two-RPC production admission remain required.",
+    "Hash-corrupted private proof refuses before projection; JSON-like source text stays literal; stale-candidate proof does not attach.",
+    "Legacy candidate/diagnostic serialization stays ASCII-byte exact, valid source projection uses UTF8 and full8192-byte admission."
+  ],
+  "deselected": 1,
+  "fresh_checks": 15,
+  "generation_calls": 0,
+  "held_prompt_sha256": "56b5db71370861dd008aaddcb30077b517a83e1144f591722fa7ed1b89e01746",
+  "held_test_sha256": "2d0512ae267af3a1ceae4d74d340ff3fa67c9b1ce658d4f1a3bbdb36aa30d271",
+  "independent_checks": 3,
+  "limits": [
+    "No measured tokenizer/attachment/quality benefit.",
+    "No native/model/QA/metadata reads or actual execution; independent full suite not run."
+  ],
+  "native_actions": 0,
+  "network_calls": 0,
+  "new_case_ids": 12,
+  "other_source_files_unchanged": 59,
+  "parent_test_files_unchanged": 143,
+  "selected_cases": 4497,
+  "source60_sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+  "status": "PASS_SOURCE_ONLY_FICTIONAL_REVIEW"
+}

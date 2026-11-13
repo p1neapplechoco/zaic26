@@ -1,0 +1,16 @@
+{
+  "files_verified": 13,
+  "finished_utc": "2026-11-13T19:32:35.456817+00:00",
+  "manifest_sha256": "72f420c3f459cb6b170bdec154e793bffb3e9b491a60ac66fae6072d8f393f18",
+  "model_generation_calls": 0,
+  "model_loaded": false,
+  "pgid": 65140,
+  "pid": 65140,
+  "public_read_token": false,
+  "quality_measured": false,
+  "repo": "Qwen/Qwen3.5-9B",
+  "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "start_ticks": 3638718,
+  "started_utc": "2026-11-13T19:31:30.656463+00:00",
+  "status": "MODEL_ASSETS_VERIFIED"
+}

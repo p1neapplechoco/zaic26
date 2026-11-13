@@ -1,0 +1,12 @@
+{
+  "files": {
+    "pilot-bundle.tar.gz": {
+      "bytes": 3136887,
+      "sha256": "389912ddb1ca50f712483f568985d137a95101a8e7301dc7e258a6760b7974f3"
+    },
+    "SNAPSHOT_META.json": {
+      "bytes": 608,
+      "sha256": "afa2ae98fb51e77b026fdda3027628b320463cd7a7302b545ce0a821fef3e154"
+    }
+  }
+}

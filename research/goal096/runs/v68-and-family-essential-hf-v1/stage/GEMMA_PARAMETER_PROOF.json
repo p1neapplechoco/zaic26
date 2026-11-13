@@ -1,0 +1,16 @@
+{
+  "status": "PASS_FULL_GEMMA_CHECKPOINT_HEADER_PARAMETER_COUNT",
+  "repo": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "model_root": "/marimo/goal096-models/gemma-43c9d014b231",
+  "total_parameters": 11959730224,
+  "parameters_by_dtype": {
+    "BF16": 11959730224
+  },
+  "tensor_count": 677,
+  "tensor_payload_bytes": 23919460448,
+  "file_bytes": 23919549408,
+  "header_sha256": "d8b49f990225888acc5734bd55e2c269404d24b5a7dc2d3122be4f75500d8fb4",
+  "full_checkpoint": true,
+  "whole_file_sha256_from_verified_model7_proof": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d"
+}

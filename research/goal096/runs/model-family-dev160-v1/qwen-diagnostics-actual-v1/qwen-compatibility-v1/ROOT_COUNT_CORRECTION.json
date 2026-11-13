@@ -1,0 +1,16 @@
+{
+  "status": "ROOT_CORRECTION_OF_FAILED_CANARY_GENERATION_COUNT",
+  "original_result_preserved": true,
+  "original_reported_generation_calls": 0,
+  "original_count_valid": false,
+  "completed_reply_records_saved": 0,
+  "server_HTTP200_generation_completions": 11,
+  "subsequent_v2_generation_completions": 4,
+  "subsequent_v3_generation_completions": 4,
+  "initial_failed_canary_generation_completions": 3,
+  "derivation": "11 observed owned-server completed POSTs minus the two later complete four-call diagnostics; no other generation job or benchmark inference launched.",
+  "SDK_retries": 0,
+  "server_log_sha256": "6da236fdd2d49d5cfc16fa838c86615e89730c482b407c0eef6771df107fa69a",
+  "benchmark_generation_calls": 0,
+  "reference_files_opened": 0
+}

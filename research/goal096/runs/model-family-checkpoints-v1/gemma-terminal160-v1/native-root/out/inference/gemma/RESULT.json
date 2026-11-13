@@ -1,0 +1,31 @@
+{
+  "status": "COMPLETE_UNSCORED_DEV160_FAMILY",
+  "family": "gemma",
+  "mode": "inference",
+  "selected": 160,
+  "shared_inputs_sha256": "b3a9b98246d1297f7548c468dfadfb0fbad93a39114ff400c4f486563caa3cfc",
+  "cache_reuse_by_exact_dependency_proof": true,
+  "new_preparation_performed": false,
+  "original_preparation_sha256": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+  "reference_supplied_to_pipeline": false,
+  "whole_question_infrastructure_retries": 0,
+  "completed": 160,
+  "run_id": "a53385242726954fdd03c6cc0d8b57b5c616b4de3510199b901ad5d1527d14f6",
+  "terminal_statuses": {
+    "source_plan": 1,
+    "agree": 154,
+    "all_failed": 5
+  },
+  "recorded_generation_attempts": 336,
+  "cutoffs": 2,
+  "submission_sha256": "9fbf09b84adcb56163c70c2204f88030adf2c2eaf0b7fefe17979c6949b3945a",
+  "records_sha256": "8faf72c57997c83d9346af1c582a82ab5dee47212469bf9440e8a28b16f98c85",
+  "prompt_tokens": 2941157,
+  "missing_prompt_token_counts": 0,
+  "completion_tokens": 159924,
+  "missing_completion_token_counts": 0,
+  "usage_complete": true,
+  "token_usage_basis": "Known recorded usage subtotal; missing counts explicit. SDK retries not counted separately.",
+  "protected_unchanged": true,
+  "wall_s": 1019.012
+}

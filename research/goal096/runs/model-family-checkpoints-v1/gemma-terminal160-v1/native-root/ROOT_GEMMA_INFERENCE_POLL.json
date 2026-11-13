@@ -1,0 +1,7 @@
+{
+  "status": "ACTUAL_OWNED_INFERENCE_CONTROLLER_EXIT_ZERO",
+  "pid": 7581,
+  "start_ticks": 3795383,
+  "returncode": 0,
+  "root_launch_sha256": "ef70304112b4e365cafaddca2620a18a9d04cf1684baeff425ca6368625fb19b"
+}

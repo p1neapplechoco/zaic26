@@ -1,0 +1,77 @@
+{
+  "status": "PREREGISTERED_QWEN_BI0_OBSERVATIONAL_DEV160_BEFORE_QWEN_GENERATION",
+  "frozen_utc": "2026-11-13T20:27:12.183576+00:00",
+  "comparison_scope": "joint_model_and_serving_bi_observational",
+  "original_protocol_sha256": "e0a5af04a7c7a18e8659f3e82a27cfa352941388b7bd6a1ff7d8f1f168c1614c",
+  "original_protocol_preserved": true,
+  "reason": "Actual vLLM0.33 GDN backend rejected batch-invariant Qwen3.5 startup before generation. Supported QwenBI0 is a new joint model and serving treatment, not a pure model ablation.",
+  "actual_failure_sha256": "a71b039cf4af8ff48e4aeaeaa8546be321ffa19f6443bba5c46dd60726f276b5",
+  "Gemma_terminal_HF_revision": "1daf81b931ca0a65179fe984db65e549ea458d93",
+  "cohort_sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9",
+  "selected": 160,
+  "DEV_businesses": 20,
+  "selected_per_business": 8,
+  "previous160_excluded": true,
+  "selection_question_values_decoded": 0,
+  "Qwen_DEV_questions_decoded_before_freeze": 0,
+  "selected_reference_values_decoded_before_freeze": 0,
+  "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "full_gate_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+  "shared_config_sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a",
+  "model_families": {
+    "gemma": {
+      "repo": "google/gemma-4-12B-it",
+      "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+      "total_checkpoint_parameters": 11959730224
+    },
+    "qwen35": {
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "total_checkpoint_parameters": 9653104368
+    }
+  },
+  "sampler": {
+    "temperature": 0.6,
+    "top_k": 64,
+    "top_p": 0.95,
+    "thinking": true,
+    "n_samples": 3,
+    "max_repairs": 2,
+    "max_tokens": 4096,
+    "workers": 32,
+    "early_stop": true
+  },
+  "source_inspection": false,
+  "repair_context": true,
+  "examples": "original unchanged R0-238 with original leave-business-out filtering",
+  "cache_reuse": "Explicit exact27-dependency CACHE8/SEM38 V66 reuse with original C578/a2f/c293 lineage and before/after raw/prepared hashes; no fresh V67 preparation claim",
+  "serving": {
+    "dtype": "bfloat16",
+    "max_model_len": 32768,
+    "max_num_seqs": 48,
+    "workers": 32,
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "Gemma_VLLM_BATCH_INVARIANT": "1",
+    "Qwen_VLLM_BATCH_INVARIANT": "0",
+    "parsers": {
+      "gemma": "gemma4",
+      "qwen35": "qwen3"
+    },
+    "Qwen_text_only": true,
+    "same_research_GPU": true,
+    "final2x5090_fit_and_6h_speed_unmeasured": true
+  },
+  "before_Qwen_DEV": "Actual owned service identity and BI0/sampler0, pinned full17-file checkpoint identity, completed fictional schema/thinking/tokenizer/repeatability observations, exact source-only preflight and actual child wait0. No benchmark question generation on the failed BI1 startup.",
+  "repeatability": "Measure serial and parallel plan variants explicitly. BI0 does not guarantee scheduling or batch independence. Any disagreement must be reported; no rerun selection.",
+  "before_reference": "Both fresh160-row journals/submissions and unchanged protected/runtime closure, actual owned+child exit0 and durable checkpoint before any selected reference decoding.",
+  "infrastructure": "No whole-question retry/resume/exclusion/row replacement. A failed family remains incomplete; no score until complete.",
+  "metrics": [
+    "PA=(correct-wrong)/160 and C/W/A",
+    "paired signed transitions and business/type results",
+    "cutoffs, attempts, known prompt/completion/reasoning usage and missing fields",
+    "wall time, model setup, memory and compatibility limitations"
+  ],
+  "selection": "No automatic promotion from small DEV; require broader DEV/generalization assessment and full PUBLIC1000. V45 remains selected at PUBLIC.931/fullTRAIN.954.",
+  "optimizer_updates": 0,
+  "quality_claim": false
+}

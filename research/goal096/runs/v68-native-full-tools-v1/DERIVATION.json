@@ -1,0 +1,88 @@
+{
+  "child_sha256": "1b12f9b3703e16455e9005d7f0f5f6207509d06cab25e8505f20929fa70f003f",
+  "parent": "research/goal096/runs/v67-native-full-tools/build.py",
+  "parent_sha256": "5cafba9370349609478664a1b561820956fbffc5e69da1335eab2d6a06985c3d",
+  "replacements": [
+    [
+      "Extend the verified V66 capsule with the bounded metadata fix and ten fictional controls.",
+      "Extend the verified V67 capsule with compact source wire and twelve fictional controls."
+    ],
+    [
+      "runs/v66-native-full-packet-v1/capsule.tar.gz",
+      "runs/v67-native-full-packet-v1/capsule.tar.gz"
+    ],
+    [
+      "23a12bc6dbb8c491574636c3375aab0d671aa70b2515f5e14cf33c792d517e54",
+      "c883f67de20019f6fee5f31ff296f168e5b40a0d27c6ab5c9fcb877c27781b91"
+    ],
+    [
+      "CHANGED = {'src/plan/source_inspection.py'}",
+      "CHANGED = {'src/plan/prompt.py'}"
+    ],
+    [
+      "ADDED_TESTS = {'tests/test_plan_metadata_budget.py'}",
+      "ADDED_TESTS = {'tests/test_plan_source_wire.py'}"
+    ],
+    [
+      "assert len(old) == 315 and len(manifest) == 314",
+      "assert len(old) == 316 and len(manifest) == 315"
+    ],
+    [
+      "parent_payload = dict(payload); assert len(payload) == 308",
+      "parent_payload = dict(payload); assert len(payload) == 309"
+    ],
+    [
+      "assert len(parent_tests) == 141",
+      "assert len(parent_tests) == 142"
+    ],
+    [
+      "assert sum(n.startswith('tests/') for n in parent_payload) == 142",
+      "assert sum(n.startswith('tests/') for n in parent_payload) == 143"
+    ],
+    [
+      "assert len(payload) == 309 and set(payload)",
+      "assert len(payload) == 310 and set(payload)"
+    ],
+    [
+      "assert len(cases) == len(selected['cases']) == 4485 and len(parent_cases) == 4475",
+      "assert len(cases) == len(selected['cases']) == 4497 and len(parent_cases) == 4485"
+    ],
+    [
+      "assert len(cases - parent_cases) == 10",
+      "assert len(cases - parent_cases) == 12"
+    ],
+    [
+      "<= {'tests.test_plan_metadata_budget'}",
+      "<= {'tests.test_plan_source_wire'}"
+    ],
+    [
+      "candidate_name='V67-bounded-semantic-metadata'",
+      "candidate_name='V68-compact-source-observation-wire'"
+    ],
+    [
+      "expected_selected_cases=4485",
+      "expected_selected_cases=4497"
+    ],
+    [
+      "parent_V66_case_ids_preserved=True",
+      "parent_V67_case_ids_preserved=True"
+    ],
+    [
+      "parent_V66_selected_cases=4475, parent_V66_source_freeze_sha256",
+      "parent_V67_selected_cases=4485, parent_V67_source_freeze_sha256"
+    ],
+    [
+      "assert len(files) == 316 and unpack(packed) == files",
+      "assert len(files) == 317 and unpack(packed) == files"
+    ],
+    [
+      "'manifest_entries': 315, 'payload_files': 309, 'parent_payload_files_retained': 308",
+      "'manifest_entries': 316, 'payload_files': 310, 'parent_payload_files_retained': 309"
+    ],
+    [
+      "'selected_cases': 4485, 'expected_passed_if_native_passes': 4472",
+      "'selected_cases': 4497, 'expected_passed_if_native_passes': 4484"
+    ]
+  ],
+  "worker_changes": false
+}

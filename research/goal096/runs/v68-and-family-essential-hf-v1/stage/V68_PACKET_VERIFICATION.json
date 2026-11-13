@@ -1,0 +1,38 @@
+{
+  "actual_full_gate_or_quality_claim": false,
+  "added_payload": [
+    "tests/test_plan_source_wire.py"
+  ],
+  "all60_source_committed_git_objects_exact": true,
+  "all_test_support_files": 144,
+  "archive_bytes": 1184282,
+  "archive_sha256": "952bdf0bb60217b0edf07e867ecca755a866f8956949d5a11855816c86375ca3",
+  "baseline_cases_retained": 4010,
+  "builder_exact_parent_derivation": true,
+  "builder_refusal_controls_passed": 4,
+  "changed_parent_payload": [
+    "src/plan/prompt.py"
+  ],
+  "expected_passed_if_native_passes": 4484,
+  "historical_code_fixtures_retained": 57,
+  "independent_review": {
+    "path": "research/goal096/runs/v68-native-packet-review-r2/REVIEW.json",
+    "sha256": "3081f06e1119220bbc9b9eda8a22a18f02a94597a0261047ae11b76295562084",
+    "status": "PASS"
+  },
+  "manifest_entries": 316,
+  "members": 317,
+  "native_model_or_dataset_QA_actions": 0,
+  "native_test_fixture_manifest_entries_unchanged": 14,
+  "new_fictional_cases": 12,
+  "original_deselected": 1,
+  "original_skips": 13,
+  "parent_payload_retained": 309,
+  "parent_selected_retained": 4485,
+  "parent_test_files_unchanged": 143,
+  "payload_files": 310,
+  "selected_cases": 4497,
+  "source60_sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+  "status": "PASS_LOCAL_CAPSULE_CLOSURE_NATIVE_NOT_RUN",
+  "worker_sha256": "ef3e9c63115c2d7dd163b849629567622076119c22ef33bc0ec6e6438ed91e81"
+}

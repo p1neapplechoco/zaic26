@@ -1,0 +1,29 @@
+{
+  "QA_body_decodes": 0,
+  "added_payload": [
+    "tests/test_plan_source_wire.py"
+  ],
+  "archive_sha256": "952bdf0bb60217b0edf07e867ecca755a866f8956949d5a11855816c86375ca3",
+  "baseline_cases_retained": 4010,
+  "changed_parent_payload": [
+    "src/plan/prompt.py"
+  ],
+  "fixture_manifest_entries": 14,
+  "historical_code_fixtures": 57,
+  "manifest_entries": 316,
+  "model_calls": 0,
+  "native_actions": 0,
+  "new_cases": 12,
+  "original_skip_specs": 13,
+  "parent_cases_retained": 4485,
+  "parent_payload_retained": 309,
+  "payload_files": 310,
+  "quality_measured": false,
+  "regular_members": 317,
+  "schema_error_corrected": "Original verifier expected worker.py; canonical archive member is run_full.py. Packet unchanged.",
+  "selected_cases": 4497,
+  "source_files": 60,
+  "status": "PASS_INDEPENDENT_LOCAL_PACKET_REOPEN_NATIVE_NOT_RUN",
+  "tracked_source_and_test_git_objects": 204,
+  "worker_byte_exact": true
+}

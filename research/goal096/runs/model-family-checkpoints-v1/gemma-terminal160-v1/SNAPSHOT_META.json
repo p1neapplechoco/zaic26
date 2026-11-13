@@ -1,0 +1,18 @@
+{
+  "status": "ACTUAL_GEMMA_TERMINAL_UNSCORED_QWEN_PENDING",
+  "observed_utc": "2026-11-13T20:16:18.093770+00:00",
+  "controller_pid": 7581,
+  "controller_actual_returncode": 0,
+  "terminal_complete": true,
+  "completed_cases": {
+    "gemma": 160,
+    "qwen35": 0
+  },
+  "trailing_incomplete_lines_trimmed": [],
+  "reference_files_opened": 0,
+  "resuming_or_row_replacement": false,
+  "bytes": 3136887,
+  "sha256": "389912ddb1ca50f712483f568985d137a95101a8e7301dc7e258a6760b7974f3",
+  "members": 47,
+  "remote_archive": "/marimo/goal096-family-captures-v1/snapshot-b8b5a06e55ab47a094fc737f0bdd3217.tar.gz"
+}

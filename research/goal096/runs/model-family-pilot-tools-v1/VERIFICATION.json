@@ -1,0 +1,27 @@
+{
+  "actual_binding_created": false,
+  "cohort_sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9",
+  "config_sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a",
+  "errors": 0,
+  "failed": 0,
+  "full_sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c",
+  "limits": [
+    "Root-owned actual service/preflight/inference/waits/durable two-family closure remain required.",
+    "Actual model/prepared/raw bytes were not opened by this author."
+  ],
+  "model_actions": 0,
+  "native_actions": 0,
+  "network_calls": 0,
+  "new_controller_lines": 57,
+  "new_driver_lines": 209,
+  "owner_controls": 24,
+  "parent_and_three_helpers_byte_exact": true,
+  "passed": 42,
+  "provenance_exact_identity_required": true,
+  "provenance_red_preserved": true,
+  "quality_measured": false,
+  "real_question_reference_bodies_read": 0,
+  "source60_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+  "status": "SOURCE_MOCK_PASS_UNBOUND",
+  "unchanged_parent_controls": 18
+}

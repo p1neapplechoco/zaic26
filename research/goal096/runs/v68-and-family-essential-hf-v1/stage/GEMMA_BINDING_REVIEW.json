@@ -1,0 +1,22 @@
+{
+  "actual_preflight_exit_and_runtime": "Root-reported; launch identity receipt read, no final result mirror supplied in this folder and no independent live observation.",
+  "binding_sha256": "2468cdb438442a78443f22a5cce1673b85a8d10b61eb769ba4fbf0c3d1369f30",
+  "blockers": [],
+  "businesses": 20,
+  "external_proof_pins_reopened": 5,
+  "live_process_or_native_calls": 0,
+  "model_asset_metadata_joins": 7,
+  "new_audit_framework": false,
+  "per_business": 8,
+  "protected_paths": 23,
+  "same_reviewed_driver_controller_and_helpers": true,
+  "selected": 160,
+  "source328_full915_original_c293_reuse": true,
+  "source_inspection": false,
+  "stage_members": 12,
+  "stage_sha256": "8d5dba11f0ffb952a6d73c18e3a3c4753228bfbdfad454643a639cc465c19b82",
+  "staged_protected_inputs": 11,
+  "status": "PASS_READ_ONLY_CONCRETE_BINDING",
+  "total_checkpoint_parameters": 11959730224,
+  "weights_or_question_or_reference_reads": 0
+}

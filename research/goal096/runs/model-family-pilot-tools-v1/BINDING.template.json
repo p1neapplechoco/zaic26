@@ -1,0 +1,18 @@
+{
+  "status": "UNBOUND_PREPARED_ONLY",
+  "family": "gemma",
+  "native_root": "/FRESH_FAMILY_ROOT",
+  "source_root": "/marimo/goal096-v67-native-full-gate-v1/candidate",
+  "source_map": "/marimo/goal096-v67-native-full-gate-v1/SOURCE_FREEZE.json",
+  "full_gate": "/marimo/goal096-v67-native-full-gate-v1/out/FULL_GATE.json",
+  "split": "/marimo/goal096-v53-recovery/train30-raw/data/train",
+  "work": "/marimo/goal096-v66-train30-cold-v1",
+  "preparation": "/marimo/goal096-v66-train30-cold-v1/PREPARATION.json",
+  "service": "/ACTUAL_FAMILY_SERVICE/SERVICE_READY.json",
+  "model_root": "/marimo/goal096-models/gemma-43c9d014b231",
+  "model_proof": "/FRESH_FAMILY_ROOT/GEMMA_MODEL_MANIFEST.json",
+  "cohort": "/FRESH_FAMILY_ROOT/COHORT.json",
+  "config": "/FRESH_FAMILY_ROOT/tools/config.json",
+  "protected_files": {},
+  "model_provenance_files": {}
+}

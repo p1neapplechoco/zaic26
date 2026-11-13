@@ -1,0 +1,20 @@
+{
+  "actual_binding_created": false,
+  "benchmark_question_reference_bodies_decoded": 0,
+  "comparison_scope": "joint_model_and_serving_bi_observational",
+  "controller_parent_helpers_config_byte_exact": true,
+  "driver_lines": 232,
+  "driver_sha256": "a014d485df93b81c1d7e8ba70bfcd01fdea2827787aa9349e8c592b5e66e609d",
+  "failed": 0,
+  "model_network_calls": 0,
+  "native_actions": 0,
+  "native_process_reads": 0,
+  "new_fictional_controls": 7,
+  "original_Gemma_source_unchanged": true,
+  "parent_driver_sha256": "10cc04d9d8b67afb695d3ab51f98aa817fa2427dd9b395b52a15d74d39f32079",
+  "passed": 31,
+  "production_source_unchanged": true,
+  "quality_measured": false,
+  "status": "SOURCE_ONLY_FICTIONAL_PASS_UNBOUND",
+  "unchanged_family_controls": 24
+}

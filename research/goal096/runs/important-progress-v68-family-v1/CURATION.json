@@ -1,0 +1,614 @@
+{
+  "bytes": 840747,
+  "commit_or_push_performed": false,
+  "excluded": [
+    "all source/model/trace capsules and tarballs",
+    "questions/answers/submissions/records and run-identity traces",
+    "credentials and encoded stagers",
+    "weight/checkpoint binaries",
+    "stdout/stderr and bulk XML except one essential4-control receipt"
+  ],
+  "file_count": 149,
+  "files": {
+    "research/goal096/MODEL_FAMILY_PROGRESS.md": {
+      "bytes": 5058,
+      "sha256": "6363d4292978876383fe5279a09699fbdc0847dd729b7438c57e86fae558bd0d"
+    },
+    "research/goal096/STATE.json": {
+      "bytes": 153165,
+      "sha256": "4b579f7f1aef82202ef9fab698e6326a5de4253722a08be75731797b7aa80727"
+    },
+    "research/goal096/V67_PROGRESS.md": {
+      "bytes": 2973,
+      "sha256": "8b45e669a59b17bccd533610c1e7740fcd6f5421465eac714ad014c6cb46cc15"
+    },
+    "research/goal096/V68_PROGRESS.md": {
+      "bytes": 3839,
+      "sha256": "9725e0967322c94a5060693bf4f126671ef753f58322772ff05f6a56b2574d87"
+    },
+    "research/goal096/runs/important-progress-v68-family-v1/STATE_EXTENSION.json": {
+      "bytes": 628,
+      "sha256": "6b3a64d4be6fc8d825ed3fc9ac55f7d3c1740d94aa75027d0404d9cb17c6805b"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/ARTIFACT_MANIFEST.json": {
+      "bytes": 301,
+      "sha256": "a58689edd60c78b91d9afeeb2ee611867be47869ac6b27c1793ce53e8509fd38"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 1618,
+      "sha256": "98d181dfaa7001550ea20db532afca0e4d50d93cfa23cde9de17c9a6c726ca0b"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/ROOT_DOWNLOAD_REOPEN.json": {
+      "bytes": 732,
+      "sha256": "5fbeb6bf95123bebee162620a5db1ce753604623b01ab57e66a6312500dc6f4d"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/SNAPSHOT_META.json": {
+      "bytes": 608,
+      "sha256": "afa2ae98fb51e77b026fdda3027628b320463cd7a7302b545ce0a821fef3e154"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/native-root/ROOT_GEMMA_INFERENCE_POLL.json": {
+      "bytes": 214,
+      "sha256": "d5678868aed387dac93d0cc5b44ae40353a9bf4b9d3d3173c1856b2ef9f59655"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/native-root/control/inference/gemma/COMPLETE.json": {
+      "bytes": 233,
+      "sha256": "b1c7435ecc95dfad783135da586d04fff5df97cc831a8d19b6e7cab8b461cb5c"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/native-root/control/inference/gemma/RESULT.json": {
+      "bytes": 1098,
+      "sha256": "e121046bb03a41594a3f1e5cc31b4746b07c40c0d41ab6b68d3f817be78f59c6"
+    },
+    "research/goal096/runs/model-family-checkpoints-v1/gemma-terminal160-v1/native-root/out/inference/gemma/RESULT.json": {
+      "bytes": 1240,
+      "sha256": "d05d20d8388f803311097e7a39b8c032152cffa714f063bcb80e934d052ecaa6"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-qwen35-model-preparation-v1/ROOT_LAUNCH.json": {
+      "bytes": 522,
+      "sha256": "2bacdf25037c42a395896f0d5c5bd804dff646f889b7f89821fe8e1d5bd2fc2e"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-qwen35-model-preparation-v1/ROOT_POLL.json": {
+      "bytes": 230,
+      "sha256": "d2363991729ff04463cdb7d2b609f427893a5d8ddb7b3d351f569ae49cd63fb5"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-v67-tokenizer-smoke-v1/ROOT_LAUNCH.json": {
+      "bytes": 1123,
+      "sha256": "12e63be5100d6564af9a7f379255e39e33dd0916098f2d8de00cc4eb29ce0bcc"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-v67-tokenizer-smoke-v1/ROOT_POLL.json": {
+      "bytes": 230,
+      "sha256": "1c99a66ad5d595e238562ccfb0cd661b73e7474a572acfa86dbfa3759b464e31"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-v68-wire-preview-v1/ROOT_LAUNCH.json": {
+      "bytes": 1220,
+      "sha256": "88ca2554eba057333f405e4579e7ec6a06a005467ef5f44e964b58478a80e8ae"
+    },
+    "research/goal096/runs/model-family-dev160-v1/actual-small-proofs-v1/goal096-v68-wire-preview-v1/ROOT_POLL.json": {
+      "bytes": 230,
+      "sha256": "c00637063c3e5da464201f2e7f7e78e54186561e64f3911cbac9a9d20c97e770"
+    },
+    "research/goal096/runs/model-family-dev160-v1/gemma-bound-v1/BINDING-gemma.json": {
+      "bytes": 4162,
+      "sha256": "2468cdb438442a78443f22a5cce1673b85a8d10b61eb769ba4fbf0c3d1369f30"
+    },
+    "research/goal096/runs/model-family-dev160-v1/gemma-bound-v1/BINDING_PINS.json": {
+      "bytes": 221,
+      "sha256": "b179c4611a32f831c5ed9a4fc8ca98d224c362702e8f532602e20cfeb9daf3a6"
+    },
+    "research/goal096/runs/model-family-dev160-v1/gemma-bound-v1/FILES.json": {
+      "bytes": 1135,
+      "sha256": "2e5e3ec2d6ee31acabdebe57a395d31ff3ccb2e8807a93fa77617b088c3584d4"
+    },
+    "research/goal096/runs/model-family-dev160-v1/gemma-bound-v1/PROTOCOL.json": {
+      "bytes": 2789,
+      "sha256": "e0a5af04a7c7a18e8659f3e82a27cfa352941388b7bd6a1ff7d8f1f168c1614c"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-bi1-failure-proof-v1/MODEL_BEFORE_SERVICE.json": {
+      "bytes": 2003,
+      "sha256": "aedef1c23a92674e8975a5d9d6e92e6215fbe4a078a78ee004b3f9440b294eab"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-bi1-failure-proof-v1/ROOT_FAILURE.json": {
+      "bytes": 294,
+      "sha256": "a71b039cf4af8ff48e4aeaeaa8546be321ffa19f6443bba5c46dd60726f276b5"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-bi1-failure-proof-v1/ROOT_MIRROR.json": {
+      "bytes": 405,
+      "sha256": "70608851ed70481e3d2bda80c07380103c20bed4c5dae1547a205c2e15a1a3fa"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-bi1-failure-proof-v1/SERVICE_START.json": {
+      "bytes": 1204,
+      "sha256": "34084fca1f084f5089bac8e07f157b979c0cc0eab14c74dd35031c83158123df"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/ROOT_MIRROR.json": {
+      "bytes": 3509,
+      "sha256": "ee846985a4fe2d3f43b3590c98a69390b2e87698a0efc55bfed25b51be7844f8"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-compatibility-diagnostic-v2/RESULT.json": {
+      "bytes": 920,
+      "sha256": "612a10dbe9a090d4d0f853d3a70275c21384ea8b57ae493ec9eaff02a8526b09"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-compatibility-diagnostic-v2/ROOT_POLL.json": {
+      "bytes": 269,
+      "sha256": "020a9066c26e664138caea386d4c2756ca98ed4353c708fa7d4dd698949b7b86"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-compatibility-v1/RESULT.json": {
+      "bytes": 1106,
+      "sha256": "5f8a8f67ad68a07b5a96dcfce59c9b3dd5477827d48819221c71f94eaa7d3d7c"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-compatibility-v1/ROOT_COUNT_CORRECTION.json": {
+      "bytes": 755,
+      "sha256": "29363876a726f1addef83db097884c4650ccd479403683e7258cd5683fd669dd"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-compatibility-v1/ROOT_POLL.json": {
+      "bytes": 267,
+      "sha256": "48c3749528d35ac2a799ac0e66c35d684ca4614070849f77540593177cbe4291"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-thinking-budget-diagnostic-v3/RESULT.json": {
+      "bytes": 1099,
+      "sha256": "be9c89c1d804dd3cebe6a63224f576b29c8f4cadc0f9c7f42d65d17a8392184f"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-diagnostics-actual-v1/qwen-thinking-budget-diagnostic-v3/ROOT_POLL.json": {
+      "bytes": 268,
+      "sha256": "d5ad938ef7510e3e77500ca7853bf881f35263f540a8e69bd759619662cee53f"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-observational-bound-v1/PROTOCOL.json": {
+      "bytes": 3942,
+      "sha256": "77c6c1ab38e318de617eb4ac3798c100abf1c3fcc8fba418ec758ced0820f243"
+    },
+    "research/goal096/runs/model-family-dev160-v1/qwen-observational-bound-v1/SERVICE_READY.json": {
+      "bytes": 1435,
+      "sha256": "f4a79ee9502772e365e8f579ce24920057a1d60a4dbd41a6c0e03fa4ff9c0075"
+    },
+    "research/goal096/runs/model-family-gemma-binding-review-r2/PINS.json": {
+      "bytes": 88,
+      "sha256": "df1ee5ad7c55d39738bf50d5eadbb4ef1ca21db0f7393cba5f59e74420317f63"
+    },
+    "research/goal096/runs/model-family-gemma-binding-review-r2/REVIEW.json": {
+      "bytes": 922,
+      "sha256": "5437d8034fac8c6dc4cde21201428a1f26400c21a4b7ec160ec325bab478e3b4"
+    },
+    "research/goal096/runs/model-family-pilot-review-r2/PINS.json": {
+      "bytes": 264,
+      "sha256": "72291851cb337a5e37b3308f5c12c89bd9bc2dc6eeb734a45e7c2c728199cd13"
+    },
+    "research/goal096/runs/model-family-pilot-review-r2/REVIEW.json": {
+      "bytes": 2604,
+      "sha256": "ff91e34aa399e3c2870dca0c6eb89aee5308eb9a2fe0bb4267469807b03b2b07"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/BINDING.template.json": {
+      "bytes": 852,
+      "sha256": "66cfcc37d7cde8c69b6b5521fc664aad3eb2490a86366d44dc3bc7833ee3022f"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/HANDOFF.md": {
+      "bytes": 6291,
+      "sha256": "2b91b841423b5dd799641a21e7c451541f27647a5873fa481ff70784c043076a"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/PINS.json": {
+      "bytes": 3191,
+      "sha256": "ec390763b5b1c8128abd990bf46ecec836d8f884bb75779a5abb79416a894783"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/VERIFICATION.json": {
+      "bytes": 1049,
+      "sha256": "4ce6f38ef63f19096483bbf2f3069ac6a840f04d700f03566b69a2311ea89d2c"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/config.json": {
+      "bytes": 500,
+      "sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/controller.py": {
+      "bytes": 4252,
+      "sha256": "7af9e9f45dbf852f63d23f5662a32477e43f2859e0ef7bf70cb29089391e5046"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/driver.py": {
+      "bytes": 17042,
+      "sha256": "10cc04d9d8b67afb695d3ab51f98aa817fa2427dd9b395b52a15d74d39f32079"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/json_spans.py": {
+      "bytes": 1768,
+      "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/parent_driver.py": {
+      "bytes": 17783,
+      "sha256": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/test_driver.py": {
+      "bytes": 12990,
+      "sha256": "06b675c1bb932b382f9135402eb96a2a0d5644d4b017b4bed05e9001a99c9ae8"
+    },
+    "research/goal096/runs/model-family-pilot-tools-v1/train_guard.py": {
+      "bytes": 30144,
+      "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-review-r2/PINS.json": {
+      "bytes": 361,
+      "sha256": "f71e3bb859600d62b763042c98bbf1fccb6d6e987ae0168bcaaf8356912f92e1"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-review-r2/REVIEW.json": {
+      "bytes": 1701,
+      "sha256": "ec4a3c471398a2f7edc04d558274a12625be46bc3a99355a6448faee3d5e996e"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/HANDOFF.md": {
+      "bytes": 3204,
+      "sha256": "c1cedcaa71738f59679731b8f0f46ae1279f2d3bf8021fedfeadde32240afc26"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/PINS.json": {
+      "bytes": 2083,
+      "sha256": "f8523fb24b04e651751261b40462dc5821186f16dd934aa6fa39a2499c427600"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/VERIFICATION.json": {
+      "bytes": 753,
+      "sha256": "70a7b6136b08046dcb13a64ba5b7a35f66ddfa187b3b3ff356c2eedf0f60efb4"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/config.json": {
+      "bytes": 500,
+      "sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/controller.py": {
+      "bytes": 4252,
+      "sha256": "7af9e9f45dbf852f63d23f5662a32477e43f2859e0ef7bf70cb29089391e5046"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/driver.py": {
+      "bytes": 18566,
+      "sha256": "a014d485df93b81c1d7e8ba70bfcd01fdea2827787aa9349e8c592b5e66e609d"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/json_spans.py": {
+      "bytes": 1768,
+      "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/parent_driver.py": {
+      "bytes": 17783,
+      "sha256": "d7950b478f77fff2f69695b588c96f293b94180d9d3e6788aa8526b6f3f9465c"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/test_runtime.py": {
+      "bytes": 2845,
+      "sha256": "0c9c09dc005f3fcd0f5bc244821b45c8eb5347b01468fc5f02fc3db7fca29ce6"
+    },
+    "research/goal096/runs/qwen35-observational-pilot-tools-v1/train_guard.py": {
+      "bytes": 30144,
+      "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+    },
+    "research/goal096/runs/qwen35-preparation-review-r2/PINS.json": {
+      "bytes": 823,
+      "sha256": "6d71b030afb4b3f7ce3aa71d8de75981fdc929e05dfb2e664cc6b931566fe9c2"
+    },
+    "research/goal096/runs/qwen35-preparation-review-r2/REVIEW.json": {
+      "bytes": 799,
+      "sha256": "8e746b2c1fccb86326eccba636eb3ae847ea6a06d1457bf07ce5dc019f802e81"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/ASSETS.json": {
+      "bytes": 2864,
+      "sha256": "bb1a49207b4e7b65bcad9fc3ef13a1ff1fd780d57b7770115ae8b3e49cfddb55"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/HANDOFF.md": {
+      "bytes": 3904,
+      "sha256": "27c90b1ede1a2b1b57b29d96f24176b91b5f31a9cda4ede79b692d5dfad78ca8"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/PINS.json": {
+      "bytes": 865,
+      "sha256": "f5723ea87219ed2531663c9dc4df9dd62e527dcc19c87a625ed5f4d882e37410"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/VERIFICATION.json": {
+      "bytes": 1820,
+      "sha256": "0644a9a37b9712aeaa440af7a4dd2dff0c0666519cfa5164b1ecc1a7b247d2e8"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/test_worker.py": {
+      "bytes": 6852,
+      "sha256": "e58dce133491380c8fa32ea3a8b5b6fbf6d74979442ac85887103587d88de838"
+    },
+    "research/goal096/runs/qwen35-preparation-tools-v1/worker.py": {
+      "bytes": 8070,
+      "sha256": "575e566dd0d1c75a976b5c96b7fdff86f31212a124778fb3fdc2a57c24a96ca4"
+    },
+    "research/goal096/runs/v67-capacity-tools-v1/actual-native-v1/RESULT.json": {
+      "bytes": 4916,
+      "sha256": "08a7e783aef4e7eabe0823e14af961d70a808ae4674ae23a9ba835af67cee7ab"
+    },
+    "research/goal096/runs/v67-capacity-tools-v1/actual-native-v1/ROOT_POLL.json": {
+      "bytes": 85,
+      "sha256": "9345707dad1a8d34e78727475b555c445454b1a8a98805217ae16ee75727c948"
+    },
+    "research/goal096/runs/v67-native-capacity-closure-r2/CLOSURE.json": {
+      "bytes": 3010,
+      "sha256": "24df60b458963d95a8b688b0848ae30f5322ca44fc9e4df9ebf9302f91044bbe"
+    },
+    "research/goal096/runs/v67-native-capacity-closure-r2/PINS.json": {
+      "bytes": 5563,
+      "sha256": "87bdee480f70d59290f1b3d82c2c7a1f53c703fd26fe92f2f83dfd7712a1b491"
+    },
+    "research/goal096/runs/v67-native-capacity-closure-r2/REPORT.md": {
+      "bytes": 1316,
+      "sha256": "d63f5bdfd93e0e73eb07ae9ba31d402cab900fbbe10406ea91c20bddd4fce86b"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/ROOT_POLL.json": {
+      "bytes": 119,
+      "sha256": "6371570f764a6a7ca047180959222508def7881d52f37f7c48505e8ef957d07e"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/SOURCE_FREEZE.json": {
+      "bytes": 5748,
+      "sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/TEST_FIXTURE_RESTORE.json": {
+      "bytes": 4365,
+      "sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/FIXTURES_AFTER.json": {
+      "bytes": 3268,
+      "sha256": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/FIXTURES_BEFORE.json": {
+      "bytes": 3268,
+      "sha256": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/FULL_GATE.json": {
+      "bytes": 2353,
+      "sha256": "915b399d4ad08af423cb43ba3e3fa7ed1b560e13714924753cb56f437366f55c"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/SOURCE_AFTER.json": {
+      "bytes": 34994,
+      "sha256": "8abd30cecfde1e2e6464eea1811b3d5fc014a16ac2f834f62ce1b8097837b796"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/SOURCE_BEFORE.json": {
+      "bytes": 34994,
+      "sha256": "8abd30cecfde1e2e6464eea1811b3d5fc014a16ac2f834f62ce1b8097837b796"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/launch.json": {
+      "bytes": 817,
+      "sha256": "74661a31d9da07fbd94a06d378ecb6ab4e96040849c7d7b0167d35428a1adb63"
+    },
+    "research/goal096/runs/v67-native-full-packet-v1/actual-native-v1/out/result.json": {
+      "bytes": 675,
+      "sha256": "dc93af2b6950aecc10556511ac7f4391dbbe255c3d8795d8121cdccf03c0ce35"
+    },
+    "research/goal096/runs/v67-native-full-pass-hf-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 2412,
+      "sha256": "6494ddfaa22cc939b732f0ef5216e524fdeee501221ac955ecfc46a1877366cf"
+    },
+    "research/goal096/runs/v67-native-full-pass-hf-v1/ROOT_INDEPENDENT_DOWNLOAD.json": {
+      "bytes": 1312,
+      "sha256": "e239f567d8dfab88e179f11ade99f68e07c790db95385e0aba84fdbc7b0da0a1"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/HANDOFF.md": {
+      "bytes": 3578,
+      "sha256": "f1f62abde81b1c6155ec6631285fcc4c994359295ead02888d27a52adae5b14f"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/PINS.json": {
+      "bytes": 944,
+      "sha256": "59e212f88b065f82c681b5c2fab2f686b389f1ff16bda6937b1ae6deead39550"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/ROOT_HASH_FENCE_FIX.json": {
+      "bytes": 355,
+      "sha256": "0eff592d63f07311e12c39fd0ff24de90059490ed99186845547edd2bd48fdfb"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/VERIFICATION.json": {
+      "bytes": 434,
+      "sha256": "dcbbcc3a1b1dc3851330d25bcb0caf363d95dd9aa4e7df302f961c009e122130"
+    },
+    "research/goal096/runs/v67-tokenizer-smoke-v1/smoke.py": {
+      "bytes": 8126,
+      "sha256": "356b0eebda50252b4152310877dc160e94c204fc2793023c156a55298ce3f7bf"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 4535,
+      "sha256": "c2b34486657cc79d60c8c13d52e00cd6121b9878ee104d661dff4923de20ab53"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/ROOT_DOWNLOAD_REOPEN.json": {
+      "bytes": 3434,
+      "sha256": "a569e604fa3f16974527cde65e37f3044950315d5056a62ca3fbd077f6e5ac70"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/ARTIFACT_MANIFEST.json": {
+      "bytes": 3117,
+      "sha256": "ce8955a0371d6691506209adbf14ad5b23de0d34f78d40850938e5d154f5dc3b"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/FAMILY_COHORT.json": {
+      "bytes": 42344,
+      "sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/FAMILY_DRIVER_REVIEW.json": {
+      "bytes": 2604,
+      "sha256": "ff91e34aa399e3c2870dca0c6eb89aee5308eb9a2fe0bb4267469807b03b2b07"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/FAMILY_PROTOCOL.json": {
+      "bytes": 2789,
+      "sha256": "e0a5af04a7c7a18e8659f3e82a27cfa352941388b7bd6a1ff7d8f1f168c1614c"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/GEMMA_BINDING_REVIEW.json": {
+      "bytes": 922,
+      "sha256": "5437d8034fac8c6dc4cde21201428a1f26400c21a4b7ec160ec325bab478e3b4"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/GEMMA_PARAMETER_PROOF.json": {
+      "bytes": 636,
+      "sha256": "2864fc7f1209d842614210c12c358cb84de01917e82b14378ed4d27e14c8e4fb"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/GEMMA_TERMINAL_HF_RECEIPT.json": {
+      "bytes": 1618,
+      "sha256": "98d181dfaa7001550ea20db532afca0e4d50d93cfa23cde9de17c9a6c726ca0b"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/GEMMA_TERMINAL_ROOT_REOPEN.json": {
+      "bytes": 732,
+      "sha256": "5fbeb6bf95123bebee162620a5db1ce753604623b01ab57e66a6312500dc6f4d"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/QWEN_ASSETS_DOWNLOAD_RESULT.json": {
+      "bytes": 521,
+      "sha256": "0b282fad9a5dc67a1bcdb562e645b7cc38ad0b72a48bda5aa4b5c2aa01094c29"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/QWEN_MODEL_MANIFEST.json": {
+      "bytes": 3912,
+      "sha256": "72f420c3f459cb6b170bdec154e793bffb3e9b491a60ac66fae6072d8f393f18"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/QWEN_PARAMETER_LAYOUT_PROOF.json": {
+      "bytes": 3067,
+      "sha256": "a4260379419275bb0e4c8e994d3d2cbfd9314547d76aee1908cfa993f3e06e86"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/QWEN_PREPARATION_REVIEW.json": {
+      "bytes": 799,
+      "sha256": "8e746b2c1fccb86326eccba636eb3ae847ea6a06d1457bf07ce5dc019f802e81"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V67_TOKENIZER_RESULT.json": {
+      "bytes": 1044,
+      "sha256": "dbdde1f6da92c94f12e0a0c8f8013e4eb1252f61adcadb759e58050cb7939738"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_PACKET_BUILD.json": {
+      "bytes": 39546,
+      "sha256": "b8719b6bf8b70aba42aeb1c13758d7a6c4f39c93f42918bca58ed1b423bd0a43"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_PACKET_HANDOFF.md": {
+      "bytes": 2857,
+      "sha256": "d1baa172b664adff67870946c902f982b780b980977be8239cde1e9e577ccd34"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_PACKET_REVIEW.json": {
+      "bytes": 923,
+      "sha256": "3081f06e1119220bbc9b9eda8a22a18f02a94597a0261047ae11b76295562084"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_PACKET_VERIFICATION.json": {
+      "bytes": 1405,
+      "sha256": "31edab52be42085f38afcab2d64419b74236067d1c5c69aa29151a205f21a26c"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_SOURCE_PUBLICATION.json": {
+      "bytes": 939,
+      "sha256": "b937534e76650bca228533c5cff97f9105d32fe497ec5067e4d8e07fddce1824"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_SOURCE_REVIEW.json": {
+      "bytes": 1447,
+      "sha256": "78f9f0df4077d7874c286481515fd9005f2f77e65c979c1fd7880e8a723d6c2c"
+    },
+    "research/goal096/runs/v68-and-family-essential-hf-v1/stage/V68_TOKENIZER_PREVIEW_RESULT.json": {
+      "bytes": 1331,
+      "sha256": "6a7972ce53c0113757dad7b2647e0e5a94ce6d2ba3ddcffefe33d4cb34d2b9ee"
+    },
+    "research/goal096/runs/v68-native-and-qwen-budget-hf-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 3897,
+      "sha256": "aad42f379fb347ee952c2741fab3b6e4c5c46c7212f294ecda5ec8c8e6da5848"
+    },
+    "research/goal096/runs/v68-native-and-qwen-budget-hf-v1/ROOT_DOWNLOAD_REOPEN.json": {
+      "bytes": 2555,
+      "sha256": "6c79ecb946b6f8787ec3f05a5b47e1cfeacc1b1e027202a68fbe63b4d63b4f6a"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/ACTUAL_MIRROR.json": {
+      "bytes": 241,
+      "sha256": "c330ef600ab345087ec6166d5e3ddeff491dfa740411f2bab045213f88d19775"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/ROOT_NATIVE_REOPEN.json": {
+      "bytes": 526,
+      "sha256": "492e4e93fad2d9f98ed9b72c54f5e00ef934bd5a77126777d7dc37cca53ae4f0"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/ROOT_POLL.json": {
+      "bytes": 121,
+      "sha256": "314ea367b9e7712f8a945691a2add1336d1fd1ba9dd5a2dbc1d6dfc7db5af8a2"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/SOURCE_FREEZE.json": {
+      "bytes": 5748,
+      "sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/TEST_FIXTURE_RESTORE.json": {
+      "bytes": 4365,
+      "sha256": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/FIXTURES_AFTER.json": {
+      "bytes": 3268,
+      "sha256": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/FIXTURES_BEFORE.json": {
+      "bytes": 3268,
+      "sha256": "ea125bdf3fde9e2f56a84a543a8b76c1494dd0da25243e3d5154db3fb0f1515f"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/FULL_GATE.json": {
+      "bytes": 2359,
+      "sha256": "a0cfd947168d396447ee7efe8d784ed20422f349e8fe7119b4915454b26641e4"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/SOURCE_AFTER.json": {
+      "bytes": 35098,
+      "sha256": "32c350d6352fd57ffdddcb78653f0c78ce9772b161e4e758dc5d1077018b0c0b"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/SOURCE_BEFORE.json": {
+      "bytes": 35098,
+      "sha256": "32c350d6352fd57ffdddcb78653f0c78ce9772b161e4e758dc5d1077018b0c0b"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/launch.json": {
+      "bytes": 825,
+      "sha256": "89db9105b606c0760cc1186c2da0f8a1bd7590e09a4fbdfd239f7bae3535157f"
+    },
+    "research/goal096/runs/v68-native-full-packet-v1/actual-native-v1/out/result.json": {
+      "bytes": 677,
+      "sha256": "a63c5d05d6d9ef92d901be08144a0110d5d9eaf40783ad39f1d3b585cedadc25"
+    },
+    "research/goal096/runs/v68-native-full-tools-v1/DERIVATION.json": {
+      "bytes": 3048,
+      "sha256": "50a888c845d72b49c0937e6064e58b898a59f03c3c2b34a4ff60c9d1d62d4794"
+    },
+    "research/goal096/runs/v68-native-full-tools-v1/GREEN.xml": {
+      "bytes": 922,
+      "sha256": "cb8df73293e35f75c27b351b8d8b217a6a056796d1f2351e9ce5ebee1fa57cad"
+    },
+    "research/goal096/runs/v68-native-full-tools-v1/PINS.json": {
+      "bytes": 425,
+      "sha256": "7b64f8849d413dd3691114449178b90f5888bb570ef7314a03e3510257ab2610"
+    },
+    "research/goal096/runs/v68-native-full-tools-v1/build.py": {
+      "bytes": 6935,
+      "sha256": "1b12f9b3703e16455e9005d7f0f5f6207509d06cab25e8505f20929fa70f003f"
+    },
+    "research/goal096/runs/v68-native-full-tools-v1/test_build.py": {
+      "bytes": 1958,
+      "sha256": "48a9e3635d45eba90afe0bc493b1ebab76998e8a9d92b43ef8a06fca3e4901a2"
+    },
+    "research/goal096/runs/v68-native-packet-review-r2/PINS.json": {
+      "bytes": 693,
+      "sha256": "8f58f34729ff947b43d79652d62d6e77241eb65cb30811f2d8d2679c0f9c6739"
+    },
+    "research/goal096/runs/v68-native-packet-review-r2/REVIEW.json": {
+      "bytes": 923,
+      "sha256": "3081f06e1119220bbc9b9eda8a22a18f02a94597a0261047ae11b76295562084"
+    },
+    "research/goal096/runs/v68-source-wire/DESIGN.md": {
+      "bytes": 2602,
+      "sha256": "80fbaf4ba7f6ad71500fb6311ace1717f63168e00993f692a52a2ae503c2fae2"
+    },
+    "research/goal096/runs/v68-source-wire/PINS.json": {
+      "bytes": 1719,
+      "sha256": "bd9de31169b539b9dcf81c52837590fa84debfbbdd4d89d59e108582fc9c61cf"
+    },
+    "research/goal096/runs/v68-source-wire/PUBLICATION.json": {
+      "bytes": 939,
+      "sha256": "b937534e76650bca228533c5cff97f9105d32fe497ec5067e4d8e07fddce1824"
+    },
+    "research/goal096/runs/v68-source-wire/REPORT.md": {
+      "bytes": 3228,
+      "sha256": "8dc36445e960f03e5e3b84a08bcfa3be3d76f7c5bbd5319ff798587088ebb6bc"
+    },
+    "research/goal096/runs/v68-source-wire/SOURCE60.json": {
+      "bytes": 5748,
+      "sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5"
+    },
+    "research/goal096/runs/v68-source-wire/SOURCE_CASE_REOPEN.json": {
+      "bytes": 389,
+      "sha256": "bf18a755cc074d4fb39e448239048da3d33b574e7075f885c6583870b8812f52"
+    },
+    "research/goal096/runs/v68-source-wire/VERIFICATION.json": {
+      "bytes": 4987,
+      "sha256": "bfa4e09bfed62be44cb169de4562f121d7f5b7e1756a9065a5dba16218b9499f"
+    },
+    "research/goal096/runs/v68-wire-tokenizer-preview-v1/PINS.json": {
+      "bytes": 180,
+      "sha256": "b21b91861a011d5658b430ca6a3a43e4ee86bf9f3ac58b7084730316d8a92e8f"
+    },
+    "research/goal096/runs/v68-wire-tokenizer-preview-v1/preview.py": {
+      "bytes": 9244,
+      "sha256": "0ae42d37631786bf51d2706b6d560f9e69920c8c2c55381aa8d3e1b582aefedd"
+    },
+    "research/goal096/runs/v68-wire-tokenizer-preview-v1/prompt_candidate.py": {
+      "bytes": 35145,
+      "sha256": "56b5db71370861dd008aaddcb30077b517a83e1144f591722fa7ed1b89e01746"
+    }
+  },
+  "fresh_native_complete_and_new_HF_proof_verified": true,
+  "last_root_observation_utc": "2026-11-13T20:40:00+00:00",
+  "selected_V45_unchanged": true,
+  "status": "CURATED_IMPORTANT_PROGRESS_ROOT_AUTHORIZED_FOR_MAIN_COMMIT"
+}

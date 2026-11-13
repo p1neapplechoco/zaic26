@@ -1,0 +1,15 @@
+{
+  "HTTP_requests": 0,
+  "benchmark_bodies_opened": 0,
+  "lines": 91,
+  "main_executed": false,
+  "model_generation": 0,
+  "native_actions": 0,
+  "quality_measured": false,
+  "script_sha256": "a7c63a2d4e94d95f5d6e9f08378bfb6c249eaa83e6a9668baea9f81fcbb3df4b",
+  "source60_exact": true,
+  "status": "SOURCE_ONLY_SYNTAX_AND_PIN_CHECK_PASS",
+  "syntax_ast_parse": "PASS",
+  "tests_omitted_by_root_request": true,
+  "tests_run": false
+}

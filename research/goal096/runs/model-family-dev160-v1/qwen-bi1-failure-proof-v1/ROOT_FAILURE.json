@@ -1,0 +1,9 @@
+{
+  "status": "ACTUAL_QWEN_STARTUP_FAILED_UNSUPPORTED_BATCH_INVARIANCE",
+  "pid": 15325,
+  "returncode": 1,
+  "error": "VLLM batch_invariant mode is not supported for GDN_ATTN",
+  "generation_calls": 0,
+  "DEV_question_values_decoded": 0,
+  "observed_utc": "2026-11-13T20:20:41.070768+00:00"
+}

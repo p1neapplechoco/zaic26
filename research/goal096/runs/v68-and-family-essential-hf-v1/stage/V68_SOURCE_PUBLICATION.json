@@ -1,0 +1,21 @@
+{
+  "all60_worktree_and_committed_git_object_sha_exact": true,
+  "branch": "work/goal096-v68-source-wire",
+  "changed_paths": [
+    "src/plan/prompt.py",
+    "tests/test_plan_source_wire.py"
+  ],
+  "clean_worktree": true,
+  "commit": "c86e7f798f9efa9908b4ff3621127f2a521d67de",
+  "merge_or_selected_source_change": false,
+  "model_or_native_calls_by_agent": 0,
+  "native_fixture14_metadata_pin": "3e5365e55ba6d546a773ebdfc5c2535b35166c84ae478c9e5d38323e94f6ca78",
+  "parent_cases_retained": 4485,
+  "parent_commit": "6a84411abf9ae6b0522894c52bc1e0a28f4ae041",
+  "parent_tests143_and_historical_code57_reopened_before_commit": true,
+  "remote": "origin",
+  "remote_exact_ls_remote": "c86e7f798f9efa9908b4ff3621127f2a521d67de\trefs/heads/work/goal096-v68-source-wire",
+  "selected_cases": 4497,
+  "source60_sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+  "status": "PUBLISHED_EXACT_REVIEWED_TWO_FILE_BRANCH"
+}

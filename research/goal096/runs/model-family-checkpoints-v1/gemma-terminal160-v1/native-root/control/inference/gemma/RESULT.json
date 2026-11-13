@@ -1,0 +1,30 @@
+{
+  "family": "gemma",
+  "mode": "inference",
+  "pid": 7582,
+  "pgid": 7582,
+  "start_ticks": 3795389,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-model-family-dev160-v1/tools/driver.py",
+    "--binding",
+    "/marimo/goal096-model-family-dev160-v1/BINDING-gemma.json",
+    "--binding-sha256",
+    "2468cdb438442a78443f22a5cce1673b85a8d10b61eb769ba4fbf0c3d1369f30",
+    "--family",
+    "gemma",
+    "--mode",
+    "inference"
+  ],
+  "binding_sha256": "2468cdb438442a78443f22a5cce1673b85a8d10b61eb769ba4fbf0c3d1369f30",
+  "driver_sha256": "10cc04d9d8b67afb695d3ab51f98aa817fa2427dd9b395b52a15d74d39f32079",
+  "started_utc": "2026-11-13T19:57:37.315290+00:00",
+  "returncode": 0,
+  "finished_utc": "2026-11-13T20:15:34.542914+00:00",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "72503aa147b5718e83f554d02332a6cb96f7f6ac87a8082eff5ee1e2d20c3461",
+  "result_sha256": "d05d20d8388f803311097e7a39b8c032152cffa714f063bcb80e934d052ecaa6",
+  "status": "COMPLETE_UNSCORED_DEV160_FAMILY"
+}

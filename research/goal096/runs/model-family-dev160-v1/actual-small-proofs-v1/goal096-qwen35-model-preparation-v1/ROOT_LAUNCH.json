@@ -1,0 +1,16 @@
+{
+  "pid": 65140,
+  "pgid": 65140,
+  "start_ticks": 3638718,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "/marimo/goal096-qwen35-model-preparation-v1/worker.py"
+  ],
+  "worker_sha256": "575e566dd0d1c75a976b5c96b7fdff86f31212a124778fb3fdc2a57c24a96ca4",
+  "assets_sha256": "bb1a49207b4e7b65bcad9fc3ef13a1ff1fd780d57b7770115ae8b3e49cfddb55",
+  "started_utc": "2026-11-13T19:31:30.607594+00:00",
+  "public_token": false,
+  "expected_runtime_asset_bytes": 19329302904,
+  "model_loaded": false
+}

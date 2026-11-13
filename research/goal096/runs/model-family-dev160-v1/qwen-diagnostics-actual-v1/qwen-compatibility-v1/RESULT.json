@@ -1,0 +1,41 @@
+{
+  "status": "FAILED_CLOSED",
+  "started_utc": "2026-11-13T20:27:47.743490+00:00",
+  "service_sha256": "f4a79ee9502772e365e8f579ce24920057a1d60a4dbd41a6c0e03fa4ff9c0075",
+  "client_sha256": "d5379b8247ac10e8a86c467a8bcf6d3ad2d7b4842cd97304dc05ec5e53fbea80",
+  "bank_sha256": "137b916ca8415ebda17cc4da17385342407a5a6409bb44871b10541a138c8a16",
+  "benchmark_question_values_decoded": 0,
+  "reference_files_opened": 0,
+  "quality_measured": false,
+  "generation_calls": 0,
+  "card": {
+    "id": "qwen35-9b-c2022362",
+    "root": "/marimo/goal096-models/qwen35-c20223623576",
+    "parent": null
+  },
+  "tokenizer_budgets": [
+    {
+      "input_tokens": 133,
+      "max_model_len": 32768,
+      "max_tokens": 4096
+    },
+    {
+      "input_tokens": 287,
+      "max_model_len": 32768,
+      "max_tokens": 4096
+    },
+    {
+      "input_tokens": 746,
+      "max_model_len": 32768,
+      "max_tokens": 4096
+    },
+    {
+      "input_tokens": 1363,
+      "max_model_len": 32768,
+      "max_tokens": 4096
+    }
+  ],
+  "tokenizer_RPCs": 4,
+  "finished_utc": "2026-11-13T20:30:19.857716+00:00",
+  "wall_s": 152.114
+}

@@ -1,0 +1,16 @@
+{
+  "asset_metadata_sha256": "bb1a49207b4e7b65bcad9fc3ef13a1ff1fd780d57b7770115ae8b3e49cfddb55",
+  "blockers": [],
+  "checks": 9,
+  "generation_calls": 0,
+  "independent_checks": 2,
+  "limits": [
+    "Official remote metadata authenticity was not independently fetched; fixed supplied source proof reviewed only.",
+    "No real hub/model/native/network call or actual checkpoint executed."
+  ],
+  "native_actions": 0,
+  "network_calls": 0,
+  "scope": "Pinned public asset preparation; ownership, immutable completed checkpoints, all-asset SHA/git-blob and full vision/MTP index proof, token=False metadata/download calls, failure receipts. No serving or load.",
+  "status": "PASS_SOURCE_ONLY_FICTIONAL_REVIEW",
+  "worker_sha256": "575e566dd0d1c75a976b5c96b7fdff86f31212a124778fb3fdc2a57c24a96ca4"
+}

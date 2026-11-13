@@ -1,0 +1,154 @@
+{
+  "actual_model_calls": 0,
+  "actual_question_or_reference_files_opened": 0,
+  "actual_tokenizer_calls": 0,
+  "all_initial_failures_rechecked_pass": true,
+  "branch": "work/goal096-v68-source-wire",
+  "coherent_selected_coverage": {
+    "deselected": 1,
+    "passed": 4484,
+    "selected": 4497,
+    "single_all_green_full_run": false,
+    "skipped": 13
+  },
+  "commit_created": true,
+  "focused_green": 90,
+  "held": {
+    "SOURCE60.json": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+    "src/plan/prompt.py": "56b5db71370861dd008aaddcb30077b517a83e1144f591722fa7ed1b89e01746",
+    "tests/test_plan_source_wire.py": "2d0512ae267af3a1ceae4d74d340ff3fa67c9b1ce658d4f1a3bbdb36aa30d271"
+  },
+  "independent_green": 15,
+  "independent_review": {
+    "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v68-source-wire-review-r2/REVIEW.json",
+    "sha256": "78f9f0df4077d7874c286481515fd9005f2f77e65c979c1fd7880e8a723d6c2c",
+    "status": "PASS"
+  },
+  "local_full_failed_case_ids": [
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_747_cases_cannot_open_reference_or_import_evaluator"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_cli_pairs_only_24_matching_originals_and_keeps_failed_wrong_rows"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[condition]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[config]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[duplicate]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[fingerprint]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[foreign]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[gold]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[id]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[partial]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[question]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_invalid_inputs_are_rejected_before_reference_access[score]"
+    ],
+    [
+      "tests.test_analyze_generalization_v38",
+      "test_reference_must_match_frozen_official_byte_pin"
+    ],
+    [
+      "tests.test_generalization_schema_probe",
+      "test_actual_prepare_and_execution_preserve_renamed_schema"
+    ],
+    [
+      "tests.test_generalization_schema_probe",
+      "test_thousand_denomination_changes_neither_money_nor_counts"
+    ],
+    [
+      "tests.test_generalization_v38",
+      "test_real_frozen_pipeline_compiler_dates_survive_publication"
+    ]
+  ],
+  "local_full_initial": {
+    "errors": "13",
+    "failures": "3",
+    "hostname": "dih",
+    "name": "pytest",
+    "skipped": "13",
+    "tests": "4497",
+    "time": "369.408",
+    "timestamp": "2026-11-14T02:41:40.461833+07:00"
+  },
+  "local_full_support_recheck": {
+    "errors": "0",
+    "failures": "0",
+    "hostname": "dih",
+    "name": "pytest",
+    "skipped": "0",
+    "tests": "16",
+    "time": "6.796",
+    "timestamp": "2026-11-14T02:49:03.561530+07:00"
+  },
+  "native_gate_performed": false,
+  "parent_commit": "6a84411abf9ae6b0522894c52bc1e0a28f4ae041",
+  "pipeline_or_validator_changed": false,
+  "preparation_dependencies_unchanged": 27,
+  "private_batch_byte_cap": 2048,
+  "private_source_batch_changed": false,
+  "production_delta": {
+    "added": 14,
+    "changed_files": 1,
+    "removed": 3
+  },
+  "public_json_utf8_byte_cap": 8192,
+  "publication": {
+    "commit": "c86e7f798f9efa9908b4ff3621127f2a521d67de",
+    "receipt": "PUBLICATION.json",
+    "remote_exact": true,
+    "sha256": "b937534e76650bca228533c5cff97f9105d32fe497ec5067e4d8e07fddce1824"
+  },
+  "quality_or_attachment_claim": false,
+  "red": {
+    "failed": 4,
+    "passed_preservation": 8
+  },
+  "source_case_proof": {
+    "all_parent_case_ids_retained": true,
+    "deselected": 1,
+    "new_cases": 12,
+    "new_test_modules": [
+      "tests/test_plan_source_wire.py"
+    ],
+    "parent_cases": 4485,
+    "parent_source_sha256": "328aa5df05229f38bc512f60eb05b7bf1c71a95f5e467027c18e69e7c85aade4",
+    "selected_cases": 4497,
+    "source_files": 60,
+    "unchanged_other_source_files": 59,
+    "unchanged_parent_test_files": 143
+  },
+  "status": "PASS_SOURCE_FICTIONAL_REVIEW_WITH_DISCLOSED_LOCAL_FIXTURE_CORRECTION",
+  "token_admission_allowance": 512,
+  "token_counter_rpc_limit": 2,
+  "worktree": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v68-source-wire"
+}

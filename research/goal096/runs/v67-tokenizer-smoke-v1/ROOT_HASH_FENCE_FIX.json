@@ -1,0 +1,8 @@
+{
+  "status": "ROOT_PREFLIGHT_OPAQUE_HASH_ACCESS_FIX_ONLY",
+  "before_sha256": "a7c63a2d4e94d95f5d6e9f08378bfb6c249eaa83e6a9668baea9f81fcbb3df4b",
+  "after_sha256": "356b0eebda50252b4152310877dc160e94c204fc2793023c156a55298ce3f7bf",
+  "ordinary_QA_demo_reads_still_forbidden": true,
+  "generation_routes_still_forbidden": true,
+  "actual_HTTP_calls": 0
+}

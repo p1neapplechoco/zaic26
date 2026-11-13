@@ -1,0 +1,15 @@
+{
+  "status": "PASS_ROOT_NATIVE_FULL_EXIT_EVIDENCE_CASE_AND_HASH_REOPEN",
+  "source60_sha256": "f64c6d83696be1566576b03e14b42a88282ad65ad7abad7fec0abcd320cddbc5",
+  "full_gate_sha256": "a0cfd947168d396447ee7efe8d784ed20422f349e8fe7119b4915454b26641e4",
+  "passed": 4484,
+  "skipped": 13,
+  "deselected": 1,
+  "selected": 4497,
+  "actual_outer_returncode": 0,
+  "actual_child_returncode": 0,
+  "source_and_fixtures_unchanged": true,
+  "all_expected_case_ids_exact": true,
+  "archive_members": 19,
+  "quality_measured": false
+}
