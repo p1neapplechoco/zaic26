@@ -91,6 +91,8 @@ def validate_evidence(question, contract, *, origin=None, profile=None, names=No
     count_proof = _closed_order_count_evidence(question, names, profile or {}, deterministic)
     trusted = {**(quantity_proof or {}), **(phone_proof or {}), **(device_proof or {}), **(debt_proof or {}),
                **(shift_proof or {}), **(tet_proof or {}), **(ranking_proof or {}), **(mtd_proof or {}), **(count_proof or {})}
+    for field in _decoded_modifier_vetoes(question, names, profile or {}) if isinstance(question, str) else ():
+        trusted[field] = unknown_contract()["fields"][field]
     if deterministic["fields"]["output"].get("required_grouping") == "day":
         trusted.setdefault("output", deterministic["fields"]["output"])
     if ordered_proof:
@@ -647,6 +649,82 @@ def _root_calendar_day_count(question, text, profile, names, period_entry):
                           "text": question[frame.start():frame.end()]}] + proof[2]}
 
 
+def _modifier_word(word, canonical):
+    """Read one original token, keeping explicit accents and ambiguous aliases literal."""
+    from src.normalizer.vn_text import LEXICON, telex_decode
+    raw = word.lower()
+    if raw in {canonical, strip_accents(canonical)}:
+        return True
+    if raw != strip_accents(raw):
+        return False
+    readings = set(LEXICON.get(raw, ()))
+    if decoded := telex_decode(raw):
+        readings.add(decoded)
+    return readings == {canonical}
+
+
+def _modifier_name_spans(question, names, profile, start, end):
+    """None is incomplete/ambiguous inventory; observed local names are not grammar."""
+    from src.plan.names import RAW
+    from src.plan.semantic import _cn
+    from src.plan.model_identity import model_key
+    if (names is None or not (set(RAW) | {"item", "customer", "job", "payment_method"}) <= getattr(names, "pairs", {}).keys()
+            or not isinstance(getattr(names, "staff_aliases", None), dict)
+            or any(not isinstance(getattr(names, key, None), (set, list, tuple)) for key in ("ckeys", "pmc"))
+            or profile.get("source_errors") or profile.get("unmatched_declared_sources")
+            or not profile.get("source_bindings") or any(not b.get("source_identities") or not isinstance(b.get("roles"), dict) for b in profile["source_bindings"])):
+        return None
+    text = strip_accents(question).lower(); model_text = question.casefold()
+    if len(text) != len(question) or len(model_text) != len(question):
+        return None
+    identity_text = "".join(c if c.isalnum() or c.isspace() else " " for c in text)
+    labels = [(role, _cn(label) if role == "customer" else label, key)
+              for role, pairs in names.pairs.items() for label, key in pairs if isinstance(label, str) and label]
+    labels += [("customer", _cn(key), key) for key in names.ckeys]
+    labels += [("payment_method", key, key) for key in names.pmc]
+    labels += [("staff", key, key) for key in names.staff_aliases]
+    matches, identities = [], set()
+    for role, label, key in labels:
+        literal = r"\s+".join(map(re.escape, fold(label).split()))
+        for m in re.finditer(r"(?<!\w)" + literal + r"(?!\w)", identity_text) if literal else ():
+            if m.start() < end and start < m.end() and entity_span_allowed(question, m.start(), m.end(), field=role, normalized=identity_text):
+                matches.append(m.span()); identities.add((role, key))
+    for label, key in names.pairs["model"]:
+        if canonical := model_key(label):
+            for m in re.finditer(r"(?<!\w)" + r"[\W_]*".join(map(re.escape, canonical)) + r"(?!\w)", model_text):
+                if m.start() < end and start < m.end():
+                    matches.append(m.span()); identities.add(("model", key))
+    return None if len(identities) > 1 else matches
+
+
+def _decoded_modifier_vetoes(question, names, profile):
+    """Only withhold a shorter reading; never certify a decoded quarter or average."""
+    text = strip_accents(question).lower(); vetoes = set()
+    if len(text) != len(question):
+        return vetoes
+    months = list(re.finditer(r"(?<![\w/\-])(?:(thang\s+|th\s*|t\s*))?(0?[1-9]|1[0-2])(?:\s*[/\-]\s*|\s+nam\s+)(20\d{2}|\d{2})(?![\w/\-])", text))
+    if len(months) == 1 and not months[0][1]:
+        month = months[0]; prefix = re.search(r"\b([^\W\d_]+)[ \t]*$", question[:month.start()])
+        if prefix and prefix[1].lower() not in {"quý", "quy", "q"} and _modifier_word(prefix[1], "quý"):
+            # A name-like prefix still cannot independently own an uncued month.
+            # Explicit month markers were already separated above.
+            vetoes.add("period")
+    heads = list(re.finditer(r"\bdoanh thu\b", text))
+    if len(heads) == 1:
+        head = heads[0]; phrase = re.match(r'''[ \t]+(?P<quote>["'“‘`«]?)([^\W\d_]+)[ \t]+([^\W\d_]+)[ \t]+([^\W\d_]+)[ \t]+([^\W\d_]+)\b''', question[head.end():])
+        expected = ("bình", "quân", "mỗi", "đơn")
+        words = phrase.groups()[1:] if phrase else ()
+        if phrase and all(_modifier_word(raw, value) for raw, value in zip(words, expected)) \
+                and any(raw.lower() not in {value, strip_accents(value)} for raw, value in zip(words, expected)):
+            spans = _modifier_name_spans(question, names, profile, head.start(), head.end() + phrase.end())
+            left, right = head.end() + phrase.start(2), head.end() + phrase.end(5)
+            closing = {'"': '"', "'": "'", '“': '”', '‘': '’', '`': '`', '«': '»'}.get(phrase['quote'])
+            quoted_name = closing and question[head.end()+phrase.end():].lstrip(' \t').startswith(closing)
+            if not quoted_name or spans is None or (left, right) not in spans:
+                vetoes.add("measure")
+    return vetoes
+
+
 def _question_semantics(question, profile=None, *, names=None):
     """Small explicit language contracts; ambiguity leaves each field unknown.
 
@@ -836,6 +914,8 @@ def _question_semantics(question, profile=None, *, names=None):
         root_count = _root_calendar_day_count(question, text, profile or {}, names, result["fields"]["period"])
         if root_count:
             result["fields"]["output"] = root_count
+    for field in _decoded_modifier_vetoes(question, names, profile or {}):
+        result["fields"][field] = unknown_contract()["fields"][field]
     return result
 
 
