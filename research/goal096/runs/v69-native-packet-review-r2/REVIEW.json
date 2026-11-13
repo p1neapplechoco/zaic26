@@ -1,0 +1,51 @@
+{
+  "actual_QA_or_reference_values_read": false,
+  "actual_V69_native_measured": false,
+  "added_payload": [
+    "tests/test_plan_thinking_budget.py"
+  ],
+  "all60_source_and145_tests_support_git_objects_exact": true,
+  "archive_bytes": 1186809,
+  "archive_sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b",
+  "baseline4010_and13skip_specs_exact": true,
+  "blockers": [],
+  "builder_derivation_exact": true,
+  "changed_parent_payload": [
+    "src/agent/llm.py",
+    "src/plan/pipeline.py"
+  ],
+  "commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+  "future_native_expected_if_passes": {
+    "deselected": 1,
+    "passed": 4508,
+    "selected": 4521,
+    "skipped": 13
+  },
+  "historical_code57_exact": true,
+  "local_full": {
+    "deselected": 1,
+    "errors": 0,
+    "failures": 0,
+    "passed": 4508,
+    "selected": 4521,
+    "skipped": 13
+  },
+  "manifest_entries": 317,
+  "members": 318,
+  "model_or_quality_measured": false,
+  "native_fixture_manifest14_exact": true,
+  "native_or_network_actions": 0,
+  "new_cases": 24,
+  "notes": [
+    "Source and test bytes hashed opaquely; manifests/case metadata and local XML summary only.",
+    "Native pod reportsHTTP410; this packet/local result does not satisfy actual native candidate gate."
+  ],
+  "parent_payload_retained": 310,
+  "parent_selected_retained": 4497,
+  "payload_files": 311,
+  "selected_cases": 4521,
+  "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "status": "PASS_THIN_SOURCE_CAPSULE_REVIEW_NATIVE_NOT_RUN",
+  "unchanged_parent_tests": 144,
+  "worker_sha256": "ef3e9c63115c2d7dd163b849629567622076119c22ef33bc0ec6e6438ed91e81"
+}

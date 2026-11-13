@@ -1,0 +1,93 @@
+{
+  "derived_sha256": "b58c0dd53cef5c8339e03be602e14bf4425eba3414012096240c3469c3df1c09",
+  "native_actions": 0,
+  "parent": "research/goal096/runs/v68-native-full-tools-v1/build.py",
+  "parent_sha256": "1b12f9b3703e16455e9005d7f0f5f6207509d06cab25e8505f20929fa70f003f",
+  "status": "EXACT_PARENT_TEMPLATE_SUBSTITUTIONS_ONLY",
+  "substitutions": [
+    [
+      "Extend the verified V67 capsule with compact source wire and twelve fictional controls.",
+      "Extend the verified V68 capsule with an optional thinking budget and24 fictional controls."
+    ],
+    [
+      "v67-native-full-packet-v1/capsule.tar.gz",
+      "v68-native-full-packet-v1/capsule.tar.gz"
+    ],
+    [
+      "c883f67de20019f6fee5f31ff296f168e5b40a0d27c6ab5c9fcb877c27781b91",
+      "952bdf0bb60217b0edf07e867ecca755a866f8956949d5a11855816c86375ca3"
+    ],
+    [
+      "CHANGED = {'src/plan/prompt.py'}",
+      "CHANGED = {'src/agent/llm.py', 'src/plan/pipeline.py'}"
+    ],
+    [
+      "ADDED_TESTS = {'tests/test_plan_source_wire.py'}",
+      "ADDED_TESTS = {'tests/test_plan_thinking_budget.py'}"
+    ],
+    [
+      "len(old) == 316 and len(manifest) == 315",
+      "len(old) == 317 and len(manifest) == 316"
+    ],
+    [
+      "len(payload) == 309",
+      "len(payload) == 310"
+    ],
+    [
+      "len(parent_tests) == 142",
+      "len(parent_tests) == 143"
+    ],
+    [
+      "sum(n.startswith('tests/') for n in parent_payload) == 143",
+      "sum(n.startswith('tests/') for n in parent_payload) == 144"
+    ],
+    [
+      "len(payload) == 310 and set(payload)",
+      "len(payload) == 311 and set(payload)"
+    ],
+    [
+      "len(cases) == len(selected['cases']) == 4497 and len(parent_cases) == 4485",
+      "len(cases) == len(selected['cases']) == 4521 and len(parent_cases) == 4497"
+    ],
+    [
+      "len(cases - parent_cases) == 12",
+      "len(cases - parent_cases) == 24"
+    ],
+    [
+      "{'tests.test_plan_source_wire'}",
+      "{'tests.test_plan_thinking_budget'}"
+    ],
+    [
+      "candidate_name='V68-compact-source-observation-wire'",
+      "candidate_name='V69-optional-thinking-token-budget'"
+    ],
+    [
+      "expected_selected_cases=4497",
+      "expected_selected_cases=4521"
+    ],
+    [
+      "parent_V67_case_ids_preserved=True",
+      "parent_V68_case_ids_preserved=True"
+    ],
+    [
+      "parent_V67_selected_cases=4485",
+      "parent_V68_selected_cases=4497"
+    ],
+    [
+      "parent_V67_source_freeze_sha256=",
+      "parent_V68_source_freeze_sha256="
+    ],
+    [
+      "len(files) == 317",
+      "len(files) == 318"
+    ],
+    [
+      "'manifest_entries': 316, 'payload_files': 310, 'parent_payload_files_retained': 309",
+      "'manifest_entries': 317, 'payload_files': 311, 'parent_payload_files_retained': 310"
+    ],
+    [
+      "'selected_cases': 4497, 'expected_passed_if_native_passes': 4484",
+      "'selected_cases': 4521, 'expected_passed_if_native_passes': 4508"
+    ]
+  ]
+}

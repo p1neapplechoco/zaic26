@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Finish tokenizer-only synthetic repair attachment smoke; consider a separately frozen eligible Qwen3.5-9B model-family DEV control before more LoRA. No source-quality or public-score improvement is claimed.",
+  "next_evaluation": "Finish local V69 optional reasoning-budget checks and native capsule. On a replacement Molab pod, validate the exact source natively and freeze a Qwen9B BI0/budget2048 candidate evaluation on the same ungraded DEV160. No Qwen DEV generation or new quality gain yet.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V68_NATIVE_PASS_QWEN_FICTIONAL_BUDGET_COMPATIBILITY_V45_PUBLIC_0.931_SELECTED",
-  "updated_utc": "2026-11-13T20:42:54.732583+00:00",
+  "status": "V69_SOURCE_PUSHED_LOCAL_PASS_NATIVE_WAITING_REPLACEMENT_V45_SELECTED",
+  "updated_utc": "2026-11-13T20:54:38.989176+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V64",
     "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
@@ -1278,7 +1278,7 @@
         "unchanged_initial_plans": 34,
         "six_corrected_historical_cases_observed_source_interventions": 0,
         "causal_improvement_claim": false,
-        "limits": "workers32→4 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
+        "limits": "workers32\u21924 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
       }
     },
     "new_public_PA_measured": false,
@@ -2885,11 +2885,20 @@
     "private_scored_hf_receipt": "research/goal096/runs/v62-score-private-v1/HF_UPLOAD_RECEIPT.json"
   },
   "latest_runtime_recovery_request": {
+    "status": "POD_GONE_AFTER_COMPLETED_PROOFS_DURABLY_SAVED",
+    "observed_utc": "2026-11-13T20:45:47+00:00",
     "endpoint": "https://sb-22536391bbcbda6f.sb.molab.run/",
-    "GPU_UUID": "GPU-395ccc72-4178-025d-a6d9-b59c2da66c18",
-    "kernel_pid": 23184,
-    "status": "CONNECTED_TOAST_SENT_INSPECTING_RESTORED_FILES",
-    "auth_location": "session memory only; never persisted"
+    "HTTP_status": 410,
+    "execute_connection_check_exit": 1,
+    "replacement_requested": true,
+    "completed_Gemma_rows": 160,
+    "Qwen_DEV_generated": 0,
+    "new_budgeted_repeatability_launch": "NOT_STARTED_CONNECTION_FAILED",
+    "last_completed_native_FULL": "a0cfd947168d396447ee7efe8d784ed20422f349e8fe7119b4915454b26641e4",
+    "essential_private_HF_revision": "9a896cd8b9c9a445c640596e0b1f4d45b8a7a9e0",
+    "Gemma_terminal_private_HF_revision": "1daf81b931ca0a65179fe984db65e549ea458d93",
+    "source_curation_commit": "d16f340e8f8bdf1c1d91f61726d925548c6e4e33",
+    "local_V69_work_continues": true
   },
   "serving_repeatability_diagnostic": {
     "status": "COMPLETE_64_UNGRADED_WITH_INDEPENDENT_AUDIT",
@@ -3707,5 +3716,40 @@
     "native_full_passed": false,
     "accuracy_measured": false,
     "selected_baseline_changed": false
+  },
+  "thinking_budget_candidate": {
+    "candidate": "V69",
+    "status": "PUSHED_LOCAL_FULL_PASS_NATIVE_NOT_RUN",
+    "source_commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+    "branch": "work/goal096-v69-thinking-budget",
+    "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+    "changed_production_files": [
+      "src/agent/llm.py",
+      "src/plan/pipeline.py"
+    ],
+    "production_added_lines": 17,
+    "default_thinking_token_budget": null,
+    "proposed_Qwen_diagnostic_budget": 2048,
+    "local_selected": 4521,
+    "local_passed": 4508,
+    "local_original_skipped": 13,
+    "local_deselected": 1,
+    "local_actual_returncode": 0,
+    "peer_focused_passed": 27,
+    "parent_case_ids_retained": 4497,
+    "unchanged_preparation_dependencies": 27,
+    "native_full_measured": false,
+    "Qwen_DEV_generated": 0,
+    "accuracy_measured": false,
+    "optimizer_updates": 0,
+    "progress": "research/goal096/V69_PROGRESS.md",
+    "private_HF_checkpoint": {
+      "revision": "b7dd5b235f935ad2c7041f345161e7b5cfe146d6",
+      "prefix": "experiments/goal096/2026-11-13/v69-reviewed-thinking-budget-native-ready",
+      "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/b7dd5b235f935ad2c7041f345161e7b5cfe146d6/experiments/goal096/2026-11-13/v69-reviewed-thinking-budget-native-ready",
+      "file_count": 13,
+      "all_files_root_independently_downloaded": true
+    },
+    "native_capsule_sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b"
   }
 }

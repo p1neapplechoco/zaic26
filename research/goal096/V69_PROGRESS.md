@@ -1,0 +1,11 @@
+V69 adds an optional `thinking_token_budget` to planner calls. The default `None` preserves existing request bodies. A configured nonnegative integer must be smaller than the effective output allowance and requires thinking mode. Short nonthinking cutoff recovery omits the cap; subsequent thinking attempts retain it. Attempt telemetry and run configuration record the setting.
+
+The change is generic: two production files gain 17 lines. All other 58 source files, 144 parent test/support files and 27 preparation dependencies remain unchanged. Source60: `8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0`.
+
+All 4,497 parent test identities remain, with 24 new fictional controls (4,521 selected). The new controls failed before implementation and pass afterward. Independent review passed 27 focused checks. The complete local suite exited zero: 4,508 passed, 13 existing skips and one deselection. Commit `4d3065b0baa075bb918c85ebcad03f44f7c7697e` is pushed on `work/goal096-v69-thinking-budget`; the worktree is clean. This does not establish a Molab native result.
+
+The motivating Molab diagnostic used four fictional prompts, with no benchmark generation or reference reads. Under Qwen BI0 and a 4,096-token output cap, unrestricted reasoning produced one valid final JSON and three cutoffs. A 2,048-token reasoning cap produced four valid final JSON responses and no cutoffs. This is transport and budget evidence, not an accuracy measurement.
+
+Molab returned HTTP 410 after those diagnostics and V68 native validation were durably saved. A replacement URL/token is pending for V69 native validation and a newly frozen evaluation. The original Gemma160 result remains unscored. No Qwen DEV generation, optimizer update or selected-submission change has occurred. V45 remains selected at PUBLIC PA 0.931; last selected full TRAIN PA is 0.954. The PUBLIC 0.96+ goal is unmet.
+
+The exact native-ready source capsule is privately checkpointed at HF revision `b7dd5b235f935ad2c7041f345161e7b5cfe146d6`; all 13 artifacts were independently downloaded and verified. Capsule SHA: `08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b`. This checkpoint remains unexecuted natively.

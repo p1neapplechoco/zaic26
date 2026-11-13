@@ -1,0 +1,41 @@
+{
+  "actual_native_or_model_or_network_calls": 0,
+  "actual_question_or_reference_reads": 0,
+  "checked": [
+    "Exact-parent positional request kwargs serialize identically when new budget absent; source branch leaves extra_body unchanged forNone.",
+    "Actual int0 and4095 propagate through initial+repair with effectiveoutput4096 and exact attempt telemetry.",
+    "Nonthinking short recovery omits budget; later thinkingrepair restores it.",
+    "Cap rechecked against effective recoveryoutput; invalid oversized cap stops before chat.",
+    "Direct client rejects bool/nonint/negative/cap>=max/thinkingFalse before transport.",
+    "Model intent and other existing callers keep defaultNone/nonthinking behavior; signature additions last preserve old positionals.",
+    "Config identity records optional value; defaultconfig nowincludesNone as intended, distinct from unchanged default request/attempt shapes."
+  ],
+  "combined_passed": 27,
+  "findings": [],
+  "fixture_scope_correction": "Initial external peer file lacked its own tiny_sem fixture import;2setup errors preserved, corrected only review-file import,27thenPASS.",
+  "fresh_peer_passed": 3,
+  "held": {
+    "SOURCE60.json": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+    "src/agent/llm.py": "1a709becd4c98731f8c808f15f1ac25d2511db389327a491cf793885185418ca",
+    "src/plan/pipeline.py": "fba9876da3c123c3470625cda83ca63144a6f44988dde1a64d699688eca4bbbd",
+    "tests/test_plan_thinking_budget.py": "01e6a488dad6c80504287116d95ef0023e12fdef46cd9071af63f88f5fcf533a"
+  },
+  "limits": [
+    "Real vLLM/parser support and all candidate native/compatibility/quality gates remain unmeasured by this source/mock review.",
+    "Root reports podHTTP410 after completed V68/proof persistence; no V69 native or model test occurred.",
+    "Thinking budget adds a decoder factor; no pure-model or accuracy claim follows."
+  ],
+  "new_case_module": "tests.test_plan_thinking_budget",
+  "new_cases": 24,
+  "owner_passed": 24,
+  "parent_cases_retained": 4497,
+  "parent_commit": "c86e7f798f9efa9908b4ff3621127f2a521d67de",
+  "preparation_dependencies_unchanged": 27,
+  "production_added_lines": 17,
+  "production_edits_by_reviewer": false,
+  "selected_cases": 4521,
+  "source_files": 60,
+  "status": "PASS_SOURCE_AND_FICTIONAL_REVIEW_NO_BLOCKER",
+  "unchanged_other_source": 58,
+  "unchanged_parent_test_files": 144
+}

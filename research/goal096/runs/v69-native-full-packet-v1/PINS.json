@@ -1,0 +1,7 @@
+{
+  "research/goal096/runs/v69-native-full-packet-v1/BUILD.json": "3430f92ff7d9fd87211cb77c21ee99444d7d7551564716d53024fe1760146211",
+  "research/goal096/runs/v69-native-full-packet-v1/VERIFICATION.json": "d61ace058ee5950c7bdb0a6ffaf46cf56c279d2ae5fe34beef611c04e932d79b",
+  "research/goal096/runs/v69-native-full-packet-v1/capsule.tar.gz": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b",
+  "research/goal096/runs/v69-native-full-tools-v1/DERIVATION.json": "69a4a81ebe7bf6635b1e429464a783b53ef34cf284452a0ae9f4240a88fc765c",
+  "research/goal096/runs/v69-native-full-tools-v1/build.py": "b58c0dd53cef5c8339e03be602e14bf4425eba3414012096240c3469c3df1c09"
+}

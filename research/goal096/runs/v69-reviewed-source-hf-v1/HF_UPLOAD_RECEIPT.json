@@ -1,0 +1,87 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "b7dd5b235f935ad2c7041f345161e7b5cfe146d6",
+  "prefix": "experiments/goal096/2026-11-13/v69-reviewed-thinking-budget-native-ready",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/b7dd5b235f935ad2c7041f345161e7b5cfe146d6/experiments/goal096/2026-11-13/v69-reviewed-thinking-budget-native-ready",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/b7dd5b235f935ad2c7041f345161e7b5cfe146d6",
+  "files": {
+    "source-capsule.tar.gz": {
+      "bytes": 1186809,
+      "sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b"
+    },
+    "SOURCE_VERIFICATION.json": {
+      "bytes": 1147,
+      "sha256": "d2f2a9816f42e6d8e66f6d96b68ecf59ac67dc397758babad119465127483b44"
+    },
+    "SOURCE_FREEZE.json": {
+      "bytes": 5748,
+      "sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0"
+    },
+    "SOURCE_PUBLICATION.json": {
+      "bytes": 599,
+      "sha256": "49b00ebf9480c015d7d8d813ab9704530606447c658f92f9b979ee510cf547a3"
+    },
+    "SOURCE_REVIEW.json": {
+      "bytes": 2395,
+      "sha256": "ef2acf49c4d4d81e6b0077b5f0db0f23809ca050ee776fafcf045b5239ad4551"
+    },
+    "NATIVE_PACKET_BUILD.json": {
+      "bytes": 39920,
+      "sha256": "3430f92ff7d9fd87211cb77c21ee99444d7d7551564716d53024fe1760146211"
+    },
+    "NATIVE_PACKET_REVIEW.json": {
+      "bytes": 1669,
+      "sha256": "20910b52776c913851ab0cdf8a538b3de35fa75b4a49829ab447a2806e485556"
+    },
+    "NATIVE_PACKET_PINS.json": {
+      "bytes": 675,
+      "sha256": "86bbd53027a4efe2bf307b80aae8898d7af0e1d13572b678003afa5bbd2b554d"
+    },
+    "CANDIDATE_CONFIG.json": {
+      "bytes": 533,
+      "sha256": "e651b52e9513a964db87c602cf896ab9707f83ff45f734eeab778632505329b9"
+    },
+    "CANDIDATE_PREPARED_UNBOUND.json": {
+      "bytes": 2078,
+      "sha256": "d7a34834345f60f3455b63b6824fb4df0a80689c28c6782d739160ae140ce1e1"
+    },
+    "POD_GONE.json": {
+      "bytes": 764,
+      "sha256": "c14ab36613b5f3d37e252ff6c8247c60d330622e89cbb216c61f122fb4ad5bd0"
+    },
+    "V69_PROGRESS.md": {
+      "bytes": 1897,
+      "sha256": "aa41d2b0d3e156f57832dd5fdf8cb981146c3fd6aa525c6ee3861b7c3dd44bbd"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1728,
+      "sha256": "57a65c1b316dd0f1bc41a3b1e51d27c0e02cf0079e45a02180cbb18dc2a861ba"
+    }
+  },
+  "file_count": 13,
+  "bytes": 1245962,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "V69_SOURCE_PUSHED_LOCAL_FULL_PASS_NATIVE_PENDING_REPLACEMENT_POD",
+  "verified_results": {
+    "source_commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+    "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+    "local_passed": 4508,
+    "local_original_skipped": 13,
+    "local_deselected": 1,
+    "local_selected": 4521,
+    "local_actual_returncode": 0,
+    "source_peer_focused_passed": 27,
+    "native_full_measured": false,
+    "Qwen_DEV_generated": 0,
+    "quality_measured": false,
+    "optimizer_updates": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T20:58:23.202601+00:00"
+}

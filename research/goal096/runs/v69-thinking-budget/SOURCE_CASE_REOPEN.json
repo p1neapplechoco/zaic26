@@ -1,0 +1,19 @@
+{
+  "all_parent_case_ids_retained": true,
+  "collection_sha256": "9c3b51b1c8b3986b8da88d934a9ec30e4fa2e42b0fb986068d631073914d6ae6",
+  "collection_stdout_sha256": "16a7cb9ea93f8836461d2c021d4835f2f5982a54200fa8dfc379bbef1fb20421",
+  "deselected": 1,
+  "new_cases": 24,
+  "new_test_modules": [
+    "tests.test_plan_thinking_budget"
+  ],
+  "original_4010_retained": true,
+  "original_skip_specs_retained": 13,
+  "other_source_unchanged": 58,
+  "parent_cases": 4497,
+  "parent_test_files_unchanged": 144,
+  "preparation_dependencies_unchanged": 27,
+  "selected_cases": 4521,
+  "source_files": 60,
+  "status": "PASS_SOURCE_AND_CASE_PRESERVATION"
+}

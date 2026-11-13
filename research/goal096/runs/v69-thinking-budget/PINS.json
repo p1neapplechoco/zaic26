@@ -1,0 +1,16 @@
+{
+  "BASELINE.xml": "a011d8bdbec1f623510d24354c2b4964b1b866c5c8206346d159cd57390940af",
+  "FIXTURE_RESTORE.json": "796f16eb72b17d99a1491553ca773beefed4ec4cbdf47a5e205b5225ca36b954",
+  "FULL_LOCAL.xml": "d3bef1d874727238271d15ad2784599d1b5499b37efc0e20b5cd7a9f01a6666f",
+  "GREEN.xml": "3406e2f5847f2ba7c0d62e389d6cfa7da38cff34702353f5bdd70c04dbffa8e3",
+  "RED.xml": "07c22d750eb09abffaeff461a330784abaa42d711725a7abcd40aa66e919985e",
+  "REPORT.md": "438a46e5752c324ff51b5bfa3f1e9bfbae7a029759faf52c2214acb2eb84363a",
+  "SOURCE60.json": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "SOURCE_CASE_REOPEN.json": "cb6bc956ead9f1d87b9781ca0e759ef43b936bade6de2db6c2dd761f75b29ed4",
+  "VERIFICATION.json": "d2f2a9816f42e6d8e66f6d96b68ecf59ac67dc397758babad119465127483b44",
+  "collection-v1/COLLECTION.json": "9c3b51b1c8b3986b8da88d934a9ec30e4fa2e42b0fb986068d631073914d6ae6",
+  "collection-v1/COLLECTION.out": "16a7cb9ea93f8836461d2c021d4835f2f5982a54200fa8dfc379bbef1fb20421",
+  "worktree/src/agent/llm.py": "1a709becd4c98731f8c808f15f1ac25d2511db389327a491cf793885185418ca",
+  "worktree/src/plan/pipeline.py": "fba9876da3c123c3470625cda83ca63144a6f44988dde1a64d699688eca4bbbd",
+  "worktree/tests/test_plan_thinking_budget.py": "01e6a488dad6c80504287116d95ef0023e12fdef46cd9071af63f88f5fcf533a"
+}

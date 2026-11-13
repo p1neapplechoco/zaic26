@@ -1,0 +1,17 @@
+{
+  "status": "SOURCE_COMMITTED_PUSHED_AND_REMOTE_VERIFIED",
+  "commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+  "parent": "c86e7f798f9efa9908b4ff3621127f2a521d67de",
+  "branch": "work/goal096-v69-thinking-budget",
+  "worktree_clean": true,
+  "changed_files": [
+    "src/agent/llm.py",
+    "src/plan/pipeline.py",
+    "tests/test_plan_thinking_budget.py"
+  ],
+  "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "native_measured": false,
+  "quality_measured": false,
+  "root_remote_observed": true,
+  "recorded_utc": "2026-11-13T20:58:05.882388+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "status": "POD_GONE_AFTER_COMPLETED_PROOFS_DURABLY_SAVED",
+  "observed_utc": "2026-11-13T20:45:47+00:00",
+  "endpoint": "https://sb-22536391bbcbda6f.sb.molab.run/",
+  "HTTP_status": 410,
+  "execute_connection_check_exit": 1,
+  "replacement_requested": true,
+  "completed_Gemma_rows": 160,
+  "Qwen_DEV_generated": 0,
+  "new_budgeted_repeatability_launch": "NOT_STARTED_CONNECTION_FAILED",
+  "last_completed_native_FULL": "a0cfd947168d396447ee7efe8d784ed20422f349e8fe7119b4915454b26641e4",
+  "essential_private_HF_revision": "9a896cd8b9c9a445c640596e0b1f4d45b8a7a9e0",
+  "Gemma_terminal_private_HF_revision": "1daf81b931ca0a65179fe984db65e549ea458d93",
+  "source_curation_commit": "d16f340e8f8bdf1c1d91f61726d925548c6e4e33",
+  "local_V69_work_continues": true
+}

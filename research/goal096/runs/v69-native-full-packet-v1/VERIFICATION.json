@@ -1,0 +1,29 @@
+{
+  "archive_bytes": 1186809,
+  "archive_sha256": "08701975ba38216f9fb64f40194898167deb795f8694298c38e8aacbf838542b",
+  "commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+  "fixture_manifest_byte_exact": true,
+  "future_expected_passed": 4508,
+  "manifest_entries": 317,
+  "members": 318,
+  "native_full_measured": false,
+  "new_cases": 24,
+  "new_tests": [
+    "tests/test_plan_thinking_budget.py"
+  ],
+  "original_deselected": 1,
+  "original_skips": 13,
+  "parent_payload_retained": 310,
+  "parent_selected_retained": 4497,
+  "payload_files": 311,
+  "quality_measured": false,
+  "selected": 4521,
+  "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "source_changes": [
+    "src/agent/llm.py",
+    "src/plan/pipeline.py"
+  ],
+  "source_files": 60,
+  "status": "PASS_LOCAL_CAPSULE_REOPEN_NATIVE_NOT_RUN",
+  "worker_sha256": "ef3e9c63115c2d7dd163b849629567622076119c22ef33bc0ec6e6438ed91e81"
+}

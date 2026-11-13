@@ -1,0 +1,42 @@
+{
+  "status": "PREPARED_UNBOUND_V69_QWEN_CANDIDATE_NOT_AUTHORIZING_INFERENCE",
+  "source_commit": "4d3065b0baa075bb918c85ebcad03f44f7c7697e",
+  "source60_sha256": "8d416fc18403be6c6d089053fb6178f894e24f7f7f7a6e12bd97b3625d61b7b0",
+  "native_FULL_sha256": null,
+  "source_config_sha256": "9a21f3864900413ae4acd73e4d1d8924f2c293597e4c57b124563ba14d211b9a",
+  "candidate_config_sha256": "e651b52e9513a964db87c602cf896ab9707f83ff45f734eeab778632505329b9",
+  "config_changes": {
+    "thinking_token_budget": 2048
+  },
+  "model_repo": "Qwen/Qwen3.5-9B",
+  "model_revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+  "total_checkpoint_parameters": 9653104368,
+  "serving": {
+    "VLLM_BATCH_INVARIANT": "0",
+    "VLLM_USE_FLASHINFER_SAMPLER": "0",
+    "dtype": "bfloat16",
+    "max_model_len": 32768,
+    "max_num_seqs": 48,
+    "workers": 32,
+    "reasoning_parser": "qwen3",
+    "language_model_only": true
+  },
+  "cohort_sha256": "143d4b4a62bd9b514226b8333971fdedd6abfd18c16f8d86397f60a2559fdaa9",
+  "candidate_cases": 160,
+  "comparison": "Descriptive candidate-versus-saved Gemma160 control. Model, serving BI mode, source version and reasoning budget differ explicitly; no isolated causal model claim.",
+  "before_inference": [
+    "Replacement live Molab kernel",
+    "Exact source native full pass",
+    "Full model17-file identity and actual service process/environment proof",
+    "Completed budgeted production-client fictional schema/thinking/tokenizer/repeatability observations, reporting all cutoffs/errors/variants",
+    "Exact raw/prepared/cache27-dependency proof and source-only preflight actual0",
+    "Final immutable binding/protocol and protected input/runtime identity"
+  ],
+  "before_reference": "Both160 complete exact journals/submissions with actual child/owned exits0, unchanged protected closures and durable verified backup before selected-only decoding.",
+  "benchmark_generation_calls": 0,
+  "reference_files_opened": 0,
+  "quality_measured": false,
+  "selected_PUBLIC_PA": 0.931,
+  "last_selected_full_TRAIN_PA": 0.954,
+  "optimizer_updates": 0
+}
