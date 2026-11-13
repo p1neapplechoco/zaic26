@@ -10,10 +10,10 @@
     "train_PA": 0.935,
     "holdout_PA": 0.908432
   },
-  "next_evaluation": "Run the preregistered three-arm DEV160 pilot after binding review; preserve complete actual-exit artifacts for all arms before unchanged TRAIN grading. No automatic promotion from this small pilot.",
+  "next_evaluation": "Finish generic metadata-reader fix review/native gates; verify actual bounded evidence attachment before another source-inspection quality run. Keep thinking enabled. Wider DEV and full PUBLIC1000 are required before candidate selection.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
-  "status": "V66_FROZEN_DEV160_THREE_ARM_INFERENCE_RUNNING_V45_SELECTED",
-  "updated_utc": "2026-11-13T17:27:49.379853+00:00",
+  "status": "DEV160_PILOT_GRADED_METADATA_FIX_IN_REVIEW_V45_PUBLIC_0.931_SELECTED",
+  "updated_utc": "2026-11-13T18:30:19.815342+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V64",
     "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
@@ -29,17 +29,21 @@
     "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
   },
   "hf_checkpoint": {
-    "candidate": "V64",
-    "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
-    "status": "UNSCORED_INFERENCE_PREFIX_PRIVATE_VERIFIED",
-    "revision": "0e6a8addd4f06988b2ebc238ed504a3513722d2b",
-    "prefix": "experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/eac843f6c06b236090e7/32aede262006463887650977df66e7cf/attempt-1",
-    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/0e6a8addd4f06988b2ebc238ed504a3513722d2b/experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/eac843f6c06b236090e7/32aede262006463887650977df66e7cf/attempt-1",
-    "completed_cases": 90,
-    "total_cases": 1000,
-    "terminal_complete": false,
+    "candidate": "V66_DEV160_THREE_ARM",
+    "status": "COMPLETE_TERMINAL_PRIVATE_VERIFIED_INDEPENDENTLY_GRADED",
+    "revision": "31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+    "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/31297fbcd66a94f810527bbb3bf4e1fbe92d943d/experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+    "completed_cases": 480,
+    "total_cases": 480,
+    "by_arm": {
+      "repair_context_only": 160,
+      "repair_context_and_source_inspection": 160,
+      "repair_context_no_thinking": 160
+    },
+    "terminal_complete": true,
     "all_files_independently_downloaded": true,
-    "file_count": 5
+    "file_count": 3
   },
   "automatic_backup": {
     "status": "terminal_durable_1000",
@@ -3111,7 +3115,7 @@
     "root_independent_download": "research/goal096/runs/v64-final-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
   },
   "source_repair_DEV160_pilot": {
-    "status": "FROZEN_THREE_ARM_INFERENCE_RUNNING_UNSCORED",
+    "status": "COMPLETE_INDEPENDENTLY_GRADED_DEV160_NOT_FULL_TRAIN_OR_PUBLIC",
     "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
     "questions": 160,
     "DEV_businesses": 20,
@@ -3119,7 +3123,7 @@
     "question_asof_JSON_values_decoded_for_selection": 0,
     "reference_files_opened_for_selection": 0,
     "same_source_arms": "repair_context=true with source inspection off/on",
-    "model_calls": null,
+    "model_calls": 1025,
     "implementation_and_native_gates_pending": false,
     "driver_fictional_tests_passed": 36,
     "driver_status": "D795_REVIEWED_NATIVE_PREFLIGHT_PASS",
@@ -3142,7 +3146,146 @@
     "first_arm": "repair_context_only",
     "binding_review": "PASS_NO_CONCRETE_BLOCKER",
     "service_review": "PASS_NO_CONCRETE_BLOCKER",
-    "generation_calls": null
+    "generation_calls": null,
+    "latest_durable_prefix": {
+      "revision": "31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+      "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+      "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/31297fbcd66a94f810527bbb3bf4e1fbe92d943d/experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+      "file_count": 3,
+      "bytes": 9284942,
+      "completed_utc": "2026-11-13T18:19:42.345048+00:00",
+      "completed_cases": {
+        "repair_context_only": 160,
+        "repair_context_and_source_inspection": 160,
+        "repair_context_no_thinking": 160
+      },
+      "terminal_complete": true,
+      "root_independent_download": "research/goal096/runs/dev160-operational-checkpoints-v1/terminal160-160-160-v1/ROOT_DOWNLOAD_REOPEN.json"
+    },
+    "completed_unscored_arms": {
+      "repair_context_only": {
+        "actual_child_returncode": 0,
+        "finished_utc": "2026-11-13T17:51:14.285727+00:00",
+        "run_id": "c783cfb2ddbec75fe44805ad0f09efa8fd1802b0c54f2fed5e5f64c90af59199",
+        "completed": 160,
+        "recorded_generation_attempts": 340,
+        "cutoffs": 3,
+        "prompt_tokens": 2999172,
+        "completion_tokens": 180312,
+        "usage_complete": true,
+        "protected_unchanged": true,
+        "driver_wall_s": 1463.832
+      }
+    },
+    "terminal_helper": {
+      "status": "INDEPENDENT_REVIEW_PASS_16_FICTIONAL_CONTROLS_NO_ACTUAL_GRADE",
+      "helper_sha256": "52389c12bc4f9f7542276c52e5c36a8402c573ff93069dfe69dd1285458f82e3",
+      "review": "research/goal096/runs/dev160-terminal-review-r2/REVIEW.json",
+      "reference_files_opened": 0
+    },
+    "actual_controller_returncode": 0,
+    "all_three_actual_child_returncodes": [
+      0,
+      0,
+      0
+    ],
+    "completed_per_arm": 160,
+    "results": [
+      {
+        "arm": "repair_context_and_source_inspection",
+        "PA": 0.975,
+        "abstain": 4,
+        "correct": 156,
+        "n": 160,
+        "wrong": 0,
+        "generation_attempts": 340,
+        "cutoffs": 3,
+        "completion_tokens": 180312,
+        "driver_wall_s": 1451.497,
+        "missing_usage": 0,
+        "attached_batches": 0
+      },
+      {
+        "arm": "repair_context_no_thinking",
+        "PA": 0.925,
+        "abstain": 6,
+        "correct": 151,
+        "n": 160,
+        "wrong": 3,
+        "generation_attempts": 345,
+        "cutoffs": 0,
+        "completion_tokens": 15315,
+        "driver_wall_s": 168.17,
+        "missing_usage": 0,
+        "attached_batches": 0
+      },
+      {
+        "arm": "repair_context_only",
+        "PA": 0.975,
+        "abstain": 4,
+        "correct": 156,
+        "n": 160,
+        "wrong": 0,
+        "generation_attempts": 340,
+        "cutoffs": 3,
+        "completion_tokens": 180312,
+        "driver_wall_s": 1463.832,
+        "missing_usage": 0,
+        "attached_batches": 0
+      }
+    ],
+    "paired": {
+      "repair_context_and_source_inspection__repair_context_no_thinking": {
+        "PA_delta": -0.05,
+        "improved": 1,
+        "n": 160,
+        "signed_delta_sum": -8,
+        "transitions": {
+          "0->0": 3,
+          "0->1": 1,
+          "1->-1": 3,
+          "1->0": 3,
+          "1->1": 150
+        },
+        "unchanged": 153,
+        "worsened": 6
+      },
+      "repair_context_only__repair_context_and_source_inspection": {
+        "PA_delta": 0.0,
+        "improved": 0,
+        "n": 160,
+        "signed_delta_sum": 0,
+        "transitions": {
+          "0->0": 4,
+          "1->1": 156
+        },
+        "unchanged": 160,
+        "worsened": 0
+      },
+      "repair_context_only__repair_context_no_thinking": {
+        "PA_delta": -0.05,
+        "improved": 1,
+        "n": 160,
+        "signed_delta_sum": -8,
+        "transitions": {
+          "0->0": 3,
+          "0->1": 1,
+          "1->-1": 3,
+          "1->0": 3,
+          "1->1": 150
+        },
+        "unchanged": 153,
+        "worsened": 6
+      }
+    },
+    "full_TRAIN_metric": false,
+    "full_PUBLIC_metric": false,
+    "source_evidence_batches_attached": 0,
+    "inspection_quality_tested": false,
+    "no_thinking_rejected": true,
+    "reference_selected_values_decoded": 160,
+    "reference_unselected_values_decoded": 0,
+    "result": "research/goal096/V66_DEV160_RESULT.json"
   },
   "hf_V65_native_and_V64_diagnostic": {
     "status": "uploaded_and_download_verified",
@@ -3223,5 +3366,28 @@
     "completed_utc": "2026-11-13T17:23:14.217763+00:00",
     "receipt": "research/goal096/runs/v66-native-and-dev160-ready-hf-v1/HF_UPLOAD_RECEIPT.json",
     "root_independent_download": "research/goal096/runs/v66-native-and-dev160-ready-hf-v1/ROOT_INDEPENDENT_DOWNLOAD.json"
+  },
+  "V66_metadata_limit_diagnosis": {
+    "status": "SOURCE_ONLY_DIAGNOSIS_ISOLATED_FIX_DESIGN_AUTHORIZED",
+    "diagnostic": "research/goal096/runs/v66-metadata-limit-diagnostic-v1/DIAGNOSTIC.json",
+    "train_businesses_over_current_cap": 26,
+    "public_businesses_over_current_cap": 13,
+    "current_cap_bytes": 262144,
+    "chosen_separate_semantic_cap_bytes": 16777216,
+    "full_JSON_validation_retained": true,
+    "isolated_fix_started": true,
+    "current_inference_source_changed": false,
+    "quality_measured": false
+  },
+  "hf_DEV160_scored_essentials": {
+    "status": "uploaded_and_download_verified",
+    "revision": "8c964f320b72458264fb73eb97fe10e4828aed48",
+    "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/graded-three-arm-v1",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/8c964f320b72458264fb73eb97fe10e4828aed48/experiments/goal096/2026-11-13/dev160-source-repair/graded-three-arm-v1",
+    "file_count": 14,
+    "bytes": 155657,
+    "completed_utc": "2026-11-13T18:27:16.124654+00:00",
+    "receipt": "research/goal096/runs/dev160-scored-essentials-hf-v1/HF_UPLOAD_RECEIPT.json",
+    "root_independent_download": "research/goal096/runs/dev160-scored-essentials-hf-v1/ROOT_INDEPENDENT_DOWNLOAD.json"
   }
 }

@@ -1,0 +1,70 @@
+{
+  "status": "PASS_SOURCE_FICTIONAL_AND_BOUNDED_METADATA_REVIEW_NO_ACTUAL_GRADE",
+  "helper_sha256": "52389c12bc4f9f7542276c52e5c36a8402c573ff93069dfe69dd1285458f82e3",
+  "test_sha256": "cefc1131c427ad89175ea1bc90c90f35ea9a4011280edc12ea383aaa4f5294e7",
+  "owner_pin_entries_reopened": 22,
+  "owner_pins_sha256": "f9347e9fd9ca3655fabb7a5b05cf8c3beef17c1b34a5baf7f0d52ce332528f3b",
+  "controls": {
+    "passed": 16,
+    "owner": 8,
+    "independent": 8,
+    "failed": 0,
+    "errors": 0,
+    "junit_sha256": "0a45867b349b51716129dd093758bee04dfe190a20508e1f02dea74f03674b73",
+    "independent_source_sha256": "6153838bbb16919462c4e90c96affa47012d1aba635305c31db01d059ca64811"
+  },
+  "closed_findings": {
+    "original_question_row_proof": "Each saved question row hashes to the original preregistered cohort row before labels.",
+    "raw_source_and_implementation": "Selected raw snapshot equals fixed PREP input map; identity source_files and implementation join exact raw/source snapshots.",
+    "genuine_red_evidence": {
+      "path": "dev160-terminal-tools-v1/ROW_SOURCE_RED.xml",
+      "sha256": "b6290d83b277ab0c86ed0d97cd23ed4e8d94488033c3613eb1b2c5bc2d8d455a",
+      "failed": 2
+    },
+    "previous_helper_preserved_sha256": "43d60c5bfa362aec33eff3f3fd6ab3a1ad4549802a1f6e2e5f1d75427c232d3a"
+  },
+  "independent_negatives": [
+    "owned controller nonzero exit",
+    "controller birth mismatch",
+    "model weights mismatch",
+    "duplicate terminal journal",
+    "checkpoint exact-bundle hash mismatch",
+    "cross-arm runtime mismatch",
+    "coherent cross-arm question substitution",
+    "coherent cross-arm raw-source substitution"
+  ],
+  "closure_boundary": "All3 actual owned/child exit0 and complete unique160 terminal/prediction joins, source/model7/config/runtime/protected snapshot and exact durable bundle proof precede selected-reference decoding.",
+  "actual_prefix_metadata": {
+    "status": "PASS_ACTUAL_PREFIX_METADATA_SHAPE_JOINS_ONLY",
+    "prefix": "prefix159-0-0-v1",
+    "identity_sha256": "60c6f28b5c506b41418904fd837397df9cf85acd842bf1ff4cc3772bb3ea8143",
+    "snapshot_sha256": "afdb6ed50d381c18482e069901c059b4238044bfd200a3afed4a70244273eb77",
+    "source_files_entries": 93,
+    "implementation_entries": 60,
+    "selected_raw_inputs": 93,
+    "original_cohort_questions": 160,
+    "journal_predictions_or_question_values_decoded": false,
+    "reference_opened": false,
+    "actual_terminal_closure_or_grade_claimed": false,
+    "opaque_original_question_row_hashes_match": 160
+  },
+  "grader": {
+    "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "reference_expected_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "selected_label_values_only_after_closure": 160,
+    "unselected_label_values_decoded": 0
+  },
+  "limits": [
+    "No actual terminal bundle or reference was opened and no actual grading run occurred.",
+    "Bounded actual prefix checks use identity/source metadata and opaque selected-question row hashes, not partial predictions or labels; a prefix is not full closure.",
+    "One initial independent source-substitution probe was a no-op because its replacement equaled the existing fictional hash. Corrected control guarantees a different hash; original probe XML remains preserved. This was a test issue and caused no production edit.",
+    "Caller-provided pinned private-checkpoint receipt attests the exact bundle; this offline tool does not query HF or independently create the remote backup."
+  ],
+  "reviewer_actions": {
+    "native_model_SQL_HF_network_calls": 0,
+    "actual_reference_files_opened": 0,
+    "actual_grading_runs": 0,
+    "production_driver_or_terminal_helper_edits": 0,
+    "actual_question_values_or_prediction_rows_decoded": 0
+  }
+}

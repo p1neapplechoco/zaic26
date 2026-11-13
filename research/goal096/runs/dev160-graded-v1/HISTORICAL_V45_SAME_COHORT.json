@@ -1,0 +1,29 @@
+{
+  "status": "POSTHOC_DESCRIPTIVE_HISTORICAL_BASELINE_SAME_FROZEN_DEV160",
+  "cohort_sha256": "2fbaded0a820b74cb1e6a5c785669932279f704c94ae8ed792acd2bf2261f7c9",
+  "historical_V45_submission_sha256": "3358543ecb295c55a1f3d50ce31cfa9a92940cfb18b5b04e98bf737d88a86351",
+  "historical_V45": {
+    "n": 160,
+    "correct": 155,
+    "wrong": 0,
+    "abstain": 5,
+    "PA": 0.96875
+  },
+  "current_repair_context": {
+    "n": 160,
+    "correct": 156,
+    "wrong": 0,
+    "abstain": 4,
+    "PA": 0.975
+  },
+  "signed_delta_sum": 1,
+  "PA_delta": 0.00625,
+  "improved": 1,
+  "worsened": 0,
+  "unchanged": 159,
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "reference_values_decoded": 160,
+  "unselected_reference_values_decoded": 0,
+  "unselected_historical_prediction_values_decoded": 0,
+  "limits": "Descriptive only: historical V45 used different source/config/serving conditions. Not a matched causal treatment comparison or full TRAIN metric."
+}

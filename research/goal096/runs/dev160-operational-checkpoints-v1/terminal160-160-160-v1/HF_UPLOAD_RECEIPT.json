@@ -1,0 +1,42 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+  "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/31297fbcd66a94f810527bbb3bf4e1fbe92d943d/experiments/goal096/2026-11-13/dev160-source-repair/terminal160-160-160-v1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+  "files": {
+    "pilot-bundle.tar.gz": {
+      "bytes": 9283966,
+      "sha256": "c7310c65b0fdc08c86f6570c9f0ddf37c096b4976f442cfe001be62caad29398"
+    },
+    "SNAPSHOT_META.json": {
+      "bytes": 675,
+      "sha256": "6e74857195c0531352768fb765fc036f7803621c1df8d546f4717e227efb1fbd"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 301,
+      "sha256": "fea8e8644987a57eb2f2761e15a30c5c10b26421c529fb6102ca9dd631db190a"
+    }
+  },
+  "file_count": 3,
+  "bytes": 9284942,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "ACTUAL_TERMINAL_UNSCORED",
+  "verified_results": {
+    "completed_cases": {
+      "repair_context_only": 160,
+      "repair_context_and_source_inspection": 160,
+      "repair_context_no_thinking": 160
+    },
+    "terminal_complete": true,
+    "reference_files_opened": 0,
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954
+  },
+  "completed_utc": "2026-11-13T18:19:42.345048+00:00"
+}

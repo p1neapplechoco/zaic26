@@ -1,0 +1,22 @@
+{
+  "HISTORICAL_V45_SAME_COHORT.json": {
+    "sha256": "dbf097b444150d7cbf3ea99a86e0d7bf42ecde5045267a90a191c2e214330ff8",
+    "bytes": 9561
+  },
+  "INDEPENDENT_SCORE.json": {
+    "sha256": "5f5bba8a0a5aba9429dd72582b822131009ee6bbb7da48bb7f42115ef9c56487",
+    "bytes": 53327
+  },
+  "REPORT.md": {
+    "sha256": "b51d13d99f7f3739aa2e80278bc5c1e202485a9e8ebfb4d0666dc2bb1036de90",
+    "bytes": 2466
+  },
+  "grade.py": {
+    "sha256": "9a628009de36268dfc6caad0cab4048e325d02ea90e7811c658682739efcf3df",
+    "bytes": 8037
+  },
+  "historical.py": {
+    "sha256": "442cb164b49699cdb5b0d428cf5dbdf95cb0ed4b98406bfd4477b07c42712e0f",
+    "bytes": 5072
+  }
+}

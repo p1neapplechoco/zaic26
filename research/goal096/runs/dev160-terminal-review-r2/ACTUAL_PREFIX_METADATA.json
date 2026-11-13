@@ -1,0 +1,14 @@
+{
+  "status": "PASS_ACTUAL_PREFIX_METADATA_SHAPE_JOINS_ONLY",
+  "prefix": "prefix159-0-0-v1",
+  "identity_sha256": "60c6f28b5c506b41418904fd837397df9cf85acd842bf1ff4cc3772bb3ea8143",
+  "snapshot_sha256": "afdb6ed50d381c18482e069901c059b4238044bfd200a3afed4a70244273eb77",
+  "source_files_entries": 93,
+  "implementation_entries": 60,
+  "selected_raw_inputs": 93,
+  "original_cohort_questions": 160,
+  "journal_predictions_or_question_values_decoded": false,
+  "reference_opened": false,
+  "actual_terminal_closure_or_grade_claimed": false,
+  "opaque_original_question_row_hashes_match": 160
+}

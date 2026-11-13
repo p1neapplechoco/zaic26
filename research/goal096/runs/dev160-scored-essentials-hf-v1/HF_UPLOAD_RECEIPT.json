@@ -1,0 +1,195 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "8c964f320b72458264fb73eb97fe10e4828aed48",
+  "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/graded-three-arm-v1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/8c964f320b72458264fb73eb97fe10e4828aed48/experiments/goal096/2026-11-13/dev160-source-repair/graded-three-arm-v1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/8c964f320b72458264fb73eb97fe10e4828aed48",
+  "files": {
+    "GRADING.json": {
+      "bytes": 31459,
+      "sha256": "873947a6a4ec96f6efea41e182552e1de172958549e2f0721d960290eaca8d65"
+    },
+    "HISTORICAL_V45_SAME_COHORT.json": {
+      "bytes": 990,
+      "sha256": "07d6bdfb222f59965a716921ddb4e1313d001f09c5edda32abf67a5669c700b7"
+    },
+    "INDEPENDENT_HISTORICAL_V45.json": {
+      "bytes": 9561,
+      "sha256": "dbf097b444150d7cbf3ea99a86e0d7bf42ecde5045267a90a191c2e214330ff8"
+    },
+    "INDEPENDENT_REPORT.md": {
+      "bytes": 2466,
+      "sha256": "b51d13d99f7f3739aa2e80278bc5c1e202485a9e8ebfb4d0666dc2bb1036de90"
+    },
+    "INDEPENDENT_SCORE.json": {
+      "bytes": 53327,
+      "sha256": "5f5bba8a0a5aba9429dd72582b822131009ee6bbb7da48bb7f42115ef9c56487"
+    },
+    "METADATA_LIMIT_DIAGNOSTIC.json": {
+      "bytes": 1322,
+      "sha256": "06709a1a7298799a17ebfee1c6233e1c045719154223d77e445a4dcf8a926630"
+    },
+    "RESULT.json": {
+      "bytes": 3415,
+      "sha256": "4fe1867d59bf7966b6cfbe9389121e23728ff0a592525a252473f014f8fd7d99"
+    },
+    "RESULT.md": {
+      "bytes": 2502,
+      "sha256": "6c0c065ee93397799abea179f0a3eb7d126aff41f459917bfa7c8536b6300556"
+    },
+    "ROOT_SCORE_AGREEMENT.json": {
+      "bytes": 462,
+      "sha256": "58d97fb48235372de425b046a4e26cccaacd202f5b1c2234c452a5527a51fef0"
+    },
+    "ROOT_TERMINAL_CLOSURE.json": {
+      "bytes": 4969,
+      "sha256": "404171ca77255ebc499191d97aa0fbf877a469124071162f2d6c03c3377d9e21"
+    },
+    "ROOT_TERMINAL_DOWNLOAD.json": {
+      "bytes": 817,
+      "sha256": "cecb7d58e18ea38d1bc090d97525f25b4b3e78e61505c1f445b11c8530ba8a52"
+    },
+    "TERMINAL_PRIVATE_CHECKPOINT.json": {
+      "bytes": 1692,
+      "sha256": "601c8f446e20112f202b14aa2c6934811d858af13f9083e27f8a458dba9b6fe5"
+    },
+    "offline-grading-tools-reviewed.tar.gz": {
+      "bytes": 40768,
+      "sha256": "bff2e15ff5df0cecfa4938c4971490deacbf7acd7cbbe81297f25d1ce6c45369"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1907,
+      "sha256": "433d91443eb5ed806afb12319e9959218f4888a0f51c3fde0697caa7bfcf0436"
+    }
+  },
+  "file_count": 14,
+  "bytes": 155657,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "COMPLETE_INDEPENDENT_DEV160_NOT_FULL_TRAIN_OR_PUBLIC",
+  "verified_results": {
+    "status": "COMPLETE_INDEPENDENTLY_CONFIRMED_FROZEN_DEV160_PILOT",
+    "cohort_size": 160,
+    "DEV_businesses": 20,
+    "selected_per_business": 8,
+    "arms": [
+      {
+        "arm": "repair_context_and_source_inspection",
+        "PA": 0.975,
+        "abstain": 4,
+        "correct": 156,
+        "n": 160,
+        "wrong": 0,
+        "generation_attempts": 340,
+        "cutoffs": 3,
+        "completion_tokens": 180312,
+        "driver_wall_s": 1451.497,
+        "missing_usage": 0,
+        "attached_batches": 0
+      },
+      {
+        "arm": "repair_context_no_thinking",
+        "PA": 0.925,
+        "abstain": 6,
+        "correct": 151,
+        "n": 160,
+        "wrong": 3,
+        "generation_attempts": 345,
+        "cutoffs": 0,
+        "completion_tokens": 15315,
+        "driver_wall_s": 168.17,
+        "missing_usage": 0,
+        "attached_batches": 0
+      },
+      {
+        "arm": "repair_context_only",
+        "PA": 0.975,
+        "abstain": 4,
+        "correct": 156,
+        "n": 160,
+        "wrong": 0,
+        "generation_attempts": 340,
+        "cutoffs": 3,
+        "completion_tokens": 180312,
+        "driver_wall_s": 1463.832,
+        "missing_usage": 0,
+        "attached_batches": 0
+      }
+    ],
+    "paired": {
+      "repair_context_and_source_inspection__repair_context_no_thinking": {
+        "PA_delta": -0.05,
+        "improved": 1,
+        "n": 160,
+        "signed_delta_sum": -8,
+        "transitions": {
+          "0->0": 3,
+          "0->1": 1,
+          "1->-1": 3,
+          "1->0": 3,
+          "1->1": 150
+        },
+        "unchanged": 153,
+        "worsened": 6
+      },
+      "repair_context_only__repair_context_and_source_inspection": {
+        "PA_delta": 0.0,
+        "improved": 0,
+        "n": 160,
+        "signed_delta_sum": 0,
+        "transitions": {
+          "0->0": 4,
+          "1->1": 156
+        },
+        "unchanged": 160,
+        "worsened": 0
+      },
+      "repair_context_only__repair_context_no_thinking": {
+        "PA_delta": -0.05,
+        "improved": 1,
+        "n": 160,
+        "signed_delta_sum": -8,
+        "transitions": {
+          "0->0": 3,
+          "0->1": 1,
+          "1->-1": 3,
+          "1->0": 3,
+          "1->1": 150
+        },
+        "unchanged": 153,
+        "worsened": 6
+      }
+    },
+    "historical_V45_same_cohort": {
+      "n": 160,
+      "correct": 155,
+      "wrong": 0,
+      "abstain": 5,
+      "PA": 0.96875
+    },
+    "historical_comparison_limit": "Descriptive only: historical V45 used different source/config/serving conditions. Not a matched causal treatment comparison or full TRAIN metric.",
+    "terminal_hf_revision": "31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+    "terminal_bundle_sha256": "c7310c65b0fdc08c86f6570c9f0ddf37c096b4976f442cfe001be62caad29398",
+    "unchanged_reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "unchanged_evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "independent_score_sha256": "5f5bba8a0a5aba9429dd72582b822131009ee6bbb7da48bb7f42115ef9c56487",
+    "full_TRAIN_metric": false,
+    "full_PUBLIC_metric": false,
+    "selected_baseline": "V45",
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "goal_met": false,
+    "production_optimizer_updates": 0,
+    "decisions": [
+      "Retain thinking: no-thinking lost 8 signed points.",
+      "Source inspection attached zero batches; evidence quality was not tested.",
+      "Repair the generic metadata cap in an isolated branch.",
+      "No automatic promotion: require wider DEV validation and fresh full PUBLIC1000."
+    ]
+  },
+  "completed_utc": "2026-11-13T18:27:16.124654+00:00"
+}

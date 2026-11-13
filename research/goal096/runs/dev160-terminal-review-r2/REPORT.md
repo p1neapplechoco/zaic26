@@ -1,0 +1,7 @@
+Terminal helper source/mock review PASS with no remaining blocker on `52389c12…` / test `cefc1131…`. All16 fictional controls pass:8 owner and8 independent.
+
+The missing original-question proof is fixed: saved row bytes must hash to the frozen cohort before labels can open. Raw-source and implementation identity fields now join the fixed preparation/source snapshots. Genuine substituted-question/source RED evidence and the previous helper remain preserved. Independent negatives verify exit/birth, model7, duplicate journal, checkpoint bytes, runtime, original questions and raw-source substitution refusal before a label-reader tripwire.
+
+The new joins also match actual prefix159 metadata:93 source_files entries,60 implementation entries and93 selected raw inputs agree exactly. All160 saved question rows match the original cohort hashes, checked opaquely. No prediction rows or actual question values were decoded. The prefix was not treated as terminal closure.
+
+No actual terminal bundle/reference or grading run was opened. Actual complete three-arm exit0/full160/runtime/input closure and an exact durable checkpoint are still required. The evaluator/reference pins are unchanged; the helper decodes only selected reference values after closure. No native, model, SQL, HF/network action or production/driver/helper edit occurred here. One initial independent negative was corrected after its replacement hash proved identical to the fictional baseline; its XML is retained as a test issue.

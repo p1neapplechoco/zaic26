@@ -1,0 +1,30 @@
+{
+  "ACTUAL_PREFIX_METADATA.json": {
+    "sha256": "cc5899476354781c22266f9c47399a86ae136500e9533f046999fbcbb2fd7994",
+    "bytes": 593
+  },
+  "FINAL_FICTIONAL.xml": {
+    "sha256": "0a45867b349b51716129dd093758bee04dfe190a20508e1f02dea74f03674b73",
+    "bytes": 3021
+  },
+  "PROBE_NOOP.xml": {
+    "sha256": "cd5bdbf45375017d393b07d080e22ec0d7e2db20be8e54b14192b4714b7dc24c",
+    "bytes": 5174
+  },
+  "REPORT.md": {
+    "sha256": "1d0cd8f620814562ea128e4797c064098e4f4d1fbf2273a85a8129f5db2bb22b",
+    "bytes": 1507
+  },
+  "REVIEW.json": {
+    "sha256": "c8eaf96d59e00523ff7bab199211777e6114bba397c7b17a2683c124999b9df9",
+    "bytes": 3793
+  },
+  "before-terminal.py": {
+    "sha256": "43d60c5bfa362aec33eff3f3fd6ab3a1ad4549802a1f6e2e5f1d75427c232d3a",
+    "bytes": 18817
+  },
+  "test_independent.py": {
+    "sha256": "6153838bbb16919462c4e90c96affa47012d1aba635305c31db01d059ca64811",
+    "bytes": 5991
+  }
+}

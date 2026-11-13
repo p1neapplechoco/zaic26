@@ -1,0 +1,145 @@
+{
+  "status": "PASS_ROOT_ALL_THREE_ACTUAL_TERMINAL_AND_DURABILITY_CLOSURE_BEFORE_LABELS",
+  "selected_per_arm": 160,
+  "arms": 3,
+  "bundle_sha256": "c7310c65b0fdc08c86f6570c9f0ddf37c096b4976f442cfe001be62caad29398",
+  "inputs": {
+    "research/goal096/runs/dev160-operational-checkpoints-v1/terminal160-160-160-v1/pilot-bundle.tar.gz": "c7310c65b0fdc08c86f6570c9f0ddf37c096b4976f442cfe001be62caad29398",
+    "research/goal096/runs/dev160-operational-checkpoints-v1/terminal160-160-160-v1/HF_UPLOAD_RECEIPT.json": "601c8f446e20112f202b14aa2c6934811d858af13f9083e27f8a458dba9b6fe5",
+    "research/goal096/runs/v66-native-full-packet-v1/actual-cold-v1/train30/PREPARATION.json": "c2930a2c52b637ce8e66f2a46ec8e2456327e52ff063b819688df31bd1e6cce1",
+    "research/goal096/runs/v66-native-full-packet-v1/actual-cold-v1/service/MODEL_BEFORE_SERVICE.json": "a00b3ada43390b9948460cfe5e8ae2a36596a9f3d6572ba26ce3decceb1aa2d1"
+  },
+  "telemetry": {
+    "repair_context_only": {
+      "generation_attempts": 340,
+      "cutoffs": 3,
+      "missing_finish_reason": 0,
+      "driver_wall_s": 1463.832,
+      "child_wall_s": 1468.127044,
+      "known_prompt_tokens": 2999172,
+      "missing_prompt_usage": 0,
+      "known_completion_tokens": 180312,
+      "missing_completion_usage": 0,
+      "inspection_statuses": {
+        "disabled": 160
+      },
+      "inspection_known_totals": {
+        "eligible_failures": 0,
+        "collection_attempts": 0,
+        "attached_batches": 0,
+        "token_counter_calls": 0,
+        "added_tokens": 0,
+        "source_bytes_read": 0,
+        "source_files_read": 0,
+        "source_read_operations": 0,
+        "records_scanned": 0,
+        "token_counter_time_s": 0
+      },
+      "inspection_fields_present": {
+        "eligible_failures": 0,
+        "collection_attempts": 0,
+        "attached_batches": 0,
+        "token_counter_calls": 0,
+        "added_tokens": 0,
+        "source_bytes_read": 0,
+        "source_files_read": 0,
+        "source_read_operations": 0,
+        "records_scanned": 0,
+        "token_counter_time_s": 0
+      },
+      "inspection_unsupported_formats": {},
+      "inspection_limitations": {},
+      "inspection_selection": {},
+      "inspection_attempt_statuses": {}
+    },
+    "repair_context_and_source_inspection": {
+      "generation_attempts": 340,
+      "cutoffs": 3,
+      "missing_finish_reason": 0,
+      "driver_wall_s": 1451.497,
+      "child_wall_s": 1455.761845,
+      "known_prompt_tokens": 2999172,
+      "missing_prompt_usage": 0,
+      "known_completion_tokens": 180312,
+      "missing_completion_usage": 0,
+      "inspection_statuses": {
+        "unused": 157,
+        "refused": 3
+      },
+      "inspection_known_totals": {
+        "eligible_failures": 6,
+        "collection_attempts": 3,
+        "attached_batches": 0,
+        "token_counter_calls": 0,
+        "added_tokens": 0,
+        "source_bytes_read": 0,
+        "source_files_read": 0,
+        "source_read_operations": 0,
+        "records_scanned": 0,
+        "token_counter_time_s": 0.0
+      },
+      "inspection_fields_present": {
+        "eligible_failures": 160,
+        "collection_attempts": 160,
+        "attached_batches": 160,
+        "token_counter_calls": 160,
+        "added_tokens": 160,
+        "source_bytes_read": 3,
+        "source_files_read": 3,
+        "source_read_operations": 3,
+        "records_scanned": 3,
+        "token_counter_time_s": 160
+      },
+      "inspection_unsupported_formats": {},
+      "inspection_limitations": {},
+      "inspection_selection": {},
+      "inspection_attempt_statuses": {
+        "refused": 3,
+        "already_spent": 3
+      }
+    },
+    "repair_context_no_thinking": {
+      "generation_attempts": 345,
+      "cutoffs": 0,
+      "missing_finish_reason": 0,
+      "driver_wall_s": 168.17,
+      "child_wall_s": 172.133138,
+      "known_prompt_tokens": 3044719,
+      "missing_prompt_usage": 0,
+      "known_completion_tokens": 15315,
+      "missing_completion_usage": 0,
+      "inspection_statuses": {
+        "disabled": 160
+      },
+      "inspection_known_totals": {
+        "eligible_failures": 0,
+        "collection_attempts": 0,
+        "attached_batches": 0,
+        "token_counter_calls": 0,
+        "added_tokens": 0,
+        "source_bytes_read": 0,
+        "source_files_read": 0,
+        "source_read_operations": 0,
+        "records_scanned": 0,
+        "token_counter_time_s": 0
+      },
+      "inspection_fields_present": {
+        "eligible_failures": 0,
+        "collection_attempts": 0,
+        "attached_batches": 0,
+        "token_counter_calls": 0,
+        "added_tokens": 0,
+        "source_bytes_read": 0,
+        "source_files_read": 0,
+        "source_read_operations": 0,
+        "records_scanned": 0,
+        "token_counter_time_s": 0
+      },
+      "inspection_unsupported_formats": {},
+      "inspection_limitations": {},
+      "inspection_selection": {},
+      "inspection_attempt_statuses": {}
+    }
+  },
+  "reference_files_opened": 0
+}

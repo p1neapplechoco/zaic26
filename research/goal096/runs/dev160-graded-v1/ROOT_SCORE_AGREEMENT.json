@@ -1,0 +1,11 @@
+{
+  "status": "PASS_ROOT_PRIMARY_INDEPENDENT_ALL_BUSINESS_TYPE_SIGNED_PAIRED_AGREEMENT",
+  "primary_grading_sha256": "873947a6a4ec96f6efea41e182552e1de172958549e2f0721d960290eaca8d65",
+  "independent_score_sha256": "5f5bba8a0a5aba9429dd72582b822131009ee6bbb7da48bb7f42115ef9c56487",
+  "all_arms": 3,
+  "selected_per_arm": 160,
+  "full_TRAIN_score": false,
+  "full_PUBLIC_score": false,
+  "selected_V45_PUBLIC_PA": 0.931,
+  "last_selected_full_TRAIN_PA": 0.954
+}

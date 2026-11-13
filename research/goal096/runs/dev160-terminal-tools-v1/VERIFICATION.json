@@ -1,0 +1,60 @@
+{
+  "actual_grading_run": false,
+  "actual_terminal_bundle_or_reference_opened": false,
+  "closure_before_reference_access": true,
+  "controls": {
+    "GREEN.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "GREEN_FINAL.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 6
+    },
+    "GREEN_ROW_SOURCE.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 8
+    },
+    "RED.xml": {
+      "errors": 4,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 4
+    },
+    "ROW_SOURCE_RED.xml": {
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "tests": 2
+    }
+  },
+  "durable_checkpoint": "existing uploader receipt pins the exact opaque terminal bundle",
+  "helper_files": 1,
+  "helper_sha256": "52389c12bc4f9f7542276c52e5c36a8402c573ff93069dfe69dd1285458f82e3",
+  "limits": [
+    "All executed fixtures are fictional.",
+    "Actual all-three terminal mirror, owned controller exit and forced-download checkpoint are not yet available to this helper.",
+    "No actual labels or quality results have been used."
+  ],
+  "model_native_DB_HF_network_calls": 0,
+  "original_evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "original_question_rows_bound": true,
+  "peer_review": {
+    "blockers": [],
+    "fresh_controls_passed": 16,
+    "pins_sha256": "e207b1b3795606d0655614905e05ae5bcf0ba039b3ab8115879d2c0fda151acd",
+    "review_path": "research/goal096/runs/dev160-terminal-review-r2/REVIEW.json",
+    "review_sha256": "c8eaf96d59e00523ff7bab199211777e6114bba397c7b17a2683c124999b9df9"
+  },
+  "raw_source_and_implementation_identity_joins": true,
+  "selected_reference_values_only": 160,
+  "source_production_or_driver_edits": 0,
+  "status": "SOURCE_AND_FICTIONAL_REVIEW_PASS_ACTUAL_TERMINALS_REFERENCE_UNOPENED",
+  "test_sha256": "cefc1131c427ad89175ea1bc90c90f35ea9a4011280edc12ea383aaa4f5294e7"
+}

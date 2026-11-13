@@ -1,0 +1,67 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_EXACT_REVISION_DOWNLOAD",
+  "revision": "8c964f320b72458264fb73eb97fe10e4828aed48",
+  "prefix": "experiments/goal096/2026-11-13/dev160-source-repair/graded-three-arm-v1",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_private": true,
+  "owner_verified": true,
+  "file_count": 14,
+  "files": {
+    "GRADING.json": {
+      "bytes": 31459,
+      "sha256": "873947a6a4ec96f6efea41e182552e1de172958549e2f0721d960290eaca8d65"
+    },
+    "HISTORICAL_V45_SAME_COHORT.json": {
+      "bytes": 990,
+      "sha256": "07d6bdfb222f59965a716921ddb4e1313d001f09c5edda32abf67a5669c700b7"
+    },
+    "INDEPENDENT_HISTORICAL_V45.json": {
+      "bytes": 9561,
+      "sha256": "dbf097b444150d7cbf3ea99a86e0d7bf42ecde5045267a90a191c2e214330ff8"
+    },
+    "INDEPENDENT_REPORT.md": {
+      "bytes": 2466,
+      "sha256": "b51d13d99f7f3739aa2e80278bc5c1e202485a9e8ebfb4d0666dc2bb1036de90"
+    },
+    "INDEPENDENT_SCORE.json": {
+      "bytes": 53327,
+      "sha256": "5f5bba8a0a5aba9429dd72582b822131009ee6bbb7da48bb7f42115ef9c56487"
+    },
+    "METADATA_LIMIT_DIAGNOSTIC.json": {
+      "bytes": 1322,
+      "sha256": "06709a1a7298799a17ebfee1c6233e1c045719154223d77e445a4dcf8a926630"
+    },
+    "RESULT.json": {
+      "bytes": 3415,
+      "sha256": "4fe1867d59bf7966b6cfbe9389121e23728ff0a592525a252473f014f8fd7d99"
+    },
+    "RESULT.md": {
+      "bytes": 2502,
+      "sha256": "6c0c065ee93397799abea179f0a3eb7d126aff41f459917bfa7c8536b6300556"
+    },
+    "ROOT_SCORE_AGREEMENT.json": {
+      "bytes": 462,
+      "sha256": "58d97fb48235372de425b046a4e26cccaacd202f5b1c2234c452a5527a51fef0"
+    },
+    "ROOT_TERMINAL_CLOSURE.json": {
+      "bytes": 4969,
+      "sha256": "404171ca77255ebc499191d97aa0fbf877a469124071162f2d6c03c3377d9e21"
+    },
+    "ROOT_TERMINAL_DOWNLOAD.json": {
+      "bytes": 817,
+      "sha256": "cecb7d58e18ea38d1bc090d97525f25b4b3e78e61505c1f445b11c8530ba8a52"
+    },
+    "TERMINAL_PRIVATE_CHECKPOINT.json": {
+      "bytes": 1692,
+      "sha256": "601c8f446e20112f202b14aa2c6934811d858af13f9083e27f8a458dba9b6fe5"
+    },
+    "offline-grading-tools-reviewed.tar.gz": {
+      "bytes": 40768,
+      "sha256": "bff2e15ff5df0cecfa4938c4971490deacbf7acd7cbbe81297f25d1ce6c45369"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1907,
+      "sha256": "433d91443eb5ed806afb12319e9959218f4888a0f51c3fde0697caa7bfcf0436"
+    }
+  }
+}

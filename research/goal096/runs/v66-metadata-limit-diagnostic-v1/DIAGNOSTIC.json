@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_ONLY_OPERATIONAL_LIMIT_DIAGNOSIS_NO_LABELS",
+  "source60_sha256": "c578eb6fd117d9b4d0804e09b064df4c359a47e23e78386a3e7ad809a00663b0",
+  "collector_sha256": "1cacf506a1a84834c9636ad5e9bb46822d6685457f2d48f2a0976b18a75b37bb",
+  "mechanism": "_metadata passes the 256KiB cap to both raw-cache and semantic-cache metadata; _read refuses st_size above the cap before reading any bytes. Semantic cache metadata contains profiling bulk.",
+  "meta_limit_bytes": 262144,
+  "first_observed_refusal": {
+    "reason": "unsupported_limit",
+    "source_bytes_read": 0,
+    "source_files_read": 0,
+    "token_counter_calls": 0,
+    "db_meta_bytes": 4428,
+    "semantic_meta_bytes": 6027686
+  },
+  "source_only_size_audit": {
+    "train30": {
+      "count": 30,
+      "min": 7431,
+      "median_upper": 2775231,
+      "max": 11336829,
+      "over_256KiB": 26,
+      "over_16MiB": 0,
+      "total_bytes": 105712300
+    },
+    "public14": {
+      "count": 14,
+      "min": 7464,
+      "median_upper": 2962724,
+      "max": 8353269,
+      "over_256KiB": 13,
+      "over_16MiB": 0,
+      "total_bytes": 40462171
+    }
+  },
+  "inference_changes": 0,
+  "reference_files_opened": 0,
+  "quality_claimed": false,
+  "next": "Design smallest generic bounded metadata fix in isolated branch; do not alter current C578 pilot."
+}

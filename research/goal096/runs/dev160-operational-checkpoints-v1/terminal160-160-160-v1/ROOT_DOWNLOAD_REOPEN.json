@@ -1,0 +1,27 @@
+{
+  "status": "PASS_ROOT_INDEPENDENT_PRIVATE_CHECKPOINT_DOWNLOAD",
+  "revision": "31297fbcd66a94f810527bbb3bf4e1fbe92d943d",
+  "file_count": 3,
+  "files": {
+    "pilot-bundle.tar.gz": {
+      "bytes": 9283966,
+      "sha256": "c7310c65b0fdc08c86f6570c9f0ddf37c096b4976f442cfe001be62caad29398"
+    },
+    "SNAPSHOT_META.json": {
+      "bytes": 675,
+      "sha256": "6e74857195c0531352768fb765fc036f7803621c1df8d546f4717e227efb1fbd"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 301,
+      "sha256": "fea8e8644987a57eb2f2761e15a30c5c10b26421c529fb6102ca9dd631db190a"
+    }
+  },
+  "archive_members": 93,
+  "completed_cases": {
+    "repair_context_only": 160,
+    "repair_context_and_source_inspection": 160,
+    "repair_context_no_thinking": 160
+  },
+  "terminal_complete": true,
+  "reference_files_opened": 0
+}
