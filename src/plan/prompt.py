@@ -411,9 +411,20 @@ def repair_context_message(errors: list[dict], candidate, *, candidate_attempt=N
                       "stage": errors[-1].get("stage"), "candidate_sha256": errors[-1].get("candidate_sha256")}
             observation = source_observations.payload(question, origin)
             if observation is not None:
-                extended = json.dumps({**payload, "source_observations": observation}, ensure_ascii=True,
-                                      allow_nan=False, separators=(",", ":"))
-                if len(extended.encode("ascii")) <= REPAIR_PAYLOAD_BYTES:
+                # Full proof hashes remain private; the model receives exact source citations.
+                shown = {key: observation[key] for key in
+                         ("version", "trust", "origin", "queries", "scan", "partial", "absence_evidence")}
+                shown["observations"] = [
+                    {**{key: entry[key] for key in ("kind", "sheet", "columns")},
+                     "source": {key: entry["source"][key] for key in ("declared", "extracted", "identity", "bytes")},
+                     "fragments": [{key: part[key] for key in
+                                    ("byte_start", "byte_end", "line_start", "line_end", "record", "text")}
+                                   for part in entry["fragments"]]}
+                    for entry in observation["observations"]]
+                # Preserve legacy diagnostic/candidate ASCII bytes, including their budget.
+                extended = encoded[:-1] + ',"source_observations":' + json.dumps(
+                    shown, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "}"
+                if len(extended.encode("utf-8")) <= REPAIR_PAYLOAD_BYTES:
                     encoded, attached = extended, True
     form = "one bare JSON object" if structured_output else "one ```json block"
     content = (f"Return a corrected plan in {form} for the original question and independently established evidence. "
