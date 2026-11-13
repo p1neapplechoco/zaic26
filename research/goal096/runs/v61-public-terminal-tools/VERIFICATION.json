@@ -1,0 +1,71 @@
+{
+  "status": "PASS_FICTIONAL_CONTROLS_ONLY_ACTUAL_TERMINAL_AND_EXIT_CLEARANCE_PENDING",
+  "worker_sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43",
+  "core_sha256": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2",
+  "inherited_controls": 17,
+  "new_V61_identity_controls": 1,
+  "test_cases": 18,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "actual_test_returncode": 0,
+  "seconds": 2.13,
+  "identity_RED_failures": 1,
+  "identity_RED_returncode": 1,
+  "test_inputs": "Pure fictional legacyarchive1000 and V61 fakebinding; no actual PUBLIC body or reference read.",
+  "provenance": {
+    "terminal.py": {
+      "bytes": 15771,
+      "sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43"
+    },
+    "test_terminal.py": {
+      "bytes": 7903,
+      "sha256": "3d9bb976e8ee94e6a35fe5d9a56c74bd33d10307469deb8fcb9c8f58be6e0fc7"
+    },
+    "test_v61_identity.py": {
+      "bytes": 2122,
+      "sha256": "d7be12e579d3b2cd16ab44b453d48d490c9e1741efbf007fb4292d3f2fa7c748"
+    },
+    "green.xml": {
+      "bytes": 3126,
+      "sha256": "c85da8d01573500fad67960523b905e0812a9dd7db4e715679f3ef679eaf8353"
+    },
+    "green.log": {
+      "bytes": 99,
+      "sha256": "c4c729a43670971e7b74b7a23fac451543197613173c0407d00bfe70443cd364"
+    },
+    "identity-red.xml": {
+      "bytes": 1370,
+      "sha256": "391ef29826001ecf50cea0d3315dba82622cb07fc1a4b0c394b0930e5d781ce2"
+    },
+    "identity-red.log": {
+      "bytes": 1159,
+      "sha256": "e48ee6868620fe8958e882ca979ed0dd700d8b00777a4f5489f2776f7136a386"
+    },
+    "DERIVATION.json": {
+      "bytes": 3125,
+      "sha256": "cc4dc5946a194657d79c0ab6cf461b7e8cee9da980287549efac9b07cf3f5194"
+    },
+    "IDENTITY_DIFF.patch": {
+      "bytes": 4265,
+      "sha256": "b4cd35166263c6b05906f2c40dd705f87a4434bcf12e6b72a0c671db10986c1a"
+    },
+    "BINDING.pending.json": {
+      "bytes": 261,
+      "sha256": "caed8715bfa33551ef330849e4b68b4e479185e3ead03b97e2e869f73cf5cb3e"
+    }
+  },
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "actual_terminal_binding": null,
+  "actual_native_exit_clearance": null,
+  "actual_reference_or_prediction_bodies_read": 0,
+  "actual_scoring_HF_native_or_model_calls": 0,
+  "peer_review": "pending C",
+  "limits": [
+    "Inherited17archive/exit/scoring controls keep their complete legacyfictional fixture under EXPERIMENTV60 override; allassertionfunctions unchanged.",
+    "Newcontrol tests productiondefaultV61/core5e46/freshcold metadata/oldexperiment rejection; complete real V61 terminal remains unbound.",
+    "Archive33/full1000/zero-tail/no-exclusion/privateforce-download/strictprefix/actualinteger0/completestream/ref-pinned officialscorer gates are unchanged.",
+    "Fictional stock-evaluator comparison is part of the inherited tests; no actual dataset scoring was performed."
+  ]
+}

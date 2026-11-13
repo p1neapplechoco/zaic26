@@ -1,0 +1,265 @@
+{
+  "status": "PASS_INDEPENDENT_DIRECT_OFFICIAL_RESCORE_MATCHES_ROOT",
+  "all": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 17,
+    "abstain": 36,
+    "PA": 0.93
+  },
+  "by_business": {
+    "dev_001": {
+      "n": 87,
+      "correct": 84,
+      "wrong": 2,
+      "abstain": 1,
+      "PA": 0.942529
+    },
+    "dev_002": {
+      "n": 41,
+      "correct": 41,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "dev_003": {
+      "n": 129,
+      "correct": 122,
+      "wrong": 1,
+      "abstain": 6,
+      "PA": 0.937984
+    },
+    "dev_004": {
+      "n": 96,
+      "correct": 94,
+      "wrong": 0,
+      "abstain": 2,
+      "PA": 0.979167
+    },
+    "dev_005": {
+      "n": 87,
+      "correct": 86,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.988506
+    },
+    "dev_006": {
+      "n": 111,
+      "correct": 102,
+      "wrong": 4,
+      "abstain": 5,
+      "PA": 0.882883
+    },
+    "dev_007": {
+      "n": 60,
+      "correct": 57,
+      "wrong": 1,
+      "abstain": 2,
+      "PA": 0.933333
+    },
+    "dev_008": {
+      "n": 99,
+      "correct": 90,
+      "wrong": 4,
+      "abstain": 5,
+      "PA": 0.868687
+    },
+    "dev_009": {
+      "n": 21,
+      "correct": 21,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "dev_010": {
+      "n": 59,
+      "correct": 58,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.983051
+    },
+    "dev_011": {
+      "n": 40,
+      "correct": 39,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.975
+    },
+    "dev_012": {
+      "n": 50,
+      "correct": 43,
+      "wrong": 5,
+      "abstain": 2,
+      "PA": 0.76
+    },
+    "dev_013": {
+      "n": 57,
+      "correct": 55,
+      "wrong": 0,
+      "abstain": 2,
+      "PA": 0.964912
+    },
+    "dev_014": {
+      "n": 63,
+      "correct": 55,
+      "wrong": 0,
+      "abstain": 8,
+      "PA": 0.873016
+    }
+  },
+  "by_type": {
+    "boolean": {
+      "n": 11,
+      "correct": 11,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "date": {
+      "n": 40,
+      "correct": 40,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "list": {
+      "n": 64,
+      "correct": 58,
+      "wrong": 3,
+      "abstain": 3,
+      "PA": 0.859375
+    },
+    "number": {
+      "n": 597,
+      "correct": 574,
+      "wrong": 9,
+      "abstain": 14,
+      "PA": 0.946399
+    },
+    "percent": {
+      "n": 189,
+      "correct": 182,
+      "wrong": 1,
+      "abstain": 6,
+      "PA": 0.957672
+    },
+    "string": {
+      "n": 57,
+      "correct": 54,
+      "wrong": 3,
+      "abstain": 0,
+      "PA": 0.894737
+    },
+    "table": {
+      "n": 11,
+      "correct": 10,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.818182
+    },
+    "unanswerable": {
+      "n": 31,
+      "correct": 18,
+      "wrong": 0,
+      "abstain": 13,
+      "PA": 0.580645
+    }
+  },
+  "selected_denominator": 1000,
+  "excluded_ids": [],
+  "missing_predictions": 0,
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "native_process": {
+    "pid": 55309,
+    "pgid": 55308,
+    "start_ticks": 191804
+  },
+  "native_returncode": 0,
+  "terminal_private_revision": "89c0d7e3b24b6b23f55e067a90ed13e35d5a32e6",
+  "terminal_private_prefix": "experiments/goal096/2026-11-13/v61-public1000/ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e/ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e/f4253c326846406918ee/2f7c20dff43f4a3c9473fbd7b23dde84/attempt-1",
+  "root_score_sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811",
+  "matches_root_aggregate_business_type_counts": true,
+  "method": "Independent direct pinned957c score_single_prediction loop for each of1000 unchanged submitted predictions against pinned owner references. No compare/score_files call or grader/alias/prediction rewrite; stock reference-format precondition preserved from its exact pinned function.",
+  "inputs": {
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/ROOT_DOWNLOAD_VERIFICATION.json": "86e2ef252a49b7fbd330282e6f13556d98ee7f912af0133eae860653b93a5230",
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/ROOT_NATIVE_EXIT_CLEARANCE.json": "b5170f30eac94d04de2c651e4f94d08273a86d9e565ab5833d79251a7790e60d",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/score-v1.json": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811",
+    "src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "scripts/score_public.py": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+    "research/goal096/runs/v61-public-backup-tools/core.py": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2",
+    "research/goal096/runs/v61-public-terminal-tools/terminal.py": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43",
+    "research/goal096/runs/clean-dev-raw-teacher-recovery/json_spans.py": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/archive-verification.json": "cb5bcf46a7d8d6b340b85ace064b62313bc7824b5f7857e90efc3269261268f9",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/checkpoint.tar.xz": "83f29c5b7f26703a47c0167860bfac842337d760028168f9c1e9711814868744",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/identity.json": "41c70644d98272167617fcda62ad3604bc10375c35d48ac9037d887a65e6f505",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/receipt.json": "ca42efe9cb8634cec9db06c096d02c1494e18de3834ada32cd964e850313ec23",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/ARTIFACT_MANIFEST.json": "fc4b3af4477dc7f437b79dae61b1a7f88fdcc20c701afe2d77e381f6d3d1989e",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/BINDING.json": "cf539d13f18c84fa4b9c6a5bf13d2d8e2ede35cedca1d8483b1e6a2abe3daef9",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/EVALUATION_RUNTIME.json": "d7b62d7261cd57d423bc3dcd53e411b3508877f2739098d959990712a75c8a18",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/FULL_GATE.json": "2b4c664f170cf7c14bba8a618d1b755b08b22c65f2cf9ae95f9c03bd667ea5a6",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/MODEL_BEFORE_SERVICE.json": "e30670f0a13a3fb035dbb5262a5364e13e7a7e718ab6c1e70852a6c7c3a706fb",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/MODEL_CARDS.json": "2c3073742a9ed06b6df91be2e803159bd14923aeb8c3fc6171baedb25db86e3b",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/PREPARATION.json": "39b63273cb5ad1756931e60ce2bca02be24a639885bc10874db2cc0269de25af",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/PREPARATION_DEPENDENCIES.json": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/SHARED_SERVICE.json": "26f2c831b6676296d69badc701866f7037c63962058d3ac09ed00e0e57d7b799",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/attempt-records.jsonl": "09757ebd0250c7eb262d385a9925c70584aebb792f0380dfb784747ffcafae31",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/entry.py": "ba70ffb90bf66cec0a92a16b28e06030a29344aa88401eaad5168ae2de5361d2",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/frozen-artifacts.after.json": "23815b362827d11baafea8bb5da33cc2d2b37daf0a87aef7265419a34558f0a6",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/frozen-artifacts.before.json": "530db0d9b9f0c17540c0ecf0c3dbd3e5ebfa8c44a2128d5edf7568083d1da9b3",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/full_public.py": "25fc0d2071a32860cf7104e3c2620bf66bfcbc926ad50fc4dc3b202386e3b03d",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/launch.json": "3e1db96060cbbcf55a4b4456c9b15338a4f2a2c521142b909e9587c05c0061f1",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/manifest.json": "5a12a3bdab23bceb8dc88dfde1495509a6d16be216d180f13599ceb9bdc58ab9",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/metrics.json": "c7ece0a9a5abdd96ea98fc84c2f9bedfa54a32455f6ce284e053fa3c21900198",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/preflight-result.json": "d8e22fc8a4bc5d8c4c334b4e4fd94a5c1d389c4dcb7ac8a4bf087f43e4914acb",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/preflight.json": "3f4af3ffff2365a05cc5669e31efe6d23a073e03e5ee11df88b4e0a5ef3b97da",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/public-runner-manifest.json": "ed9b667df93559686130f93ec07f12507e21018e78d1a947e5d215e21ded02a8",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/raw-input-freeze.json": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/readonly_worker.py": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/records.jsonl": "2308aec2d1026c741e7ee59b3a08bf5ac293065111b941e81be5877c3ec9f060",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/records.run.json": "b4056734d18fa8245c22adee20fa563437a07e4e8446ea74e8e6f7a496af8fb7",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/runner_readiness.py": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/runtime-after.json": "3b1207a3160d764aa4ddd25f52ec7801965c7a3b219f77e8ef093d471eaf5517",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/runtime-before.json": "2c760917dd1054849fcdccb5ea99d2c40ad3099704913a39457c16e1a57f725d",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/source-freeze.json": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/submission.jsonl": "a7b87777fd6c49017fdd35488eecce0266a9a61b487f74c82b8580d95a8c5a9c",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/supervisor-launch.json": "29ecebed42e1c2c2fb8fd9cbf323dd9d8a95f40976bec52f465929ad43203ee3",
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/actual/train_guard.py": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-process.json": "3e1db96060cbbcf55a4b4456c9b15338a4f2a2c521142b909e9587c05c0061f1",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-result.json": "196578278a5e6fdf9e0f9f13ede7cb5ac391168e7322e2436e6bd62954d52f7f",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stdout": "f148554ba354bfbf1037ef7b3de7881df1254543e476eab3768b8c0b37818a26",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/supervise.py": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/DEPLOY_COMMANDS.json": "45a3ba70a710499f6fdd6d6fe2edbd434180dcf6994435e3b36ef77ce4acf910",
+    "submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3"
+  },
+  "rehash_closure": {
+    "upload_files": 5,
+    "regular_members": 33,
+    "exit_evidence_files": 6,
+    "source_files_in_frozen_manifest": 59,
+    "all_protected_bytes_unchanged": true
+  },
+  "read_scope": {
+    "question_headers": 1000,
+    "question_bodies_decoded": 0,
+    "selected_owner_reference_bodies_decoded": 1000,
+    "predictions_decoded": 1000,
+    "record_plan_reasoning_bodies_decoded": 0,
+    "answer_bodies_exported": 0
+  },
+  "bounds": {
+    "native_model_network_HF_SQL_training_calls": 0,
+    "production_edits": 0,
+    "new_QA_rows": 0,
+    "leaderboard_submission": false
+  },
+  "limits": [
+    "Owner double-checked public reference; original official alias sets are unavailable.",
+    "This validates the saved full1000 submission metric only; source-semantic correctness and causal benefit of individual patches are not established.",
+    "PA0.930 does not exceed selected V45 PA0.931 and does not meet0.96."
+  ]
+}

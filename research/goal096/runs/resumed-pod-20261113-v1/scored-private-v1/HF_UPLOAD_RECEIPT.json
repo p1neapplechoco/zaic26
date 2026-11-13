@@ -1,0 +1,198 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "9c53b2f55ce80b74de734f8d6931787f7c79cd27",
+  "prefix": "experiments/goal096/2026-11-13/v61-public-scored-162dda1b822e",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/9c53b2f55ce80b74de734f8d6931787f7c79cd27/experiments/goal096/2026-11-13/v61-public-scored-162dda1b822e",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/9c53b2f55ce80b74de734f8d6931787f7c79cd27",
+  "files": {
+    "submissions/pipeline_v61_ccde226c/submission.jsonl": {
+      "bytes": 66782,
+      "sha256": "a7b87777fd6c49017fdd35488eecce0266a9a61b487f74c82b8580d95a8c5a9c"
+    },
+    "submissions/pipeline_v61_ccde226c/verification.json": {
+      "bytes": 1167,
+      "sha256": "074346b4b3dac594b98306282e555cd12d84dd482b9dff6f86100bfa1c34dabc"
+    },
+    "research/goal096/V61_RESULT.json": {
+      "bytes": 1937,
+      "sha256": "d2327ed1f23a263e78307bae6bd9a43a8ca52ee365341ccf7ee0b718b20502da"
+    },
+    "research/goal096/V61_RESULT.md": {
+      "bytes": 1309,
+      "sha256": "6db16b4c05c137361e29aee492e302f542c26cce7d450d12000e8435543e631d"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/terminal.py": {
+      "bytes": 15771,
+      "sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/test_terminal.py": {
+      "bytes": 7903,
+      "sha256": "3d9bb976e8ee94e6a35fe5d9a56c74bd33d10307469deb8fcb9c8f58be6e0fc7"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/test_v61_identity.py": {
+      "bytes": 2122,
+      "sha256": "d7be12e579d3b2cd16ab44b453d48d490c9e1741efbf007fb4292d3f2fa7c748"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/identity-red.log": {
+      "bytes": 1159,
+      "sha256": "e48ee6868620fe8958e882ca979ed0dd700d8b00777a4f5489f2776f7136a386"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/identity-red.xml": {
+      "bytes": 1370,
+      "sha256": "391ef29826001ecf50cea0d3315dba82622cb07fc1a4b0c394b0930e5d781ce2"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/green.log": {
+      "bytes": 99,
+      "sha256": "c4c729a43670971e7b74b7a23fac451543197613173c0407d00bfe70443cd364"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/green.xml": {
+      "bytes": 3126,
+      "sha256": "c85da8d01573500fad67960523b905e0812a9dd7db4e715679f3ef679eaf8353"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/DERIVATION.json": {
+      "bytes": 3125,
+      "sha256": "cc4dc5946a194657d79c0ab6cf461b7e8cee9da980287549efac9b07cf3f5194"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/BINDING.pending.json": {
+      "bytes": 261,
+      "sha256": "caed8715bfa33551ef330849e4b68b4e479185e3ead03b97e2e869f73cf5cb3e"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/VERIFICATION.json": {
+      "bytes": 2969,
+      "sha256": "e8603c676a11b0f37b9e21354f9403d1448d96f910078355d80467a86f8f4dbd"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/C_SOURCE_REVIEW.json": {
+      "bytes": 3508,
+      "sha256": "27ac0b60b64661077659a052f039a9f98f06398bcb27fdbbc42b9d8275391625"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/HANDOFF.md": {
+      "bytes": 6493,
+      "sha256": "3a1b4d328a2489932a56fe3887ee822a2726cfe1818fb2562e619b5eaabb59cc"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/PINS.json": {
+      "bytes": 1168,
+      "sha256": "0bb3a1e58585259c50189e40253ee6573251c81c8c3c1d5d419792d7d1588971"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/TERMINAL_METADATA_DOWNLOAD.json": {
+      "bytes": 1895,
+      "sha256": "afa32e1e2a581cd08dde094b079c67279d7aa3b1d7e9991e1c9f76d4f760a00c"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-process.json": {
+      "bytes": 800,
+      "sha256": "3e1db96060cbbcf55a4b4456c9b15338a4f2a2c521142b909e9587c05c0061f1"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-result.json": {
+      "bytes": 1069,
+      "sha256": "196578278a5e6fdf9e0f9f13ede7cb5ac391168e7322e2436e6bd62954d52f7f"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/DEPLOY_COMMANDS.json": {
+      "bytes": 1271,
+      "sha256": "45a3ba70a710499f6fdd6d6fe2edbd434180dcf6994435e3b36ef77ce4acf910"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/WATCH_STATE.json": {
+      "bytes": 865,
+      "sha256": "a4223c13801e4b3d5d1b97ce59caebad73cccaad35d4a35583d86a202be10358"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 2337,
+      "sha256": "2b5a8d7439953e3d052adc4dd3a9c183cd23ad9fa121b587b3cf04024096b81c"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/BOUND_V61_PUBLIC_TERMINAL.json": {
+      "bytes": 575,
+      "sha256": "4c995b20aad006ab8f8afc25ba879934a3addc6055db0ddaa9ed0bbe0c479ca2"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/ROOT_NATIVE_EXIT_CLEARANCE.json": {
+      "bytes": 2055,
+      "sha256": "b5170f30eac94d04de2c651e4f94d08273a86d9e565ab5833d79251a7790e60d"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stdout": {
+      "bytes": 1851,
+      "sha256": "f148554ba354bfbf1037ef7b3de7881df1254543e476eab3768b8c0b37818a26"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/supervise.py": {
+      "bytes": 2508,
+      "sha256": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/score-v1.json": {
+      "bytes": 4643,
+      "sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/independent-score-v1/INDEPENDENT_SCORE.json": {
+      "bytes": 13803,
+      "sha256": "477f08f74e6bcbd94082547fb0104308baf8e9aa4bb129915b707163d1415bdb"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 12461,
+      "sha256": "86e2ef252a49b7fbd330282e6f13556d98ee7f912af0133eae860653b93a5230"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 6087,
+      "sha256": "0ca0276d5ac5016ba06fabfbcae7aeeab0cc88aa8dc715c977658d15e08d558c"
+    }
+  },
+  "file_count": 32,
+  "bytes": 172489,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "FULL1000_EXIT0_INDEPENDENTLY_GRADED_0.930_UNSELECTED",
+  "verified_results": {
+    "status": "VERIFIED_FULL_PUBLIC1000_UNSELECTED",
+    "candidate": "V61",
+    "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+    "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+    "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+    "all": {
+      "n": 1000,
+      "correct": 947,
+      "wrong": 17,
+      "abstain": 36,
+      "PA": 0.93
+    },
+    "selected_as_best": false,
+    "best_selected_candidate": "V45",
+    "best_selected_public_PA": 0.931,
+    "delta_signed_vs_V45": -1,
+    "delta_PA_vs_V45": -0.001,
+    "independent_score_sha256": "477f08f74e6bcbd94082547fb0104308baf8e9aa4bb129915b707163d1415bdb",
+    "root_score_sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811",
+    "terminal_private_revision": "89c0d7e3b24b6b23f55e067a90ed13e35d5a32e6",
+    "actual_returncode": 0,
+    "public_denominator": 1000,
+    "excluded_ids": [],
+    "submission_sha256": "a7b87777fd6c49017fdd35488eecce0266a9a61b487f74c82b8580d95a8c5a9c",
+    "native_full_tests": {
+      "passed": 4177,
+      "skipped": 13,
+      "deselected": 1,
+      "actual_returncode": 0
+    },
+    "preparation": {
+      "CACHE_VERSION": 8,
+      "SEM_VERSION": 38,
+      "PUBLIC_artifacts": 56,
+      "TRAIN_artifacts": 120,
+      "public_receipt_sha256": "39b63273cb5ad1756931e60ce2bca02be24a639885bc10874db2cc0269de25af",
+      "train_receipt_sha256": "481a3e6b01176bf0572e3c51f7e996604f22e1728f9e712b97ae068ac57502e6"
+    },
+    "fresh_TRAIN_accuracy_measured": false,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "selected_model_weight_updates": 0,
+    "reference_read_only_after_full_closure_and_native_exit": true,
+    "grader_or_alias_changes": false,
+    "goal_achieved": false,
+    "limits": [
+      "Owner checked reference; official alias sets unavailable.",
+      "Source and base-only service scheduling differ from V45; no isolated causal gain/regression claim.",
+      "TRAIN preparation is not a fresh TRAIN benchmark."
+    ]
+  },
+  "completed_utc": "2026-11-13T03:14:08.136976+00:00"
+}

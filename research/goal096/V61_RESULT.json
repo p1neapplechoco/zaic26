@@ -1,0 +1,51 @@
+{
+  "status": "VERIFIED_FULL_PUBLIC1000_UNSELECTED",
+  "candidate": "V61",
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "source_commit": "f2f12c2914129ff405a73e59c1b349904aa7429e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "all": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 17,
+    "abstain": 36,
+    "PA": 0.93
+  },
+  "selected_as_best": false,
+  "best_selected_candidate": "V45",
+  "best_selected_public_PA": 0.931,
+  "delta_signed_vs_V45": -1,
+  "delta_PA_vs_V45": -0.001,
+  "independent_score_sha256": "477f08f74e6bcbd94082547fb0104308baf8e9aa4bb129915b707163d1415bdb",
+  "root_score_sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811",
+  "terminal_private_revision": "89c0d7e3b24b6b23f55e067a90ed13e35d5a32e6",
+  "actual_returncode": 0,
+  "public_denominator": 1000,
+  "excluded_ids": [],
+  "submission_sha256": "a7b87777fd6c49017fdd35488eecce0266a9a61b487f74c82b8580d95a8c5a9c",
+  "native_full_tests": {
+    "passed": 4177,
+    "skipped": 13,
+    "deselected": 1,
+    "actual_returncode": 0
+  },
+  "preparation": {
+    "CACHE_VERSION": 8,
+    "SEM_VERSION": 38,
+    "PUBLIC_artifacts": 56,
+    "TRAIN_artifacts": 120,
+    "public_receipt_sha256": "39b63273cb5ad1756931e60ce2bca02be24a639885bc10874db2cc0269de25af",
+    "train_receipt_sha256": "481a3e6b01176bf0572e3c51f7e996604f22e1728f9e712b97ae068ac57502e6"
+  },
+  "fresh_TRAIN_accuracy_measured": false,
+  "last_selected_full_TRAIN_PA": 0.954,
+  "selected_model_weight_updates": 0,
+  "reference_read_only_after_full_closure_and_native_exit": true,
+  "grader_or_alias_changes": false,
+  "goal_achieved": false,
+  "limits": [
+    "Owner checked reference; official alias sets unavailable.",
+    "Source and base-only service scheduling differ from V45; no isolated causal gain/regression claim.",
+    "TRAIN preparation is not a fresh TRAIN benchmark."
+  ]
+}

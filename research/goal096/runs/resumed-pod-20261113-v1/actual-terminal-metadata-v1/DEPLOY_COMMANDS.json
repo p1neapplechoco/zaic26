@@ -1,0 +1,50 @@
+{
+  "check_inputs_argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-v61-public-v1/tools/full_public.py",
+    "--root",
+    "/marimo/goal096-v61-native-full-gate-v1/candidate",
+    "--split",
+    "/marimo/zaic26-v6/data/public_test",
+    "--work",
+    "/marimo/goal096-v61-public14-cold-v1",
+    "--out",
+    "/marimo/goal096-v61-public-v1/run-v1",
+    "--workers",
+    "32",
+    "--server-max-num-seqs",
+    "48",
+    "--infra-retries",
+    "2",
+    "--check-inputs"
+  ],
+  "inference_argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-v61-public-v1/tools/full_public.py",
+    "--root",
+    "/marimo/goal096-v61-native-full-gate-v1/candidate",
+    "--split",
+    "/marimo/zaic26-v6/data/public_test",
+    "--work",
+    "/marimo/goal096-v61-public14-cold-v1",
+    "--out",
+    "/marimo/goal096-v61-public-v1/run-v1",
+    "--workers",
+    "32",
+    "--server-max-num-seqs",
+    "48",
+    "--infra-retries",
+    "2"
+  ],
+  "environment": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "MODEL_REVISION": "43c9d014b231474fa7212dbb48a762566c2b255d",
+    "TOKENIZER_REVISION": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  }
+}

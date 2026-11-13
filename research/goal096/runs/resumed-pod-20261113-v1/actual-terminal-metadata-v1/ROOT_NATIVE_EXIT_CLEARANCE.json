@@ -1,0 +1,38 @@
+{
+  "status": "PASS_ROOT_NATIVE_PUBLIC_EXIT_AUDIT",
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "identity_sha256": "41c70644d98272167617fcda62ad3604bc10375c35d48ac9037d887a65e6f505",
+  "closure_sha256": "86e2ef252a49b7fbd330282e6f13556d98ee7f912af0133eae860653b93a5230",
+  "files": {
+    "inference-process.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-process.json",
+      "bytes": 800,
+      "sha256": "3e1db96060cbbcf55a4b4456c9b15338a4f2a2c521142b909e9587c05c0061f1"
+    },
+    "inference-result.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-result.json",
+      "bytes": 1069,
+      "sha256": "196578278a5e6fdf9e0f9f13ede7cb5ac391168e7322e2436e6bd62954d52f7f"
+    },
+    "inference.stdout": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stdout",
+      "bytes": 1851,
+      "sha256": "f148554ba354bfbf1037ef7b3de7881df1254543e476eab3768b8c0b37818a26"
+    },
+    "inference.stderr": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervise.py": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/supervise.py",
+      "bytes": 2508,
+      "sha256": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e"
+    },
+    "DEPLOY_COMMANDS.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/DEPLOY_COMMANDS.json",
+      "bytes": 1271,
+      "sha256": "45a3ba70a710499f6fdd6d6fe2edbd434180dcf6994435e3b36ef77ce4acf910"
+    }
+  }
+}

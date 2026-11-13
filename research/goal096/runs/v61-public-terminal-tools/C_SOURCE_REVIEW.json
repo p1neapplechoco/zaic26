@@ -1,0 +1,60 @@
+{
+  "status": "PASS_INDEPENDENT_V61_TERMINAL_IDENTITY_SOURCE_REVIEW",
+  "blocking_findings": [],
+  "parent_worker_sha256": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2",
+  "worker_sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43",
+  "core_sha256": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "supervisor_sha256": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e",
+  "review_inputs": {
+    "terminal.py": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43",
+    "test_terminal.py": "3d9bb976e8ee94e6a35fe5d9a56c74bd33d10307469deb8fcb9c8f58be6e0fc7",
+    "test_v61_identity.py": "d7be12e579d3b2cd16ab44b453d48d490c9e1741efbf007fb4292d3f2fa7c748",
+    "DERIVATION.json": "cc4dc5946a194657d79c0ab6cf461b7e8cee9da980287549efac9b07cf3f5194",
+    "IDENTITY_DIFF.patch": "b4cd35166263c6b05906f2c40dd705f87a4434bcf12e6b72a0c671db10986c1a",
+    "green.xml": "c85da8d01573500fad67960523b905e0812a9dd7db4e715679f3ef679eaf8353",
+    "green.log": "c4c729a43670971e7b74b7a23fac451543197613173c0407d00bfe70443cd364",
+    "VERIFICATION.json": "e8603c676a11b0f37b9e21354f9403d1448d96f910078355d80467a86f8f4dbd",
+    "BINDING.pending.json": "caed8715bfa33551ef330849e4b68b4e479185e3ead03b97e2e869f73cf5cb3e"
+  },
+  "independent_checks": {
+    "exact_declared_identity_derivation_reproduced": true,
+    "source_functions": 14,
+    "unchanged_function_ASTs": 12,
+    "only_changed_identity_functions": [
+      "upload_contract",
+      "verify_downloaded"
+    ],
+    "all_inherited_assertion_functions_AST_unchanged": true,
+    "only_inherited_fixture_change": "EXPERIMENT=V60 for legacy fictional full archive",
+    "actual_new_supervisor_source_hash_rechecked": true,
+    "reviewed_new_core_source_hash_rechecked": true
+  },
+  "supplied_controls": {
+    "tests": 18,
+    "inherited": 17,
+    "new_V61_identity": 1,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "reviewer_rerun": false
+  },
+  "preserved_gates": [
+    "Exact immutable private5-file force-download/hash/member closure and33-member archive.",
+    "V61/runccde/source348a/nativeROOT identity plus new core5e46/SEM38 metadata.",
+    "Full1000 unique canonical journal/submission coverage,14businesses,no exclusions/partial terminal tail.",
+    "Original native JSON bytes and explicit archived native-read mapping; no path rewriting.",
+    "Separate actual process+supervisor+commands+complete stdout/stderr pins and strict integer rc0 before reference access.",
+    "Explicit root clearance plus unchanged owner-reference/scorer/evaluator SHA pins; no scoring changes."
+  ],
+  "actual_terminal_binding": "PENDING_ROOT_ACTUAL_EVIDENCE",
+  "actual_native_exit_clearance": "PENDING_ROOT_ACTUAL_EVIDENCE",
+  "actual_QA_reference_prediction_body_reads_by_reviewer": 0,
+  "actual_native_model_HF_network_scoring_calls_by_reviewer": 0,
+  "limits": [
+    "Source-only signoff; it does not establish actual terminal coverage, durability, exit success or public accuracy.",
+    "Inherited17 controls use unchanged V60 fictional archive under a fixture-only experiment override; new control exercises actual V61 defaults/core metadata with fictional bindings.",
+    "Root must bind actual terminal upload revision/identity and independent native exit evidence before close/score."
+  ]
+}

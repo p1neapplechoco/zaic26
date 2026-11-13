@@ -1,0 +1,26 @@
+{
+  "status": "FULL_PIPELINE_EVALUATED_UNSELECTED",
+  "candidate": "V61",
+  "run_id": "ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e",
+  "source_freeze_sha256": "348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d",
+  "submission_sha256": "a7b87777fd6c49017fdd35488eecce0266a9a61b487f74c82b8580d95a8c5a9c",
+  "all": {
+    "n": 1000,
+    "correct": 947,
+    "wrong": 17,
+    "abstain": 36,
+    "PA": 0.93
+  },
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "root_score_sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811",
+  "terminal_revision": "89c0d7e3b24b6b23f55e067a90ed13e35d5a32e6",
+  "actual_native_returncode": 0,
+  "selected_as_best": false,
+  "best_selected_public_PA": 0.931,
+  "model_weight_updates": 0,
+  "fresh_TRAIN_accuracy_measured": false,
+  "independent_rescore": "PASS",
+  "independent_score_sha256": "477f08f74e6bcbd94082547fb0104308baf8e9aa4bb129915b707163d1415bdb"
+}

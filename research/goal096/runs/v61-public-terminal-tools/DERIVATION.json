@@ -1,0 +1,42 @@
+{
+  "parent": "research/goal096/runs/v60-public-terminal-tools/terminal.py",
+  "parent_sha256": "6819ff5c29b772c8908a3705f1a29952199e6621f358c96ca9a875df23a8f2e2",
+  "delivered_sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43",
+  "exact_replacements": [
+    {
+      "old": "\"\"\"V60 PUBLIC byte closure, then separately root-authorized unchanged offline scoring.\n",
+      "new": "\"\"\"V61 PUBLIC byte closure, then separately root-authorized unchanged offline scoring.\n"
+    },
+    {
+      "old": "CORE=RUNS/'v60-public-backup-tools/core.py';CORE_PIN='9b6c9d41fbc70b0cbe7b7451b4b4befc9d161a919affa635e86bc37557521bc9'\n",
+      "new": "CORE=RUNS/'v61-public-backup-tools/core.py';CORE_PIN='5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2'\n"
+    },
+    {
+      "old": "SUPERVISOR='1fe82c67c24462bfa997de34dd6c84df740486e72bc51afd2391bb5d511b8bf9'\nRUN_ID='db51ac120c94c12eefb478dd46c636942d0152966809f50743cfa5d143b5288e'\nSOURCE='5b568c5e7e58eda9967fe81dc203772821072a5795f18174f81f335303fb72f5'\nNATIVE_ROOT='/marimo/goal096-v60-public-v2';NATIVE_RUN=NATIVE_ROOT+'/run-v1';REPO='pineapplechoco/zaic26-molab-outputs'\n",
+      "new": "SUPERVISOR='d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e'\nRUN_ID='ccde226cde769cab0cc0e178da335c0167c48e02401f4cfd2bb5b8325b3b753e'\nSOURCE='348a56667a97d727a4df4a409350aa5e21ac2c1f8d3b338e8c5df10ebf2bce7d'\nEXPERIMENT='V61'\nNATIVE_ROOT='/marimo/goal096-v61-public-v1';NATIVE_RUN=NATIVE_ROOT+'/run-v1';REPO='pineapplechoco/zaic26-molab-outputs'\n"
+    },
+    {
+      "old": " require(binding.get('status')=='BOUND_V60_PUBLIC_TERMINAL' and binding.get('run_id')==RUN_ID,'actual bound V60 terminal required')\n",
+      "new": " require(binding.get('status')=='BOUND_'+EXPERIMENT+'_PUBLIC_TERMINAL' and binding.get('run_id')==RUN_ID,'actual bound experiment terminal required')\n"
+    },
+    {
+      "old": " require(pins['run_id']==RUN_ID and pins['source_experiment']=='V60' and pins['run']==NATIVE_RUN and pins['immutable']['source-freeze.json']==SOURCE,'V60 run/source/native output identity')\n",
+      "new": " require(pins['run_id']==RUN_ID and pins['source_experiment']==EXPERIMENT and pins['run']==NATIVE_RUN and pins['immutable']['source-freeze.json']==SOURCE,'run/source/native output identity')\n"
+    }
+  ],
+  "source_function_count": 14,
+  "changed_functions": [
+    "upload_contract",
+    "verify_downloaded"
+  ],
+  "all_other_functions_AST_identical": true,
+  "two_identity_predicates_parent_equivalent_when_EXPERIMENT_V60_diagnostic_text_ignored": true,
+  "inherited_test_assertion_functions_AST_identical": true,
+  "inherited_fixture_only_change": "EXPERIMENT=V60 for the unchanged complete legacy fictional archive; productiondefaultV61 independentlytested",
+  "core": {
+    "path": "research/goal096/runs/v61-public-backup-tools/core.py",
+    "sha256": "5e46b25e260f53e7d603a3842fb5e8d21267157cbbcaca6cc27439a6e15f16c2"
+  },
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77"
+}

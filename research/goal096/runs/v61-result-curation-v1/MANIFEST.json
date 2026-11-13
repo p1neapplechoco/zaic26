@@ -1,0 +1,115 @@
+{
+  "status": "REVIEWED_SOURCE_AND_FULL_RESULT_ONLY",
+  "files": {
+    "research/goal096/STATE.json": {
+      "bytes": 105380,
+      "sha256": "e2813c3d4c701f4d3fb932a7949b7a6a9c417fe7782c83fffaef5c49ee4f77b8"
+    },
+    "research/goal096/V61_RESULT.json": {
+      "bytes": 1937,
+      "sha256": "d2327ed1f23a263e78307bae6bd9a43a8ca52ee365341ccf7ee0b718b20502da"
+    },
+    "research/goal096/V61_RESULT.md": {
+      "bytes": 1309,
+      "sha256": "6db16b4c05c137361e29aee492e302f542c26cce7d450d12000e8435543e631d"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/terminal.py": {
+      "bytes": 15771,
+      "sha256": "a70c1fb2161bb0d5a81b2cb7d914509ee9d264766c92d5a019cad002c7b1fb43"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/test_terminal.py": {
+      "bytes": 7903,
+      "sha256": "3d9bb976e8ee94e6a35fe5d9a56c74bd33d10307469deb8fcb9c8f58be6e0fc7"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/test_v61_identity.py": {
+      "bytes": 2122,
+      "sha256": "d7be12e579d3b2cd16ab44b453d48d490c9e1741efbf007fb4292d3f2fa7c748"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/DERIVATION.json": {
+      "bytes": 3125,
+      "sha256": "cc4dc5946a194657d79c0ab6cf461b7e8cee9da980287549efac9b07cf3f5194"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/BINDING.pending.json": {
+      "bytes": 261,
+      "sha256": "caed8715bfa33551ef330849e4b68b4e479185e3ead03b97e2e869f73cf5cb3e"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/VERIFICATION.json": {
+      "bytes": 2969,
+      "sha256": "e8603c676a11b0f37b9e21354f9403d1448d96f910078355d80467a86f8f4dbd"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/C_SOURCE_REVIEW.json": {
+      "bytes": 3508,
+      "sha256": "27ac0b60b64661077659a052f039a9f98f06398bcb27fdbbc42b9d8275391625"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/HANDOFF.md": {
+      "bytes": 6493,
+      "sha256": "3a1b4d328a2489932a56fe3887ee822a2726cfe1818fb2562e619b5eaabb59cc"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/PINS.json": {
+      "bytes": 1168,
+      "sha256": "0bb3a1e58585259c50189e40253ee6573251c81c8c3c1d5d419792d7d1588971"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/score-v1.json": {
+      "bytes": 4643,
+      "sha256": "162dda1b822e973e384ad1b937efab6c88860d2de8d9ad705c88afe4ae567811"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/independent-score-v1/INDEPENDENT_SCORE.json": {
+      "bytes": 13803,
+      "sha256": "477f08f74e6bcbd94082547fb0104308baf8e9aa4bb129915b707163d1415bdb"
+    },
+    "research/goal096/runs/v61-public-terminal-tools/outputs/terminal-v1/ROOT_DOWNLOAD_VERIFICATION.json": {
+      "bytes": 12461,
+      "sha256": "86e2ef252a49b7fbd330282e6f13556d98ee7f912af0133eae860653b93a5230"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-process.json": {
+      "bytes": 800,
+      "sha256": "3e1db96060cbbcf55a4b4456c9b15338a4f2a2c521142b909e9587c05c0061f1"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference-result.json": {
+      "bytes": 1069,
+      "sha256": "196578278a5e6fdf9e0f9f13ede7cb5ac391168e7322e2436e6bd62954d52f7f"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stdout": {
+      "bytes": 1851,
+      "sha256": "f148554ba354bfbf1037ef7b3de7881df1254543e476eab3768b8c0b37818a26"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/inference.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/supervise.py": {
+      "bytes": 2508,
+      "sha256": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/DEPLOY_COMMANDS.json": {
+      "bytes": 1271,
+      "sha256": "45a3ba70a710499f6fdd6d6fe2edbd434180dcf6994435e3b36ef77ce4acf910"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 2337,
+      "sha256": "2b5a8d7439953e3d052adc4dd3a9c183cd23ad9fa121b587b3cf04024096b81c"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/BOUND_V61_PUBLIC_TERMINAL.json": {
+      "bytes": 575,
+      "sha256": "4c995b20aad006ab8f8afc25ba879934a3addc6055db0ddaa9ed0bbe0c479ca2"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/actual-terminal-metadata-v1/ROOT_NATIVE_EXIT_CLEARANCE.json": {
+      "bytes": 2055,
+      "sha256": "b5170f30eac94d04de2c651e4f94d08273a86d9e565ab5833d79251a7790e60d"
+    },
+    "research/goal096/runs/resumed-pod-20261113-v1/scored-private-v1/HF_UPLOAD_RECEIPT.json": {
+      "bytes": 9160,
+      "sha256": "8efe7aaf43e8f508bdea9cbb6c39f4105aa818dd616644ef6aa2ccb0231b1b31"
+    },
+    "submissions/pipeline_v61_ccde226c/verification.json": {
+      "bytes": 1167,
+      "sha256": "074346b4b3dac594b98306282e555cd12d84dd482b9dff6f86100bfa1c34dabc"
+    }
+  },
+  "full_public_result": ".930 unselected; V45 .931 selected",
+  "fresh_terminal_controls_passed": 18,
+  "private_HF_revision": "9c53b2f55ce80b74de734f8d6931787f7c79cd27",
+  "public_reference_not_added": true,
+  "actual_predictions_and_large_archives_excluded_from_Git": true,
+  "generated_diff_note": "IDENTITY_DIFF.patch omitted as derivable; exact replacements and both source pins are retained in DERIVATION.json. Its single context-space diagnostic has no code effect."
+}

@@ -1,0 +1,29 @@
+{
+  "pid": 55309,
+  "pgid": 55308,
+  "start_ticks": 191804,
+  "argv": [
+    "/marimo/zaic26-evaluation-venv/bin/python",
+    "-B",
+    "-I",
+    "/marimo/goal096-v61-public-v1/tools/full_public.py",
+    "--root",
+    "/marimo/goal096-v61-native-full-gate-v1/candidate",
+    "--split",
+    "/marimo/zaic26-v6/data/public_test",
+    "--work",
+    "/marimo/goal096-v61-public14-cold-v1",
+    "--out",
+    "/marimo/goal096-v61-public-v1/run-v1",
+    "--workers",
+    "32",
+    "--server-max-num-seqs",
+    "48",
+    "--infra-retries",
+    "2"
+  ],
+  "started_utc": "2026-11-13T02:05:33.056313+00:00",
+  "supervisor_sha256": "d488a13fe306cb05447ea6d9bf7adb05fa2922af1621c67be7e5cf5250bc1f5e",
+  "commands_sha256": "45a3ba70a710499f6fdd6d6fe2edbd434180dcf6994435e3b36ef77ce4acf910",
+  "mode": "inference"
+}
