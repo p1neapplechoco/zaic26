@@ -1,0 +1,10 @@
+{
+  "BUILDER_CHECK_FINAL.json": {
+    "sha256": "25cf792cae972d1350c9201bd4d996609552c4aaef3bedcbca83506285eb29bb",
+    "bytes": 1648
+  },
+  "BUILDER_CHECK_R1.json": {
+    "sha256": "b3e33c88f4baecba095b7dd890eb27f3a9e8457219f2866938c0e7391626b850",
+    "bytes": 2032
+  }
+}

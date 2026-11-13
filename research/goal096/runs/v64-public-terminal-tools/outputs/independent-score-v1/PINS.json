@@ -1,0 +1,14 @@
+{
+  "INDEPENDENT_SCORE.json": {
+    "sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5",
+    "bytes": 46317
+  },
+  "ROOT_AGREEMENT.json": {
+    "sha256": "e4df1e0230eff5bfbeb867fc83ee85638776cff3f6a34a91d986ae01abe1157d",
+    "bytes": 350
+  },
+  "verify_and_score.py": {
+    "sha256": "866782d886603044917bfd61cfd88cda193e132ec8df91a1ab423302cce6232e",
+    "bytes": 8992
+  }
+}

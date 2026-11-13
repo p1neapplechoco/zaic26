@@ -1,0 +1,29 @@
+{
+  "stage": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-final-essentials-r2/stage",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "prefix": "experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65",
+  "manifest_sha256": "080e1ad273da513563c7b563c2be0ff8e1e8d96a3e5f50248dc3d5dc2d114b07",
+  "commit_message": "Preserve V64 independently scored full result and completed source diagnostics",
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "COMPLETE_V64_PUBLIC1000_INDEPENDENTLY_SCORED_UNSELECTED",
+  "verified_results": {
+    "V64_PUBLIC": {
+      "n": 1000,
+      "correct": 945,
+      "wrong": 17,
+      "abstain": 38,
+      "PA": 0.928
+    },
+    "selected": "V45",
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "new_full_TRAIN_measured": false,
+    "canary_completed_calls": 64,
+    "canary_accuracy_measured": false,
+    "DEV_contracts_compared": 1897,
+    "DEV_changed_contracts": 0,
+    "V65_source_capsule_only": true,
+    "V65_native_full_at_snapshot": "RUNNING",
+    "model_updates": 0
+  }
+}

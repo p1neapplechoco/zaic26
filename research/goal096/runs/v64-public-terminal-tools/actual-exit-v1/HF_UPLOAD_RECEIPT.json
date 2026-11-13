@@ -1,0 +1,48 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+  "prefix": "experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/30698e920208646afb44/6a7644fa8fda4d2bb43e4a236fef5745/attempt-1",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/f53d831160e5d4043238087e3ce0592b725e4244/experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/30698e920208646afb44/6a7644fa8fda4d2bb43e4a236fef5745/attempt-1",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/f53d831160e5d4043238087e3ce0592b725e4244",
+  "files": {
+    "archive-verification.json": {
+      "bytes": 384,
+      "sha256": "35432e334885be03e27f5a4c2a579abd260947b80789999c8c7fc50acb01c100"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 3831216,
+      "sha256": "bea818306ed9cce78445c0bc76e4a26d6353c183d46e3c9f989511e44b03db99"
+    },
+    "identity.json": {
+      "bytes": 5440,
+      "sha256": "84a69e9cc6f0cd7e91d45c550a684c37708311bcc79a13425c2c62f564b8ea6e"
+    },
+    "receipt.json": {
+      "bytes": 698,
+      "sha256": "bbc8022523006a946f49e6d59bf314b730a30e9d6b9051c2938c374d5c6231c1"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "bc06c883741051a241d536573955f82bd56116ae4e595cf9c77c1032960bc089"
+    }
+  },
+  "file_count": 5,
+  "bytes": 3838604,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": false,
+  "evaluation_checkpoint_status": "inference_only_unscored_journal_checkpoint",
+  "verified_results": {
+    "completed_cases": 1000,
+    "journal_prefix_sha256": "36fc504ce35d108f29378241788087fcd664dcde1ec8db7abfeab1bd13ba412a",
+    "observed_cases": 1000,
+    "process_exited": true,
+    "study_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+    "terminal_complete": true,
+    "total_cases": 1000
+  },
+  "completed_utc": "2026-11-13T14:49:49.536473+00:00"
+}

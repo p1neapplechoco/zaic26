@@ -1,0 +1,9 @@
+{
+  "status": "PASS_SOURCE_ONLY_AUDIT_SANITY_REVIEW",
+  "reviewer": "v64_finalize_r2",
+  "audit_source_sha256": "1a7ac1b966fce7b31211f62d3a633b111b99b1091502cfab91ca6ab292a315f5",
+  "blockers": [],
+  "reviewer_ran_audit": false,
+  "reviewer_opened_actual_result_question_bodies": false,
+  "scope": "Read-only audit logic and interpretation review; exact joins, reconstructed snapshot and no-gain limits checked."
+}

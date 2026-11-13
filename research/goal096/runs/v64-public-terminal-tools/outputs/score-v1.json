@@ -1,0 +1,193 @@
+{
+  "scope": "all",
+  "reference_n": 1000,
+  "evaluated_n": 1000,
+  "missing_outside_scope_ignored": 0,
+  "missing_predictions_scored_as_abstain": 0,
+  "all": {
+    "n": 1000,
+    "correct": 945,
+    "wrong": 17,
+    "abstain": 38,
+    "PA": 0.928
+  },
+  "by_business": {
+    "dev_001": {
+      "n": 87,
+      "correct": 84,
+      "wrong": 2,
+      "abstain": 1,
+      "PA": 0.942529
+    },
+    "dev_002": {
+      "n": 41,
+      "correct": 40,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.97561
+    },
+    "dev_003": {
+      "n": 129,
+      "correct": 123,
+      "wrong": 2,
+      "abstain": 4,
+      "PA": 0.937984
+    },
+    "dev_004": {
+      "n": 96,
+      "correct": 93,
+      "wrong": 0,
+      "abstain": 3,
+      "PA": 0.96875
+    },
+    "dev_005": {
+      "n": 87,
+      "correct": 86,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.988506
+    },
+    "dev_006": {
+      "n": 111,
+      "correct": 103,
+      "wrong": 2,
+      "abstain": 6,
+      "PA": 0.90991
+    },
+    "dev_007": {
+      "n": 60,
+      "correct": 55,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.883333
+    },
+    "dev_008": {
+      "n": 99,
+      "correct": 89,
+      "wrong": 4,
+      "abstain": 6,
+      "PA": 0.858586
+    },
+    "dev_009": {
+      "n": 21,
+      "correct": 21,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "dev_010": {
+      "n": 59,
+      "correct": 57,
+      "wrong": 1,
+      "abstain": 1,
+      "PA": 0.949153
+    },
+    "dev_011": {
+      "n": 40,
+      "correct": 39,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.975
+    },
+    "dev_012": {
+      "n": 50,
+      "correct": 43,
+      "wrong": 4,
+      "abstain": 3,
+      "PA": 0.78
+    },
+    "dev_013": {
+      "n": 57,
+      "correct": 56,
+      "wrong": 0,
+      "abstain": 1,
+      "PA": 0.982456
+    },
+    "dev_014": {
+      "n": 63,
+      "correct": 56,
+      "wrong": 0,
+      "abstain": 7,
+      "PA": 0.888889
+    }
+  },
+  "by_type": {
+    "boolean": {
+      "n": 11,
+      "correct": 11,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "date": {
+      "n": 40,
+      "correct": 40,
+      "wrong": 0,
+      "abstain": 0,
+      "PA": 1.0
+    },
+    "list": {
+      "n": 64,
+      "correct": 60,
+      "wrong": 3,
+      "abstain": 1,
+      "PA": 0.890625
+    },
+    "number": {
+      "n": 597,
+      "correct": 569,
+      "wrong": 8,
+      "abstain": 20,
+      "PA": 0.939698
+    },
+    "percent": {
+      "n": 189,
+      "correct": 183,
+      "wrong": 2,
+      "abstain": 4,
+      "PA": 0.957672
+    },
+    "string": {
+      "n": 57,
+      "correct": 54,
+      "wrong": 3,
+      "abstain": 0,
+      "PA": 0.894737
+    },
+    "table": {
+      "n": 11,
+      "correct": 10,
+      "wrong": 1,
+      "abstain": 0,
+      "PA": 0.818182
+    },
+    "unanswerable": {
+      "n": 31,
+      "correct": 18,
+      "wrong": 0,
+      "abstain": 13,
+      "PA": 0.580645
+    }
+  },
+  "status": "PASS_ROOT_CLEARED_UNCHANGED_OFFLINE_PUBLIC_SCORING",
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "source_freeze_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+  "closure_sha256": "10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5",
+  "exit_clearance_sha256": "a7da95b1eccfade65b9078913d66e2eeb7bec58c6eab0a1477b9539e5f3de787",
+  "inputs": {
+    "/home/pineapple/Desktop/projects/zaic26/submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/submission.jsonl": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/ROOT_DOWNLOAD_VERIFICATION.json": "10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5",
+    "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/ROOT_EXIT_CLEARANCE.json": "a7da95b1eccfade65b9078913d66e2eeb7bec58c6eab0a1477b9539e5f3de787"
+  },
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "reference_limit": "Owner checked public reference; official alias sets are unavailable.",
+  "model_calls": 0,
+  "network_calls": 0,
+  "optimizer_updates": 0,
+  "new_QA_rows": 0,
+  "leaderboard_submission": false
+}

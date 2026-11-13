@@ -1,0 +1,83 @@
+{
+  "status": "PASS_INDEPENDENT_COMPLETE_DEV_WITNESS_CLOSURE",
+  "archive_sha256": "5c3faf89bf6df463f4e92d41efb30e5b63c4b7f70ed8c3c284eebe4ade513162",
+  "safe_unique_regular_members_reopened": 15,
+  "rows_joined": 1897,
+  "field_signatures_compared": 17073,
+  "changed_contracts": 0,
+  "changed_fields": {},
+  "cohort": {
+    "headers": 3000,
+    "DEV": 1897,
+    "HOLDOUT_opaque": 1103,
+    "DEV_businesses": 20
+  },
+  "source_files_verified_locally": 118,
+  "shared_preparation_dependencies": 27,
+  "original_V64_prepared_files": 120,
+  "raw_input_manifest_files": 161,
+  "recomputed_context_identity_sha256": "abd366fdf8109e48a967fbe7238c02f8d4dd779552d5b7e5c13bed648372855d",
+  "recomputed_method_AST_sha256": "0c543e6b36a7ac4bcb04125d4df35841317ea3daa6a04a4bbfebc4a30e901e0a",
+  "recomputed_protected_snapshot_sha256": "f2aa3adeac12dccef599643b9ce26eed73d55fc17d78b134bde896e6626e0d6c",
+  "protected_files": 422,
+  "children": {
+    "V64": {
+      "pid": 39839,
+      "start_ticks": 1695744,
+      "returncode": 0
+    },
+    "V65": {
+      "pid": 39840,
+      "start_ticks": 1695744,
+      "returncode": 0
+    }
+  },
+  "controller": {
+    "pid": 39836,
+    "start_ticks": 1695736,
+    "returncode": 0
+  },
+  "comparison_returncode": 0,
+  "known_fields_per_mode": {
+    "period": 1435,
+    "output": 381,
+    "entities": 346,
+    "measure": 586,
+    "grouping": 36,
+    "predicates": 27,
+    "unit": 79,
+    "operation": 35,
+    "comparison": 22
+  },
+  "body_free_observations": {
+    "known_active_days_measure": 0,
+    "known_staff_grouping": 0
+  },
+  "interpretation": "No DEV contract coverage gain observed. The narrow helper requires an active_days workday-count proof; no final known active_days measure or staff grouping appears in this cohort. Per-guard activation/rejection reasons were not recorded, so wording, ownership, completeness and later-overwrite explanations cannot be separated without a separately authorized diagnostic.",
+  "limits": [
+    "Underlying value/entry hashes cannot be regenerated from body-free signatures; their equality and schema were independently checked, tied to held worker and actual zero-exit protected closure.",
+    "Remote raw/prepared bytes were not reread; the expected422-file snapshot was independently reconstructed from held manifests and matched both actual child before/after hashes.",
+    "No full V65 preparation/native gate, planner/answer recovery or accuracy claim."
+  ],
+  "actual_question_reference_bodies_read": 0,
+  "native_model_HF_network_calls": 0,
+  "production_edits": 0,
+  "mirror_before_after_unchanged": true,
+  "file_pins": {
+    "control/ROOT_CONTROLLER.log": "4047750588a211972a15b8c0f486d9a3ea62ac44c91102bbf6ae70fe3d5aa9a8",
+    "control/ROOT_EXIT.json": "61faa15e75d095550f11df4f4ca38579d11f685437918fe0fdebb62d20db9ae1",
+    "control/ROOT_LAUNCH.json": "aa1be2b2fd0497830ee611c4724c26894501b13cd910a31aa5176730154ba952",
+    "control/V64-launch.json": "32ed0884425fb5f5322ee9817d00bac9582d8ea3d7ffa38054d58be4be07fcac",
+    "control/V64-result.json": "5d57799b64b8e7f3d523ea621669c5bd834263a23ac49752ebcd8196656356d8",
+    "control/V64.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control/V64.stdout": "ff14ca46d87ed88013d7d03c1fcfc8f25d42f4f90b5f83c5bd3dfedf7f7e30cb",
+    "control/V65-launch.json": "41ac7f9f4437da4bdde78753af37a8d24720e355bb901a6dff1779f7d6dd2a6e",
+    "control/V65-result.json": "e4a7207a5bd371be18e17f375119b30c094ba17a0b0de1ecef41b5a36e05410c",
+    "control/V65.stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "control/V65.stdout": "1d68a41fb9b48a3e908eea27b92f9167d0d07bf5bf703af8eb8780720343b32c",
+    "control/controller.py": "d8806f22bdb8748f893b2073222bc1daeda6beae890f71112f729aee4127863b",
+    "out/PAIRED.json": "04d3798411aad7cf0e3c9f1f99af3a92877f437d3ac576d22a5d3394bddb6580",
+    "out/V64.json": "eace97b62d15a7d9cad81e91cfc8495a303df7e2ed2fcd276703475b2b3670fc",
+    "out/V65.json": "53c63ee1e785f40a5cc2425d54ee90c16e8938d7a1284b82ef07b25a0180e066"
+  }
+}

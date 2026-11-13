@@ -1,0 +1,20 @@
+{
+  "status": "PASS_INDEPENDENT_FULL1000_OFFLINE_SCORE_UNSELECTED",
+  "candidate": "V64",
+  "selected": false,
+  "PUBLIC": {
+    "n": 1000,
+    "correct": 945,
+    "wrong": 17,
+    "abstain": 38,
+    "PA": 0.928
+  },
+  "submission_sha256": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e",
+  "owner_reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "root_score_sha256": "c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc",
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "fresh_full_TRAIN_measured": false,
+  "model_updates": 0,
+  "HF_terminal_revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+  "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
+}

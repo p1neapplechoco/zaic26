@@ -1,0 +1,14 @@
+{
+  "DESIGN.md": {
+    "sha256": "3879aeca96ed88027f59cf88b41f2c10f33800178ff6cb23727b1954d5987172",
+    "bytes": 7720
+  },
+  "EXISTING_FICTIONAL.xml": {
+    "sha256": "8fd44b30de80e37b5a1410b08180dd3b02bd1994af55dd90b5c135bbab4e93d1",
+    "bytes": 26220
+  },
+  "VERIFICATION.json": {
+    "sha256": "6ff557d3dbf565a861ba30660d84a466ddbbb90d5bda4c9e12303eebd547fa14",
+    "bytes": 2490
+  }
+}

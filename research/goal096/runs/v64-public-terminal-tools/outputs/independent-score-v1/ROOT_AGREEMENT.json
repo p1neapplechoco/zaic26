@@ -1,0 +1,7 @@
+{
+  "status": "PASS_POST_INDEPENDENT_GRADE_ROOT_AGREEMENT",
+  "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5",
+  "root_score_sha256": "c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc",
+  "aggregate_and_business_type_counts_equal": true,
+  "root_score_read_only_after_own_grade": true
+}

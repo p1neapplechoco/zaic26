@@ -1,0 +1,42 @@
+{
+  "status": "DESIGN_ONLY_NO_PRODUCTION_CHANGE",
+  "source_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+  "source_files_still_exact": 59,
+  "source_pins": {
+    "src/plan/source_facts.py": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430",
+    "src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "src/plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "src/plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "src/plan/rules.py": "b3db6cc3ef19b32a795a3e63c1fcc404d95a8b5199c1c1c46948abde63a35c68",
+    "src/plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "src/plan/intent.py": "12c36c124eae0ce19ed5df8282b42d2eabe1e16f8d42276a2e7e981e3431f0bd",
+    "tests/test_plan_source_facts.py": "8db48e0293f0a92bf18042e2494ed0271aeed7b310c82397ae4d7412feb6d064",
+    "tests/test_plan_source_fact_requirements.py": "98dcf722be5430a65cf12f0d95443e0421101fd0c6806c3f769fb4212c63af25",
+    "tests/test_plan_source_fact_bindings.py": "aca1bba0c90d0167038cce5562be1e573988862b6ff0d463094290bd2243f5ab"
+  },
+  "fact_gate_pipeline_compiler_existing_tests_equal_V64": true,
+  "historical_aggregate_inputs": {
+    "REPORT.md": "a5ce90199f5123e4a44624cee1cead2bca8598e3166225e1329feac0ff5dd024",
+    "COUNTS.json": "5f4e22509d2548d77d1602d588bc4e7a45e549dfd8c24f241772aa6d57581601"
+  },
+  "historical_UA": {
+    "total": 47,
+    "engine_UA_rejected": 39,
+    "out_of_range": 13,
+    "missing_capability": 26,
+    "bounded_attributes": 7,
+    "cutoff_only": 1
+  },
+  "fresh_existing_fictional_controls_passed": 131,
+  "weaker_profile_absence_proposal": "REJECTED",
+  "conditional_universal_dependency_proof": "IDENTIFIED_NOT_IMPLEMENTED_OR_APPROVED",
+  "required_period_group_values": "Not necessary only if globally missing mandatory dependency is invariant across all remaining admissible interpretations; arbitrary residue is not a typed slot.",
+  "new_UA_routes": 0,
+  "production_or_test_edits": 0,
+  "actual_question_reference_trace_body_reads": 0,
+  "native_model_HF_network_calls": 0,
+  "dataset_grade_or_quality_claim": false
+}

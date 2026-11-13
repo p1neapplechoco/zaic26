@@ -1,0 +1,74 @@
+{
+  "/home/pineapple/Desktop/projects/zaic26-datamate/docker/README.md": {
+    "bytes": 1775,
+    "sha256": "45d73ef090a686951d01d0be73dddd339a7f6ae2a16f49b9b5f0a8ac81dfc7e6"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/agent.py": {
+    "bytes": 5146,
+    "sha256": "af8ea90c16032e43bec26c43af3404126c623976ac6e0198fc337173bad240a2"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/codehelp.py": {
+    "bytes": 6259,
+    "sha256": "f9cf4bbe44d112f283259aed69686f1c34b4f3500b8a4cec60f00dc733e92b20"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/h2.py": {
+    "bytes": 1761,
+    "sha256": "070e790d000ef464cb74a83965996db7932964383df11986e5c94bbea07eb043"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/h2run.py": {
+    "bytes": 2619,
+    "sha256": "116d4d156ad88b406c53ed0f9b76530be90c99d02a198e6420af87ec3e111fb2"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/norm/readme.py": {
+    "bytes": 3845,
+    "sha256": "16e20e543e1535e80047a22a4e9f0bc700f5cb22bccac74ea1c4fb5299140230"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/predict.py": {
+    "bytes": 4081,
+    "sha256": "6fcd6e2ccab52c40d7d9b652e8d98b5839ae4ab4bfbfd31dbb0fb826f43a930e"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/prompt.py": {
+    "bytes": 6310,
+    "sha256": "196cda9c7ead922ce77eef49ca5766e4c0171422a0e011a3975e1f0d722c6d50"
+  },
+  "/home/pineapple/Desktop/projects/zaic26-datamate/src/datamate/sandbox.py": {
+    "bytes": 5596,
+    "sha256": "1a47b2efa02754e0f30680434bdccf27324451e71d822beac331643dbf3d07d4"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/agent/data_layer.py": {
+    "bytes": 17438,
+    "sha256": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/agent/loop.py": {
+    "bytes": 12126,
+    "sha256": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/agent/sandbox.py": {
+    "bytes": 5492,
+    "sha256": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/plan/names.py": {
+    "bytes": 15727,
+    "sha256": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/plan/pipeline.py": {
+    "bytes": 30434,
+    "sha256": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/plan/prompt.py": {
+    "bytes": 33086,
+    "sha256": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/plan/source_facts.py": {
+    "bytes": 43355,
+    "sha256": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430"
+  },
+  "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping/src/plan/tool_contracts.py": {
+    "bytes": 28507,
+    "sha256": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e"
+  },
+  "AUDIT.md": {
+    "bytes": 6353,
+    "sha256": "71532a3f181610e3adf6179dd0bb48fe39d851f8fe21871cac07c684c12adce1"
+  }
+}

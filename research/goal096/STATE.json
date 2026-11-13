@@ -13,7 +13,7 @@
   "next_evaluation": "Close current fresh V64 PUBLIC1000 run with actual native exit and private terminal checkpoint; independently grade all1000 with unchanged owner reference and scorer. Keep V45 selected until complete measured evidence. V65 grouping-only work is isolated and unmeasured.",
   "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
   "status": "V64_PUBLIC1000_RUNNING_BATCH_INVARIANT1_V45_PUBLIC_0.931_SELECTED",
-  "updated_utc": "2026-11-13T13:58:59.526183+00:00",
+  "updated_utc": "2026-11-13T15:01:39.575116+00:00",
   "latest_verified_evaluation_checkpoint": {
     "candidate": "V62",
     "run_id": "3ebdab0af92f642fdd49f137fc0fa921da32ecc7992cfe52a4e90eeeaf7f3e12",
@@ -39,7 +39,7 @@
     "file_count": 5
   },
   "automatic_backup": {
-    "status": "ACTUAL_NATIVE_WATCHER_RUNNING",
+    "status": "terminal_durable_1000",
     "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
     "watcher_pid": 22590,
     "watcher_start_ticks": 1264500,
@@ -47,7 +47,11 @@
     "first_independently_downloaded_verified_cases": 90,
     "first_verified_revision": "0e6a8addd4f06988b2ebc238ed504a3513722d2b",
     "failures": 0,
-    "cross_pod_resume_supported": false
+    "cross_pod_resume_supported": false,
+    "latest_reported_cases": 1000,
+    "latest_reported_revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+    "watcher_actual_exit": 0,
+    "full_terminal_root_download_and_closure": true
   },
   "candidate": {
     "candidate": "V45",
@@ -1267,7 +1271,7 @@
         "unchanged_initial_plans": 34,
         "six_corrected_historical_cases_observed_source_interventions": 0,
         "causal_improvement_claim": false,
-        "limits": "workers32→4 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
+        "limits": "workers32\u21924 and different process/workload changed serving schedule; fixed seeds at temperature0.6 are not bitwise determinism."
       }
     },
     "new_public_PA_measured": false,
@@ -2819,10 +2823,10 @@
     "scope_deviation": "One collateral DEV biz_128 row JSON-decoded for field names, content unused; no HOLDOUT/PUBLIC bodies used."
   },
   "V64_work": {
-    "status": "TRAIN_ONLY_MODIFIER_OWNERSHIP_IMPLEMENTATION_PENDING",
+    "status": "NATIVE_VALIDATED_PUBLIC1000_COMPLETE_UNSELECTED",
     "parent": "235797b1ae2353f86b43ba9d6d2c64ff6bd72f0c",
     "scope": "Withhold shorter month/revenue certificates when an existing uniquely decoded original modifier owns the request span; no forced interpretation or new aliases.",
-    "full_native_and_fresh_evaluation_pending": true,
+    "full_native_and_fresh_evaluation_pending": false,
     "native_full_status": "PASS_NATIVE_FULL_CPU_GATE",
     "native_full_receipt_sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2",
     "native_full_receipt": "research/goal096/runs/v64-native-full-packet-v1/actual-native-v1/out/FULL_GATE.json",
@@ -2832,7 +2836,7 @@
     "actual_pytest_pid": 26890,
     "actual_pytest_start_ticks": 862132,
     "actual_outer_poll": 0,
-    "fresh_accuracy_measured": false,
+    "fresh_accuracy_measured": true,
     "native_full_private_hf_revision": "93fefb62ebc3a0299dc47b1d98266f9541720513",
     "native_full_private_hf_receipt": "research/goal096/runs/v64-native-full-private-r2/HF_UPLOAD_RECEIPT.json",
     "cold_preparation": {
@@ -2925,7 +2929,7 @@
     "final64_HF_upload_pending_while_watcher_owns_writer": true
   },
   "current_V64_public_run": {
-    "status": "ACTUAL_NATIVE_RUNNING_UNSCORED",
+    "status": "COMPLETE_INDEPENDENTLY_SCORED_UNSELECTED",
     "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
     "native_root": "/marimo/goal096-v64-public-v1",
     "started_utc": "2026-11-13T12:52:51.474681+00:00",
@@ -2945,9 +2949,28 @@
     "service_pid": 16807,
     "service_start_ticks": 1081973,
     "service_batch_invariant": "1",
-    "fresh_accuracy_measured": false,
+    "fresh_accuracy_measured": true,
     "first_independently_downloaded_cases": 90,
-    "first_independently_downloaded_revision": "0e6a8addd4f06988b2ebc238ed504a3513722d2b"
+    "first_independently_downloaded_revision": "0e6a8addd4f06988b2ebc238ed504a3513722d2b",
+    "finished_utc": "2026-11-13T14:48:45.714026+00:00",
+    "actual_child_returncode": 0,
+    "actual_supervisor_poll": 0,
+    "actual_watcher_poll": 0,
+    "PUBLIC": {
+      "n": 1000,
+      "correct": 945,
+      "wrong": 17,
+      "abstain": 38,
+      "PA": 0.928
+    },
+    "selected": false,
+    "final_HF_revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+    "terminal_closure_sha256": "10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5",
+    "actual_exit_clearance_sha256": "a7da95b1eccfade65b9078913d66e2eeb7bec58c6eab0a1477b9539e5f3de787",
+    "root_score_sha256": "c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc",
+    "submission_sha256": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e",
+    "fresh_full_TRAIN_measured": false,
+    "independent_score_sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
   },
   "historical_hf_checkpoint_before_v64": {
     "revision": "c37051183c037c3b8fbba9fc97832b4418c3cf98",
@@ -2970,7 +2993,7 @@
     "cross_pod_resume_supported": false
   },
   "V65_work": {
-    "status": "COMMITTED_PUSHED_PEER_REVIEWED_SOURCE_ONLY_STAGE_NATIVE_FULL_AND_QUALITY_PENDING",
+    "status": "SOURCE_REVIEWED_DEV_CONTRACT_ZERO_CHANGE_NATIVE_FULL_RUNNING",
     "source_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
     "branch": "work/goal096-v65-workday-grouping",
     "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
@@ -2986,6 +3009,54 @@
     "native_full_gate_measured": false,
     "fresh_accuracy_measured": false,
     "model_updates": 0,
-    "unresolved": "Grouping does not reject staff-group counting or establish an answer format."
+    "unresolved": "Grouping does not reject staff-group counting or establish an answer format.",
+    "actual_DEV_contract_diagnostic": {
+      "status": "COMPLETE_NO_OBSERVED_DEV_CONTRACT_COVERAGE_GAIN",
+      "DEV_rows_compared": 1897,
+      "HOLDOUT_headers_only": 1103,
+      "DEV_businesses": 20,
+      "changed_contracts": 0,
+      "changed_fields": {},
+      "known_active_days_measure_entries": 0,
+      "known_staff_grouping_entries": 0,
+      "model_calls": 0,
+      "SQL_answer_evaluations": 0,
+      "protected_files_unchanged_per_child": 422,
+      "V64_child_pid": 39839,
+      "V65_child_pid": 39840,
+      "child_start_ticks": 1695744,
+      "both_child_returncodes": 0,
+      "controller_pid": 39836,
+      "controller_returncode": 0,
+      "independent_audit_sha256": "df911086e8a27a85b54381331b3fef0913018945f22052d8578d40fee4db733e",
+      "context_reuse": "Original V64 TRAIN preparation under exact27-dependency compatibility; not V65 preparation or native full gate",
+      "accuracy_claimed": false
+    },
+    "native_full_actual_outer_pid": 47718,
+    "native_full_actual_outer_birth": 1971857,
+    "native_full_actual_child_pid": 47719,
+    "native_full_actual_child_birth": 1971891,
+    "native_full_started_utc": "2026-11-13T14:53:42.337181+00:00"
+  },
+  "declared_source_inspection_work": {
+    "status": "DESIGN_ROOT_REVIEWED_SOURCE_ONLY_IMPLEMENTATION_IN_ISOLATED_WORKTREE",
+    "parent": "f38111a8dea3b70853bda7c033abf356ee832e42",
+    "branch": "work/goal096-declared-source-inspection",
+    "default_enabled": false,
+    "design_sha256": "dd712a6da440a16698e9312d649ce3c7d9e09b32497b49ddf833c7dcc342127e",
+    "builder_check_sha256": "25cf792cae972d1350c9201bd4d996609552c4aaef3bedcbca83506285eb29bb",
+    "measured_benefit": null,
+    "actual_data_or_model_access_by_implementer": false
+  },
+  "hf_V64_scored_essentials": {
+    "status": "uploaded_and_download_verified",
+    "revision": "64af08abb44e7599279dc54fbfd33cc89e91c64c",
+    "prefix": "experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/64af08abb44e7599279dc54fbfd33cc89e91c64c/experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65",
+    "file_count": 10,
+    "bytes": 2293113,
+    "completed_utc": "2026-11-13T15:00:02.521923+00:00",
+    "receipt": "research/goal096/runs/v64-final-essentials-r2/HF_UPLOAD_RECEIPT.json",
+    "root_independent_download": "research/goal096/runs/v64-final-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json"
   }
 }

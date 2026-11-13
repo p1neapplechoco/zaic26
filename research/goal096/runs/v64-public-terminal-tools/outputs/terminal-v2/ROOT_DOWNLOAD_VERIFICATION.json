@@ -1,0 +1,239 @@
+{
+  "status": "PASS_PRIVATE_FORCE_DOWNLOAD_AND_SAFE_REGULAR_MEMBER_CLOSURE",
+  "repo_private": true,
+  "owner_verified": true,
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "source_freeze_sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+  "revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+  "prefix": "experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/30698e920208646afb44/6a7644fa8fda4d2bb43e4a236fef5745/attempt-1",
+  "completed": 1000,
+  "selected_denominator": 1000,
+  "businesses": 14,
+  "excluded_ids": [],
+  "partial_tail_bytes": 0,
+  "regular_members": 33,
+  "files": {
+    "archive-verification.json": {
+      "bytes": 384,
+      "sha256": "35432e334885be03e27f5a4c2a579abd260947b80789999c8c7fc50acb01c100"
+    },
+    "checkpoint.tar.xz": {
+      "bytes": 3831216,
+      "sha256": "bea818306ed9cce78445c0bc76e4a26d6353c183d46e3c9f989511e44b03db99"
+    },
+    "identity.json": {
+      "bytes": 5440,
+      "sha256": "84a69e9cc6f0cd7e91d45c550a684c37708311bcc79a13425c2c62f564b8ea6e"
+    },
+    "receipt.json": {
+      "bytes": 698,
+      "sha256": "bbc8022523006a946f49e6d59bf314b730a30e9d6b9051c2938c374d5c6231c1"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 866,
+      "sha256": "bc06c883741051a241d536573955f82bd56116ae4e595cf9c77c1032960bc089"
+    }
+  },
+  "member_pins": {
+    "BINDING.json": {
+      "bytes": 3232,
+      "sha256": "382fa14d92c11eabd14f5dc0f1c012221e3e7687c2d4e2b0c1178cc4e6ca2d7c"
+    },
+    "EVALUATION_RUNTIME.json": {
+      "bytes": 380,
+      "sha256": "8348726021a41f78a5c9ee5cdc71b07f35fe84c38761c448d758bdfc3f5e6dc2"
+    },
+    "FULL_GATE.json": {
+      "bytes": 2327,
+      "sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2"
+    },
+    "MODEL_BEFORE_SERVICE.json": {
+      "bytes": 1492,
+      "sha256": "f693848873834dd6f1b3aa74c0985be6eda5aaaba44e1d6b7b521a3a63b39eaa"
+    },
+    "MODEL_CARDS.json": {
+      "bytes": 763,
+      "sha256": "92bb97895d1e1285038487bfa245e979c3f517fffdf13ee4e1aa4756a0ca4195"
+    },
+    "PREPARATION.json": {
+      "bytes": 21873,
+      "sha256": "37bb1f9f5d65931802d8118093ac790d5dd4d5697b4ce349827f5bf6cbd65475"
+    },
+    "PREPARATION_DEPENDENCIES.json": {
+      "bytes": 2611,
+      "sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893"
+    },
+    "SHARED_SERVICE.json": {
+      "bytes": 1402,
+      "sha256": "4d49bd837bb51c07d03a92b19fa4e8fb9e0027ff082992f81f98303f42459772"
+    },
+    "attempt-records.jsonl": {
+      "bytes": 106139175,
+      "sha256": "36fc504ce35d108f29378241788087fcd664dcde1ec8db7abfeab1bd13ba412a"
+    },
+    "candidate-config.json": {
+      "bytes": 464,
+      "sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8"
+    },
+    "entry.py": {
+      "bytes": 22730,
+      "sha256": "c34f028ff5943bbf967aa958117a4b6f06cd7bb219b3c7fcf11984a1972184b4"
+    },
+    "examples.jsonl": {
+      "bytes": 67754,
+      "sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3"
+    },
+    "frozen-artifacts.after.json": {
+      "bytes": 114550,
+      "sha256": "081dfc2616e6203eb15e591fd18aab282b14d9eaaf721795a1417bfba5305e9c"
+    },
+    "frozen-artifacts.before.json": {
+      "bytes": 114529,
+      "sha256": "f6850235f5a68526500cd6a94c53ad0e816cd8bc168183a515cd65b07a68014c"
+    },
+    "full_public.py": {
+      "bytes": 16305,
+      "sha256": "9085e5b80076e122750b3ae57499120c028bd31b65ae6dbc8081e254d506dbd4"
+    },
+    "launch.json": {
+      "bytes": 801,
+      "sha256": "05ce796b13c87e42eef7e6a355254cd96342856ccfec67d421f596bb24fee3a5"
+    },
+    "manifest.json": {
+      "bytes": 4439,
+      "sha256": "d7ad0985ea618db272c497e7ec143f17e72a42a2750cff3e91cfbafd36b09432"
+    },
+    "metrics.json": {
+      "bytes": 1953,
+      "sha256": "d74bb8df48fd971068b029c4839538271e51a15e8a2a4c29ea8ac3d41a2ba77b"
+    },
+    "preflight-result.json": {
+      "bytes": 1125,
+      "sha256": "15c5f20ec5a7f44341c5a77a2590b2f826e49a1a816075548fede70adaf35854"
+    },
+    "preflight.json": {
+      "bytes": 119405,
+      "sha256": "ebc05460d6d3fe31191ff8ce502485409b6a79a136c540b5b86465081fdf3a72"
+    },
+    "public-runner-manifest.json": {
+      "bytes": 3266,
+      "sha256": "f2a7325e570b7332e7e4a3980bdbd1e449f86490907b4b5f45a6162ed2b33195"
+    },
+    "questions.jsonl": {
+      "bytes": 163342,
+      "sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832"
+    },
+    "raw-input-freeze.json": {
+      "bytes": 10325,
+      "sha256": "15e676f2697cb236c25a3fd29ac5384f0d2f123d2211cb43f75d88e9aac896dd"
+    },
+    "readonly_worker.py": {
+      "bytes": 14986,
+      "sha256": "e39a917c9fe9d1e5ef26c410a762b1a304863024bc9e00a020505caa4ff1c945"
+    },
+    "records.jsonl": {
+      "bytes": 106139175,
+      "sha256": "ffce3130a76d24efd89ecbb6da57324e5d1d30acf4a16dd01ac50d2adb29924b"
+    },
+    "records.run.json": {
+      "bytes": 216700,
+      "sha256": "db87479e2cc6988271a243adda1bc95107d3a156d6570bd0440813c727786e3a"
+    },
+    "runner_readiness.py": {
+      "bytes": 4850,
+      "sha256": "b2acd3fdf0728f2821b14d3f823140ddaef702efa5a715c09966e8536da31366"
+    },
+    "runtime-after.json": {
+      "bytes": 1868,
+      "sha256": "47282fb3de821d58ab6b43cd8b5b624464afd63144e1c198d71a43d34f0e6e79"
+    },
+    "runtime-before.json": {
+      "bytes": 1868,
+      "sha256": "b2ef44c5f0c3f4c986b70f465457e5f87030fcec07ae5de2b59f76dc9dca3e0e"
+    },
+    "source-freeze.json": {
+      "bytes": 5645,
+      "sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5"
+    },
+    "submission.jsonl": {
+      "bytes": 66797,
+      "sha256": "b156371da0a084125b3f97aec931d0777c12655947e20ec80930b58d142bca1e"
+    },
+    "supervisor-launch.json": {
+      "bytes": 527,
+      "sha256": "cef6527b872ac3f4087f0a80af89c58a249d9df7c3897593b38bd90872ed96fa"
+    },
+    "train_guard.py": {
+      "bytes": 30144,
+      "sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d"
+    }
+  },
+  "identity_sha256": "84a69e9cc6f0cd7e91d45c550a684c37708311bcc79a13425c2c62f564b8ea6e",
+  "process": {
+    "pid": 21727,
+    "pgid": 21726,
+    "start_ticks": 1246805,
+    "argv": [
+      "/marimo/zaic26-evaluation-venv/bin/python",
+      "-B",
+      "-I",
+      "/marimo/goal096-v64-public-v1/tools/full_public.py",
+      "--root",
+      "/marimo/goal096-v64-native-full-gate-v1/candidate",
+      "--split",
+      "/marimo/zaic26-v6/data/public_test",
+      "--work",
+      "/marimo/goal096-v64-public14-cold-v1",
+      "--out",
+      "/marimo/goal096-v64-public-v1/run-v1",
+      "--workers",
+      "32",
+      "--server-max-num-seqs",
+      "48",
+      "--infra-retries",
+      "2"
+    ],
+    "started_utc": "2026-11-13T12:52:51.474681+00:00",
+    "supervisor_sha256": "b45cf68a7d691664a9d34ef14d63e6f2d7b618fcf43d5a2a36c6a8b7435dd03a",
+    "commands_sha256": "aa151573a11fac6738dbc7460845a1db3b0c0a82a3d76429264e8feaafc1c714",
+    "mode": "inference"
+  },
+  "native_to_local": {
+    "/marimo/goal096-v64-public-v1/BINDING.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/BINDING.json",
+    "/marimo/goal096-v64-public-v1/proofs/EVALUATION_RUNTIME.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/EVALUATION_RUNTIME.json",
+    "/marimo/goal096-v64-public-v1/proofs/FULL_GATE.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/FULL_GATE.json",
+    "/marimo/goal096-v64-public-v1/proofs/MODEL_BEFORE_SERVICE.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/MODEL_BEFORE_SERVICE.json",
+    "/marimo/goal096-v64-public-v1/proofs/MODEL_CARDS.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/MODEL_CARDS.json",
+    "/marimo/goal096-v64-public-v1/proofs/PREPARATION.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/PREPARATION.json",
+    "/marimo/goal096-v64-public-v1/proofs/PREPARATION_DEPENDENCIES.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/PREPARATION_DEPENDENCIES.json",
+    "/marimo/goal096-v64-public-v1/proofs/SHARED_SERVICE.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/SHARED_SERVICE.json",
+    "/marimo/goal096-v64-public-v1/proofs/candidate-config.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/candidate-config.json",
+    "/marimo/goal096-v64-public-v1/tools/entry.py": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/entry.py",
+    "/marimo/goal096-v64-native-full-gate-v1/candidate/src/plan/examples.jsonl": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/examples.jsonl",
+    "/marimo/goal096-v64-public-v1/tools/full_public.py": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/full_public.py",
+    "/marimo/goal096-v64-public-v1/inference-process.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/launch.json",
+    "/marimo/goal096-v64-public-v1/preflight-result.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/preflight-result.json",
+    "/marimo/goal096-v64-public-v1/preflight.stdout": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/preflight.json",
+    "/marimo/goal096-v64-public-v1/DERIVATION.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/public-runner-manifest.json",
+    "/marimo/zaic26-v6/data/public_test/questions.jsonl": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/questions.jsonl",
+    "/marimo/goal096-v64-public-v1/proofs/raw-input-freeze.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/raw-input-freeze.json",
+    "/marimo/goal096-v64-public-v1/tools/readonly_worker.py": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/readonly_worker.py",
+    "/marimo/goal096-v64-public-v1/tools/runner_readiness.py": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/runner_readiness.py",
+    "/marimo/goal096-v64-public-v1/proofs/source-freeze.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/source-freeze.json",
+    "/marimo/goal096-v64-public-v1/inference-supervisor-launch.json": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/supervisor-launch.json",
+    "/marimo/goal096-v64-public-v1/tools/train_guard.py": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/outputs/terminal-v2/actual/train_guard.py"
+  },
+  "native_paths_rewritten": false,
+  "reference_files_opened": 0,
+  "score_computed": false,
+  "scoring_authorized": false,
+  "core_sha256": "837304345776a88d82bcd42b0962e53f7ae3f3155269d887bf14bd2a8f8fa53e",
+  "guard_sha256": "ded81ddfd27844073dfbf4711012d973cd71e021906455650b99052a38d4ca3d",
+  "helper_sha256": "379e9f15244ee5b8de39128d51b0dbb11c1ffe2ed2a8adad192ada0e8d746c22",
+  "limits": [
+    "Archived native before/after closure is verified; no live filesystem is rehashed.",
+    "Process absence is not integer exit status; separate actual supervisor/log audit remains mandatory."
+  ],
+  "HF_UPLOAD_RECEIPT_sha256": "7ed7b657420eba64e5ebc83f67f2646a89cb28878baee7b537d6f16e64140d3f",
+  "terminal_binding_sha256": "033513a7728a58b77c120dc8ac307809beb494c1c0f1d869652c86adb7a18a12"
+}

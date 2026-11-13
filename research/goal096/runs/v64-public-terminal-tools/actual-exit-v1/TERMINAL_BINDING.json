@@ -1,0 +1,9 @@
+{
+  "status": "BOUND_V64_PUBLIC_TERMINAL",
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "revision": "f53d831160e5d4043238087e3ce0592b725e4244",
+  "prefix": "experiments/goal096/2026-11-13/v64-public1000/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5/30698e920208646afb44/6a7644fa8fda4d2bb43e4a236fef5745/attempt-1",
+  "identity_sha256": "84a69e9cc6f0cd7e91d45c550a684c37708311bcc79a13425c2c62f564b8ea6e",
+  "excluded_ids": [],
+  "partial_tail_bytes": 0
+}

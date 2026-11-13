@@ -1,0 +1,15 @@
+V64's verified PUBLIC PA is **0.928**, below selected V45's **0.931**: **945 correct, 17 wrong and 38 abstentions**, with all **1,000** cases included. There is no new full TRAIN score; the last full V45 TRAIN result remains **0.954**. The 0.96 target remains unmet.
+
+Run `9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5` finished on 2026-11-13 at **14:48:45 UTC**. Actual child21727/birth1246805 exited integer0; supervisor and watcher also exited0. The exact final private HF revision is `f53d831160e5d4043238087e3ce0592b725e4244`. Root and independent checks reopened all five durable files and 33 safe regular archive members, with no exclusions or partial tail. All 1,000 original question, canonical journal and submission joins were verified without decoding question wording.
+
+Unchanged scorer `dd1baae6…`, evaluator `957c99df…` and owner reference `39928db3…` independently reproduced the same aggregate and per-business/type score as root. All 111 protected input hashes stayed unchanged. The reference is owner-checked; official accepted alias sets are unavailable.
+
+Source is V64 commit `9d2cfbc747afb46c9a9b4091a46ce0e87af4a854`, source59 `a9e4e705…`. The native full gate remains **4,341 passed, 13 existing skips, one existing deselection**, with exit0 and no failures/errors. Fresh PUBLIC14/TRAIN30 preparation closed with 56/120 artifacts and unchanged27 dependencies. Gemma weights remain fixed at revision `43c9d014b231474fa7212dbb48a762566c2b255d`; this evaluation used batch-invariant serving. Source and serving mode changed together, so no source-causal or serving-causal quality claim follows.
+
+The initial terminal binding mistakenly used the watcher configuration hash. The unchanged closure helper rejected it; the failed attempt and initial binding remain preserved. A fresh closure used the exact receipt-pinned archive identity and passed without changing the archive or bypassing a gate.
+
+Evidence: root closure `10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5`; actual exit clearance `a7da95b1eccfade65b9078913d66e2eeb7bec58c6eab0a1477b9539e5f3de787`; root score `c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc`; independent score `245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5` in `runs/v64-public-terminal-tools/outputs/independent-score-v1/INDEPENDENT_SCORE.json`.
+
+The [private scored-essentials checkpoint](https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/64af08abb44e7599279dc54fbfd33cc89e91c64c/experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65) is revision `64af08abb44e7599279dc54fbfd33cc89e91c64c`. Root independently force-downloaded and verified all 10 files. Local receipts are `runs/v64-final-essentials-r2/HF_UPLOAD_RECEIPT.json` and `runs/v64-final-essentials-r2/ROOT_INDEPENDENT_DOWNLOAD.json`.
+
+The aggregate failed-mechanism diagnostic is pending separately. No model, native, HF or network call, grader change, production edit or leaderboard submission occurred during independent grading. Label-exposed diagnostics remain separate from blind implementation work.

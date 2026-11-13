@@ -1,0 +1,50 @@
+{
+  "BINDING.json": {
+    "sha256": "ac47cf66e7be945568e2814094e7a973b7f4298149eaa436c8d8e65afb48d33f",
+    "bytes": 1112
+  },
+  "guards.py": {
+    "sha256": "217311d65b25fc6e3c64c9fffede9035ebf2e2778ea40744818937abee089f40",
+    "bytes": 20464
+  },
+  "json_spans.py": {
+    "sha256": "2ec42dea7b4486c4cb341d39da2291f046d776aec811387a01b53ca0ccdefa05",
+    "bytes": 1768
+  },
+  "proofs/FULL_GATE.json": {
+    "sha256": "4e3e46dd2c22738e4832cfaa8c53d6cfa7ffd78394fd1d9ca3435d7818c016a2",
+    "bytes": 2327
+  },
+  "proofs/PREPARATION.json": {
+    "sha256": "d6cbd82954ea1906e27822eed87b60e216bf04ebbe056ee283cccbb3dc1833c9",
+    "bytes": 37532
+  },
+  "proofs/PREPARATION_DEPENDENCIES.json": {
+    "sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+    "bytes": 2611
+  },
+  "proofs/TRAIN_RAW.json": {
+    "sha256": "a6eb229786881cd1e78299d7950d7fd0407c686e46e827b8acb7f55f150e17b7",
+    "bytes": 26087
+  },
+  "proofs/V64_SOURCE59.json": {
+    "sha256": "a9e4e7058f84a7966fd220a884fc7e6f11573eec2046754e3abd49cd6ee81ec5",
+    "bytes": 5645
+  },
+  "proofs/V65_SOURCE59.json": {
+    "sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+    "bytes": 5645
+  },
+  "proofs/V65_SOURCE_ONLY_STAGE.json": {
+    "sha256": "06d11d1b9949f2a45054e9044a6f335f7328c12d5d205647dfd23b247ed8d4b6",
+    "bytes": 620
+  },
+  "proofs/candidate-config.json": {
+    "sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "bytes": 464
+  },
+  "worker.py": {
+    "sha256": "df3bf6dd53a767f3cfa70b9959d1b3f10fb3c5711c9088dbd09782f45b7a3c7c",
+    "bytes": 18979
+  }
+}

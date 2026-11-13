@@ -1,0 +1,34 @@
+{
+  "status": "PASS_LOCAL_SOURCE_TOOLS_INDEPENDENT_REVIEW",
+  "worker_sha256": "df3bf6dd53a767f3cfa70b9959d1b3f10fb3c5711c9088dbd09782f45b7a3c7c",
+  "binding_sha256": "ac47cf66e7be945568e2814094e7a973b7f4298149eaa436c8d8e65afb48d33f",
+  "bound_pins_sha256": "246c6093fa3f0707fc7e1804f630fc2aac8190da3fc691c20db5020c27bf4de3",
+  "actual_source_stage_receipt_sha256": "06d11d1b9949f2a45054e9044a6f335f7328c12d5d205647dfd23b247ed8d4b6",
+  "source_versions": [
+    "V64",
+    "V65"
+  ],
+  "same_preparation_dependencies": 27,
+  "original_V64_prepared_files": 120,
+  "source_files_reopened_locally": 118,
+  "helpers_byte_identical": 2,
+  "proofs_reopened": 8,
+  "fictional_controls_passed": 4,
+  "retained_RED_receipts": [
+    "RED.txt",
+    "COMPLETION_RED.txt",
+    "STAGE_RED.txt"
+  ],
+  "new_V65_preparation_full_or_accuracy_claim": false,
+  "actual_TRAIN_PUBLIC_HOLDOUT_or_reference_question_answer_bodies_read": 0,
+  "native_model_HF_network_calls": 0,
+  "production_edits": 0,
+  "independent_review": {
+    "status": "PASS",
+    "receipt": "../v65-intent-witness-review-r2/REVIEW.json",
+    "sha256": "0b7f995151f3ba717cfd4be02ab509f6b0b5b6e148c4d83da6523710da447149",
+    "local_fictional_methods_passed": 11
+  },
+  "native_execution": "ROOT_OWNED_PENDING",
+  "bound_worker_and_proof_bytes_after_review": "UNCHANGED"
+}

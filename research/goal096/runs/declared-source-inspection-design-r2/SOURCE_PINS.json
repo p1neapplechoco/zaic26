@@ -1,0 +1,25 @@
+{
+  "actual_data_model_native_HF_network_calls": 0,
+  "baseline_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "files": {
+    "requirements.txt": "8dacef6d18fd7c18aa905c6a747730287f8291680ec1a42151939b5cf659d8bb",
+    "src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "src/plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+    "src/plan/pipeline.py": "8b2b2294f80d8668a8b1eff7bf0c9da1e2a4ac786b6b008d54744320a5055a16",
+    "src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "src/plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+    "src/plan/semantic.py": "efb29b20c5e36e7d9c3352153e5c9a15759bb0ca748725f098d4729096126268",
+    "src/plan/source_facts.py": "68bb10c2c5649e246a935846c3b2357c83e20a7db3e8d30b37dc1ef52dd46430",
+    "src/plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "tests/test_plan_pipeline.py": "078d9a01f02988a2f7ef31344f56ea855f1eb1c3ffd1fdb4dab54bf6e503116b",
+    "tests/test_plan_repair_context.py": "ff94902ff9d776d22f7cac5c2fbdd7736263196dae3d927f12d72804e34d9b00",
+    "tests/test_plan_repair_context_v2.py": "e3c4a525404b138e0ceb695f2b910d629736f6d9e3284631528b5f4b920c0aad",
+    "tests/test_plan_source_identity.py": "20f5ed2ba772c2238eeeeb7373cb90f24780d92bf4e6428858a9ebba490d513d"
+  },
+  "prior_audit_sha256": "71532a3f181610e3adf6179dd0bb48fe39d851f8fe21871cac07c684c12adce1",
+  "production_edits": 0,
+  "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+  "source_root": "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v65-workday-grouping"
+}

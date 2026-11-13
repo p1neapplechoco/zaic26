@@ -1,0 +1,41 @@
+{
+  "status": "PASS_ROOT_NATIVE_PUBLIC_EXIT_AUDIT",
+  "run_id": "9db2f8012ae9133fb39423a0d4a092be35aef98f90c1b88f00d83ec8a85835c5",
+  "identity_sha256": "84a69e9cc6f0cd7e91d45c550a684c37708311bcc79a13425c2c62f564b8ea6e",
+  "closure_sha256": "10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5",
+  "files": {
+    "inference-process.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/inference-process.json",
+      "bytes": 801,
+      "sha256": "05ce796b13c87e42eef7e6a355254cd96342856ccfec67d421f596bb24fee3a5"
+    },
+    "inference-result.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/inference-result.json",
+      "bytes": 1070,
+      "sha256": "d25aabdaeac57a3f1a507e9f0660cf3613b9e9d4671687c0cae9a0ba27f53518"
+    },
+    "inference.stdout": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/inference.stdout",
+      "bytes": 1851,
+      "sha256": "7445eccfa175363b518ee66387259177d982e9e618fb7f36cda041f2e30e66fb"
+    },
+    "inference.stderr": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/inference.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervise.py": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/supervise.py",
+      "bytes": 2508,
+      "sha256": "b45cf68a7d691664a9d34ef14d63e6f2d7b618fcf43d5a2a36c6a8b7435dd03a"
+    },
+    "DEPLOY_COMMANDS.json": {
+      "path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/runs/v64-public-terminal-tools/actual-exit-v1/DEPLOY_COMMANDS.json",
+      "bytes": 1271,
+      "sha256": "aa151573a11fac6738dbc7460845a1db3b0c0a82a3d76429264e8feaafc1c714"
+    }
+  },
+  "outer_owned_Popen_poll": 0,
+  "watcher_owned_Popen_poll": 0,
+  "process_observed_finished_utc": "2026-11-13T14:48:45.714026+00:00"
+}

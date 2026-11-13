@@ -1,0 +1,79 @@
+{
+  "status": "uploaded_and_download_verified",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "private": true,
+  "revision": "64af08abb44e7599279dc54fbfd33cc89e91c64c",
+  "prefix": "experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65",
+  "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/64af08abb44e7599279dc54fbfd33cc89e91c64c/experiments/goal096/2026-11-13/v64-scored-canary64-dev1897-source65",
+  "commit_url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/commit/64af08abb44e7599279dc54fbfd33cc89e91c64c",
+  "files": {
+    "DEV-contract-diagnostic-final.tar.gz": {
+      "bytes": 949761,
+      "sha256": "de1897402016527ba9177188e2907ff5de3ce9a1ba61bd5668dc45a6fb482160"
+    },
+    "INDEPENDENT_SCORE.json": {
+      "bytes": 46317,
+      "sha256": "245dce6f64f0b12db754511ca32bed369b5c058235a4764356419c2e4fbe9af5"
+    },
+    "RESULT.md": {
+      "bytes": 842,
+      "sha256": "9493162bc15ea106e2e3911faaa312e2ef27c9eeb20d1371dc381d748094f24d"
+    },
+    "ROOT_EXIT_CLEARANCE.json": {
+      "bytes": 2124,
+      "sha256": "a7da95b1eccfade65b9078913d66e2eeb7bec58c6eab0a1477b9539e5f3de787"
+    },
+    "ROOT_SCORE.json": {
+      "bytes": 4828,
+      "sha256": "c3f874373fec0915fcb80730da2fbf5b995e721c87c31388de717ec93e1348dc"
+    },
+    "TERMINAL_CLOSURE.json": {
+      "bytes": 12463,
+      "sha256": "10a2fa7f13c931f2a487dd601887d47ea623ed411859366e6f87c70410d8a3e5"
+    },
+    "TERMINAL_HF_RECEIPT.json": {
+      "bytes": 2337,
+      "sha256": "7ed7b657420eba64e5ebc83f67f2646a89cb28878baee7b537d6f16e64140d3f"
+    },
+    "V65-source-capsule.tar.gz": {
+      "bytes": 1160465,
+      "sha256": "0ca7772ab731ad13194e7c4aa48c194895baf6ad5f56d279a67119430bd47301"
+    },
+    "serving-canary-final.tar.gz": {
+      "bytes": 112615,
+      "sha256": "8b6a6ab7d039f9465512430572f45c0ca5c6d420e663cd312af56b90ac3791ad"
+    },
+    "ARTIFACT_MANIFEST.json": {
+      "bytes": 1361,
+      "sha256": "080e1ad273da513563c7b563c2be0ff8e1e8d96a3e5f50248dc3d5dc2d114b07"
+    }
+  },
+  "file_count": 10,
+  "bytes": 2293113,
+  "all_files_redownloaded_and_sha256_verified": true,
+  "known_HF_GH_credentials_absent_from_selected_files": true,
+  "candidate_fresh_accuracy_measured": true,
+  "evaluation_checkpoint_status": "COMPLETE_V64_PUBLIC1000_INDEPENDENTLY_SCORED_UNSELECTED",
+  "verified_results": {
+    "V64_PUBLIC": {
+      "n": 1000,
+      "correct": 945,
+      "wrong": 17,
+      "abstain": 38,
+      "PA": 0.928
+    },
+    "selected": "V45",
+    "selected_PUBLIC_PA": 0.931,
+    "last_selected_full_TRAIN_PA": 0.954,
+    "new_full_TRAIN_measured": false,
+    "canary_completed_calls": 64,
+    "canary_accuracy_measured": false,
+    "DEV_contracts_compared": 1897,
+    "DEV_changed_contracts": 0,
+    "V65_source_capsule_only": true,
+    "V65_native_full_at_snapshot": "RUNNING",
+    "model_updates": 0
+  },
+  "completed_utc": "2026-11-13T15:00:02.521923+00:00"
+}

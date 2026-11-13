@@ -1,0 +1,26 @@
+{
+  "status": "NOTHING_IMPORTANT_LEFT",
+  "design_sha256": "dd712a6da440a16698e9312d649ce3c7d9e09b32497b49ddf833c7dcc342127e",
+  "controls_sha256": "417426ceb2472c008f06aca0e8408eda5c647311cfb1d1c42ba3b58e217004cd",
+  "important_unresolved_questions": [],
+  "resolved_R1_questions": [
+    {
+      "topic": "Wide CSV versus eight-column hard bound",
+      "resolution": "Omit the complete observation atomically with unsupported_limit when full header/records exceed limits. No cell projection, hidden uncited fields or header truncation. Count distinct source-identity/ordinal columns across the batch."
+    },
+    {
+      "topic": "Authority for exact token counting",
+      "resolution": "Trust the existing configured client/alias/base URL and already verified runtime binding; preserve thinking and require consistent context counts. Counter calls use timeout2/retries0. No new service/template-identity protocol; stable-template assumption and inability to detect a same-alias service/template change are explicit."
+    }
+  ],
+  "additional_clarity_verified": [
+    "Original four-field question snapshot is frozen at solve entry.",
+    "Flag-off run_sample invocation shape remains legacy-compatible.",
+    "Declared note inspection does not establish semantic completeness or absence.",
+    "UNKNOWN intent fields and imperfect model-repair enforcement remain explicit limitations."
+  ],
+  "scope": "Independent builder-read of source-only design and controls; not implementation approval or executed feature validation.",
+  "production_or_design_edits_by_reviewer": 0,
+  "actual_data_model_native_or_network_actions": 0,
+  "tests_run": 0
+}
