@@ -1,0 +1,13 @@
+{
+  "status": "LOCAL_READY_INACTIVE_ACTUAL_TERMINAL_AND_EXIT_CLEARANCE_PENDING",
+  "parent_sha256": "65a75338688250c49f2b70b96f97675b1ec6f45e856f48ad1f14d7283aa333f0",
+  "terminal_sha256": "379e9f15244ee5b8de39128d51b0dbb11c1ffe2ed2a8adad192ada0e8d746c22",
+  "all14_function_ASTs_identical": true,
+  "inherited17_test_source_byte_identical": true,
+  "source_only_controls_passed": 19,
+  "genuine_identity_RED": 1,
+  "actual_bindings_receipts_downloads_scores_or_reference_access": 0,
+  "native_model_HF_network_calls": 0,
+  "production_edits": 0,
+  "independent_review": "REQUESTED_PENDING"
+}

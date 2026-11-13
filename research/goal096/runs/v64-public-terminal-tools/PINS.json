@@ -1,0 +1,54 @@
+{
+  "DERIVATION.json": {
+    "bytes": 496,
+    "sha256": "67c3622ed0b7eb3e673f46963809162e76eb8269737449d4e02fcfd870938ff3"
+  },
+  "EXPECTED_IDENTITIES.json": {
+    "bytes": 825,
+    "sha256": "b0c6089e3de950b9ecf661f469f0f1b586f4317d2241f2195b64bf0d154a8a39"
+  },
+  "HANDOFF.md": {
+    "bytes": 2166,
+    "sha256": "0de32231eee0fae5cb53a54f433b7ed9ad80937d56b6976383ddf3f2daff5ece"
+  },
+  "PARENT_PINS.json": {
+    "bytes": 518,
+    "sha256": "5e57bbddb3c5fbf23c7ae006f5f76942d076943574c0d18ed0477b1f0ef9da46"
+  },
+  "VERIFICATION.json": {
+    "bytes": 593,
+    "sha256": "2f96a6ae9f64be5093f6c463fc8bc57765e7147008139008ec30615dccbc9a89"
+  },
+  "derive.py": {
+    "bytes": 1770,
+    "sha256": "5e2bcfe5d53688197611900af01ccfef8a34a76cca24d38a9a6c0057ce41160d"
+  },
+  "green.txt": {
+    "bytes": 99,
+    "sha256": "a95f2d830aa1e772d83c054088ee0da99f5efd6d1cbbc6b16db1e874c830d32d"
+  },
+  "identity-red.txt": {
+    "bytes": 1157,
+    "sha256": "3780a112b5ee3c3315d5a9a7571502527b0fff6b96187d6b8ae5c2cec8de2ab7"
+  },
+  "terminal.py": {
+    "bytes": 15771,
+    "sha256": "379e9f15244ee5b8de39128d51b0dbb11c1ffe2ed2a8adad192ada0e8d746c22"
+  },
+  "terminal.py.patch": {
+    "bytes": 2060,
+    "sha256": "cbaee832c0741b3385810860e6fbaecd9700253c9484a3c7b5c5fc483b355af4"
+  },
+  "test_derivation.py": {
+    "bytes": 935,
+    "sha256": "23c2abb6c3d341fdbc70c2d79c9d3e36486ca1d6fdf849710d5511baa6eefcd5"
+  },
+  "test_terminal.py": {
+    "bytes": 7903,
+    "sha256": "3d9bb976e8ee94e6a35fe5d9a56c74bd33d10307469deb8fcb9c8f58be6e0fc7"
+  },
+  "test_v64_identity.py": {
+    "bytes": 2335,
+    "sha256": "90f860fc88d0720efc9485669df222197e59366b6b5e3293004414f89610d7d6"
+  }
+}

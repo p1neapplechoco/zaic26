@@ -1,0 +1,7 @@
+V65 is a grouping-only candidate, pushed at `f38111a8dea3b70853bda7c033abf356ee832e42`. It requires staff grouping for an explicit per-staff working-days request when the original wording and complete source/name proof establish that association. It leaves the output format open and introduces no answer lookup, source-plan route, aliases, prompt examples, schema or engine change.
+
+The two-staff fictional test distinguishes four business-wide dates from three days for one worker and two for another. Equivalent repeat-plate count representations remain accepted. Counting staff groups instead of returning their workday values remains an explicit unresolved limitation.
+
+Local checks passed: 53 owner tests, 650 neighboring checks and 275 independent review checks. Root separately reran all 53 owner tests and verified the 59 source files against the committed Git objects. All 4,354 V64 case IDs are retained, plus 53 new cases. The other 58 source files, 139 parent test files and 27 preparation dependencies remain unchanged.
+
+Root reopened the frozen capsule and staged its exact 312 members on Molab, checking all 311 manifest entries and all 59 source files. This is source staging, not a native full-suite pass or benchmark result. Native full validation remains pending while V64's evaluation runs. A separate label-free DEV contract diagnostic is being reviewed; it uses the original V64 prepared contexts only under explicit dependency compatibility and does not create a V65 preparation or TRAIN accuracy result.

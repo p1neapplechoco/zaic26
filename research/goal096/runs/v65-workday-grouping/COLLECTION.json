@@ -1,0 +1,21 @@
+{
+  "deselected": 1,
+  "file_pins": {
+    "src/plan/intent.py": "12c36c124eae0ce19ed5df8282b42d2eabe1e16f8d42276a2e7e981e3431f0bd",
+    "tests/test_plan_workday_grouping.py": "d7fd865f165b363b13e0f098ca4a1e955cc787571da8f26f649936425857c581"
+  },
+  "missing_parent_cases": [],
+  "native_full_gate_claimed": false,
+  "new_case_module": "tests/test_plan_workday_grouping.py",
+  "new_cases": 53,
+  "original_native_skip_identities_retained": 13,
+  "parent_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "parent_junit_identities_equal_actual_v64_seal": true,
+  "parent_selected": 4354,
+  "retained_parent": 4354,
+  "returncode": 0,
+  "selected": 4407,
+  "source_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "status": "COLLECTED_LOCAL_CPU_SELECTION",
+  "total_including_deselected": 4408
+}

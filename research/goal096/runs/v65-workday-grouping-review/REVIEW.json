@@ -1,0 +1,43 @@
+{
+  "status": "PASS_SOURCE_AND_FICTIONAL_REVIEW",
+  "blockers": [],
+  "source_base_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "held_intent_sha256": "12c36c124eae0ce19ed5df8282b42d2eabe1e16f8d42276a2e7e981e3431f0bd",
+  "held_owner_test_sha256": "d7fd865f165b363b13e0f098ca4a1e955cc787571da8f26f649936425857c581",
+  "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+  "fresh_review_checks": {
+    "owner": 53,
+    "existing_compatibility": 156,
+    "ownership": 60,
+    "forged_revalidation": 6,
+    "total": 275
+  },
+  "corrected_baseline_RED": {
+    "ownership_positives": 6,
+    "revalidation": 6
+  },
+  "scope_verified": {
+    "source_files": 59,
+    "other_source_files_byte_identical": 58,
+    "parent_test_files_byte_identical": 139,
+    "preparation_dependencies_byte_identical": 27,
+    "all_4354_parent_node_and_actual_junit_identities_retained": true,
+    "new_owner_identities": 53,
+    "only_helper_and_two_call_sites_change_AST": true,
+    "implementation_receipts_reopened": 35
+  },
+  "behaviour_verified": [
+    "Only source-owned per-staff workday grouping is newly certified.",
+    "Output remains UNKNOWN, source_plan remains None and question evidence uses exact original offsets.",
+    "Source inventory/collision, quoting, Unicode, negation and competing asks withhold the new obligation.",
+    "Model and deterministic revalidation share the same original-question proof, preserving independent day grouping.",
+    "Two-staff executable counterplan and equivalent repeat-plate count controls pass."
+  ],
+  "probe_correction": "Initial ASCII compact-model probe was invalid under the actual accent-preserving model resolver. Original failed receipt is retained; corrected accented compact identity resolves and its collision is withheld across all three origins.",
+  "limits": [
+    "Grouping alone still permits counting staff groups instead of returning workday values.",
+    "No answer-format, reducer, extra repeat-threshold, new grammar alias or canonical source-plan change.",
+    "No native full gate, actual TRAIN/PUBLIC question or reference decode, HF/network/model call or quality claim."
+  ],
+  "production_edits_by_reviewer": 0
+}

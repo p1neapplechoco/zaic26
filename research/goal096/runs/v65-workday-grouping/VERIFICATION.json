@@ -1,0 +1,137 @@
+{
+  "CACHE_VERSION": 8,
+  "PUBLIC_HOLDOUT_or_actual_question_reference_bodies_read": 0,
+  "SEM_VERSION": 38,
+  "actual_native_model_HF_GPU_or_evaluation_actions": 0,
+  "branch": "work/goal096-v65-workday-grouping",
+  "changed_source_files": [
+    "src/plan/intent.py"
+  ],
+  "collection_sha256": "294e36017da6751f348bd2874ba794c55f2df5791adf0c0e541ac2ddfc4b6360",
+  "commit_changed_files": [
+    "src/plan/intent.py",
+    "tests/test_plan_workday_grouping.py"
+  ],
+  "deselected": 1,
+  "expected_cases_sha256": "2690aa91258689bc620f866f97f0e83f31a51cb2312febbba23ab0736dfcd85c",
+  "file_pins": {
+    "src/plan/intent.py": "12c36c124eae0ce19ed5df8282b42d2eabe1e16f8d42276a2e7e981e3431f0bd",
+    "tests/test_plan_workday_grouping.py": "d7fd865f165b363b13e0f098ca4a1e955cc787571da8f26f649936425857c581"
+  },
+  "fixture_recovery": {
+    "TRAIN_PUBLIC_question_or_answer_files_copied": 0,
+    "failures_retained": true,
+    "unchanged_held_policy_and_calendar_only": 4
+  },
+  "git_mutation_and_push_owner": "root",
+  "limitations": [
+    "Grouping alone does not reject pick.output=count counting staff groups instead of workday values.",
+    "No output format or canonical source plan is established.",
+    "Local fictional guards and collection only; native full gate, actual replay and quality judgment remain root-owned."
+  ],
+  "native_full_gate": "PENDING_ROOT",
+  "new_cases": 53,
+  "nodeids_sha256": "6835e7b404ea73608d2ffac40c8cb7efd72517953a5fae2dc102499c63f7f4e1",
+  "only_new_test_file": "tests/test_plan_workday_grouping.py",
+  "original_native_skip_identities_retained": 13,
+  "parent_commit": "9d2cfbc747afb46c9a9b4091a46ce0e87af4a854",
+  "parent_test_files_byte_identical": 139,
+  "peer_checks": 275,
+  "peer_failures": 0,
+  "peer_review": "PASS",
+  "peer_review_sha256": "a902695a6d0d75f02140bec0b099131dec4050678b0047522444e4d2ccd8fb8d",
+  "preparation_dependencies_byte_identical": 27,
+  "preparation_dependencies_sha256": "4e722d6c47f88a720ad067c2b88b79cc04d749cdfbad5438cd47225d778f4893",
+  "quality_gain_claimed": false,
+  "remote_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "remote_verified_by_root": true,
+  "retained_parent_cases": 4354,
+  "selected_cases": 4407,
+  "source59_sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732",
+  "source_added_lines": 67,
+  "source_commit": "f38111a8dea3b70853bda7c033abf356ee832e42",
+  "source_files": 59,
+  "status": "COMMITTED_PUSHED_PEER_REVIEWED_LOCAL_SOURCE_NATIVE_PENDING",
+  "test_runs": {
+    "baseline-ready.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 101
+    },
+    "baseline.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 101
+    },
+    "final-boundary-red.xml": {
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "tests": 4
+    },
+    "green-final.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 44
+    },
+    "neighbors-calendar-fixture-error.xml": {
+      "errors": 0,
+      "failures": 2,
+      "skipped": 0,
+      "tests": 647
+    },
+    "neighbors-final.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 650
+    },
+    "neighbors-fixture-error.xml": {
+      "errors": 0,
+      "failures": 4,
+      "skipped": 0,
+      "tests": 647
+    },
+    "neighbors-prefinal.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 647
+    },
+    "owner-final.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 53
+    },
+    "ownership-green.xml": {
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "tests": 50
+    },
+    "ownership-preservation-red.xml": {
+      "errors": 0,
+      "failures": 5,
+      "skipped": 0,
+      "tests": 6
+    },
+    "red-final.xml": {
+      "errors": 0,
+      "failures": 32,
+      "skipped": 0,
+      "tests": 44
+    },
+    "truthful-witness-red.xml": {
+      "errors": 0,
+      "failures": 1,
+      "skipped": 0,
+      "tests": 1
+    }
+  },
+  "unchanged_source_files": 58,
+  "worktree_clean": true
+}

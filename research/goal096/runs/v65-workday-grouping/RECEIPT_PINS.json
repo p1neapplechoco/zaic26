@@ -1,0 +1,146 @@
+{
+  "COLLECTION-final.out": {
+    "bytes": 578894,
+    "sha256": "905604d6f551282956c07309a531b1a803b3805287420ec2da0f0a0eb780749a"
+  },
+  "COLLECTION.json": {
+    "bytes": 803,
+    "sha256": "294e36017da6751f348bd2874ba794c55f2df5791adf0c0e541ac2ddfc4b6360"
+  },
+  "COLLECTION.out": {
+    "bytes": 578437,
+    "sha256": "6da70ab2478a284ff58dfd67fc5cc435854d316843b8b9048e6e61162806ea33"
+  },
+  "COMMANDS.json": {
+    "bytes": 826,
+    "sha256": "f2ba304bd0fe88db0bab524469ffdefd2bd62648655bd1cbc0c901a91a55a399"
+  },
+  "EXPECTED_CASES.json": {
+    "bytes": 705306,
+    "sha256": "2690aa91258689bc620f866f97f0e83f31a51cb2312febbba23ab0736dfcd85c"
+  },
+  "NODEIDS.json": {
+    "bytes": 612697,
+    "sha256": "6835e7b404ea73608d2ffac40c8cb7efd72517953a5fae2dc102499c63f7f4e1"
+  },
+  "PEER_REVIEW.json": {
+    "bytes": 2212,
+    "sha256": "a902695a6d0d75f02140bec0b099131dec4050678b0047522444e4d2ccd8fb8d"
+  },
+  "REPORT.md": {
+    "bytes": 2127,
+    "sha256": "39b9c1f63000382223f5093c39362eacf52d7d239519fe91cd057af25364edce"
+  },
+  "SOURCE59.json": {
+    "bytes": 5645,
+    "sha256": "9fba790810242d50abc1ecc88ee0e88a8a3b16278a706bf8508eaba933114732"
+  },
+  "VERIFICATION.json": {
+    "bytes": 4062,
+    "sha256": "f1e7cfb6712a160ce35a0b2416448ec6ae0f7e58c2d3d9514c055abe0a17847d"
+  },
+  "baseline-ready.xml": {
+    "bytes": 19986,
+    "sha256": "e0d3c55fa9225aef555f26622ec248a8f7ed9bd82d4367400d5a1cb79130e60a"
+  },
+  "baseline.xml": {
+    "bytes": 21996,
+    "sha256": "328b2d529529b86720796d66fede78d95948f29ed035b261f0eea0db31e843a0"
+  },
+  "collection-fixture-error.out": {
+    "bytes": 579451,
+    "sha256": "eab0b76e12a1c258c6be009c78a03430e8b48b549b4deee6fa625f35e7f22ab4"
+  },
+  "final-boundary-red-pins.json": {
+    "bytes": 376,
+    "sha256": "c109d03059759f07596dbbc9ffa34b1d033b877af74a1f2f48feb14b30f31a8d"
+  },
+  "final-boundary-red.log": {
+    "bytes": 2045,
+    "sha256": "479e0c378116a963803179bbf05034e820a33d73daea71bce0cd00d13a775bed"
+  },
+  "final-boundary-red.xml": {
+    "bytes": 2519,
+    "sha256": "e041633f02a72dc7baa80097b6a5387df4e1967c61bd9e56b8df197522c36b2e"
+  },
+  "green-final.xml": {
+    "bytes": 9696,
+    "sha256": "6f24cb384b80e7e4c7c5e2dd253cadbae79f468039419a8dc63d7c2c76a6e1f7"
+  },
+  "green.xml": {
+    "bytes": 9696,
+    "sha256": "f355e689a347746e7cb667c6dd1f2574fb24226ecca266c4e98a95d850aa052e"
+  },
+  "neighbors-calendar-fixture-error.log": {
+    "bytes": 4632,
+    "sha256": "2e534ec1f020ef80b93419d627e63a5a3c4b59739ae6fd7e65454de2fa37202c"
+  },
+  "neighbors-calendar-fixture-error.xml": {
+    "bytes": 131636,
+    "sha256": "f6834df2216ee6e87903800eaa61677ff1ada978db403e7622ff15fd1c0cc3b8"
+  },
+  "neighbors-final.log": {
+    "bytes": 831,
+    "sha256": "e9cc89c76d05fbbd9c41a8cb62e04d361841c3558d7d0fa8b10730499c9641a8"
+  },
+  "neighbors-final.xml": {
+    "bytes": 128446,
+    "sha256": "9bb8128bd28e84c184654d61c2f1b81eb3473d017ecef03ea1f1045f830ff187"
+  },
+  "neighbors-fixture-error.xml": {
+    "bytes": 133339,
+    "sha256": "aea0023d6e08a3a5ac60f4bfb45f525819895453102485eed3d5c6324e21d42e"
+  },
+  "neighbors-prefinal.log": {
+    "bytes": 752,
+    "sha256": "c8782dc877d7e404cab215fb13ed66953ef38b2b495dce3ac55d0fbf14af2e23"
+  },
+  "neighbors-prefinal.xml": {
+    "bytes": 127870,
+    "sha256": "6a86475910655647b8f57e09a1baf99c0dd414bf6610f0dd9c3ff2455c6b1892"
+  },
+  "neighbors.log": {
+    "bytes": 752,
+    "sha256": "c8782dc877d7e404cab215fb13ed66953ef38b2b495dce3ac55d0fbf14af2e23"
+  },
+  "neighbors.xml": {
+    "bytes": 127870,
+    "sha256": "6a86475910655647b8f57e09a1baf99c0dd414bf6610f0dd9c3ff2455c6b1892"
+  },
+  "owner-final.log": {
+    "bytes": 99,
+    "sha256": "d06d62e9ef00dc1616e08c89c1c2a52f16eb664f46ce521b2debc050cc4fc67b"
+  },
+  "owner-final.xml": {
+    "bytes": 11733,
+    "sha256": "ebcc23c28a1d1e932d610dab57f6634b3c6524b76f56e4abf28229e4c6c2070d"
+  },
+  "ownership-green.xml": {
+    "bytes": 11156,
+    "sha256": "26662346b0bcda0d11c77530adc20d4548176a87c5a724a17b860c68c8cc4ed5"
+  },
+  "ownership-preservation-red.xml": {
+    "bytes": 3279,
+    "sha256": "8a23b79b0be1f6891420c78cd4de42587788c395f7a01c9fed126c86f3d36638"
+  },
+  "prefinal-intent.py.txt": {
+    "bytes": 163295,
+    "sha256": "d60b0c36980b38479e192204620914fc751261646a45251e09f1ed147b01f515"
+  },
+  "red-final.xml": {
+    "bytes": 23561,
+    "sha256": "6a859194afee30159e6605d42909d67e75c749db255d79ce10ad01ad497685ff"
+  },
+  "red.xml": {
+    "bytes": 38183,
+    "sha256": "ab59f1606aa3ca5bc31c584f02e89c364281c1f4aa33ca0761d18c4309e6891a"
+  },
+  "truthful-witness-red.log": {
+    "bytes": 1025,
+    "sha256": "d15b8daa5d0f20d754700d48df4426597386c6c05242a1f40bb3efeb6dc5015d"
+  },
+  "truthful-witness-red.xml": {
+    "bytes": 1385,
+    "sha256": "70d8c36859c80e04b92c6f26e83715fe84b176e8661f9addfbada565120c0e33"
+  }
+}
