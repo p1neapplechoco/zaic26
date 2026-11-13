@@ -511,7 +511,9 @@ def _counted_group_output(question, text, profile, names, period_entry):
     role = "customer" if row[1].startswith("khach") else "day" if row[1] == "ngay" else "item"
     patterns = {
         "customer": (r"\b(?:con (?:cong )?no|chua tra het no|thieu tien)\b", "debt_left", {"customer_id", "customer_name", "customer_phone"}),
-        "day": (r"\bdoanh thu\s+(?:dat\s+)?(?:tu|tren|hon|duoi|it nhat|lon hon|nho hon)\s+[0-9]+(?:[.,][0-9]+)*(?:\s*(?:dong|vnd|trieu|nghin|ngan|k|tr|d)\b)?(?:\s+tro\s+(?:len|xuong))?\b", "revenue", {"ordered_at"}),
+        "day": (r"\b(?P<day_metric>doanh thu|dthu)\b(?:\s+(?:dat\s+)?(?:tu|tren|hon|duoi|it nhat|lon hon|nho hon)\s+"
+                r"|\s*(?:dat\b\s*)?(?P<day_symbol>>=|<=|[≥≤<>])\s*)[0-9]+(?:[.,][0-9]+)*"
+                r"(?:\s*(?:dong|vnd|trieu|nghin|ngan|k|tr|d)\b)?(?:\s+tro\s+(?:len|xuong))?\b", "revenue", {"ordered_at"}),
         "item": (r"\b(?:het hang|dut hang|ton kho (?:bang )?0(?![0-9.,]))\b", "stock", {"item_id", "item_name"}),
     }
     pattern, measure, raw_roles = patterns[role]
@@ -538,6 +540,19 @@ def _counted_group_output(question, text, profile, names, period_entry):
     query = command or (cardinal if nominal else None)
     if query and not (row.start() <= query.start() and query.end() <= row.end()):
         proof.append(query)
+    new_day = role == "day" and (qualifier["day_metric"] == "dthu" or qualifier["day_symbol"] is not None)
+    if new_day:
+        # Only the new alias/operator family gains this proof. Explicitly different
+        # accented grammar words cannot borrow the folded count/qualifier reading.
+        raw = list(question.lower())
+        for e in period_entry.get("evidence", []) if period_entry.get("state") == "known" else []:
+            if e.get("source") == "question":
+                start, end = e["start"], e["end"]
+                raw[start:end] = " " * (end - start)
+                proof.append(re.compile(re.escape(text[start:end])).match(text, start, end))
+        canonical = set("số lượng tổng cộng nhiêu mấy đếm ngày có tính đến tới biết của cửa hàng còn đang vẫn đã bị là được với tại vào hết cuối tiệm đạt từ trên hơn dưới ít nhất lớn nhỏ đồng triệu nghìn ngàn đ trở lên xuống".split())
+        if any(word != strip_accents(word) and word not in canonical for word in re.findall(r"[^\W\d_]+", "".join(raw))):
+            return None
     # Only one positive request remains after its predicate and known time spans.
     # Unknown residue is not another inferred clause or a metalinguistic question.
     residual = list(text)
