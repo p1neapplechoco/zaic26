@@ -18,6 +18,8 @@ from src.plan.semantic import SEM_VERSION
 
 FILE_BYTES = 2 * 1024 * 1024
 META_BYTES = 256 * 1024
+SEMANTIC_META_BYTES = 16 * 1024 * 1024
+METADATA_READ_BYTES = 2 * (META_BYTES + SEMANTIC_META_BYTES)
 READ_BYTES = 16 * 1024 * 1024
 PAYLOAD_BYTES = 2048
 STAGES = {'scope', 'source', 'execute'}
@@ -83,7 +85,7 @@ def _identity(info):
     return info.st_dev, info.st_ino, info.st_size, info.st_mtime_ns, info.st_ctime_ns
 
 
-def _read(fd, name, limit, counters=None):
+def _read(fd, name, limit, counters=None, *, metadata=False):
     _require(_name(name), 'unsafe_path')
     declared = os.stat(name, dir_fd=fd, follow_symlinks=False)
     _require(stat.S_ISREG(declared.st_mode) and declared.st_nlink == 1, 'unsafe_path')
@@ -96,8 +98,9 @@ def _read(fd, name, limit, counters=None):
         _require(before.st_size <= limit, 'unsupported_limit')
         if counters is not None:
             report, opened = counters; opened.add(name)
-            report['source_files_read'] = len(opened)
-            report['source_read_operations'] += 1
+            family = 'metadata' if metadata else 'source'
+            report[family+'_files_read'] = len(opened)
+            report[family+'_read_operations'] += 1
         chunks = []; size = 0
         while size < before.st_size:
             raw = os.read(file, min(65536, before.st_size - size))
@@ -106,19 +109,25 @@ def _read(fd, name, limit, counters=None):
             chunks.append(raw); size += len(raw)
             _require(size <= limit, 'unsupported_limit')
             if counters is not None:
-                report['source_bytes_read'] += len(raw)
-                _require(report['source_bytes_read'] <= READ_BYTES, 'unsupported_limit')
+                report[family+'_bytes_read'] += len(raw)
+                _require(report[family+'_bytes_read'] <= (METADATA_READ_BYTES if metadata else READ_BYTES), 'unsupported_limit')
         _require(size == before.st_size and _identity(before) == _identity(os.fstat(file)), 'fingerprint_mismatch')
         return b''.join(chunks), _identity(before)
     finally:
         os.close(file)
 
 
-def _metadata(path):
+def _metadata(path, counters=None, *, semantic=False, recheck=False):
     path = Path(path)
     with _directory(path.parent) as fd:
-        raw, identity = _read(fd, path.name, META_BYTES)
-    return json.loads(raw), raw, identity
+        raw, identity = _read(fd, path.name, SEMANTIC_META_BYTES if semantic else META_BYTES, counters, metadata=True)
+    value = None
+    if not recheck:
+        value = json.loads(raw)
+        _require(isinstance(value, dict), 'inventory_mismatch')
+        fields = ('biz', 'status', 'version', 'fingerprint') if semantic else ('business_id', 'fingerprint')
+        value = {key: value[key] for key in fields if key in value}
+    return value, _sha(raw), identity
 
 
 def _inventory(fd, meta, semantic, q, readme):
@@ -352,7 +361,8 @@ class QuestionInspection:
             self._used = True
         self._report = {'spent': True, 'status': 'refused', 'reason': 'inspection_error', 'origin': dict(origin),
             'unsupported_formats': {}, 'limitations': [], 'source_bytes_read': 0, 'source_files_read': 0,
-            'source_read_operations': 0, 'records_scanned': 0}
+            'source_read_operations': 0, 'records_scanned': 0,
+            'metadata_files_read': 0, 'metadata_read_operations': 0, 'metadata_bytes_read': 0}
         try:
             _require(_question(q) == self._question, 'question_mismatch')
             _require(_name(q['business_id']) and self._root.name == q['business_id'] and self._root.parent.name == 'data'
@@ -368,15 +378,16 @@ class QuestionInspection:
 
     def _collect(self, q, intent, origin):
         counters = self._report, set()
-        meta, meta_raw, meta_stat = _metadata(self._meta)
-        semantic, sem_raw, sem_stat = _metadata(self._semantic)
+        metadata_counters = self._report, set()
+        meta, meta_sha, meta_stat = _metadata(self._meta, metadata_counters)
+        semantic, sem_sha, sem_stat = _metadata(self._semantic, metadata_counters, semantic=True)
         queries = _queries(q, intent); terms = [q['question'][e['start']:e['end']] for e in queries]
         with _directory(self._root) as fd:
             root_stat = os.fstat(fd)
             readme, readme_stat = _read(fd, 'README.md', FILE_BYTES, counters)
             expected, identities = _inventory(fd, meta, semantic, q, readme)
             inventory = digest({'business_id': q['business_id'], 'files': expected, 'identities': identities,
-                'metadata': _sha(meta_raw), 'semantic_metadata': _sha(sem_raw)})
+                'metadata': meta_sha, 'semantic_metadata': sem_sha})
             self._report['inventory_sha256'] = inventory
             buffers = {'README.md': (readme, readme_stat)}
             formats = self._report['unsupported_formats']
@@ -417,8 +428,8 @@ class QuestionInspection:
             for name, (raw, info) in buffers.items():
                 checked, final_info = _read(fd, name, FILE_BYTES, counters)
                 _require(checked == raw and info == final_info, 'fingerprint_mismatch')
-            for path, before, info in [(self._meta, meta_raw, meta_stat), (self._semantic, sem_raw, sem_stat)]:
-                _, after, final_info = _metadata(path)
+            for path, before, info, is_semantic in [(self._meta, meta_sha, meta_stat, False), (self._semantic, sem_sha, sem_stat, True)]:
+                _, after, final_info = _metadata(path, metadata_counters, semantic=is_semantic, recheck=True)
                 _require(after == before and info == final_info, 'fingerprint_mismatch')
             _check_inventory(fd, expected)
             with _directory(self._root) as current:
