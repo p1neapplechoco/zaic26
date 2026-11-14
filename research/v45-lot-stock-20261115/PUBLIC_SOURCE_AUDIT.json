@@ -1,0 +1,105 @@
+{
+  "status": "PASS_NATIVE_SOURCE_ONLY_PUBLIC_AUDIT",
+  "questions": 1000,
+  "businesses": 14,
+  "normalized_databases_equal": 28,
+  "model_calls": 0,
+  "full_model_evaluation_started": false,
+  "actual_exit": {
+    "returncode": 0,
+    "wall_s": 352.1687939500007
+  },
+  "source_freeze_sha256": "50a8df66ea5931ca21f6709aed5a0c6f82461fe78495bba451a67884b16a21fe",
+  "protected_inputs_unchanged": true,
+  "profile_changes": [
+    "dev_005"
+  ],
+  "coverage": [
+    {
+      "business_id": "dev_001",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_002",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_003",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_004",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_005",
+      "certificate_status": "available",
+      "added_measures": [
+        "stock",
+        "stock_big"
+      ]
+    },
+    {
+      "business_id": "dev_006",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_007",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_008",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_009",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_010",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_011",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_012",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_013",
+      "certificate_status": "absent",
+      "added_measures": []
+    },
+    {
+      "business_id": "dev_014",
+      "certificate_status": "absent",
+      "added_measures": []
+    }
+  ],
+  "private_archive": {
+    "revision": "241dad2ad5d29fe2377f66ff626511f7877ba14d",
+    "path_in_repo": "experiments/v45-lot-stock/2026-11-15/public-source-audit/complete.tar.gz",
+    "archive_sha256": "8547bb9b2cb20ba48cb82a77f7e72a472549bfcf1eaf53e3ffb97ac6a0f029bf",
+    "archive_members_verified": 94
+  },
+  "proof_files_sha256": {
+    "public-source-coverage.json": "4cc95ecaca90dc048498004fe4414f83310520a35c4e72f0d6befd90471b1d8f",
+    "candidate-prepare.json": "025e8a0fec233d2546d3361af046c430db750d0df420d7dfbc41a4b3c024a920",
+    "preparation-parity.json": "bb472da213a794e35b9f24e292ef323092163fb55260815d29ca43ccdf659156",
+    "public-prepare-code.json": "baa0e33a30f748dfdceae09e6b221007065f0a296049984e4442cccc7adf7548",
+    "prepare-public-exit.json": "1845ac449a6ed2bf2c04474ec40ca95d1d734da8c339cbb686caf2f1347453df"
+  }
+}

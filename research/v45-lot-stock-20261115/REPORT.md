@@ -75,8 +75,32 @@ vectors match V1, including the pre-existing core-surface exclusions.
 V2 changes those two argument catalog entries in addition to V1's three source
 changes. It retains SEM37 and the same model/configuration/examples. Its source
 freeze is `50a8df66ea5931ca21f6709aed5a0c6f82461fe78495bba451a67884b16a21fe`.
-Nine fictional contract tests pass. Native V2 results are pending; this patch has
-not been promoted to the selected release.
+Nine fictional contract tests pass. Native V2 completes with **95 correct, two
+wrong and three abstentions (PA 0.930)** for its fresh V45 control, versus **96
+correct, zero wrong and four abstentions (PA 0.960)** for the candidate.
+This patch has not been promoted to the selected release.
+
+**The aggregate improvement does not establish an inventory benefit.** Neither
+arm accepts a sample using the new lot fallback. The 20 changed-profile questions
+remain 18 correct and two abstentions in both arms. Two other questions account
+for the entire delta: one wrong becomes correct and one wrong becomes an
+abstention. The argument catalogue also changes decoder surfaces wherever
+`stock_big` is available, and concurrent seeded generations vary. This single
+pair does not isolate an argument-contract accuracy effect.
+
+The candidate uses **220 calls, 165,250 completion tokens and 12 cutoffs**, versus
+212 calls, 120,799 tokens and three cutoffs for the control. That is 36.8% more
+completion tokens. Actual worker exit is zero after **1,815.116 seconds**, and
+the model service is cleaned up. All 149 terminal archive members independently
+verify, including 40 prepared files streamed without local extraction.
+
+The earlier list/scalar division failure is now excluded by the argument
+contract. The observed stock failure moves to composition: an initial plan wraps
+the already-list-valued `stock_big` result inside another list. The flat-answer
+validator correctly rejects the nested list. Five later attempts hit the token
+limit. The original R0 pool contains zero `stock_big` leaves, so source-certified
+fictional demonstrations of direct vector output are the next bounded experiment.
+No nested result is silently flattened or accepted.
 
 `restore_public_inputs.py` separately restores the pinned PUBLIC1000 inputs and
 original CACHE8/SEM36 caches for broader validation. It verifies 97 input files
@@ -86,6 +110,15 @@ but it is not copied into inference paths. An initial exact-inventory guard caug
 this extra receipt before either input root was adopted. That failed attempt is
 preserved on the pod. Eighteen fictional restoration tests pass, including rejection
 of unknown members, altered metadata, links and checksum failures.
+
+The native source-only public audit completes with zero model calls after
+**352.169 seconds**. All **28** normalized databases match their original caches;
+only **dev_005** gains certified `stock` and `stock_big`, while the other 13
+profiles are unchanged. The full public model evaluation has not started.
+Sixteen fictional preparation tests pass, including actual isolated preparation
+of 14 toy businesses and 28-database parity; an independent review reruns them.
+[PUBLIC_SOURCE_AUDIT.json](PUBLIC_SOURCE_AUDIT.json) binds this compact result to
+the verified private proof archive. Fresh candidate caches remain on the pod.
 
 ## Durable evidence
 
@@ -102,6 +135,14 @@ source freezes, immutable split/cache manifests, model/runtime identity, actual
 prompts, schemas, examples, seeds, raw replies, usage and submissions before
 opening the reference file. Numeric reference values are excluded from committed
 analysis. Raw journals and databases remain on private Hugging Face or the pod.
+
+[HF_COMPLETE_V2.json](HF_COMPLETE_V2.json) and
+[V2 offline analysis](analysis-v2/ANALYSIS.json) bind the second paired run to
+[its private terminal archive](https://huggingface.co/pineapplechoco/zaic26-molab-outputs/blob/0196ab4b056aedb1b6b2ddc1bd0897a5dab4d483/experiments/v45-lot-stock/2026-11-15/train100-v2/checkpoints/100-100-COMPLETE-1.tar.gz).
+The archive SHA256 is
+`cb2754b005ee7ef6ba11143cde462ef5ab06daa2a41a4bcbdbf3bbd9da5fb1fa`.
+All original exit, source/config/runtime, raw prompt/reply and post-exit reference
+gates pass. The 94-member source-only public audit also verifies independently.
 
 The V1 helper/capsule suite passes 85 tests; the offline analyzer passes 17 tests.
 Relevant existing relation/compiler checks pass 241 tests with two skips. Full

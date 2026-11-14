@@ -1,5 +1,5 @@
 {
-  "status": "PASS_V1_COMPLETE_V2_NATIVE_RUNNING",
+  "status": "PASS_V1_V2_COMPLETE_AND_PUBLIC_SOURCE_AUDIT",
   "v1_analysis_status": "PASS_OFFLINE_MATCHED_ANALYSIS",
   "v1_score": {
     "baseline": {
@@ -100,16 +100,20 @@
   },
   "selected_release_changed": false,
   "public_0_95_objective_met": false,
-  "v2_status": "native paired TRAIN100 running; score pending",
+  "v2_status": "COMPLETE_ACTUAL_EXIT_0",
   "v2_source_freeze_sha256": "50a8df66ea5931ca21f6709aed5a0c6f82461fe78495bba451a67884b16a21fe",
   "essential_files_sha256": {
     ".gitignore": "eb74dad837302bfbaf94d7c5c422be0d185b035a98858074f15f6c7f9a2f01ca",
     "HF_COMPLETE.json": "0409ecce9f8cc1a09196fd770354aa728a176b7026d2f6816b788a0f21ac316a",
+    "HF_COMPLETE_V2.json": "31ecb44774c5e2a89a9d45335b3778c0d72b1e9b7267ddf1fe858758e54f22ed",
     "HF_ESSENTIALS_V1.json": "b280ba6442cd096aa8fa1b313abb0123b60d1f1cd25d83ad3d8de68ce45530fe",
+    "HF_PUBLIC_SOURCE_AUDIT.json": "b9cab3989dcb0018f7557c9de8e624e83cbeb9ed98119596b1090a11882f0a96",
     "NATIVE_V2_CODE.json": "e5b71530f42607430e4278abdff4a05ed99bb5459b6598b7adc33e7fc06856b2",
     "PUBLIC_INPUT_RESTORE.json": "32e230b6ab65773c0739109744da5d019f25606ac0717983780332d26f1d7eff",
-    "REPORT.md": "4a9c30b393653f49763cf176ef49a4433c4ec8c0d95f42d7c222b798bf7db9b1",
+    "PUBLIC_SOURCE_AUDIT.json": "f8bc690f02219b75868189bdae3b011d1b96eab875b3c42c42323bee4b9d1078",
+    "REPORT.md": "a6df89fdaa23ed802058cdf0ea2c16e24364217e811ad93f98ef567a4551b44b",
     "analysis/ANALYSIS.json": "0adf29c40653667e902ba4adb7055cddf62f1e6a1a8d4dbc6ac5132f3aa41dec",
+    "analysis-v2/ANALYSIS.json": "fbfa54256a2cbc5dd6158393c8f2ecba207016ea1c6ff9a55b24cbaf9bbbb235",
     "analysis.py": "28c46870d2c90f09ed8542c87159cc9fa3cd517aadccbd50bc1dc3784039b8bd",
     "analysis_v2.py": "754f6592da53019973492cc99e02add2f15d85be87b940bea8bae1b7b46284a5",
     "build_candidate.py": "d48c1bcae4bfa2f33ee95f72a5ac9ad23145827a49e965112032543554f345f9",
@@ -119,6 +123,7 @@
     "gpu_lot_worker_v2.py": "a3ebd29bd7bcfc80b81e3123daa9c323c79c1373cb9491c466bd267e26acaadb",
     "launch.py": "012b9b3f296cbf49759d3e7e270dacc0782ae75fb29d44e8e3e2eb7dfeacbe85",
     "lot_stock.py": "2a67c1b99ec2b7361ab95149bd259de283cd92921b3ecde22783fa6ae163c79c",
+    "prepare_public_candidate.py": "123796bf1b067655e984234f60682773310dce7b6188d313978393179f1802d3",
     "restore_inputs.py": "ccf13104c66440c3a986ba7099a8216ca6df12155b956ec9f3a01c382cb46ab3",
     "restore_public_inputs.py": "f2a9e7a59caf9695d35fa4d70d82b0ee3edc138d9697216b0bed66746ab6596d",
     "run_arm.py": "a502455cfed8d213243194ac8708e2129d4f8354c5f4618ee0f76588bd8b3f5b",
@@ -128,6 +133,7 @@
     "test_candidate.py": "e42ab907d430536581143a56f0bd1108f1ba649b5c2805f940daa7c9e77c3c15",
     "test_lot_stock.py": "858bb93e8056282fe53fce0b5afa7bd80c183e5b4f23f43b9b74fe463ce9087b",
     "test_native_v2.py": "4507ed7c67a358fd6d6d488b1f254afe177142dadbef2d0d49ec10b8929b8e45",
+    "test_prepare_public_candidate.py": "305fca81ded1bbf8ad2349cc30c5527dff8aaf9d81d759ee5a69b637b42dc4b0",
     "test_restore_public_inputs.py": "414ea8ebdbabe23a1535c6b6425c0152bce7d2f13942f30565d298cbf241945c",
     "test_stock_arg_contract.py": "53b06acd065503149e1da57d520e92668d3c75d09e846c52b8d2633e32f5ca3f"
   },
@@ -139,5 +145,56 @@
     "question_count": 1000,
     "raw_files": 97,
     "prepared_files": 56
+  },
+  "v2_analysis_status": "PASS_OFFLINE_MATCHED_ANALYSIS",
+  "v2_score": {
+    "baseline": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    },
+    "candidate": {
+      "n": 100,
+      "correct": 96,
+      "wrong": 0,
+      "abstain": 4,
+      "PA": 0.96
+    }
+  },
+  "v2_PA_delta": 0.03,
+  "v2_fallback_treatment_exercised": false,
+  "v2_transitions": {
+    "C->C": 95,
+    "A->A": 3,
+    "W->C": 1,
+    "W->A": 1
+  },
+  "v2_archive": {
+    "status": "VERIFIED_ALL_ARCHIVE_MEMBERS",
+    "revision": "0196ab4b056aedb1b6b2ddc1bd0897a5dab4d483",
+    "path_in_repo": "experiments/v45-lot-stock/2026-11-15/train100-v2/checkpoints/100-100-COMPLETE-1.tar.gz",
+    "archive_sha256": "cb2754b005ee7ef6ba11143cde462ef5ab06daa2a41a4bcbdbf3bbd9da5fb1fa",
+    "checkpoint_sha256": "1ca7d274e29857d30ad78d9510f16f9ef654a447a6af80cfba056968536b49db"
+  },
+  "public_source_audit": {
+    "status": "PASS_NATIVE_SOURCE_ONLY_PUBLIC_AUDIT",
+    "normalized_databases_equal": 28,
+    "model_calls": 0,
+    "actual_exit": {
+      "returncode": 0,
+      "wall_s": 352.1687939500007
+    },
+    "profile_changes": [
+      "dev_005"
+    ]
+  },
+  "public_preparation_validation": {
+    "passed": 16,
+    "wall_s": 22.38,
+    "independent_passed": 16,
+    "independent_wall_s": 22.32,
+    "actual_native_model_calls": 0
   }
 }
