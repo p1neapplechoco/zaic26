@@ -1,0 +1,865 @@
+{
+  "businesses": 20,
+  "eligibility": "original ExamplePool; same-business and unsupported/unanswerable exclusions; no receiving-profile tool gate available",
+  "idf_corpus": "all original pool questions; row entity masks unchanged; no query updates",
+  "methods": {
+    "normalized_idf_jaccard": {
+      "summary": {
+        "by_operation": {
+          "aggregate": {
+            "count": 162,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.9074074074074074,
+                "neighbor_agreement_at2": 0.8765432098765432,
+                "top1_agreement": 0.8827160493827161
+              },
+              "grouping": {
+                "hit_at2": 0.9938271604938271,
+                "neighbor_agreement_at2": 0.9907407407407407,
+                "top1_agreement": 0.9938271604938271
+              },
+              "measure": {
+                "hit_at2": 0.9197530864197531,
+                "neighbor_agreement_at2": 0.8919753086419753,
+                "top1_agreement": 0.9012345679012346
+              },
+              "operation": {
+                "hit_at2": 0.9814814814814815,
+                "neighbor_agreement_at2": 0.9753086419753086,
+                "top1_agreement": 0.9753086419753086
+              },
+              "output": {
+                "hit_at2": 0.9691358024691358,
+                "neighbor_agreement_at2": 0.9567901234567902,
+                "top1_agreement": 0.9567901234567902
+              }
+            }
+          },
+          "aggregate+ordered_items": {
+            "count": 6,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.5
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.5
+              },
+              "output": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.5
+              }
+            }
+          },
+          "pct_change": {
+            "count": 22,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9772727272727273,
+                "top1_agreement": 1
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9772727272727273,
+                "top1_agreement": 1
+              },
+              "output": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9772727272727273,
+                "top1_agreement": 1
+              }
+            }
+          },
+          "ranking": {
+            "count": 19,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.7368421052631579,
+                "neighbor_agreement_at2": 0.5263157894736842,
+                "top1_agreement": 0.6842105263157895
+              },
+              "grouping": {
+                "hit_at2": 0.9473684210526315,
+                "neighbor_agreement_at2": 0.9473684210526315,
+                "top1_agreement": 0.9473684210526315
+              },
+              "measure": {
+                "hit_at2": 0.9473684210526315,
+                "neighbor_agreement_at2": 0.9473684210526315,
+                "top1_agreement": 0.9473684210526315
+              },
+              "operation": {
+                "hit_at2": 0.8947368421052632,
+                "neighbor_agreement_at2": 0.868421052631579,
+                "top1_agreement": 0.8421052631578947
+              },
+              "output": {
+                "hit_at2": 0.7368421052631579,
+                "neighbor_agreement_at2": 0.5263157894736842,
+                "top1_agreement": 0.6842105263157895
+              }
+            }
+          },
+          "share": {
+            "count": 11,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9090909090909091,
+                "top1_agreement": 0.8181818181818182
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9090909090909091,
+                "top1_agreement": 0.8181818181818182
+              },
+              "output": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9090909090909091,
+                "top1_agreement": 0.8181818181818182
+              }
+            }
+          },
+          "threshold": {
+            "count": 14,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.7142857142857143,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.5714285714285714
+              },
+              "grouping": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.5357142857142857,
+                "top1_agreement": 0.6428571428571429
+              },
+              "measure": {
+                "hit_at2": 0.9285714285714286,
+                "neighbor_agreement_at2": 0.6785714285714286,
+                "top1_agreement": 0.7142857142857143
+              },
+              "operation": {
+                "hit_at2": 0.8571428571428571,
+                "neighbor_agreement_at2": 0.6428571428571429,
+                "top1_agreement": 0.7142857142857143
+              },
+              "output": {
+                "hit_at2": 0.8571428571428571,
+                "neighbor_agreement_at2": 0.6428571428571429,
+                "top1_agreement": 0.7142857142857143
+              }
+            }
+          }
+        },
+        "count": 234,
+        "macro_by_operation": {
+          "all_dimensions": {
+            "hit_at2": 0.8375336489371576,
+            "neighbor_agreement_at2": 0.714870439285644,
+            "top1_agreement": 0.7427561608848159
+          },
+          "grouping": {
+            "hit_at2": 0.9544849778767908,
+            "neighbor_agreement_at2": 0.912303907917943,
+            "top1_agreement": 0.9306754540672669
+          },
+          "measure": {
+            "hit_at2": 0.9659488226739689,
+            "neighbor_agreement_at2": 0.9196525263776726,
+            "top1_agreement": 0.9271481172065967
+          },
+          "operation": {
+            "hit_at2": 0.9000046412327114,
+            "neighbor_agreement_at2": 0.8121584123046112,
+            "top1_agreement": 0.808313572933456
+          },
+          "output": {
+            "hit_at2": 0.8716312385903029,
+            "neighbor_agreement_at2": 0.7520544486918757,
+            "top1_agreement": 0.7789113637066853
+          }
+        },
+        "micro": {
+          "all_dimensions": {
+            "hit_at2": 0.8888888888888888,
+            "neighbor_agreement_at2": 0.8269230769230769,
+            "top1_agreement": 0.8461538461538461
+          },
+          "grouping": {
+            "hit_at2": 0.9786324786324786,
+            "neighbor_agreement_at2": 0.9615384615384616,
+            "top1_agreement": 0.9700854700854701
+          },
+          "measure": {
+            "hit_at2": 0.9358974358974359,
+            "neighbor_agreement_at2": 0.9017094017094017,
+            "top1_agreement": 0.9102564102564102
+          },
+          "operation": {
+            "hit_at2": 0.9615384615384616,
+            "neighbor_agreement_at2": 0.9316239316239316,
+            "top1_agreement": 0.9316239316239316
+          },
+          "output": {
+            "hit_at2": 0.9401709401709402,
+            "neighbor_agreement_at2": 0.8910256410256411,
+            "top1_agreement": 0.905982905982906
+          }
+        }
+      }
+    },
+    "normalized_jaccard": {
+      "summary": {
+        "by_operation": {
+          "aggregate": {
+            "count": 162,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.9135802469135802,
+                "neighbor_agreement_at2": 0.8919753086419753,
+                "top1_agreement": 0.8950617283950617
+              },
+              "grouping": {
+                "hit_at2": 0.9876543209876543,
+                "neighbor_agreement_at2": 0.9845679012345679,
+                "top1_agreement": 0.9876543209876543
+              },
+              "measure": {
+                "hit_at2": 0.9259259259259259,
+                "neighbor_agreement_at2": 0.9074074074074074,
+                "top1_agreement": 0.9135802469135802
+              },
+              "operation": {
+                "hit_at2": 0.9753086419753086,
+                "neighbor_agreement_at2": 0.9691358024691358,
+                "top1_agreement": 0.9691358024691358
+              },
+              "output": {
+                "hit_at2": 0.9629629629629629,
+                "neighbor_agreement_at2": 0.9506172839506173,
+                "top1_agreement": 0.9444444444444444
+              }
+            }
+          },
+          "aggregate+ordered_items": {
+            "count": 6,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.8333333333333334,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.3333333333333333
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 0.8333333333333334,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.3333333333333333
+              },
+              "output": {
+                "hit_at2": 0.8333333333333334,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.3333333333333333
+              }
+            }
+          },
+          "pct_change": {
+            "count": 22,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              },
+              "output": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              }
+            }
+          },
+          "ranking": {
+            "count": 19,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.7368421052631579,
+                "neighbor_agreement_at2": 0.5263157894736842,
+                "top1_agreement": 0.631578947368421
+              },
+              "grouping": {
+                "hit_at2": 0.9473684210526315,
+                "neighbor_agreement_at2": 0.8947368421052632,
+                "top1_agreement": 0.9473684210526315
+              },
+              "measure": {
+                "hit_at2": 0.9473684210526315,
+                "neighbor_agreement_at2": 0.8947368421052632,
+                "top1_agreement": 0.8947368421052632
+              },
+              "operation": {
+                "hit_at2": 0.9473684210526315,
+                "neighbor_agreement_at2": 0.8947368421052632,
+                "top1_agreement": 0.9473684210526315
+              },
+              "output": {
+                "hit_at2": 0.7894736842105263,
+                "neighbor_agreement_at2": 0.5526315789473685,
+                "top1_agreement": 0.631578947368421
+              }
+            }
+          },
+          "share": {
+            "count": 11,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.9090909090909091,
+                "neighbor_agreement_at2": 0.7727272727272727,
+                "top1_agreement": 0.7272727272727273
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 0.9090909090909091,
+                "neighbor_agreement_at2": 0.7727272727272727,
+                "top1_agreement": 0.7272727272727273
+              },
+              "output": {
+                "hit_at2": 0.9090909090909091,
+                "neighbor_agreement_at2": 0.7727272727272727,
+                "top1_agreement": 0.7272727272727273
+              }
+            }
+          },
+          "threshold": {
+            "count": 14,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.5714285714285714,
+                "neighbor_agreement_at2": 0.39285714285714285,
+                "top1_agreement": 0.35714285714285715
+              },
+              "grouping": {
+                "hit_at2": 0.6428571428571429,
+                "neighbor_agreement_at2": 0.42857142857142855,
+                "top1_agreement": 0.42857142857142855
+              },
+              "measure": {
+                "hit_at2": 0.8571428571428571,
+                "neighbor_agreement_at2": 0.6428571428571429,
+                "top1_agreement": 0.5714285714285714
+              },
+              "operation": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.6071428571428571,
+                "top1_agreement": 0.5
+              },
+              "output": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.6071428571428571,
+                "top1_agreement": 0.5
+              }
+            }
+          }
+        },
+        "count": 234,
+        "macro_by_operation": {
+          "all_dimensions": {
+            "hit_at2": 0.8273791943382587,
+            "neighbor_agreement_at2": 0.6730701613742549,
+            "top1_agreement": 0.6573982655854
+          },
+          "grouping": {
+            "hit_at2": 0.9296466474829048,
+            "neighbor_agreement_at2": 0.8846460286518766,
+            "top1_agreement": 0.893932361768619
+          },
+          "measure": {
+            "hit_at2": 0.9550728673535691,
+            "neighbor_agreement_at2": 0.9075002320616355,
+            "top1_agreement": 0.8966242767412358
+          },
+          "operation": {
+            "hit_at2": 0.9084692651944114,
+            "neighbor_agreement_at2": 0.7830480381649972,
+            "top1_agreement": 0.746185047354638
+          },
+          "output": {
+            "hit_at2": 0.8800958625520029,
+            "neighbor_agreement_at2": 0.7229440745522617,
+            "top1_agreement": 0.689438242069821
+          }
+        },
+        "micro": {
+          "all_dimensions": {
+            "hit_at2": 0.8846153846153846,
+            "neighbor_agreement_at2": 0.8226495726495726,
+            "top1_agreement": 0.8290598290598291
+          },
+          "grouping": {
+            "hit_at2": 0.9658119658119658,
+            "neighbor_agreement_at2": 0.9465811965811965,
+            "top1_agreement": 0.9529914529914529
+          },
+          "measure": {
+            "hit_at2": 0.9358974358974359,
+            "neighbor_agreement_at2": 0.905982905982906,
+            "top1_agreement": 0.905982905982906
+          },
+          "operation": {
+            "hit_at2": 0.9572649572649573,
+            "neighbor_agreement_at2": 0.9188034188034188,
+            "top1_agreement": 0.9145299145299145
+          },
+          "output": {
+            "hit_at2": 0.9358974358974359,
+            "neighbor_agreement_at2": 0.8782051282051282,
+            "top1_agreement": 0.8717948717948718
+          }
+        }
+      }
+    },
+    "original_lexical": {
+      "summary": {
+        "by_operation": {
+          "aggregate": {
+            "count": 162,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.9259259259259259,
+                "neighbor_agreement_at2": 0.8611111111111112,
+                "top1_agreement": 0.8703703703703703
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9876543209876543,
+                "top1_agreement": 0.9938271604938271
+              },
+              "measure": {
+                "hit_at2": 0.9320987654320988,
+                "neighbor_agreement_at2": 0.8765432098765432,
+                "top1_agreement": 0.8888888888888888
+              },
+              "operation": {
+                "hit_at2": 0.9938271604938271,
+                "neighbor_agreement_at2": 0.9753086419753086,
+                "top1_agreement": 0.9753086419753086
+              },
+              "output": {
+                "hit_at2": 0.9814814814814815,
+                "neighbor_agreement_at2": 0.9567901234567902,
+                "top1_agreement": 0.9567901234567902
+              }
+            }
+          },
+          "aggregate+ordered_items": {
+            "count": 6,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.4166666666666667,
+                "top1_agreement": 0.5
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9166666666666666,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.4166666666666667,
+                "top1_agreement": 0.5
+              },
+              "output": {
+                "hit_at2": 0.6666666666666666,
+                "neighbor_agreement_at2": 0.4166666666666667,
+                "top1_agreement": 0.5
+              }
+            }
+          },
+          "pct_change": {
+            "count": 22,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              },
+              "output": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              }
+            }
+          },
+          "ranking": {
+            "count": 19,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.6842105263157895,
+                "neighbor_agreement_at2": 0.47368421052631576,
+                "top1_agreement": 0.631578947368421
+              },
+              "grouping": {
+                "hit_at2": 0.8947368421052632,
+                "neighbor_agreement_at2": 0.8157894736842105,
+                "top1_agreement": 0.8947368421052632
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9736842105263158,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 0.8421052631578947,
+                "neighbor_agreement_at2": 0.7894736842105263,
+                "top1_agreement": 0.8421052631578947
+              },
+              "output": {
+                "hit_at2": 0.6842105263157895,
+                "neighbor_agreement_at2": 0.47368421052631576,
+                "top1_agreement": 0.631578947368421
+              }
+            }
+          },
+          "share": {
+            "count": 11,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.7727272727272727,
+                "top1_agreement": 0.8181818181818182
+              },
+              "grouping": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 1,
+                "top1_agreement": 1
+              },
+              "measure": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.9545454545454546,
+                "top1_agreement": 1
+              },
+              "operation": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.7727272727272727,
+                "top1_agreement": 0.8181818181818182
+              },
+              "output": {
+                "hit_at2": 1,
+                "neighbor_agreement_at2": 0.8181818181818182,
+                "top1_agreement": 0.8181818181818182
+              }
+            }
+          },
+          "threshold": {
+            "count": 14,
+            "metrics": {
+              "all_dimensions": {
+                "hit_at2": 0.6428571428571429,
+                "neighbor_agreement_at2": 0.4642857142857143,
+                "top1_agreement": 0.42857142857142855
+              },
+              "grouping": {
+                "hit_at2": 0.7142857142857143,
+                "neighbor_agreement_at2": 0.5,
+                "top1_agreement": 0.5
+              },
+              "measure": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.6071428571428571,
+                "top1_agreement": 0.5714285714285714
+              },
+              "operation": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.6071428571428571,
+                "top1_agreement": 0.6428571428571429
+              },
+              "output": {
+                "hit_at2": 0.7857142857142857,
+                "neighbor_agreement_at2": 0.6071428571428571,
+                "top1_agreement": 0.6428571428571429
+              }
+            }
+          }
+        },
+        "count": 234,
+        "macro_by_operation": {
+          "all_dimensions": {
+            "hit_at2": 0.8199433769609208,
+            "neighbor_agreement_at2": 0.6571700716437558,
+            "top1_agreement": 0.7081170940820064
+          },
+          "grouping": {
+            "hit_at2": 0.9348370927318296,
+            "neighbor_agreement_at2": 0.8839072991119774,
+            "top1_agreement": 0.8980940004331817
+          },
+          "measure": {
+            "hit_at2": 0.9529688418577308,
+            "neighbor_agreement_at2": 0.8880970664596396,
+            "top1_agreement": 0.91005291005291
+          },
+          "operation": {
+            "hit_at2": 0.8813855626721123,
+            "neighbor_agreement_at2": 0.7526440962113476,
+            "top1_agreement": 0.7964088110286941
+          },
+          "output": {
+            "hit_at2": 0.8530121600297039,
+            "neighbor_agreement_at2": 0.7045018550866504,
+            "top1_agreement": 0.758234671977362
+          }
+        },
+        "micro": {
+          "all_dimensions": {
+            "hit_at2": 0.8931623931623932,
+            "neighbor_agreement_at2": 0.7991452991452992,
+            "top1_agreement": 0.8247863247863247
+          },
+          "grouping": {
+            "hit_at2": 0.9743589743589743,
+            "neighbor_agreement_at2": 0.9465811965811965,
+            "top1_agreement": 0.9572649572649573
+          },
+          "measure": {
+            "hit_at2": 0.9401709401709402,
+            "neighbor_agreement_at2": 0.8846153846153846,
+            "top1_agreement": 0.8974358974358975
+          },
+          "operation": {
+            "hit_at2": 0.9615384615384616,
+            "neighbor_agreement_at2": 0.9123931623931624,
+            "top1_agreement": 0.9273504273504274
+          },
+          "output": {
+            "hit_at2": 0.9401709401709402,
+            "neighbor_agreement_at2": 0.8760683760683761,
+            "top1_agreement": 0.8974358974358975
+          }
+        }
+      }
+    }
+  },
+  "metrics": "exact source-plan tag-set agreement; all_dimensions matches all four sets; no answer correctness metric",
+  "pool_path": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v45/src/plan/examples.jsonl",
+  "pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "query_masking": "original numeric masking only; no source-plan-derived query entities or intent",
+  "rows": 238,
+  "source_after": {
+    "__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "agent/answers.py": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017",
+    "agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "agent/loop.py": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98",
+    "agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "agent/question_encoder.py": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e",
+    "agent/runner.py": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822",
+    "agent/sandbox.py": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643",
+    "agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+    "agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "legacy/__init__.py": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f",
+    "legacy/baseline.py": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc",
+    "legacy/data_loader.py": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548",
+    "normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "normalizer/encoder_normalizer.py": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034",
+    "normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "plan/dsl.md": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28",
+    "plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "plan/eval.py": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602",
+    "plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "plan/examples.py": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+    "plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+    "plan/intent.py": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+    "plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+    "plan/launch.py": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a",
+    "plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+    "plan/pipeline.py": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+    "plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "plan/rule_hashes.json": "bb452c9dc3a22d2b76649a43e88217045db6bf19716c381715df2bfcb95f0d25",
+    "plan/rules.py": "b3db6cc3ef19b32a795a3e63c1fcc404d95a8b5199c1c1c46948abde63a35c68",
+    "plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+    "plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "plan/scope.py": "20ecdbe364b1d6a91cd0c00a50bd16a00c41159d142e228513fc86fd1e355703",
+    "plan/semantic.py": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "plan/source_facts.py": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+    "plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "plan/tool_contracts.py": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e",
+    "plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c",
+    "plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+  },
+  "source_before": {
+    "__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "agent/answers.py": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017",
+    "agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "agent/loop.py": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98",
+    "agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "agent/question_encoder.py": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e",
+    "agent/runner.py": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822",
+    "agent/sandbox.py": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643",
+    "agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+    "agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "legacy/__init__.py": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f",
+    "legacy/baseline.py": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc",
+    "legacy/data_loader.py": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548",
+    "normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "normalizer/encoder_normalizer.py": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034",
+    "normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "plan/dsl.md": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28",
+    "plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "plan/eval.py": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602",
+    "plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "plan/examples.py": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+    "plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+    "plan/intent.py": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+    "plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+    "plan/launch.py": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a",
+    "plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+    "plan/pipeline.py": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+    "plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "plan/rule_hashes.json": "bb452c9dc3a22d2b76649a43e88217045db6bf19716c381715df2bfcb95f0d25",
+    "plan/rules.py": "b3db6cc3ef19b32a795a3e63c1fcc404d95a8b5199c1c1c46948abde63a35c68",
+    "plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+    "plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "plan/scope.py": "20ecdbe364b1d6a91cd0c00a50bd16a00c41159d142e228513fc86fd1e355703",
+    "plan/semantic.py": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "plan/source_facts.py": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+    "plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "plan/tool_contracts.py": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e",
+    "plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c",
+    "plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4"
+  },
+  "source_root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v45/src",
+  "study": "original R0 leave-one-business-out retrieval proxy",
+  "supported_queries": 234,
+  "full_audit": {
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "revision": "c7fd9f64024109d953473f8bb66a8c64bdd933d0",
+    "path_in_repo": "experiments/v45-lot-stock/2026-11-15/essentials-v1-and-v2-launch/research/v45-retrieval-screen-20261114/results.json",
+    "sha256": "bfbe967d0dbc42110077cf9cdcbd2ee48e7ec8b52757d4ed8ff9498073783c5c",
+    "all_bytes_independently_readback_verified": true
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "status": "PASS_NATIVE_TRAIN20_ZERO_RECOVERY_EXPOSURE",
+  "scores": {
+    "legacy": {
+      "n": 20,
+      "correct": 18,
+      "wrong": 0,
+      "abstain": 2,
+      "PA": 0.9
+    },
+    "larger": {
+      "n": 20,
+      "correct": 18,
+      "wrong": 0,
+      "abstain": 2,
+      "PA": 0.9
+    }
+  },
+  "transitions": {
+    "A->A": 2,
+    "C->C": 18
+  },
+  "actual_worker_exit": {
+    "returncode": 0,
+    "pid": 36791,
+    "wall_s": 601.9121711200005
+  },
+  "recovery_path_exercised": false,
+  "larger_recovery_exposure": {
+    "legacy": {
+      "requests_8192": 0,
+      "cutoff_fresh_attempts": 0,
+      "context_checks": 0,
+      "context_fit": 0,
+      "context_evidence": []
+    },
+    "larger": {
+      "requests_8192": 0,
+      "cutoff_fresh_attempts": 0,
+      "context_checks": 0,
+      "context_fit": 0,
+      "context_evidence": []
+    }
+  },
+  "submissions_byte_identical": true,
+  "analysis_sha256": "6fd4b3fe5a1c7eb3d6aadccfcd7bfdfe69943cef6e3cd0f5ed36a86840a4fcad",
+  "archive_readback": {
+    "revision": "001bcdbef583f502f7cad05f8107bed95b3a622b",
+    "path_in_repo": "experiments/v45-cutoff-larger/2026-11-14/pilot20/checkpoints/20-20-1.tar.gz",
+    "archive_sha256": "2c10cdba43153bad836e422b2dd1d13a60b60803f22d3048e88ccda4656afed3",
+    "archive_bytes": 1960096,
+    "members": 32,
+    "all_payload_hashes_verified": true,
+    "executable_code_targets_verified": [
+      "test_cutoff.py",
+      "gpu_cutoff_worker.py",
+      "launch.py",
+      "checkpoint.py",
+      "run_cutoff.py",
+      "support/run_study.py",
+      "support/protocol.py",
+      "support/gpu_worker.py"
+    ],
+    "non_executable_targets_omitted_from_archive_but_matching_local_launch_copy": [
+      "REPORT.md"
+    ]
+  },
+  "protected_unchanged": true,
+  "promoted": false,
+  "public_score_claim": false,
+  "model_training": false,
+  "goal_095_achieved": false
+}

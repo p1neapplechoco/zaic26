@@ -1,0 +1,16 @@
+{
+  "lot_stock.py": "2a67c1b99ec2b7361ab95149bd259de283cd92921b3ecde22783fa6ae163c79c",
+  "test_lot_stock.py": "858bb93e8056282fe53fce0b5afa7bd80c183e5b4f23f43b9b74fe463ce9087b",
+  "build_candidate.py": "d48c1bcae4bfa2f33ee95f72a5ac9ad23145827a49e965112032543554f345f9",
+  "test_candidate.py": "e42ab907d430536581143a56f0bd1108f1ba649b5c2805f940daa7c9e77c3c15",
+  "restore_inputs.py": "ccf13104c66440c3a986ba7099a8216ca6df12155b956ec9f3a01c382cb46ab3",
+  "run_arm.py": "a502455cfed8d213243194ac8708e2129d4f8354c5f4618ee0f76588bd8b3f5b",
+  "launch.py": "012b9b3f296cbf49759d3e7e270dacc0782ae75fb29d44e8e3e2eb7dfeacbe85",
+  "stock_arg_contract.py": "ab3dc5234c3bf8a9269e24cb28213b0333b7e407dcf31b06209ae657731f2b2d",
+  "test_stock_arg_contract.py": "53b06acd065503149e1da57d520e92668d3c75d09e846c52b8d2633e32f5ca3f",
+  "gpu_lot_worker.py": "a3ebd29bd7bcfc80b81e3123daa9c323c79c1373cb9491c466bd267e26acaadb",
+  "checkpoint.py": "37672b3df6037d5c0eeb52a7838b29fd26392a5514ef321c2627f4bbf718377d",
+  "support/run_study.py": "2b064282288c8c7598e8c5f1844aeb0ebe1a6fd9bf0d3c7f32c74e7d71c45466",
+  "support/protocol.py": "d770450cc1671e805586bc74bcf23aa1621921777ccd4c44edea2cc7d93501c1",
+  "support/gpu_worker.py": "e5d808da6c08eb1a30d726ff4d9cbc89e11e87c3cf79eec1d4ebd3249536255f"
+}

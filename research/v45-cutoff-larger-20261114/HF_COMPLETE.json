@@ -1,0 +1,21 @@
+{
+  "revision": "001bcdbef583f502f7cad05f8107bed95b3a622b",
+  "path_in_repo": "experiments/v45-cutoff-larger/2026-11-14/pilot20/checkpoints/20-20-1.tar.gz",
+  "archive_sha256": "2c10cdba43153bad836e422b2dd1d13a60b60803f22d3048e88ccda4656afed3",
+  "archive_bytes": 1960096,
+  "members": 32,
+  "all_payload_hashes_verified": true,
+  "executable_code_targets_verified": [
+    "test_cutoff.py",
+    "gpu_cutoff_worker.py",
+    "launch.py",
+    "checkpoint.py",
+    "run_cutoff.py",
+    "support/run_study.py",
+    "support/protocol.py",
+    "support/gpu_worker.py"
+  ],
+  "non_executable_targets_omitted_from_archive_but_matching_local_launch_copy": [
+    "REPORT.md"
+  ]
+}

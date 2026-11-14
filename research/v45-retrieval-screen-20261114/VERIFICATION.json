@@ -1,0 +1,48 @@
+{
+  "broader_upstream_check": {
+    "frozen_environment_modified": false,
+    "full_suite_collection_errors": [
+      "test_plan_ranking_identity_policy.py: missing frozen data/public_test/rulebook.md",
+      "test_plan_rules.py: missing frozen data/train/rulebook.md"
+    ],
+    "prompt_planning_failed": [
+      "test_plan_prompt.py::test_blind_extractor_uses_same_compact_capability_metadata",
+      "test_plan_planning.py::test_stop_after_two_agreeing_samples_preserves_answer",
+      "test_plan_planning.py::test_third_sample_resolves_first_two_disagreement",
+      "test_plan_planning.py::test_larger_sample_budget_does_not_stop_at_two"
+    ],
+    "prompt_planning_failure_reason": "missing frozen data/train/rulebook.md",
+    "prompt_planning_passed": 37,
+    "status": "incomplete_missing_frozen_fixtures"
+  },
+  "files_sha256": {
+    "REPORT.md": "0e809c2d6d55b97ea70450c9a294aabe820da33d8075094a73f9a3393c1b2c47",
+    "reranker.py": "e2c0ba923aa802045338530d2e5c34b5f352bfd36c9f6ac927f3ca949e02dcc5",
+    "screen.py": "abc207c4a8517b385e9430f8cafbc91c8eb11cf20b9c322d14fec9852210de41",
+    "test_reranker.py": "dbec0284d98425a1f62769cd765b09d9be9293e16988657facedf25d7450c78a",
+    "SUMMARY.json": "fb360269bc7ca1d583c6e1e7a379846f34c03ecf069693ea2fed1a924405c45d",
+    ".gitignore": "f95f0c167e56e347c17cecfd7151911f33ebbb9de7734e12db3bbf500369563b"
+  },
+  "focused_test_command": [
+    "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python",
+    "-I",
+    "-c",
+    "import sys; sys.dont_write_bytecode=True; sys.path[:0]=['/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v45']; import pytest; raise SystemExit(pytest.main(['/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-retrieval-screen-20261114/test_reranker.py','-q','-p','no:cacheprovider','-c','/dev/null']))"
+  ],
+  "focused_test_returncode": 0,
+  "focused_test_stderr": "",
+  "focused_test_stdout": "......                                                                   [100%]\n6 passed in 1.17s\n",
+  "source58_unchanged": true,
+  "source_file_count": 58,
+  "source_map_sha256": "1d1735ef9984f9ab8d73b63d92de5f5b3beac41955a786766a3597779efd4559",
+  "archived_files_sha256": {
+    "results.json": "bfbe967d0dbc42110077cf9cdcbd2ee48e7ec8b52757d4ed8ff9498073783c5c"
+  },
+  "full_audit": {
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "revision": "c7fd9f64024109d953473f8bb66a8c64bdd933d0",
+    "path_in_repo": "experiments/v45-lot-stock/2026-11-15/essentials-v1-and-v2-launch/research/v45-retrieval-screen-20261114/results.json",
+    "sha256": "bfbe967d0dbc42110077cf9cdcbd2ee48e7ec8b52757d4ed8ff9498073783c5c",
+    "all_bytes_independently_readback_verified": true
+  }
+}

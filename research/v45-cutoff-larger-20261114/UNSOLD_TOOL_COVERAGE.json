@@ -1,0 +1,30 @@
+{
+  "status": "PASS_EXISTING_TOOL_COVERAGE",
+  "question_id": "q_05aca83bd353",
+  "model_calls": 0,
+  "source_teacher_row_index": 22,
+  "source_teacher_row_sha256": "abe85197384d8d40f4be1e105812f4b6cb85d29f7e4ed0448dfca063d0ba357b",
+  "diagnostic_plan": {
+    "args": {
+      "sold_before": true
+    },
+    "by": "item",
+    "having": {
+      "op": "eq",
+      "value": 0
+    },
+    "measure": "qty",
+    "period": {
+      "kind": "range",
+      "from": "2025-10-20",
+      "to": "2025-10-26"
+    },
+    "pick": {
+      "output": "count"
+    },
+    "type": "number"
+  },
+  "frozen_executor_returns_reference_match": true,
+  "reference_source_sha256": "8fbf6ebd6b69efd47f77903a374f3f8b366663ec244159a50c8a799714d15d4b",
+  "limitation": "Handwritten diagnostic adaptation of an existing TRAIN demonstration; not a fresh planner prediction or an accuracy gain. Never added to retrieval/training."
+}
