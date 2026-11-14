@@ -1,0 +1,1250 @@
+{
+  "limitation": "Exact stored-plan tag agreement is a retrieval proxy, not answer correctness or receiving-task quality.",
+  "methods": {
+    "e5_small_semantic": {
+      "by_operation": {
+        "aggregate": {
+          "count": 162,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.845679012345679,
+              "neighbor_agreement_at2": 0.7685185185185185,
+              "top1_agreement": 0.8024691358024691
+            },
+            "grouping": {
+              "hit_at2": 0.9506172839506173,
+              "neighbor_agreement_at2": 0.9228395061728395,
+              "top1_agreement": 0.9197530864197531
+            },
+            "measure": {
+              "hit_at2": 0.8888888888888888,
+              "neighbor_agreement_at2": 0.8024691358024691,
+              "top1_agreement": 0.845679012345679
+            },
+            "operation": {
+              "hit_at2": 0.9506172839506173,
+              "neighbor_agreement_at2": 0.9135802469135802,
+              "top1_agreement": 0.9197530864197531
+            },
+            "output": {
+              "hit_at2": 0.9444444444444444,
+              "neighbor_agreement_at2": 0.9104938271604939,
+              "top1_agreement": 0.9074074074074074
+            }
+          }
+        },
+        "aggregate+ordered_items": {
+          "count": 6,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.8333333333333334,
+              "neighbor_agreement_at2": 0.5833333333333334,
+              "top1_agreement": 0.6666666666666666
+            },
+            "grouping": {
+              "hit_at2": 0.8333333333333334,
+              "neighbor_agreement_at2": 0.8333333333333334,
+              "top1_agreement": 0.8333333333333334
+            },
+            "measure": {
+              "hit_at2": 0.8333333333333334,
+              "neighbor_agreement_at2": 0.8333333333333334,
+              "top1_agreement": 0.8333333333333334
+            },
+            "operation": {
+              "hit_at2": 0.8333333333333334,
+              "neighbor_agreement_at2": 0.5833333333333334,
+              "top1_agreement": 0.6666666666666666
+            },
+            "output": {
+              "hit_at2": 0.8333333333333334,
+              "neighbor_agreement_at2": 0.5833333333333334,
+              "top1_agreement": 0.6666666666666666
+            }
+          }
+        },
+        "pct_change": {
+          "count": 22,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.9545454545454546,
+              "neighbor_agreement_at2": 0.9090909090909091,
+              "top1_agreement": 0.9090909090909091
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 0.9090909090909091
+            },
+            "operation": {
+              "hit_at2": 0.9545454545454546,
+              "neighbor_agreement_at2": 0.9090909090909091,
+              "top1_agreement": 0.9090909090909091
+            },
+            "output": {
+              "hit_at2": 0.9545454545454546,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 0.9545454545454546
+            }
+          }
+        },
+        "ranking": {
+          "count": 19,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.5263157894736842,
+              "neighbor_agreement_at2": 0.39473684210526316,
+              "top1_agreement": 0.5263157894736842
+            },
+            "grouping": {
+              "hit_at2": 0.8421052631578947,
+              "neighbor_agreement_at2": 0.631578947368421,
+              "top1_agreement": 0.7894736842105263
+            },
+            "measure": {
+              "hit_at2": 0.8421052631578947,
+              "neighbor_agreement_at2": 0.7105263157894737,
+              "top1_agreement": 0.8421052631578947
+            },
+            "operation": {
+              "hit_at2": 0.8947368421052632,
+              "neighbor_agreement_at2": 0.7631578947368421,
+              "top1_agreement": 0.8947368421052632
+            },
+            "output": {
+              "hit_at2": 0.5789473684210527,
+              "neighbor_agreement_at2": 0.42105263157894735,
+              "top1_agreement": 0.5263157894736842
+            }
+          }
+        },
+        "share": {
+          "count": 11,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.6363636363636364,
+              "neighbor_agreement_at2": 0.45454545454545453,
+              "top1_agreement": 0.6363636363636364
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 1
+            },
+            "operation": {
+              "hit_at2": 0.6363636363636364,
+              "neighbor_agreement_at2": 0.45454545454545453,
+              "top1_agreement": 0.6363636363636364
+            },
+            "output": {
+              "hit_at2": 0.9090909090909091,
+              "neighbor_agreement_at2": 0.8636363636363636,
+              "top1_agreement": 0.9090909090909091
+            }
+          }
+        },
+        "threshold": {
+          "count": 14,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.5,
+              "neighbor_agreement_at2": 0.42857142857142855,
+              "top1_agreement": 0.5
+            },
+            "grouping": {
+              "hit_at2": 0.6428571428571429,
+              "neighbor_agreement_at2": 0.5357142857142857,
+              "top1_agreement": 0.6428571428571429
+            },
+            "measure": {
+              "hit_at2": 0.7142857142857143,
+              "neighbor_agreement_at2": 0.6428571428571429,
+              "top1_agreement": 0.6428571428571429
+            },
+            "operation": {
+              "hit_at2": 0.8571428571428571,
+              "neighbor_agreement_at2": 0.6071428571428571,
+              "top1_agreement": 0.7142857142857143
+            },
+            "output": {
+              "hit_at2": 0.8571428571428571,
+              "neighbor_agreement_at2": 0.6071428571428571,
+              "top1_agreement": 0.7142857142857143
+            }
+          }
+        }
+      },
+      "count": 234,
+      "macro_by_operation": {
+        "all_dimensions": {
+          "hit_at2": 0.7160395376769646,
+          "neighbor_agreement_at2": 0.5897994143608178,
+          "top1_agreement": 0.6734843562328943
+        },
+        "grouping": {
+          "hit_at2": 0.8781521705498314,
+          "neighbor_agreement_at2": 0.8205776787648132,
+          "top1_agreement": 0.8642362078034593
+        },
+        "measure": {
+          "hit_at2": 0.8797688666109719,
+          "neighbor_agreement_at2": 0.8163794728122213,
+          "top1_agreement": 0.8455109434641599
+        },
+        "operation": {
+          "hit_at2": 0.8544565679068603,
+          "neighbor_agreement_at2": 0.7051417826271628,
+          "top1_agreement": 0.7901494758219905
+        },
+        "output": {
+          "hit_at2": 0.8462507278296751,
+          "neighbor_agreement_at2": 0.7233674112329083,
+          "top1_agreement": 0.7797186569116393
+        }
+      },
+      "micro": {
+        "all_dimensions": {
+          "hit_at2": 0.7991452991452992,
+          "neighbor_agreement_at2": 0.7115384615384616,
+          "top1_agreement": 0.7606837606837606
+        },
+        "grouping": {
+          "hit_at2": 0.9273504273504274,
+          "neighbor_agreement_at2": 0.8846153846153846,
+          "top1_agreement": 0.9017094017094017
+        },
+        "measure": {
+          "hit_at2": 0.8888888888888888,
+          "neighbor_agreement_at2": 0.8076923076923077,
+          "top1_agreement": 0.8461538461538461
+        },
+        "operation": {
+          "hit_at2": 0.9230769230769231,
+          "neighbor_agreement_at2": 0.8525641025641025,
+          "top1_agreement": 0.8846153846153846
+        },
+        "output": {
+          "hit_at2": 0.905982905982906,
+          "neighbor_agreement_at2": 0.8461538461538461,
+          "top1_agreement": 0.8632478632478633
+        }
+      }
+    },
+    "original_lexical": {
+      "by_operation": {
+        "aggregate": {
+          "count": 162,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.9259259259259259,
+              "neighbor_agreement_at2": 0.8611111111111112,
+              "top1_agreement": 0.8703703703703703
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9876543209876543,
+              "top1_agreement": 0.9938271604938271
+            },
+            "measure": {
+              "hit_at2": 0.9320987654320988,
+              "neighbor_agreement_at2": 0.8765432098765432,
+              "top1_agreement": 0.8888888888888888
+            },
+            "operation": {
+              "hit_at2": 0.9938271604938271,
+              "neighbor_agreement_at2": 0.9753086419753086,
+              "top1_agreement": 0.9753086419753086
+            },
+            "output": {
+              "hit_at2": 0.9814814814814815,
+              "neighbor_agreement_at2": 0.9567901234567902,
+              "top1_agreement": 0.9567901234567902
+            }
+          }
+        },
+        "aggregate+ordered_items": {
+          "count": 6,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.6666666666666666,
+              "neighbor_agreement_at2": 0.4166666666666667,
+              "top1_agreement": 0.5
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9166666666666666,
+              "top1_agreement": 1
+            },
+            "operation": {
+              "hit_at2": 0.6666666666666666,
+              "neighbor_agreement_at2": 0.4166666666666667,
+              "top1_agreement": 0.5
+            },
+            "output": {
+              "hit_at2": 0.6666666666666666,
+              "neighbor_agreement_at2": 0.4166666666666667,
+              "top1_agreement": 0.5
+            }
+          }
+        },
+        "pct_change": {
+          "count": 22,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 1
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "operation": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 1
+            },
+            "output": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 1
+            }
+          }
+        },
+        "ranking": {
+          "count": 19,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.6842105263157895,
+              "neighbor_agreement_at2": 0.47368421052631576,
+              "top1_agreement": 0.631578947368421
+            },
+            "grouping": {
+              "hit_at2": 0.8947368421052632,
+              "neighbor_agreement_at2": 0.8157894736842105,
+              "top1_agreement": 0.8947368421052632
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9736842105263158,
+              "top1_agreement": 1
+            },
+            "operation": {
+              "hit_at2": 0.8421052631578947,
+              "neighbor_agreement_at2": 0.7894736842105263,
+              "top1_agreement": 0.8421052631578947
+            },
+            "output": {
+              "hit_at2": 0.6842105263157895,
+              "neighbor_agreement_at2": 0.47368421052631576,
+              "top1_agreement": 0.631578947368421
+            }
+          }
+        },
+        "share": {
+          "count": 11,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.7727272727272727,
+              "top1_agreement": 0.8181818181818182
+            },
+            "grouping": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 1,
+              "top1_agreement": 1
+            },
+            "measure": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.9545454545454546,
+              "top1_agreement": 1
+            },
+            "operation": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.7727272727272727,
+              "top1_agreement": 0.8181818181818182
+            },
+            "output": {
+              "hit_at2": 1,
+              "neighbor_agreement_at2": 0.8181818181818182,
+              "top1_agreement": 0.8181818181818182
+            }
+          }
+        },
+        "threshold": {
+          "count": 14,
+          "metrics": {
+            "all_dimensions": {
+              "hit_at2": 0.6428571428571429,
+              "neighbor_agreement_at2": 0.4642857142857143,
+              "top1_agreement": 0.42857142857142855
+            },
+            "grouping": {
+              "hit_at2": 0.7142857142857143,
+              "neighbor_agreement_at2": 0.5,
+              "top1_agreement": 0.5
+            },
+            "measure": {
+              "hit_at2": 0.7857142857142857,
+              "neighbor_agreement_at2": 0.6071428571428571,
+              "top1_agreement": 0.5714285714285714
+            },
+            "operation": {
+              "hit_at2": 0.7857142857142857,
+              "neighbor_agreement_at2": 0.6071428571428571,
+              "top1_agreement": 0.6428571428571429
+            },
+            "output": {
+              "hit_at2": 0.7857142857142857,
+              "neighbor_agreement_at2": 0.6071428571428571,
+              "top1_agreement": 0.6428571428571429
+            }
+          }
+        }
+      },
+      "count": 234,
+      "macro_by_operation": {
+        "all_dimensions": {
+          "hit_at2": 0.8199433769609208,
+          "neighbor_agreement_at2": 0.6571700716437558,
+          "top1_agreement": 0.7081170940820064
+        },
+        "grouping": {
+          "hit_at2": 0.9348370927318296,
+          "neighbor_agreement_at2": 0.8839072991119774,
+          "top1_agreement": 0.8980940004331817
+        },
+        "measure": {
+          "hit_at2": 0.9529688418577308,
+          "neighbor_agreement_at2": 0.8880970664596396,
+          "top1_agreement": 0.91005291005291
+        },
+        "operation": {
+          "hit_at2": 0.8813855626721123,
+          "neighbor_agreement_at2": 0.7526440962113476,
+          "top1_agreement": 0.7964088110286941
+        },
+        "output": {
+          "hit_at2": 0.8530121600297039,
+          "neighbor_agreement_at2": 0.7045018550866504,
+          "top1_agreement": 0.758234671977362
+        }
+      },
+      "micro": {
+        "all_dimensions": {
+          "hit_at2": 0.8931623931623932,
+          "neighbor_agreement_at2": 0.7991452991452992,
+          "top1_agreement": 0.8247863247863247
+        },
+        "grouping": {
+          "hit_at2": 0.9743589743589743,
+          "neighbor_agreement_at2": 0.9465811965811965,
+          "top1_agreement": 0.9572649572649573
+        },
+        "measure": {
+          "hit_at2": 0.9401709401709402,
+          "neighbor_agreement_at2": 0.8846153846153846,
+          "top1_agreement": 0.8974358974358975
+        },
+        "operation": {
+          "hit_at2": 0.9615384615384616,
+          "neighbor_agreement_at2": 0.9123931623931624,
+          "top1_agreement": 0.9273504273504274
+        },
+        "output": {
+          "hit_at2": 0.9401709401709402,
+          "neighbor_agreement_at2": 0.8760683760683761,
+          "top1_agreement": 0.8974358974358975
+        }
+      }
+    }
+  },
+  "paired": {
+    "by_operation": {
+      "aggregate": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 4,
+              "losses": 17,
+              "mean_delta": -0.08024691358024691,
+              "ties": 141
+            },
+            "neighbor_agreement_at2": {
+              "gains": 10,
+              "losses": 27,
+              "mean_delta": -0.09259259259259259,
+              "ties": 125
+            },
+            "top1_agreement": {
+              "gains": 8,
+              "losses": 19,
+              "mean_delta": -0.06790123456790123,
+              "ties": 135
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 8,
+              "mean_delta": -0.04938271604938271,
+              "ties": 154
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 16,
+              "mean_delta": -0.06481481481481481,
+              "ties": 144
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 13,
+              "mean_delta": -0.07407407407407407,
+              "ties": 148
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 3,
+              "losses": 10,
+              "mean_delta": -0.043209876543209874,
+              "ties": 149
+            },
+            "neighbor_agreement_at2": {
+              "gains": 7,
+              "losses": 24,
+              "mean_delta": -0.07407407407407407,
+              "ties": 131
+            },
+            "top1_agreement": {
+              "gains": 5,
+              "losses": 12,
+              "mean_delta": -0.043209876543209874,
+              "ties": 145
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 8,
+              "mean_delta": -0.043209876543209874,
+              "ties": 153
+            },
+            "neighbor_agreement_at2": {
+              "gains": 5,
+              "losses": 19,
+              "mean_delta": -0.06172839506172839,
+              "ties": 138
+            },
+            "top1_agreement": {
+              "gains": 4,
+              "losses": 13,
+              "mean_delta": -0.05555555555555555,
+              "ties": 145
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 2,
+              "losses": 8,
+              "mean_delta": -0.037037037037037035,
+              "ties": 152
+            },
+            "neighbor_agreement_at2": {
+              "gains": 7,
+              "losses": 16,
+              "mean_delta": -0.046296296296296294,
+              "ties": 139
+            },
+            "top1_agreement": {
+              "gains": 5,
+              "losses": 13,
+              "mean_delta": -0.04938271604938271,
+              "ties": 144
+            }
+          }
+        },
+        "count": 162
+      },
+      "aggregate+ordered_items": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.16666666666666666,
+              "ties": 5
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.16666666666666666,
+              "ties": 5
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.16666666666666666,
+              "ties": 5
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.16666666666666666,
+              "ties": 5
+            },
+            "neighbor_agreement_at2": {
+              "gains": 1,
+              "losses": 1,
+              "mean_delta": -0.08333333333333333,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.16666666666666666,
+              "ties": 5
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.16666666666666666,
+              "ties": 5
+            }
+          }
+        },
+        "count": 6
+      },
+      "pct_change": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.045454545454545456,
+              "ties": 21
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 3,
+              "mean_delta": -0.045454545454545456,
+              "ties": 17
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.09090909090909091,
+              "ties": 20
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 22
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 22
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 22
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 22
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.045454545454545456,
+              "ties": 20
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.09090909090909091,
+              "ties": 20
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.045454545454545456,
+              "ties": 21
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 3,
+              "mean_delta": -0.045454545454545456,
+              "ties": 17
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.09090909090909091,
+              "ties": 20
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.045454545454545456,
+              "ties": 21
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 1,
+              "mean_delta": 0.0,
+              "ties": 19
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.045454545454545456,
+              "ties": 21
+            }
+          }
+        },
+        "count": 22
+      },
+      "ranking": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 3,
+              "mean_delta": -0.15789473684210525,
+              "ties": 16
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 3,
+              "mean_delta": -0.07894736842105263,
+              "ties": 16
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.10526315789473684,
+              "ties": 17
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 2,
+              "mean_delta": -0.05263157894736842,
+              "ties": 16
+            },
+            "neighbor_agreement_at2": {
+              "gains": 1,
+              "losses": 7,
+              "mean_delta": -0.18421052631578946,
+              "ties": 11
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 3,
+              "mean_delta": -0.10526315789473684,
+              "ties": 15
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 3,
+              "mean_delta": -0.15789473684210525,
+              "ties": 16
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 8,
+              "mean_delta": -0.2631578947368421,
+              "ties": 11
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 3,
+              "mean_delta": -0.15789473684210525,
+              "ties": 16
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.05263157894736842,
+              "ties": 18
+            },
+            "neighbor_agreement_at2": {
+              "gains": 2,
+              "losses": 4,
+              "mean_delta": -0.02631578947368421,
+              "ties": 13
+            },
+            "top1_agreement": {
+              "gains": 1,
+              "losses": 0,
+              "mean_delta": 0.05263157894736842,
+              "ties": 18
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 1,
+              "losses": 3,
+              "mean_delta": -0.10526315789473684,
+              "ties": 15
+            },
+            "neighbor_agreement_at2": {
+              "gains": 1,
+              "losses": 3,
+              "mean_delta": -0.05263157894736842,
+              "ties": 15
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.10526315789473684,
+              "ties": 17
+            }
+          }
+        },
+        "count": 19
+      },
+      "share": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 4,
+              "mean_delta": -0.36363636363636365,
+              "ties": 7
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 7,
+              "mean_delta": -0.3181818181818182,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.18181818181818182,
+              "ties": 9
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 0,
+              "mean_delta": 0.0,
+              "ties": 11
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 4,
+              "mean_delta": -0.36363636363636365,
+              "ties": 7
+            },
+            "neighbor_agreement_at2": {
+              "gains": 0,
+              "losses": 7,
+              "mean_delta": -0.3181818181818182,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 0,
+              "losses": 2,
+              "mean_delta": -0.18181818181818182,
+              "ties": 9
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 0,
+              "losses": 1,
+              "mean_delta": -0.09090909090909091,
+              "ties": 10
+            },
+            "neighbor_agreement_at2": {
+              "gains": 3,
+              "losses": 2,
+              "mean_delta": 0.045454545454545456,
+              "ties": 6
+            },
+            "top1_agreement": {
+              "gains": 2,
+              "losses": 1,
+              "mean_delta": 0.09090909090909091,
+              "ties": 8
+            }
+          }
+        },
+        "count": 11
+      },
+      "threshold": {
+        "changes": {
+          "all_dimensions": {
+            "hit_at2": {
+              "gains": 3,
+              "losses": 5,
+              "mean_delta": -0.14285714285714285,
+              "ties": 6
+            },
+            "neighbor_agreement_at2": {
+              "gains": 4,
+              "losses": 6,
+              "mean_delta": -0.03571428571428571,
+              "ties": 4
+            },
+            "top1_agreement": {
+              "gains": 5,
+              "losses": 4,
+              "mean_delta": 0.07142857142857142,
+              "ties": 5
+            }
+          },
+          "grouping": {
+            "hit_at2": {
+              "gains": 3,
+              "losses": 4,
+              "mean_delta": -0.07142857142857142,
+              "ties": 7
+            },
+            "neighbor_agreement_at2": {
+              "gains": 4,
+              "losses": 5,
+              "mean_delta": 0.03571428571428571,
+              "ties": 5
+            },
+            "top1_agreement": {
+              "gains": 5,
+              "losses": 3,
+              "mean_delta": 0.14285714285714285,
+              "ties": 6
+            }
+          },
+          "measure": {
+            "hit_at2": {
+              "gains": 2,
+              "losses": 3,
+              "mean_delta": -0.07142857142857142,
+              "ties": 9
+            },
+            "neighbor_agreement_at2": {
+              "gains": 4,
+              "losses": 3,
+              "mean_delta": 0.03571428571428571,
+              "ties": 7
+            },
+            "top1_agreement": {
+              "gains": 5,
+              "losses": 4,
+              "mean_delta": 0.07142857142857142,
+              "ties": 5
+            }
+          },
+          "operation": {
+            "hit_at2": {
+              "gains": 3,
+              "losses": 2,
+              "mean_delta": 0.07142857142857142,
+              "ties": 9
+            },
+            "neighbor_agreement_at2": {
+              "gains": 4,
+              "losses": 7,
+              "mean_delta": 0.0,
+              "ties": 3
+            },
+            "top1_agreement": {
+              "gains": 4,
+              "losses": 3,
+              "mean_delta": 0.07142857142857142,
+              "ties": 7
+            }
+          },
+          "output": {
+            "hit_at2": {
+              "gains": 3,
+              "losses": 2,
+              "mean_delta": 0.07142857142857142,
+              "ties": 9
+            },
+            "neighbor_agreement_at2": {
+              "gains": 4,
+              "losses": 7,
+              "mean_delta": 0.0,
+              "ties": 3
+            },
+            "top1_agreement": {
+              "gains": 4,
+              "losses": 3,
+              "mean_delta": 0.07142857142857142,
+              "ties": 7
+            }
+          }
+        },
+        "count": 14
+      }
+    },
+    "count": 234,
+    "macro_by_operation": {
+      "all_dimensions": {
+        "hit_at2": -0.10390383928395625,
+        "neighbor_agreement_at2": -0.06737065728293798,
+        "top1_agreement": -0.03463273784911212
+      },
+      "grouping": {
+        "hit_at2": -0.0566849221819982,
+        "neighbor_agreement_at2": -0.0633296203471642,
+        "top1_agreement": -0.03385779262972245
+      },
+      "measure": {
+        "hit_at2": -0.07319997524675886,
+        "neighbor_agreement_at2": -0.0717175936474182,
+        "top1_agreement": -0.06454196658875021
+      },
+      "operation": {
+        "hit_at2": -0.026928994765252078,
+        "neighbor_agreement_at2": -0.04750231358418493,
+        "top1_agreement": -0.006259335206703631
+      },
+      "output": {
+        "hit_at2": -0.006761432200028693,
+        "neighbor_agreement_at2": 0.0188655561462579,
+        "top1_agreement": 0.02148398493427733
+      }
+    },
+    "micro": {
+      "all_dimensions": {
+        "hit_at2": {
+          "gains": 8,
+          "losses": 30,
+          "mean_delta": -0.09401709401709402,
+          "ties": 196
+        },
+        "neighbor_agreement_at2": {
+          "gains": 18,
+          "losses": 46,
+          "mean_delta": -0.0876068376068376,
+          "ties": 170
+        },
+        "top1_agreement": {
+          "gains": 14,
+          "losses": 29,
+          "mean_delta": -0.0641025641025641,
+          "ties": 191
+        }
+      },
+      "grouping": {
+        "hit_at2": {
+          "gains": 4,
+          "losses": 15,
+          "mean_delta": -0.04700854700854701,
+          "ties": 215
+        },
+        "neighbor_agreement_at2": {
+          "gains": 7,
+          "losses": 29,
+          "mean_delta": -0.06196581196581197,
+          "ties": 198
+        },
+        "top1_agreement": {
+          "gains": 7,
+          "losses": 20,
+          "mean_delta": -0.05555555555555555,
+          "ties": 207
+        }
+      },
+      "measure": {
+        "hit_at2": {
+          "gains": 5,
+          "losses": 17,
+          "mean_delta": -0.05128205128205128,
+          "ties": 212
+        },
+        "neighbor_agreement_at2": {
+          "gains": 12,
+          "losses": 38,
+          "mean_delta": -0.07692307692307693,
+          "ties": 184
+        },
+        "top1_agreement": {
+          "gains": 10,
+          "losses": 22,
+          "mean_delta": -0.05128205128205128,
+          "ties": 202
+        }
+      },
+      "operation": {
+        "hit_at2": {
+          "gains": 6,
+          "losses": 15,
+          "mean_delta": -0.038461538461538464,
+          "ties": 213
+        },
+        "neighbor_agreement_at2": {
+          "gains": 15,
+          "losses": 40,
+          "mean_delta": -0.05982905982905983,
+          "ties": 179
+        },
+        "top1_agreement": {
+          "gains": 10,
+          "losses": 20,
+          "mean_delta": -0.042735042735042736,
+          "ties": 204
+        }
+      },
+      "output": {
+        "hit_at2": {
+          "gains": 7,
+          "losses": 15,
+          "mean_delta": -0.03418803418803419,
+          "ties": 212
+        },
+        "neighbor_agreement_at2": {
+          "gains": 19,
+          "losses": 29,
+          "mean_delta": -0.029914529914529916,
+          "ties": 186
+        },
+        "top1_agreement": {
+          "gains": 12,
+          "losses": 20,
+          "mean_delta": -0.03418803418803419,
+          "ties": 202
+        }
+      }
+    }
+  },
+  "rows": 238,
+  "study": "original R0 leave-business-out retrieval proxy",
+  "supported_queries": 234
+}

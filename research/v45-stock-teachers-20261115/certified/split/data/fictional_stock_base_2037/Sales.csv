@@ -1,0 +1,4 @@
+amount,item_id,item_name,order_id,ordered_at,qty,status_raw,unit
+91,A,Nước lá Nếp Sao,S0,2037-04-05,7,completed,chai
+117,A,Nước lá Nếp Sao,S1,2037-04-25,9,returned,chai
+1300,A,Nước lá Nếp Sao,CANCEL,2037-04-05,100,cancelled,chai

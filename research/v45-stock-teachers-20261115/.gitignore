@@ -1,0 +1,4 @@
+/runs/
+/downloads/
+__pycache__/
+*.log

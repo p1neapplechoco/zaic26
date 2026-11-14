@@ -1,0 +1,45 @@
+{
+  "status": "VERIFIED_NATIVE_SOURCE_ONLY_RESULT",
+  "archive": {
+    "status": "VERIFIED_ALL_ARCHIVE_MEMBERS",
+    "revision": "39d498bc63e4b4a680bbd63455b97d59c132d704",
+    "path_in_repo": "experiments/v45-semantic-retrieval/2026-11-15/r0-proxy-v1/complete.tar.gz",
+    "archive_sha256": "92b726f1b0be45c8f8d1499fd1661e2adabbe8c310ec050c26190efa760533a0",
+    "archive_members_verified": 79
+  },
+  "selected_release_changed": false,
+  "full_public_model_evaluation_started": false,
+  "combined_focused_check": {
+    "passed": 44,
+    "wall_s": 44.37,
+    "includes": "9 teacher builder +13 runner +13 encoder wrapper +9 proxy/asset guard tests",
+    "full_repository_suite_claimed": false
+  },
+  "decision": "NOT_SELECTED_RETRIEVAL_PROXY_REGRESSION",
+  "actual_exit": {
+    "returncode": 0,
+    "wall_s": 15.8400556710003
+  },
+  "source58_unchanged": true,
+  "encoder_assets_verified_before_after": true,
+  "generation_calls": 0,
+  "gradient_updates": 0,
+  "essential_files_sha256": {
+    ".gitignore": "1ca5b6640c3ab470043888cd6b4a41287ab67c2af262376f8fce690f42eebd5d",
+    "ENCODER_ASSETS.json": "1ff78d4a4f6236bae1937cd9a42fa0b3aa526c6686bb95f10c0118166506cf25",
+    "HF_COMPLETE.json": "ad90e4a2697ee061a68148f5b22ba4b777e6410a50bfdfb0969b8335a142a4ff",
+    "MANIFEST.json": "6d63f3e9426ffa44ebad5991d561a7dbe1dd2ba5a56a0c4566ddb88eaf2afad6",
+    "NATIVE_CODE.json": "caa828003fb897d868789c8918f9a6f92289b04d4bcf80a22273e8b49b9f529b",
+    "PROTOCOL.md": "1e87b59fc519378f434c3514c614700db82ef70074f81c184923b6827ea54449",
+    "REPORT.md": "912d03e3948a2591dd49dc90351ec28f9b390c1104808eb8ace531c174ba51bd",
+    "SUMMARY.json": "e38daa84a6d36a0f6d5962abaf7cda8d7c80ff38c4c3b429d194db3c7b033e9a",
+    "download_encoder.py": "b0ed006d13a349ad82cc051e1d3eb2ff88d91019c30ddfdd92ed700848dbef25",
+    "screen.py": "e99c21de8cccfdc8be2a2b8a745b5b4b34466c9f990e1fa7191dc73a943dcaee",
+    "semantic_pool.py": "062b86b1a464406b35878d2563df622f48025f3b31542c73c227d5e50aa835d7",
+    "support/reranker.py": "e2c0ba923aa802045338530d2e5c34b5f352bfd36c9f6ac927f3ca949e02dcc5",
+    "support/screen.py": "abc207c4a8517b385e9430f8cafbc91c8eb11cf20b9c322d14fec9852210de41",
+    "test_screen.py": "232c5da013117a197d890d12999e96d0b921b0bce09e7ba664dd3cde96fd2f69",
+    "test_semantic_pool.py": "c998c8d64329a0a032dafe4ee00b823af401b73433ffecdbe1b5413985cf1977"
+  },
+  "preserved_recorded_runtime_blank_eof": true
+}

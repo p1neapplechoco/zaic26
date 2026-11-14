@@ -1,0 +1,10 @@
+{
+  "screen.py": "e99c21de8cccfdc8be2a2b8a745b5b4b34466c9f990e1fa7191dc73a943dcaee",
+  "semantic_pool.py": "062b86b1a464406b35878d2563df622f48025f3b31542c73c227d5e50aa835d7",
+  "ENCODER_ASSETS.json": "1ff78d4a4f6236bae1937cd9a42fa0b3aa526c6686bb95f10c0118166506cf25",
+  "download_encoder.py": "b0ed006d13a349ad82cc051e1d3eb2ff88d91019c30ddfdd92ed700848dbef25",
+  "test_semantic_pool.py": "c998c8d64329a0a032dafe4ee00b823af401b73433ffecdbe1b5413985cf1977",
+  "test_screen.py": "232c5da013117a197d890d12999e96d0b921b0bce09e7ba664dd3cde96fd2f69",
+  "support/screen.py": "abc207c4a8517b385e9430f8cafbc91c8eb11cf20b9c322d14fec9852210de41",
+  "support/reranker.py": "e2c0ba923aa802045338530d2e5c34b5f352bfd36c9f6ac927f3ca949e02dcc5"
+}

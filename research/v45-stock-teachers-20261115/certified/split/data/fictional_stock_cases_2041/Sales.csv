@@ -1,0 +1,4 @@
+amount,item_id,item_name,order_id,ordered_at,qty,status_raw,unit
+221,A,Nước gạo Trăng Mầm,S0,2041-09-05,17,completed,chai
+182,A,Nước gạo Trăng Mầm,S1,2041-09-24,14,returned,chai
+1300,A,Nước gạo Trăng Mầm,CANCEL,2041-09-05,100,cancelled,chai

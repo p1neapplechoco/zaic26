@@ -1,0 +1,7 @@
+runs/
+outputs/
+/encoder/
+/downloads/
+__pycache__/
+*.AUDIT.json
+**/AUDIT.json

@@ -1,0 +1,4 @@
+lot_id,order_id,qty,returned_at,returned_qty
+L0,S0,22,2047-06-24,3
+L0,S1,17,2047-06-15,4
+L1,S2,10,,0

@@ -1,0 +1,4 @@
+amount,item_id,item_name,order_id,ordered_at,qty,status_raw,unit
+91,A,Trà hạt Sương Cỏ,S0,2043-02-05,7,completed,lon
+39,A,Trà hạt Sương Cỏ,S1,2043-02-25,3,completed,lon
+1300,A,Trà hạt Sương Cỏ,CANCEL,2043-02-05,100,cancelled,lon

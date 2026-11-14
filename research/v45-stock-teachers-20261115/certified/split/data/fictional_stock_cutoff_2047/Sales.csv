@@ -1,0 +1,5 @@
+amount,item_id,item_name,order_id,ordered_at,qty,status_raw,unit
+286,A,Nước quả Mây Đồng,S0,2047-06-05,22,returned,chai
+221,A,Nước quả Mây Đồng,S1,2047-06-10,17,returned,chai
+130,A,Nước quả Mây Đồng,S2,2047-06-27,10,completed,chai
+1300,A,Nước quả Mây Đồng,CANCEL,2047-06-05,100,cancelled,chai

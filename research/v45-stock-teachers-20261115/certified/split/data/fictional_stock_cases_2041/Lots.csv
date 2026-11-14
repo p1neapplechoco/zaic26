@@ -1,0 +1,4 @@
+expiry,import_id,item_id,lot_id,qty
+2099-12-31,R0,A,L0,58
+2099-12-31,R1,A,L1,31
+2099-12-31,RD,B,LD,11
