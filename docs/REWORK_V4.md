@@ -39,7 +39,7 @@ The submitted file and metadata are in `submissions/rework_v4/`. Pinned HF run r
 - Average-import-price and stock unit annotations require recorded units matching the existing native or base result. Mismatches, missing evidence and conflicting conversion factors are execution errors. The average's original mixed-unit guard remains in place.
 - Planner context includes compact capability summaries while full row provenance stays in the semantic cache. Invoice-header reconciliation indexes adjustment totals once rather than rescanning every event for each header.
 
-See [the diagnostic](REWORK_V3_DIAGNOSTIC_2026-11-08.md), [implementation plan](superpowers/plans/2026-11-08-rework-v4.md) and [DSL](../src/plan/dsl.md) for the detailed contracts. Final verification evidence belongs in [the experiment log](EXPERIMENT_LOG.md).
+See [the diagnostic](REWORK_V3_DIAGNOSTIC_2026-11-08.md), [implementation plan](plans/2026-11-08-rework-v4.md) and [DSL](../src/plan/dsl.md) for the detailed contracts. Final verification evidence belongs in [the experiment log](EXPERIMENT_LOG.md).
 
 ## Offline verification
 

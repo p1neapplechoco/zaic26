@@ -1,14 +1,12 @@
 # Structured Plan-to-SQL Pipeline Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Replace the ReAct agent with a fixed pipeline: question → JSON plan (Gemma) → validate → compile to DuckDB SQL → execute → typed answer → 2-of-3 vote → answer or abstain.
 
 **Architecture:** New package `src/plan/`. A semantic layer turns each business's cached DuckDB (from `src/agent/data_layer.py`) into two standard tables, `orders` and `lines`, in `<biz>.sem.duckdb`. The LLM writes only a plan in datamate's DSL v1. Code compiles each plan value to parameterized SQL over those tables. Python does comparison, ranking and rounding. `src/agent/` (ReAct) is left as the baseline.
 
 **Tech Stack:** Python 3, DuckDB 2.0, pandas 3, pytest, vLLM OpenAI-compatible server via `src/agent/llm.py` `LLMClient`. Run everything with the repo venv: `.venv/bin/python`.
 
-**Spec:** [docs/superpowers/specs/2026-11-05-structured-pipeline-design.md](../specs/2026-11-05-structured-pipeline-design.md)
+**Spec:** [docs/specs/2026-11-05-structured-pipeline-design.md](../specs/2026-11-05-structured-pipeline-design.md)
 
 **Reference repo (read, do not import):** `../zaic26-datamate` (branch `c6-pipeline`). Paths below written `dm:` are relative to it.
 

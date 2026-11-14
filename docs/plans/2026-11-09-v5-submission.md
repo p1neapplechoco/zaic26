@@ -1,14 +1,12 @@
 # V5 validated submission execution plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans or superpowers:subagent-driven-development. Steps use checkbox syntax.
-
 **Goal:** Generate a new, validated 1,000-row submission on molab and commit/push the implementation, run protocol, aggregate results and submission file.
 
 **Architecture:** Reuse the existing identity-scoped DEV study, aggregate HOLDOUT evaluation, and public-generation APIs. Freeze one configuration before HOLDOUT; preserve the original submission and all diagnostics. No leaderboard upload.
 
 **Tech Stack:** Python, marimo-pair, DuckDB, pinned Gemma4-12B/vLLM, private HF checkpoints, Git.
 
-**Spec:** The user's latest authorization extends the implementation spec at `docs/superpowers/specs/2026-11-09-v5-behavior-design.md` to new submission generation and Git push. It supersedes that spec's previous no-public-generation scope for this release only.
+**Spec:** The user's latest authorization extends the implementation spec at `docs/specs/2026-11-09-v5-behavior-design.md` to new submission generation and Git push. It supersedes that spec's previous no-public-generation scope for this release only.
 
 ## Global constraints
 

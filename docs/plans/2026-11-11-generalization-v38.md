@@ -1,14 +1,12 @@
 # V38 Generalization Implementation Plan
 
-> **For agentic workers:** Use independent implementation tasks with focused tests; root owns deployment, review, scoring and reporting. Steps use checkbox syntax for tracking.
-
 **Goal:** Measure the frozen pipeline's dependence on examples and deterministic intent checks, its sensitivity to equivalent inputs, and its readiness for planner fine-tuning.
 
 **Architecture:** Separate research companions call the exact frozen V38 pipeline against existing read-only prepared contexts. A frozen input-only study manifest defines paired cases; all inference completes before official labels are parsed. Production modules and weights are unchanged.
 
 **Tech Stack:** Existing Python environment, pytest, DuckDB, marimo code mode and the pinned Gemma vLLM service.
 
-**Spec:** `docs/superpowers/specs/2026-11-11-generalization-v38-design.md`
+**Spec:** `docs/specs/2026-11-11-generalization-v38-design.md`
 
 ## Global constraints
 

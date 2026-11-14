@@ -1,14 +1,12 @@
 # Molab Experiments Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task.
-
 **Goal:** Make the existing Molab experiment workflow reusable from versioned code, with fast DEV comparisons and reliable HF recovery.
 
 **Architecture:** Keep inference APIs unchanged. The notebook calls a shared study runner under `scripts/`; a separate runtime helper owns process locks, immutable HF snapshots and official dataset downloads.
 
 **Tech Stack:** Python standard library, existing pandas/huggingface_hub, marimo.
 
-**Spec:** `docs/superpowers/specs/2026-11-09-molab-experiments-design.md`.
+**Spec:** `docs/specs/2026-11-09-molab-experiments-design.md`.
 
 ## Global Constraints
 

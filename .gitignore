@@ -46,6 +46,10 @@ models/
 *.swo
 /submissions
 
+# Local agent workflow state
+/.superpowers/
+/docs/superpowers/
+
 # Local research runs. Vetted reports and release artifacts are added explicitly.
 /research/latest-v4-diagnostic/
 /research/pipeline-diagnostic/
@@ -56,5 +60,3 @@ models/
 /research/v14-resume-*/
 /research/goal096/candidate-*/
 /DESIGN_AND_VERIFICATION.md
-/docs/superpowers/plans/2026-11-10-accuracy-090.md
-/docs/superpowers/plans/2026-11-11-next-pipeline-integration.md

@@ -65,7 +65,7 @@ datamate uses pandas.
 
 ## Constraints
 
-- Competition rules: see [docs/COMPETITION_OVERVIEW.md](../../COMPETITION_OVERVIEW.md).
+- Competition rules: see [docs/COMPETITION_OVERVIEW.md](../COMPETITION_OVERVIEW.md).
 - **The private test decides the prize**, and it brings business types not seen in train. Public
   PA is a progress check. HOLDOUT (businesses never used for building or tuning) is the stand-in for
   private, and it gates milestones (see Testing).

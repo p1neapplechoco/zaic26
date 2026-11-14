@@ -47,7 +47,7 @@ Results history lives in [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md); competition rul
   see [the completed v4 experiment](EXPERIMENT_LOG.md#rework-v4--completed-gpu-comparison-and-public-pa-066100-2026-11-09).
 - Read [the v3 diagnostic and priorities](REWORK_V3_DIAGNOSTIC_2026-11-08.md),
   [abstention tools and remaining views](REWORK_V3_ABSTENTION_TOOLS.md), and the
-  [v4 implementation plan](superpowers/plans/2026-11-08-rework-v4.md).
+  [v4 implementation plan](plans/2026-11-08-rework-v4.md).
 - Sections describing the free-form agent, encoder, learned gates and LoRA below are historical workflows;
   they do not describe the current structured pipeline.
 
