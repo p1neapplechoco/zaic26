@@ -1,0 +1,48 @@
+{
+  "google_url": "https://drive.google.com/file/d/1MkKh7c5Nl7BW3xWZYfSPsUuULRsPVWK2/view",
+  "md5": "c9e5e2448fbf697e37045c20ce4e3e23",
+  "sha256": "05b55954c6016ae5792c212de0a63f274d6e09a198e234015c6850490578d76f",
+  "bytes": 31916159613,
+  "file": "zac2026-datamate-v45.tar.gz",
+  "image": "zac2026-datamate:v45",
+  "source_commit": "b3fb9822f8be18bf41d7acd7acfe0cc852cc7f06",
+  "image_manifest_sha256": "451ae3eb86b5b48160030dbdc66bf5f76317e32470281ee8303f82f23e0dad17",
+  "image_config_sha256": "49891f164db1d8f3ccfbc9fc2a96de3c4d8cb7931577d4c7599735e6e9aab23c",
+  "drive_md5_verified": true,
+  "drive_public_reader_verified": true,
+  "gpu_smoke": {
+    "status": "PASS_OFFLINE_GPU_FINAL_FILESYSTEM_SMOKE_NO_ACCURACY_CLAIM",
+    "n": 3,
+    "shell_notebook_agreement": 3,
+    "gpu": {
+      "gpu_functional": true,
+      "gpu_count": 1,
+      "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+      "gpu_bytes": 101975851008,
+      "compute_capability": [
+        12,
+        0
+      ],
+      "torch": "2.14.0+cu130",
+      "torch_cuda": "13.0",
+      "vllm": "0.33.0",
+      "interfaces": [
+        "lo"
+      ]
+    },
+    "tensor_parallel_size": 1,
+    "docker_daemon_reload_tested": false,
+    "two_gpu_judge_hardware_tested": false,
+    "accuracy_measured": false
+  },
+  "gpu_validation_receipt_sha256": "b7a4587ad6b2091b70e9605c90df822398d2a007ec3e895a6fdfebaa83131fbd",
+  "created_utc": "2026-11-14T04:44:52Z",
+  "hf_backup": {
+    "status": "uploaded",
+    "repo_id": "pineapplechoco/zaic26-molab-outputs",
+    "revision": "1550dce62066417fb5880b790f2c18d0bb07cb47",
+    "prefix": "docker/v45/2026-11-14/c9e5e2448fbf697e37045c20ce4e3e23",
+    "url": "https://huggingface.co/pineapplechoco/zaic26-molab-outputs/tree/1550dce62066417fb5880b790f2c18d0bb07cb47/docker/v45/2026-11-14/c9e5e2448fbf697e37045c20ce4e3e23",
+    "independent_readback_verified": true
+  }
+}

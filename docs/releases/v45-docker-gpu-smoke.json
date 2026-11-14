@@ -1,0 +1,157 @@
+{
+  "status": "PASS_OFFLINE_GPU_FINAL_FILESYSTEM_SMOKE_NO_ACCURACY_CLAIM",
+  "validation_kind": "FINAL_IMAGE_FILESYSTEM_USER_MOUNT_NET_PID_NAMESPACE_CHROOT",
+  "docker_daemon_used": false,
+  "filesystem_view": "hardlinks to completed immutable BuildKit snapshot; root mounted read-only before private writable mounts",
+  "accuracy_measured": false,
+  "reference_values_opened": false,
+  "hardware_limit": "Single 96GB SM120 GPU, TP1; not judge two-5090 TP2 validation",
+  "phases": {
+    "preflight": {
+      "returncode": 0,
+      "wall_seconds": 6.004291892000765,
+      "log_sha256": "47398273aff9865d79097ec89787b8a888490c5fed2870618f97b74f80472a87",
+      "namespace": {
+        "net_namespace": "net:[120]",
+        "parent_net_namespace": "net:[2]",
+        "net_namespace_changed": true,
+        "interfaces": [
+          "lo"
+        ]
+      },
+      "gpu": {
+        "gpu_functional": true,
+        "gpu_count": 1,
+        "gpu_name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "gpu_bytes": 101975851008,
+        "compute_capability": [
+          12,
+          0
+        ],
+        "torch": "2.14.0+cu130",
+        "torch_cuda": "13.0",
+        "vllm": "0.33.0",
+        "interfaces": [
+          "lo"
+        ]
+      }
+    },
+    "shell": {
+      "returncode": 0,
+      "wall_seconds": 359.1600881480008,
+      "log_sha256": "c9b227d5d64245f3dea60dd62d85dbdcd6fcd88c09abe532cbe96e8a2f4fd297",
+      "namespace": {
+        "net_namespace": "net:[132]",
+        "parent_net_namespace": "net:[2]",
+        "net_namespace_changed": true,
+        "interfaces": [
+          "lo"
+        ]
+      }
+    },
+    "notebook": {
+      "returncode": 0,
+      "wall_seconds": 265.1169242400001,
+      "log_sha256": "5d7050a4ae45fe7c9a4d00935da97c8f5c62762245fdf1300bd99f7527193093",
+      "namespace": {
+        "net_namespace": "net:[144]",
+        "parent_net_namespace": "net:[2]",
+        "net_namespace_changed": true,
+        "interfaces": [
+          "lo"
+        ]
+      }
+    }
+  },
+  "context_pins": {
+    "Dockerfile": "a9a2d3d3324860de3d2c0bdfbc5865200b54f30f7a413f783bbd35d0e4dce57a",
+    "docker/release.json": "d7bb042d8995bf1e364d03355ff67a11b18c4e7e52321d240b3bfbbf4072d77a",
+    "docker/requirements.lock": "04e7114e6a359d19c22dde505f8b6031f7b2fbd25e1ef247d891deeba4bd9a1f",
+    "docker/v45-source.tar.gz": "b1dcbbeea4efbac8db26c44dbda7da31ed00567a495a997f3503d4b7d0cc9c31",
+    "docker/predict.py": "bfe65a57a5be7d6c1c097d55b7474625ea8218eec6fc605b2ea1814052ff9aaa",
+    "predict_notebook.ipynb": "f5a92b0e5cf21510543cac0362263721f540b9d8a2fd718c5973145c753f93af"
+  },
+  "image_integrity": {
+    "source_files": 58,
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "model_files": {
+      "chat_template.jinja": {
+        "bytes": 18683,
+        "sha256": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4"
+      },
+      "config.json": {
+        "bytes": 4423,
+        "sha256": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9"
+      },
+      "generation_config.json": {
+        "bytes": 260,
+        "sha256": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e"
+      },
+      "model.safetensors": {
+        "bytes": 23919549408,
+        "sha256": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d"
+      },
+      "processor_config.json": {
+        "bytes": 1382,
+        "sha256": "6b938e76555b3e9946890770e1abcd442a4718f34041a58e8139dc8ad34545c9"
+      },
+      "tokenizer.json": {
+        "bytes": 32157161,
+        "sha256": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb"
+      },
+      "tokenizer_config.json": {
+        "bytes": 3089,
+        "sha256": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9"
+      }
+    },
+    "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d"
+  },
+  "inputs": {
+    "questions": 3,
+    "businesses": 2,
+    "original_questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+    "selected_line_sha256": [
+      "eadcb3c46a7d874c7084432e1126192327a21aa97bee4d82c884cfe0ef8d8c24",
+      "6c37a333c0cdbf2d9b367e79a92062fc5676e66e7649691938927433902b922d",
+      "7fdd5bef6e278c9f7d29c69f51eaab286707d114a4139205f0a21a2367fe214d"
+    ],
+    "source_files": 97,
+    "source_bytes": 109361117,
+    "subset_questions_sha256": "5f4e0914b3cdaa540f09cc2f027dc7a31675d3248d16635639952ca49c6118ed"
+  },
+  "initial_mount_failure_receipt_sha256": "03ed86591e14959fbf7739451cc491c7d8771ed739aa882ad8cc2ada3165a660",
+  "outputs": {
+    "submission.jsonl": "2db9eea0b9482358a1afc7f5a25344222656c2165ff6089961f7b03c1976c56e",
+    "jupyter_submission.jsonl": "2db9eea0b9482358a1afc7f5a25344222656c2165ff6089961f7b03c1976c56e"
+  },
+  "shell_notebook_exact_outputs_equal": true,
+  "shell_notebook_agreement_count": 3,
+  "model_sampling_parity_is_observed_not_required": true,
+  "fictional_unscored_generation_warmup": {
+    "fictional_unscored_calls": 1,
+    "status": "REPLIED",
+    "reply": {
+      "content": "{\"ready\":5}",
+      "raw_content": "{\"ready\":5}",
+      "reasoning": "",
+      "finish_reason": "stop",
+      "prompt_tokens": 27,
+      "completion_tokens": 6,
+      "latency_s": 1.529,
+      "reasoning_tokens": 0,
+      "request_id": "chatcmpl-89a3bb3b01b02efb"
+    }
+  },
+  "planner_attempts_recorded": {
+    "logs": 4,
+    "jupyter_logs": 4
+  },
+  "validator_correction": {
+    "omitted_type": "unanswerable",
+    "allowed_types_source": "frozen src/agent/answers.py ANSWER_TYPES plus abstain",
+    "previous_receipt_sha256": "401043dcfbcba62ffe06a8ec3e03d9c22fae8ff22591e7707f93b2797e041444",
+    "production_or_grader_changed": false,
+    "reran_inference": false
+  }
+}
