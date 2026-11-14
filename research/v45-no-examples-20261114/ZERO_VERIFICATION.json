@@ -1,0 +1,57 @@
+{
+  "status": "PASS_INDEPENDENT_ZERO_PUBLIC1000",
+  "all": {
+    "n": 1000,
+    "correct": 865,
+    "wrong": 71,
+    "abstain": 64,
+    "PA": 0.794
+  },
+  "run_id": "5eea28f2a1aaaab12d16b3ae51eeede21e8d94bf0c7e0d5002910d30a6b89687",
+  "example_audit": {
+    "samples": 1965,
+    "attempted_samples": 1965,
+    "nonempty_samples": 0,
+    "selected_examples": 0
+  },
+  "telemetry": {
+    "logical_calls": 2293,
+    "finish_reasons": {
+      "stop": 2149,
+      "length": 144
+    },
+    "cutoffs": 144,
+    "call_errors": 0,
+    "history_records": 1000,
+    "historical_infrastructure_records": 0,
+    "wall_s_this_invocation": 4105.728,
+    "runtime_declared": {
+      "MAX_MODEL_LEN": null,
+      "TENSOR_PARALLEL_SIZE": "1",
+      "VLLM_ATTENTION_BACKEND": null,
+      "workers": 32
+    },
+    "server_max_num_seqs_declared": 48,
+    "prompt_tokens_known_subtotal": 28302235,
+    "prompt_tokens_missing_or_invalid": 0,
+    "completion_tokens_known_subtotal": 2554106,
+    "completion_tokens_missing_or_invalid": 0,
+    "reasoning_tokens_known_subtotal": 2427128,
+    "reasoning_tokens_missing_or_invalid": 0
+  },
+  "namespace_group_still_running_control": true,
+  "actual_zero_runner_exit": 0,
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "config_sha256": "16800c1576b0495758cff69d83f94a46d4f7e85792dc0b78c0f6c95e773c4d93",
+  "submission_sha256": "ebe1cacb754374e484ccdefbad82bf7f14643f949b69c42dbd04bf6b69695883",
+  "HF_revision": "f6ddde48d0a3d46a0bf8c331ccb5e70626f9dc54",
+  "HF_path": "experiments/v45-no-examples/2026-11-14/source-25b505b93430/checkpoints/zero-1000-1-0.tar.gz",
+  "archive_sha256": "14c624cab86109e9a1731128facbbd7abef8ab2e482364722580a604874a5808",
+  "local_source": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v45",
+  "matched_control_status": "running",
+  "official_score_measured": false,
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "questions_sha256": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
+  "verified_at_utc": "2026-11-14T07:19:03.533973+00:00",
+  "verification_phase": "zero complete; matched two-example control pending"
+}

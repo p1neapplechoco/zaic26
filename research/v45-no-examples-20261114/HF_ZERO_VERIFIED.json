@@ -1,0 +1,12 @@
+{
+  "revision": "da1f6109dfeda6288c4466beebc74af98d3db7db",
+  "prefix": "experiments/v45-no-examples/2026-11-14/source-25b505b93430",
+  "files": [
+    "zero/independent-verification.json",
+    "reports/REPORT.md",
+    "code/analyze.py",
+    "zero/independently-verified-submission.jsonl"
+  ],
+  "local_PA": 0.794,
+  "control": "running"
+}

@@ -1,0 +1,17 @@
+{
+  "revision": "943eae9fd93bdd3378c410aff2fb0845a57a746f",
+  "prefix": "experiments/v45-no-examples/2026-11-14/source-25b505b93430",
+  "files": [
+    "EXPERIMENT.json",
+    "notes.txt",
+    "config-zero.json",
+    "config-two.json",
+    "source.tar.gz",
+    "experiment.py",
+    "namespace.py",
+    "worker.py",
+    "backup.py",
+    "analyze.py",
+    "test_analyze.py"
+  ]
+}

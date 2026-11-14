@@ -1,0 +1,75 @@
+{
+  "status": "PLANNED",
+  "question_population": "full public1000 /14 businesses",
+  "primary_comparison": "fresh zero retrieved examples versus fresh two-example control",
+  "baseline_source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "production_source_files": 58,
+  "source_bundle_sha256": "25b505b93430851544295b1f2efe90761d92d95b30da165b616167e62968ba79",
+  "arms": {
+    "zero": {
+      "n_samples": 3,
+      "temperature": 0.6,
+      "thinking": true,
+      "max_tokens": 4096,
+      "max_repairs": 2,
+      "n_examples": 0,
+      "early_stop": true,
+      "extended_tools": true,
+      "cutoff_recovery": "legacy",
+      "retrieval": "lexical",
+      "intent_checks": true,
+      "intent_source": "deterministic",
+      "structured_output": true,
+      "source_fact_checks": true,
+      "tool_docs": "compact",
+      "value_hints": false,
+      "allowed_example_businesses": null,
+      "repair_context": false
+    },
+    "control": {
+      "n_samples": 3,
+      "temperature": 0.6,
+      "thinking": true,
+      "max_tokens": 4096,
+      "max_repairs": 2,
+      "n_examples": 2,
+      "early_stop": true,
+      "extended_tools": true,
+      "cutoff_recovery": "legacy",
+      "retrieval": "lexical",
+      "intent_checks": true,
+      "intent_source": "deterministic",
+      "structured_output": true,
+      "source_fact_checks": true,
+      "tool_docs": "compact",
+      "value_hints": false,
+      "allowed_example_businesses": null,
+      "repair_context": false
+    }
+  },
+  "only_config_difference": {
+    "n_examples": [
+      0,
+      2
+    ]
+  },
+  "preparation": "single fresh CACHE8/SEM36 preparation with frozen V45 and llm=None, immutable during both runs",
+  "inference_runner": "byte-exact frozen full_public.py",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "workers": 32,
+  "server_max_num_seqs": 48,
+  "infra_retries": 2,
+  "seeds": "crc32(f'{question_id}|{sample_index}'); server seed0",
+  "order": [
+    "zero",
+    "control"
+  ],
+  "reference_read": "only after all1000 terminal in each arm",
+  "metric": "local PA_vs_reference; no leaderboard attempt",
+  "limits": [
+    "single stochastic run per arm",
+    "generic fixed tool/schema documentation examples remain",
+    "historical0.931 used a different environment",
+    "reported public0.941 artifact is unbound"
+  ]
+}
