@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!docker/
+!docker/**
+docker/__pycache__/
+!start_jupyter.sh
+!predict_notebook.ipynb
+!training_code/
+!training_code/README.md
