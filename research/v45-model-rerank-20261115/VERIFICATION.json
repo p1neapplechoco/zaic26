@@ -1,0 +1,67 @@
+{
+  "status": "PASS_NATIVE_SELECTOR_PROXY",
+  "actual_exit": {
+    "returncode": 0,
+    "pid": 16225,
+    "wall_s": 260.5509016110009
+  },
+  "collection": {
+    "queries_completed": 234,
+    "auxiliary_events": 234,
+    "chat_attempts": 230,
+    "cache_hits": 4,
+    "fallbacks": {}
+  },
+  "fallbacks": {},
+  "usage_totals": {
+    "prompt_tokens": 2559288,
+    "completion_tokens": 3012,
+    "reasoning_tokens": 0
+  },
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "model": {
+    "id": "gemma-43c9d014b231-43c9d014b231",
+    "root": "/marimo/v45-model-rerank-20261115/models/gemma",
+    "parent": null
+  },
+  "local_focused_tests": {
+    "passed": 28,
+    "wall_s": 11.55,
+    "independent_passed": 28,
+    "independent_wall_s": 11.83,
+    "real_model_calls_in_tests": 0
+  },
+  "archive": {
+    "status": "VERIFIED_ALL_ARCHIVE_MEMBERS",
+    "revision": "c673a22debc66bca453e2ddc1300386a99b4eed4",
+    "path_in_repo": "experiments/v45-model-rerank/2026-11-15/r0-v1/checkpoints/234-COMPLETE-1.tar.gz",
+    "archive_sha256": "998c2f6564ad4f839d96fd59b80812d987873fbe1a1f438e49bc1581e4cee665",
+    "archive_members_verified": 98
+  },
+  "answer_accuracy_measured": false,
+  "selected_release_changed": false,
+  "public_0_95_objective_met": false,
+  "essential_files_sha256": {
+    ".gitignore": "ee6291b7ae605716b586317d23fbe087475af5e2de92f4662ffb9280d61a2ad4",
+    "HF_COMPLETE.json": "4085e551623d1d5e5cf8aec73c516f7f37685aeace8c6f481d6e2acec5b0a1f3",
+    "NATIVE_CODE.json": "e758c1f587c57e917d1fc27d4c0004cf8a2966e9b61a0fcefc10c39b2528c34f",
+    "NATIVE_UPLOAD.json": "89537e4e62c3af5c45f54959adf9912a6825ae81525529eeec0684a0b69c5026",
+    "PROTOCOL.md": "3d6e45726bc4b71e07edfb840a73b8d5795e1a56706a7e94999d2df6c38ee6d3",
+    "QUERY_MANIFEST.json": "1990142732db3994d986e0cf91e86a6bc0079032ea096d8aba7fb7da32f83869",
+    "REPORT.md": "eed23e0f3cc6a6bf982c595af82e3367bcd62516b687cf71438f3a350f8966d1",
+    "analysis/MANIFEST.json": "54a28eb7b5ed0cdee8e4feb175e96470df671e67c89a0fe2918841e79ee45308",
+    "analysis/SUMMARY.json": "1384994187cd49a8b0bd4c45acb7145fee67e330600e228be47321bc75f1b5cf",
+    "analyze.py": "f1361c7a6f4e19a7339ece94c3c0b6b31e5f352b176b68e5669f26699fa26adc",
+    "checkpoint.py": "be82df42daff9448c0b27a9edae4e30500a35fd4f5106b8e3f24dd79880c78b4",
+    "launcher.py": "e1f01274643143ecc1207a72e4226d206adad3267ad7ae81e20e236687ad7c7d",
+    "rerank_pool.py": "69ca4fbd1fc6a2cd38e2e39cafa3c9a202bbfb6f7f9bedf7dff5d9e15a845d48",
+    "support/gpu_worker.py": "e5d808da6c08eb1a30d726ff4d9cbc89e11e87c3cf79eec1d4ebd3249536255f",
+    "support/reranker.py": "e2c0ba923aa802045338530d2e5c34b5f352bfd36c9f6ac927f3ca949e02dcc5",
+    "support/retrieval_screen.py": "abc207c4a8517b385e9430f8cafbc91c8eb11cf20b9c322d14fec9852210de41",
+    "support/run_study.py": "2b064282288c8c7598e8c5f1844aeb0ebe1a6fd9bf0d3c7f32c74e7d71c45466",
+    "test_native.py": "0f85131152ccc31eaaf3917486f468631aa95877f64b2c84ae1b9ccdb1e31e70",
+    "test_rerank_pool.py": "108ec17fff6d81c94d94704d2ef9f35660e7d210bbb8fe45ea60578090a60e6c",
+    "worker.py": "9a310c85013f15930ca071e973920075f610d414cfc20e02e1d892a87c4c7682"
+  }
+}

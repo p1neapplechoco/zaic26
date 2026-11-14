@@ -28,7 +28,7 @@
   ],
   "post_native_change_reason": "One terminal-checkpoint regression test added; native runtime files remain byte-identical.",
   "essential_files_sha256": {
-    ".gitattributes": "9f6e20294286fcde11c98516bd53dc70d14e876cd88502dca0c17c15cc326a12",
+    ".gitattributes": "eecb66b4ced95a6c1d2d7b9284d7d7e221c8ba73aaecd807f80e4f71becde8fd",
     ".gitignore": "eb74dad837302bfbaf94d7c5c422be0d185b035a98858074f15f6c7f9a2f01ca",
     "HF_COMPLETE.json": "da27a52b613fc4630b17ff8746e10460dda47e56db760da257ed5f8e9ab332f0",
     "NATIVE_CODE.json": "9549a6f5b80baef49cafeb0783d9fb27c4d725c269a8b1457ec6b9149bc71d8a",

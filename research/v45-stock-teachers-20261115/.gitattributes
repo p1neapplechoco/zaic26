@@ -1,2 +1,2 @@
 # Certification hashes bind the original bytes, including CSV line endings.
-certified/** -text
+certified/** -text whitespace=cr-at-eol

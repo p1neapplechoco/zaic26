@@ -1,0 +1,25 @@
+{
+  "status": "VERIFIED_ALL_ESSENTIAL_FILES",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "revision": "bf8453d332d8d9233102cc3d95378219871a473b",
+  "prefix": "experiments/v45-retrieval-diagnostics/2026-11-15/essentials",
+  "files_sha256": {
+    "research/v45-semantic-retrieval-20261115/.gitignore": "1ca5b6640c3ab470043888cd6b4a41287ab67c2af262376f8fce690f42eebd5d",
+    "research/v45-semantic-retrieval-20261115/ENCODER_ASSETS.json": "1ff78d4a4f6236bae1937cd9a42fa0b3aa526c6686bb95f10c0118166506cf25",
+    "research/v45-semantic-retrieval-20261115/HF_COMPLETE.json": "ad90e4a2697ee061a68148f5b22ba4b777e6410a50bfdfb0969b8335a142a4ff",
+    "research/v45-semantic-retrieval-20261115/MANIFEST.json": "6d63f3e9426ffa44ebad5991d561a7dbe1dd2ba5a56a0c4566ddb88eaf2afad6",
+    "research/v45-semantic-retrieval-20261115/NATIVE_CODE.json": "caa828003fb897d868789c8918f9a6f92289b04d4bcf80a22273e8b49b9f529b",
+    "research/v45-semantic-retrieval-20261115/PROTOCOL.md": "1e87b59fc519378f434c3514c614700db82ef70074f81c184923b6827ea54449",
+    "research/v45-semantic-retrieval-20261115/REPORT.md": "912d03e3948a2591dd49dc90351ec28f9b390c1104808eb8ace531c174ba51bd",
+    "research/v45-semantic-retrieval-20261115/SUMMARY.json": "e38daa84a6d36a0f6d5962abaf7cda8d7c80ff38c4c3b429d194db3c7b033e9a",
+    "research/v45-semantic-retrieval-20261115/VERIFICATION.json": "521534e7cb2d2a8e645ab1e77f15ff10d16b84d186bbc96aefc7b62c4b110f81",
+    "research/v45-semantic-retrieval-20261115/download_encoder.py": "b0ed006d13a349ad82cc051e1d3eb2ff88d91019c30ddfdd92ed700848dbef25",
+    "research/v45-semantic-retrieval-20261115/screen.py": "e99c21de8cccfdc8be2a2b8a745b5b4b34466c9f990e1fa7191dc73a943dcaee",
+    "research/v45-semantic-retrieval-20261115/semantic_pool.py": "062b86b1a464406b35878d2563df622f48025f3b31542c73c227d5e50aa835d7",
+    "research/v45-semantic-retrieval-20261115/support/reranker.py": "e2c0ba923aa802045338530d2e5c34b5f352bfd36c9f6ac927f3ca949e02dcc5",
+    "research/v45-semantic-retrieval-20261115/support/screen.py": "abc207c4a8517b385e9430f8cafbc91c8eb11cf20b9c322d14fec9852210de41",
+    "research/v45-semantic-retrieval-20261115/test_screen.py": "232c5da013117a197d890d12999e96d0b921b0bce09e7ba664dd3cde96fd2f69",
+    "research/v45-semantic-retrieval-20261115/test_semantic_pool.py": "c998c8d64329a0a032dafe4ee00b823af401b73433ffecdbe1b5413985cf1977"
+  },
+  "files_verified": 16
+}
