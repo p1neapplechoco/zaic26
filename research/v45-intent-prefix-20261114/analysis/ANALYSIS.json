@@ -1,0 +1,351 @@
+{
+  "status": "PASS_OFFLINE_MATCHED_ANALYSIS",
+  "scores": {
+    "base": {
+      "scope": "all",
+      "reference_n": 24,
+      "evaluated_n": 24,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 24,
+        "correct": 22,
+        "wrong": 2,
+        "abstain": 0,
+        "PA": 0.833333
+      },
+      "by_business": {
+        "fictional_groups_2054": {
+          "n": 8,
+          "correct": 6,
+          "wrong": 2,
+          "abstain": 0,
+          "PA": 0.5
+        },
+        "fictional_period_2056": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "fictional_ranking_2055": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 14,
+          "correct": 12,
+          "wrong": 2,
+          "abstain": 0,
+          "PA": 0.714286
+        },
+        "percent": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "string": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        }
+      }
+    },
+    "declaration": {
+      "scope": "all",
+      "reference_n": 24,
+      "evaluated_n": 24,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 24,
+        "correct": 22,
+        "wrong": 1,
+        "abstain": 1,
+        "PA": 0.875
+      },
+      "by_business": {
+        "fictional_groups_2054": {
+          "n": 8,
+          "correct": 6,
+          "wrong": 1,
+          "abstain": 1,
+          "PA": 0.625
+        },
+        "fictional_period_2056": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "fictional_ranking_2055": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 14,
+          "correct": 12,
+          "wrong": 1,
+          "abstain": 1,
+          "PA": 0.785714
+        },
+        "percent": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "string": {
+          "n": 4,
+          "correct": 4,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        }
+      }
+    }
+  },
+  "telemetry": {
+    "base": {
+      "logical_calls": 49,
+      "cutoffs": 0,
+      "protocol_error_calls": 0,
+      "noncutoff_protocol_error_calls": 0,
+      "prompt_tokens": 490330,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 42855,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 40206,
+      "reasoning_tokens_missing": 0
+    },
+    "declaration": {
+      "logical_calls": 52,
+      "cutoffs": 1,
+      "protocol_error_calls": 1,
+      "noncutoff_protocol_error_calls": 0,
+      "prompt_tokens": 528524,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 74280,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 65900,
+      "reasoning_tokens_missing": 0
+    }
+  },
+  "transitions_base_to_declaration": {
+    "C->C": 22,
+    "W->A": 1,
+    "W->W": 1
+  },
+  "PA_delta": 0.041667,
+  "by_family": {
+    "groups": {
+      "base": {
+        "n": 8,
+        "correct": 6,
+        "wrong": 2,
+        "abstain": 0,
+        "PA": 0.5
+      },
+      "declaration": {
+        "n": 8,
+        "correct": 6,
+        "wrong": 1,
+        "abstain": 1,
+        "PA": 0.625
+      }
+    },
+    "ranking": {
+      "base": {
+        "n": 8,
+        "correct": 8,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "declaration": {
+        "n": 8,
+        "correct": 8,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      }
+    },
+    "period": {
+      "base": {
+        "n": 8,
+        "correct": 8,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "declaration": {
+        "n": 8,
+        "correct": 8,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      }
+    }
+  },
+  "declaration_precision": {
+    "scope": "first model call per question; exact curated slot conventions, not arbitrary semantic equivalence",
+    "questions_with_calls": 24,
+    "fields": {
+      "measure": {
+        "n": 24,
+        "correct": 23,
+        "unknown_or_inapplicable": 1
+      },
+      "output": {
+        "n": 24,
+        "correct": 23,
+        "unknown_or_inapplicable": 1
+      },
+      "grain": {
+        "n": 24,
+        "correct": 18,
+        "unknown_or_inapplicable": 1
+      },
+      "grouping": {
+        "n": 24,
+        "correct": 23,
+        "unknown_or_inapplicable": 11
+      },
+      "target_period": {
+        "n": 24,
+        "correct": 23,
+        "unknown_or_inapplicable": 1
+      },
+      "comparison_period": {
+        "n": 24,
+        "correct": 23,
+        "unknown_or_inapplicable": 19
+      }
+    },
+    "all_six_match": 18
+  },
+  "protected_unchanged": true,
+  "files_sha256": {
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/study.json": "11306e51c1ecee8e2f732c44ad5ca672e20d91284482ce99f1c718b7c173ee3a",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/questions.jsonl": "d7401274bd32d83588b28b9925955f4b2cc7026a23212ff0afe2322a22d89894",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/worker-exit.json": "c8c2c3058985494042e3864d487c9d93724ab74bb77f15cb0572e2812d7156df",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/references.jsonl": "3d694c450ef02b825e300a4ac31adfed2dee0228cbd70a3d05dae0bd4cb32f72",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/annotations.jsonl": "85f3f5a2980e1ba23236e51af6f2e36dc541467b4174fa39931ff946cb1f4dd4",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/analyze_study.py": "999c22ae855abc9b79bc2b3282f1c98687fd174f23c11e101748292f1558c432",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/base/records.jsonl": "1af3bd16340d06e33a719d65f3b565d6cc60e2461d7846c337a655b713b27644",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/base/submission.jsonl": "283ca8f7b01fab8ad1d46102ba0b59446735de70266a85027e70217943fa5b48",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/base/calls.jsonl": "866cbf75872784743d817d3ac2c10ab581655e54a4a84401a3b31dc46a5122af",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/declaration/records.jsonl": "1e028ecbdec2293d652b9dcf3cc2f3fa2fbbcca183d90474c2fccce41bae724e",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/declaration/submission.jsonl": "3d56e58eaf9d34e0567f97b323ee5977133f60dfac2464c53e77b35f6f05e5f4",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/runs/pilot/declaration/calls.jsonl": "51cfde022ecb4cde60aee09a959a8cdc0a880547fd7206aefd9893f1716d53f9",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/research/v45-goal/candidate-config.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/scripts/score_public.py": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/protocol.py": "d770450cc1671e805586bc74bcf23aa1621921777ccd4c44edea2cc7d93501c1",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/__init__.py": "0ddfc7ff964c35c4ce545a608f85aa9239f3873aafb95483f6b5a61a641292af",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/__init__.py": "e9db619d3f91533be43f2aa7e47db8c4e234a12900a83b9fe32ee7d555499e97",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/answers.py": "1044c018b2c36dd779a7ce861c0d41ea4960f37745d7550277c0a6052e852017",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/canonical.py": "d2325cc554619b5bad758bcf268149cc9397bd7743ead4b6241db99f9f33e557",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/data_layer.py": "7324f14505877c6d245c9ce3391983f49410b896a19b2a686dd678996a2b36f3",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/grounding.py": "d2bf1497049b1b8f30c33bd98a36fbbb7ecca6e0e3d8af2cf360d523ad2c5d22",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/llm.py": "232a64fe7fc59887b3af880260a7eeb08de0279a9d62922fb2937f8ffc0ee13a",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/loop.py": "8fba0494cd267bbbb0e37a0d3eea04335c3ce5f20096df113d2ed68418a3cc98",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/metadata.py": "f9c4f9b7b233069f508edd9d36fba7dfc717757510a17a326ac8759b933b1343",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/question_encoder.py": "d8d93993beb2139dee0209770e0b6203d2f46c3c43fa2c75e2fc4305e8ba464e",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/runner.py": "699c82bae8bccb269b2e0ef2403c988ff0b5f54a3762ab9b8caf883608932822",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/sandbox.py": "e5f715458d152df60f7169d7bceb5d0013aa391717b659b5ea0951d52f0e8643",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/sft.py": "61c9120e64806dc438fbab28bf56d8e98eb075e24904bc9aaa60d417b06e5b3d",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/agent/source_names.py": "cb39f05f4f92b25a845c74c1b2401c5dec632f63666fe7279ccab5404d53bbf6",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/evaluator.py": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/legacy/__init__.py": "e0dbce614678a3831e724987434f9f072f10fcab9417b1edfcd5f1d3a9cef49f",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/legacy/baseline.py": "2814b3726ba997ba24f1efced1febe72098138468062a8fa91709997a11b8dfc",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/legacy/data_loader.py": "ae3c33a1905ef2cc83cd09c60ea9d8e64417e02ee6619cb2fceb887d8768d548",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/normalizer/__init__.py": "e0dfa9eb19d3a04c42be4da324cbcb822bc9849083312b019ad3236aaacda37c",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/normalizer/encoder_normalizer.py": "98baaefd80b94b20f8cd9d504b44e03935fcd0f5fb3a59a9e3ad260c6fbde034",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/normalizer/fuzzy_normalizer.py": "0819321b2eb65eaedaf8eec28fdd6743a65dc5bcd0ecb1aeffe294056016a1de",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/normalizer/vn_text.py": "463320a68e15de49493ffde78a62354355ee2eb57591264883133262adb54af2",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/compiler.py": "b9693d65f0f02ef9d36300b7442ef703069fcd426db87b48c9f12785f18f74f9",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/compiler_relations.py": "262ef40801409dfe870e80848c378ece3994f3b9e330531c4c13f63870d55798",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/compound_items.py": "679b5af3234c7c92355d4ef6ab4a78431afa429d873dadc8b2ad1b14864174bf",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/delivery_quantity.py": "635f87187ea214ca86050316747679d945280e7475e33fd3017e88cc4f6b5d08",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/dsl.md": "6356b9d902e3bdf3ff9773e1c9eaa282065888a7a853416bdcec2562e9538f28",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/engine.py": "fbd8bc1b26a9b1f66a7320e2aebedb5e4f41ffb32a1b54748005c4d8979f3ee3",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/eval.py": "ba2f4d2fc459a052eb490b5e020cbc7c47594470c97db16a235d7de07ffc1602",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/examples.jsonl": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/examples.py": "8dc53d8793a54a0bd07168b157588ebaba5a014259c4a9ee0e3d075159466641",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/experiments.py": "4c393a36e60aadfca8facf7963e64040fbd880bf0926aea615a09ec13a7b6740",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/intent.py": "f84c39b1ab1a5d1a425fecc76962abdab4c8ae3376914af646a05790900aac62",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/json_schema.py": "a2bc6a575992e2e53506d756774d01b8c99ffa4c3c74747eceb8a9458b25e2ea",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/launch.py": "05631154dfdf583064f504d5340e700db9a95c26f2330f0c57a962ca2fce1c9a",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/model_identity.py": "7fab08b160a73ce4c06e83c81ecabc50ac8c0022a243c8de2228b366cd912443",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/names.py": "82376101390579bb917c9794c1fd5e7346aea2107ebcc81f0b96c7be31d25abc",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/order_terms.py": "4f8c68dde73f9e74ad6ed8c08dd54189ecdcf08704b589782999110505b7c8ae",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/periods.py": "069d94dc372a47c9309b79c7855e136c490bcd8f479aa86efcfbe21f93783b3f",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/pipeline.py": "f7f9c3191be598d9920094b21f201422dabb56140926886eba550abbe2e436af",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/prompt.py": "2da2e1c8a494285bd79658627d55012d4f69776ec49341f89126eb2a8b09b91b",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/readme.py": "abf0cfab4687c5611fdd663eb75ebb16034240bcee81aadf8db7118dd2eb25ea",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/roles.py": "07226d3449bef730129e5e50195e8df24a7f62ceb86bf9d6669238bc495572d0",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/rule_hashes.json": "bb452c9dc3a22d2b76649a43e88217045db6bf19716c381715df2bfcb95f0d25",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/rules.py": "b3db6cc3ef19b32a795a3e63c1fcc404d95a8b5199c1c1c46948abde63a35c68",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/run_identity.py": "2c48b72bb535dbbdd79cc4e5f753c9e3e121fd52ab1d51f1b56cc9e5b4a90076",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/schema.py": "8f6c1b188052d78c4282aafbbca75125e8122a92a7ef93314a2e1ddc96c2d977",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/scope.py": "20ecdbe364b1d6a91cd0c00a50bd16a00c41159d142e228513fc86fd1e355703",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/semantic.py": "fa18b2398614e5ce5347858431932cf1a684ad7b1564af589a72054920e42eb4",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/semantic_relations.py": "ab959a5dec2980e6e6cf538761733971e2d5bdf92f522a76d6e9a0bbf98f927f",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/source_facts.py": "06d9ae24c55667113a4848b61f76c3527af035f992b0636e0da10ef5800a6d83",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/splits.json": "db157a057b8c9438058cf22a7db83096116bebc87fc3db9f7997fa841e6fb110",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/staff_identity.py": "9cb12d162ad29324769495db0ee0d988b9bd5c3de64b77782e8a5c3cc09ecc90",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/submit.py": "3b21e2f8737cb04004065a5fd9dcea63c8ce0f0e8c47ac8f166afd3178813a77",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/tool_contracts.py": "f6b278ce9d64fe697d71c31c3c720d310909d17a12c7bf763a8168ce2c4f8b4e",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/unit_graph.py": "e1567f6e409b6503e7963177a644ee62b5a9711583f8fbee91a3989d1767297c",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/source/src/plan/vote.py": "f8afce27edc6dffab3548abe01aa5e2b63e5ea84e6cae62745e44c4eec30ddb4",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/calendar.csv": "2413985d365e7b9cb828d1d91c4334b8462877144427a931183a5ea1a2140334",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_groups_2054/Products.csv": "9977bceeb8edeb4e15054e3203b2760e178d45944a72f805f0e26769740177a1",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_groups_2054/README.md": "c512139443584bab8d56103d099aa4096973e3dff733dc53aa0a4eed2440ecb6",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_groups_2054/Sales.csv": "f296274b46aaa4aa9a68e4c190cbfe68b54c671521b791044ea48cee89188bec",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_period_2056/Products.csv": "4b30e266c9135f9690c35813ef24ec3d1fd0aa84458297da43f830dc1037b926",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_period_2056/README.md": "a24b95997eab3db9817988d1bb7a9c7f36568b4b673fe2c351b314867a74d34b",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_period_2056/Sales.csv": "1397577a550c61850b6a898107e623a8a3093e8456c4b1d18a65e61e98520edb",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_ranking_2055/Products.csv": "14b2a5281b40e67351980ac0eb050e8e2568262412faa9573b6ffd62220d218c",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_ranking_2055/README.md": "bb70f91cc98e702d892c3b660c1e38901319bc2622aa5191b255f2501190fa13",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/data/fictional_ranking_2055/Sales.csv": "203876c49c77f060b8f9d9470b5a6f3e655e741c40a30dc4ac064107ad943a9d",
+    "/home/pineapple/Desktop/projects/zaic26/outputs/worktrees/v45-intent-prefix/research/v45-intent-prefix-20261114/runs/native-pilot-v1/cohort/split/rulebook.md": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10"
+  },
+  "limits": [
+    "Synthetic pilot across three fictional businesses; not public PA or unseen-business generalization.",
+    "One stochastic paired run; declaration schema and prompt both change, so this measures the complete protocol.",
+    "Prefix serialization does not prove cognitive order while model thinking is enabled.",
+    "Declarations are same-model hypotheses; no independent intent certificate or production rule is added."
+  ]
+}

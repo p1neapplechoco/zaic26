@@ -1,0 +1,98 @@
+{
+  "status": "PASS_NATIVE_SYNTHETIC_PILOT24",
+  "verified_at_utc": "2026-11-14T10:18:58.605227+00:00",
+  "scores": {
+    "base": {
+      "n": 24,
+      "correct": 22,
+      "wrong": 2,
+      "abstain": 0,
+      "PA": 0.833333
+    },
+    "declaration": {
+      "n": 24,
+      "correct": 22,
+      "wrong": 1,
+      "abstain": 1,
+      "PA": 0.875
+    }
+  },
+  "transitions": {
+    "C->C": 22,
+    "W->A": 1,
+    "W->W": 1
+  },
+  "actual_worker_exit": {
+    "returncode": 0,
+    "pid": 19343,
+    "wall_s": 782.0725804620001
+  },
+  "model_launch": {
+    "pid": 802,
+    "start_ticks": "152371",
+    "argv": [
+      "/marimo/v45-intent-prefix-20261114/env/bin/python",
+      "-m",
+      "vllm.entrypoints.cli.main",
+      "serve",
+      "/marimo/v45-intent-prefix-20261114/models/gemma",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+      "--served-model-name",
+      "gemma-43c9d014b231-43c9d014b231",
+      "--dtype",
+      "bfloat16",
+      "--tensor-parallel-size",
+      "1",
+      "--max-model-len",
+      "32768",
+      "--max-num-seqs",
+      "48",
+      "--reasoning-parser",
+      "gemma4",
+      "--enable-prefix-caching",
+      "--seed",
+      "0"
+    ],
+    "expected_model_root": "/marimo/v45-intent-prefix-20261114/models/gemma",
+    "served": {
+      "id": "gemma-43c9d014b231-43c9d014b231",
+      "root": "/marimo/v45-intent-prefix-20261114/models/gemma",
+      "parent": null
+    },
+    "load_seconds": 190.84443669300003,
+    "assets_ready_sha256": "e5613fef4b9f3661acb4a7a3adf5fe95af9d2abbc3577f8a0581ee2611bb24d6",
+    "release_sha256": "d7bb042d8995bf1e364d03355ff67a11b18c4e7e52321d240b3bfbbf4072d77a",
+    "model_owner_sha256": "bfe65a57a5be7d6c1c097d55b7474625ea8218eec6fc605b2ea1814052ff9aaa",
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d"
+  },
+  "gpu_info": {
+    "name": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+    "memory_bytes": 101975851008,
+    "versions": {
+      "torch": "2.14.0",
+      "vllm": "0.33.0",
+      "transformers": "5.20.2",
+      "duckdb": "1.5.4"
+    },
+    "network_interfaces": [
+      "lo"
+    ]
+  },
+  "archive_readback": {
+    "revision": "3ae0fa3e2b682baacfff1c6d3f746526a9dde983",
+    "path_in_repo": "experiments/v45-intent-prefix/2026-11-14/pilot01/checkpoint-complete.tar.gz",
+    "archive_sha256": "b658a0f17c3a9d84bbea10061aa3fc681974c6f99edbe3305dc00db1c2048dd1",
+    "archive_bytes": 2932811,
+    "members": 126,
+    "all_payload_hashes_verified": true,
+    "all_prepared_hashes_verified": true
+  },
+  "analysis_sha256": "4a316a9b2099149f3e8075b97c40f35c2d3323b3fe675182f13ea1e01ecf6467",
+  "production_changes": false,
+  "model_training": false,
+  "public_score_claim": false,
+  "goal_095_achieved": false
+}

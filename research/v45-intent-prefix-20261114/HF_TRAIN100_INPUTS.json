@@ -1,0 +1,8 @@
+{
+  "revision": "48b0b6974a357eb0ceb9bd7b7512cffb71d7322a",
+  "path_in_repo": "experiments/v45-intent-prefix/2026-11-14/train100-v1/inputs.tar.gz",
+  "archive_sha256": "bee6c2b1f9f1925ef102054ad415ea9a2cff67e47851451bc86d064269443f5f",
+  "archive_bytes": 51245026,
+  "members": 75,
+  "reference_content_copied": false
+}

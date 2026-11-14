@@ -1,0 +1,9 @@
+{
+  "path": "/home/pineapple/Desktop/projects/zaic26/data/train/answers.jsonl",
+  "sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "bytes": 244269,
+  "reference_content_decoded": false,
+  "selected_count": 100,
+  "selection_manifest_sha256": "7dc5ad42af6941434eb32e735d847c79b45dcdb16a287510aceb9adef2e80250",
+  "scoring_gate": "both100-question arms terminal, complete input/audit verification and actual worker exit zero"
+}

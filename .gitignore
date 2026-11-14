@@ -49,6 +49,7 @@ models/
 # Local agent workflow state
 /.superpowers/
 /docs/superpowers/
+/local/v45-intent-prefix/
 
 # Local research runs. Vetted reports and release artifacts are added explicitly.
 /research/latest-v4-diagnostic/

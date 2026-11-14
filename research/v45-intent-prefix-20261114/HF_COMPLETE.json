@@ -1,0 +1,9 @@
+{
+  "revision": "3ae0fa3e2b682baacfff1c6d3f746526a9dde983",
+  "path_in_repo": "experiments/v45-intent-prefix/2026-11-14/pilot01/checkpoint-complete.tar.gz",
+  "archive_sha256": "b658a0f17c3a9d84bbea10061aa3fc681974c6f99edbe3305dc00db1c2048dd1",
+  "archive_bytes": 2932811,
+  "members": 126,
+  "all_payload_hashes_verified": true,
+  "all_prepared_hashes_verified": true
+}

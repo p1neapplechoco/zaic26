@@ -1,0 +1,10 @@
+{
+  "command": "/home/pineapple/Desktop/projects/zaic26/.venv/bin/python -m pytest -q research/v45-intent-prefix-20261114",
+  "exit_code": 0,
+  "passed": 112,
+  "warnings": 36,
+  "warning_kind": "existing multiprocessing fork DeprecationWarning",
+  "wall_seconds": 80.22,
+  "scope": "experiment tests; production source unchanged",
+  "model_accuracy_evidence": false
+}

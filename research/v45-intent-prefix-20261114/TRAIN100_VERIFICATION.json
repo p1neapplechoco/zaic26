@@ -1,0 +1,142 @@
+{
+  "status": "PASS_NATIVE_MATCHED_TRAIN100_NO_GAIN",
+  "verified_at_utc": "2026-11-14T11:11:57.818522+00:00",
+  "scope": "historically observed TRAIN holdout; not untouched test",
+  "scores": {
+    "base": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    },
+    "augmented": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    }
+  },
+  "transitions": {
+    "A->A": 3,
+    "C->C": 95,
+    "W->W": 2
+  },
+  "retrieval_new_rows": {
+    "base": {
+      "row_retrievals": 0,
+      "samples": 0,
+      "questions": 0
+    },
+    "augmented": {
+      "row_retrievals": 12,
+      "samples": 12,
+      "questions": 6
+    }
+  },
+  "telemetry": {
+    "base": {
+      "logical_calls": 215,
+      "cutoffs": 4,
+      "prompt_tokens": 2176561,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 134990,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 124501,
+      "reasoning_tokens_missing": 0
+    },
+    "augmented": {
+      "logical_calls": 212,
+      "cutoffs": 5,
+      "prompt_tokens": 2144200,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 122973,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 112771,
+      "reasoning_tokens_missing": 0
+    }
+  },
+  "submissions_byte_identical": true,
+  "actual_worker_exit": {
+    "returncode": 0,
+    "pid": 26783,
+    "wall_s": 1539.0516199869999
+  },
+  "model_launch": {
+    "pid": 23,
+    "start_ticks": "470583",
+    "argv": [
+      "/marimo/v45-corpus-train100-v1/env/bin/python",
+      "-m",
+      "vllm.entrypoints.cli.main",
+      "serve",
+      "/marimo/v45-corpus-train100-v1/models/gemma",
+      "--host",
+      "127.0.0.1",
+      "--port",
+      "8000",
+      "--served-model-name",
+      "gemma-43c9d014b231-43c9d014b231",
+      "--dtype",
+      "bfloat16",
+      "--tensor-parallel-size",
+      "1",
+      "--max-model-len",
+      "32768",
+      "--max-num-seqs",
+      "48",
+      "--reasoning-parser",
+      "gemma4",
+      "--enable-prefix-caching",
+      "--seed",
+      "0"
+    ],
+    "expected_model_root": "/marimo/v45-corpus-train100-v1/models/gemma",
+    "served": {
+      "id": "gemma-43c9d014b231-43c9d014b231",
+      "root": "/marimo/v45-corpus-train100-v1/models/gemma",
+      "parent": null
+    },
+    "load_seconds": 168.57510278900008,
+    "assets_ready_sha256": "e5613fef4b9f3661acb4a7a3adf5fe95af9d2abbc3577f8a0581ee2611bb24d6",
+    "release_sha256": "d7bb042d8995bf1e364d03355ff67a11b18c4e7e52321d240b3bfbbf4072d77a",
+    "model_owner_sha256": "bfe65a57a5be7d6c1c097d55b7474625ea8218eec6fc605b2ea1814052ff9aaa",
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d"
+  },
+  "runtime_reuse": {
+    "original_runtime": "/marimo/v45-intent-prefix-20261114",
+    "assets_ready_sha256": "e5613fef4b9f3661acb4a7a3adf5fe95af9d2abbc3577f8a0581ee2611bb24d6",
+    "runtime_ready_sha256": "20e59bbf32062534a832615f1762cf878d6d5996063e1d083f99c5dbdfba6623",
+    "all_input_hashes_verified": true,
+    "reference_content_copied": false
+  },
+  "archive_readback": {
+    "revision": "d4ac0396d4b12407e0adf959612fa239af1359c2",
+    "path_in_repo": "experiments/v45-intent-prefix/2026-11-14/train100-v1/checkpoints/100-100-1.tar.gz",
+    "archive_sha256": "5bd461d1f584516d4eba85061c87f635d8ae9f06bf63d907484d0b38422db3a6",
+    "archive_bytes": 69181644,
+    "members": 63,
+    "all_payload_hashes_verified": true,
+    "all_prepared_hashes_verified": true,
+    "reference_original_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "selected_reference_n": 100
+  },
+  "reference_gate": {
+    "path": "/home/pineapple/Desktop/projects/zaic26/data/train/answers.jsonl",
+    "sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+    "bytes": 244269,
+    "reference_content_decoded": false,
+    "selected_count": 100,
+    "selection_manifest_sha256": "7dc5ad42af6941434eb32e735d847c79b45dcdb16a287510aceb9adef2e80250",
+    "scoring_gate": "both100-question arms terminal, complete input/audit verification and actual worker exit zero"
+  },
+  "selected_reference_sha256": "8fbf6ebd6b69efd47f77903a374f3f8b366663ec244159a50c8a799714d15d4b",
+  "analysis_sha256": "13c4f60c1df8a9e3ec2707b246ad884dc1ff1a8001cf39e1793ddbe215dfdd39",
+  "protected_unchanged": true,
+  "production_changes": false,
+  "model_training": false,
+  "promoted": false,
+  "public_score_claim": false,
+  "goal_095_achieved": false
+}

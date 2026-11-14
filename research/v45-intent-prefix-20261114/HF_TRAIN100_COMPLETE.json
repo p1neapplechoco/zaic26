@@ -1,0 +1,11 @@
+{
+  "revision": "d4ac0396d4b12407e0adf959612fa239af1359c2",
+  "path_in_repo": "experiments/v45-intent-prefix/2026-11-14/train100-v1/checkpoints/100-100-1.tar.gz",
+  "archive_sha256": "5bd461d1f584516d4eba85061c87f635d8ae9f06bf63d907484d0b38422db3a6",
+  "archive_bytes": 69181644,
+  "members": 63,
+  "all_payload_hashes_verified": true,
+  "all_prepared_hashes_verified": true,
+  "reference_original_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "selected_reference_n": 100
+}
