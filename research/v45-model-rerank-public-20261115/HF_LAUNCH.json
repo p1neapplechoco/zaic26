@@ -1,0 +1,29 @@
+{
+  "status": "VERIFIED_ALL_LAUNCH_ESSENTIALS",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "revision": "11d026c5085827011b05ffbc0167b8d3c56c540c",
+  "prefix": "experiments/v45-model-rerank-public/2026-11-15/public1000-v1/launch-essentials",
+  "files_sha256": {
+    ".gitignore": "c6c6b77698462f0d9bfa9da82bbc8a6fb355a31ec9f7a6cff4c077e86271c637",
+    "NATIVE_CODE.json": "55765df5f68e78c3413f7d9558662eb8250b5a24708e2ba84a9883d6424b568a",
+    "NATIVE_PREFLIGHT.json": "47b16adad0c6c1ea93c32ff664116e3384dbd7fd77d56d61143a94fd2cd5aae8",
+    "PROTOCOL.md": "8543ef9ce884aa10cb486638075a094871e3f0c280df29047a1da502fac05fc9",
+    "README.md": "77915667d717ec37d67b60f387a0b50e7994a3d6eeefff39f9ad17660cb960a6",
+    "VERIFICATION.json": "7a5d119e6cabb93e5331e55047325fd29a54e1400f2e714a13c94eef1f3d7d14",
+    "analyze.py": "364b9c5f7ced894bcf6efd68a4c2a89d616c10a974847a2fbc5c80cdaa65ccba",
+    "checkpoint.py": "da006e93953564791a4f93d213a0c1148a0d515a0ae58023f1d4b0a7c9eead54",
+    "launcher.py": "e1f01274643143ecc1207a72e4226d206adad3267ad7ae81e20e236687ad7c7d",
+    "rerank_pool.py": "69ca4fbd1fc6a2cd38e2e39cafa3c9a202bbfb6f7f9bedf7dff5d9e15a845d48",
+    "run_arm.py": "63819d7694165d9d5f6ead75ae8473b17199eeb521bd3f9bbad59604c071ae98",
+    "support/gpu_worker.py": "e5d808da6c08eb1a30d726ff4d9cbc89e11e87c3cf79eec1d4ebd3249536255f",
+    "support/paired_analysis.py": "1e0b6207b5f6a0dee702c352a6476a2d0a48f79b34668c18392d36c60b34a56d",
+    "support/protocol.py": "d770450cc1671e805586bc74bcf23aa1621921777ccd4c44edea2cc7d93501c1",
+    "support/rerank_pool.py": "69ca4fbd1fc6a2cd38e2e39cafa3c9a202bbfb6f7f9bedf7dff5d9e15a845d48",
+    "support/run_study.py": "2b064282288c8c7598e8c5f1844aeb0ebe1a6fd9bf0d3c7f32c74e7d71c45466",
+    "test_analyze.py": "12382a52942cd08e8e5295a005c5187ac7874ffd0e592a62b6a0d1d9419ea3b5",
+    "test_runtime.py": "0f3c1334ae0868bd4985e7233037555492ec7c29ab4307feab118c13a6770adf",
+    "worker.py": "ccc51f454450ed9a1bfee7b258a4a21be21aa83133ceda78c325a1df4fc5916c"
+  },
+  "files_verified": 19,
+  "results_complete": false
+}
