@@ -1,0 +1,314 @@
+{
+  "status": "PASS_POST_EXIT_PAIRED_ANSWER_ANALYSIS",
+  "question_count": 20,
+  "scores": {
+    "baseline": {
+      "scope": "all",
+      "reference_n": 20,
+      "evaluated_n": 20,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 20,
+        "correct": 19,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.95
+      },
+      "by_business": {
+        "biz_121": {
+          "n": 10,
+          "correct": 10,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "biz_122": {
+          "n": 10,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.9
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "percent": {
+          "n": 9,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "unanswerable": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.0
+        }
+      }
+    },
+    "teachers": {
+      "scope": "all",
+      "reference_n": 20,
+      "evaluated_n": 20,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 20,
+        "correct": 19,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.95
+      },
+      "by_business": {
+        "biz_121": {
+          "n": 10,
+          "correct": 10,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "biz_122": {
+          "n": 10,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.9
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "percent": {
+          "n": 9,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "unanswerable": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.0
+        }
+      }
+    }
+  },
+  "PA_delta": 0.0,
+  "transitions": {
+    "C->C": 19,
+    "A->A": 1
+  },
+  "tokens": {
+    "baseline": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 234449,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 262,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 45,
+        "cutoffs": 1,
+        "prompt_tokens": 473932,
+        "completion_tokens": 38116,
+        "reasoning_tokens": 35960
+      }
+    },
+    "teachers": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 239189,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 259,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 44,
+        "cutoffs": 0,
+        "prompt_tokens": 463170,
+        "completion_tokens": 30150,
+        "reasoning_tokens": 27879
+      }
+    }
+  },
+  "preselection": {
+    "added_teacher_exposure_ids": [
+      "q_3aae102f4eb2"
+    ],
+    "added_stock_big_exposure_ids": [
+      "q_3aae102f4eb2"
+    ],
+    "tokens": {
+      "model_calls": 20,
+      "cache_hits": 0,
+      "fallbacks": {},
+      "cutoffs": 0,
+      "prompt_tokens": 239189,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 260,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 0,
+      "reasoning_tokens_missing": 0
+    },
+    "planner_http_calls": 0
+  },
+  "limits": [
+    "Historically observed source-defined TRAIN20 diagnostic; not public accuracy or unseen-business validation.",
+    "Preselection cost is separate; a correct sample does not establish a final consensus answer."
+  ],
+  "exposure": {
+    "baseline": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 234449,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 262,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 45,
+        "cutoffs": 1,
+        "prompt_tokens": 473932,
+        "completion_tokens": 38116,
+        "reasoning_tokens": 35960
+      },
+      "new_teacher_ids": [],
+      "new_stock_big_teacher_ids": [],
+      "attempted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "accepted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "final_stock_ids": [
+        "q_3aae102f4eb2"
+      ]
+    },
+    "teachers": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 239189,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 259,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 44,
+        "cutoffs": 0,
+        "prompt_tokens": 463170,
+        "completion_tokens": 30150,
+        "reasoning_tokens": 27879
+      },
+      "new_teacher_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "new_stock_big_teacher_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "attempted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "accepted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "final_stock_ids": [
+        "q_3aae102f4eb2"
+      ]
+    }
+  },
+  "stock_sample_correctness": {
+    "baseline": [
+      {
+        "id": "q_3aae102f4eb2",
+        "sample_index": 0,
+        "lot_fallback": true,
+        "score": 1,
+        "final_score": 1
+      },
+      {
+        "id": "q_3aae102f4eb2",
+        "sample_index": 1,
+        "lot_fallback": true,
+        "score": 1,
+        "final_score": 1
+      }
+    ],
+    "teachers": [
+      {
+        "id": "q_3aae102f4eb2",
+        "sample_index": 0,
+        "lot_fallback": true,
+        "score": 1,
+        "final_score": 1
+      },
+      {
+        "id": "q_3aae102f4eb2",
+        "sample_index": 1,
+        "lot_fallback": true,
+        "score": 1,
+        "final_score": 1
+      }
+    ]
+  },
+  "samples_without_quorum": {
+    "baseline": {
+      "correct_sample_but_final_abstain_ids": [],
+      "correct_stock_sample_but_final_abstain_ids": []
+    },
+    "teachers": {
+      "correct_sample_but_final_abstain_ids": [],
+      "correct_stock_sample_but_final_abstain_ids": []
+    }
+  }
+}

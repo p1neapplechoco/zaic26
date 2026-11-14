@@ -1,0 +1,30 @@
+{
+  "status": "NATIVE_FULL_PUBLIC_EVALUATION_STARTED",
+  "source58_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "example_pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "focused_tests": {
+    "passed": 41,
+    "root_wall_s": 12.68,
+    "real_model_calls_in_tests": 0
+  },
+  "independent_runtime_and_analyzer_review": "approved",
+  "native_preflight": {
+    "returncode": 0,
+    "question_count": 1000,
+    "business_count": 14,
+    "raw_files": 97,
+    "prepared_files": 56,
+    "model_calls": 0
+  },
+  "code_files_pinned": 16,
+  "selected_release_changed": false,
+  "references_decoded": false,
+  "public_score_available": false,
+  "essential_files_sha256": {
+    "NATIVE_CODE.json": "55765df5f68e78c3413f7d9558662eb8250b5a24708e2ba84a9883d6424b568a",
+    "NATIVE_PREFLIGHT.json": "47b16adad0c6c1ea93c32ff664116e3384dbd7fd77d56d61143a94fd2cd5aae8",
+    "PROTOCOL.md": "8543ef9ce884aa10cb486638075a094871e3f0c280df29047a1da502fac05fc9",
+    "README.md": "77915667d717ec37d67b60f387a0b50e7994a3d6eeefff39f9ad17660cb960a6"
+  }
+}

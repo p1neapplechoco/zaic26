@@ -1,0 +1,37 @@
+{
+  "status": "PASS_NATIVE_TRAIN20_PAIRED",
+  "actual_exit": {
+    "returncode": 0,
+    "pid": 27307,
+    "wall_s": 675.6105207029977
+  },
+  "archive": {
+    "revision": "08e27690bf12beb1da688560d79dcb7a1a7c4bc4",
+    "path_in_repo": "experiments/v45-rerank-stock-pilot/2026-11-15/train20-v1/checkpoints/020-020-COMPLETE-1.tar.gz",
+    "archive_sha256": "6e381a96407fafb90afa719c13fbca8467be97074d74bc2b9c3363a6af64b399",
+    "archive_members_verified": 164
+  },
+  "source59_sha256": "50a8df66ea5931ca21f6709aed5a0c6f82461fe78495bba451a67884b16a21fe",
+  "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "reference100_sha256": "8fbf6ebd6b69efd47f77903a374f3f8b366663ec244159a50c8a799714d15d4b",
+  "focused_tests": {
+    "preselection_and_runtime_passed": 18,
+    "analyzer_passed": 28,
+    "final_checkpoint_inventory_regression_passed": 1,
+    "real_model_calls_in_tests": 0
+  },
+  "independent_runtime_and_analyzer_review": "approved",
+  "source_tool_exercised": true,
+  "new_vector_teacher_exercised": true,
+  "new_teacher_accuracy_delta": 0.0,
+  "selected_release_changed": false,
+  "public_0_95_goal_met": false,
+  "essentials_sha256": {
+    "SUMMARY.json": "d74eff6625f03fc333aad8edf73ae4256a8d1be0b5266f8097440d69731a269f",
+    "HF_COMPLETE.json": "31684254bcb414921a5b183a5be506a73f7ed3c68ee43204f9275ec3dbc56085",
+    "analysis/ANALYSIS.json": "4936cb7de96c65278122af612bd5383588802a63e84d871ac764e88b89816a42",
+    "analysis/MANIFEST.json": "67554dd47862d94d82a97ec71926d24ab8f11fed9e1e9c9d3d8ee19aeba09366",
+    "NATIVE_CODE.json": "bf4013df27dfc00e28444444a993e71bd054212bbf0bf11f356bc9d488951c18",
+    "PROTOCOL.md": "5b051ecf2fe22d26df7d22172b5259bedb17e590bc8c87e90a9306257954bd5b"
+  }
+}

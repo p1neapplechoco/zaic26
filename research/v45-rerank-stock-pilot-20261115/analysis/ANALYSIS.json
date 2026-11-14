@@ -1,0 +1,1640 @@
+{
+  "scores": {
+    "baseline": {
+      "scope": "all",
+      "reference_n": 20,
+      "evaluated_n": 20,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 20,
+        "correct": 19,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.95
+      },
+      "by_business": {
+        "biz_121": {
+          "n": 10,
+          "correct": 10,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "biz_122": {
+          "n": 10,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.9
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "percent": {
+          "n": 9,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "unanswerable": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.0
+        }
+      }
+    },
+    "teachers": {
+      "scope": "all",
+      "reference_n": 20,
+      "evaluated_n": 20,
+      "missing_outside_scope_ignored": 0,
+      "missing_predictions_scored_as_abstain": 0,
+      "all": {
+        "n": 20,
+        "correct": 19,
+        "wrong": 0,
+        "abstain": 1,
+        "PA": 0.95
+      },
+      "by_business": {
+        "biz_121": {
+          "n": 10,
+          "correct": 10,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "biz_122": {
+          "n": 10,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.9
+        }
+      },
+      "by_type": {
+        "list": {
+          "n": 2,
+          "correct": 2,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "number": {
+          "n": 8,
+          "correct": 8,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "percent": {
+          "n": 9,
+          "correct": 9,
+          "wrong": 0,
+          "abstain": 0,
+          "PA": 1.0
+        },
+        "unanswerable": {
+          "n": 1,
+          "correct": 0,
+          "wrong": 0,
+          "abstain": 1,
+          "PA": 0.0
+        }
+      }
+    }
+  },
+  "details": {
+    "baseline": {
+      "q_06ea706b571c": {
+        "id": "q_06ea706b571c",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_06ea706b571c",
+          "type": "percent",
+          "answer": 0.91
+        }
+      },
+      "q_10c18d8f615f": {
+        "id": "q_10c18d8f615f",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_10c18d8f615f",
+          "type": "percent",
+          "answer": 8.87
+        }
+      },
+      "q_1a26a64abb5c": {
+        "id": "q_1a26a64abb5c",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_1a26a64abb5c",
+          "type": "percent",
+          "answer": 8.2
+        }
+      },
+      "q_1dbea6881dab": {
+        "id": "q_1dbea6881dab",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_1dbea6881dab",
+          "type": "number",
+          "answer": 260240000
+        }
+      },
+      "q_26328d66cbe6": {
+        "id": "q_26328d66cbe6",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_26328d66cbe6",
+          "type": "percent",
+          "answer": 25.51
+        }
+      },
+      "q_28850fd1adbd": {
+        "id": "q_28850fd1adbd",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_28850fd1adbd",
+          "type": "percent",
+          "answer": -50
+        }
+      },
+      "q_2fa62ba62f3c": {
+        "id": "q_2fa62ba62f3c",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_2fa62ba62f3c",
+          "type": "percent",
+          "answer": 1.13
+        }
+      },
+      "q_3aae102f4eb2": {
+        "id": "q_3aae102f4eb2",
+        "business_id": "biz_122",
+        "reference_type": "list",
+        "prediction_type": "list",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_3aae102f4eb2",
+          "type": "list",
+          "answer": [
+            4,
+            15
+          ]
+        }
+      },
+      "q_46a6577343f1": {
+        "id": "q_46a6577343f1",
+        "business_id": "biz_121",
+        "reference_type": "list",
+        "prediction_type": "list",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_46a6577343f1",
+          "type": "list",
+          "answer": [
+            250892100,
+            259652600,
+            259231600
+          ]
+        }
+      },
+      "q_4ba19937fdda": {
+        "id": "q_4ba19937fdda",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_4ba19937fdda",
+          "type": "percent",
+          "answer": 33.33
+        }
+      },
+      "q_6501ddf05b36": {
+        "id": "q_6501ddf05b36",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_6501ddf05b36",
+          "type": "number",
+          "answer": 79
+        }
+      },
+      "q_8a434f1ff0e2": {
+        "id": "q_8a434f1ff0e2",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_8a434f1ff0e2",
+          "type": "number",
+          "answer": 121726
+        }
+      },
+      "q_981e73d98b8d": {
+        "id": "q_981e73d98b8d",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_981e73d98b8d",
+          "type": "number",
+          "answer": 1368469100
+        }
+      },
+      "q_9c65a0887f5b": {
+        "id": "q_9c65a0887f5b",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_9c65a0887f5b",
+          "type": "number",
+          "answer": 42233800
+        }
+      },
+      "q_a2dca8d2acc3": {
+        "id": "q_a2dca8d2acc3",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_a2dca8d2acc3",
+          "type": "number",
+          "answer": 1103
+        }
+      },
+      "q_a8441d838909": {
+        "id": "q_a8441d838909",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_a8441d838909",
+          "type": "percent",
+          "answer": 50.63
+        }
+      },
+      "q_cd7bfdbf4d08": {
+        "id": "q_cd7bfdbf4d08",
+        "business_id": "biz_122",
+        "reference_type": "unanswerable",
+        "prediction_type": "abstain",
+        "score": 0,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_cd7bfdbf4d08",
+          "type": "abstain"
+        }
+      },
+      "q_ce1712865b8c": {
+        "id": "q_ce1712865b8c",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_ce1712865b8c",
+          "type": "number",
+          "answer": 41465700
+        }
+      },
+      "q_e2b37def329b": {
+        "id": "q_e2b37def329b",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_e2b37def329b",
+          "type": "percent",
+          "answer": -0.4
+        }
+      },
+      "q_e4e13d921216": {
+        "id": "q_e4e13d921216",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_e4e13d921216",
+          "type": "number",
+          "answer": 2057400
+        }
+      }
+    },
+    "teachers": {
+      "q_06ea706b571c": {
+        "id": "q_06ea706b571c",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_06ea706b571c",
+          "type": "percent",
+          "answer": 0.91
+        }
+      },
+      "q_10c18d8f615f": {
+        "id": "q_10c18d8f615f",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_10c18d8f615f",
+          "type": "percent",
+          "answer": 8.87
+        }
+      },
+      "q_1a26a64abb5c": {
+        "id": "q_1a26a64abb5c",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_1a26a64abb5c",
+          "type": "percent",
+          "answer": 8.2
+        }
+      },
+      "q_1dbea6881dab": {
+        "id": "q_1dbea6881dab",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_1dbea6881dab",
+          "type": "number",
+          "answer": 260240000
+        }
+      },
+      "q_26328d66cbe6": {
+        "id": "q_26328d66cbe6",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_26328d66cbe6",
+          "type": "percent",
+          "answer": 25.51
+        }
+      },
+      "q_28850fd1adbd": {
+        "id": "q_28850fd1adbd",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_28850fd1adbd",
+          "type": "percent",
+          "answer": -50
+        }
+      },
+      "q_2fa62ba62f3c": {
+        "id": "q_2fa62ba62f3c",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_2fa62ba62f3c",
+          "type": "percent",
+          "answer": 1.13
+        }
+      },
+      "q_3aae102f4eb2": {
+        "id": "q_3aae102f4eb2",
+        "business_id": "biz_122",
+        "reference_type": "list",
+        "prediction_type": "list",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_3aae102f4eb2",
+          "type": "list",
+          "answer": [
+            4,
+            15
+          ]
+        }
+      },
+      "q_46a6577343f1": {
+        "id": "q_46a6577343f1",
+        "business_id": "biz_121",
+        "reference_type": "list",
+        "prediction_type": "list",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_46a6577343f1",
+          "type": "list",
+          "answer": [
+            250892100,
+            259652600,
+            259231600
+          ]
+        }
+      },
+      "q_4ba19937fdda": {
+        "id": "q_4ba19937fdda",
+        "business_id": "biz_122",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_4ba19937fdda",
+          "type": "percent",
+          "answer": 33.33
+        }
+      },
+      "q_6501ddf05b36": {
+        "id": "q_6501ddf05b36",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_6501ddf05b36",
+          "type": "number",
+          "answer": 79
+        }
+      },
+      "q_8a434f1ff0e2": {
+        "id": "q_8a434f1ff0e2",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_8a434f1ff0e2",
+          "type": "number",
+          "answer": 121726
+        }
+      },
+      "q_981e73d98b8d": {
+        "id": "q_981e73d98b8d",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_981e73d98b8d",
+          "type": "number",
+          "answer": 1368469100
+        }
+      },
+      "q_9c65a0887f5b": {
+        "id": "q_9c65a0887f5b",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_9c65a0887f5b",
+          "type": "number",
+          "answer": 42233800
+        }
+      },
+      "q_a2dca8d2acc3": {
+        "id": "q_a2dca8d2acc3",
+        "business_id": "biz_121",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_a2dca8d2acc3",
+          "type": "number",
+          "answer": 1103
+        }
+      },
+      "q_a8441d838909": {
+        "id": "q_a8441d838909",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_a8441d838909",
+          "type": "percent",
+          "answer": 50.63
+        }
+      },
+      "q_cd7bfdbf4d08": {
+        "id": "q_cd7bfdbf4d08",
+        "business_id": "biz_122",
+        "reference_type": "unanswerable",
+        "prediction_type": "abstain",
+        "score": 0,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_cd7bfdbf4d08",
+          "type": "abstain"
+        }
+      },
+      "q_ce1712865b8c": {
+        "id": "q_ce1712865b8c",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_ce1712865b8c",
+          "type": "number",
+          "answer": 41465700
+        }
+      },
+      "q_e2b37def329b": {
+        "id": "q_e2b37def329b",
+        "business_id": "biz_121",
+        "reference_type": "percent",
+        "prediction_type": "percent",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_e2b37def329b",
+          "type": "percent",
+          "answer": -0.4
+        }
+      },
+      "q_e4e13d921216": {
+        "id": "q_e4e13d921216",
+        "business_id": "biz_122",
+        "reference_type": "number",
+        "prediction_type": "number",
+        "score": 1,
+        "missing_prediction": false,
+        "prediction": {
+          "id": "q_e4e13d921216",
+          "type": "number",
+          "answer": 2057400
+        }
+      }
+    }
+  },
+  "samples": {
+    "baseline": {
+      "samples": [
+        {
+          "id": "q_2fa62ba62f3c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_2fa62ba62f3c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e4e13d921216",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e4e13d921216",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_46a6577343f1",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_46a6577343f1",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_981e73d98b8d",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_981e73d98b8d",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_10c18d8f615f",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_10c18d8f615f",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_06ea706b571c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_06ea706b571c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e2b37def329b",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e2b37def329b",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a8441d838909",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a8441d838909",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a2dca8d2acc3",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a2dca8d2acc3",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_cd7bfdbf4d08",
+          "sample_index": 0,
+          "status": "unsupported",
+          "score": 0,
+          "stock_plan": false,
+          "final_score": 0
+        },
+        {
+          "id": "q_cd7bfdbf4d08",
+          "sample_index": 1,
+          "status": "unsupported",
+          "score": 0,
+          "stock_plan": false,
+          "final_score": 0
+        },
+        {
+          "id": "q_1a26a64abb5c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1a26a64abb5c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_8a434f1ff0e2",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_8a434f1ff0e2",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1dbea6881dab",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1dbea6881dab",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_4ba19937fdda",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_4ba19937fdda",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_26328d66cbe6",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_26328d66cbe6",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_9c65a0887f5b",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_9c65a0887f5b",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_ce1712865b8c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_ce1712865b8c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_28850fd1adbd",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_28850fd1adbd",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_6501ddf05b36",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_6501ddf05b36",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": true,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": true,
+          "final_score": 1
+        }
+      ],
+      "correct_sample_but_final_abstain_ids": [],
+      "correct_stock_sample_but_final_abstain_ids": []
+    },
+    "teachers": {
+      "samples": [
+        {
+          "id": "q_981e73d98b8d",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_981e73d98b8d",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_2fa62ba62f3c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_2fa62ba62f3c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e4e13d921216",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e4e13d921216",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_46a6577343f1",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_46a6577343f1",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_10c18d8f615f",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_10c18d8f615f",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_06ea706b571c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_06ea706b571c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e2b37def329b",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_e2b37def329b",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a8441d838909",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a8441d838909",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a2dca8d2acc3",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_a2dca8d2acc3",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_cd7bfdbf4d08",
+          "sample_index": 0,
+          "status": "unsupported",
+          "score": 0,
+          "stock_plan": false,
+          "final_score": 0
+        },
+        {
+          "id": "q_cd7bfdbf4d08",
+          "sample_index": 1,
+          "status": "unsupported",
+          "score": 0,
+          "stock_plan": false,
+          "final_score": 0
+        },
+        {
+          "id": "q_1a26a64abb5c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1a26a64abb5c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_8a434f1ff0e2",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_8a434f1ff0e2",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1dbea6881dab",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_1dbea6881dab",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_4ba19937fdda",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_4ba19937fdda",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": true,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": true,
+          "final_score": 1
+        },
+        {
+          "id": "q_26328d66cbe6",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_26328d66cbe6",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_9c65a0887f5b",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_9c65a0887f5b",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_ce1712865b8c",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_ce1712865b8c",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_6501ddf05b36",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_6501ddf05b36",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_28850fd1adbd",
+          "sample_index": 0,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        },
+        {
+          "id": "q_28850fd1adbd",
+          "sample_index": 1,
+          "status": "answered",
+          "score": 1,
+          "stock_plan": false,
+          "final_score": 1
+        }
+      ],
+      "correct_sample_but_final_abstain_ids": [],
+      "correct_stock_sample_but_final_abstain_ids": []
+    }
+  },
+  "PA_delta": 0.0,
+  "transitions": {
+    "C->C": 19,
+    "A->A": 1
+  },
+  "score_changed_ids": [],
+  "status": "PASS_POST_EXIT_PAIRED_ANSWER_ANALYSIS",
+  "question_count": 20,
+  "arm_names": [
+    "baseline",
+    "teachers"
+  ],
+  "preselection": {
+    "added_teacher_exposure_ids": [
+      "q_3aae102f4eb2"
+    ],
+    "added_stock_big_exposure_ids": [
+      "q_3aae102f4eb2"
+    ],
+    "tokens": {
+      "model_calls": 20,
+      "cache_hits": 0,
+      "fallbacks": {},
+      "cutoffs": 0,
+      "prompt_tokens": 239189,
+      "prompt_tokens_missing": 0,
+      "completion_tokens": 260,
+      "completion_tokens_missing": 0,
+      "reasoning_tokens": 0,
+      "reasoning_tokens_missing": 0
+    },
+    "planner_http_calls": 0
+  },
+  "exposure": {
+    "baseline": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 234449,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 262,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 45,
+        "cutoffs": 1,
+        "prompt_tokens": 473932,
+        "completion_tokens": 38116,
+        "reasoning_tokens": 35960
+      },
+      "new_teacher_ids": [],
+      "new_stock_big_teacher_ids": [],
+      "attempted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "accepted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "final_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "stock_samples": [
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 0,
+          "answer": {
+            "type": "list",
+            "answer": [
+              4,
+              15
+            ]
+          },
+          "plan": {
+            "type": "list",
+            "measure": "stock_big",
+            "args": {
+              "unit": "hộp"
+            },
+            "where": [
+              {
+                "field": "item",
+                "op": "eq",
+                "value": "Salonpas cao dán hộp 24 gói x 10 miếng"
+              }
+            ],
+            "period": {
+              "kind": "today"
+            }
+          },
+          "lot_fallback": true,
+          "score": 1,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 1,
+          "answer": {
+            "type": "list",
+            "answer": [
+              4,
+              15
+            ]
+          },
+          "plan": {
+            "type": "list",
+            "measure": "stock_big",
+            "args": {
+              "unit": "hộp"
+            },
+            "where": [
+              {
+                "field": "item",
+                "op": "eq",
+                "value": "Salonpas cao dán hộp 24 gói x 10 miếng"
+              }
+            ],
+            "period": {
+              "kind": "today"
+            }
+          },
+          "lot_fallback": true,
+          "score": 1,
+          "final_score": 1
+        }
+      ]
+    },
+    "teachers": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 239189,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 259,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 44,
+        "cutoffs": 0,
+        "prompt_tokens": 463170,
+        "completion_tokens": 30150,
+        "reasoning_tokens": 27879
+      },
+      "new_teacher_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "new_stock_big_teacher_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "attempted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "accepted_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "final_stock_ids": [
+        "q_3aae102f4eb2"
+      ],
+      "stock_samples": [
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 0,
+          "answer": {
+            "type": "list",
+            "answer": [
+              4,
+              15
+            ]
+          },
+          "plan": {
+            "type": "list",
+            "measure": "stock_big",
+            "args": {
+              "unit": "hop"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Salonpas cao dán hộp 24 gói x 10 miếng"
+              }
+            ],
+            "period": {
+              "kind": "today"
+            }
+          },
+          "lot_fallback": true,
+          "score": 1,
+          "final_score": 1
+        },
+        {
+          "id": "q_3aae102f4eb2",
+          "sample_index": 1,
+          "answer": {
+            "type": "list",
+            "answer": [
+              4,
+              15
+            ]
+          },
+          "plan": {
+            "type": "list",
+            "measure": "stock_big",
+            "args": {
+              "unit": "hộp"
+            },
+            "where": [
+              {
+                "field": "item",
+                "value": "Salonpas cao dán hộp 24 gói x 10 miếng"
+              }
+            ],
+            "period": {
+              "kind": "today"
+            }
+          },
+          "lot_fallback": true,
+          "score": 1,
+          "final_score": 1
+        }
+      ]
+    }
+  },
+  "record_sha256_by_id": {
+    "baseline": {
+      "q_2fa62ba62f3c": "c1ddf5ce0eb7d2f5b8ecd3607be80a559ccc0949703d52f9c65757f6c57692c2",
+      "q_e4e13d921216": "afcae8973dc804eff2d585e25eafac0f592e57c738f73c005bbc267b428111da",
+      "q_46a6577343f1": "5ba51701b62ccbdf031f434faf66bc551ba94017f55e778e1b1c7bbd94dc10bc",
+      "q_981e73d98b8d": "f3444af4f51251bd6a5e02416795548084b787e366e477102c857459dffa023c",
+      "q_10c18d8f615f": "0e4ab4e9aa1e719a8a1f3d6b9449821f43fc9849b097150f1907236db5d51aec",
+      "q_06ea706b571c": "2e02db7a636cdbd3742dee676a531182cb25205fae4e354ad901e259595c8a84",
+      "q_e2b37def329b": "4f5e4544a2bed911bba61f88dedb74825632da10e9d3091e4e990dceb57693d8",
+      "q_a8441d838909": "ab76598aab70420e3d775843b67c650ca5d1b1c690825a038ec652a236cbb240",
+      "q_a2dca8d2acc3": "712a12d7cc9f19c4243f15e664ddfd6511ec537d1dd5f36faeadb74ba49651c5",
+      "q_cd7bfdbf4d08": "2e1af1a97b76e5e5df628945e4a0058eb0f0627e35e028553883d12b7b2db6c2",
+      "q_1a26a64abb5c": "3740917d5a17f768dddf305b047a5b99a01640d1ff0bc7ffb7272247df8b5208",
+      "q_8a434f1ff0e2": "c2c74b0116efbfaebd2414f37fbeb8cb861c549d9a42bc335ee65432c572be8c",
+      "q_1dbea6881dab": "1a5382faef5fb8f79dac75b455325448dd1729bdc321dadddc71cec49b60c7cd",
+      "q_4ba19937fdda": "b32d2b416f919d6cf64ef76ff259bfd4530ea42ce993fa14da1a264f28cd54f7",
+      "q_26328d66cbe6": "385c8cb9008b584024b251eba91a0eb91c988dc6b169e661c15438ab98568844",
+      "q_9c65a0887f5b": "2672da953742e5809d1b9d2cb3641895c74a582ecf5f6aceedd6373eea8c04d4",
+      "q_ce1712865b8c": "f7763fc9d25811c7f4fab5c1dbb8858658ec6fd9f63d32a48e9dfd63c8093932",
+      "q_28850fd1adbd": "071a65076f9b1ca4d3151106eeceb3ad46fbfaf3ca9c658cceb287fe42414f02",
+      "q_6501ddf05b36": "2b99d952dadfdafdeb21308f06fc1d0c38c624cab6af40d5b363b0ae9db78bbb",
+      "q_3aae102f4eb2": "bf527f72a1d213ec8a1b573d768b05404a4a6bedb01a56ffcdd27ad1d2cb757c"
+    },
+    "teachers": {
+      "q_981e73d98b8d": "0c69673abee1dd05131ca52afc64cc257d58a2d1358fe613c474975ff1779251",
+      "q_2fa62ba62f3c": "7a718d768b2d69ab60a7c37568434dab2f62f2526b437609f2b2d87ca226c2f3",
+      "q_e4e13d921216": "28b7b7fe53f882bbacb2002d671c6f168d09108cea837a54d7bc4930be43af85",
+      "q_46a6577343f1": "1f27441483ee5c42862c3963d076856e2e62063eb92226b5095ba2a77d2645cc",
+      "q_10c18d8f615f": "2179ff5cc66b0bdd27e67fdffd24f95b51a7fa8d9f8b66a48d78c239abd17b62",
+      "q_06ea706b571c": "5b07b7731d082df7e448a8cf1973e001bd39839222c47336fa586a665d64793a",
+      "q_e2b37def329b": "6744e4a71a590491aae828e3c5ffd38c7aa6fb3c2d1fa10e7aa33e3ede4748a5",
+      "q_a8441d838909": "b6e57a382c464c2fe5706960b92e1500d87388087bdd8e03e0d90061491065ee",
+      "q_a2dca8d2acc3": "fda39a0cbbfa3652c94de9a75730dc3faf01b779f61699b3ca15a4bf33baa541",
+      "q_cd7bfdbf4d08": "76e7ef1b2a25dad8032e14bd5568bc1f484f12ee48601692765ff2e04bf84ad9",
+      "q_1a26a64abb5c": "e7b2b72812d8ca981cd1cc38a620a57803b5a3a2856ee471620399be93a78399",
+      "q_8a434f1ff0e2": "8c39b1dc47ab4d11d931b426129939b8a486f096c9d99ed40d2362a84800ec83",
+      "q_1dbea6881dab": "c2f5fdda56725e432f0f5fb46c5f5ab7a6409d7db329f7b1c247597f3ae8dd0d",
+      "q_4ba19937fdda": "b825962c21b8a3d469fd0f212e96965f9d0404627e30c619dbd3d64c73524b7c",
+      "q_3aae102f4eb2": "a8b1efa3f6343b34b49752a59947abbf9c68f077c086c765093aaefbcc2d49ef",
+      "q_26328d66cbe6": "5c3c989417bdbd69b22cc7b600cde9a859456716a1fc2fd97dfbd05b30cf8682",
+      "q_9c65a0887f5b": "574650c60ef95411360ab934a79474c464c68476a954d7adf457163e03b1db47",
+      "q_ce1712865b8c": "77c1f3f983a6de845cf2525ce41358ba0c33417ccb13aa326a38ff7ec54c033f",
+      "q_6501ddf05b36": "74cae81f328cd52c7e594a7c38c5e0cd2d2256196b5742a29c802bca0d1c5141",
+      "q_28850fd1adbd": "c34caab71fcfc6e34d9cc390df0e7562160ecbc52d2b2e7ee5abceaa75d995fa"
+    }
+  },
+  "reference_sha256": "8fbf6ebd6b69efd47f77903a374f3f8b366663ec244159a50c8a799714d15d4b",
+  "tokens": {
+    "baseline": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 234449,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 262,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 45,
+        "cutoffs": 1,
+        "prompt_tokens": 473932,
+        "completion_tokens": 38116,
+        "reasoning_tokens": 35960
+      }
+    },
+    "teachers": {
+      "selector": {
+        "model_calls": 20,
+        "cache_hits": 20,
+        "fallbacks": {},
+        "cutoffs": 0,
+        "prompt_tokens": 239189,
+        "prompt_tokens_missing": 0,
+        "completion_tokens": 259,
+        "completion_tokens_missing": 0,
+        "reasoning_tokens": 0,
+        "reasoning_tokens_missing": 0
+      },
+      "planner": {
+        "logical_calls": 44,
+        "cutoffs": 0,
+        "prompt_tokens": 463170,
+        "completion_tokens": 30150,
+        "reasoning_tokens": 27879
+      }
+    }
+  },
+  "limits": [
+    "Historically observed source-defined TRAIN20 diagnostic; not public accuracy or unseen-business validation.",
+    "Preselection cost is separate; a correct sample does not establish a final consensus answer."
+  ]
+}

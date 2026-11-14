@@ -1,0 +1,6 @@
+__pycache__/
+runs/
+analysis/ANALYSIS.json
+**/records.jsonl
+**/calls.jsonl
+**/selector-audit.jsonl
