@@ -1160,7 +1160,9 @@
       "submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
       "submissions/pipeline_v45_e370cafc/submission.jsonl": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
       "data/public_test/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
-      "research/v45-no-examples-20261114/ZERO_VERIFICATION.json": "3914d8a48376db0059642a202a6d5327277fd9eee2504d40f39670d80c69a245"
+      "research/v45-no-examples-20261114/ZERO_VERIFICATION.json": "17ec09d9e7737e1c2fb51ed296f2b4dfff3e6110857394863078dcd331636e0c",
+      "research/v45-no-examples-20261114/zero_diagnostic.py": "ce88a22c659ab50e7e2a36d7e38f8dba7f0c02e19c5e4efbc3dbe12e48232d47",
+      "research/v45-no-examples-20261114/analyze.py": "c67ccc68a2118d8cb565a13c2eec31263a61ab9f9a4fe781cc6eb843b239121a"
     },
     "inputs_after": {
       "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl": "13f7d8756c43d67b8069c76d3d92e3da2ac960d2899e9304c1e5d773ee13faa2",
@@ -1169,7 +1171,9 @@
       "submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
       "submissions/pipeline_v45_e370cafc/submission.jsonl": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
       "data/public_test/questions.jsonl": "b33ae585ed5d4acdacbd6a2873d442e3a5673a8238b6e932827f40c48c158832",
-      "research/v45-no-examples-20261114/ZERO_VERIFICATION.json": "3914d8a48376db0059642a202a6d5327277fd9eee2504d40f39670d80c69a245"
+      "research/v45-no-examples-20261114/ZERO_VERIFICATION.json": "17ec09d9e7737e1c2fb51ed296f2b4dfff3e6110857394863078dcd331636e0c",
+      "research/v45-no-examples-20261114/zero_diagnostic.py": "ce88a22c659ab50e7e2a36d7e38f8dba7f0c02e19c5e4efbc3dbe12e48232d47",
+      "research/v45-no-examples-20261114/analyze.py": "c67ccc68a2118d8cb565a13c2eec31263a61ab9f9a4fe781cc6eb843b239121a"
     },
     "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
     "frozen_scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",

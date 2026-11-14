@@ -1,0 +1,11 @@
+{
+  "arm": "control",
+  "completed_unique_questions": 1000,
+  "revision": "a2c733f6bf999b8ae83f40d588a27df9ea8307a0",
+  "path_in_repo": "experiments/v45-no-examples/2026-11-14/source-25b505b93430/checkpoints/control-1000-1-1.tar.gz",
+  "archive_sha256": "1735076acdcc452ad07ceeac9534a6104263726442cb7f84c29e8fc5c47e2f34",
+  "archive_bytes": 47527189,
+  "payload_verified": true,
+  "runner_exit": 0,
+  "namespace_exit": 0
+}

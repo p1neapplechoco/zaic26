@@ -1,0 +1,38 @@
+{
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "private": true,
+  "revision": "29d9b60f644f7e0374589fe5bcc558270a34e331",
+  "prefix": "experiments/v45-no-examples/2026-11-14/source-25b505b93430/final",
+  "files_sha256": {
+    "REPORT.md": "dec9a473241250fdf47f26220968f85a216600600b6ab8ad34d45d795fb6e252",
+    "FINAL_VERIFICATION.json": "8eb51f2110775c86546b5d64df5b3317cff19fc73cb2b001104790fb6357ceee",
+    "ZERO_VERIFICATION.json": "17ec09d9e7737e1c2fb51ed296f2b4dfff3e6110857394863078dcd331636e0c",
+    "ZERO_DIAGNOSTIC.json": "d5830cba3f1cc5e36b1fc23e187e033508902ff9170030991e36119752c14bfa",
+    "ZERO_DIAGNOSTIC.md": "717fe5ff6c04cdc8bf7163dcb8711b2593f566cd2e2638d81fbefe0a5abc692d",
+    "CONTROL_CHECKPOINT.json": "2c43b9e6d0c108625f4897213930a8ba08cee0a52ef4a60b6a8bb82e1a9b8599",
+    "HF_RUNTIME.json": "29965f6233505da22931924c2ac9fa0fc60a9b1b54429d5515f066c1d4d8dae5",
+    "HF_LAUNCH.json": "6275652b1060430c2b4396189e0866950fdf00a2581db068a0978e7bc24a397d",
+    "HF_ZERO_VERIFIED.json": "5def9a360fa5cbd1b023825d6016dcf73ed5daacbb2100501afbd92bea2cdba5",
+    "EXPERIMENT.json": "c9b1c1521c17e7783604deadec66a7ae2af292bafea03e621974ad8f710678a1",
+    "notes.txt": "dec3c5507a075d30774832ea333428406f500db3f7c4a6dc414a343a8cf253ec",
+    "analysis/ANALYSIS.json": "c58abd277aa2ad3a9ea1c408974e5e6b1874abd3cd72cc8719bbc19f26751746",
+    "analysis/REPORT.md": "48db916146102114a81a59ffbffe6ade6abe130748867a5f84a179a7dbee18eb",
+    "code/analyze.py": "c67ccc68a2118d8cb565a13c2eec31263a61ab9f9a4fe781cc6eb843b239121a",
+    "code/test_analyze.py": "200c6af114da0802c0d46f3a821c993af6497bfc8baa70ac99d88a051014b475",
+    "code/zero_diagnostic.py": "ce88a22c659ab50e7e2a36d7e38f8dba7f0c02e19c5e4efbc3dbe12e48232d47",
+    "code/experiment.py": "0557657f602265bc7f6471fc90bfb79ec6b2f7707fb85d7e25fd5a54010cf1d0",
+    "code/namespace.py": "c43a2e8b08f94d08d42bfa430fad8534b3bd8ad4b66708d0934e15ea61adabf8",
+    "code/worker.py": "ecb60d5165564c6aca345cb2ca6e25a77b8a71b3c47f8ad222cd58de40802fd3",
+    "code/backup.py": "63902148b88b9746d31b011812b68199ce4ca14d2d8b3a651f5af96be8ac3c12",
+    "code/config-zero.json": "16800c1576b0495758cff69d83f94a46d4f7e85792dc0b78c0f6c95e773c4d93",
+    "code/config-two.json": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "submissions/v45_zero.jsonl": "ebe1cacb754374e484ccdefbad82bf7f14643f949b69c42dbd04bf6b69695883",
+    "submissions/v45_control.jsonl": "bb27c1210c934b5bc542694ea7774000ca8d528fe850e36794efd9e093aa282c"
+  },
+  "independent_readback": "all uploaded files downloaded at pinned revision and SHA256 verified",
+  "local_scores": {
+    "zero": 0.794,
+    "control": 0.923
+  },
+  "all1000_both_arms": true
+}

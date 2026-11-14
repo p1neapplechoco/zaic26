@@ -1,0 +1,21 @@
+{
+  "revision": "d8e10b9b156de4081b5dbe53764fdcba7ae6ef9a",
+  "prefix": "experiments/v45-no-examples/2026-11-14/source-25b505b93430/runtime",
+  "files_sha256": {
+    "runtime-support/Dockerfile": "a9a2d3d3324860de3d2c0bdfbc5865200b54f30f7a413f783bbd35d0e4dce57a",
+    "runtime-support/image-validate.py": "6db34a1b31026010a6f8878ef6a6b53bd6d045d9a6311881868de052a98dad95",
+    "runtime-support/pins.json": "9f89d9cca0bcf8778109561de21595f20601740922f3d13eba56e828c5c483a5",
+    "runtime-support/release.json": "d7bb042d8995bf1e364d03355ff67a11b18c4e7e52321d240b3bfbbf4072d77a",
+    "hardware.txt": "43627d879b1a72ad6d811123f80936a3d194429fe06da3d622dc5c94bfbe8707",
+    "prepared-backup.json": "0e4c4f714e44b4b4394bbfb7d53b6466c344e7cb3527f493aae2823bbcf4fb4d",
+    "model-load.json": "b7a5b3f519f4a708f1aff6a951159442757189347657c1ab85c25d7371e13ad7",
+    "namespace.json": "dc1970f3b63f8f21f26c37ba84e3149de06d1b0f445105e1861c06f3896f626b",
+    "preparation.json": "45bef491ea7cff9f5616e528b0b91118f42438b139827f98631435caf28f9cf0",
+    "launch.json": "4cbd316714d9b1fe4bbac0def5a5401f62304575c56a960c6b30ea244f375cb8",
+    "zero-exit.json": "b22e5adba2e1851e294fb07fc2c956554a65637b0d0effa997d5fc2488e951b2",
+    "control-exit.json": "ef880e5465e1edb09fecec4b5cd40ceb3e93f16e1a2bc2e6d49b8257db240e71",
+    "namespace-exit.json": "b6bd75313cb8d6e933af6d87e3206e63b43cf72e6f234dc517be556702c2a47d",
+    "state.json": "2be46dd1ba82fe60dfcea9873a2553672dc6aae10ad889af1a1672f002ce7583"
+  },
+  "independent_readback": "all14 files downloaded and SHA256 verified"
+}
