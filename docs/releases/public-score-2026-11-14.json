@@ -1,0 +1,35 @@
+{
+  "recorded_at_utc": "2026-11-14T05:32:18Z",
+  "source": "owner_report_in_this_conversation",
+  "verbatim_report": "i actually submitted to public and got 0.941, i think it calculates using semantic :D",
+  "reported_public_score": 0.941,
+  "independently_verified_from_leaderboard": false,
+  "submission_id": null,
+  "submission_channel": null,
+  "submitted_artifact": null,
+  "submitted_artifact_sha256": null,
+  "pipeline_version": null,
+  "n_examples": null,
+  "attribution_status": "awaiting_owner_clarification_of_artifact_and_variant",
+  "per_question_official_results_available": false,
+  "grading_mechanism": {
+    "owner_hypothesis": "semantic_matching",
+    "confirmed": false,
+    "documented_local_notes": "docs/EVALUATION_METRIC.md",
+    "notes": "Saved scoring notes describe type-specific matching, normalized strings and accepted aliases/codes. The local preserved submission lacks the organizer's accepted alias sets. An aggregate score does not distinguish semantic judging, alias acceptance, reference differences or a different submitted artifact."
+  },
+  "separate_local_measurement": {
+    "pipeline_version": "V45",
+    "n_examples": 2,
+    "run_id": "e370cafce662ecef575d143a4dea5386b03f82ea3e2baaa51a7714b288036cec",
+    "submission": "submissions/pipeline_v45_e370cafc/submission.jsonl",
+    "submission_sha256": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
+    "score_name": "PA_vs_reference",
+    "score": 0.931,
+    "questions": 1000,
+    "correct": 948,
+    "wrong": 17,
+    "abstain": 35,
+    "same_artifact_as_reported_public_result": null
+  }
+}

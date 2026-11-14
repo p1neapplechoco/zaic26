@@ -82,3 +82,11 @@ The saved reference has 1,000 entries, 31 source-unanswerable answers and zero a
 The maximum-score report does not establish the leaderboard's grading subset, private-test
 performance or reproducibility of an automated pipeline. Keep the reference outside training,
 model examples and production retrieval. See the [restore and checksum workflow](DEVELOPER_GUIDE.md#offline-public-reference-evaluation).
+
+On 2026-11-14 the owner reported a new public score of **0.941**. The
+[result receipt](releases/public-score-2026-11-14.json) preserves that report; the exact submitted
+artifact and example count have not yet been identified. Keep this separate from V45's verified
+local reference agreement of **0.931** (948 matching, 17 differing, 35 abstentions).
+The owner suggested semantic grading, but the aggregate result alone does not establish the
+organizer's implementation. Accepted aliases missing from our reference, other reference
+differences or a different submitted artifact could also explain a discrepancy.
