@@ -1,0 +1,13 @@
+{
+  "status": "REMOVED_VERIFIED_REDUNDANT_RECOVERY_COPY",
+  "relative_path": "runs/native-public1000-v1",
+  "files_removed": 123,
+  "logical_bytes_removed": 1153528077,
+  "private_terminal_archive_receipt": "HF_COMPLETE.json",
+  "private_final_essentials_receipt": "HF_FINAL.json",
+  "final_essentials_files_verified": 37,
+  "final_essentials_revision": "6f6e014ce284c40ac7f49730b4104f943c870c3e",
+  "compact_analysis_and_diagnosis_retained": true,
+  "molab_run_outputs_removed": false,
+  "selected_release_changed": false
+}

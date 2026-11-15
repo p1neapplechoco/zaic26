@@ -1,30 +1,88 @@
 {
-  "status": "NATIVE_FULL_PUBLIC_EVALUATION_STARTED",
+  "status": "PASS_NATIVE_FULL_PUBLIC_PAIRED_ANALYSIS_REJECT_SELECTOR",
+  "actual_exit": {
+    "returncode": 0,
+    "pid": 34411,
+    "wall_s": 6355.702793189001
+  },
   "source58_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
   "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
-  "example_pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
-  "focused_tests": {
-    "passed": 41,
-    "root_wall_s": 12.68,
-    "real_model_calls_in_tests": 0
+  "pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+  "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+  "scores": {
+    "lexical": {
+      "n": 1000,
+      "correct": 943,
+      "wrong": 18,
+      "abstain": 39,
+      "PA": 0.925
+    },
+    "selector": {
+      "n": 1000,
+      "correct": 941,
+      "wrong": 24,
+      "abstain": 35,
+      "PA": 0.917
+    }
   },
-  "independent_runtime_and_analyzer_review": "approved",
+  "PA_delta": -0.008,
+  "transitions": {
+    "C->C": 928,
+    "A->C": 8,
+    "W->W": 13,
+    "A->A": 28,
+    "C->W": 8,
+    "W->C": 5,
+    "C->A": 7,
+    "A->W": 3
+  },
   "native_preflight": {
-    "returncode": 0,
-    "question_count": 1000,
-    "business_count": 14,
     "raw_files": 97,
     "prepared_files": 56,
-    "model_calls": 0
+    "questions": 1000,
+    "businesses": 14
   },
-  "code_files_pinned": 16,
+  "focused_tests": {
+    "passed": 41,
+    "root_wall_s": 13.33,
+    "real_model_calls_in_tests": 0
+  },
+  "archive": {
+    "revision": "548222f08eab65598d7e320d45104213dc92ffcb",
+    "path_in_repo": "experiments/v45-model-rerank-public/2026-11-15/public1000-v1/checkpoints/1000-1000-COMPLETE-1.tar.gz",
+    "archive_sha256": "2f16be73272aca62f644a471960d0a17c482e0ccc9a9f76227e2d8b8cfc4e66c",
+    "archive_members_verified": 123
+  },
+  "decision": "REJECT_GLOBAL_MODEL_SELECTOR",
+  "selected_historical_public_PA": 0.931,
   "selected_release_changed": false,
-  "references_decoded": false,
-  "public_score_available": false,
+  "new_official_score_measured": false,
+  "public_0_95_objective_met": false,
   "essential_files_sha256": {
+    "HF_COMPLETE.json": "c909534307f936e39e8c7d423efb3a63def7df2987ce2e2244b7c7e911f1d63e",
     "NATIVE_CODE.json": "55765df5f68e78c3413f7d9558662eb8250b5a24708e2ba84a9883d6424b568a",
     "NATIVE_PREFLIGHT.json": "47b16adad0c6c1ea93c32ff664116e3384dbd7fd77d56d61143a94fd2cd5aae8",
-    "PROTOCOL.md": "8543ef9ce884aa10cb486638075a094871e3f0c280df29047a1da502fac05fc9",
-    "README.md": "77915667d717ec37d67b60f387a0b50e7994a3d6eeefff39f9ad17660cb960a6"
+    "REPORT.md": "4b6f8596e28a17a2e58060e0aea485677b3bc2d4a2ae97f52c0345e6054f67ad",
+    "SUMMARY.json": "bf10268961794f62b18362459b5f723d89ef43b4c691e46f1790754b492b9f94",
+    "analysis/MANIFEST.json": "7fbd3a2872731506b8834545144334306d0cfeb65da62c45111ac79b938560c4",
+    "analysis/SUMMARY.json": "761fb3768ac0323f328e01946524d5d2064af4d785465aa038ae13e17fc6742f",
+    "diagnosis/CHANGED_OTHER.json": "fa8063662845f53b5185b96f6d0eb1805631d41accc04acd4d55a369d57190de",
+    "diagnosis/CHANGED_OTHER.md": "79e83c8619688174408052bcd51eced2ece39e2e317b9fbedf10f49d6d9463d5",
+    "diagnosis/DIAGNOSIS_CHECK.json": "f2a341f4330060096a69c222051cbf4a4f6d7da055d9a1f5babcc48fe8df4592",
+    "diagnosis/EXISTING_PER_DAY_FIX.md": "60eb1efbef81de81084013947c98239e9439656e572770775a0342ec798794d2",
+    "diagnosis/NEW_WRONG.json": "4746bd05677ccffaae02c9869d50ff38387d5deb9e9945d91e2214b0c36733d4",
+    "diagnosis/NEW_WRONG.md": "f4bdef45a007ee9d16430926263baa1124dc3698cd703fa061184af2a8e4d736",
+    "diagnosis/PERSISTENT.json": "892b81cf97a58c50c70aa2b2ba7022fdd6cf2c69f20aab0e79dba63e360aa734",
+    "diagnosis/PERSISTENT.md": "666193fd2187b376f098cd7b140ac22b6f25c91fe03374275b501248c28a1ffe"
+  },
+  "post_grade_diagnosis": {
+    "cases": 72,
+    "new_wrong": 11,
+    "other_changed": 20,
+    "persistent": 41,
+    "new_production_fix_added": false,
+    "new_accuracy_gain_claimed": false,
+    "existing_snapshot_restriction_prior_bundled_PA": 0.925,
+    "unrequested_additive_flow_scaling_remains_request_binding_gap": true
   }
 }

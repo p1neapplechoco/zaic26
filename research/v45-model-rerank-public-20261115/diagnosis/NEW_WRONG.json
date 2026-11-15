@@ -1,0 +1,4747 @@
+{
+  "scope": "Post-exit, read-only diagnosis of all 11 new-wrong cases; no inference, source, model, pool or prediction changes.",
+  "experiment": "original source58/CACHE8/SEM36/cfg29/R0238; lexical versus global model selector",
+  "cohort_definition": "selector score=-1 and lexical score in {0,1}, selected from verified full1000 analysis",
+  "cohort_counts": {
+    "C->W": 8,
+    "A->W": 3
+  },
+  "full_experiment": {
+    "lexical": {
+      "n": 1000,
+      "correct": 943,
+      "wrong": 18,
+      "abstain": 39,
+      "PA": 0.925
+    },
+    "selector": {
+      "n": 1000,
+      "correct": 941,
+      "wrong": 24,
+      "abstain": 35,
+      "PA": 0.917
+    }
+  },
+  "PA_delta": -0.008,
+  "evidence_boundary": [
+    "The experiment and archive had already passed parent verification before any reference content was read.",
+    "Every included record is checked against the verified analysis record SHA256; raw source files for these businesses match the immutable restoration receipt.",
+    "Exact SQL outputs are from verified journals. Independent raw checks are stated per case; no prepared databases were copied locally.",
+    "Neighbor selection is observed exposure, not a causal ablation. Structurally matching examples sometimes accompany both correct and incorrect plans.",
+    "Repair-label union matches the reference but is not a source-declared taxonomy; no new public-derived aliases are justified.",
+    "The dev_007 target-month raw totals match the journal; this does not claim a complete independent interpretation of every raw date cell."
+  ],
+  "provenance": {
+    "analysis_sha256": "77c7db3efdce72aad8f455bd892f6e15ad4099a8a63a808ad44f294442f09d60",
+    "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "input_restore_sha256": "32e230b6ab65773c0739109744da5d019f25606ac0717983780332d26f1d7eff",
+    "raw_source_sha256": {
+      "data/dev_001/Danh sách hàng hóa.xlsx": "92ef8720f07501ae4a71b843169d75ffaf2af2a0ed465c64d11df77b50a6f6a5",
+      "data/dev_001/README.md": "8e197003cef404f44a549d6840c4b136adaee1aaa0860156773ef6670df9c6db",
+      "data/dev_001/So_chi_tiet_ban_hang.xlsx": "a26e9ff3da30989c60eb67be95aa059676f8118678349b9340d2083f0ae53cbc",
+      "data/dev_003/BanHang_PhieuThu.xlsx": "2854c67c6d37b24d6c9be4768b9716c3a1b09933812b13ebd4bf0c315cb507cb",
+      "data/dev_003/BanHang_TongHop_2025.xlsx": "3ad16d5df3e1cb6e615f34c26cc1d53886160fae5279eb5c94fbe860f0ce4692",
+      "data/dev_003/BanHang_TongHop_2026.xlsx": "dd7bfee7e257979b1c6de4244f44c34808e7b796fa65dc90ca64875ca012deb2",
+      "data/dev_003/BaoCaoCa.xlsx": "eaa36568f825f8e3c77f3b5f4d37f0c4f481b4aa7b259b196a3164c748dbaa62",
+      "data/dev_003/README.md": "8d45483cea461c3dd2d95c284ce75dd140dee5d06c2712ed549a0a442c09dc13",
+      "data/dev_003/SoTay_ChiPhi.xlsx": "2124e39b01f296157340dbe980aa8fd212f82c5c186c6a5a29a16e4b6e0fb938",
+      "data/dev_003/SoTay_NhapHang.xlsx": "78a483c0ddf3d2a1ed9d28267e6dd89c209d6ebb07bbacb67301cb2565bb0fd3",
+      "data/dev_003/ton_kho.csv": "fce05d26d7d30b5fa58194de740f3ad89f0853028709dcbc58cde489d86cfe4f",
+      "data/dev_006/README.md": "4fdcfdb174b0f28d0473e7ca870d8be34f8e754a99c7fc99ef441520c7729040",
+      "data/dev_006/pos.sqlite": "6602bc3d75368904fd52fcd6785aeb4c6ce0f694aef2ed50eea80a13f42a6740",
+      "data/dev_007/README.md": "82de5408cb80231a7f18b904251c306de12baa228b49ca782ad8791d79bdea79",
+      "data/dev_007/chi_tiet_hoa_don.csv": "31d370c0c95a00ffd426aab95560cc6eea29dabaa2b015e60a5c4e759cb23825",
+      "data/dev_007/chi_tiet_nhap_hang.csv": "1ee976e0e584521eacb07619b0c7527aca4613efae071b45bee51dd9c8af05f9",
+      "data/dev_007/danh_muc_hang.csv": "95a410aa7bfcf3cf690eeabdc7d28703f6642738cd05547541ef7c965eabf489",
+      "data/dev_008/ChiTietHoaDon_1.xlsx": "ae35b9523c0e33eccdcd9ec377df197158d64c1e2cd793d6a816ffbd94b51670",
+      "data/dev_008/ChiTietHoaDon_2.xlsx": "2850407a1a399071ab060990b8989da1d019ea5b5c4a4abbd9565e26578936ff",
+      "data/dev_008/ChiTietNhapHang.xlsx": "267d534156acb16954c9bc8e177c0eafde387868188f27ed3b8d5a866e6e0edf",
+      "data/dev_008/DanhMucHang.xlsx": "a1fac2c45a800612bba9a1fc73f2db450aecf14eba10a553ac1c93d6e310e4f7",
+      "data/dev_008/README.md": "7294aef0ad498fa8b543b745bbbae05b70e981c4d6e3671936f779b93f5b8fe3",
+      "data/dev_012/DanhSachTho.xlsx": "ec6479e0d7eb6606d8caa989b9f51579bade7978e13733ced08416cf502b807d",
+      "data/dev_012/README.md": "7bf1f0af647b509a88e1e9db9b5612a35cc40f8ce32a70ec74ac008049f524b5",
+      "data/dev_012/SoSuaXe.xlsx": "1ac67be456e61a76fd039f6918194b6e4facfa46d7dc7c7202df5fd126ae033a",
+      "data/dev_014/README.md": "5953f87fc360fec7d5363e7b75cebb482ace9a2a7072754308ad89edebb4555b",
+      "data/dev_014/SoBanHang.xlsx": "186c8e971ec3ea1140b6b907c3196f8728e331f3f28da6a73eb2698b43515b6b",
+      "data/dev_014/SoNo.xlsx": "c2cb04fbf8aaea7f7345943cf0bb09dcaf10b47c73b78efd6ac58f958c416627",
+      "data/dev_014/ThuMayCu.xlsx": "8c595175baf345cd1fd07417e1e7ea4449362466173797514c2d7ae48f6c1e99",
+      "rulebook.md": "959ebb63b709fad68f7e8a339cde955c96b6e9af2e48141db3ad5a2429510e10"
+    },
+    "journal_sha256": {
+      "runs/lexical/records.jsonl": "8178475aad1d5b9a21e8da126360758f04c3ccbd1ee9e8c3dcc5f964f1d96e5d",
+      "runs/lexical/calls.jsonl": "261d4a4aa968420869f41a0f4665f067d07003470a252cea42bff1076f71eeab",
+      "runs/lexical/selector-audit.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "runs/selector/records.jsonl": "2b953c0a477b092c804ca398bbbea7d449b9f5c6688d196515abb6aeeefa44e6",
+      "runs/selector/calls.jsonl": "7a4bc7a9b196af141272fedce7e3017fd6efead7d848ebd5e297526cd1aa9a23",
+      "runs/selector/selector-audit.jsonl": "cacc97c26b68133df8c4c348d1406cd3373aacb5a7bea7f60152dd46e80995d6"
+    },
+    "journal_pointer_root": "../runs/native-public1000-v1/",
+    "raw_pointer_root": "/home/pineapple/Desktop/projects/zaic26/data/public_test/data",
+    "frozen58_root": "/home/pineapple/Desktop/projects/zaic26/research/goal096/frozen-v45"
+  },
+  "cases": [
+    {
+      "id": "q_27b5996a5f4c",
+      "business_id": "dev_003",
+      "question": "7 ngay qua tinh ca hom nay ban duoc may don?",
+      "as_of_date": "2025-10-09",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_27b5996a5f4c",
+        "type": "number",
+        "answer": 804
+      },
+      "category": "temporal_scope",
+      "finding": "The majority counts today instead of the requested seven days including today.",
+      "support": "Validated SQL counts 804 distinct counted orders over 2025-10-03..09, versus 107 today. Independent intent leaves period unknown; frozen intent.py explicitly declines to bind rolling-day phrases.",
+      "raw": [
+        "dev_003/BanHang_TongHop_2025.xlsx:BanHang",
+        "dev_003/README.md"
+      ],
+      "numbers": {
+        "seven_days": 804,
+        "today": 107
+      },
+      "gap": "A supported executor window is not independently bound, so today passes without a temporal contradiction.",
+      "next": "Bind explicit rolling-day scope or refuse a competing default while the temporal request is unresolved.",
+      "examples": "Selector rows 94/5 both demonstrate today counts; lexical 132/74 demonstrate today/yesterday. Alignment is observational, not causal proof.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py:603-629"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "number",
+            "answer": 804
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:354",
+          "record_sha256": "10a9bdb83d1175d6049922a3c8ca5d3203aedd1e60393a7333a6b90e643047df",
+          "planner_call_lines": [
+            750,
+            759
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "measure": {
+              "state": "known",
+              "value": "order_count",
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 36,
+                  "end": 43,
+                  "text": "may don"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 804
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "last_n_days",
+                    "n": 7
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                132,
+                74
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 804
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "last_n_days",
+                    "n": 7
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                132,
+                74
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 107
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:378",
+          "record_sha256": "e469d3d288529fed2463db89bb5fe6e33baabb3bbdc2643354733fe71c683cdf",
+          "planner_call_lines": [
+            766,
+            802,
+            815
+          ],
+          "selector_event_lines": [
+            689,
+            705,
+            736
+          ],
+          "known_intent": {
+            "measure": {
+              "state": "known",
+              "value": "order_count",
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 36,
+                  "end": 43,
+                  "text": "may don"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 107
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "today"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                94,
+                5
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 804
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "last_n_days",
+                    "n": 7
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                94,
+                5
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 107
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "today"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                94,
+                5
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_29efb04a938b",
+      "business_id": "dev_006",
+      "question": "Khach nu 5-2025 dong gop may phan tram tong doanh thu?",
+      "as_of_date": "2026-08-08",
+      "transition": "A->W",
+      "reference": {
+        "id": "q_29efb04a938b",
+        "type": "unanswerable",
+        "reason": "Cột giới tính NamNu của danh mục khách hàng trống toàn bộ; không có dữ liệu doanh thu theo giới tính."
+      },
+      "category": "required_attribute_substitution",
+      "finding": "Female customers are replaced by the unrelated customer_group value lẻ.",
+      "support": "Raw pos.sqlite has 320 customer rows and zero nonblank NamNu values. Customer groups are lẻ/sỉ/thân thiết. Deduplicated May lẻ revenue is 90,815,700 of 248,568,700, yielding the wrong 36.54%. Actual customer_gender certificate is unknown/opaque_or_free_text_columns, not absent.",
+      "raw": [
+        "dev_006/pos.sqlite:khach_hang.NamNu,LoaiKhachHang",
+        "dev_006/pos.sqlite:don_hang+chi_tiet_don",
+        "dev_006/README.md"
+      ],
+      "numbers": {
+        "customers": 320,
+        "nonblank_NamNu": 0,
+        "wrong_group_revenue": 90815700,
+        "total_revenue": 248568700
+      },
+      "gap": "Unknown required gender evidence does not prevent a proxy customer-group plan.",
+      "next": "Require consumption of the independently requested attribute; preserve abstention when gender is not proved, rather than substitute a proxy.",
+      "examples": "Both banks contain customer-group shares: lexical 105/68, selector 68/71. None supplies a gender-to-lẻ mapping.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/pipeline.py:300 (source_requirement_check)",
+        "src/plan/source_facts.py (customer_gender certificate)"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": null,
+          "status": "all_failed",
+          "score": 0,
+          "record_pointer": "runs/lexical/records.jsonl:505",
+          "record_sha256": "192182f028182da84f721cc994d3bf9c398b0cecc0f26adfba91448b44cb1849",
+          "planner_call_lines": [
+            1065,
+            1087
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "measure": {
+              "state": "known",
+              "value": "revenue",
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 44,
+                  "end": 53,
+                  "text": "doanh thu"
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-05"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 9,
+                  "end": 15,
+                  "text": "5-2025"
+                }
+              ]
+            },
+            "output": {
+              "state": "known",
+              "value": {
+                "type": "percent"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 25,
+                  "end": 38,
+                  "text": "may phan tram"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [
+            {
+              "fact": "customer_gender",
+              "question_evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Khach nu"
+                }
+              ],
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "status": "unsupported",
+              "answer": null,
+              "plans": [
+                {
+                  "type": "unsupported",
+                  "reason": "The category 'Khach nu' (Female customers) is not available in the provided data fields (e.g., customer_group does not include 'nu' or 'nữ')."
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                105,
+                68
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "unsupported",
+              "answer": null,
+              "plans": [
+                {
+                  "type": "unsupported",
+                  "reason": "The data profile does not contain a field for customer gender to filter for 'Khach nu' (female customers)."
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                105,
+                68
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ],
+          "source_fact_full_evidence_pointer": "runs/lexical/records.jsonl:505 source_fact_certificates"
+        },
+        "selector": {
+          "prediction": {
+            "type": "percent",
+            "answer": 36.54
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:506",
+          "record_sha256": "9bcaa32138d2173584c3e9a2928ebc0f6a2f5f10b223154d3aaabd0627e2959e",
+          "planner_call_lines": [
+            1053,
+            1074,
+            1102
+          ],
+          "selector_event_lines": [
+            951,
+            963,
+            983
+          ],
+          "known_intent": {
+            "measure": {
+              "state": "known",
+              "value": "revenue",
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 44,
+                  "end": 53,
+                  "text": "doanh thu"
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-05"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 9,
+                  "end": 15,
+                  "text": "5-2025"
+                }
+              ]
+            },
+            "output": {
+              "state": "known",
+              "value": {
+                "type": "percent"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 25,
+                  "end": 38,
+                  "text": "may phan tram"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [
+            {
+              "fact": "customer_gender",
+              "question_evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Khach nu"
+                }
+              ],
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 36.54
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "customer_group",
+                      "op": "eq",
+                      "value": "lẻ"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-05"
+                  },
+                  "compare": {
+                    "kind": "share"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                68,
+                71
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "unsupported",
+              "answer": null,
+              "plans": [
+                {
+                  "type": "unsupported",
+                  "reason": "The field for customer gender (khách nữ) is not available in the provided data schema."
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                68,
+                71
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 36.54
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "customer_group",
+                      "op": "eq",
+                      "value": "lẻ"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-05"
+                  },
+                  "compare": {
+                    "kind": "share"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                68,
+                71
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ],
+          "source_fact_full_evidence_pointer": "runs/selector/records.jsonl:506 source_fact_certificates"
+        }
+      }
+    },
+    {
+      "id": "q_3ac94b30991c",
+      "business_id": "dev_014",
+      "question": "Th4/2026 máy mới chiếm mấy % tiền bán máy?",
+      "as_of_date": "2026-09-30",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_3ac94b30991c",
+        "type": "percent",
+        "answer": 77.26
+      },
+      "category": "denominator_scope",
+      "finding": "New-phone revenue is divided by all merchandise revenue instead of phone-sale revenue.",
+      "support": "The raw catalogue convention distinguishes máy mới, máy cũ and phụ kiện. Validated April numerator is 1,225,560,000. Phone-only denominator 1,586,185,000 gives 77.26%; whole-shop 1,673,024,500 gives 73.25%.",
+      "raw": [
+        "dev_014/SoBanHang.xlsx:Ghi tắt,T4-2026",
+        "dev_014/README.md"
+      ],
+      "numbers": {
+        "numerator": 1225560000,
+        "phone_denominator": 1586185000,
+        "whole_shop_denominator": 1673024500
+      },
+      "gap": "Numerator identity is checked without requiring the question's restricted denominator.",
+      "next": "Bind denominator population independently using a source-proved category/device partition.",
+      "examples": "Selector 61/106 are whole-shop item-group shares without denom_where; lexical 32/147 are item-revenue scalars. Closer output tags do not establish correctness.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py (_question_semantics)",
+        "src/plan/compiler.py (share and denom_where)"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "percent",
+            "answer": 77.26
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:726",
+          "record_sha256": "7dab0d4f10565f02ec81a0c46ac9d519083797fd04ac478c4c2d925b45dc49ed",
+          "planner_call_lines": [
+            1547,
+            1566
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "máy mới",
+                  "role": "item_group"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 9,
+                  "end": 16,
+                  "text": "máy mới"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "SoBanHang.xlsx",
+                    "declared": "SoBanHang.xlsx",
+                    "identity": "SoBanHang.xlsx",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-04"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Th4/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 77.26
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "item_group",
+                      "op": "eq",
+                      "value": "máy mới"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-04"
+                  },
+                  "compare": {
+                    "kind": "share",
+                    "denom_where": [
+                      {
+                        "field": "item_group",
+                        "op": "in",
+                        "value": [
+                          "máy mới",
+                          "máy cũ"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                32,
+                147
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 77.26
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "item_group",
+                      "op": "eq",
+                      "value": "máy mới"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-04"
+                  },
+                  "compare": {
+                    "kind": "share",
+                    "denom_where": [
+                      {
+                        "field": "item_group",
+                        "op": "in",
+                        "value": [
+                          "máy mới",
+                          "máy cũ"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                32,
+                147
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "percent",
+            "answer": 73.25
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:716",
+          "record_sha256": "d415cf3b64961022e11fd3451ce61669b52285eef27eadf3cc165f105394a230",
+          "planner_call_lines": [
+            1547,
+            1554
+          ],
+          "selector_event_lines": [
+            1401,
+            1403
+          ],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "máy mới",
+                  "role": "item_group"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 9,
+                  "end": 16,
+                  "text": "máy mới"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "SoBanHang.xlsx",
+                    "declared": "SoBanHang.xlsx",
+                    "identity": "SoBanHang.xlsx",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-04"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Th4/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 73.25
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "item_group",
+                      "op": "eq",
+                      "value": "máy mới"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-04"
+                  },
+                  "compare": {
+                    "kind": "share"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                61,
+                106
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "percent",
+                "answer": 73.25
+              },
+              "plans": [
+                {
+                  "type": "percent",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "item_group",
+                      "op": "eq",
+                      "value": "máy mới"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-04"
+                  },
+                  "compare": {
+                    "kind": "share"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                61,
+                106
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_48b77f4a1b30",
+      "business_id": "dev_006",
+      "question": "11/2025 khách Vương Chi Hà nợ thêm bnhiu tiền, trả bớt nợ được bnhiu?",
+      "as_of_date": "2026-08-08",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_48b77f4a1b30",
+        "type": "list",
+        "answer": [
+          700,
+          233
+        ]
+      },
+      "category": "unsolicited_rate_argument",
+      "finding": "Monthly debt-money totals are divided by 30 through unsolicited per_day=true.",
+      "support": "Raw debt order ORD016571/KH0262 is noncancelled, dated 2025-11-10, total 700 with no same-day payment. Its recorded payment is 233 on 2025-11-19. Correct totals [700,233] become rounded daily rates [23,8]. Frozen engine.py divides by every matching calendar day; sold_before is extraneous here.",
+      "raw": [
+        "dev_006/pos.sqlite:don_hang[MaHoaDon=ORD016571]",
+        "dev_006/pos.sqlite:thanh_toan[MaHoaDon=ORD016571]",
+        "dev_006/README.md"
+      ],
+      "numbers": {
+        "debt_added": 700,
+        "debt_collected": 233,
+        "days": 30,
+        "wrong_rates": [
+          23,
+          8
+        ]
+      },
+      "gap": "Global argument admission is not the same as a positive total-versus-rate request contract.",
+      "next": "Require independent rate evidence for per_day and narrow arguments to implemented measure/grain combinations.",
+      "examples": "Selector 79/212 are paired payment-method revenue lists with empty args. They do not demonstrate per_day or sold_before.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/schema.py:54-55",
+        "src/plan/engine.py:157-182"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "list",
+            "answer": [
+              700,
+              233
+            ]
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:347",
+          "record_sha256": "20bc8f7a0e691b665112c80a7ed7ff35e2e361dffc582f833e13fd89e3b30950",
+          "planner_call_lines": [
+            721,
+            744
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "Vương Chi Hà",
+                  "role": "customer"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 14,
+                  "end": 26,
+                  "text": "Vương Chi Hà"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/2",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/3",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/8",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "11/2025"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "list",
+                "answer": [
+                  700,
+                  233
+                ]
+              },
+              "plans": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "type": "number",
+                      "measure": "debt_added",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    },
+                    {
+                      "type": "number",
+                      "measure": "debt_collected",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                32,
+                209
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "list",
+                "answer": [
+                  700,
+                  233
+                ]
+              },
+              "plans": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "type": "number",
+                      "measure": "debt_added",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    },
+                    {
+                      "type": "number",
+                      "measure": "debt_collected",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                32,
+                209
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "list",
+            "answer": [
+              23,
+              8
+            ]
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:365",
+          "record_sha256": "f35818f8c5f30b52f22b6e3c8a033f7c6c2c37d01009318c7573cdf1d8928663",
+          "planner_call_lines": [
+            727,
+            769,
+            789
+          ],
+          "selector_event_lines": [
+            652,
+            666,
+            708
+          ],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "Vương Chi Hà",
+                  "role": "customer"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 14,
+                  "end": 26,
+                  "text": "Vương Chi Hà"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/2",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/3",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/8",
+                  "source_id": {
+                    "extracted": "pos.sqlite",
+                    "declared": "pos.sqlite",
+                    "identity": "pos.sqlite",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "11/2025"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "list",
+                "answer": [
+                  23,
+                  8
+                ]
+              },
+              "plans": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "type": "number",
+                      "measure": "debt_added",
+                      "args": {
+                        "per_day": true,
+                        "sold_before": true
+                      },
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    },
+                    {
+                      "type": "number",
+                      "measure": "debt_collected",
+                      "args": {
+                        "per_day": true,
+                        "sold_before": true
+                      },
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                79,
+                212
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "list",
+                "answer": [
+                  700,
+                  233
+                ]
+              },
+              "plans": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "type": "number",
+                      "measure": "debt_added",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    },
+                    {
+                      "type": "number",
+                      "measure": "debt_collected",
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                79,
+                212
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "list",
+                "answer": [
+                  23,
+                  8
+                ]
+              },
+              "plans": [
+                {
+                  "type": "list",
+                  "items": [
+                    {
+                      "type": "number",
+                      "measure": "debt_added",
+                      "args": {
+                        "per_day": true,
+                        "sold_before": true
+                      },
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    },
+                    {
+                      "type": "number",
+                      "measure": "debt_collected",
+                      "args": {
+                        "per_day": true,
+                        "sold_before": true
+                      },
+                      "where": [
+                        {
+                          "field": "customer",
+                          "value": "Vương Chi Hà"
+                        }
+                      ],
+                      "period": {
+                        "kind": "month",
+                        "month": "2025-11"
+                      }
+                    }
+                  ]
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                79,
+                212
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_4e280a1755de",
+      "business_id": "dev_012",
+      "question": "Lượt xe sửa điện tháng 8/25 bnhiu?",
+      "as_of_date": "2026-08-31",
+      "transition": "A->W",
+      "reference": {
+        "id": "q_4e280a1755de",
+        "type": "number",
+        "answer": 25
+      },
+      "category": "unclosed_job_taxonomy",
+      "finding": "The accepted electrical_repair key counts only the literal sửa điện subset.",
+      "support": "Raw T8-2025 contains six non-warranty sửa điện rows, nineteen làm điện rows, and one excluded BH điện warranty row. Frozen _JOB_ALIASES maps sua dien but not lam dien. SQL filtering electrical_repair returns 6. The union 6+19 agrees with reference 25, but source-declared equivalence/completeness is absent.",
+      "raw": [
+        "dev_012/SoSuaXe.xlsx:T8-2025",
+        "dev_012/README.md"
+      ],
+      "numbers": {
+        "literal_sua_dien": 6,
+        "literal_lam_dien": 19,
+        "excluded_BH_dien": 1,
+        "reference_union": 25
+      },
+      "gap": "An incomplete source vocabulary is treated as a complete category; lexical điện is rejected while selector sửa điện is admitted as a narrow key.",
+      "next": "Require a source-declared complete category binding or remain unknown. Do not add public-derived synonyms to production.",
+      "examples": "Neither lexical 203/190 nor selector 109/147 is a repair-job taxonomy example.",
+      "uncertainty": "Literal raw-label counts are verified. Reference agreement and language plausibility do not independently authorize the làm điện/sửa điện taxonomy mapping.",
+      "confidence": "High for observed plans and literal raw counts; taxonomy completeness remains unproved.",
+      "frozen58_code_pointers": [
+        "src/plan/semantic_relations.py:119-129",
+        "src/plan/scope.py:162-221"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": null,
+          "status": "all_failed",
+          "score": 0,
+          "record_pointer": "runs/lexical/records.jsonl:417",
+          "record_sha256": "3fd34e1d2959cde290d9137f4505b09d784c8ad13c2ea11069b5db441a80cefc",
+          "planner_call_lines": [
+            780,
+            823,
+            852,
+            891
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-08"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 17,
+                  "end": 27,
+                  "text": "tháng 8/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "unsupported",
+              "answer": null,
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "job",
+                      "op": "eq",
+                      "value": "điện"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                },
+                {
+                  "type": "unsupported",
+                  "reason": "The job type 'điện' could not be resolved to a known value in the shop's records."
+                }
+              ],
+              "errors": [
+                "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"điện\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"electrical_repair\"]}]"
+              ],
+              "example_rows": [
+                203,
+                190
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "unsupported",
+              "answer": null,
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "job",
+                      "op": "eq",
+                      "value": "điện"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                },
+                {
+                  "type": "unsupported",
+                  "reason": "The job 'điện' was not found in the source data."
+                }
+              ],
+              "errors": [
+                "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"điện\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"electrical_repair\"]}]"
+              ],
+              "example_rows": [
+                203,
+                190
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 6
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:364",
+          "record_sha256": "b5f22a487eb5c43e844260ea858f157b2d149fcd6823421a3f11dc2ba00e4b22",
+          "planner_call_lines": [
+            780,
+            788
+          ],
+          "selector_event_lines": [
+            710,
+            717
+          ],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-08"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 17,
+                  "end": 27,
+                  "text": "tháng 8/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 6
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "job",
+                      "op": "eq",
+                      "value": "sửa điện"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                109,
+                147
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 6
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "job",
+                      "op": "eq",
+                      "value": "sửa điện"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                109,
+                147
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_6bf3b5bc42fc",
+      "business_id": "dev_008",
+      "question": "Th5 đếm giùm có mấy khách mua từ 9 đơn trở lên?",
+      "as_of_date": "2026-07-22",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_6bf3b5bc42fc",
+        "type": "number",
+        "answer": 62
+      },
+      "category": "temporal_repair_default",
+      "finding": "Repairs replace the unbound Th5 month request with until-as-of/all history.",
+      "support": "Validated May-2026 query counts 62 customers with at least nine orders, versus 210 across history through 2026-07-22. Both independent intents leave period unknown. Selector initial plans all omit period; one repairs to May, two to until/all and form the wrong quorum.",
+      "raw": [
+        "dev_008/ChiTietHoaDon_1.xlsx:Sheet1",
+        "dev_008/ChiTietHoaDon_2.xlsx:Sheet1",
+        "dev_008/README.md"
+      ],
+      "numbers": {
+        "may_customers_at_least_9": 62,
+        "all_history_customers_at_least_9": 210
+      },
+      "gap": "A period-required repair can invent a broader window when a positive month-only request remains unbound.",
+      "next": "Resolve month-without-year scope under the rulebook or refuse defaulting to unrelated windows.",
+      "examples": "Selector 157/158 already have customer-count/threshold/month structure; lexical 77/169 also have grouped thresholds. Structurally suitable neighbors did not prevent date loss.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py:603-629"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "number",
+            "answer": 62
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:670",
+          "record_sha256": "5e774498a12e97e96f3302d776eb0c503aaa03160550bb82a5bc1a3ccb677350",
+          "planner_call_lines": [
+            1404,
+            1430
+          ],
+          "selector_event_lines": [],
+          "known_intent": {},
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 62
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                77,
+                169
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 62
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                77,
+                169
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 210
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:755",
+          "record_sha256": "17545d37d5c68185fe554a0a38ec484b098b61aefeb0eda56b23854d1ce2ce46",
+          "planner_call_lines": [
+            1414,
+            1484,
+            1537,
+            1550,
+            1593,
+            1606,
+            1639
+          ],
+          "selector_event_lines": [
+            1276,
+            1393,
+            1440
+          ],
+          "known_intent": {},
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 62
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                },
+                null,
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                }
+              ],
+              "errors": [
+                "period required",
+                "the reply was cut off at the token limit; return one complete bare JSON object"
+              ],
+              "example_rows": [
+                157,
+                158
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "length",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 2,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 210
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "until",
+                    "date": "2026-07-22"
+                  },
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                }
+              ],
+              "errors": [
+                "period required"
+              ],
+              "example_rows": [
+                157,
+                158
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 210
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "all"
+                  },
+                  "by": "customer",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 9
+                  }
+                }
+              ],
+              "errors": [
+                "period required"
+              ],
+              "example_rows": [
+                157,
+                158
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_94acd8f437f4",
+      "business_id": "dev_006",
+      "question": "T5/2026 sp nao lai gop nhieu nhat?",
+      "as_of_date": "2026-08-08",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_94acd8f437f4",
+        "type": "string",
+        "answer": "Blackmores Bio C 1000mg hộp 31 viên"
+      },
+      "category": "requested_measure_substitution",
+      "finding": "Gross-profit item ranking is replaced by sold quantity and then import quantity.",
+      "support": "Raw SQLite sales lines were deduplicated across all fields (72,411 to 71,061), with whole cancelled/returned orders excluded. May profit maximum is SP0080 Blackmores Bio C 1000mg hộp 31 viên at 8,693,565; sold-quantity maximum is SP0004 Tiffy Dey at 1,164 base units; import-quantity maximum is SP0019 Povidine at 133 recorded import units. Selector majority uses import_qty.",
+      "raw": [
+        "dev_006/pos.sqlite:chi_tiet_don.GiaVonLucBan,SL,TriGia",
+        "dev_006/pos.sqlite:chi_tiet_nhap+phieu_nhap+san_pham",
+        "dev_006/README.md"
+      ],
+      "numbers": {
+        "profit_item": "SP0080",
+        "profit": 8693565,
+        "sold_quantity_item": "SP0004",
+        "sold_quantity": 1164,
+        "import_quantity_item": "SP0019",
+        "import_quantity": 133
+      },
+      "gap": "Intent binds the month but leaves gross-profit measure unknown, permitting unrelated rank measures.",
+      "next": "Bind the requested ranking measure independently; sales profit, sold quantity and imported quantity are different contracts.",
+      "examples": "Selector 140/201 are sold-quantity item rankings, not import rankings. The later import_qty switch is not literal example copying. Lexical 67/192 are daily revenue rankings yet its profit quorum is correct.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py:511-526"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "string",
+            "answer": "Blackmores Bio C 1000mg hộp 31 viên"
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:554",
+          "record_sha256": "94f0c090e32a80be05296b262e37693f6d017bee211da0fed48b15cec2c56c48",
+          "planner_call_lines": [
+            1175,
+            1187,
+            1201
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-05"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "T5/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Blackmores Bio C 1000mg hộp 31 viên"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "gross_profit",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "order": "desc",
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                67,
+                192
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Tiffy Dey hộp 25 vỉ x 4 viên"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "order_count",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "order": "desc",
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                67,
+                192
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Blackmores Bio C 1000mg hộp 31 viên"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "gross_profit",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "order": "desc",
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                67,
+                192
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "string",
+            "answer": "Povidine 10% chai 90ml"
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:560",
+          "record_sha256": "1fd0cb1a07f9cf6b968f854586f20be652cbb5d6755aeb3f2ec82ba5db8a20a3",
+          "planner_call_lines": [
+            1183,
+            1203,
+            1212
+          ],
+          "selector_event_lines": [
+            1068,
+            1079,
+            1099
+          ],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-05"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "T5/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Tiffy Dey hộp 25 vỉ x 4 viên"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "qty",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                140,
+                201
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Povidine 10% chai 90ml"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "import_qty",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                140,
+                201
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "string",
+                "answer": "Povidine 10% chai 90ml"
+              },
+              "plans": [
+                {
+                  "type": "string",
+                  "measure": "import_qty",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-05"
+                  },
+                  "by": "item",
+                  "pick": {
+                    "k": 1,
+                    "output": "key"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                140,
+                201
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_af0446a26a67",
+      "business_id": "dev_007",
+      "question": "Th 11/25 bình quân mỗi đơn dthu bnhiu?",
+      "as_of_date": "2026-09-19",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_af0446a26a67",
+        "type": "number",
+        "answer": 529401
+      },
+      "category": "temporal_entity_span_collision",
+      "finding": "The month token 11 in Th 11/25 is also grounded as table 11 and becomes an extra filter.",
+      "support": "Both intents bind month=2025-11 and table 11 from span 3..5, inside period span 0..8. Raw CSV aggregation reproduces whole-shop 890,452,500 / 1,682 = 529,401 after rounding, versus table 11's 26,665,000 / 47 = 567,340. No table was requested.",
+      "raw": [
+        "dev_007/chi_tiet_hoa_don.csv:Bàn,Ngày giao dịch,Thành tiền,Mã bill",
+        "dev_007/README.md"
+      ],
+      "numbers": {
+        "whole_revenue": 890452500,
+        "whole_orders": 1682,
+        "table_11_revenue": 26665000,
+        "table_11_orders": 47
+      },
+      "gap": "Literal entity linking reuses a numeric token already consumed by a temporal span, and scope checking accepts that false grounding.",
+      "next": "Resolve incompatible temporal/identifier span ownership before entity admission.",
+      "examples": "All examples are plain avg_order_value without table predicates: lexical 237/21; selector 114/215. Tags do not explain the false grounding.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/scope.py:162-221",
+        "src/plan/intent.py (_question_semantics)"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "number",
+            "answer": 529401
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:876",
+          "record_sha256": "a0ec5a1e57f6774d138bcc07baad93e64c47c6bb69386ce42aa79f4456818700",
+          "planner_call_lines": [
+            1844,
+            1861
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "11",
+                  "role": "table"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 3,
+                  "end": 5,
+                  "text": "11"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "chi_tiet_hoa_don.csv",
+                    "declared": "chi_tiet_hoa_don.csv",
+                    "identity": "chi_tiet_hoa_don.csv",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Th 11/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 529401
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "avg_order_value",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                237,
+                21
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 529401
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "avg_order_value",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                237,
+                21
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 567340
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:900",
+          "record_sha256": "802376aad8b6029eb40014894c89fafdbe88cea023c75377b3bc8fb01145e7ed",
+          "planner_call_lines": [
+            1907,
+            1920
+          ],
+          "selector_event_lines": [
+            1678,
+            1732
+          ],
+          "known_intent": {
+            "entities": {
+              "state": "known",
+              "value": [
+                {
+                  "value": "11",
+                  "role": "table"
+                }
+              ],
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 3,
+                  "end": 5,
+                  "text": "11"
+                },
+                {
+                  "source": "semantic",
+                  "pointer": "/source_bindings/0",
+                  "source_id": {
+                    "extracted": "chi_tiet_hoa_don.csv",
+                    "declared": "chi_tiet_hoa_don.csv",
+                    "identity": "chi_tiet_hoa_don.csv",
+                    "transform": "exact"
+                  }
+                }
+              ]
+            },
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 8,
+                  "text": "Th 11/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 567340
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "avg_order_value",
+                  "where": [
+                    {
+                      "field": "table",
+                      "value": "11"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                114,
+                215
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 567340
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "avg_order_value",
+                  "where": [
+                    {
+                      "field": "table",
+                      "value": "11"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                114,
+                215
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_bfbe25641230",
+      "business_id": "dev_003",
+      "question": "06/2026 khach tra bot no mua chiu duoc bnhiu tien?",
+      "as_of_date": "2026-08-21",
+      "transition": "A->W",
+      "reference": {
+        "id": "q_bfbe25641230",
+        "type": "number",
+        "answer": 3100314
+      },
+      "category": "debt_operation_substitution",
+      "finding": "Credit-debt repayment is misread as returned-goods revenue; status repair preserves the wrong operation.",
+      "support": "The README defines each payment event, and rulebook debt collection uses payments after purchase day. A validated debt_collected plan returns 3,100,314 in both arms. Selector majority changes Khách trả to returned while retaining revenue; counted excludes returned orders, producing 0.",
+      "raw": [
+        "dev_003/BanHang_PhieuThu.xlsx",
+        "dev_003/BanHang_TongHop_2025.xlsx:BanHang",
+        "dev_003/BanHang_TongHop_2026.xlsx:BanHang",
+        "dev_003/README.md"
+      ],
+      "numbers": {
+        "debt_collected": 3100314,
+        "wrong_returned_revenue": 0
+      },
+      "gap": "Only period is bound. Enum repair does not establish whether the operation is debt collection or merchandise return.",
+      "next": "Bind the requested debt-flow operation before accepting or repairing a monetary measure.",
+      "examples": "Both banks are unrelated revenue scalars: lexical 32/76; selector 109/51. Lexical produces three different answers and abstains; selector produces a wrong zero quorum.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py:511-526"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": null,
+          "status": "no_agreement",
+          "score": 0,
+          "record_pointer": "runs/lexical/records.jsonl:738",
+          "record_sha256": "ad287917b7593e6fd69330736a2d2244586ea0b497940247c60f141f413bee5a",
+          "planner_call_lines": [
+            1514,
+            1532,
+            1539,
+            1552,
+            1581,
+            1591
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-06"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "06/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 0
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "Khách trả"
+                    },
+                    {
+                      "field": "payment_method",
+                      "op": "eq",
+                      "value": "Ghi nợ"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "returned"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [
+                "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+              ],
+              "example_rows": [
+                32,
+                76
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 3100314
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "Khách trả"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "returned"
+                    },
+                    {
+                      "field": "payment_method",
+                      "op": "eq",
+                      "value": "Ghi nợ"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "debt_collected",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [
+                "status must be one of ['cancelled', 'completed', 'returned', 'shipping']",
+                "scope contradiction: [{\"field\": \"payment_method\", \"state\": \"contradiction\", \"actual\": \"Ghi nợ\", \"plan_path\": \"$.where[1]\", \"reason\": \"repair introduced an entity absent from the original question\", \"evidence_source\": \"original_question\", \"expected_source_identities\": []}]"
+              ],
+              "example_rows": [
+                32,
+                76
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 2,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 3915200
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "payment_method",
+                      "op": "eq",
+                      "value": "Ghi nợ"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                32,
+                76
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 0
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:739",
+          "record_sha256": "4faa5286ace46577f88f7528529828b56fe3ac0b8bb7a6b9a4d102fd52821b85",
+          "planner_call_lines": [
+            1523,
+            1531,
+            1575,
+            1588,
+            1607
+          ],
+          "selector_event_lines": [
+            1374,
+            1388,
+            1425
+          ],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2026-06"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 7,
+                  "text": "06/2026"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 0
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "Khách trả"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "returned"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [
+                "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+              ],
+              "example_rows": [
+                109,
+                51
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 3100314
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "debt_collected",
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                109,
+                51
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 0
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "Khách trả"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                },
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "where": [
+                    {
+                      "field": "status",
+                      "op": "eq",
+                      "value": "returned"
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2026-06"
+                  }
+                }
+              ],
+              "errors": [
+                "status must be one of ['cancelled', 'completed', 'returned', 'shipping']"
+              ],
+              "example_rows": [
+                109,
+                51
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_d76d6563e547",
+      "business_id": "dev_006",
+      "question": "11/25 tiem lai gop bao nhieu z?",
+      "as_of_date": "2026-08-08",
+      "transition": "C->W",
+      "reference": {
+        "id": "q_d76d6563e547",
+        "type": "number",
+        "answer": 75697557
+      },
+      "category": "requested_measure_substitution",
+      "finding": "Gross profit is replaced by revenue in the selector majority.",
+      "support": "Independent deduplicated raw SQLite calculation gives 4,301 eligible November lines, revenue 275,770,400 and gross profit 75,697,557 using recorded sale-unit costs. One selector sample computes correct profit; two compute revenue. Only period is bound in intent.",
+      "raw": [
+        "dev_006/pos.sqlite:chi_tiet_don.GiaVonLucBan,SL,TriGia",
+        "dev_006/pos.sqlite:don_hang",
+        "dev_006/README.md"
+      ],
+      "numbers": {
+        "eligible_lines": 4301,
+        "gross_profit": 75697557,
+        "revenue": 275770400
+      },
+      "gap": "The positive gross-profit request lacks an independent measure contract even though line cost is recorded.",
+      "next": "Bind supported requested gross profit, rather than accept a different monetary metric.",
+      "examples": "Both banks have identical revenue/month/scalar tags: lexical 199/27; selector 1/24. Tag metrics alone cannot explain the regression.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py:511-526"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "number",
+            "answer": 75697557
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:55",
+          "record_sha256": "3bf3c3466e0936cc1bc2ba350e24966661e1c64a92d623ce947d6aa2ae33e6c4",
+          "planner_call_lines": [
+            109,
+            116
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 5,
+                  "text": "11/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 75697557
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "gross_profit",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                199,
+                27
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 75697557
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "gross_profit",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                199,
+                27
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 275770400
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:56",
+          "record_sha256": "2a0cd0d28156dfc3942d8a51ff7b80f105f11cb4da97f6530998aeeac031580b",
+          "planner_call_lines": [
+            112,
+            119,
+            125
+          ],
+          "selector_event_lines": [
+            106,
+            119,
+            122
+          ],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-11"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 5,
+                  "text": "11/25"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 75697557
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "gross_profit",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                1,
+                24
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 275770400
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                1,
+                24
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 275770400
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-11"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                1,
+                24
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "q_f5fae09ccd1e",
+      "business_id": "dev_001",
+      "question": "Tháng 8/2025 có mấy bữa tiệm bán được từ 10 củ trở lên?",
+      "as_of_date": "2026-07-08",
+      "transition": "C->W",
+      "reference": {
+        "answer": 7,
+        "id": "q_f5fae09ccd1e",
+        "type": "number"
+      },
+      "category": "grouped_output_grain",
+      "finding": "Count of days meeting a revenue threshold becomes count of individual orders meeting it.",
+      "support": "Validated daily SQL has seven August-2025 dates with revenue >=10,000,000; individual-order threshold SQL returns 0. Selector sample 0 attempts grouped day revenue with unsupported per_day+by and two cutoffs. Its two accepted later samples use order grain.",
+      "raw": [
+        "dev_001/So_chi_tiet_ban_hang.xlsx:Sheet1",
+        "dev_001/README.md"
+      ],
+      "numbers": {
+        "days_reaching_threshold": 7,
+        "orders_reaching_threshold": 0
+      },
+      "gap": "The colloquial count-of-days request does not bind output grain; a different threshold grain passes after repair.",
+      "next": "Bind group grain and threshold target separately from base metric and preserve both through repair.",
+      "examples": "Lexical row 26 is a daily revenue threshold count; selector 235/49 are individual-order revenue threshold counts. This aligns with the wrong plan but is not a causal ablation.",
+      "confidence": "High for the observed semantic mismatch; selector causality is not established.",
+      "frozen58_code_pointers": [
+        "src/plan/intent.py (_question_semantics)",
+        "src/plan/engine.py (per_day with grouping guard)"
+      ],
+      "arms": {
+        "lexical": {
+          "prediction": {
+            "type": "number",
+            "answer": 7
+          },
+          "status": "agree",
+          "score": 1,
+          "record_pointer": "runs/lexical/records.jsonl:131",
+          "record_sha256": "07ea67ecb0f3792dc156d6a16560b6c827e43e7818ceab40bbea4b38597bcb38",
+          "planner_call_lines": [
+            261,
+            279
+          ],
+          "selector_event_lines": [],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-08"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 12,
+                  "text": "Tháng 8/2025"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 7
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  },
+                  "by": "day",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 10000000
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                169,
+                26
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 7
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  },
+                  "by": "day",
+                  "pick": {
+                    "output": "count"
+                  },
+                  "having": {
+                    "op": "gte",
+                    "value": 10000000
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                169,
+                26
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        },
+        "selector": {
+          "prediction": {
+            "type": "number",
+            "answer": 0
+          },
+          "status": "agree",
+          "score": -1,
+          "record_pointer": "runs/selector/records.jsonl:213",
+          "record_sha256": "267e3d2ba5231d960423e6fe439e1cd6123d47efbac226e705a7a1b15fbeb399",
+          "planner_call_lines": [
+            308,
+            354,
+            405,
+            420,
+            475
+          ],
+          "selector_event_lines": [
+            230,
+            370,
+            384
+          ],
+          "known_intent": {
+            "period": {
+              "state": "known",
+              "value": {
+                "kind": "month",
+                "month": "2025-08"
+              },
+              "evidence": [
+                {
+                  "source": "question",
+                  "start": 0,
+                  "end": 12,
+                  "text": "Tháng 8/2025"
+                }
+              ]
+            }
+          },
+          "source_fact_certificates": [],
+          "samples": [
+            {
+              "i": 0,
+              "status": "failed",
+              "answer": null,
+              "plans": [
+                null,
+                {
+                  "type": "number",
+                  "measure": "revenue",
+                  "args": {
+                    "per_day": true
+                  },
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  },
+                  "by": "day",
+                  "having": {
+                    "op": "gte",
+                    "value": 10000000
+                  },
+                  "compare": null
+                },
+                null
+              ],
+              "errors": [
+                "the reply was cut off at the token limit; return one complete bare JSON object",
+                "per_day with by is not supported",
+                "the reply was cut off at the token limit; return one complete bare JSON object"
+              ],
+              "example_rows": [
+                235,
+                49
+              ],
+              "sql_evidence_pointer": "record.samples[i=0].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "length",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 1,
+                  "mode": "repair",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                },
+                {
+                  "attempt_index": 2,
+                  "mode": "repair",
+                  "finish_reason": "length",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 0
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "order_revenue",
+                      "op": "gte",
+                      "value": 10000000
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                235,
+                49
+              ],
+              "sql_evidence_pointer": "record.samples[i=1].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "status": "answered",
+              "answer": {
+                "type": "number",
+                "answer": 0
+              },
+              "plans": [
+                {
+                  "type": "number",
+                  "measure": "order_count",
+                  "where": [
+                    {
+                      "field": "order_revenue",
+                      "op": "gte",
+                      "value": 10000000
+                    }
+                  ],
+                  "period": {
+                    "kind": "month",
+                    "month": "2025-08"
+                  }
+                }
+              ],
+              "errors": [],
+              "example_rows": [
+                235,
+                49
+              ],
+              "sql_evidence_pointer": "record.samples[i=2].sql",
+              "attempts": [
+                {
+                  "attempt_index": 0,
+                  "mode": "initial",
+                  "finish_reason": "stop",
+                  "cutoff_recovery": "legacy"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "selected_examples": {
+    "1": {
+      "pointer": "src/plan/examples.jsonl:2",
+      "as_of_date": "2026-06-16",
+      "business_id": "biz_102",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "type": "number"
+      },
+      "question": "Doanh thu tháng 6/2025 bao nhiêu?"
+    },
+    "5": {
+      "pointer": "src/plan/examples.jsonl:6",
+      "as_of_date": "2025-10-22",
+      "business_id": "biz_102",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "today"
+        },
+        "type": "number"
+      },
+      "question": "Tính riêng ngày hôm nay, cửa hàng bán được bao nhiêu đơn hàng?"
+    },
+    "21": {
+      "pointer": "src/plan/examples.jsonl:22",
+      "as_of_date": "2025-08-12",
+      "business_id": "biz_103",
+      "plan": {
+        "args": {},
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "last_week"
+        },
+        "type": "number"
+      },
+      "question": "e tuan roi dthu binh quan moi don hang la bnhiu ha"
+    },
+    "24": {
+      "pointer": "src/plan/examples.jsonl:25",
+      "as_of_date": "2026-06-24",
+      "business_id": "biz_105",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "type": "number"
+      },
+      "question": "Cho mình biết doanh thu tháng 1/2026."
+    },
+    "26": {
+      "pointer": "src/plan/examples.jsonl:27",
+      "as_of_date": "2026-06-24",
+      "business_id": "biz_105",
+      "plan": {
+        "args": {},
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 10000000
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-02"
+        },
+        "pick": {
+          "output": "count"
+        },
+        "type": "number"
+      },
+      "question": "Có mấy ngày trong tháng 2/2025 cửa hàng bán đc từ 10.000.000 đồng trở lên"
+    },
+    "27": {
+      "pointer": "src/plan/examples.jsonl:28",
+      "as_of_date": "2026-06-24",
+      "business_id": "biz_105",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "type": "number"
+      },
+      "question": "Doanh thu tháng 9/2025 bao nhiêu vậy?"
+    },
+    "32": {
+      "pointer": "src/plan/examples.jsonl:33",
+      "as_of_date": "2026-06-24",
+      "business_id": "biz_105",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "item",
+            "op": "eq",
+            "value": "topping trân châu đen"
+          }
+        ]
+      },
+      "question": "tháng 11/2025 bán topping trân châu đen được bnhiu tiền"
+    },
+    "49": {
+      "pointer": "src/plan/examples.jsonl:50",
+      "as_of_date": "2026-09-14",
+      "business_id": "biz_106",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "order_revenue",
+            "op": "gte",
+            "value": 55000
+          }
+        ]
+      },
+      "question": "Đếm số đơn hàng tháng 4/2025 có tiền hàng từ 55.000 đồng trở lên."
+    },
+    "51": {
+      "pointer": "src/plan/examples.jsonl:52",
+      "as_of_date": "2026-07-22",
+      "business_id": "biz_107",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "item",
+            "op": "eq",
+            "value": "Nước rửa chén Sunlight 750g"
+          }
+        ]
+      },
+      "question": "Doanh thu của Nước rửa chén Sunlight 750g trong tháng 7 năm 2025 là bao nhiêu?"
+    },
+    "61": {
+      "pointer": "src/plan/examples.jsonl:62",
+      "as_of_date": "2026-05-29",
+      "business_id": "biz_108",
+      "plan": {
+        "args": {},
+        "compare": {
+          "kind": "share"
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-01"
+        },
+        "type": "percent",
+        "where": [
+          {
+            "field": "item_group",
+            "op": "eq",
+            "value": "mì gói"
+          }
+        ]
+      },
+      "question": "Cho hỏi doanh thu nhóm hàng mì gói chiếm bao nhiêu phần trăm tổng doanh thu tháng 1 năm 2025?"
+    },
+    "67": {
+      "pointer": "src/plan/examples.jsonl:68",
+      "as_of_date": "2026-05-29",
+      "business_id": "biz_108",
+      "plan": {
+        "args": {},
+        "by": "day",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "pick": {
+          "k": 1,
+          "output": "key"
+        },
+        "type": "date"
+      },
+      "question": "Tháng 12/2025 ngày nào cửa hàng bán đc nhiều tiền nhất?"
+    },
+    "68": {
+      "pointer": "src/plan/examples.jsonl:69",
+      "as_of_date": "2026-05-29",
+      "business_id": "biz_108",
+      "plan": {
+        "args": {},
+        "compare": {
+          "kind": "share"
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "type": "percent",
+        "where": [
+          {
+            "field": "customer_group",
+            "op": "eq",
+            "value": "thân thiết"
+          }
+        ]
+      },
+      "question": "Trong tổng dthu tháng 3/2025, phần của khách nhóm thân thiết là mấy phần trăm"
+    },
+    "71": {
+      "pointer": "src/plan/examples.jsonl:72",
+      "as_of_date": "2026-05-29",
+      "business_id": "biz_108",
+      "plan": {
+        "args": {},
+        "compare": {
+          "kind": "share"
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "type": "percent",
+        "where": [
+          {
+            "field": "customer_group",
+            "op": "eq",
+            "value": "thân thiết"
+          }
+        ]
+      },
+      "question": "trong tổng dthu tháng 4/2026, phần của khachs nhoms thân thiết là mấy %"
+    },
+    "74": {
+      "pointer": "src/plan/examples.jsonl:75",
+      "as_of_date": "2026-03-03",
+      "business_id": "biz_109",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "yesterday"
+        },
+        "type": "number"
+      },
+      "question": "Hôm qua cửa hàng bán được mấy đơn ạ?"
+    },
+    "76": {
+      "pointer": "src/plan/examples.jsonl:77",
+      "as_of_date": "2026-08-05",
+      "business_id": "biz_109",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "staff",
+            "op": "eq",
+            "value": "NV003"
+          }
+        ]
+      },
+      "question": "Tháng 1/2026 nhân viên mã NV003 bán được bao nhiêu tiền?"
+    },
+    "77": {
+      "pointer": "src/plan/examples.jsonl:78",
+      "as_of_date": "2026-08-05",
+      "business_id": "biz_109",
+      "plan": {
+        "args": {},
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 3
+        },
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "pick": {
+          "output": "count"
+        },
+        "type": "number"
+      },
+      "question": "Tháng 4/2026 có bao nhiêu khách mua từ 3 đơn trở lên nhỉ?"
+    },
+    "79": {
+      "pointer": "src/plan/examples.jsonl:80",
+      "as_of_date": "2026-08-05",
+      "business_id": "biz_109",
+      "plan": {
+        "items": [
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "cash"
+              }
+            ]
+          },
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "cod"
+              }
+            ]
+          }
+        ],
+        "type": "list"
+      },
+      "question": "Tháng 7/2026, doanh thu các đơn trả bằng tiền mặt là bao nhiêu, doanh thu các đơn trả bằng COD là bao nhiêu?"
+    },
+    "94": {
+      "pointer": "src/plan/examples.jsonl:95",
+      "as_of_date": "2026-05-03",
+      "business_id": "biz_110",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "today"
+        },
+        "type": "number"
+      },
+      "question": "hnay cửa hangf có nhiêu ddown"
+    },
+    "105": {
+      "pointer": "src/plan/examples.jsonl:106",
+      "as_of_date": "2026-08-19",
+      "business_id": "biz_111",
+      "plan": {
+        "args": {},
+        "compare": {
+          "kind": "share"
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "type": "percent",
+        "where": [
+          {
+            "field": "customer_group",
+            "op": "eq",
+            "value": "thân thiết"
+          }
+        ]
+      },
+      "question": "trong tong doanh thu thang 10/2025, phan cua khach nhom than thiet la may phan tram"
+    },
+    "106": {
+      "pointer": "src/plan/examples.jsonl:107",
+      "as_of_date": "2026-08-19",
+      "business_id": "biz_111",
+      "plan": {
+        "args": {},
+        "compare": {
+          "kind": "share"
+        },
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "type": "percent",
+        "where": [
+          {
+            "field": "item_group",
+            "op": "eq",
+            "value": "sinh tố"
+          }
+        ]
+      },
+      "question": "ê doanh thu nhoms hàng sinh tố chiếm bao nhiêu % tổng doanh thu thangs 9 năm 2025"
+    },
+    "109": {
+      "pointer": "src/plan/examples.jsonl:110",
+      "as_of_date": "2026-07-31",
+      "business_id": "biz_112",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "item",
+            "op": "eq",
+            "value": "Espresso (double)"
+          }
+        ]
+      },
+      "question": "Tháng 1/2026 bán Espresso (double) đc bao nhiêu tiền?"
+    },
+    "114": {
+      "pointer": "src/plan/examples.jsonl:115",
+      "as_of_date": "2026-07-31",
+      "business_id": "biz_112",
+      "plan": {
+        "args": {},
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "type": "number"
+      },
+      "question": "giá trị trung bình một đơn tháng 4/2026 là nhiêu"
+    },
+    "132": {
+      "pointer": "src/plan/examples.jsonl:133",
+      "as_of_date": "2025-07-25",
+      "business_id": "biz_114",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "today"
+        },
+        "type": "number"
+      },
+      "question": "Hôm nay bán được mấy đơn hàng?"
+    },
+    "140": {
+      "pointer": "src/plan/examples.jsonl:141",
+      "as_of_date": "2026-09-03",
+      "business_id": "biz_116",
+      "plan": {
+        "args": {},
+        "by": "item",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "pick": {
+          "k": 5,
+          "output": "key"
+        },
+        "type": "list"
+      },
+      "question": "5 mặt hàng bán chạy nhất tháng 6/2025 là những mặt hàng nào vậy?"
+    },
+    "147": {
+      "pointer": "src/plan/examples.jsonl:148",
+      "as_of_date": "2026-09-03",
+      "business_id": "biz_116",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "item",
+            "op": "eq",
+            "value": "Thép hộp 40x80 dày 1.4mm cây 6m"
+          }
+        ]
+      },
+      "question": "tháng 2/2026 bán thép hộp 40x80 dày 1.4mm cây 6m dc bao nhiêu tiền"
+    },
+    "157": {
+      "pointer": "src/plan/examples.jsonl:158",
+      "as_of_date": "2026-05-20",
+      "business_id": "biz_117",
+      "plan": {
+        "args": {},
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 3
+        },
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "pick": {
+          "output": "count"
+        },
+        "type": "number"
+      },
+      "question": "Trong tháng 1 năm 2026, số khách mua ít nhất 3 đơn là bao nhiêu?"
+    },
+    "158": {
+      "pointer": "src/plan/examples.jsonl:159",
+      "as_of_date": "2026-05-20",
+      "business_id": "biz_117",
+      "plan": {
+        "args": {},
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 4
+        },
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "pick": {
+          "output": "count"
+        },
+        "type": "number"
+      },
+      "question": "Trong tháng 10 năm 2025, số khách mua ít nhất 4 đơn là bao nhiêu?"
+    },
+    "169": {
+      "pointer": "src/plan/examples.jsonl:170",
+      "as_of_date": "2026-09-10",
+      "business_id": "biz_118",
+      "plan": {
+        "args": {},
+        "by": "item",
+        "having": {
+          "op": "gte",
+          "value": 35
+        },
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-02"
+        },
+        "pick": {
+          "output": "count"
+        },
+        "type": "number"
+      },
+      "question": "Tháng 2/2025 có mấy mặt hàng được mua ở 35 đơn khác nhau trở lên?"
+    },
+    "190": {
+      "pointer": "src/plan/examples.jsonl:191",
+      "as_of_date": "2026-06-06",
+      "business_id": "biz_126",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "type": "number"
+      },
+      "question": "Doanh thu tháng 4/2026 bao nhiêu?"
+    },
+    "192": {
+      "pointer": "src/plan/examples.jsonl:193",
+      "as_of_date": "2026-06-06",
+      "business_id": "biz_126",
+      "plan": {
+        "args": {},
+        "by": "day",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "pick": {
+          "k": 1,
+          "output": "key"
+        },
+        "type": "date"
+      },
+      "question": "Tháng 3/2025 ngày nào cửa hàng bán được nhiều tiền nhất?"
+    },
+    "199": {
+      "pointer": "src/plan/examples.jsonl:200",
+      "as_of_date": "2026-06-06",
+      "business_id": "biz_126",
+      "plan": {
+        "args": {},
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-05"
+        },
+        "type": "number"
+      },
+      "question": "doanh thu tháng 5/2026 bao nhiêu"
+    },
+    "201": {
+      "pointer": "src/plan/examples.jsonl:202",
+      "as_of_date": "2026-06-06",
+      "business_id": "biz_126",
+      "plan": {
+        "args": {},
+        "by": "item",
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "pick": {
+          "k": 1,
+          "output": "key"
+        },
+        "type": "string"
+      },
+      "question": "thang 4/2025 hang nao ban chay nhat nhi"
+    },
+    "203": {
+      "pointer": "src/plan/examples.jsonl:204",
+      "as_of_date": "2026-07-28",
+      "business_id": "biz_127",
+      "plan": {
+        "items": [
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-10"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "cod"
+              }
+            ]
+          },
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "month",
+              "month": "2025-10"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "ewallet"
+              }
+            ]
+          }
+        ],
+        "type": "list"
+      },
+      "question": "Doanh thu các đơn trả bằng COD và doanh thu các đơn trả bằng ví điện tử tháng 10/2025 lần lượt là bao nhiêu?"
+    },
+    "209": {
+      "pointer": "src/plan/examples.jsonl:210",
+      "as_of_date": "2026-07-28",
+      "business_id": "biz_127",
+      "plan": {
+        "args": {},
+        "measure": "qty",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "item",
+            "op": "eq",
+            "value": "cơm trắng"
+          }
+        ]
+      },
+      "question": "thang 11/2025 mon com trang ban dc total bnhiu phan"
+    },
+    "212": {
+      "pointer": "src/plan/examples.jsonl:213",
+      "as_of_date": "2026-07-28",
+      "business_id": "biz_127",
+      "plan": {
+        "items": [
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "cod"
+              }
+            ]
+          },
+          {
+            "args": {},
+            "measure": "revenue",
+            "period": {
+              "kind": "this_month"
+            },
+            "type": "number",
+            "where": [
+              {
+                "field": "payment_method",
+                "op": "eq",
+                "value": "cash"
+              }
+            ]
+          }
+        ],
+        "type": "list"
+      },
+      "question": "tháng này, dthu các ddown trả bằng cod và các đơn trả bằng tm mỗi loại bao nhiêu"
+    },
+    "215": {
+      "pointer": "src/plan/examples.jsonl:216",
+      "as_of_date": "2026-09-07",
+      "business_id": "biz_128",
+      "plan": {
+        "args": {},
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "type": "number"
+      },
+      "question": "Cho hỏi giá trị trung bình một đơn tháng 4/2025 là bao nhiêu?"
+    },
+    "235": {
+      "pointer": "src/plan/examples.jsonl:236",
+      "as_of_date": "2026-08-29",
+      "business_id": "biz_130",
+      "plan": {
+        "args": {},
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "type": "number",
+        "where": [
+          {
+            "field": "order_revenue",
+            "op": "gte",
+            "value": 430000
+          }
+        ]
+      },
+      "question": "tháng 9/2025 có mấy đơn có doanh thu từ 430.000 đồng trở lên"
+    },
+    "237": {
+      "pointer": "src/plan/examples.jsonl:238",
+      "as_of_date": "2026-08-29",
+      "business_id": "biz_130",
+      "plan": {
+        "args": {},
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "type": "number"
+      },
+      "question": "trung binh moi don thang 6/2026 mang ve bao nhieu dthu"
+    }
+  },
+  "next_step_candidates_not_implemented": [
+    "Independent requested field/measure/total-versus-rate/grain contracts, retained through repairs; do not accept an executable proxy as semantic evidence.",
+    "Temporal scope and date/entity span ownership, with no all-history repair default when a positive unresolved time cue remains.",
+    "Source-proved denominator populations and complete source-declared job categories; unknown where provenance does not close the category."
+  ],
+  "cohort_mechanism_counts": {
+    "debt_operation_substitution": 1,
+    "denominator_scope": 1,
+    "grouped_output_grain": 1,
+    "requested_measure_substitution": 2,
+    "required_attribute_substitution": 1,
+    "temporal_entity_span_collision": 1,
+    "temporal_repair_default": 1,
+    "temporal_scope": 1,
+    "unclosed_job_taxonomy": 1,
+    "unsolicited_rate_argument": 1
+  }
+}

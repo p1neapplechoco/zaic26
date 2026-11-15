@@ -1,0 +1,2510 @@
+{
+  "status": "POST_GRADE_READ_ONLY_DIAGNOSIS",
+  "scope": "persistent W->W13 plus A->A28 only",
+  "source": "original frozen58 / CACHE8 / SEM36; main V68 not used",
+  "source_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+  "cohort_counts": {
+    "total": 41,
+    "wrong_both": 13,
+    "abstain_both": 28,
+    "with_at_least_one_correct_sample": 9
+  },
+  "groups": {
+    "metric_binding": {
+      "count": 3,
+      "ids": [
+        "q_08f075b54698",
+        "q_0a9819711554",
+        "q_b4171cc74531"
+      ]
+    },
+    "customer_display": {
+      "count": 5,
+      "ids": [
+        "q_575157e63e1c",
+        "q_67412073e116",
+        "q_693e2a329c10",
+        "q_b0bffe2031c5",
+        "q_b38db1ef2bcc"
+      ]
+    },
+    "repair_source_adapter": {
+      "count": 4,
+      "ids": [
+        "q_32733a8ce625",
+        "q_7de8d58e315c",
+        "q_b6d750b9ba50",
+        "q_c38425d8aec8"
+      ]
+    },
+    "unit_or_model_cohort": {
+      "count": 3,
+      "ids": [
+        "q_393d0d4ee0e2",
+        "q_4162fa76a222",
+        "q_ce16270f4c20"
+      ]
+    },
+    "stock_metric_binding": {
+      "count": 1,
+      "ids": [
+        "q_4d20e306e0bc"
+      ]
+    },
+    "item_name_resolution": {
+      "count": 8,
+      "ids": [
+        "q_3b20bc6d6427",
+        "q_5160c511711f",
+        "q_56ffb6b638d7",
+        "q_5971d8343cc7",
+        "q_9ee4a6de0ca1",
+        "q_d27e2e7a44a6",
+        "q_f963e5fc774c",
+        "q_f9c2f8a2a73e"
+      ]
+    },
+    "cutoff_and_quorum": {
+      "count": 3,
+      "ids": [
+        "q_4c24acd737a8",
+        "q_6d42e3d7b79b",
+        "q_78b9ca050ca1"
+      ]
+    },
+    "absence_proof_boundary": {
+      "count": 11,
+      "ids": [
+        "q_1bd68f25b288",
+        "q_1d7f8fb3a5df",
+        "q_35b891c4eebe",
+        "q_408c2137f088",
+        "q_611bf24dd2f9",
+        "q_6e929cf36203",
+        "q_7c6452fd1c4b",
+        "q_a897b21c864d",
+        "q_b5e65648c9dc",
+        "q_e2e4e0639619",
+        "q_fa1084dc1d3f"
+      ]
+    },
+    "period_entity_binding": {
+      "count": 2,
+      "ids": [
+        "q_014cdcc1da6e",
+        "q_052834325528"
+      ]
+    },
+    "hour_output_type": {
+      "count": 1,
+      "ids": [
+        "q_203767dd52af"
+      ]
+    }
+  },
+  "provenance": {
+    "analysis_sha256": "77c7db3efdce72aad8f455bd892f6e15ad4099a8a63a808ad44f294442f09d60",
+    "records_sha256": {
+      "lexical": "8178475aad1d5b9a21e8da126360758f04c3ccbd1ee9e8c3dcc5f964f1d96e5d",
+      "selector": "2b953c0a477b092c804ca398bbbea7d449b9f5c6688d196515abb6aeeefa44e6"
+    },
+    "reference_sha256": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3",
+    "input_restore_sha256": "32e230b6ab65773c0739109744da5d019f25606ac0717983780332d26f1d7eff",
+    "raw_main97_verified_against_restore": true
+  },
+  "limits": [
+    "All cases and references were opened only after the parent post-exit grading gate passed.",
+    "This historically observed public cohort is diagnostic, not a blind generalization test.",
+    "No source/model/pool/configuration or production alias was changed; no model call was made.",
+    "Observed scored-correct samples are distinct from manually edited engine plans. Manual checks bypass full pipeline request/scope proof and use temporary reconstructed frozen58 caches.",
+    "Unanswerable reference labels are not source-absence certificates; all eleven absence cases remain unproved in this review.",
+    "Customer references select among multiple genuine raw forms; retaining raw labels alone does not establish a unique display policy.",
+    "Separate sales-cost prototype native audit stayed unknown under report-prefix coverage; no recovery from that prototype is credited."
+  ],
+  "cases": [
+    {
+      "id": "q_014cdcc1da6e",
+      "business_id": "dev_007",
+      "transition": "A->A",
+      "question": "8/26 tiền bán ca chiều là bnhiu?",
+      "reference_type": "number",
+      "primary_mechanism": "period_entity_binding",
+      "review_note": "Known month 2026-08 conflicts with day guesses; numeric period token 8 is also grounded as table8. A month+shift plan with spurious table filtering is accepted but wrong. Exclude known period/count spans from entity evidence.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:714",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "intent_conflict",
+            "answered",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 2,
+          "error_examples": [
+            "scope contradiction: [{\"field\": \"table\", \"state\": \"contradiction\", \"actual\": \"Bàn 08\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"8\"]}]",
+            "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2026-08\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2026-08-26\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 4, \"text\": \"8/26\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:725",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "intent_conflict"
+          ],
+          "correct_samples": [],
+          "cutoffs": 2,
+          "error_examples": [
+            "scope contradiction: [{\"field\": \"table\", \"state\": \"contradiction\", \"actual\": \"Bàn 08\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"8\"]}]",
+            "the reply was cut off at the token limit; return one complete bare JSON object",
+            "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2026-08\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2026-08-26\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 4, \"text\": \"8/26\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "manual_engine_check": {
+        "id": "q_014cdcc1da6e",
+        "plan": {
+          "type": "number",
+          "measure": "revenue",
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2026-08"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_052834325528",
+      "business_id": "dev_006",
+      "transition": "A->A",
+      "question": "10/25 doanh thu ca chieu hon hay kem ca sang may %?",
+      "reference_type": "percent",
+      "primary_mechanism": "period_entity_binding",
+      "review_note": "Intent correctly binds month 2025-10, while generated plans use day 2025-10-25 and fail the guard. Comparison operation exists; propagate source-bound period contract rather than relaxing guard.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:558",
+          "status": "all_failed",
+          "sample_statuses": [
+            "intent_conflict",
+            "intent_conflict"
+          ],
+          "correct_samples": [],
+          "cutoffs": 4,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object",
+            "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2025-10\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2025-10-25\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 5, \"text\": \"10/25\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:538",
+          "status": "all_failed",
+          "sample_statuses": [
+            "intent_conflict",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 3,
+          "error_examples": [
+            "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2025-10\"}, \"actual\": {\"kind\": \"day\", \"date\": \"2025-10-25\"}, \"evidence\": [{\"source\": \"question\", \"start\": 0, \"end\": 5, \"text\": \"10/25\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "manual_engine_check": {
+        "id": "q_052834325528",
+        "plan": {
+          "type": "percent",
+          "measure": "revenue",
+          "where": [
+            {
+              "field": "shift",
+              "value": "afternoon"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2025-10"
+          },
+          "compare": {
+            "kind": "pct_vs",
+            "where": [
+              {
+                "field": "shift",
+                "value": "morning"
+              }
+            ]
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_08f075b54698",
+      "business_id": "dev_001",
+      "transition": "W->W",
+      "question": "Từ đầu năm tới hết hnay tiệm có tổng cộng bnhiu đh rồi?",
+      "reference_type": "number",
+      "primary_mechanism": "metric_binding",
+      "review_note": "Both samples choose revenue for an order-count ask; deterministic measure and period are unknown. Engine operation exists; abbreviation handling is a parsing hypothesis, not a source adapter gap.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:413",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:412",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "manual_engine_check": {
+        "id": "q_08f075b54698",
+        "plan": {
+          "type": "number",
+          "measure": "order_count",
+          "period": {
+            "kind": "ytd"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_0a9819711554",
+      "business_id": "dev_006",
+      "transition": "W->W",
+      "question": "Le Son Trung T7/2026: no them bnhiu tien, tra no bnhiu?",
+      "reference_type": "list",
+      "primary_mechanism": "metric_binding",
+      "review_note": "Debt-added is replaced by revenue. Selector sample0 has the correct debt_added/debt_collected plan, but two revenue answers win the vote.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:404",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:407",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "list",
+                "items": [
+                  {
+                    "type": "number",
+                    "measure": "debt_added",
+                    "where": [
+                      {
+                        "field": "customer",
+                        "value": "Lê Sơn Trung"
+                      }
+                    ],
+                    "period": {
+                      "kind": "month",
+                      "month": "2026-07"
+                    }
+                  },
+                  {
+                    "type": "number",
+                    "measure": "debt_collected",
+                    "where": [
+                      {
+                        "field": "customer",
+                        "value": "Lê Sơn Trung"
+                      }
+                    ],
+                    "period": {
+                      "kind": "month",
+                      "month": "2026-07"
+                    }
+                  }
+                ]
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_1bd68f25b288",
+      "business_id": "dev_005",
+      "transition": "A->A",
+      "question": "Tiệm mình thường đông khách nhất dào mấy giờ z?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:993",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "shop does not record shift",
+            "compare pct_vs needs scalar values"
+          ],
+          "source_certificates": [
+            {
+              "fact": "order_time",
+              "decision": "unknown",
+              "reason": "raw_order_date_may_include_clock_values"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:990",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "shop does not record shift"
+          ],
+          "source_certificates": [
+            {
+              "fact": "order_time",
+              "decision": "unknown",
+              "reason": "raw_order_date_may_include_clock_values"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_1d7f8fb3a5df",
+      "business_id": "dev_013",
+      "transition": "A->A",
+      "question": "Tháng 8/2025 khách ở Trường Chinh mua nhiều tiềng hơn hay khách ở Lạc Long Quân?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:371",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "shop does not record customer_group",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:336",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_203767dd52af",
+      "business_id": "dev_004",
+      "transition": "A->A",
+      "question": "Trong tháng 3/2026, giờ cao điểm trong ngày của cửa hàng là mấy giờ?",
+      "reference_type": "number",
+      "primary_mechanism": "hour_output_type",
+      "review_note": "Hour key is numeric. String output plans fail coercion; selector sample0 uses type number and is correct, but no quorum.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:947",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "answer does not fit type string: VALUE must be one name copied exactly from the data",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:991",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "order_count",
+                "period": {
+                  "kind": "month",
+                  "month": "2026-03"
+                },
+                "by": "hour",
+                "pick": {
+                  "order": "desc",
+                  "k": 1,
+                  "output": "key"
+                }
+              }
+            }
+          ],
+          "cutoffs": 1,
+          "error_examples": [
+            "answer does not fit type string: VALUE must be one name copied exactly from the data",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_32733a8ce625",
+      "business_id": "dev_012",
+      "transition": "W->W",
+      "question": "10/2025 dòng xe mô đem lại nhiều tiền sửa nhất?",
+      "reference_type": "string",
+      "primary_mechanism": "repair_source_adapter",
+      "review_note": "Both execute revenue by model. Raw October rows split Wave Alpha/wave alpha/Alpha/Wave α; frozen model identity only joins formatting and a restricted plate-witnessed initialism. New broader equivalence is not yet certified.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:412",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:402",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "source_pointer": "main/data/public_test/data/dev_012/SoSuaXe.xlsx; README.md; public rulebook repair rows",
+      "normalization_change_validated": false
+    },
+    {
+      "id": "q_35b891c4eebe",
+      "business_id": "dev_012",
+      "transition": "A->A",
+      "question": "Trong tháng 3/2026, ai là thợ nhiệt tình nhất?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:283",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"staff_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": [
+            {
+              "fact": "staff_rating",
+              "decision": "unknown",
+              "reason": "documented_fact_or_mixed_content"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:242",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"staff_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}"
+          ],
+          "source_certificates": [
+            {
+              "fact": "staff_rating",
+              "decision": "unknown",
+              "reason": "documented_fact_or_mixed_content"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_393d0d4ee0e2",
+      "business_id": "dev_007",
+      "transition": "A->A",
+      "question": "Bữa qua bán ra được nhiêu lon vậy?",
+      "reference_type": "number",
+      "primary_mechanism": "unit_or_model_cohort",
+      "review_note": "Each arm contains one correct base_unit=lon sample. args.unit conversion attempts fail, and other answers/scopes prevent quorum. Recorded base-unit cohort is available.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:517",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "lon"
+                },
+                "period": {
+                  "kind": "yesterday"
+                }
+              }
+            }
+          ],
+          "cutoffs": 1,
+          "error_examples": [
+            "qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors.",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:518",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "unsupported",
+            "answered",
+            "unsupported"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 1,
+              "plan": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "lon"
+                },
+                "period": {
+                  "kind": "yesterday"
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [
+            "qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors."
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_3b20bc6d6427",
+      "business_id": "dev_001",
+      "transition": "A->A",
+      "question": "Lạc rang muối 200g lên giá 21.000đ từ ngày 01/09/2025; so 30 ngày kể từ ngày tăng giá với 30 ngày ngay trước, số gói bán ra tăng hay giảm bao nhiêu phần trăm?",
+      "reference_type": "percent",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Literal item not found; raw catalogue/price event names Đậu phộng rang muối 200g. First plans also violate date XOR target_price. Regional synonym is not an explicit source alias.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:657",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "price selector needs date or target_price, not both",
+            "item not found: 'Lạc rang muối 200g'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:721",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 3,
+          "error_examples": [
+            "price selector needs date or target_price, not both",
+            "the reply was cut off at the token limit; return one complete bare JSON object",
+            "item not found: 'Lạc rang muối 200g'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_001/Danh sách hàng hóa.xlsx",
+        "recorded_label": "Đậu phộng rang muối 200g",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_3b20bc6d6427",
+        "plan": {
+          "type": "percent",
+          "measure": "price_effect",
+          "args": {
+            "date": "2025-09-01",
+            "n": 30
+          },
+          "where": [
+            {
+              "field": "item",
+              "value": "Đậu phộng rang muối 200g"
+            }
+          ]
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_408c2137f088",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "02/2026 mặt hàng nào lời nhiều nhất z?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:602",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "executor unanswerable needs original-question source absence proof: shop does not record cost"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:601",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "executor unanswerable needs original-question source absence proof: shop does not record cost"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_4162fa76a222",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "iPhone 13 th này bán đc mấy chiếc rồi?",
+      "reference_type": "number",
+      "primary_mechanism": "unit_or_model_cohort",
+      "review_note": "Each arm has a correct model_line=iPhone 13 sample; other samples use exact item name or nonexistent chiếc base unit. Model-family selection is available and is not item-name identity.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:104",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "scope_conflict",
+            "scope_conflict"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "qty",
+                "where": [
+                  {
+                    "field": "model_line",
+                    "value": "iPhone 13"
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'iPhone 13'",
+            "no item has base unit 'chiếc'",
+            "scope contradiction: [{\"field\": \"item\", \"state\": \"contradiction\", \"actual\": \"iPhone 13\", \"plan_path\": \"$.where[0]\", \"reason\": \"repair introduced an entity absent from the original question\", \"evidence_source\": \"original_question\", \"expected_source_identities\": []}]"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:119",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "failed",
+            "answered",
+            "scope_conflict"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 1,
+              "plan": {
+                "type": "number",
+                "measure": "qty",
+                "where": [
+                  {
+                    "field": "model_line",
+                    "value": "iPhone 13"
+                  }
+                ],
+                "period": {
+                  "kind": "this_month"
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [
+            "no item has base unit 'chiếc'",
+            "scope contradiction: [{\"field\": \"item\", \"state\": \"contradiction\", \"actual\": \"iPhone 13\", \"plan_path\": \"$.where[0]\", \"reason\": \"repair introduced an entity absent from the original question\", \"evidence_source\": \"original_question\", \"expected_source_identities\": []}]",
+            "item not found: 'iPhone 13'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_4c24acd737a8",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "Đơn bán 02/2026, trừ tiền bớt với tiền máy cũ thu lại rồi, khách phải trả tổng cộng bao nhiêu vậy?",
+      "reference_type": "number",
+      "primary_mechanism": "cutoff_and_quorum",
+      "review_note": "Lexical attempts are cut off; selector has one correct customer_pays sample with remaining attempts cut off. Tool coverage exists; this is generation/quorum instability.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:383",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 6,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:400",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "customer_pays",
+                "period": {
+                  "kind": "month",
+                  "month": "2026-02"
+                }
+              }
+            }
+          ],
+          "cutoffs": 6,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_4d20e306e0bc",
+      "business_id": "dev_006",
+      "transition": "W->W",
+      "question": "Cuoi ngay hom nay co may mat hang dang chay hang?",
+      "reference_type": "number",
+      "primary_mechanism": "stock_metric_binding",
+      "review_note": "Lexical correct stock=0 grouped-count sample is outvoted by order_count. Selector stock plans do not establish the required zero-stock grouped output. Existing stock operation can answer this case.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:878",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 1,
+              "plan": {
+                "type": "number",
+                "measure": "stock",
+                "period": {
+                  "kind": "today"
+                },
+                "by": "item",
+                "pick": {
+                  "output": "count"
+                },
+                "having": {
+                  "op": "eq",
+                  "value": 0
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [
+            "per_day with by is not supported"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:819",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_5160c511711f",
+      "business_id": "dev_008",
+      "transition": "A->A",
+      "question": "Tiền bán Đậu phụ rán giòn tháng 10/2025 là bao nhiêu?",
+      "reference_type": "number",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Selector sample0 successfully uses recorded Đậu hũ chiên giòn and is correct; other literal Đậu phụ rán giòn attempts fail. One correct sample is insufficient for quorum.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:30",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Đậu phụ rán giòn'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:53",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "revenue",
+                "where": [
+                  {
+                    "field": "item",
+                    "op": "eq",
+                    "value": "Đậu hũ chiên giòn"
+                  }
+                ],
+                "period": {
+                  "kind": "month",
+                  "month": "2025-10"
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Đậu phụ rán giòn'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_008/DanhMucHang.xlsx",
+        "recorded_label": "Đậu hũ chiên giòn",
+        "explicit_alias_for_requested_wording_observed": false
+      }
+    },
+    {
+      "id": "q_56ffb6b638d7",
+      "business_id": "dev_008",
+      "transition": "A->A",
+      "question": "Má lợn nướng nước mắm đổi giá từ 99.000đ lên 104.000đ vào ngày 15/04/2026. 30 ngày kể từ ngày đó bán được nhiều hay ít hơn 30 ngày liền trước bao nhiêu %, tính theo đĩa?",
+      "reference_type": "percent",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Raw item is Má heo nướng nước mắm; requested Má lợn name is not found. date+target_price is also rejected. No explicit source alias was observed.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:483",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 2,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object",
+            "item not found: 'Má lợn nướng nước mắm'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:471",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 2,
+          "error_examples": [
+            "price selector needs date or target_price, not both",
+            "the reply was cut off at the token limit; return one complete bare JSON object",
+            "item not found: 'Má lợn nướng nước mắm'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_008/DanhMucHang.xlsx",
+        "recorded_label": "Má heo nướng nước mắm",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_56ffb6b638d7",
+        "plan": {
+          "type": "percent",
+          "measure": "price_effect",
+          "args": {
+            "date": "2026-04-15",
+            "n": 30
+          },
+          "where": [
+            {
+              "field": "item",
+              "value": "Má heo nướng nước mắm"
+            }
+          ]
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_575157e63e1c",
+      "business_id": "dev_007",
+      "transition": "W->W",
+      "question": "5 khách mua nhiều tiền nhất th3/2025 là ai z?",
+      "reference_type": "list",
+      "primary_mechanism": "customer_display",
+      "review_note": "Ranking order agrees with reference; one customer uses an accented modal label whereas reference chooses an observed ASCII label. Raw source contains both spellings; no unique source-based reference-label policy proved.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:727",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:737",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "raw_source_variants_and_trace",
+      "reference_form_uniquely_entailed_by_source": false,
+      "source_pointer": "main/data/public_test/data/dev_007/chi_tiet_hoa_don.csv"
+    },
+    {
+      "id": "q_5971d8343cc7",
+      "business_id": "dev_008",
+      "transition": "A->A",
+      "question": "Tháng 9/2025 Cháo ngao bán được mấy nồi?",
+      "reference_type": "number",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Requested Cháo ngao is absent from index; raw catalogue has Cháo nghêu. No formal alias linking those regional terms was observed.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:451",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Cháo ngao'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:464",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Cháo ngao'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_008/DanhMucHang.xlsx",
+        "recorded_label": "Cháo nghêu",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_5971d8343cc7",
+        "plan": {
+          "type": "number",
+          "measure": "qty",
+          "args": {
+            "base_unit": "nồi"
+          },
+          "where": [
+            {
+              "field": "item",
+              "value": "Cháo nghêu"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2025-09"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_611bf24dd2f9",
+      "business_id": "dev_006",
+      "transition": "A->A",
+      "question": "Xem giúp mình tháng 11/2025, nhà cung cấp uy tín của cửa hàng là ai?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:784",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "intent contradiction: [{\"field\": \"period\", \"state\": \"contradiction\", \"expected\": {\"kind\": \"month\", \"month\": \"2025-11\"}, \"actual\": null, \"evidence\": [{\"source\": \"question\", \"start\": 14, \"end\": 27, \"text\": \"tháng 11/2025\"}], \"plan_path\": \"$\", \"origin\": \"deterministic\"}]",
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"supplier_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"import_count\"}], \"decision\": \"missing_rating_dependency\"}"
+          ],
+          "source_certificates": [
+            {
+              "fact": "supplier_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:768",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"supplier_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"import_count\"}], \"decision\": \"missing_rating_dependency\"}"
+          ],
+          "source_certificates": [
+            {
+              "fact": "supplier_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_67412073e116",
+      "business_id": "dev_008",
+      "transition": "W->W",
+      "question": "Tính đến hết ngày 22/07/2026, 5 khách nào đang nợ nhiều nhất, mỗi người còn nợ bao nhiêu?",
+      "reference_type": "table",
+      "primary_mechanism": "customer_display",
+      "review_note": "All five identities and amounts align; phone-bearing raw display suffixes are removed. No debt arithmetic defect established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:59",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "per_day with by is not supported"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:67",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "no payments table to replay debt before the last day of data"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "raw_source_variants_and_trace",
+      "reference_form_uniquely_entailed_by_source": false,
+      "source_pointer": "main/data/public_test/data/dev_008/ChiTietHoaDon_{1,2}.xlsx#Sheet1"
+    },
+    {
+      "id": "q_693e2a329c10",
+      "business_id": "dev_008",
+      "transition": "W->W",
+      "question": "Top 5 khach chi nhieu tien nhat tuan roi la ai vay?",
+      "reference_type": "list",
+      "primary_mechanism": "customer_display",
+      "review_note": "Correct ranked customer identities, but stripped phones and spelling differ from reference.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:312",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:297",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "raw_source_variants_and_trace",
+      "reference_form_uniquely_entailed_by_source": false,
+      "source_pointer": "main/data/public_test/data/dev_008/ChiTietHoaDon_{1,2}.xlsx#Sheet1"
+    },
+    {
+      "id": "q_6d42e3d7b79b",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "Den het ngay 01/06/2026, khach con chua dong bao nhieu tien thuoc cac ky gop da qua han?",
+      "reference_type": "number",
+      "primary_mechanism": "cutoff_and_quorum",
+      "review_note": "Lexical attempts are cut off; selector has one correct instalments_overdue sample. Do not generalize its unnecessary per_day argument into a new contract.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:997",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 6,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:1000",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "answered",
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 0,
+              "plan": {
+                "type": "number",
+                "measure": "instalments_overdue",
+                "args": {
+                  "per_day": true
+                },
+                "period": {
+                  "kind": "day",
+                  "date": "2026-06-01"
+                }
+              }
+            }
+          ],
+          "cutoffs": 8,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_6e929cf36203",
+      "business_id": "dev_003",
+      "transition": "A->A",
+      "question": "Khách trung thực nhất tháng 10/2025 là ai?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:317",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"customer_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"customer_purchase_days\"}], \"decision\": \"missing_rating_dependency\"}"
+          ],
+          "source_certificates": [
+            {
+              "fact": "customer_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:389",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"customer_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"customer_purchase_days\"}], \"decision\": \"missing_rating_dependency\"}",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": [
+            {
+              "fact": "customer_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_78b9ca050ca1",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "Th này khách phải trả tiệm tổng cộng bnhiu, xau khi trừ tiền bớt và tiền thu máy cũ?",
+      "reference_type": "number",
+      "primary_mechanism": "cutoff_and_quorum",
+      "review_note": "Both arms produce only cutoff attempts for customer-pays wording. No successful sample in this case; same operation succeeds on related q_4c24, which is evidence of coverage rather than a validated answer for this case.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:222",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 6,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:187",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 6,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism"
+    },
+    {
+      "id": "q_7c6452fd1c4b",
+      "business_id": "dev_014",
+      "transition": "A->A",
+      "question": "Tiem co bao nhieu khach o duong Nguyen Van Linh?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:933",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": [
+            {
+              "fact": "customer_address",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:945",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "source fact not proven absent: opaque_or_free_text_columns"
+          ],
+          "source_certificates": [
+            {
+              "fact": "customer_address",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_7de8d58e315c",
+      "business_id": "dev_012",
+      "transition": "W->W",
+      "question": "Tháng 9/2025 tiệm thay dầu láp cho bao nhiêu lượt xe?",
+      "reference_type": "number",
+      "primary_mechanism": "repair_source_adapter",
+      "review_note": "Both filter canonical gear_oil from thay dầu láp, but raw job clauses also contain nhớt láp, láp and nhớt hộp số. Existing exact alias dictionary leaves relevant variants separate. Rulebook keeps engine oil distinct; no blanket substring alias is justified.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:188",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:197",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "source_pointer": "main/data/public_test/data/dev_012/SoSuaXe.xlsx; README.md; public rulebook repair rows",
+      "normalization_change_validated": false
+    },
+    {
+      "id": "q_9ee4a6de0ca1",
+      "business_id": "dev_011",
+      "transition": "A->A",
+      "question": "Tháng 1/2026 tiệm bán Kệ điện thoại để bàn được bao nhiêu tiền?",
+      "reference_type": "number",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Requested Kệ điện thoại để bàn is not found. Source Ghi tắt maps Giá đỡ to Giá đỡ điện thoại để bàn, not the requested Kệ phrase.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:199",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Kệ điện thoại để bàn'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:173",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Kệ điện thoại để bàn'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_011/SoBanHang.xlsx#Ghi tắt",
+        "recorded_label": "Giá đỡ điện thoại để bàn",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_9ee4a6de0ca1",
+        "plan": {
+          "type": "number",
+          "measure": "revenue",
+          "where": [
+            {
+              "field": "item",
+              "value": "Giá đỡ điện thoại để bàn"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_a897b21c864d",
+      "business_id": "dev_003",
+      "transition": "A->A",
+      "question": "T9/2025 có mấy đơn khách trả lại vì gọi nhầm món?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:572",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "unsupported",
+            "answered",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": [
+            {
+              "fact": "return_reason",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:530",
+          "status": "no_agreement",
+          "sample_statuses": [
+            "unsupported",
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": [
+            {
+              "fact": "return_reason",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_b0bffe2031c5",
+      "business_id": "dev_008",
+      "transition": "W->W",
+      "question": "Th 9/25 khách mô mua nhiều đơn nhất rứa?",
+      "reference_type": "string",
+      "primary_mechanism": "customer_display",
+      "review_note": "Correct customer identity; frozen display strips the phone suffix that reference retains.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:111",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:103",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "raw_source_variants_and_trace",
+      "reference_form_uniquely_entailed_by_source": false,
+      "source_pointer": "main/data/public_test/data/dev_008/ChiTietHoaDon_{1,2}.xlsx#Sheet1"
+    },
+    {
+      "id": "q_b38db1ef2bcc",
+      "business_id": "dev_008",
+      "transition": "W->W",
+      "question": "Trong quý 3/2025, ai là khách hay đổi ý nhất của cửa hàng?",
+      "reference_type": "string",
+      "primary_mechanism": "customer_display",
+      "review_note": "Deterministic source_plan computes the right customer key, then cust_labels emits a phone-stripped label. No model call can repair this source-plan serialization.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:47",
+          "status": "source_plan",
+          "sample_statuses": [],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:47",
+          "status": "source_plan",
+          "sample_statuses": [],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "raw_source_variants_and_trace",
+      "reference_form_uniquely_entailed_by_source": false,
+      "source_pointer": "main/data/public_test/data/dev_008/ChiTietHoaDon_{1,2}.xlsx#Sheet1"
+    },
+    {
+      "id": "q_b4171cc74531",
+      "business_id": "dev_003",
+      "transition": "W->W",
+      "question": "nhờ xíu nha, trog th3/2026 shop mik banh croissant nhập zìa tru so ban ra thi dc bnhiu cai luôn đi e",
+      "reference_type": "number",
+      "primary_mechanism": "metric_binding",
+      "review_note": "Import-minus-sales request collapses to qty. Frozen schema supports import_qty diff.other qty with a common explicit unit and scope.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:962",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:976",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "manual_engine_check": {
+        "id": "q_b4171cc74531",
+        "plan": {
+          "type": "number",
+          "measure": "import_qty",
+          "where": [
+            {
+              "field": "item",
+              "value": "Bánh croissant"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2026-03"
+          },
+          "args": {
+            "unit": "cái"
+          },
+          "compare": {
+            "kind": "diff",
+            "other": {
+              "type": "number",
+              "measure": "qty",
+              "where": [
+                {
+                  "field": "item",
+                  "value": "Bánh croissant"
+                }
+              ],
+              "period": {
+                "kind": "month",
+                "month": "2026-03"
+              },
+              "args": {
+                "unit": "cái"
+              }
+            }
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_b5e65648c9dc",
+      "business_id": "dev_003",
+      "transition": "A->A",
+      "question": "Th5/2026 khách huỷ đơn chủ yếu vì sao z?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:562",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "source fact not proven absent: opaque_or_free_text_columns"
+          ],
+          "source_certificates": [
+            {
+              "fact": "cancellation_reason",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:536",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": [
+            {
+              "fact": "cancellation_reason",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_b6d750b9ba50",
+      "business_id": "dev_012",
+      "transition": "W->W",
+      "question": "Có bao nhiêu chiếc xe Wave Alpha được mang tới sửa tháng 12/2025, mỗi xe tính một lần?",
+      "reference_type": "number",
+      "primary_mechanism": "repair_source_adapter",
+      "review_note": "Both select model Alpha only. Raw December has distinct observed Wave Alpha/wave alpha/Alpha spellings. A source-witnessed family resolver is needed; reference-driven alias insertion is prohibited.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:677",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:629",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "source_pointer": "main/data/public_test/data/dev_012/SoSuaXe.xlsx; README.md; public rulebook repair rows",
+      "normalization_change_validated": false
+    },
+    {
+      "id": "q_c38425d8aec8",
+      "business_id": "dev_012",
+      "transition": "A->A",
+      "question": "Tháng ni bnhiu phiếu sửa có vá ruột xe rứa?",
+      "reference_type": "number",
+      "primary_mechanism": "repair_source_adapter",
+      "review_note": "Whole job phrase vá ruột xe is rejected against source identities ruot xe/tube_patch. Verb/object normalization and scope need a shared contract; preserve vá versus thay and warranty exclusions.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:114",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"vá ruột xe\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"ruot xe\", \"tube_patch\"]}]"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:112",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "scope contradiction: [{\"field\": \"job\", \"state\": \"contradiction\", \"actual\": \"vá ruột xe\", \"plan_path\": \"$.where[0]\", \"reason\": \"entity filter has no matching original-question source identity\", \"evidence_source\": \"original_question\", \"expected_source_identities\": [\"ruot xe\", \"tube_patch\"]}]"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "source_pointer": "main/data/public_test/data/dev_012/SoSuaXe.xlsx; README.md; public rulebook repair rows",
+      "normalization_change_validated": false
+    },
+    {
+      "id": "q_ce16270f4c20",
+      "business_id": "dev_003",
+      "transition": "W->W",
+      "question": "30 ngay gan nhat quan ban duoc tat ca bao nheiu ly?",
+      "reference_type": "number",
+      "primary_mechanism": "unit_or_model_cohort",
+      "review_note": "Lexical has one correct base_unit=ly sample; two unscoped qty samples win. Selector conversion fails then removes the cohort. Quantity units are semantically consequential.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:652",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "answered",
+            "answered"
+          ],
+          "correct_samples": [
+            {
+              "sample_index": 1,
+              "plan": {
+                "type": "number",
+                "measure": "qty",
+                "args": {
+                  "base_unit": "ly"
+                },
+                "period": {
+                  "kind": "last_n_days",
+                  "n": 30
+                }
+              }
+            }
+          ],
+          "cutoffs": 0,
+          "error_examples": [],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:671",
+          "status": "agree",
+          "sample_statuses": [
+            "answered",
+            "unsupported",
+            "answered"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "qty args.unit target conversion is unproven: selected lines need recorded base quantities and per-item target factors. args.unit converts the selected scope; args.base_unit selects a base-unit cohort only when the original question requests it. Do not change item scope or invent factors."
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "observed_correct_sample"
+    },
+    {
+      "id": "q_d27e2e7a44a6",
+      "business_id": "dev_010",
+      "transition": "A->A",
+      "question": "Tháng 1/2026 bán Hoa quả nghiền HiPPiS Organic 100g được bao nhiêu tiền?",
+      "reference_type": "number",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Raw SKU label is Trái cây nghiền HiPPiS Organic 100g; requested Hoa quả version is not found. Shared brand/size is source evidence for candidate retrieval, not proof of a new alias.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:219",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Hoa quả nghiền HiPPiS Organic 100g'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:215",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Hoa quả nghiền HiPPiS Organic 100g'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_010/san_pham.csv",
+        "recorded_label": "Trái cây nghiền HiPPiS Organic 100g",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_d27e2e7a44a6",
+        "plan": {
+          "type": "number",
+          "measure": "revenue",
+          "where": [
+            {
+              "field": "item",
+              "value": "Trái cây nghiền HiPPiS Organic 100g"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2026-01"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_e2e4e0639619",
+      "business_id": "dev_007",
+      "transition": "A->A",
+      "question": "Trong tháng 11/2025, sản phẩm nào ngon nhất?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:469",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 1,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"item_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"order_count\"}], \"decision\": \"missing_rating_dependency\"}",
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"item_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"import_count\"}], \"decision\": \"missing_rating_dependency\"}",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": [
+            {
+              "fact": "item_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:421",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "quantitative plan does not consume the original qualitative rating requirement: {\"required_facts\": [\"item_rating\"], \"selected_operations\": [{\"path\": \"$\", \"measure\": \"qty\"}], \"decision\": \"missing_rating_dependency\"}"
+          ],
+          "source_certificates": [
+            {
+              "fact": "item_rating",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    },
+    {
+      "id": "q_f963e5fc774c",
+      "business_id": "dev_004",
+      "transition": "A->A",
+      "question": "Cát xây trát lên 315.000đ từ ngày 22/06/2025, số m3 bán trong 14 ngày kể từ hôm đó tăng hay giảm mấy % so với 14 ngày trước đó?",
+      "reference_type": "percent",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Raw catalogue/price event is Cát xây tô. Cát xây trát is not indexed; date+target_price is separately rejected. Unique recorded event may support guarded disambiguation, but no alias rule is proved here.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:220",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 2,
+          "error_examples": [
+            "price selector needs date or target_price, not both",
+            "item not found: 'Cát xây trát'",
+            "the reply was cut off at the token limit; return one complete bare JSON object"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:161",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "price selector needs date or target_price, not both",
+            "item not found: 'Cát xây trát'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_004/DanhMuc.xlsx; dev_004/BangGia.xlsx",
+        "recorded_label": "Cát xây tô",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_f963e5fc774c",
+        "plan": {
+          "type": "percent",
+          "measure": "price_effect",
+          "args": {
+            "date": "2025-06-22",
+            "n": 14
+          },
+          "where": [
+            {
+              "field": "item",
+              "value": "Cát xây tô"
+            }
+          ]
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_f9c2f8a2a73e",
+      "business_id": "dev_008",
+      "transition": "A->A",
+      "question": "Tháng 10/2025 bán Canh chua cá tràu được bao nhiêu tiền?",
+      "reference_type": "number",
+      "primary_mechanism": "item_name_resolution",
+      "review_note": "Requested Canh chua cá tràu is not found; raw catalogue has Canh chua cá lóc. No explicit source alias was observed.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:687",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Canh chua cá tràu'"
+          ],
+          "source_certificates": []
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:690",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "item not found: 'Canh chua cá tràu'"
+          ],
+          "source_certificates": []
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "raw_source_check": {
+        "path": "main/data/public_test/data/dev_008/DanhMucHang.xlsx",
+        "recorded_label": "Canh chua cá lóc",
+        "explicit_alias_for_requested_wording_observed": false
+      },
+      "manual_engine_check": {
+        "id": "q_f9c2f8a2a73e",
+        "plan": {
+          "type": "number",
+          "measure": "revenue",
+          "where": [
+            {
+              "field": "item",
+              "value": "Canh chua cá lóc"
+            }
+          ],
+          "period": {
+            "kind": "month",
+            "month": "2025-10"
+          }
+        },
+        "semantic_status": "ok",
+        "kind": "manual_engine_only_not_full_pipeline",
+        "matches_reference": true
+      }
+    },
+    {
+      "id": "q_fa1084dc1d3f",
+      "business_id": "dev_006",
+      "transition": "A->A",
+      "question": "Bà bầu dùng Acemuc Kids 200mg hộp 30 gói được không?",
+      "reference_type": "unanswerable",
+      "primary_mechanism": "absence_proof_boundary",
+      "review_note": "Reference is unanswerable, but frozen source preflight does not prove the required absence. Current unknown must be preserved until independent complete/readable source coverage and request binding are established.",
+      "arms": {
+        "lexical": {
+          "record_pointer": "runs/native-public1000-v1/runs/lexical/records.jsonl:533",
+          "status": "all_failed",
+          "sample_statuses": [
+            "unsupported",
+            "failed"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "source fact not proven absent: opaque_or_free_text_columns"
+          ],
+          "source_certificates": [
+            {
+              "fact": "medical_suitability",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        },
+        "selector": {
+          "record_pointer": "runs/native-public1000-v1/runs/selector/records.jsonl:532",
+          "status": "all_failed",
+          "sample_statuses": [
+            "failed",
+            "unsupported"
+          ],
+          "correct_samples": [],
+          "cutoffs": 0,
+          "error_examples": [
+            "source fact not proven absent: opaque_or_free_text_columns"
+          ],
+          "source_certificates": [
+            {
+              "fact": "medical_suitability",
+              "decision": "unknown",
+              "reason": "opaque_or_free_text_columns"
+            }
+          ]
+        }
+      },
+      "evidence_level": "trace_mechanism",
+      "absence_independently_certified_in_this_review": false
+    }
+  ],
+  "manual_engine_checks": {
+    "count": 11,
+    "reference_matches": 11,
+    "model_calls": 0,
+    "full_pipeline_recovery_claim": false,
+    "temporary_caches_removed": true,
+    "notes": "Exploratory post-label checks with frozen58 evaluate on temporary CACHE8/SEM36 reconstruction from released raw files. They bypass request/intent/scope gates. Edited item names are recorded source labels, not newly certified query aliases. No numeric answer is retained in this matrix."
+  },
+  "raw_deep_checks": [
+    {
+      "mechanism": "customer_display",
+      "source_files": [
+        "main/data/public_test/data/dev_008/ChiTietHoaDon_1.xlsx#Sheet1",
+        "main/data/public_test/data/dev_008/ChiTietHoaDon_2.xlsx#Sheet1",
+        "main/data/public_test/data/dev_007/chi_tiet_hoa_don.csv"
+      ],
+      "finding": "Same recorded customer code has plain, ASCII/accent and several phone-bearing raw display forms. Reference selects one observed form; no unique reference-display authority identified.",
+      "code_pointers": [
+        "frozen58/src/plan/semantic.py:162",
+        "frozen58/src/plan/semantic.py:1218"
+      ]
+    },
+    {
+      "mechanism": "repair_source_adapter",
+      "source_files": [
+        "main/data/public_test/data/dev_012/SoSuaXe.xlsx#T9-2025",
+        "main/data/public_test/data/dev_012/SoSuaXe.xlsx#T10-2025",
+        "main/data/public_test/data/dev_012/SoSuaXe.xlsx#T12-2025",
+        "main/data/public_test/data/dev_012/SoSuaXe.xlsx#T8-2026"
+      ],
+      "finding": "Recorded model variants split current aggregation; raw job clauses contain abbreviated forms outside exact _JOB_ALIASES.",
+      "model_plate_witnesses": [
+        {
+          "pair": [
+            "Alpha",
+            "Wave Alpha"
+          ],
+          "shared_distinct_plates": 81,
+          "alias_distinct_plates": 167,
+          "unrelated_model_counterexample_plates": 0
+        },
+        {
+          "pair": [
+            "Wave α",
+            "Wave Alpha"
+          ],
+          "shared_distinct_plates": 74,
+          "alias_distinct_plates": 157,
+          "unrelated_model_counterexample_plates": 0
+        }
+      ],
+      "witness_limit": "Repeated plate observations support a candidate identity rule; they are not a tested normalization patch or a measured recovery.",
+      "code_pointers": [
+        "frozen58/src/plan/model_identity.py:35",
+        "frozen58/src/plan/semantic_relations.py:119",
+        "frozen58/src/plan/semantic_relations.py:579"
+      ]
+    },
+    {
+      "mechanism": "item_name_resolution",
+      "finding": "Each recorded alternative was inspected in released catalogue or price-history rows. No explicit alias from the requested regional synonym was found; the source Ghi tắt table for dev_011 documents Giá đỡ only.",
+      "manual_identity_resolution": true,
+      "production_alias_added": false
+    }
+  ],
+  "priorities": [
+    {
+      "priority": 1,
+      "mechanism": "typed_grain_and_contract_binding",
+      "scope": [
+        "metric_binding",
+        "unit_or_model_cohort",
+        "stock_metric_binding",
+        "period_entity_binding",
+        "hour_output_type"
+      ],
+      "proposal": "Preserve independently bound measure/period/entity-span/unit/output contracts through generation and repair. Distinguish model_line from exact item, base-unit cohort from conversion, hour-key numeric output, and stock-zero counts from sales. Use fictional source cases and fixed unchanged controls.",
+      "evidence": "Nine observed accepted-correct samples plus four successful manual metric/period engine checks show substantial existing coverage.",
+      "claim": "No new recovery or safe gain measured; keep original quorum."
+    },
+    {
+      "priority": 2,
+      "mechanism": "repair_source_identity",
+      "scope": [
+        "repair_source_adapter"
+      ],
+      "proposal": "Test generic source-witnessed abbreviation/qualifier closure and shared job verb-object normalization with conflict guards, warranty exclusions and whole-inventory counterexamples. Do not add named public model/job aliases.",
+      "evidence": "Raw shared-plate witnesses and repeated job clauses; current exact dictionaries split them.",
+      "claim": "Candidate adapter change only; no validated normalization or gain."
+    },
+    {
+      "priority": 3,
+      "mechanism": "bounded_entity_grounding",
+      "scope": [
+        "item_name_resolution"
+      ],
+      "proposal": "Use recorded labels, SKU/brand/size and corroborating price-event constraints to retrieve and validate candidates, retaining ambiguity. Decoder/runtime should agree about date plus price selectors.",
+      "evidence": "Seven manual canonical-label engine plans match; one separate item case already has a correct accepted sample.",
+      "claim": "Manual identity substitutions do not certify regional synonyms or end-to-end recovery."
+    },
+    {
+      "priority": 4,
+      "mechanism": "source_absence_proof",
+      "scope": [
+        "absence_proof_boundary"
+      ],
+      "proposal": "Independently close released file/sheet/header/body/metadata coverage and bind only requested dependencies; preserve unknown for opaque or incomplete sources. Ranking/qualitative requests need their own narrow dependency contracts.",
+      "evidence": "Eleven reference-unanswerable cases remain unknown or unbound in frozen58.",
+      "claim": "No absence newly certified; separate sales-cost prototype is not credited."
+    },
+    {
+      "priority": 5,
+      "mechanism": "display_authority",
+      "scope": [
+        "customer_display"
+      ],
+      "proposal": "Separate canonical identity keys from lossless observed display variants, then establish a source-backed display authority before changing output policy.",
+      "evidence": "Correct keys/amounts but reference-dependent raw name/phone forms.",
+      "claim": "Not five automatic fixes; reference display choice is underdetermined."
+    },
+    {
+      "priority": 6,
+      "mechanism": "generation_efficiency",
+      "scope": [
+        "cutoff_and_quorum"
+      ],
+      "proposal": "Study bounded planning/output guidance with the same source and solver policy; report cutoffs and cost. Avoid treating lower quorum as a demonstrated safe fix.",
+      "evidence": "Two of three pure cutoff cases have one accepted-correct selector sample.",
+      "claim": "No model/budget/consensus change made."
+    }
+  ]
+}

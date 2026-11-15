@@ -1,0 +1,48 @@
+{
+  "status": "PASS_DISJOINT_COMPLETE_POST_GRADE_DIAGNOSIS",
+  "cases": 72,
+  "cohort_counts": {
+    "NEW_WRONG.json": {
+      "C->W": 8,
+      "A->W": 3
+    },
+    "CHANGED_OTHER.json": {
+      "A->C": 8,
+      "W->C": 5,
+      "C->A": 7
+    },
+    "PERSISTENT.json": {
+      "A->A": 28,
+      "W->W": 13
+    }
+  },
+  "analysis_sha256": "77c7db3efdce72aad8f455bd892f6e15ad4099a8a63a808ad44f294442f09d60",
+  "native_code_files_unchanged": 16,
+  "source_files_unchanged": 58,
+  "raw_files_match_original_restore": 97,
+  "focused_tests": {
+    "passed": 41,
+    "wall_s": 13.33,
+    "model_calls": 0
+  },
+  "diagnosis_sha256": {
+    "CHANGED_OTHER.json": "fa8063662845f53b5185b96f6d0eb1805631d41accc04acd4d55a369d57190de",
+    "CHANGED_OTHER.md": "79e83c8619688174408052bcd51eced2ece39e2e317b9fbedf10f49d6d9463d5",
+    "EXISTING_PER_DAY_FIX.md": "60eb1efbef81de81084013947c98239e9439656e572770775a0342ec798794d2",
+    "NEW_WRONG.json": "4746bd05677ccffaae02c9869d50ff38387d5deb9e9945d91e2214b0c36733d4",
+    "NEW_WRONG.md": "f4bdef45a007ee9d16430926263baa1124dc3698cd703fa061184af2a8e4d736",
+    "PERSISTENT.json": "892b81cf97a58c50c70aa2b2ba7022fdd6cf2c69f20aab0e79dba63e360aa734",
+    "PERSISTENT.md": "666193fd2187b376f098cd7b140ac22b6f25c91fe03374275b501248c28a1ffe"
+  },
+  "new_accuracy_gain_claimed": false,
+  "selected_release_changed": false,
+  "existing_fix_verification": {
+    "production_fix_added": false,
+    "prior_bundled_candidate": "V48",
+    "prior_bundled_PA": 0.925,
+    "focused_tests_passed": 69,
+    "expected_extended_only_skips": 8,
+    "wall_s": 12.99,
+    "model_calls": 0
+  }
+}

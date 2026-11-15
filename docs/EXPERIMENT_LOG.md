@@ -586,3 +586,28 @@ matched the reference after execution, preserving the preceding revision's 42 an
 This corresponds to 17 additional net points on those cases compared with V34. V43 has
 no fresh TRAIN or full-public inference score. V38's measured 0.900 submission remains
 the selected benchmark result. [Source replay](../research/v43-goal/SOURCE_REPLAY.md)
+
+## V45 example selection — full paired regression (2026-11-15)
+
+Selected V45 remains **0.931 public PA** (948C/17W/35A), with recorded full
+TRAIN PA 0.954. The new full paired run uses original source58, R0-238,
+configuration29 and the same pinned Gemma weights for both arms. Only example
+selection changes. The concurrent lexical control scores **943C/18W/39A,
+PA 0.925**; the model selector scores **941C/24W/35A, PA 0.917**. The selector
+is rejected. Earlier retrieval-tag improvements did not predict answer gains.
+These are local-reference scores; no new official submission was made.
+
+Both 1,000-question arms and the owned service finish successfully. All 123
+terminal archive members, source/input identities and actual call traces are
+verified before reference grading. The selector adds 916 auxiliary generations
+and about 40.9% prompt tokens. The three source-audit matrices cover all 72
+cases outside C→C; manual plans and display variants are qualified separately.
+See the [report](../research/v45-model-rerank-public-20261115/REPORT.md),
+[metrics](../research/v45-model-rerank-public-20261115/SUMMARY.json), and
+[archive receipt](../research/v45-model-rerank-public-20261115/HF_COMPLETE.json).
+
+The separate TRAIN20 stock-example pilot scores **19C/0W/1A, PA 0.950 in both
+arms** and establishes no teacher gain. The conservative sales-cost proof checks
+100 TRAIN questions with zero model/network calls; its sole matching request
+remains unknown because raw report-prefix coverage is unproved. Neither changes
+the selected release. The objective of public PA 0.95+ remains unmet.
