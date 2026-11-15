@@ -1,0 +1,80 @@
+{
+  "status": "COMPLETE_NATIVE_MATCHED_TRAIN100_GRADED_AFTER_REPLAY",
+  "graded_at_utc": "2026-11-15T10:00:28.631639+00:00",
+  "pre_reference_policy_commit": "08830449468529d3b2c934ce21aec7dbc9fd665e",
+  "metric": "PA=(correct-wrong)/100; all original 100 questions retained",
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "question_sha256": "01d841b13ce46b797100448bf7a6326c6ef16887c73b1e568993102c7c722a0a",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "source_archive_sha256": "139b250d4919ed17d1b702e4f7541e39f0d53df1af97218757abe6f06c0b1e4a",
+  "inference_archive_sha256": "fda2ba6c88b96c92c9bdd2f7664bb35d23a552341d88b516a3acde9af9273705",
+  "metrics": {
+    "baseline": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    },
+    "candidate": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    }
+  },
+  "delta_PA": 0.0,
+  "strata": {
+    "new_proof": {
+      "baseline": {
+        "n": 1,
+        "correct": 1,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      },
+      "candidate": {
+        "n": 1,
+        "correct": 1,
+        "wrong": 0,
+        "abstain": 0,
+        "PA": 1.0
+      }
+    },
+    "unchanged_request": {
+      "baseline": {
+        "n": 99,
+        "correct": 94,
+        "wrong": 2,
+        "abstain": 3,
+        "PA": 0.929293
+      },
+      "candidate": {
+        "n": 99,
+        "correct": 94,
+        "wrong": 2,
+        "abstain": 3,
+        "PA": 0.929293
+      }
+    }
+  },
+  "score_transitions": {
+    "1->1": 95,
+    "0->0": 3,
+    "-1->-1": 2
+  },
+  "changed_cases": [],
+  "real_model_calls": {
+    "baseline": 214,
+    "candidate": 209
+  },
+  "new_model_calls_for_scoring": 0,
+  "submission_attempts": 0,
+  "limits": [
+    "Paired comparison is conditional on the same frozen source-derived hints; it is not an unseen-question lookup policy.",
+    "Unproved requests are identical; score differences there cannot be credited to the new request proofs.",
+    "This TRAIN100 result does not replace the selected full PUBLIC1000 result or establish a public accuracy gain."
+  ]
+}

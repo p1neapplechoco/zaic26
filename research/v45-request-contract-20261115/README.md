@@ -13,9 +13,11 @@ also closed and passed archive readback, but comparison stopped at a missing
 `INPUTS.json` CODE pin. The fresh 26-file repeat closed all 2,200 rows,
 passed independent archive readback, and passed strict comparison: all
 1,100 baseline requests reproduced exactly. The new proofs were consumed
-on one TRAIN and 19 PUBLIC questions. Fresh paired TRAIN inference has
-started; no answer-quality result is claimed. No answer references or
-model calls enter the source-only audits.
+on one TRAIN and 19 PUBLIC questions. Paired native TRAIN100 inference then
+completed: both arms scored **95 correct, 2 wrong, 3 abstentions (PA 0.930)**,
+and all 100 predictions were identical. The single exposed TRAIN question was
+already correct. No answer references or model calls entered the source-only
+audits. PUBLIC candidate answer quality remains unmeasured.
 
 The candidate adds independently proved inclusive rolling-day windows and
 explicit period-total requirements. A proved rolling count cannot authorize a
@@ -85,6 +87,44 @@ prompt-preservation or source-activation conclusion is claimed for that run.
 - Paired TRAIN inference, private partial recovery and exact saved-reply
   replay tools are included. Model execution remains gated on a verified
   terminal source archive and a passing, exercised coverage comparison.
+
+## Completed TRAIN100 comparison
+
+[Graded result](TRAIN100_RESULT.json) records the complete original cohort,
+reference/scorer hashes, score transitions and exposure strata. Native model
+execution made 214 baseline and 209 candidate logical chat calls. The owner
+exited successfully and cleaned up its model service. The
+[terminal inference archive](HF_MATCHED_TRAIN_AUDIT.json) passed private
+readback before grading.
+
+Offline replay reproduced all 200 records and consumed every saved call with
+zero model/network calls. The [initial replay failures](TRAIN100_REPLAY_V1_FAILURES.json)
+and [row-order diagnosis](TRAIN100_REPLAY_DIAGNOSIS.json) are preserved. The
+[narrow audit-row policy](REPLAY_ROW_ORDER_PROTOCOL.md) and its passing
+[V2 receipts](TRAIN100_REPLAY_V2.json) were committed in `0883044` before
+references were opened. Only complete, conservatively recognized unordered
+SQL audit rows may permute; predictions, plans, requests and every other
+record field remain exact.
+
+The result demonstrates no gain from this candidate on TRAIN100. Shared hints
+are a research control over complete cohorts, not a deployable question lookup.
+The [five residual cases](TRAIN100_DIAGNOSIS.md) are now development evidence;
+future fixes cannot treat this diagnosed cohort as untouched evaluation.
+No new submission or selected-release change follows from this experiment.
+
+Detailed residual receipts, full grading reports, selected TRAIN references,
+the readback verifier and raw replay differences are retained in a
+[verified private analysis backup](HF_TRAIN100_ESSENTIALS.json). This archive
+belongs outside all runtime/inference mounts. It duplicates no model weights,
+raw workbook trees or prepared databases.
+
+Separately, current development `src/plan/intent.py` now recognizes exact
+leading “Cho hỏi” on the existing closed debt-customer-count frame. It keeps
+the original question offsets and all source-name, negation, quotation,
+cutoff and provenance vetoes. The [fix verification](COURTESY_FIX_VERIFICATION.json)
+uses fictional dates/businesses and an executable two-customer example; it
+introduces no benchmark answers or IDs. This main-code fix is absent from
+both evaluated freezes and has no fresh native score claim.
 
 ## Reproduction
 

@@ -1314,8 +1314,10 @@ def _debt_snapshot_count_evidence(question, names, profile, as_of):
         rf"(?:so|so luong|tong so) {customer} {positive} la {count}(?: nguoi)?",
         rf"(?P<command>dem) (?:cac )?{customer} {positive} (?:duoc )?(?:{count}|nhieu) nguoi",
     )
-    request = re.fullmatch(rf"{date_prefix} {date_value},? (?:{'|'.join(frames)})(?: (?:a|nhi|ha|z|nhe))?\??", text)
+    request = re.fullmatch(rf"(?:(?P<courtesy>cho hoi) )?{date_prefix} {date_value},? (?:{'|'.join(frames)})(?: (?:a|nhi|ha|z|nhe))?\??", text)
     if not request or (request['command'] and question[slice(*request.span('command'))].lower() not in {"đếm", "dem"}):
+        return None
+    if request["courtesy"] and question[slice(*request.span("courtesy"))].casefold() != "cho hỏi":
         return None
     try:
         cutoff = periods._date(f"{request['year']}-{int(request['month']):02}-{int(request['day']):02}")
