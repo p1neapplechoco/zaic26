@@ -1,0 +1,11 @@
+{
+  "revision": "fe96f562ab385730d2148624f467391ea0bf12e3",
+  "path_in_repo": "experiments/v45-request-contract/2026-11-15/matched-train100-v1/checkpoints/20261115T090231432160Z-100-100-1-74067725173c.tar.gz",
+  "archive_sha256": "fda2ba6c88b96c92c9bdd2f7664bb35d23a552341d88b516a3acde9af9273705",
+  "actual_worker_exit_recorded": true,
+  "questions_completed": {
+    "baseline": 100,
+    "candidate": 100
+  },
+  "repo_id": "pineapplechoco/zaic26-molab-outputs"
+}

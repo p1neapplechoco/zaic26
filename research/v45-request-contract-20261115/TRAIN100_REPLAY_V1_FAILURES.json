@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "consumed_calls": 6,
+    "error": "ValueError: deterministic native record differs: q_725f54f95253",
+    "example_pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "files_sha256": {
+      "calls.jsonl": "e14bed54032a280aae0919493d4e9fdca385d8c424db3198e6b511978c1bfd1b",
+      "records.jsonl": "e63b313bae2f2ccf1c366e75f3cbe8c5bf437dfff427e43f628a933659a3a75a",
+      "submission.jsonl": "54b831110b2abc602aad5aab42a13fb2bf7f5abaf4eef1af07dd1d952039682c"
+    },
+    "format": 1,
+    "inputs_sha256": "5814ce4e5c236b89d9c8e4fd469a75c674392da0f8df958c93edd9c90fa69e5d",
+    "inputs_unchanged": true,
+    "matched_context": {
+      "code_pins": {
+        "runtime/matched_arm.py": "d36739b9e73458f56a2a687ad1f368946b30355796af8d129726a18fabffc73e",
+        "runtime/matched_hints.py": "9cd96ac647e668d68a335dfc775f8e4d8a51e9808612cb096ec73f3297ba1924",
+        "runtime/matched_replay.py": "c4a57213a14b8107381f30c1288ef4e99d3ee40214e042d8c7e359f3c40c59fb",
+        "runtime/native_arm.py": "be75f5ee7467b301a25ac90069bd3de995af48230b31efa5a696870abe724d9c",
+        "runtime/replay_arm.py": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+        "trace_compare.py": "32133f31f73e6e52cc708f628718f1ccb469eeb998b7fd0328709b6bd74ff239"
+      },
+      "code_pins_unchanged": true,
+      "cohort": "train100",
+      "matched_hints_sha256": "27314942e221abcecbcb59c8ef929b148030abfca6bfd3dd79bb4bb1de2d5ef3",
+      "matched_replay_sha256": "c4a57213a14b8107381f30c1288ef4e99d3ee40214e042d8c7e359f3c40c59fb",
+      "original_replay_sha256": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+      "source_code_receipt_sha256": "752f7e982d94d80c55a9dcc7f5fb7b69af15069f6c2a712229132cb11ab33417",
+      "trace_policy": "Only complete unordered direct source_plan SQL trace row permutations."
+    },
+    "model_calls": 0,
+    "network_calls": 0,
+    "question_count": 100,
+    "raw_records_sha256": "442872d5b1e199fc1b4150fdf18afdcbdd1483e93d79fe52d5a5d4eb62439e29",
+    "recorded_calls": 214,
+    "records_matched": 2,
+    "replay_sha256": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+    "run_id": "4b35824f8f0cf6de2e43ed83e79773cbf6f29a797e77f9b1c7b030704fe5ae00",
+    "source_file_count": 58,
+    "source_kind": "baseline",
+    "source_sha256": "1d1735ef9984f9ab8d73b63d92de5f5b3beac41955a786766a3597779efd4559",
+    "status": "FAILED",
+    "study_sha256": "2238dec2a3d829ad2cffb77f5e70814e85e507bac784fa31c31b2e1f90acbfa4",
+    "zero_chat_questions": 1
+  },
+  "candidate": {
+    "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "consumed_calls": 12,
+    "error": "ValueError: deterministic native record differs: q_9c455280e2d6",
+    "example_pool_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "files_sha256": {
+      "calls.jsonl": "c158a783c39e40b1df6ed8310fa3859a0a687f9bccb14df0f560cc5657668446",
+      "records.jsonl": "c22042f5f557048887b88b7d32f2e7094d0e8c821c22de994d72a23ba3c11814",
+      "submission.jsonl": "54b831110b2abc602aad5aab42a13fb2bf7f5abaf4eef1af07dd1d952039682c"
+    },
+    "format": 1,
+    "inputs_sha256": "6860ab1cd163be8b16844cbf175af1b28f610c426c5bc62eec46198aae77e69c",
+    "inputs_unchanged": true,
+    "matched_context": {
+      "code_pins": {
+        "runtime/matched_arm.py": "d36739b9e73458f56a2a687ad1f368946b30355796af8d129726a18fabffc73e",
+        "runtime/matched_hints.py": "9cd96ac647e668d68a335dfc775f8e4d8a51e9808612cb096ec73f3297ba1924",
+        "runtime/matched_replay.py": "c4a57213a14b8107381f30c1288ef4e99d3ee40214e042d8c7e359f3c40c59fb",
+        "runtime/native_arm.py": "be75f5ee7467b301a25ac90069bd3de995af48230b31efa5a696870abe724d9c",
+        "runtime/replay_arm.py": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+        "trace_compare.py": "32133f31f73e6e52cc708f628718f1ccb469eeb998b7fd0328709b6bd74ff239"
+      },
+      "code_pins_unchanged": true,
+      "cohort": "train100",
+      "matched_hints_sha256": "27314942e221abcecbcb59c8ef929b148030abfca6bfd3dd79bb4bb1de2d5ef3",
+      "matched_replay_sha256": "c4a57213a14b8107381f30c1288ef4e99d3ee40214e042d8c7e359f3c40c59fb",
+      "original_replay_sha256": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+      "source_code_receipt_sha256": "752f7e982d94d80c55a9dcc7f5fb7b69af15069f6c2a712229132cb11ab33417",
+      "trace_policy": "Only complete unordered direct source_plan SQL trace row permutations."
+    },
+    "model_calls": 0,
+    "network_calls": 0,
+    "question_count": 100,
+    "raw_records_sha256": "bb41e890da3c989c057abfd74a5e341e2c8e7b5b9d9423f92cb2cb60e99e747f",
+    "recorded_calls": 209,
+    "records_matched": 5,
+    "replay_sha256": "5de2bbfa9bc34337f152fc0a029930aaedd07e454d32f0c9d8275456dd324746",
+    "run_id": "5d5bb753b6a30ef0932e2568b1f005a1a2202a4bba4dc0e6de9000e4bf398fc6",
+    "source_file_count": 60,
+    "source_kind": "candidate",
+    "source_sha256": "5406072710adb2c5fa5d566fe78384479e9725b3349ee5bf1abceaa1e14fb1db",
+    "status": "FAILED",
+    "study_sha256": "f373b778c3a06b73a36323b11397d2a51d4ab12ce7de8f153a24a9715c0f18c2",
+    "zero_chat_questions": 1
+  }
+}
