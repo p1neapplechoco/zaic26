@@ -1,0 +1,13 @@
+{
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "revision": "56688acc97684ca247c1677205f51b794f18cf22",
+  "path_in_repo": "experiments/v45-request-contract/2026-11-15/resume-coverage-v1/checkpoints/20261115T071122855455Z-100-100-1000-1000-1-9e680f34e881.tar.gz",
+  "archive_sha256": "8ae71be1f01a963522b0ae6eed92f291776d8d5b66b17301ae553de6716852e2",
+  "questions_completed": {
+    "train100-baseline": 100,
+    "train100-candidate": 100,
+    "public1000-baseline": 1000,
+    "public1000-candidate": 1000
+  },
+  "actual_worker_exit_recorded": true
+}

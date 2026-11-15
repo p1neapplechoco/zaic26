@@ -1,0 +1,477 @@
+{
+  "status": "PASS_SOURCE_ONLY_PAIRED_COVERAGE",
+  "model_calls": 0,
+  "network_calls": 0,
+  "cohorts": {
+    "train100": {
+      "question_count": 100,
+      "unchanged_without_new_proof": 99,
+      "new_proof_count": 1,
+      "new_proof_counts": {
+        "period.inclusive_rolling_days": 1
+      },
+      "consumed_exposure_count": 1,
+      "consumed_exposure_ids": [
+        "q_8f5d3341ad12"
+      ],
+      "unconsumed_proof_ids": [],
+      "cases": [
+        {
+          "id": "q_8f5d3341ad12",
+          "business_id": "biz_123",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        }
+      ]
+    },
+    "public1000": {
+      "question_count": 1000,
+      "unchanged_without_new_proof": 981,
+      "new_proof_count": 19,
+      "new_proof_counts": {
+        "period.inclusive_rolling_days": 19
+      },
+      "consumed_exposure_count": 19,
+      "consumed_exposure_ids": [
+        "q_21b93db251ef",
+        "q_27b5996a5f4c",
+        "q_2927db159ea7",
+        "q_2bd15109007c",
+        "q_38b56b8238b5",
+        "q_3992410a9fd6",
+        "q_3cac54cdb967",
+        "q_3e9418af3a85",
+        "q_49f27251c376",
+        "q_8eacb946fa1a",
+        "q_95427850405e",
+        "q_9b5bf8a560a1",
+        "q_a57177cbc6da",
+        "q_a8da9136963f",
+        "q_c4f79f600dc0",
+        "q_c76ae61c6092",
+        "q_ce16270f4c20",
+        "q_f0bb331484b7",
+        "q_f9f2c930f630"
+      ],
+      "unconsumed_proof_ids": [],
+      "cases": [
+        {
+          "id": "q_21b93db251ef",
+          "business_id": "dev_008",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_27b5996a5f4c",
+          "business_id": "dev_003",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_2927db159ea7",
+          "business_id": "dev_004",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_2bd15109007c",
+          "business_id": "dev_008",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_38b56b8238b5",
+          "business_id": "dev_005",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_3992410a9fd6",
+          "business_id": "dev_004",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_3cac54cdb967",
+          "business_id": "dev_001",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_3e9418af3a85",
+          "business_id": "dev_008",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_49f27251c376",
+          "business_id": "dev_003",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_8eacb946fa1a",
+          "business_id": "dev_005",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_95427850405e",
+          "business_id": "dev_001",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_9b5bf8a560a1",
+          "business_id": "dev_008",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_a57177cbc6da",
+          "business_id": "dev_003",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_a8da9136963f",
+          "business_id": "dev_001",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_c4f79f600dc0",
+          "business_id": "dev_013",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_c76ae61c6092",
+          "business_id": "dev_008",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_ce16270f4c20",
+          "business_id": "dev_003",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_f0bb331484b7",
+          "business_id": "dev_005",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        },
+        {
+          "id": "q_f9f2c930f630",
+          "business_id": "dev_006",
+          "new_proof_names": [
+            "period.inclusive_rolling_days"
+          ],
+          "changes": {
+            "contract": true,
+            "candidate_hints": false,
+            "selected_examples": false,
+            "example_audit": false,
+            "request": true,
+            "outcome": false
+          },
+          "native_result_changed": false,
+          "baseline_outcome": "planner_request",
+          "candidate_outcome": "planner_request",
+          "exposure": "changed_planner_request"
+        }
+      ]
+    }
+  },
+  "consumed_exposure_count": 20,
+  "input_files_sha256": {
+    "runs/train100-baseline/study.json": "8d396c8c5caa6861b3ba8eeb361f4749ad8ad0f31c39074352521ac909198e98",
+    "runs/train100-baseline/coverage.jsonl": "128c7fbcbddc865cb70bf0af8143ae97f21a81b90d53447335c804bf600f12b3",
+    "runs/train100-candidate/study.json": "bd5f7ab4eab184232ddb89a72fcd0338914a0cd8f97119753f832653a2621e55",
+    "runs/train100-candidate/coverage.jsonl": "a83660f8305afe66d1e50052db6bc2a5122244e04ac3251cc97cc565e3e1ff6e",
+    "runs/public1000-baseline/study.json": "5598d06664ed5b8db7879a7686a3645c1612719d4fd64e48190991595a49c9ed",
+    "runs/public1000-baseline/coverage.jsonl": "99aa38423e1023aded015be7b4843a6ce901b7ffc74902fad0ba78b86f0da68b",
+    "runs/public1000-candidate/study.json": "f77e8ed52e5498e40d87f560f7bc2afedfd408f9d4b80846d757c308d56b5795",
+    "runs/public1000-candidate/coverage.jsonl": "9a9bd6e3b09bcb01a705cefbba3c0383feec80c5bb8066fad6fb4188f0a25d0f"
+  },
+  "coverage_code_pins_sha256": "752f7e982d94d80c55a9dcc7f5fb7b69af15069f6c2a712229132cb11ab33417",
+  "limits": [
+    "Source-only request/execution coverage does not measure answer accuracy.",
+    "Proofs precomputed before source absence verification count only when actually consumed.",
+    "External source/raw/prepared immutability is evidenced by the native before/after snapshots.",
+    "Conditional on one shared source-derived hint realization; source-only coverage measures no answer quality."
+  ],
+  "resumed_audit": {
+    "native_arm_sha256": "be75f5ee7467b301a25ac90069bd3de995af48230b31efa5a696870abe724d9c",
+    "baseline_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "candidate_manifest_sha256": "987c620fabf8ea54e7b0ffc02b102819c27ea2da216105e3c90a671b7268bd0f",
+    "candidate_source_freeze_sha256": "c4079899d1007386fd444b3db775cda85722b6df01888261a0d712f4a734bffe",
+    "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "historical_comparator_sha256": "a258d118230e8542ac5ef2cbeaa89e1fadd29ecd1064917beffc4ffa93bf03c8",
+    "derived_comparator_sha256": "4798051ac58bab6ee684729698e25ade9221a979da5ce15efa377ed84d9165aa",
+    "resume_comparator_sha256": "dfe44de7d26c211a25c80a7a970d2f41515d4a4616f30108f82128569903a44b"
+  },
+  "matched_input_control": {
+    "matched_hints_sha256": "27314942e221abcecbcb59c8ef929b148030abfca6bfd3dd79bb4bb1de2d5ef3",
+    "verified_parent_audit_sha256": "e7684c8fdfd610c7d9a1b5f552c103fc6b544485c1c9095e41c8df127c9f2e81",
+    "parent_baseline_reproduction_counts": {
+      "train100": 100,
+      "public1000": 1000
+    },
+    "trace_policy": "Only full unordered direct source_plan GROUP BY 1 SQL trace row permutations; original latency policy.",
+    "trace_helper_sha256": "32133f31f73e6e52cc708f628718f1ccb469eeb998b7fd0328709b6bd74ff239",
+    "code_receipt_sha256": "752f7e982d94d80c55a9dcc7f5fb7b69af15069f6c2a712229132cb11ab33417",
+    "matched_arm_sha256": "d36739b9e73458f56a2a687ad1f368946b30355796af8d129726a18fabffc73e",
+    "matched_hints_code_sha256": "9cd96ac647e668d68a335dfc775f8e4d8a51e9808612cb096ec73f3297ba1924",
+    "matched_comparator_sha256": "cba175acb70f923e1f049d63c51f13e8d137add359835c2ee359b652817d1086"
+  }
+}
