@@ -1,0 +1,24 @@
+{
+  "status": "VERIFIED_ALL_ESSENTIAL_FILES",
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "revision": "2341426fcf24fb35869fb75002186b1e5d2daf21",
+  "prefix": "experiments/v45-sales-cost-proof/2026-11-15/final-conservative-v1",
+  "files_sha256": {
+    ".gitignore": "ce6f7ce6325d38abd81dc6b20f8762c673320dd3c3e4a9c435ba7e877dbd4119",
+    "HF_COMPLETE.json": "57302709712d9eb9317c63b486b0285924049089cf7a9619a32bdb532ada0b7a",
+    "INPUT_BINDING.json": "4408f777e61a103bb823ba3455b68aad9bad0bc14fbac6d786698b7144fe54bf",
+    "INPUT_BINDING.sha256": "f581e6e31a4d37455c6d1cc491d0338b757a0c88d4f0a05baf804f34123e800e",
+    "INPUT_PARENT.json": "671dcddc8acd44bafa2688b8a810efb0166361fba66954c936813cf9c0102ce3",
+    "NATIVE_CODE.json": "2f83e305f61f64bfd24d5b607163f2f49826c699701a730207383b80a30526fb",
+    "PROTOCOL.md": "bbeaafdb92303f9c82af65b9e442bfa2a0a6ea1884f40a560f66e03bb4311a6c",
+    "REPORT.md": "21e3fe8e2be492c60548812601be2a041c684b6cfb1f2de58bdcc36b5dabbf99",
+    "SUMMARY.json": "8caf1a74834e72808ba11fefbe0f30841a03474049a1a1423012c096e01db799",
+    "VERIFICATION.json": "aecdb58fe0488263f27bd9ef34a8d3c8139c51571c5d924f2455f191c761abbc",
+    "build_candidate.py": "3f6c0aceffc9553f266579354a35f60fc31dd36fa4701860390d1dc6f0a038e1",
+    "native_audit.py": "72486397ed69d2595e774d33bea22f1a1ca6be58082305ea4d6e1d0daea8c51c",
+    "sales_cost_proof.py": "9f332d5067e9d42af2397a5af0cf5990a642395a20eb5d399a3cbccdaa48dcc4",
+    "test_native_audit.py": "d7fc505c4f134927b20cff5f9973d0d26d4ab4f75b74f8e7e9a969800bc0dcd0",
+    "test_sales_cost_proof.py": "8b177ccf0c7719cf51695d99f4bc357b527a7caa203cfd29d085b65505a4cc46"
+  },
+  "files_verified": 15
+}

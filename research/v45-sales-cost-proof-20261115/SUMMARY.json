@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE",
+  "questions": 100,
+  "businesses": 10,
+  "scope": "CPU source capability only; no complete inference or accuracy claim",
+  "versions": {
+    "duckdb": "1.5.4",
+    "pandas": "3.1.1",
+    "openpyxl": "3.1.5"
+  },
+  "cost_matching_queries": 1,
+  "decisions": {
+    "unknown": 1
+  },
+  "direct_branches": 0,
+  "model_calls": 0,
+  "network_calls": 0,
+  "actual_child_exit": {
+    "returncode": 0,
+    "pid": 10730,
+    "argv": [
+      "/marimo/v45-sales-cost-proof-20261115/env/bin/python",
+      "-I",
+      "-B",
+      "/marimo/v45-sales-cost-proof-20261115/native_audit.py",
+      "--root",
+      "/marimo/v45-sales-cost-proof-20261115",
+      "--binding-sha256",
+      "4408f777e61a103bb823ba3455b68aad9bad0bc14fbac6d786698b7144fe54bf",
+      "--out",
+      "/marimo/v45-sales-cost-proof-20261115/runs/native-audit",
+      "--_child"
+    ],
+    "wall_s": 29.517222428999958,
+    "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+    "executable": "/marimo/v45-sales-cost-proof-20261115/env/bin/python"
+  },
+  "case_decisions": [
+    {
+      "id": "q_cd7bfdbf4d08",
+      "business_id": "biz_122",
+      "decision": "unknown",
+      "reasons": [
+        "independent_raw_source_coverage_unproven"
+      ]
+    }
+  ],
+  "coverage_rejection": {
+    "file": "DonHang_ChiTiet_1.xlsx",
+    "sheet": "T01-2025",
+    "main_header_zero_based_row": 2,
+    "gate": "nonblank pre-header content",
+    "source_coverage_proven": false
+  },
+  "accuracy_measured": false,
+  "selected_release_changed": false
+}

@@ -1,0 +1,14 @@
+{
+  "status": "VERIFIED_PARTIAL_RECOVERY_ONLY_NOT_GRADED",
+  "revision": "c2e0e39042c1788cd6d3a2cdf1a82faec61e4a50",
+  "path_in_repo": "experiments/v45-model-rerank-public/2026-11-15/public1000-v1/checkpoints/0239-0202-paired_inference-0.tar.gz",
+  "archive_sha256": "4ddc7f71ccb5e74353e1cda015647ce7e53c73543ece156061f18c2bf9ba870a",
+  "archive_bytes": 64230624,
+  "archive_members_verified": 118,
+  "questions_completed": {
+    "lexical": 239,
+    "selector": 202
+  },
+  "actual_worker_exit_recorded": false,
+  "references_decoded": false
+}

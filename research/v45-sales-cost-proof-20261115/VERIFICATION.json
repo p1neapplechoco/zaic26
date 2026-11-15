@@ -1,0 +1,43 @@
+{
+  "status": "PASS_NATIVE_AUDIT_WITH_UNKNOWN_RESULT",
+  "source_freeze_sha256": "23ca34ea3fd1e96614e19043d18708d7f546ed4760cbaf923c3cb845f7e78f0b",
+  "input_binding_sha256": "4408f777e61a103bb823ba3455b68aad9bad0bc14fbac6d786698b7144fe54bf",
+  "focused_checks": {
+    "fictional_source_tests": 104,
+    "existing_fact_regressions": 131,
+    "native_audit_tests": 3,
+    "root_independent_native_audit_tests": 3
+  },
+  "independent_code_reviews": "approved exact helper and runner hashes",
+  "native_exit": {
+    "returncode": 0,
+    "pid": 10730,
+    "argv": [
+      "/marimo/v45-sales-cost-proof-20261115/env/bin/python",
+      "-I",
+      "-B",
+      "/marimo/v45-sales-cost-proof-20261115/native_audit.py",
+      "--root",
+      "/marimo/v45-sales-cost-proof-20261115",
+      "--binding-sha256",
+      "4408f777e61a103bb823ba3455b68aad9bad0bc14fbac6d786698b7144fe54bf",
+      "--out",
+      "/marimo/v45-sales-cost-proof-20261115/runs/native-audit",
+      "--_child"
+    ],
+    "wall_s": 29.517222428999958,
+    "python": "3.13.11 (main, Feb  3 2026, 03:08:54) [GCC 14.2.0]",
+    "executable": "/marimo/v45-sales-cost-proof-20261115/env/bin/python"
+  },
+  "protected_before_equals_after": true,
+  "archive": {
+    "revision": "92f7f739031a7d43afd64dab32c270e435d9fd62",
+    "path_in_repo": "experiments/v45-sales-cost-proof/2026-11-15/train100-source-only-v1/complete.tar.gz",
+    "archive_sha256": "0bfeed5dd391c2960196b301e4bc53f30e78dc1d902c17fd3fb4bd10fb8e816d",
+    "archive_members_verified": 142
+  },
+  "direct_branches": 0,
+  "actual_case_fixed": false,
+  "score_improvement_established": false,
+  "selected_release_changed": false
+}

@@ -1,0 +1,8 @@
+{
+  "PROTOCOL.md": "bbeaafdb92303f9c82af65b9e442bfa2a0a6ea1884f40a560f66e03bb4311a6c",
+  "build_candidate.py": "3f6c0aceffc9553f266579354a35f60fc31dd36fa4701860390d1dc6f0a038e1",
+  "sales_cost_proof.py": "9f332d5067e9d42af2397a5af0cf5990a642395a20eb5d399a3cbccdaa48dcc4",
+  "native_audit.py": "72486397ed69d2595e774d33bea22f1a1ca6be58082305ea4d6e1d0daea8c51c",
+  "test_sales_cost_proof.py": "8b177ccf0c7719cf51695d99f4bc357b527a7caa203cfd29d085b65505a4cc46",
+  "test_native_audit.py": "d7fc505c4f134927b20cff5f9973d0d26d4ab4f75b74f8e7e9a969800bc0dcd0"
+}
