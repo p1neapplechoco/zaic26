@@ -1,0 +1,10 @@
+{
+  "repo_id": "pineapplechoco/zaic26-molab-outputs",
+  "repo_type": "model",
+  "revision": "2161e83151d8f6eaec3fc4eb8eb9a181bd66aea5",
+  "path_in_repo": "experiments/v45-courtesy-count/2026-11-15/coverage/20261115T125738905283Z-b524d4010c0fae55.zip",
+  "archive_sha256": "b524d4010c0fae55a05c56187295b5fa35cad6232f7db0234094b4b24ec860de",
+  "bytes": 123083945,
+  "member_count": 176,
+  "manifest_sha256": "a7fc38dde629eb3d4f0d827d9388fa3d5af1d86ca6ac729d736869935b71fe65"
+}

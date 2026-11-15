@@ -1,0 +1,72 @@
+{
+  "status": "PASS_FOCUSED_PRELAUNCH_CHECKS",
+  "date_utc": "2026-11-15T12:57:14.859306+00:00",
+  "parent_main_commit": "540ee3611fbf6012aa3d904cd3adb1b7a899ff84",
+  "checks": [
+    {
+      "files": [
+        "test_build_candidate.py",
+        "test_native_control.py"
+      ],
+      "passed": 23,
+      "wall_s": 2.28
+    },
+    {
+      "source": "pure frozen candidate58",
+      "file": "tests/test_plan_intent_courtesy.py",
+      "passed": 58,
+      "wall_s": 4.54
+    },
+    {
+      "file": "test_compare_coverage.py",
+      "passed": 35,
+      "wall_s": 70.73
+    },
+    {
+      "file": "test_courtesy_replay.py",
+      "passed": 29,
+      "wall_s": 0.65
+    }
+  ],
+  "peer_review": {
+    "source_builder_review": "Root reviewed exact approved helper and untouched57 closure.",
+    "native_and_setup": "Independent read-only review found no concrete launch blocker; exact two original worker replacements compile.",
+    "replay": "Independent read-only review found no concrete launch blocker in proof partition, exact calls/full records and closure."
+  },
+  "files_sha256": {
+    "test_build_candidate.py": "7841bbc835067d05fe0d22fc604580b0d9b3ec3c0a06de0becd94da6b7424e77",
+    "test_native_control.py": "21a5d9ac6d4d1480d618b3299778e6a96066e9f6a9b3c5e40072b279ce10e790",
+    "build_candidate.py": "6e6187488f8deb86921b20f1d35f162105cd2c2b9fa9f5b930c6d9ee2b4b82a1",
+    "native_control.py": "2600057ac4c715eef97b8f4efc9ebb90544beafa8111e5b43e08f7afb723cf2c",
+    "setup.py": "d1cc4a7eb9e3fe9b18da1d96adcdc337b8037b019f6252c0150fef62450f0c71",
+    "test_compare_coverage.py": "b078d135c6bb6f47c62e4ab0c56a5631a30e790886c1aacf95626bc88c101b8b",
+    "compare_coverage.py": "9fe215ec44ed807cb51165c925731ff63bd5529d3621f5306765ff23c646457f",
+    "test_courtesy_replay.py": "da67ac3d782bc2b6d71036a851bfacf2522fdd945323391ab67a7a55505e2032",
+    "courtesy_replay.py": "11586844ae8897986b60643830c2971f673eab4c95c1458d73dcaf0030073e67"
+  },
+  "code_receipt_sha256": "c78d9ea0b843094ae819240d125f25926d5efbaf1f4c9dc83155501ab58fd039",
+  "limitations": [
+    "Focused suites only; no full-repository suite.",
+    "Local test DuckDB2.0; native pod uses pinned1.5.4.",
+    "No native model inference or quality result for this candidate at this verification stage.",
+    "All receiving TRAIN/PUBLIC cohorts are development, not untouched holdout."
+  ],
+  "source_archive_readback": {
+    "status": "VERIFIED_ALL_MEMBERS",
+    "members": 176,
+    "compressed_bytes": 123083945,
+    "uncompressed_bytes": 658388267,
+    "archive_sha256": "b524d4010c0fae55a05c56187295b5fa35cad6232f7db0234094b4b24ec860de",
+    "verifier_sha256": "1a45a3202109ea3698b5c4ec860af29c83cade9e58fe0664f98a857e301bbdf6",
+    "readback_bound_note": "Initial500MB safety cap stopped before full verification; source journals and metadata total658MB. Known-size streaming bound800MB then passed. No comparisons, source or execution predicates changed."
+  },
+  "conditional_replay_readback": {
+    "status": "VERIFIED_ALL_MEMBERS",
+    "members": 27,
+    "archive_sha256": "8db2ec461917104daa1479a892f11c8f91f1b929e54ebefc90b289590b56b638",
+    "verifier_sha256": "43e6d8db603adb3e8d5b6eea373ee7d5cf5496cd9ae2459b3e2923a7e1fe9672",
+    "actual_worker_pid": 38855,
+    "actual_exit": 0
+  },
+  "phase_scope": "Source checks precede source launch; replay checks precede its separate launch. Neither phase performs new model inference."
+}

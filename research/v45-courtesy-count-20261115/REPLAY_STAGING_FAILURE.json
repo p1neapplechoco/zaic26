@@ -1,0 +1,7 @@
+{
+  "status": "STOPPED_BEFORE_REPLAY",
+  "first_job": "/marimo/v45-courtesy-count-replay-20261115",
+  "reason": "Generated namespace worker failed compile due to nested newline escaping; no worker.py written or launch attempted.",
+  "correction": "Raw worker string verified by compile before staging in fresh -v2 epoch.",
+  "candidate_source_and_CPU_CODE_unchanged": true
+}

@@ -1,0 +1,57 @@
+{
+  "status": "COMPLETE_VERIFIED_CONDITIONAL_TRAIN100_GRADED",
+  "mode": "Conditional saved-reply CPU evaluation; no fresh model inference",
+  "graded_at_utc": "2026-11-15T13:28:54.048725+00:00",
+  "metrics": {
+    "baseline": {
+      "n": 100,
+      "correct": 95,
+      "wrong": 2,
+      "abstain": 3,
+      "PA": 0.93
+    },
+    "candidate": {
+      "n": 100,
+      "correct": 96,
+      "wrong": 1,
+      "abstain": 3,
+      "PA": 0.95
+    }
+  },
+  "delta_PA": 0.02,
+  "score_transitions": {
+    "1->1": 95,
+    "0->0": 3,
+    "-1->-1": 1,
+    "-1->1": 1
+  },
+  "changed_cases": [
+    {
+      "id": "q_7c22e1b7a383",
+      "before_score": -1,
+      "after_score": 1
+    }
+  ],
+  "unchanged_native_records_exact": 99,
+  "direct_source_records_executed": 1,
+  "model_calls": 0,
+  "new_responses": 0,
+  "reused_calls": 209,
+  "unused_exposed_calls": 5,
+  "public_source_exposure": 0,
+  "new_public_quality_result": null,
+  "submission_attempts": 0,
+  "candidate_manifest_sha256": "f763d8c700c0b63e12a541a6ac803c8035b4cf66e91fb60d676c214d3e3ca181",
+  "source_archive_sha256": "b524d4010c0fae55a05c56187295b5fa35cad6232f7db0234094b4b24ec860de",
+  "replay_archive_sha256": "8db2ec461917104daa1479a892f11c8f91f1b929e54ebefc90b289590b56b638",
+  "reference_sha256": "0b5fe9d13edf5fae306bda9cafaf699c06b639846c8e1d9e41c39a86d1160b3d",
+  "questions_sha256": "01d841b13ce46b797100448bf7a6326c6ef16887c73b1e568993102c7c722a0a",
+  "scorer_sha256": "dd1baae6dc1bb9d49bb48fc4507c12185bcb8886cb61254a517285a7e68674d3",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "limits": [
+    "TRAIN100 was already diagnosed and used for development; this is not held-out generalization.",
+    "Conditional on reused exact audited responses and the source58-derived hint realization; it is not fresh native inference.",
+    "All1000 PUBLIC source requests stayed identical and no courtesy proof activated; this pure fix does not improve the public target.",
+    "Selected V45 remains unpromoted; the public0.95+ goal remains unmet."
+  ]
+}
