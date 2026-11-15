@@ -73,9 +73,16 @@ def _valid_value(field, value):
 
 
 def validate_evidence(question, contract, *, origin=None, profile=None, names=None, as_of=None, calendar=None,
-                      shift_policy=False, ranking_criteria=None):
+                      shift_policy=False, ranking_criteria=None, deadstock_policy=None):
     """Discard unsupported assertions and invalid code-point spans, never guess a repair."""
     result = unknown_contract(origin or (contract.get("origin", "model") if isinstance(contract, dict) else "model"))
+    from src.plan.deadstock_request import evidence as deadstock_evidence
+    if deadstock := deadstock_evidence(question, names, profile or {}, as_of=as_of, calendar=calendar,
+                                       policy=deadstock_policy, origin=result['origin']):
+        return deadstock
+    from src.plan.quantity_difference import evidence as quantity_difference_evidence
+    if binary := quantity_difference_evidence(question, names, profile or {}, origin=result['origin']):
+        return binary
     deterministic = _question_semantics(question, profile or {}, names=names, as_of=as_of) if isinstance(question, str) else unknown_contract()
     quantity_proof = _quantity_unit_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
     phone_proof = _phone_financial_evidence(question, names, profile or {}, deterministic) if isinstance(question, str) else None
@@ -1756,6 +1763,12 @@ def source_plan(question, names, contract):
     """Build a plan from a closed, deterministic question and source binding."""
     if not contract or contract["origin"] != "deterministic":
         return None
+    if 'deadstock_request' in contract:
+        from src.plan.deadstock_request import source_plan as deadstock_plan
+        return deadstock_plan(question, names, contract)
+    if 'quantity_difference' in contract:
+        from src.plan.quantity_difference import source_plan as quantity_difference_plan
+        return quantity_difference_plan(question, names, contract)
     fields = contract["fields"]
     predicates = fields["predicates"]
     period = fields["period"]
@@ -1833,7 +1846,14 @@ def _without_period_spans(question, contract):
     return ''.join(masked)
 
 
-def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None):
+def question_evidence(question, names, profile, *, as_of=None, calendar=None, shift_policy=False, ranking_criteria=None,
+                      deadstock_policy=None):
+    from src.plan.deadstock_request import evidence as deadstock_evidence
+    if deadstock := deadstock_evidence(question, names, profile, as_of=as_of, calendar=calendar, policy=deadstock_policy):
+        return deadstock
+    from src.plan.quantity_difference import evidence as quantity_difference_evidence
+    if binary := quantity_difference_evidence(question, names, profile):
+        return binary
     result = _question_semantics(question, profile, names=names, as_of=as_of)
     mtd = _mtd_comparison_evidence(question, names, profile, result, calendar, as_of)
     if mtd:
@@ -2087,6 +2107,12 @@ def _shift_operand(filters, value):
 
 
 def check_intent(plan, contract, *, as_of=None, calendar=None):
+    if 'deadstock_request' in contract:
+        from src.plan.deadstock_request import check as check_deadstock
+        return check_deadstock(plan, contract) or []
+    if 'quantity_difference' in contract:
+        from src.plan.quantity_difference import check as check_quantity_difference
+        return check_quantity_difference(plan, contract) or []
     ordered = contract.get("ordered_clauses")
     if isinstance(ordered, dict) and ordered.get("origin") == "deterministic":
         children = ordered.get("items") or []

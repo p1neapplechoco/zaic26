@@ -15,6 +15,7 @@ from src.agent.runner import question_category
 from src.plan import periods
 from src.plan.compiler import ExecError, Unanswerable
 from src.plan.engine import evaluate
+from src.plan.deadstock_request import policy as approved_deadstock_policy
 from src.plan.examples import ExamplePool
 from src.plan.intent import check_intent, extraction_messages, question_evidence, source_plan, unknown_contract, validate_evidence, walk_plans
 from src.plan.json_schema import CORE_BY, surface_fields, surface_measures, build_decoder_json_schema, validate_surface
@@ -95,6 +96,7 @@ class PlanPipeline:
         self.llm, self.examples = llm, examples
         self.metadata_dir = Path(metadata_dir) if metadata_dir else None
         self.rulebook = (self.split_dir / "rulebook.md").read_text(encoding="utf-8")
+        self.deadstock_policy = approved_deadstock_policy(self.rulebook)
         # the shop's own data decides availability in the engine; the prompt shows every rulebook-enabled measure
         self.enabled = enabled_measures(self.rulebook)
         self.comparisons = enabled_comparisons(self.rulebook)
@@ -130,7 +132,8 @@ class PlanPipeline:
         enabled = surface_measures(enabled_measures(self.rulebook, sem.profile), sem.profile, cfg.extended_tools)
         rankings = {label: plan for label, plan in approved_ranking_criteria(self.rulebook).items() if plan["measure"] in enabled}
         deterministic = question_evidence(q["question"], names, sem.profile, as_of=q["as_of_date"], calendar=self.cal,
-                                          shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
+                                          shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings,
+                                          deadstock_policy=getattr(self, 'deadstock_policy', None))
         if cfg.intent_source == "deterministic" or sem.status != "ok":
             return deterministic, None
         fields = enabled_fields(self.rulebook, sem.profile) & surface_fields(sem.profile, cfg.extended_tools)
@@ -151,7 +154,8 @@ class PlanPipeline:
             raw = extract_plan(reply["content"], structured_output=True)
             contract = validate_evidence(q["question"], raw, origin="model", profile=sem.profile, names=names,
                                          as_of=q["as_of_date"], calendar=self.cal,
-                                         shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings)
+                                         shift_policy="pct_vs" in self.comparisons, ranking_criteria=rankings,
+                                         deadstock_policy=getattr(self, 'deadstock_policy', None))
             # Entity roles can only come from the independently bound source slice.
             contract["fields"]["entities"] = deterministic["fields"]["entities"]
             return contract, telemetry
@@ -180,7 +184,7 @@ class PlanPipeline:
         deterministic_intent = question_evidence(q["question"], names, sem.profile,
             as_of=q["as_of_date"], calendar=self.cal, shift_policy="pct_vs" in self.comparisons,
             ranking_criteria={label: plan for label, plan in approved_ranking_criteria(self.rulebook).items()
-                              if plan["measure"] in enabled}) if cfg.intent_checks else None
+                              if plan["measure"] in enabled}, deadstock_policy=getattr(self, 'deadstock_policy', None)) if cfg.intent_checks else None
         if candidates is None:
             candidates = self.candidates(q)
         examples = self.examples.pick(q["question"], q["business_id"], cfg.n_examples, enabled,
