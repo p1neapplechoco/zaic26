@@ -1,0 +1,39 @@
+{
+  "status": "INTERRUPTED_ENDPOINT_GONE_OWNER_STOPPED",
+  "endpoint": "https://sb-d38c815c065f2e62.sb.molab.run/",
+  "endpoint_final_http_status": 410,
+  "execution_reconnection_succeeded": false,
+  "goal_status": "paused",
+  "owner_requested_replacement_notebook": false,
+  "initial_preflight": {
+    "worker_pid": 44689,
+    "actual_returncode_observed": 1,
+    "wall_s": 0.6296690970048076,
+    "failure": "Pod rejected file-level bind mount of native_arm.py",
+    "coverage_rows_produced": 0,
+    "model_calls": 0,
+    "coordinator_source": "coverage_worker_v1.py"
+  },
+  "directory_mount_attempt": {
+    "launcher_pid": 45364,
+    "launcher_start_ticks": "4288289",
+    "last_observed_launcher_same_process_alive": true,
+    "last_observed_phase": "source_coverage",
+    "last_observed_coverage_rows": {
+      "train100-baseline": 100,
+      "train100-candidate": 100,
+      "public1000-baseline": 514,
+      "public1000-candidate": 476
+    },
+    "final_worker_exit_observed": false,
+    "final_arm_exits_observed": false,
+    "completed_comparison_available": false,
+    "partial_journals_recovered": false,
+    "gpu_inference_launched": false,
+    "candidate_source_freeze_sha256": "c4079899d1007386fd444b3db775cda85722b6df01888261a0d712f4a734bffe",
+    "runtime_code_receipt": "NATIVE_COVERAGE_CODE.json"
+  },
+  "new_accuracy_measured": false,
+  "new_official_submission_made": false,
+  "selected_release_changed": false
+}

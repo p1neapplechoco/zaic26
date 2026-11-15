@@ -1,0 +1,75 @@
+{
+  "status": "PASS_FOCUSED_TESTS_NATIVE_AUDIT_INTERRUPTED_UNSELECTED",
+  "focused_tests": {
+    "passed": 344,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "wall_s": 32.44,
+    "real_model_calls": 0,
+    "breakdown": {
+      "integration": 17,
+      "total_evidence": 58,
+      "rolling_evidence": 93,
+      "native_arm": 13,
+      "coverage_comparator": 26,
+      "original_V45_intent_scope_ordered_period": 137
+    },
+    "fixture_handling": "Original frozen test ROOT mapped to existing main repository; cwd main supplies original TRAIN calendar. Public rulebook SHA verified; no source/fixture edits."
+  },
+  "candidate": {
+    "source_files": 60,
+    "source_freeze_sha256": "c4079899d1007386fd444b3db775cda85722b6df01888261a0d712f4a734bffe",
+    "baseline_freeze_sha256": "1313961b8c1245310d8ee921f22d16662c157f4d33536094ceb83940c3e9765d",
+    "configuration_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+    "corpus_sha256": "5062c5f1745d1b57d05566bdb948e1f9d134b2098b1e1c631e598c6dda1a1ce3",
+    "modified": [
+      "src/plan/intent.py",
+      "src/plan/scope.py"
+    ],
+    "added": [
+      "src/plan/request_statistic.py",
+      "src/plan/rolling_request.py"
+    ],
+    "cache_version": 8,
+    "semantic_version": 36
+  },
+  "historical_native_code_map": {
+    "runtime/native_arm.py": "coverage_arm_v1.py",
+    "runtime/support/protocol.py": "support/protocol.py",
+    "runtime/support/run_study.py": "support/run_study.py",
+    "coverage-v2/worker.py": "coverage_worker.py",
+    "coverage-v2/launcher.py": "launcher.py"
+  },
+  "interrupted_audit_receipt": "INTERRUPTED_AUDIT.json",
+  "native_final_audit_passed": false,
+  "new_accuracy_measured": false,
+  "gpu_inference_launched": false,
+  "selected_release_changed": false,
+  "selected_public_reference_PA": 0.931,
+  "goal_status": "paused",
+  "files_sha256": {
+    ".gitignore": "2ee799aacc07b5eb2c867511266a4bce573344f19b872eaa41a795baa603cea0",
+    "CANDIDATE.json": "987c620fabf8ea54e7b0ffc02b102819c27ea2da216105e3c90a671b7268bd0f",
+    "INTERRUPTED_AUDIT.json": "66501d188a6f73b0815ea4fb75fc8b87772799c54a1ea19acc9ed171811b5558",
+    "NATIVE_COVERAGE_CODE.json": "5d809b3c71a029c87aac14f08cc252dffdd2189919f8451da5458cff5644cb8b",
+    "PROTOCOL.md": "7c052b2bedeb734217f8dccbdde0be3f9e0dd50e5842c7845df4815b400e945b",
+    "README.md": "f06c3ac2731bf7915d5f19b888262c4eaaa71099cad1525b5ea063f45c1a4fb2",
+    "build_candidate.py": "edd9dd0728c2e8ac177194d3b6256cf210f934606acd9ca87f58a2f486ca5347",
+    "compare_coverage.py": "a258d118230e8542ac5ef2cbeaa89e1fadd29ecd1064917beffc4ffa93bf03c8",
+    "coverage_arm_v1.py": "261665dd4f9e63705b56f62d5ebd15d0b9226ccd8bba4c18cb0331bd241822ff",
+    "coverage_worker.py": "51315ca83e7602e8aa9b070e092a6b3131ee5a33f411c033476225a420f368d4",
+    "coverage_worker_v1.py": "244223a91e413cc8557087896ef09706ef1440d751f14d19d15f12490d927a37",
+    "launcher.py": "e1f01274643143ecc1207a72e4226d206adad3267ad7ae81e20e236687ad7c7d",
+    "native_arm.py": "be75f5ee7467b301a25ac90069bd3de995af48230b31efa5a696870abe724d9c",
+    "rolling.py": "f527e0f599c68a91ba8b85d98347603a35bf00c5267a31904a1931b0aae9ee9c",
+    "statistic.py": "99b5d885c3f66f5ddccf1ccdf381146206c22e0e8a17b6182525106342ab64a5",
+    "support/protocol.py": "d770450cc1671e805586bc74bcf23aa1621921777ccd4c44edea2cc7d93501c1",
+    "support/run_study.py": "2b064282288c8c7598e8c5f1844aeb0ebe1a6fd9bf0d3c7f32c74e7d71c45466",
+    "test_compare_coverage.py": "7e98867b3d47603561884d636dcbc1834e08d62db7ea51ef99e391b6642de744",
+    "test_integration.py": "e53320b2d578d26184327561fa3d6b99f9dee86476c02253ee89923cfedea406",
+    "test_native_arm.py": "ca66c3009a81e22f778e94fb4d5f08715a34b57722f312b9daad267cdefb6f3f",
+    "test_rolling.py": "97053382dff192c4272b885b8d9cedd5163dfcd1c1ec55d4ee660ec021492a52",
+    "test_statistic.py": "705b654db4cf9cf509fc05e8e3b04e79ee8cfae0c71d6507b7e83d976a3f1c1a"
+  }
+}
