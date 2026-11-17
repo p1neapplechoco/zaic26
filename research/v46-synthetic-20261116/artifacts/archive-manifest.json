@@ -1,0 +1,12 @@
+{
+  "synthetic.tar.gz": {
+    "sha256": "913c7797cfce0d70a5f56bda81d9e19bc2dbd70e943ee309ea175d1005d8b185",
+    "bytes": 2092141,
+    "source": "/home/pineapple/Downloads/synthetic.tar.gz"
+  },
+  "v46-source.tar.gz": {
+    "sha256": "5e8452a8e34142c7d56bf7265c5c87728cb9d9e10e24015eb232f550308ca0e5",
+    "bytes": 650773,
+    "source": "/home/pineapple/Desktop/projects/zaic26/research/v46-goal/v46-source-aeb372a1a05e.tar.gz"
+  }
+}

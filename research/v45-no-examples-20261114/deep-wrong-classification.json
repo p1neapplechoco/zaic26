@@ -1,0 +1,3290 @@
+[
+  {
+    "id": "q_01ba91ff94c6",
+    "business_id": "dev_008",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:8",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:8",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:3"
+  },
+  {
+    "id": "q_07b7be37628b",
+    "business_id": "dev_013",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:33",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:33",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:6"
+  },
+  {
+    "id": "q_08f075b54698",
+    "business_id": "dev_001",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Asked order count; selected revenue, preserving YTD period but changing the requested metric.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "ytd"
+        }
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "ytd"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:39",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:39",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:12"
+  },
+  {
+    "id": "q_0a9819711554",
+    "business_id": "dev_006",
+    "reference_type": "list",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "First ordered clause asks debt added; selected debt_left (net balance). Second debt_collected clause is correct.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "items": [
+          {
+            "type": "number",
+            "measure": "debt_left",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "where_fields": [
+              "customer"
+            ]
+          },
+          {
+            "type": "number",
+            "measure": "debt_collected",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "where_fields": [
+              "customer"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "list",
+        "items": [
+          {
+            "type": "number",
+            "measure": "debt_left",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "where_fields": [
+              "customer"
+            ]
+          },
+          {
+            "type": "number",
+            "measure": "debt_collected",
+            "period": {
+              "kind": "month",
+              "month": "2026-07"
+            },
+            "where_fields": [
+              "customer"
+            ]
+          }
+        ]
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:44",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:44",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:14"
+  },
+  {
+    "id": "q_0b78b53675c1",
+    "business_id": "dev_006",
+    "reference_type": "string",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "tet",
+          "year": 2026
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "tet",
+          "year": 2026
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:49",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:49",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:16"
+  },
+  {
+    "id": "q_18b0cb2e9c4c",
+    "business_id": "dev_001",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked number of orders above an order-revenue threshold; selected customer_count, counting unique customers instead.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "customer_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "where_fields": [
+          "order_revenue"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "customer_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "where_fields": [
+          "order_revenue"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:104",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:104",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:27"
+  },
+  {
+    "id": "q_22a7258b62bf",
+    "business_id": "dev_004",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "month",
+            "month": "2025-09"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:133",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:133",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:38"
+  },
+  {
+    "id": "q_2362d5a2c101",
+    "business_id": "dev_005",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:135",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:135",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:39"
+  },
+  {
+    "id": "q_262952036572",
+    "business_id": "dev_001",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:142",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:142",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:41"
+  },
+  {
+    "id": "q_2ac539902fe6",
+    "business_id": "dev_002",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:154",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:154",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:41"
+  },
+  {
+    "id": "q_2dc771b39303",
+    "business_id": "dev_013",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 15000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 15000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:159",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:159",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:40"
+  },
+  {
+    "id": "q_30b4b858e958",
+    "business_id": "dev_004",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:169",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:169",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:46"
+  },
+  {
+    "id": "q_32733a8ce625",
+    "business_id": "dev_012",
+    "reference_type": "string",
+    "category": "repair",
+    "confidence": "high",
+    "historical_score": 0,
+    "selected_status": "agree",
+    "cause": "Requested one winning model becomes a top-10 list; underlying model aliases are also fragmented, so even its first row is the wrong semantic model family.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "by": "model",
+        "pick": {
+          "order": "desc",
+          "k": 10,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "by": "model",
+        "pick": {
+          "order": "desc",
+          "k": 10,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:178",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:178",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:49",
+    "secondary_causes": [
+      "wrong list cardinality/type"
+    ]
+  },
+  {
+    "id": "q_373a4857ee55",
+    "business_id": "dev_003",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 7600000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 7600000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:197",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:197",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:39"
+  },
+  {
+    "id": "q_38f7a53691b3",
+    "business_id": "dev_007",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:208",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:208",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:43"
+  },
+  {
+    "id": "q_393d0d4ee0e2",
+    "business_id": "dev_007",
+    "reference_type": "number",
+    "category": "unit",
+    "confidence": "high",
+    "historical_score": 0,
+    "selected_status": "agree",
+    "cause": "Asked all can-unit sales; selected only two named beer products, omitting other can-unit products.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "yesterday"
+        },
+        "where_fields": [
+          "item"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "yesterday"
+        },
+        "where_fields": [
+          "item"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:210",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:210",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:44"
+  },
+  {
+    "id": "q_3ac94b30991c",
+    "business_id": "dev_014",
+    "reference_type": "percent",
+    "category": "scope",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Share numerator correctly restricts new devices, but denominator defaults to all goods, including accessories rather than device sales only.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "where_fields": [
+          "item_group"
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-04"
+        },
+        "where_fields": [
+          "item_group"
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:217",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:217",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:63"
+  },
+  {
+    "id": "q_3cd196c4dc4d",
+    "business_id": "dev_007",
+    "reference_type": "number",
+    "category": "scope",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Month number 7 spuriously becomes table=7 as well as period=July, restricting shop cancellations to one table.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "status_count",
+        "args": {
+          "status": "cancelled"
+        },
+        "period": {
+          "kind": "month",
+          "month": "2026-07"
+        },
+        "where_fields": [
+          "table"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "status_count",
+        "args": {
+          "status": "cancelled"
+        },
+        "period": {
+          "kind": "month",
+          "month": "2026-07"
+        },
+        "where_fields": [
+          "table"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:225",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:225",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:49"
+  },
+  {
+    "id": "q_4633acb03075",
+    "business_id": "dev_005",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-05"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "month",
+            "month": "2025-04"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:266",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:266",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:67"
+  },
+  {
+    "id": "q_468d8ef6f198",
+    "business_id": "dev_006",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked wholesale-customer revenue; selected qty with the correct customer-group filter.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "this_month"
+        },
+        "where_fields": [
+          "customer_group"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "this_month"
+        },
+        "where_fields": [
+          "customer_group"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:268",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:268",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:62"
+  },
+  {
+    "id": "q_4809f845893d",
+    "business_id": "dev_003",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9100000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-10"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9100000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:272",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:272",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:60"
+  },
+  {
+    "id": "q_4b82c6814a0d",
+    "business_id": "dev_014",
+    "reference_type": "percent",
+    "category": "scope",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Share denominator restricts device groups, but numerator omits the requested new-device filter; result exceeds 100%.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "share",
+          "denom_where_fields": [
+            "item_group"
+          ]
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "share",
+          "denom_where_fields": [
+            "item_group"
+          ]
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:292",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:292",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:85"
+  },
+  {
+    "id": "q_4f77d67fdf9c",
+    "business_id": "dev_001",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 0,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9500000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9500000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:313",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:313",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:76"
+  },
+  {
+    "id": "q_5415c46d8a2e",
+    "business_id": "dev_001",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 18000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 18000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:333",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:333",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:78"
+  },
+  {
+    "id": "q_54bbf080f0cd",
+    "business_id": "dev_002",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:336",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:336",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:83"
+  },
+  {
+    "id": "q_5598af728eea",
+    "business_id": "dev_006",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:340",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:340",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:84"
+  },
+  {
+    "id": "q_575157e63e1c",
+    "business_id": "dev_007",
+    "reference_type": "list",
+    "category": "alias",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Correct customer codes and rank positions; one source spelling differs by accents from the locally frozen reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:348",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:348",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:78",
+    "confidence_scope": "Same source customer-code identity verified; official acceptance remains unverified because official alias sets are unavailable."
+  },
+  {
+    "id": "q_59b28582f30e",
+    "business_id": "dev_003",
+    "reference_type": "list",
+    "category": "shape",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Correct three debt bucket values are emitted as a table sorted by amount instead of a flat list in clause/bucket order.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "table",
+        "measure": "debt_left",
+        "args": {
+          "age_buckets": [
+            0,
+            8,
+            16
+          ]
+        },
+        "period": {
+          "kind": "until",
+          "date": "2025-07-06"
+        },
+        "by": "debt_age_bucket",
+        "pick": {
+          "output": "table"
+        }
+      },
+      {
+        "type": "table",
+        "measure": "debt_left",
+        "args": {
+          "age_buckets": [
+            0,
+            8,
+            16
+          ]
+        },
+        "period": {
+          "kind": "day",
+          "date": "2025-07-06"
+        },
+        "by": "debt_age_bucket",
+        "pick": {
+          "output": "table"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:363",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:363",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:83"
+  },
+  {
+    "id": "q_5ac3fc3e264c",
+    "business_id": "dev_010",
+    "reference_type": "percent",
+    "category": "period",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Shorthand month/year 7/25 is interpreted as the single day 2025-07-25 instead of month 2025-07.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "day",
+          "date": "2025-07-25"
+        },
+        "where_fields": [
+          "payment_method"
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "day",
+          "date": "2025-07-25"
+        },
+        "where_fields": [
+          "payment_method"
+        ],
+        "compare": {
+          "kind": "share"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:369",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:369",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:106"
+  },
+  {
+    "id": "q_5b4680c1ccf2",
+    "business_id": "dev_008",
+    "reference_type": "string",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:371",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:371",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:96"
+  },
+  {
+    "id": "q_5f4f4f35f9fb",
+    "business_id": "dev_008",
+    "reference_type": "number",
+    "category": "period",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Requested month 3 is omitted; avg_order_value uses all data through as-of instead of March 2026.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "all"
+        }
+      },
+      {
+        "type": "number",
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "until",
+          "date": "2026-07-22"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:389",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:389",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:99"
+  },
+  {
+    "id": "q_6066d5e1f466",
+    "business_id": "dev_005",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 6
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 6
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:397",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:397",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:94"
+  },
+  {
+    "id": "q_6172ede181a5",
+    "business_id": "dev_007",
+    "reference_type": "list",
+    "category": "shape",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Correct channel revenue values are emitted as a table sorted by amount instead of a flat list in question channel order.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "table",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "by": "channel",
+        "pick": {
+          "output": "table"
+        },
+        "where_fields": [
+          "channel"
+        ]
+      },
+      {
+        "type": "table",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "by": "channel",
+        "pick": {
+          "output": "table"
+        },
+        "where_fields": [
+          "channel"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:400",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:400",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:89"
+  },
+  {
+    "id": "q_624351bf768f",
+    "business_id": "dev_006",
+    "reference_type": "number",
+    "category": "scope",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Payment phrase containing the verb pay/return adds status=returned alongside transfer; counted returned revenue becomes zero.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "where_fields": [
+          "status",
+          "payment_method"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-06"
+        },
+        "where_fields": [
+          "status",
+          "payment_method"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:407",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:407",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:104"
+  },
+  {
+    "id": "q_62ec9b7dc79b",
+    "business_id": "dev_004",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:410",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:410",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:101"
+  },
+  {
+    "id": "q_67412073e116",
+    "business_id": "dev_008",
+    "reference_type": "table",
+    "category": "alias",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Correct five customer codes, amounts and rank; two source labels differ by phone suffix. Table column positions match evaluator requirements.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "table",
+        "measure": "debt_left",
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "table"
+        },
+        "compare": null
+      },
+      {
+        "type": "table",
+        "measure": "debt_left",
+        "period": {
+          "kind": "until",
+          "date": "2026-07-22"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "table"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:424",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:424",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:109",
+    "confidence_scope": "Same source customer-code identity verified; official acceptance remains unverified because official alias sets are unavailable."
+  },
+  {
+    "id": "q_690a98214478",
+    "business_id": "dev_006",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "last_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "month",
+            "month": "2025-10"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:429",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:429",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:112"
+  },
+  {
+    "id": "q_693e2a329c10",
+    "business_id": "dev_008",
+    "reference_type": "list",
+    "category": "alias",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Correct customer codes and rank positions; phone suffix and accent variants differ from the locally frozen reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "revenue",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:430",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:430",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:113",
+    "confidence_scope": "Same source customer-code identity verified; official acceptance remains unverified because official alias sets are unavailable."
+  },
+  {
+    "id": "q_69cc1e2a87ca",
+    "business_id": "dev_005",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 10000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 10000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:434",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:434",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:103"
+  },
+  {
+    "id": "q_6f1b365ba206",
+    "business_id": "dev_004",
+    "reference_type": "string",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "last_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:462",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:462",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:110"
+  },
+  {
+    "id": "q_6fe399991adb",
+    "business_id": "dev_004",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 4
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "customer",
+        "having": {
+          "op": "gte",
+          "value": 4
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:464",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:464",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:112"
+  },
+  {
+    "id": "q_715e9ea420ef",
+    "business_id": "dev_006",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 8400000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-02"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 8400000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:467",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:467",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:123"
+  },
+  {
+    "id": "q_71ead7c337f8",
+    "business_id": "dev_004",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked order count; selected revenue, preserving YTD period but changing the requested metric.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "ytd"
+        }
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "ytd"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:469",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:469",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:114"
+  },
+  {
+    "id": "q_73aa64c2c7cf",
+    "business_id": "dev_008",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 38000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 38000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:475",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:475",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:126"
+  },
+  {
+    "id": "q_7de8d58e315c",
+    "business_id": "dev_012",
+    "reference_type": "number",
+    "category": "repair",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Exact job alias covers only 7 visits; source shorthand variants remain separate job keys, omitting 19 of 26 relevant visits.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "where_fields": [
+          "job"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "where_fields": [
+          "job"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:516",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:516",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:141",
+    "secondary_causes": []
+  },
+  {
+    "id": "q_8046cdbac1d4",
+    "business_id": "dev_004",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 40000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 40000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:525",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:525",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:126"
+  },
+  {
+    "id": "q_8103cddd9040",
+    "business_id": "dev_007",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-08"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-08"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:527",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:527",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:122"
+  },
+  {
+    "id": "q_827cb0083082",
+    "business_id": "dev_005",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9300000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-01"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9300000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:531",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:531",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:128"
+  },
+  {
+    "id": "q_837cd5892764",
+    "business_id": "dev_004",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:534",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:534",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:130"
+  },
+  {
+    "id": "q_86198c3c128b",
+    "business_id": "dev_006",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:544",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:544",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:136"
+  },
+  {
+    "id": "q_8ef70e6d70f8",
+    "business_id": "dev_007",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-05"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-05"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:572",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:572",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:134"
+  },
+  {
+    "id": "q_908d0d681cd8",
+    "business_id": "dev_006",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9700000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 9700000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:579",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:579",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:143"
+  },
+  {
+    "id": "q_94acd8f437f4",
+    "business_id": "dev_006",
+    "reference_type": "string",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked highest gross-profit product; selected order_count ranking. Independent audit ranks by revenue minus cost.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-05"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-05"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:594",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:594",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:145"
+  },
+  {
+    "id": "q_a010ef0a217f",
+    "business_id": "dev_005",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 11000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2026-03"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 11000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:632",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:632",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:156"
+  },
+  {
+    "id": "q_b0bffe2031c5",
+    "business_id": "dev_008",
+    "reference_type": "string",
+    "category": "alias",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Correct winning customer code; source label omits the phone suffix present in the locally frozen reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "customer",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:685",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:685",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:165",
+    "confidence_scope": "Same source customer-code identity verified; official acceptance remains unverified because official alias sets are unavailable."
+  },
+  {
+    "id": "q_b38db1ef2bcc",
+    "business_id": "dev_008",
+    "reference_type": "string",
+    "category": "alias",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "source_plan",
+    "cause": "Source-only plan chooses the correct winning customer code; label omits the phone suffix present in the locally frozen reference.",
+    "selected_sample_indices": [],
+    "selected_plan_shapes": [],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:699",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:699",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:169",
+    "confidence_scope": "Same source customer-code identity verified; official acceptance remains unverified because official alias sets are unavailable."
+  },
+  {
+    "id": "q_b53e7cf12ac2",
+    "business_id": "dev_003",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:709",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:709",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:165"
+  },
+  {
+    "id": "q_b6d750b9ba50",
+    "business_id": "dev_012",
+    "reference_type": "number",
+    "category": "repair",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Requested model family is shortened to one recorded alias. Exact filtering counts 17 plates instead of union of three source variants (50).",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "plate_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "where_fields": [
+          "model"
+        ]
+      },
+      {
+        "type": "number",
+        "measure": "plate_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-12"
+        },
+        "where_fields": [
+          "model"
+        ]
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:715",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:715",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:196",
+    "secondary_causes": []
+  },
+  {
+    "id": "q_c1976ad22afb",
+    "business_id": "dev_004",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 43000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 43000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:761",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:761",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:202"
+  },
+  {
+    "id": "q_c9c0246005b6",
+    "business_id": "dev_013",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 15000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-09"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 15000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:792",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:792",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:211"
+  },
+  {
+    "id": "q_ce16270f4c20",
+    "business_id": "dev_003",
+    "reference_type": "number",
+    "category": "unit",
+    "confidence": "high",
+    "historical_score": -1,
+    "selected_status": "agree",
+    "cause": "Asked cup-unit sales; selected all-item qty without base_unit, mixing cups, pieces and portions.",
+    "selected_sample_indices": [
+      0,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "last_n_days",
+          "n": 30
+        }
+      },
+      {
+        "type": "number",
+        "measure": "qty",
+        "period": {
+          "kind": "last_n_days",
+          "n": 30
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:809",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:809",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:182"
+  },
+  {
+    "id": "q_d4ef0c5d0bb2",
+    "business_id": "dev_010",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-07"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:832",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:832",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:220"
+  },
+  {
+    "id": "q_e096ce51b13d",
+    "business_id": "dev_008",
+    "reference_type": "percent",
+    "category": "comparison",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Revenue and target period are recognized, but selected comparison vs resolves to the wrong date interval: as-of anchored current/last month instead of previous target interval or previous-year corresponding period.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      },
+      {
+        "type": "percent",
+        "measure": "revenue",
+        "period": {
+          "kind": "this_month"
+        },
+        "compare": {
+          "kind": "pct_change",
+          "vs": {
+            "kind": "this_month"
+          }
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:874",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:874",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:214"
+  },
+  {
+    "id": "q_e0ac213834f6",
+    "business_id": "dev_014",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked average customer payable after offsets; selected avg_order_value, which averages sales revenue.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        }
+      },
+      {
+        "type": "number",
+        "measure": "avg_order_value",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:875",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:875",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:231"
+  },
+  {
+    "id": "q_e18836a94216",
+    "business_id": "dev_008",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "by": "item",
+        "having": {
+          "op": "gte",
+          "value": 157
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-04"
+        },
+        "by": "item",
+        "having": {
+          "op": "gte",
+          "value": 157
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:877",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:877",
+    "independent_source_audit": "research/public-test-double-check/audit_c/audit.jsonl:215"
+  },
+  {
+    "id": "q_e2ad9e83d06a",
+    "business_id": "dev_014",
+    "reference_type": "number",
+    "category": "measure",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked total outstanding debt; added per_day=true, dividing the correctly computed debt by 454 calendar days.",
+    "selected_sample_indices": [
+      1,
+      2
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "debt_left",
+        "args": {
+          "per_day": true
+        },
+        "period": {
+          "kind": "until",
+          "date": "2026-09-27"
+        }
+      },
+      {
+        "type": "number",
+        "measure": "debt_left",
+        "args": {
+          "per_day": true
+        },
+        "period": {
+          "kind": "until",
+          "date": "2026-09-27"
+        }
+      }
+    ],
+    "has_individually_correct_sample": true,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:879",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:879",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:233"
+  },
+  {
+    "id": "q_e47610290a38",
+    "business_id": "dev_003",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "this_week"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 5,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:889",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:889",
+    "independent_source_audit": "research/public-test-double-check/audit_b/audit.jsonl:197"
+  },
+  {
+    "id": "q_e93bd9fb7c9a",
+    "business_id": "dev_004",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 39000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 39000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:903",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:903",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:244"
+  },
+  {
+    "id": "q_f5fae09ccd1e",
+    "business_id": "dev_001",
+    "reference_type": "number",
+    "category": "group_count",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked count of qualifying groups; selected grouped measure and having but omitted pick.output=count. Frozen scalar default emits maximum qualifying group value. Recorded SQL rows reproduce both the reference count and wrong maximum.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 10000000
+        },
+        "compare": null
+      },
+      {
+        "type": "number",
+        "measure": "revenue",
+        "period": {
+          "kind": "month",
+          "month": "2025-08"
+        },
+        "by": "day",
+        "having": {
+          "op": "gte",
+          "value": 10000000
+        },
+        "compare": null
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:954",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:954",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:259"
+  },
+  {
+    "id": "q_f66f667088cb",
+    "business_id": "dev_001",
+    "reference_type": "list",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      },
+      {
+        "type": "list",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2026-06"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 3,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:955",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:955",
+    "independent_source_audit": "research/public-test-double-check/audit_a/audit.jsonl:260"
+  },
+  {
+    "id": "q_fbc812dde384",
+    "business_id": "dev_010",
+    "reference_type": "string",
+    "category": "rank_qty",
+    "confidence": "high",
+    "historical_score": 1,
+    "selected_status": "agree",
+    "cause": "Asked bestselling product ranking by base quantity; selected order_count ranking. Reference independently uses qty, and historical selected qty plans returned the reference.",
+    "selected_sample_indices": [
+      0,
+      1
+    ],
+    "selected_plan_shapes": [
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      },
+      {
+        "type": "string",
+        "measure": "order_count",
+        "period": {
+          "kind": "month",
+          "month": "2025-11"
+        },
+        "by": "item",
+        "pick": {
+          "order": "desc",
+          "k": 1,
+          "output": "key"
+        }
+      }
+    ],
+    "has_individually_correct_sample": false,
+    "trace": "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl:983",
+    "historical_trace": "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl:983",
+    "independent_source_audit": "research/public-test-double-check/audit_root/audit.jsonl:264"
+  }
+]

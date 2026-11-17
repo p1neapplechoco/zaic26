@@ -1,0 +1,307 @@
+{
+  "q_2dc771b39303": {
+    "recorded_sql_group_count": 30,
+    "qualifying_group_count": 12,
+    "max_qualifying_group_value": 21338000.0,
+    "reference": 12,
+    "prediction": 21338000
+  },
+  "q_373a4857ee55": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 15,
+    "max_qualifying_group_value": 10474000.0,
+    "reference": 15,
+    "prediction": 10474000
+  },
+  "q_4809f845893d": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 5,
+    "max_qualifying_group_value": 11604000.0,
+    "reference": 5,
+    "prediction": 11604000
+  },
+  "q_4f77d67fdf9c": {
+    "recorded_sql_group_count": 30,
+    "qualifying_group_count": 13,
+    "max_qualifying_group_value": 15947000.0,
+    "reference": 13,
+    "prediction": 15947000
+  },
+  "q_5415c46d8a2e": {
+    "recorded_sql_group_count": 28,
+    "qualifying_group_count": 13,
+    "max_qualifying_group_value": 26520100.0,
+    "reference": 13,
+    "prediction": 26520100
+  },
+  "q_6066d5e1f466": {
+    "recorded_sql_group_count": 328,
+    "qualifying_group_count": 92,
+    "max_qualifying_group_value": 12,
+    "reference": 92,
+    "prediction": 12
+  },
+  "q_69cc1e2a87ca": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 10,
+    "max_qualifying_group_value": 13463000.0,
+    "reference": 10,
+    "prediction": 13463000
+  },
+  "q_6fe399991adb": {
+    "recorded_sql_group_count": 180,
+    "qualifying_group_count": 52,
+    "max_qualifying_group_value": 8,
+    "reference": 52,
+    "prediction": 8
+  },
+  "q_715e9ea420ef": {
+    "recorded_sql_group_count": 28,
+    "qualifying_group_count": 13,
+    "max_qualifying_group_value": 13262100.0,
+    "reference": 13,
+    "prediction": 13262100
+  },
+  "q_73aa64c2c7cf": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 15,
+    "max_qualifying_group_value": 49429300.0,
+    "reference": 15,
+    "prediction": 49429300
+  },
+  "q_8046cdbac1d4": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 7,
+    "max_qualifying_group_value": 82381100.0,
+    "reference": 7,
+    "prediction": 82381100
+  },
+  "q_827cb0083082": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 14,
+    "max_qualifying_group_value": 15737200.0,
+    "reference": 14,
+    "prediction": 15737200
+  },
+  "q_908d0d681cd8": {
+    "recorded_sql_group_count": 30,
+    "qualifying_group_count": 8,
+    "max_qualifying_group_value": 16016100.0,
+    "reference": 8,
+    "prediction": 16016100
+  },
+  "q_a010ef0a217f": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 9,
+    "max_qualifying_group_value": 13712200.0,
+    "reference": 9,
+    "prediction": 13712200
+  },
+  "q_c1976ad22afb": {
+    "recorded_sql_group_count": 30,
+    "qualifying_group_count": 7,
+    "max_qualifying_group_value": 65051700.0,
+    "reference": 7,
+    "prediction": 65051700
+  },
+  "q_c9c0246005b6": {
+    "recorded_sql_group_count": 30,
+    "qualifying_group_count": 13,
+    "max_qualifying_group_value": 20566000.0,
+    "reference": 13,
+    "prediction": 20566000
+  },
+  "q_e18836a94216": {
+    "recorded_sql_group_count": 60,
+    "qualifying_group_count": 12,
+    "max_qualifying_group_value": 226,
+    "reference": 12,
+    "prediction": 226
+  },
+  "q_e93bd9fb7c9a": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 15,
+    "max_qualifying_group_value": 87315000.0,
+    "reference": 15,
+    "prediction": 87315000
+  },
+  "q_f5fae09ccd1e": {
+    "recorded_sql_group_count": 31,
+    "qualifying_group_count": 7,
+    "max_qualifying_group_value": 15357100.0,
+    "reference": 7,
+    "prediction": 15357100
+  },
+  "q_67412073e116": {
+    "customer_label_identity_checks": [
+      {
+        "same_source_customer_codes": [
+          "KH0189"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0135"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0203"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0186"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0003"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      }
+    ]
+  },
+  "q_693e2a329c10": {
+    "customer_label_identity_checks": [
+      {
+        "same_source_customer_codes": [
+          "KH0105"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0139"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0108"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0157"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0120"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      }
+    ]
+  },
+  "q_b0bffe2031c5": {
+    "customer_label_identity_checks": [
+      {
+        "same_source_customer_codes": [
+          "KH0190"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      }
+    ]
+  },
+  "q_b38db1ef2bcc": {
+    "customer_label_identity_checks": [
+      {
+        "same_source_customer_codes": [
+          "KH0108"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      }
+    ]
+  },
+  "q_575157e63e1c": {
+    "customer_label_identity_checks": [
+      {
+        "same_source_customer_codes": [
+          "KH0143"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0030"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0016"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0029"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      },
+      {
+        "same_source_customer_codes": [
+          "KH0156"
+        ],
+        "source_predicted_spelling_present": true,
+        "source_reference_spelling_present": true
+      }
+    ]
+  },
+  "repair_normalization_checks": {
+    "q_32733a8ce625": {
+      "trace_model_alias_revenue_components": [
+        8658500,
+        6491000,
+        3002500
+      ],
+      "combined_revenue": 18152000,
+      "wrong_native_group_winner_revenue": 14636500,
+      "independent_raw_audit_combined_revenue": 18152000,
+      "secondary_output_shape": "list top10 instead of one string"
+    },
+    "q_b6d750b9ba50": {
+      "recorded_alias_distinct_plate_counts": [
+        28,
+        17,
+        11
+      ],
+      "union_distinct_plates": 50,
+      "selected_single_alias_count": 17
+    },
+    "q_7de8d58e315c": {
+      "recorded_job_key_counts": [
+        7,
+        7,
+        6,
+        6
+      ],
+      "reference_union_visits": 26,
+      "selected_exact_job_key_count": 7
+    }
+  },
+  "method": "Read-only canonical trace rows plus independently rebuilt original-source ledgers; no model calls, production writes, or saved score changes. dev008 cached original-source parse hashes verified before alias checks."
+}

@@ -1,0 +1,27 @@
+{
+  "pid": 4428,
+  "argv": [
+    "/tmp/uv-venv/bin/python",
+    "-m",
+    "vllm.entrypoints.cli.main",
+    "serve",
+    "/marimo/v46-synthetic-eval-20261116/model",
+    "--served-model-name",
+    "gemma-43c9d014b231-43c9d014b231",
+    "--port",
+    "8000",
+    "--max-model-len",
+    "32768",
+    "--gpu-memory-utilization",
+    "0.85",
+    "--max-num-seqs",
+    "48",
+    "--enable-prefix-caching",
+    "--reasoning-parser",
+    "gemma4"
+  ],
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "weight_sha256": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d",
+  "metadata_verified": true,
+  "started_unix": 1794841839.8510349
+}

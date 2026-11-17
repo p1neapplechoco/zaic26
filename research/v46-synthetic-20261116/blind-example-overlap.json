@@ -1,0 +1,61 @@
+{
+  "archive_sha256": "913c7797cfce0d70a5f56bda81d9e19bc2dbd70e943ee309ea175d1005d8b185",
+  "corpus_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+  "corpus_examples": 256,
+  "corpus_unique_questions": 253,
+  "corpus_businesses": 23,
+  "archive_cases": 668,
+  "archive_unique_question_texts": 230,
+  "archive_businesses": 26,
+  "exact_question_matches": 0,
+  "exact_business_matches": 0,
+  "suites": {
+    "synall": {
+      "cases": 104,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synf": {
+      "cases": 104,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synh": {
+      "cases": 104,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth": {
+      "cases": 40,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth2": {
+      "cases": 64,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth3": {
+      "cases": 72,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth3_held": {
+      "cases": 72,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth4": {
+      "cases": 54,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    },
+    "synth4_held": {
+      "cases": 54,
+      "exact_question_matches": 0,
+      "exact_business_matches": 0
+    }
+  },
+  "gold_members_opened": false,
+  "limitation": "Exact text and ID overlap only; does not measure paraphrases or template similarity."
+}

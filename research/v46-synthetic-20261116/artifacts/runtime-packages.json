@@ -1,0 +1,12 @@
+{
+  "vllm": "0.33.0",
+  "torch": "2.14.0",
+  "transformers": "5.20.2",
+  "xgrammar": "0.2.8",
+  "duckdb": "1.5.4",
+  "pandas": "3.1.1",
+  "numpy": "2.4.6",
+  "pyarrow": "26.0.1",
+  "openpyxl": "3.1.5",
+  "openai": "3.49.0"
+}

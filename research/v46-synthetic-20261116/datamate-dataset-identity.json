@@ -1,0 +1,55 @@
+{
+  "inference_inputs_match": true,
+  "input_files_matched": 273,
+  "reference_hashes_match": true,
+  "suites": {
+    "synall": {
+      "input_files_matched": 36,
+      "questions": 104,
+      "reference_sha256_matches": true
+    },
+    "synf": {
+      "input_files_matched": 36,
+      "questions": 104,
+      "reference_sha256_matches": true
+    },
+    "synh": {
+      "input_files_matched": 36,
+      "questions": 104,
+      "reference_sha256_matches": true
+    },
+    "synth": {
+      "input_files_matched": 12,
+      "questions": 40,
+      "reference_sha256_matches": true
+    },
+    "synth2": {
+      "input_files_matched": 27,
+      "questions": 64,
+      "reference_sha256_matches": true
+    },
+    "synth3": {
+      "input_files_matched": 36,
+      "questions": 72,
+      "reference_sha256_matches": true
+    },
+    "synth3_held": {
+      "input_files_matched": 36,
+      "questions": 72,
+      "reference_sha256_matches": true
+    },
+    "synth4": {
+      "input_files_matched": 27,
+      "questions": 54,
+      "reference_sha256_matches": true
+    },
+    "synth4_held": {
+      "input_files_matched": 27,
+      "questions": 54,
+      "reference_sha256_matches": true
+    }
+  },
+  "datamate_manifest_sha256": "0554998c27125ba460b433e4ae082b21540cee71e512580eea7cab18155e0381",
+  "reference_contents_opened_for_this_comparison": false,
+  "historical_comparison_limit": "DataMate scores are documented development results, not saved predictions independently rescored in this evaluation. The pipelines also use different base models."
+}

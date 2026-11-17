@@ -1,0 +1,36 @@
+{
+  "suite": "synh",
+  "expected_questions": 104,
+  "recorded": 104,
+  "terminal_noninfra": 104,
+  "answered": 16,
+  "abstained": 88,
+  "source_preparation_failures": 78,
+  "statuses": {
+    "source_preparation_failed": 78,
+    "agree": 16,
+    "all_failed": 9,
+    "no_agreement": 1
+  },
+  "pending_ids": [],
+  "infrastructure_ids": [],
+  "attempts": 104,
+  "complete": true,
+  "updated_utc": "2026-11-16T16:53:55Z",
+  "run_id": "308c98ae38a1a419c126ff40466cba43625abe3f1078f7422554b00b759d2578",
+  "source_freeze_sha256": "aeb372a1a05e495f09e80814bb8b51331625a42d852a7d8aabf6ef87d0c58e5e",
+  "config_sha256": "29f1981b89cc12951db7bac3162ad2fd85ccf15ed638016ec0a0aece639d77b8",
+  "corpus_sha256": "a55ffa31883561d30e835f3fad5c3d7671a8354f85d7022dfc66b7e9b443e856",
+  "model_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "inputs_unchanged": true,
+  "native_contexts_unchanged": true,
+  "reference_contents_opened": false,
+  "terminal_files": {
+    "records.run.json": "b8874fe14a2c6a083e273d6af72d5bfc94e728f220602ec4d0727441c6f7c78a",
+    "records.jsonl": "3c8a22250ce28ebaddb6615b57ffe169bb9b7c86275789bd816f20d6c7ed9a32",
+    "submission.jsonl": "dad2644c2b40295a249631f3cbdce86061ed79fb27d90313ac7e5dddf2cbdd56",
+    "preparation.json": "9f7bfe01bb95318240a46999127051fb2c105bff410b0b7857fc2b9d58f4f806",
+    "attempt-records.jsonl": "c955b676a2144a9a44b8ffceca82be6353cb11d39137328ebce7a9d89293cf7a"
+  }
+}

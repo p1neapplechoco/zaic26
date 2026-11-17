@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-11-10T08:08:15.386700+00:00",
+  "metadata_download_verified_in_this_task": false,
+  "metadata_files_sha256": {
+    "chat_template.jinja": "ae53464bf3be25802b3a5b37def7fd89667067d7577049b3b2d74c4d8de4c6d4",
+    "config.json": "478c46e8d2c52d5c2d85bf67e3b3e8c90e7c9d91086cee27e3c267907e936bd9",
+    "generation_config.json": "a8349d9bd64cc5841297fcb5002f0fdc4749c473c8f1b10ea337f9ce4ee7014e",
+    "processor_config.json": "6b938e76555b3e9946890770e1abcd442a4718f34041a58e8139dc8ad34545c9",
+    "tokenizer.json": "9788bdb6a021b3170357cd3587b5d622b1177561ad3c5bf43d73728fd71aeacb",
+    "tokenizer_config.json": "a62f4e85a47c0c136edaaa3a4f591fd6783717299a9def47e5ad03a49f6a5eb9"
+  },
+  "network_calls": 0,
+  "notes": [
+    "This is the six nonweight files fingerprinted in the completed V8 model identity; README/license assets are not implied absent.",
+    "Root confirmed current anonymous official-HF range access; root owns any anonymous-capable recovery clone."
+  ],
+  "repo_id": "google/gemma-4-12B-it",
+  "revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "source_run_manifest": "research/v8-goal/full-public-v8/records.run.json",
+  "source_run_manifest_sha256": "59185c8e6a01535af3743c6ea3d3e18d000e9f9a3703962f170f3c5912c45f0a",
+  "tokenizer_revision": "43c9d014b231474fa7212dbb48a762566c2b255d",
+  "weight": {
+    "bytes": 23919549408,
+    "name": "model.safetensors",
+    "sha256": "5a84cb313260ac447237b890387116dfa8682e49a6b44bc585ae8353abbff18d"
+  }
+}

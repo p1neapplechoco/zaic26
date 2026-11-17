@@ -1,0 +1,281 @@
+{
+  "zero_score": {
+    "n": 1000,
+    "correct": 865,
+    "wrong": 71,
+    "abstain": 64,
+    "PA": 0.794
+  },
+  "historical_score": {
+    "n": 1000,
+    "correct": 948,
+    "wrong": 17,
+    "abstain": 35,
+    "PA": 0.931
+  },
+  "historical_transitions": {
+    "direction": "right -> left",
+    "n": 1000,
+    "signed_delta": -137,
+    "PA_delta": -0.137,
+    "transitions": {
+      "A->A": 30,
+      "A->C": 2,
+      "A->W": 3,
+      "C->A": 32,
+      "C->C": 859,
+      "C->W": 57,
+      "W->A": 2,
+      "W->C": 4,
+      "W->W": 11
+    },
+    "changed_predictions": 101
+  },
+  "intent_coverage": {
+    "all_model": {
+      "n": 935,
+      "fields": {
+        "measure": {
+          "unknown": 691,
+          "known": 244
+        },
+        "entities": {
+          "known": 157,
+          "unknown": 778
+        },
+        "period": {
+          "known": 619,
+          "unknown": 316
+        },
+        "unit": {
+          "unknown": 907,
+          "known": 28
+        },
+        "grouping": {
+          "unknown": 931,
+          "known": 4
+        },
+        "operation": {
+          "unknown": 934,
+          "known": 1
+        },
+        "output": {
+          "unknown": 756,
+          "known": 179
+        },
+        "predicates": {
+          "unknown": 935
+        },
+        "comparison": {
+          "unknown": 935
+        }
+      }
+    },
+    "wrong_model": {
+      "n": 70,
+      "fields": {
+        "measure": {
+          "unknown": 65,
+          "known": 5
+        },
+        "entities": {
+          "unknown": 62,
+          "known": 8
+        },
+        "period": {
+          "unknown": 24,
+          "known": 46
+        },
+        "unit": {
+          "unknown": 70
+        },
+        "grouping": {
+          "unknown": 70
+        },
+        "operation": {
+          "unknown": 70
+        },
+        "output": {
+          "unknown": 59,
+          "known": 11
+        },
+        "predicates": {
+          "unknown": 70
+        },
+        "comparison": {
+          "unknown": 70
+        }
+      }
+    },
+    "abstentions": {
+      "n": 64,
+      "fields": {
+        "measure": {
+          "unknown": 54,
+          "known": 10
+        },
+        "entities": {
+          "known": 10,
+          "unknown": 54
+        },
+        "period": {
+          "known": 31,
+          "unknown": 33
+        },
+        "unit": {
+          "unknown": 62,
+          "known": 2
+        },
+        "grouping": {
+          "unknown": 62,
+          "known": 2
+        },
+        "operation": {
+          "unknown": 63,
+          "known": 1
+        },
+        "output": {
+          "unknown": 42,
+          "known": 22
+        },
+        "predicates": {
+          "unknown": 64
+        },
+        "comparison": {
+          "unknown": 64
+        }
+      }
+    }
+  },
+  "wrong_answer_paths": {
+    "wrong_model": 70,
+    "no_repairs": 55,
+    "accepted_after_two_samples": 45,
+    "first_two_individually_wrong": 51,
+    "correct_sample_available": 18,
+    "with_any_repair": 15
+  },
+  "prompt_parity": {
+    "source_only_in_both": 65,
+    "system_equal": 935,
+    "user_except_examples_different": 15,
+    "user_except_examples_equal": 920
+  },
+  "different_prompt_ids": [
+    {
+      "id": "q_009187cd2960",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_1a312c2f71ac",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_2bd15109007c",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_48964017991a",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_5b50ea8b0bae",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_a6e86ecce3f6",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_bfe72da5b2f7",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_c76ae61c6092",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_da623a004480",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_db10e5d30a18",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_e634d19ed4f2",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_f37ffc2cfd0c",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_f9c2f8a2a73e",
+      "historical_score": 0,
+      "zero_score": 0
+    },
+    {
+      "id": "q_fbf739189e42",
+      "historical_score": 1,
+      "zero_score": 1
+    },
+    {
+      "id": "q_ffbacc923206",
+      "historical_score": 1,
+      "zero_score": 1
+    }
+  ],
+  "metric_loss_vs_perfect": {
+    "wrong_penalty_points": 142,
+    "abstention_penalty_points": 64,
+    "total": 206,
+    "wrong_share": 0.6893203883495146
+  },
+  "verification": "Frozen load_scorer and load_run PASS; independently rescored both full submissions; terminal historical records SHA and predictions verified.",
+  "provenance": {
+    "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/records.jsonl": "13f7d8756c43d67b8069c76d3d92e3da2ac960d2899e9304c1e5d773ee13faa2",
+    "research/v45-no-examples-20261114/runs/zero-checkpoint/zero/submission.jsonl": "ebe1cacb754374e484ccdefbad82bf7f14643f949b69c42dbd04bf6b69695883",
+    "research/goal096/runs/v45/checkpoints/ff5faa61dfe94d6a87f8ea59688691b8/files/records.jsonl": "68157301fd4aeec9eeb808a3830040339fbfd0396dc79acdfbef647d8b7db912",
+    "submissions/pipeline_v45_e370cafc/submission.jsonl": "df49552698dc14a8f2cf8022e8d7c3214a70dd8c1aadd772afa7629099cf3f26",
+    "submissions/public_test_answers_double_checked/submission.jsonl": "39928db3bf8961406e01b7cd24f6ffccad582bcf8a4376ebf2366ce86ce5a1c3"
+  },
+  "limits": [
+    "Historical comparison is descriptive, not a matched treatment effect.",
+    "Unknown intent dimensions do not demonstrate any specific correct replacement plan.",
+    "Local owner reference has no official alias sets."
+  ],
+  "manual_wrong_categories": {
+    "rank_qty": 17,
+    "comparison": 9,
+    "measure": 8,
+    "group_count": 19,
+    "repair": 3,
+    "unit": 2,
+    "scope": 4,
+    "alias": 5,
+    "shape": 2,
+    "period": 2
+  },
+  "wrong_classification_coverage_verified": true,
+  "group_count_counterfactual_replay": {
+    "verified_n": 19,
+    "method": "From selected sample saved SQL grouped rows, apply original having predicate: count equals preserved reference for all19; maximum equals emitted wrong answer. No data preparation/model call or production changes."
+  },
+  "top_three_wrong_categories": {
+    "wrong_n": 45,
+    "historical_correct_to_wrong_n": 44
+  }
+}

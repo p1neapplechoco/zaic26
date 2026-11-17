@@ -1,0 +1,132 @@
+{
+  "passed": true,
+  "created_utc": "2026-11-16T19:37:37Z",
+  "suites": {
+    "synall": {
+      "total_questions": 104,
+      "correct": 7,
+      "wrong": 7,
+      "abstain": 90,
+      "penalized_accuracy": 0.0
+    },
+    "synf": {
+      "total_questions": 104,
+      "correct": 7,
+      "wrong": 8,
+      "abstain": 89,
+      "penalized_accuracy": -0.009615
+    },
+    "synh": {
+      "total_questions": 104,
+      "correct": 6,
+      "wrong": 10,
+      "abstain": 88,
+      "penalized_accuracy": -0.038462
+    },
+    "synth": {
+      "total_questions": 40,
+      "correct": 5,
+      "wrong": 4,
+      "abstain": 31,
+      "penalized_accuracy": 0.025
+    },
+    "synth2": {
+      "total_questions": 64,
+      "correct": 2,
+      "wrong": 3,
+      "abstain": 59,
+      "penalized_accuracy": -0.015625
+    },
+    "synth3": {
+      "total_questions": 72,
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 72,
+      "penalized_accuracy": 0.0
+    },
+    "synth3_held": {
+      "total_questions": 72,
+      "correct": 0,
+      "wrong": 0,
+      "abstain": 72,
+      "penalized_accuracy": 0.0
+    },
+    "synth4": {
+      "total_questions": 54,
+      "correct": 7,
+      "wrong": 7,
+      "abstain": 40,
+      "penalized_accuracy": 0.0
+    },
+    "synth4_held": {
+      "total_questions": 54,
+      "correct": 7,
+      "wrong": 7,
+      "abstain": 40,
+      "penalized_accuracy": 0.0
+    }
+  },
+  "aggregates": {
+    "all_668": {
+      "total_questions": 668,
+      "correct": 41,
+      "wrong": 46,
+      "abstain": 581,
+      "penalized_accuracy": -0.007485
+    },
+    "nonduplicated_564": {
+      "total_questions": 564,
+      "correct": 34,
+      "wrong": 39,
+      "abstain": 491,
+      "penalized_accuracy": -0.008865
+    }
+  },
+  "archive_sha256": "913c7797cfce0d70a5f56bda81d9e19bc2dbd70e943ee309ea175d1005d8b185",
+  "evaluator_sha256": "957c99dff04088d87a51a94ccdb38b86275f9f09500ad80330bccc2e399e7a77",
+  "verification_script_sha256": "946b968f8eb58a7b2cdb08454080a11a2c61645929c6270582558f82e36e2fd6",
+  "fetched_artifact_sha256": {
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/inference-terminal.json": "7ef093d1922db38043df757aba09c1bcf0a25066b2b635115a7980e4c82e7ae5",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/results.json": "a978367e581357aac2e6bd080a5b1b9f57cb0499c41a6be30a1a1a5b15199da6",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synall/terminal-receipt.json": "c62f375f0c022f92bd08eac15ed2fbe69238db4ffe2e3fd53a001491500e160d",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synall/submission.jsonl": "2e592be28d0d18a640279a253b0b38ce75f6eef4beaf6c188f1d81a998215e26",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synf/terminal-receipt.json": "92f2917bf55b0853b3b5ee532d34f452564e1e838bdc705ead3eee8fefcb827d",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synf/submission.jsonl": "8c244414835f146e5c03b5cfa5b78f52c9affaf09f3b6a60a6c96154f8d2befd",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synh/terminal-receipt.json": "3dff26fa6caca62a0ee2c90b4055d7541655d5367c0bd7fae5f2728428c5f419",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synh/submission.jsonl": "dad2644c2b40295a249631f3cbdce86061ed79fb27d90313ac7e5dddf2cbdd56",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth/terminal-receipt.json": "970dfa9c6b36fbecf819a1e0f1ee9eea4cae0831c9746b6a87e806ba9c222ec1",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth/submission.jsonl": "9032c24f34d0a095337e5d7d31ebcd4f13258183d8d72ed1567fceb950c84a59",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth2/terminal-receipt.json": "5eaf71f5189fb32657dbaffcc899d1e8126050daf6f9cb26449f099345e86c0e",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth2/submission.jsonl": "af9fb91986ccd443b941f32c32ea64327a78da89764d6c74d3b7170918ec1ae5",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth3/terminal-receipt.json": "07c58bac420090e055b2ea9dfac5aafac20c74b2ef40014c9056827a3567f44f",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth3/submission.jsonl": "97c1b6c968e9154af77a3c8c657e12c2552471a15e1909a154645867792b0616",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth3_held/terminal-receipt.json": "4fe50e54ed57df9d12e4b5cd3b99c9296c5bc545015b03816058e468a90f7e28",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth3_held/submission.jsonl": "97c1b6c968e9154af77a3c8c657e12c2552471a15e1909a154645867792b0616",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth4/terminal-receipt.json": "3fd425c62af01ffd6d049905c18d2179b22e2a2009d215d33a8abb3067329480",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth4/submission.jsonl": "613ee5b7293123d2a95260be481b9ef4073c66fc7ed5c13bad7f8548427bacdb",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth4_held/terminal-receipt.json": "9f7617e657c4e799e1295cdd18c7e4bf2b0881597f8fb20e1bcf44e354902265",
+    "/home/pineapple/Desktop/projects/zaic26/research/v46-synthetic-20261116/artifacts/results/synth4_held/submission.jsonl": "22aae57e83beffc465ed6294cdb00e64b302ba1cce941ff155a6d6943db9b61f"
+  },
+  "archive_member_sha256": {
+    "synthetic/synall/split/questions.jsonl": "7550cde18ef59baa1f27fd0ab86bee58ef827ab8d72106e0c4aa9527c5510f64",
+    "synthetic/synall/gold/answers.jsonl": "f72b3b4ba890de78b503c42ff26b94b12d273c87bb087fb6ab504092c9a654f4",
+    "synthetic/synf/split/questions.jsonl": "a7cd78409aa315ae1526406c05644833c8cb8c7d13d0c8c93390b910224fc8f4",
+    "synthetic/synf/gold/answers.jsonl": "7530c19f927c23cf30e9f24ba576caff47fb805f9051808e547e93165be90da1",
+    "synthetic/synh/split/questions.jsonl": "6150ac9ac620aee41da817cb45632ddb3141da0ee43854d34515f23dfe968e93",
+    "synthetic/synh/gold/answers.jsonl": "ed4c1a89e604a205a4f47c456eb07a23019ae1c70f903b5c68427db805b16d51",
+    "synthetic/synth/questions.jsonl": "2fe1ad228b75779fd0703086fdeb0e2594eda1d64360bc2a34d850d0fdb8c3ed",
+    "synthetic/synth/answers.jsonl": "4f6638afccb18128edd514644a867d6e24e359f3fce58c5e336ea67c3c60e755",
+    "synthetic/synth2/questions.jsonl": "0204b19934d6edb9188c998278896739d32809415a419ba50ea7ff20f1aa7c4a",
+    "synthetic/synth2/answers.jsonl": "babdb3dfdddb275e5172fe207c5fc595c76b7c0692eef573ed84950e14c22a6a",
+    "synthetic/synth3/questions.jsonl": "2d3ec1b49b0c00bb02ce238a0133b47b52ea925d3c092c00c407ef95a4646fe0",
+    "synthetic/synth3/answers.jsonl": "3cbc06d34512751a8e6aeffeb29c6e4d553aa377de1b42e11850e92f84e5e432",
+    "synthetic/synth3_held/questions.jsonl": "2d3ec1b49b0c00bb02ce238a0133b47b52ea925d3c092c00c407ef95a4646fe0",
+    "synthetic/synth3_held/answers.jsonl": "6784b75256ff378f0fbec2d93810dcbb8474b43547f674c4ef7ceba8224720ef",
+    "synthetic/synth4/questions.jsonl": "305b269e539617115eaf6b71b13cdcd82fb7371b0c94126862f26435156fde07",
+    "synthetic/synth4/answers.jsonl": "287b893f4f95cf4ed42173db3e3e087a8308dcc0ec9c2c5d5ab62e7a02ce66d3",
+    "synthetic/synth4_held/questions.jsonl": "305b269e539617115eaf6b71b13cdcd82fb7371b0c94126862f26435156fde07",
+    "synthetic/synth4_held/answers.jsonl": "824c8fb9c6a1533251d4037b7664b93f134ac799a48b9b29f786da0aee0fd5a9"
+  },
+  "all_submission_ids_match_original_archive": true,
+  "note": "Independent local rerun and aggregation using the same frozen matching implementation; suite IDs remain separate. The 564-case aggregate excludes synth/synth2, and neither aggregate is claimed to contain statistically independent cases."
+}
